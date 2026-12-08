@@ -20,10 +20,10 @@ nav{display:flex;gap:20px;flex-wrap:wrap}
 nav a{color:var(--mute);border:0;font-size:16px}
 nav a[aria-current=page]{color:var(--ink);border-bottom:1px solid var(--ink)}
 main{padding-block:40px 64px}
-h1{font-size:clamp(32px,5vw,44px);line-height:1.08;letter-spacing:-.015em;font-weight:400;margin:0 0 14px;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,44px);line-height:1.08;letter-spacing:-.015em;font-weight:400;margin:0 0 14px}
 h2{font-size:22px;font-weight:500;margin:44px 0 12px;line-height:1.25}
 p{margin:0 0 14px}
-.lede{font-size:19px;color:var(--ink);max-width:36em}
+.lede{font-size:19px;color:var(--ink)}
 .note{font-size:14px;color:var(--mute);font-style:italic}
 .fig{margin:28px 0 8px}
 .fig svg{display:block;width:100%;height:auto}
@@ -32,7 +32,7 @@ svg .d{fill:var(--ink)}svg .o{fill:none;stroke:var(--faint);stroke-width:.8}svg 
 ol.papers{list-style:none;margin:36px 0 0;padding:0;border-top:1px solid var(--ink)}
 ol.papers li{display:grid;grid-template-columns:132px minmax(0,1fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--rule)}
 ol.papers .th{border:0;display:block;align-self:start;padding-top:4px}
-ol.papers h3{font-size:21px;font-weight:500;line-height:1.25;margin:0 0 6px;text-wrap:balance}
+ol.papers h3{font-size:21px;font-weight:500;line-height:1.25;margin:0 0 6px}
 ol.papers h3 a{color:var(--ink);border:0}
 ol.papers h3 a:hover{border-bottom:1px solid var(--ink)}
 ol.papers p{margin:0 0 10px;font-size:16.5px}
