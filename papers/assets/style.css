@@ -67,3 +67,4 @@ footer .wrap{padding-block:22px 40px;display:flex;flex-wrap:wrap;gap:6px 24px;ju
 @media(max-width:600px){ol.papers li{grid-template-columns:minmax(0,1fr);gap:12px}ol.papers .th{max-width:200px}body{font-size:16.5px}.thm{padding:14px 14px}td.s{white-space:normal}}
 [data-fig] svg{display:block;width:100%;height:auto}
 main>h1:first-child{margin-top:clamp(24px,4vw,48px)}
+.k.cond{border-style:dotted}
