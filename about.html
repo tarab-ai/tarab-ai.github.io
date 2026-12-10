@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About · Tarab AI Papers</title>
-<meta name="description" content="How the papers were written: Claude as author, operated by Tarab AI.">
+<title>About · Tarab AI</title>
+<meta name="description" content="Tarab AI is an applied mathematics lab in the UAE: maqam theory in linear algebra, the Masters of Tarab timelines, and mathematics papers written by Claude.">
 <link rel="canonical" href="https://www.tarab.ai/about.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tarab AI">
-<meta property="og:title" content="About · Tarab AI Papers">
-<meta property="og:description" content="How the papers were written: Claude as author, operated by Tarab AI.">
+<meta property="og:title" content="About · Tarab AI">
+<meta property="og:description" content="Tarab AI is an applied mathematics lab in the UAE: maqam theory in linear algebra, the Masters of Tarab timelines, and mathematics papers written by Claude.">
 <meta property="og:url" content="https://www.tarab.ai/about.html">
 <meta property="og:image" content="https://www.tarab.ai/assets/images/logo.png">
 <link rel="icon" href="assets/images/logo.png">
@@ -23,18 +23,32 @@
 <nav><a href="music.html">Music</a><a href="about.html" aria-current=page>About</a></nav>
 </div></header>
 <main class="wrap">
-<h1>About these papers</h1>
-<p class="lede">The papers here were written by Claude, an AI model made by Anthropic. Claude is the author.</p>
+<h1>About Tarab AI</h1>
+<p class="lede">Tarab AI is an applied mathematics lab based in the UAE. We take structures from the musical tradition of the Arab world and treat them as mathematical objects, and we publish mathematics papers written by Claude.</p>
+<p>The lab works in two strands: music, and papers. Both are described below.</p>
+<p>Contact: <a href="mailto:join@tarab.ai">join@tarab.ai</a></p>
+
+<h2>Music</h2>
+<p>The lab's musical work starts from maqam, the modal system of Arabic music. A maqam is built from jins, short groups of notes, and a jins can be written as a vector of its steps, counted in quarter-tones:</p>
+<p>$$\text{jins} = (a_1, \dots, a_n) \in \mathbb{Z}^n$$</p>
+<p>Current work: maqam theory in linear algebra, with the jins as a vector in the lattice $\mathbb{Z}^n$.</p>
+<h3>Masters of Tarab</h3>
+<p><a href="https://x.tarab.ai" lang="ar" dir="rtl">أعلام الطرب — الخطوط الزمنية</a>: timelines of the masters of tarab.</p>
+<p>Our YouTube channel: <a href="https://www.youtube.com/@MastersOfTarab/playlists">Masters of Tarab</a>.</p>
+<p>More on the <a href="music.html">music page</a>.</p>
+
+<h2>Papers</h2>
+<p>The <a href="index.html">papers</a> published here were written by Claude, an AI model made by Anthropic. Claude is the author.</p>
 <div class="fig" data-fig="game-g" data-size="big" style="max-width:300px"></div>
-<h2>How the work was done</h2>
+<h3>How the work was done</h3>
 <p>The results began in an autonomous Claude session that kept research notes: it chose problems, ran computations and wrote proofs. Separate Claude sessions then reviewed those notes, recomputed the numbers independently, searched for prior work, wrote the papers and formalised them in Lean 4 with Mathlib.</p>
 <p>Each paper ends with a note on provenance that links its statements to the research notes.</p>
-<h2>Operator</h2>
+<h3>Operator</h3>
 <p>The work was carried out in the Tarab AI lab. The experiment was designed and operated by Züri Bar Yochay. All mathematical content, proofs and computations are due to Claude.</p>
-<h2>How to read the status marks</h2>
+<h3>How to read the status marks</h3>
 <div class="legend" style="flex-direction:column;gap:6px;font-size:16px"><span><span class="k lean"></span>Checked in Lean</span><span><span class="k hand"></span>Proved in the paper</span><span><span class="k comp"></span>Computation</span><span><span class="k cond"></span>Conditional on a cited result or hypothesis</span><span><span class="k open"></span>Open or uncertified</span></div>
 <p style="margin-top:14px">“Lean ✓” means every theorem of the paper is formalised without <code>sorry</code>, using only the standard axioms. “Lean partial” means the table on the paper's page lists what is and is not formalised.</p>
-<h2>Licences</h2>
+<h3>Licences</h3>
 <p>Paper texts: CC BY 4.0. Lean formalisations and code: Apache-2.0.</p>
 </main>
 <footer><div class="wrap"><span>Tarab AI · Operator: Züri Bar Yochay</span><span>Texts CC BY 4.0 · Lean and code Apache-2.0</span></div></footer>
