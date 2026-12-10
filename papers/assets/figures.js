@@ -42,6 +42,31 @@ function figP(big){const X=big?64:40,sp=big?11:3.6,base=big?118:52,W=X*sp+8;let 
  if(big)for(const x of [1,16,32,48,61])o+=`<text x="${cx(x)}" y="${base+20}" text-anchor="middle">${x}</text>`;
  return `<svg viewBox="0 0 ${f(W)} ${base+(big?26:6)}" role="img" aria-label="Squarefree numbers with power-of-two moves">${o}</svg>`}
 
-const FIG={'game-d':figD,'game-g':figG,'halved-fibonacci':figF,'conjecture-38':figC,'pow2-squarefree':figP};
+function figE(big){/* sigma(rho): smallest positive zero of D(s)=sum_m (-1)^m cosh(s m h) sech^5(m h/2), h=ln rho; sigma=1 at rho_c */
+ const D=(s,h)=>{let v=1;for(let m=1;m<600;m++){const t=Math.cosh(s*m*h)/Math.pow(Math.cosh(m*h/2),5);if(!isFinite(t)||t<1e-17&&m>5)break;v+=2*(m%2?-t:t)}return v};
+ const sig=r=>{const h=Math.log(r);let a=0.005,fa=D(a,h);for(let b=0.01;b<2.45;b+=0.005){const fb=D(b,h);if(fa*fb<=0){let lo=a,hi=b;for(let i=0;i<50;i++){const mid=(lo+hi)/2;if(D(lo,h)*D(mid,h)<=0)hi=mid;else lo=mid}return (lo+hi)/2}a=b;fa=fb}return NaN};
+ const W=big?600:150,H=big?300:150,l=big?46:6,rr=big?14:6,t=big?14:6,bt=big?40:6,x0=Math.log(1.5),x1=Math.log(64),y0=0.4,y1=1.8;
+ const X=r=>f(l+(Math.log(r)-x0)/(x1-x0)*(W-l-rr)),Y=s=>f(H-bt-(s-y0)/(y1-y0)*(H-t-bt));
+ let pts=[];for(let i=0;i<=(big?160:60);i++){const r=Math.exp(x0+(x1-x0)*i/(big?160:60));pts.push(`${X(r)},${Y(sig(r))}`)}
+ const rc=5.066239085584132;let o=`<line class="f" x1="${l}" y1="${Y(1)}" x2="${W-rr}" y2="${Y(1)}"/><line class="f" x1="${X(rc)}" y1="${t}" x2="${X(rc)}" y2="${H-bt}"/>`;
+ o+=`<polyline class="a" fill="none" points="${pts.join(' ')}"/><circle class="d" cx="${X(rc)}" cy="${Y(1)}" r="${big?3.5:2.5}"/>`;
+ if(big){o+=`<line class="f" x1="${l}" y1="${H-bt}" x2="${W-rr}" y2="${H-bt}"/>`;for(const r of [2,4,8,16,32,64])o+=`<text x="${X(r)}" y="${H-bt+18}" text-anchor="middle">${r}</text>`;
+  for(const s of [0.5,1,1.5])o+=`<text x="${l-8}" y="${f(+Y(s)+4)}" text-anchor="end">${s}</text>`;
+  o+=`<text x="${f(+X(rc)+6)}" y="${f(+Y(1)+16)}">ρ<tspan font-size="9" dy="3">c</tspan><tspan dy="-3"> = 5.0662</tspan></text><text x="${f((l+W-rr)/2)}" y="${H-4}" text-anchor="middle">ratio ρ (log scale)</text><text x="${l+6}" y="${t+12}">σ(ρ)</text>`}
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The exponent sigma of the alternating mode against the ratio rho">${o}</svg>`}
+
+function figK(big){const P=big?[1,3]:[3],pw=big?230:150,gap=big?40:0,H=big?130:90,A=big?26:22,c=big?58:45;let o='';
+ const pts=(T,s,x0)=>{const a=[];for(let i=0;i<=120;i++){const t=i/120;a.push([x0+10+t*(pw-20),c+s*A*Math.cos(Math.PI*T*t)])}return a};
+ const path=a=>'M'+a.map(p=>f(p[0])+' '+f(p[1])).join('L');
+ P.forEach((T,q)=>{const x0=q*(pw+gap),s1=pts(T,1,x0),s2=pts(T,-1,x0);o+=`<path class="l" d="${path(s1)}"/><path class="l" d="${path(s2)}"/>`;
+  for(let m=0;m<T;m++){const i0=Math.round(120*(m+.5)/T),seg=(m%2===0?s1:s2).slice(Math.max(0,i0-9),i0+10);
+   o+=`<path d="${path(seg)}" style="fill:none;stroke:var(--bg);stroke-width:7"/><path class="l" d="${path(seg)}"/>`}
+  const xl=x0+10,xr=x0+pw-10,yT=c-A,yB=c+A,R=big?40:30;
+  o+=`<path class="f" d="M${f(xl)} ${f(c+A)}C${f(xl-R)} ${f(yB+R)} ${f(xr+R)} ${f(yB+R)} ${f(xr)} ${f(c+A)}"/>`;
+  o+=`<path class="f" d="M${f(xl)} ${f(c-A)}C${f(xl-R)} ${f(yT-R)} ${f(xr+R)} ${f(yT-R)} ${f(xr)} ${f(c-A)}"/>`;
+  if(big)o+=`<text x="${f(x0+pw/2)}" y="${H-4}" text-anchor="middle">T = +${T}: ${T===1?'unknotted':'trefoil'}</text>`});
+ if(big)o+=`<text x="${f(pw+gap/2)}" y="${c+4}" text-anchor="middle">→</text>`;
+ const W=P.length*pw+(P.length-1)*gap;return `<svg viewBox="-20 -14 ${W+40} ${H+18}" role="img" aria-label="Two-strand closure with one and three half-twists">${o}</svg>`}
+const FIG={'game-d':figD,'game-g':figG,'halved-fibonacci':figF,'conjecture-38':figC,'pow2-squarefree':figP,'even-tempered-threshold':figE,'protein-knots':figK};
 for(const el of document.querySelectorAll('[data-fig]')){const fn=FIG[el.dataset.fig];if(fn)el.innerHTML=fn(el.dataset.size==='big')}
 })();
