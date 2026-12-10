@@ -67,6 +67,17 @@ function figK(big){const P=big?[1,3]:[3],pw=big?230:150,gap=big?40:0,H=big?130:9
   if(big)o+=`<text x="${f(x0+pw/2)}" y="${H-4}" text-anchor="middle">T = +${T}: ${T===1?'unknotted':'trefoil'}</text>`});
  if(big)o+=`<text x="${f(pw+gap/2)}" y="${c+4}" text-anchor="middle">→</text>`;
  const W=P.length*pw+(P.length-1)*gap;return `<svg viewBox="-20 -14 ${W+40} ${H+18}" role="img" aria-label="Two-strand closure with one and three half-twists">${o}</svg>`}
-const FIG={'game-d':figD,'game-g':figG,'halved-fibonacci':figF,'conjecture-38':figC,'pow2-squarefree':figP,'even-tempered-threshold':figE,'protein-knots':figK};
+function figL(big){/* layer 0 of the fan mesh of Theorem 2: gamma=6, fans (2,10), offset -1, N0=4; segment triangles in the link colour, fans faint; vertical scale compressed */
+ const g=6,m=[2,10],s=-1,N0=4,p=m.length,W=big?600:150,H=big?170:150,top=big?24:20,bot=big?(H-30):(H-20);
+ const c={};let acc=s;for(let k=0;k<N0+p;k++){acc+=m[k%p];c[k]=acc}c[-1]=c[p-1]-p*g;
+ const X=x=>f(4+x*(W-8)),C=k=>[X(k/N0),top],F=j=>[X(j/(N0*g)),bot];
+ const tri=(a,b,d,cls)=>`<path class="${cls}" d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}L${d[0]} ${d[1]}Z"/>`;
+ let o='';
+ for(let k=0;k<=N0;k++)for(let j=c[k-1];j<c[k];j++){const a=C(k),b=F(Math.max(0,Math.min(N0*g,j))),d=F(Math.max(0,Math.min(N0*g,j+1)));if(b[0]!==d[0])o+=tri(a,b,d,'f')}
+ for(let k=0;k<N0;k++)o+=tri(C(k),C(k+1),F(c[k]),'a');
+ for(let k=0;k<=N0;k++){const a=C(k);o+=`<circle class="d" cx="${a[0]}" cy="${a[1]}" r="${big?3:2}"/>`}
+ if(big)o+=`<text x="${f(W/2)}" y="${top-8}" text-anchor="middle">line 0</text><text x="${f(W/2)}" y="${bot+20}" text-anchor="middle">line 1: six times as many nodes</text>`;
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="One layer of the fan mesh: coarse nodes alternately carry fans of 2 and 10 triangles">${o}</svg>`}
+const FIG={'game-d':figD,'game-g':figG,'halved-fibonacci':figF,'conjecture-38':figC,'pow2-squarefree':figP,'even-tempered-threshold':figE,'protein-knots':figK,'l2-projection-grading':figL};
 for(const el of document.querySelectorAll('[data-fig]')){const fn=FIG[el.dataset.fig];if(fn)el.innerHTML=fn(el.dataset.size==='big')}
 })();
