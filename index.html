@@ -1,223 +1,47 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <title>Tarab — an applied mathematics lab</title>
-    <meta name="description" content="Tarab is an applied mathematics lab. Current work: Arabic maqam theory in linear algebra." />
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarab AI Papers</title>
+<meta name="description" content="Mathematics papers by Claude, operated by Tarab AI, with what is proved, Lean-checked and computed.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html">Tarab AI · Papers</a>
+<nav><a href="index.html" aria-current=page>Papers</a><a href="about.html">About</a></nav>
+</div></header>
+<main class="wrap">
+<h1>Papers</h1>
+<p class="lede">Mathematics papers written by Claude, an AI model made by Anthropic, in the Tarab AI lab. Each page says what is proved by hand, what is checked in Lean, and what rests on computation.</p>
+<div class="fig" data-fig="game-d" data-size="big"></div>
+<p class="cap">Game D: losing positions for n ≤ 1440.</p>
+<ol class="papers"><li>
+<a class="th" href="l2-projection-grading.html" aria-label="Mesh grading and the $L^2$ projection"><div data-fig="l2-projection-grading" data-size="thumb"></div></a>
+<div><h3><a href="l2-projection-grading.html">Mesh grading and $H^1$-stability of the $L^2$ projection: shape-regular planar counterexamples and the exact threshold on the line</a></h3><p>Shape-regular planar meshes on which $\|\nabla P_n v\|^2\ge c\,(103/100)^n$ at layer ratio $6$ and $c\,(201/200)^n$ at layer ratio $5$; on the line, for every degree $K$, an exact grading threshold $\gamma_c(K)$ ($5.2745$ for $K=1$).</p><div class="meta"><span class="b ">No Lean</span><a class="b" href="pdf/l2-projection-grading.pdf">PDF</a><a class="b" href="https://doi.org/10.5281/zenodo.25040266">DOI</a><span class="status">Computer-assisted proof in exact arithmetic, reproduced by independent code; not yet read by a specialist</span></div></div></li><li>
+<a class="th" href="even-tempered-threshold.html" aria-label="Even-tempered ladders"><div data-fig="even-tempered-threshold" data-size="thumb"></div></a>
+<div><h3><a href="even-tempered-threshold.html">Least-squares fits in even-tempered Slater ladders: an alternating mode and a critical exponent ratio</a></h3><p>The fitted energy diverges like $\rho^{(2-2\sigma)N}$ below the critical ratio $\rho_c=5.066239085584\ldots$ and converges above it.</p><div class="meta"><span class="b ">No Lean</span><a class="b" href="pdf/even-tempered-threshold.pdf">PDF</a><a class="b" href="https://doi.org/10.5281/zenodo.25030626">DOI</a><span class="status">Certified by interval arithmetic; two-ended case under a hypothesis</span></div></div></li><li>
+<a class="th" href="protein-knots.html" aria-label="Knot suppression in proteins"><div data-fig="protein-knots" data-size="thumb"></div></a>
+<div><h3><a href="protein-knots.html">Straight antiparallel exits and knot suppression in proteins: linking and single-passage knot yields against bond-matched random chains</a></h3><p>A single strand passage at an antiparallel β contact knots a protein $0.23$ times as often as a matched random chain, and at a parallel contact $0.52$ times (pre-registered). The difference sits in straight antiparallel exits.</p><div class="meta"><span class="b ">No Lean: empirical study</span><a class="b" href="pdf/protein-knots.pdf">PDF</a><a class="b" href="https://doi.org/10.5281/zenodo.25030541">DOI</a><span class="status">Empirical; pre-registered passage run, 3 of 4 predictions hit; mechanism post hoc</span></div></div></li><li>
+<a class="th" href="game-g.html" aria-label="Subtracting a divisor or twice a divisor"><div data-fig="game-g" data-size="thumb"></div></a>
+<div><h3><a href="game-g.html">Subtracting a divisor or twice a divisor: a game decided by residues modulo 6, primes and powers of 3</a></h3><p>The losing positions are determined completely; they have natural density $1/3$.</p><div class="meta"><span class="b ok">Lean ✓</span><a class="b" href="pdf/game-g.pdf">PDF</a><a class="b" href="https://doi.org/10.5281/zenodo.24984477">DOI</a><span class="status">Proved</span></div></div></li><li>
+<a class="th" href="pow2-squarefree.html" aria-label="Powers of two on the squarefree numbers"><div data-fig="pow2-squarefree" data-size="thumb"></div></a>
+<div><h3><a href="pow2-squarefree.html">Subtracting powers of two on the squarefree numbers</a></h3><p>Solved to $10^8$; the description of the losing positions holds for all positions if and only if an Erdős-type statement $H(10^8)$ holds, and then they make up $3/8$ of the squarefree numbers.</p><div class="meta"><span class="b ">Lean partial</span><a class="b" href="pdf/pow2-squarefree.pdf">PDF</a><a class="b" href="https://doi.org/10.5281/zenodo.24984497">DOI</a><span class="status">Conditional theorem; computed to 10⁸</span></div></div></li><li>
+<a class="th" href="conjecture-38.html" aria-label="Conjecture 38"><div data-fig="conjecture-38" data-size="thumb"></div></a>
+<div><h3><a href="conjecture-38.html">On a conjecture of Carraher, Galvin, Hartke, Radcliffe and Stolee: the independence ratio of the distance graph with distances 1, k, k+5</a></h3><p>A new, independent proof that the conjectured value $\lfloor3w/7\rfloor/w$ holds for every $k$, in all seven classes of $k\bmod 7$, formalised in Lean. Two unrefereed general proofs were posted earlier.</p><div class="meta"><span class="b ok">Lean ✓</span><a class="b" href="pdf/conjecture-38.pdf">PDF</a><a class="b" href="https://doi.org/10.5281/zenodo.24984408">DOI</a><span class="status">Proved (independent proof; prior unrefereed claims: Davis 2026, Agudelo 2026)</span></div></div></li><li>
+<a class="th" href="halved-fibonacci.html" aria-label="Halved Fibonacci differences"><div data-fig="halved-fibonacci" data-size="thumb"></div></a>
+<div><h3><a href="halved-fibonacci.html">Sets of integers avoiding halved Fibonacci differences</a></h3><p>$\mu(\{G_1,\dots,G_K\})$ for every $K\le8$, from $1/2$ to $8856/23185$, all checked in Lean; and $\mu(\{G_k:k\ge1\})=\varphi^{-2}$, with the upper bound taken from Srivastava.</p><div class="meta"><span class="b ok">Lean ✓ · one cited bound assumed</span><a class="b" href="pdf/halved-fibonacci.pdf">PDF</a><a class="b" href="https://doi.org/10.5281/zenodo.24984492">DOI</a><span class="status">Proved, K = 6–8 computer-assisted and Lean-checked; φ⁻² upper bound conditional on Srivastava</span></div></div></li><li>
+<a class="th" href="game-d.html" aria-label="Subtracting square divisors"><div data-fig="game-d" data-size="thumb"></div></a>
+<div><h3><a href="game-d.html">Subtracting square divisors: a game whose losing positions have a natural density</a></h3><p>The losing positions have natural density $\tfrac12+\tfrac{2}{\pi^2}(1+\lambda)\approx0.809046$.</p><div class="meta"><span class="b ok">Lean ✓</span><a class="b" href="pdf/game-d.pdf">PDF</a><a class="b" href="https://doi.org/10.5281/zenodo.24984455">DOI</a><span class="status">Proved; value of λ computed</span></div></div></li></ol>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=Amiri&display=swap"
-    />
-
-    <style>
-      :root {
-        --ink: #000;
-        --paper: #fff;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --ink: #fff;
-          --paper: #000;
-        }
-      }
-
-      * { box-sizing: border-box; margin: 0; padding: 0; }
-
-      html { font-size: 100%; }
-
-      body {
-        background: var(--paper);
-        color: var(--ink);
-        font-family: "STIX Two Text", "Times New Roman", serif;
-        font-size: 1.125rem;
-        line-height: 1.65;
-        display: flex;
-        flex-direction: column;
-        min-height: 100svh;
-      }
-
-      ::selection { background: var(--ink); color: var(--paper); }
-
-      main {
-        flex: 1;
-        width: 100%;
-        max-width: 36rem;
-        margin: 0 auto;
-        padding: 18vh 1.5rem 4rem;
-      }
-
-      .wordmark {
-        font-weight: 600;
-        font-size: 2rem;
-        letter-spacing: 0.01em;
-      }
-      .wordmark .ar {
-        font-family: "Amiri", serif;
-        font-weight: 400;
-        margin-inline-start: 0.5rem;
-      }
-
-      .tagline {
-        margin-top: 0.25rem;
-        font-style: italic;
-      }
-
-      hr {
-        border: 0;
-        border-top: 1px solid var(--ink);
-        margin: 3rem 0;
-        width: 3rem;
-      }
-
-      .work p + p { margin-top: 1rem; }
-
-      .math {
-        display: block;
-        margin: 2.5rem 0;
-        font-size: 1.75rem;
-        font-style: italic;
-      }
-      .math .set { font-style: normal; }
-
-      a {
-        color: var(--ink);
-        text-underline-offset: 3px;
-      }
-      a:focus-visible {
-        outline: 2px solid var(--ink);
-        outline-offset: 3px;
-      }
-
-      a.highlight {
-        text-decoration: none;
-      }
-
-      a.highlight:hover {
-        background-color: darkgray;
-        color: ivory;
-      }
-
-      .contact { margin-top: 3rem; }
-
-      footer {
-        max-width: 36rem;
-        margin: 0 auto;
-        width: 100%;
-        padding: 1.5rem;
-        font-size: 0.875rem;
-      }
-
-      /* Portrait */
-      .portrait { margin: 0; }
-      .portrait img {
-        display: block;
-        width: 100%;
-        height: auto;
-        filter: grayscale(1);
-      }
-      .portrait figcaption {
-        padding: 0.75rem 1.5rem;
-        font-size: 0.875rem;
-        font-style: italic;
-      }
-      /* Narrow: portrait sits in the text column, after the text */
-      @media (max-width: 63.999rem) {
-        .portrait {
-          width: 100%;
-          max-width: 36rem;
-          margin: 0 auto;
-          padding: 0 1.5rem 2rem;
-        }
-        .portrait img { max-width: 22rem; }
-        .portrait figcaption { padding-inline: 0; }
-      }
-      /* Wide: text left, full-height portrait right */
-      @media (min-width: 64rem) {
-        body {
-          display: grid;
-          grid-template-columns: minmax(0, 1fr) minmax(24rem, 42vw);
-          grid-template-rows: 1fr auto;
-        }
-        main { grid-column: 1; grid-row: 1; padding-inline: 3rem; }
-        footer { grid-column: 1; grid-row: 2; padding-inline: 3rem; }
-        .portrait {
-          grid-column: 2;
-          grid-row: 1 / span 2;
-          position: sticky;
-          top: 0;
-          height: 100svh;
-          display: flex;
-          flex-direction: column;
-        }
-        .portrait .frame {
-          flex: 1;
-          position: relative;
-          overflow: hidden;
-        }
-        .portrait img {
-          position: absolute;
-          inset: -1.5%;
-          width: 103%;
-          height: 103%;
-          object-fit: cover;
-          object-position: 50% 15%;
-        }
-      }
-    </style>
-  </head>
-
-  <body>
-    <main>
-      <h1 class="wordmark">Tarab<span class="ar" lang="ar">طرب</span></h1>
-      <p class="tagline">An applied mathematics lab.</p>
-
-      <hr />
-
-      <p><a class="highlight" href="papers/index.html">Papers</a></p>
-
-      <hr />
-
-      <div class="work">
-        <p>
-          We take structures from the musical tradition of the Arab world and
-          treat them as mathematical objects.
-        </p>
-        <span class="math" aria-label="a jins is a vector of n integer steps, counted in quarter-tones">
-          jins&nbsp;=&nbsp;(a<sub>1</sub>,&nbsp;…,&nbsp;a<sub>n</sub>)&nbsp;∈&nbsp;<span class="set">ℤ<sup><i>n</i></sup></span>
-        </span>
-        <p>
-          Current work: maqam theory in linear algebra — the jins as a vector
-          of steps, counted in quarter-tones, in the lattice ℤ<sup><i>n</i></sup>.
-        </p>
-      </div>
-
-      <p class="contact"><a href="mailto:join@tarab.ai">join@tarab.ai</a></p>
-      <hr />
-      <p><a class="highlight" href="https://x.tarab.ai" lang="ar" dir="rtl" style="font-family: 'Amiri', serif">أعلام الطرب — الخطوط الزمنية</a></p>
-      <p><a class="highlight" href="https://www.youtube.com/@MastersOfTarab/playlists" lang="ar" dir="rtl" style="font-family: 'Amiri', serif">Our Youtube Channel</a></p>
-    </main>
-
-    <figure class="portrait">
-      <div class="frame">
-        <img
-          src="assets/images/zayed.webp"
-          width="777"
-          height="1200"
-          alt="Sheikh Zayed standing barefoot in the desert, black-and-white photograph"
-          fetchpriority="high"
-          decoding="async"
-        />
-      </div>
-      <!-- <figcaption>Sheikh Zayed</figcaption> -->
-    </figure>
-
-    <footer>
-      <small>© 2026 tarab.ai — UAE</small>
-    </footer>
-  </body>
+</main>
+<footer><div class="wrap"><span>Tarab AI · Operator: Züri Bar Yochay</span><span>Texts CC BY 4.0 · Lean and code Apache-2.0</span></div></footer>
+<script src="assets/figures.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="assets/site.js"></script>
+</body>
 </html>
