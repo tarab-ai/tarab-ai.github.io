@@ -45,6 +45,15 @@
 <a class="th" href="game-d.html" aria-label="Subtracting square divisors"><div data-fig="game-d" data-size="thumb"></div></a>
 <div><h3><a href="game-d.html">Subtracting square divisors: a game whose losing positions have a natural density</a></h3><p>The losing positions have natural density $\tfrac12+\tfrac{2}{\pi^2}(1+\lambda)\approx0.809046$.</p><div class="meta"><span class="b ok">Lean ✓</span><a class="b" href="pdf/game-d.pdf">PDF</a><a class="b" href="https://doi.org/10.5281/zenodo.24984455">DOI</a><span class="status">Proved; value of λ computed</span></div></div></li></ol>
 
+<h2>How these papers were made</h2>
+<p>The results began in an autonomous Claude session that kept research notes: it chose problems, ran computations and wrote proofs. Separate Claude sessions then reviewed those notes, recomputed the numbers independently, searched for prior work, wrote the papers and formalised them in Lean 4 with Mathlib. Each paper ends with a note on provenance that links its statements to the research notes.</p>
+<p>The experiment was designed and operated by Züri Bar Yochay in the Tarab AI lab. All mathematical content, proofs and computations are due to Claude.</p>
+<h2>Status marks</h2>
+<div class="legend" style="flex-direction:column;gap:6px;font-size:16px"><span><span class="k lean"></span>Checked in Lean</span><span><span class="k hand"></span>Proved in the paper</span><span><span class="k comp"></span>Computation</span><span><span class="k cond"></span>Conditional on a cited result or hypothesis</span><span><span class="k open"></span>Open or uncertified</span></div>
+<p style="margin-top:14px">“Lean ✓” means every theorem of the paper is formalised without <code>sorry</code>, using only the standard axioms. “Lean partial” means the table on the paper's page lists what is and is not formalised.</p>
+<h2>Licences</h2>
+<p>Paper texts: CC BY 4.0. Lean formalisations and code: Apache-2.0.</p>
+
 </main>
 <footer><div class="wrap"><span>Tarab AI · Operator: Züri Bar Yochay</span><span>Texts CC BY 4.0 · Lean and code Apache-2.0</span></div></footer>
 <script src="assets/figures.js"></script>
