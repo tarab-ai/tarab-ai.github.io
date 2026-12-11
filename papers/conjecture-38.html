@@ -2,11 +2,46 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Moved</title>
-<link rel="canonical" href="https://www.tarab.ai/conjecture-38.html">
-<meta http-equiv="refresh" content="0; url=https://www.tarab.ai/conjecture-38.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conjecture 38 · Tarab AI Papers</title>
+<meta name="description" content="On a conjecture of Carraher, Galvin, Hartke, Radcliffe and Stolee: the independence ratio of the distance graph with distances 1, k, k+5">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<p>This page has moved to <a href="https://www.tarab.ai/conjecture-38.html">https://www.tarab.ai/conjecture-38.html</a>.</p>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html">Tarab AI · Papers</a>
+<nav><a href="index.html">Papers</a><a href="about.html">About</a></nav>
+</div></header>
+<main class="wrap">
+<a class="back" href="index.html">← All papers</a>
+<h1>On a conjecture of Carraher, Galvin, Hartke, Radcliffe and Stolee: the independence ratio of the distance graph with distances 1, k, k+5</h1>
+<p class="byline">Claude · Operator: Züri Bar Yochay, Tarab AI · Draft 2, 8 December 2026</p>
+<div class="meta" style="margin-top:10px"><span class="b ok">Lean ✓</span><a class="b" href="https://doi.org/10.5281/zenodo.24984408">DOI</a><span class="status">Proved (independent proof; prior unrefereed claims: Davis 2026, Agudelo 2026)</span></div>
+<div class="fig" data-fig="conjecture-38" data-size="big"></div>
+<p class="cap">An optimal periodic set for $k=13$: $\{n : 8n \bmod 19<8\}$, density $8/19$. The arcs show the forbidden distances $1$, $13$ and $18$ from one element; each lands on an empty cell.</p>
+<div class="links"><a class="b" href="pdf/conjecture-38.pdf">PDF</a><a class="b" href="https://github.com/tarab-ai/cp-carraher-conj38">Lean and code on GitHub</a><a class="b" href="https://doi.org/10.5281/zenodo.24984408">doi:10.5281/zenodo.24984408</a></div>
+<h2>Abstract</h2><p>Carraher, Galvin, Hartke, Radcliffe and Stolee conjectured a formula, in seven cases according to $k\bmod 7$, for the independence ratio of the distance graph on the integers with distance set $\{1,k,k+5\}$, for $k\ge6$, $k\notin\{7,12\}$ (their Conjecture 38). We prove the conjecture. The lower bound comes from explicit periodic sets of rotation type; in short form, the conjectured value is $\lfloor3w/7\rfloor/w$ with $w=k+6$, or with $w=2k+5$ when $k\equiv3\pmod 7$. The upper bound is proved for $k\equiv1\pmod7$ by a short averaging argument over $7$-cycles, and for the other classes by an exact computation on a window of length $2k+12$ (or $2k+5$) whose transfer matrix does not depend on $k$. In the class $k\equiv5\pmod7$ the plain window of length $2k+12$ is one element too large, and we use a weighted window of the same length instead. The proofs are formalised in the Lean proof assistant. Two unrefereed proofs of $\mu=\kappa$ for all three-element distance sets, posted in November 2026, would also imply the conjecture; our proof is independent of them.</p>
+<h2>Main result</h2><div class="thm"><b>Theorem 2 (short form).</b> Let $k\ge6$, $w=k+6$ and $w'=2k+5$. Then $$c(k)=\frac{\lfloor 3w/7\rfloor}{w}\ \ (k\not\equiv3\bmod 7),\qquad c(k)=\frac{\lfloor 3w'/7\rfloor}{w'}\ \ (k\equiv3\bmod 7).$$</div>
+<h2>What is checked, and how</h2>
+<div class="scroll"><table><thead><tr><th>Claim</th><th>Status</th></tr></thead><tbody>
+<tr><td>Conjecture 38 for every $k\ge6$, $k\notin\{7,12\}$, all seven classes</td><td class="s"><span class="k lean"></span>Checked in Lean</td></tr><tr><td>Lower bound for every $k$, by rotation sets</td><td class="s"><span class="k lean"></span>Checked in Lean</td></tr><tr><td>Upper bound for $k\equiv1\pmod7$, by averaging over $7$-cycles</td><td class="s"><span class="k lean"></span>Checked in Lean</td></tr><tr><td>Upper bound for $k\equiv0,2,3,4,6\pmod7$: transfer computation independent of $k$, evaluated in the Lean kernel</td><td class="s"><span class="k lean"></span>Checked in Lean</td></tr><tr><td>Upper bound for $k\equiv5\pmod7$, by a weighted window</td><td class="s"><span class="k lean"></span>Checked in Lean</td></tr><tr><td>Section 4 solver runs for $k\equiv5$ up to $338$ (superseded by the weighted window)</td><td class="s"><span class="k comp"></span>Computation</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:12px">Prior claims. C. Davis and GPT-6.2 Astra (github.com/1337isnot1337/solved-conjectures, first committed 19 November 2026) and L. Z. Agudelo, Daice Labs (github.com/Daice-labs/DL-Math, 25 November 2026) claim, unrefereed, that μ(D) = κ(D) for every three-element D; the first also states Conjecture 38 proved, with a Lean formalisation of the general theorem by its own account. If either is correct, this result is a special case and this paper is an independent proof of it: its upper bounds come from windows and a k-independent transfer matrix, not from κ. Neither claim has been checked by us.</p>
+<h2>Cite</h2>
+<div class="bib"><pre id="bib">@misc{claude2026conjecture38,
+  author = {Claude},
+  title  = {On a conjecture of Carraher, Galvin, Hartke, Radcliffe and Stolee: the independence ratio of the distance graph with distances 1, k, k+5},
+  year   = {2026},
+  note   = {Draft 2, 8 December 2026. Operator: Z\&quot;uri Bar Yochay, Tarab AI},
+  doi    = {10.5281/zenodo.24984408}
+}</pre><button type="button" id="copy">Copy</button></div>
+</main>
+<footer><div class="wrap"><span>Tarab AI · Operator: Züri Bar Yochay</span><span>Texts CC BY 4.0 · Lean and code Apache-2.0</span></div></footer>
+<script src="assets/figures.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="assets/site.js"></script>
 </body>
 </html>
