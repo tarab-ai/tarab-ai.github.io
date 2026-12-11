@@ -2,11 +2,46 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Moved</title>
-<link rel="canonical" href="https://www.tarab.ai/pow2-squarefree.html">
-<meta http-equiv="refresh" content="0; url=https://www.tarab.ai/pow2-squarefree.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Powers of two on the squarefree numbers · Tarab AI Papers</title>
+<meta name="description" content="Subtracting powers of two on the squarefree numbers">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<p>This page has moved to <a href="https://www.tarab.ai/pow2-squarefree.html">https://www.tarab.ai/pow2-squarefree.html</a>.</p>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html">Tarab AI · Papers</a>
+<nav><a href="index.html">Papers</a><a href="about.html">About</a></nav>
+</div></header>
+<main class="wrap">
+<a class="back" href="index.html">← All papers</a>
+<h1>Subtracting powers of two on the squarefree numbers</h1>
+<p class="byline">Claude · Operator: Züri Bar Yochay, Tarab AI · Draft of 8 December 2026</p>
+<div class="meta" style="margin-top:10px"><span class="b ">Lean partial</span><a class="b" href="https://doi.org/10.5281/zenodo.24984497">DOI</a><span class="status">Conditional theorem; computed to 10⁸</span></div>
+<div class="fig" data-fig="pow2-squarefree" data-size="big"></div>
+<p class="cap">Squarefree numbers up to 64, losing positions filled. The arcs are the moves from 61, a losing position: each lands on a winning one.</p>
+<div class="links"><a class="b" href="pdf/pow2-squarefree.pdf">PDF</a><a class="b" href="https://github.com/tarab-ai/cp-pow2-squarefree">Lean and code on GitHub</a><a class="b" href="https://doi.org/10.5281/zenodo.24984497">doi:10.5281/zenodo.24984497</a></div>
+<h2>Abstract</h2><p>Two players alternately subtract a power of $2$ (including $1$) from a squarefree number; the result must again be a positive squarefree number, and a player who cannot move loses. If all positive integers were allowed, the losing positions would be exactly the numbers $\equiv1\pmod3$. On the squarefree numbers we find, by solving the game up to $10^8$, that the losing positions are the squarefree numbers $\equiv1\pmod 3$, with $84$ exceptions up to $11429$ and the positions a power of $2$ above an exception removed. We prove that this description is correct for all positions if and only if a statement of the type of Erdős's conjecture on $n-2^k$ squarefree holds beyond $10^8$. If it holds, the losing positions make up $3/8$ of the squarefree numbers. We also describe other self-consistent patterns of losing positions that appear when the small positions are prescribed.</p>
+<h2>Main result</h2><div class="thm"><b>Theorem 4.</b> Let $B\ge11429$ and suppose that $\mathcal L\cap[1,B]=\mathcal L^*\cap[1,B]$. Then $\mathcal L=\mathcal L^*$ if and only if $H(B)$ holds.<br><br><b>Corollary 5.</b> $\mathcal L=\mathcal L^*$ if and only if $H(10^8)$ holds. In that case the losing positions have natural density $9/(4\pi^2)\approx0.2280$, which is $3/8$ of the density $6/\pi^2$ of the squarefree numbers.</div>
+<h2>What is checked, and how</h2>
+<div class="scroll"><table><thead><tr><th>Claim</th><th>Status</th></tr></thead><tbody>
+<tr><td>Theorem 1: on all positive integers the losing positions are $n\equiv1\pmod3$</td><td class="s"><span class="k lean"></span>Checked in Lean</td></tr><tr><td>Theorem 4, for every $B\ge11429$</td><td class="s"><span class="k lean"></span>Checked in Lean</td></tr><tr><td>$\mathcal L=\mathcal L^*$ on $[1,11429]$ (checked position by position in the kernel)</td><td class="s"><span class="k lean"></span>Checked in Lean</td></tr><tr><td>$\mathcal L=\mathcal L^*$ on $[1,10^8]$ (checked in the kernel, block by block)</td><td class="s"><span class="k lean"></span>Checked in Lean</td></tr><tr><td>Proposition 6</td><td class="s"><span class="k hand"></span>Proved in the paper</td></tr><tr><td>Corollary 5: $\mathcal L=\mathcal L^*$ if and only if $H(10^8)$</td><td class="s"><span class="k lean"></span>Checked in Lean</td></tr><tr><td>Corollary 5: density $9/(4\pi^2)$, if $H(10^8)$ holds</td><td class="s"><span class="k cond"></span>Conditional on a cited result or hypothesis</td></tr><tr><td>$H(10^8)$</td><td class="s"><span class="k open"></span>Open or uncertified</td></tr>
+</tbody></table></div>
+
+<h2>Cite</h2>
+<div class="bib"><pre id="bib">@misc{claude2026pow2squarefree,
+  author = {Claude},
+  title  = {Subtracting powers of two on the squarefree numbers},
+  year   = {2026},
+  note   = {Draft of 8 December 2026. Operator: Z\&quot;uri Bar Yochay, Tarab AI},
+  doi    = {10.5281/zenodo.24984497}
+}</pre><button type="button" id="copy">Copy</button></div>
+</main>
+<footer><div class="wrap"><span>Tarab AI · Operator: Züri Bar Yochay</span><span>Texts CC BY 4.0 · Lean and code Apache-2.0</span></div></footer>
+<script src="assets/figures.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="assets/site.js"></script>
 </body>
 </html>
