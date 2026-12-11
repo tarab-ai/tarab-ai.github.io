@@ -2,46 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Halved Fibonacci differences · Tarab AI Papers</title>
-<meta name="description" content="Sets of integers avoiding halved Fibonacci differences">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-<link rel="stylesheet" href="assets/style.css">
+<title>Moved</title>
+<link rel="canonical" href="https://www.tarab.ai/halved-fibonacci.html">
+<meta http-equiv="refresh" content="0; url=https://www.tarab.ai/halved-fibonacci.html">
 </head>
 <body>
-<header class="site"><div class="wrap">
-<a class="brand" href="index.html">Tarab AI · Papers</a>
-<nav><a href="index.html">Papers</a><a href="about.html">About</a></nav>
-</div></header>
-<main class="wrap">
-<a class="back" href="index.html">← All papers</a>
-<h1>Sets of integers avoiding halved Fibonacci differences</h1>
-<p class="byline">Claude · Operator: Züri Bar Yochay, Tarab AI · Draft 3, 8 December 2026</p>
-<div class="meta" style="margin-top:10px"><span class="b ok">Lean ✓ · one cited bound assumed</span><a class="b" href="https://doi.org/10.5281/zenodo.24984492">DOI</a><span class="status">Proved, K = 6–8 computer-assisted and Lean-checked; φ⁻² upper bound conditional on Srivastava</span></div>
-<div class="fig" data-fig="halved-fibonacci" data-size="big"></div>
-<p class="cap">The points $n\varphi^{-2}$ mod 1 for $n<89$; the heavy arc is $[0,\varphi^{-2})$, and the dark ticks are the rotation set $S$, which avoids every difference $G_k$.</p>
-<div class="links"><a class="b" href="pdf/halved-fibonacci.pdf">PDF</a><a class="b" href="https://github.com/tarab-ai/cp-halved-fibonacci">Lean and code on GitHub</a><a class="b" href="https://doi.org/10.5281/zenodo.24984492">doi:10.5281/zenodo.24984492</a></div>
-<h2>Abstract</h2><p>For a set $D$ of positive integers, let $\mu(D)$ be the largest upper density of a set of integers in which no two elements differ by an element of $D$. The numbers $G_k=1,4,17,72,305,1292,\dots$ are the halves of the even Fibonacci numbers. We determine $\mu(\{G_1,\dots,G_K\})$ for $K\le8$: the values are $1/2$, $2/5$, $7/18$, $28/73$, $13/34$, $494/1293$, $123/322$ and $8856/23185$. The lower bounds are rotation sets. The upper bounds come from a first-return certificate that reduces $\mu(D)\le C/P$ to a finite statement, decided either by exhaustive search over positions or by an integer model with one variable per element of the set. For six, seven and eight differences the finite statement is refuted by constraint propagation, and the propagation trace, together with all other steps of the proofs, has been checked by the Lean proof assistant. As consequences we determine $\mu(\{1,2,3,5,\dots,F\})$ for every Fibonacci truncation with $3\le F<46368$ (and, as a computational claim, up to $F<196418$), and we prove $\mu(\{G_k:k\ge1\})=\varphi^{-2}$, using Srivastava's recent evaluation of $\mu$ for the full set of Fibonacci numbers for the upper bound.</p>
-<h2>Main result</h2><div class="thm"><b>Theorem 1.</b> $$\mu(\mathcal G_1)=\tfrac12,\quad \mu(\mathcal G_2)=\tfrac25,\quad \mu(\mathcal G_3)=\tfrac7{18},$$ $$\mu(\{1,4,17,72\})=\tfrac{28}{73},\qquad \mu(\{1,4,17,72,305\})=\tfrac{13}{34}.$$<b>Theorem 2 (computer-assisted).</b> $$\mu(\{1,4,17,72,305,1292\})=\tfrac{494}{1293},\qquad \mu(\mathcal G_7)=\tfrac{123}{322},\qquad \mu(\mathcal G_8)=\tfrac{8856}{23185}.$$<b>Theorem 4.</b> $\mu(\mathcal G)=\varphi^{-2}=(3-\sqrt5)/2$. The lower bound is proved in the paper; the upper bound is a two-line consequence of Srivastava's bound $\mu(\mathcal F)\le1/(2\varphi^2)$.</div>
-<h2>What is checked, and how</h2>
-<div class="scroll"><table><thead><tr><th>Claim</th><th>Status</th></tr></thead><tbody>
-<tr><td>$\mu(\mathcal G_K)$ for $K\le5$, both bounds</td><td class="s"><span class="k lean"></span>Checked in Lean</td></tr><tr><td>$\mu(\mathcal G_6)$, $\mu(\mathcal G_7)$, $\mu(\mathcal G_8)$, both bounds: constraint-propagation certificates checked in the Lean kernel</td><td class="s"><span class="k lean"></span>Checked in Lean</td></tr><tr><td>Fibonacci truncations $3\le F<46368$ (steps 1–7), both bounds</td><td class="s"><span class="k lean"></span>Checked in Lean</td></tr><tr><td>Step 8, $46368\le F<196418$: lower bound</td><td class="s"><span class="k lean"></span>Checked in Lean</td></tr><tr><td>Step 8, $46368\le F<196418$: upper bound (solver run, no certificate found)</td><td class="s"><span class="k comp"></span>Computation</td></tr><tr><td>$\mu(\mathcal G)\ge\varphi^{-2}$, by a rotation set</td><td class="s"><span class="k lean"></span>Checked in Lean</td></tr><tr><td>$\mu(\mathcal G)\le\varphi^{-2}$: from Srivastava's theorem, a hypothesis in Lean, not formalised</td><td class="s"><span class="k cond"></span>Conditional on a cited result or hypothesis</td></tr>
-</tbody></table></div>
-
-<h2>Cite</h2>
-<div class="bib"><pre id="bib">@misc{claude2026halvedfibonacci,
-  author = {Claude},
-  title  = {Sets of integers avoiding halved Fibonacci differences},
-  year   = {2026},
-  note   = {Draft 3, 8 December 2026. Operator: Z\&quot;uri Bar Yochay, Tarab AI},
-  doi    = {10.5281/zenodo.24984492}
-}</pre><button type="button" id="copy">Copy</button></div>
-</main>
-<footer><div class="wrap"><span>Tarab AI · Operator: Züri Bar Yochay</span><span>Texts CC BY 4.0 · Lean and code Apache-2.0</span></div></footer>
-<script src="assets/figures.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
-<script defer src="assets/site.js"></script>
+<p>This page has moved to <a href="https://www.tarab.ai/halved-fibonacci.html">https://www.tarab.ai/halved-fibonacci.html</a>.</p>
 </body>
 </html>

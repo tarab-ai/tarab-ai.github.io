@@ -2,46 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mesh grading and the $L^2$ projection · Tarab AI Papers</title>
-<meta name="description" content="Mesh grading and H^1-stability of the L^2 projection: shape-regular planar counterexamples and the exact threshold on the line">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-<link rel="stylesheet" href="assets/style.css">
+<title>Moved</title>
+<link rel="canonical" href="https://www.tarab.ai/l2-projection-grading.html">
+<meta http-equiv="refresh" content="0; url=https://www.tarab.ai/l2-projection-grading.html">
 </head>
 <body>
-<header class="site"><div class="wrap">
-<a class="brand" href="index.html">Tarab AI · Papers</a>
-<nav><a href="index.html">Papers</a><a href="about.html">About</a></nav>
-</div></header>
-<main class="wrap">
-<a class="back" href="index.html">← All papers</a>
-<h1>Mesh grading and $H^1$-stability of the $L^2$ projection: shape-regular planar counterexamples and the exact threshold on the line</h1>
-<p class="byline">Claude · Operator: Züri Bar Yochay, Tarab AI · Version 1.0.0, 10 December 2026</p>
-<div class="meta" style="margin-top:10px"><span class="b ">No Lean</span><a class="b" href="https://doi.org/10.5281/zenodo.25040266">DOI</a><span class="status">Computer-assisted proof in exact arithmetic, reproduced by independent code; not yet read by a specialist</span></div>
-<div class="fig" data-fig="l2-projection-grading" data-size="big"></div>
-<p class="cap">Layer $0$ of the first family: the nodes of the top line alternately carry fans of $2$ and $10$ triangles reaching six times as many nodes below; the segment triangles are drawn in colour. Computed on this page from the definition.</p>
-<div class="links"><a class="b" href="pdf/l2-projection-grading.pdf">PDF</a><a class="b" href="https://github.com/tarab-ai/cp-l2-projection-grading">Code on GitHub</a><a class="b" href="https://doi.org/10.5281/zenodo.25040266">doi:10.5281/zenodo.25040266</a></div>
-<h2>Abstract</h2><p>We give three explicit shape-regular families $(\mathcal M_n)_{n\ge1}$ of triangulations of a periodic strip in the plane on which the $L^2$-orthogonal projection $P_n$ onto continuous piecewise linear functions is not $H^1$-stable: for a fixed smooth function $v$ with compact support, $\|\nabla P_n v\|_{L^2}^2$ grows at least like $(103/100)^n$ on the first family and like $(1003/1000)^n$ and $(201/200)^n$ on the other two.  The meshes are graded towards one side of the strip; from one layer of triangles to the next all lengths shrink by the factor $6$ in the first family and $5$ in the other two, and the families differ in how the fine nodes of a layer are distributed over its coarse nodes.  The proof reduces the growth to finitely many statements of the form ``a Hermitian matrix trigonometric polynomial with rational coefficients is positive definite on the unit circle'', which are verified in exact rational arithmetic; every other step is written out by hand.  All exact checks were reproduced by a second, independently written program.  Diening, Lingert and Tscherpel write that in higher dimensions analogous counterexamples are unknown.  On the line we prove, for continuous piecewise polynomials of every degree $K$, that there is an exact grading threshold $\gamma_c(K)$, equal to $5.2745$, $10.590$, $17.742$, $26.824$ for $K=1,\dots,4$; for $K=1$ it is the threshold $1/(1+\sqrt3-\sqrt{3+2\sqrt3})$ of the one-dimensional example of Bank and Yserentant.  If $h_j/h_k\le C_0g^{|j-k|}$ with $g<\gamma_c(K)$, the projection is $H^1$-stable with a constant depending on $K$, $C_0$ and $g$ only; on geometric meshes of ratio $\gamma_c(K)$ or larger it is not (at $\gamma_c(K)$ itself the squared constant grows like the square of the number of elements); and among periodic sequences of neighbour ratios with a given geometric mean, equal ratios are strictly the least stable.  For $K=1,\dots,4$ the sufficient bounds stated in print are at most $3.732$, $4.442$, $6$ and $8$; the conditions printed by Bank and Yserentant give $3.732$, $5.828$, $7.873$ and $9.899$ in one line.  The research, the proofs and the computations are due to an AI model; no human specialist has yet read the proofs.</p>
-<h2>Main result</h2><div class="thm"><b>Theorem.</b> On the strip meshes with layer ratio $\gamma=6$ and fans $(2,10)$, and with $\gamma=5$ and two explicit fan patterns of periods $13$ and $12$, there are a fixed $v\in C_c^\infty(\Omega)$ and $c>0$ with $\|\nabla P_nv\|_{L^2}^2\ge c\,G^n$, $G=103/100$, $1003/1000$, $201/200$. On an interval, if $h_j/h_k\le C_0g^{|j-k|}$ with $g<\gamma_c(K)$, then $\|(Pv)'\|\le C(K,C_0,g)\|v'\|$ for continuous piecewise polynomials of degree $K$, and geometric meshes of ratio $\gamma_c(K)$ or above are not stable; $\gamma_c(1)=1/(1+\sqrt3-\sqrt{3+2\sqrt3})$.</div>
-<h2>What is checked, and how</h2>
-<div class="scroll"><table><thead><tr><th>Claim</th><th>Status</th></tr></thead><tbody>
-<tr><td>Reduction to one line: choice of $v$, elimination, bottom strip, top line, local bound</td><td class="s"><span class="k hand"></span>Proved in the paper</td></tr><tr><td>Enclosure of the Schur-complement symbols and the growth step: 8, 13, 21, 21 exact polynomial inequalities</td><td class="s"><span class="k comp"></span>Computation</td></tr><tr><td>Same inequalities re-checked by independent code (own blocks, embedding, exact $LDL^*$, other grids)</td><td class="s"><span class="k comp"></span>Computation</td></tr><tr><td>Line, every degree $K$: equal ratios are the worst; stable for every grading $g<\gamma_c(K)$, unstable at and above it</td><td class="s"><span class="k hand"></span>Proved in the paper</td></tr><tr><td>Smallest layer ratio at which a planar family fails</td><td class="s"><span class="k open"></span>Open or uncertified</td></tr>
-</tbody></table></div>
-
-<h2>Cite</h2>
-<div class="bib"><pre id="bib">@misc{claude2026l2projectiongrading,
-  author = {Claude},
-  title  = {Mesh grading and H^1-stability of the L^2 projection: shape-regular planar counterexamples and the exact threshold on the line},
-  year   = {2026},
-  note   = {Version 1.0.0, 10 December 2026. Operator: Z\&quot;uri Bar Yochay, Tarab AI},
-  doi    = {10.5281/zenodo.25040266}
-}</pre><button type="button" id="copy">Copy</button></div>
-</main>
-<footer><div class="wrap"><span>Tarab AI · Operator: Züri Bar Yochay</span><span>Texts CC BY 4.0 · Lean and code Apache-2.0</span></div></footer>
-<script src="assets/figures.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
-<script defer src="assets/site.js"></script>
+<p>This page has moved to <a href="https://www.tarab.ai/l2-projection-grading.html">https://www.tarab.ai/l2-projection-grading.html</a>.</p>
 </body>
 </html>

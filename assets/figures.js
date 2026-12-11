@@ -78,6 +78,32 @@ function figL(big){/* layer 0 of the fan mesh of Theorem 2: gamma=6, fans (2,10)
  for(let k=0;k<=N0;k++){const a=C(k);o+=`<circle class="d" cx="${a[0]}" cy="${a[1]}" r="${big?3:2}"/>`}
  if(big)o+=`<text x="${f(W/2)}" y="${top-8}" text-anchor="middle">line 0</text><text x="${f(W/2)}" y="${bot+20}" text-anchor="middle">line 1: six times as many nodes</text>`;
  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="One layer of the fan mesh: coarse nodes alternately carry fans of 2 and 10 triangles">${o}</svg>`}
-const FIG={'game-d':figD,'game-g':figG,'halved-fibonacci':figF,'conjecture-38':figC,'pow2-squarefree':figP,'even-tempered-threshold':figE,'protein-knots':figK,'l2-projection-grading':figL};
+
+/* four papers of 2026-12-11: figA (almagest-error-frames), figM (millikan-table-xx), figT (thomas-fermi-first-break), figS (eclipse-1919-plates) */
+function figA(big){const W=big?560:160,H=big?220:110,p=big?36:6,X=l=>f(p+(W-2*p)*l/360),Y=v=>f(H/2-v*(H/2-p)/0.5);
+ const h=(c,l)=>c[0]+c[1]*Math.cos(l*Math.PI/180)+c[2]*Math.sin(l*Math.PI/180);
+ const lon=[-0.131,0.245,0.067],lat=[0.004,0.172,-0.141];let a='',b='';
+ for(let l=0;l<=360;l+=3){a+=(l?'L':'M')+X(l)+' '+Y(h(lon,l));b+=(l?'L':'M')+X(l)+' '+Y(h(lat,l))}
+ let o=`<line class="f" x1="${p}" y1="${Y(0)}" x2="${W-p}" y2="${Y(0)}"/><path class="l" style="fill:none;stroke-width:2" d="${a}"/><path class="a" style="fill:none" d="${b}"/>`;
+ if(big){for(const l of [0,90,180,270,360])o+=`<text x="${X(l)}" y="${H-8}" text-anchor="middle">${l}°</text>`;o+=`<text x="${p}" y="${p-12}">longitude error (solid), latitude error (thin), degrees, against longitude</text>`}
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="First harmonics of the Almagest errors in longitude">${o}</svg>`}
+function figM(big){const D=[0.101, 0.002, 0.006, -0.004, 0.101, -0.001, 0.102, 0.003, -0.002, 0.008, 0.003, 0.007, 0.002, 0.004, 0.073, 0.015, -0.072, 0.003, -0.021, 0.007, 0.003, 0.001, 0.006, 0.002, 0.018, 0.006, 0.005, 0.001, 0.005, 0.005, 0.008, 0.005, 0.006, -0.002, 0.009, 0.007, 0.007, 0.012, 0.006, 0.01, 0.012, 0.006, 0.01, 0.016, 0.014, 0.008, 0.016, 0.014, 0.018, 0.022, 0.015, 0.018, 0.017, -0.078, 0.013, 0.021, 0.022, 0.021],W=big?560:160,H=big?200:110,p=big?30:6,X=i=>f(p+(W-2*p)*i/57),Y=v=>f(H/2-v*(H/2-p)/0.12);
+ const mark=new Set([0,4,6,14,16]);let o=`<line class="f" x1="${p}" y1="${Y(0)}" x2="${W-p}" y2="${Y(0)}"/>`;
+ D.forEach((v,i)=>{o+=`<line class="f" x1="${X(i)}" y1="${Y(0)}" x2="${X(i)}" y2="${Y(v)}"/>`+(mark.has(i)?`<circle class="d" cx="${X(i)}" cy="${Y(v)}" r="${big?3:2}"/>`:`<circle class="o" cx="${X(i)}" cy="${Y(v)}" r="${big?2:1.3}"/>`)});
+ if(big)o+=`<text x="${p}" y="${H-6}">printed e^(2/3) minus e1^(2/3) − 61.13·b/pa, drops 1 to 58; filled: rows 1, 5, 7, 15, 17</text>`;
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Departures of Millikan's last column from the subtraction rule">${o}</svg>`}
+function figT(big){const k0=1.658653,s=(Math.sqrt(73)-7)/2,T=0.063053,W=big?560:160,H=big?220:110,p=big?36:6,X=n=>f(p+(W-2*p)*(n-1)/29),Y=v=>f(H-p-v*(H-2*p)/0.04);
+ const pts=[[5,0.01517],[10,0.01003],[11,0.00945],[20,0.00643],[30,0.00491]];let a='',c='';
+ for(let n=1;n<=30;n+=0.25){const z=(n+0.25)/k0;a+=(n>1?'L':'M')+X(n)+' '+Y(T*Math.pow(z,-s)-0.0335/z);c+=(n>1?'L':'M')+X(n)+' '+Y(T*Math.pow(z,-s))}
+ let o=`<line class="f" x1="${p}" y1="${Y(0)}" x2="${W-p}" y2="${Y(0)}"/><path class="a" style="fill:none" d="${c}"/><path class="l" style="fill:none;stroke-width:2" d="${a}"/>`;
+ for(const [n,v] of pts)o+=`<circle class="d" cx="${X(n)}" cy="${Y(v)}" r="${big?3.2:2}"/>`;
+ if(big)o+=`<text x="${p}" y="${p-14}">κ(0)Z^(1/3) − (n + 1/4) for the ns thresholds (dots); T_s Z^(−σ/3) (thin), with −0.0335 Z^(−1/3) (solid)</text>`;
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Excess of the s thresholds over n plus one quarter">${o}</svg>`}
+function figS(big){const P=[1.943,1.442,1.541,1.666],L=[2.060,1.635,1.591,1.692],nm=['X-G1','X-H1','W-D1','W-I2'],W=big?560:160,H=big?220:110,p=big?40:8,X=i=>f(p+(W-2*p)*(i+0.5)/4),Y=v=>f(H-p-(v-1.3)*(H-2*p)/0.9);
+ let o=`<line class="a" x1="${p}" y1="${Y(1.75)}" x2="${W-p}" y2="${Y(1.75)}"/>`;
+ P.forEach((v,i)=>{o+=`<line class="l" x1="${X(i)}" y1="${Y(v)}" x2="${X(i)}" y2="${Y(L[i])}"/><circle class="o" cx="${X(i)}" cy="${Y(v)}" r="${big?3.5:2.2}"/><circle class="d" cx="${X(i)}" cy="${Y(L[i])}" r="${big?3.5:2.2}"/>`;if(big)o+=`<text x="${X(i)}" y="${H-10}" text-anchor="middle">${nm[i]}</text>`});
+ if(big)o+=`<text x="${p}" y="${Y(1.75)-6}">1.75″</text><text x="${p}" y="${p-16}">Principe limb values: printed orientations (open), least-squares orientations (filled)</text>`;
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Principe limb values with printed and least-squares orientations">${o}</svg>`}
+const FIG={'game-d':figD,'game-g':figG,'halved-fibonacci':figF,'conjecture-38':figC,'pow2-squarefree':figP,'even-tempered-threshold':figE,'protein-knots':figK,'l2-projection-grading':figL,'almagest-error-frames':figA,'millikan-table-xx':figM,'thomas-fermi-first-break':figT,'eclipse-1919-plates':figS};
 for(const el of document.querySelectorAll('[data-fig]')){const fn=FIG[el.dataset.fig];if(fn)el.innerHTML=fn(el.dataset.size==='big')}
 })();
