@@ -104,6 +104,15 @@ function figS(big){const P=[1.943,1.442,1.541,1.666],L=[2.060,1.635,1.591,1.692]
  P.forEach((v,i)=>{o+=`<line class="l" x1="${X(i)}" y1="${Y(v)}" x2="${X(i)}" y2="${Y(L[i])}"/><circle class="o" cx="${X(i)}" cy="${Y(v)}" r="${big?3.5:2.2}"/><circle class="d" cx="${X(i)}" cy="${Y(L[i])}" r="${big?3.5:2.2}"/>`;if(big)o+=`<text x="${X(i)}" y="${H-10}" text-anchor="middle">${nm[i]}</text>`});
  if(big)o+=`<text x="${p}" y="${Y(1.75)-6}">1.75″</text><text x="${p}" y="${p-16}">Principe limb values: printed orientations (open), least-squares orientations (filled)</text>`;
  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Principe limb values with printed and least-squares orientations">${o}</svg>`}
-const FIG={'game-d':figD,'game-g':figG,'halved-fibonacci':figF,'conjecture-38':figC,'pow2-squarefree':figP,'even-tempered-threshold':figE,'protein-knots':figK,'l2-projection-grading':figL,'almagest-error-frames':figA,'millikan-table-xx':figM,'thomas-fermi-first-break':figT,'eclipse-1919-plates':figS};
+function figR(big){/* most squares in N consecutive terms: 24n+1 (solid) and the better of 120n+1, 120n+49 (thin), both computed here from the square roots modulo q */
+ const M=big?210:96,W=big?560:160,H=big?220:110,p=big?36:6,top=big?24:16,X=n=>f(p+(W-2*p)*(n-1)/(M-1)),Y=v=>f(H-p-v*(H-2*p)/top);
+ const least=(q,as)=>{const L=[0,1];for(const a of as){const r=[];for(let x=1;x<6*q+200;x++)if(x*x%q===a)r.push(x);
+   for(let i=0;i<r.length&&r[i]<q;i++)for(let m=i+1;m<r.length;m++){const c=m-i+1,N=(r[m]*r[m]-r[i]*r[i])/q+1;if(N>M)break;if(!L[c]||N<L[c])L[c]=N}}return L};
+ const stairs=L=>{let d='',v=0,c=1;for(let N=1;N<=M;N++){while(L[c+1]&&L[c+1]<=N)c++;if(N===1)d='M'+X(1)+' '+Y(c);else d+='L'+X(N)+' '+Y(v)+'L'+X(N)+' '+Y(c);v=c}return d};
+ let o=`<line class="f" x1="${p}" y1="${Y(0)}" x2="${W-p}" y2="${Y(0)}"/><path class="a" style="fill:none" d="${stairs(least(120,[1,49]))}"/><path class="l" style="fill:none;stroke-width:${big?2:1.4}" d="${stairs(least(24,[1]))}"/>`;
+ if(big){for(const n of [50,100,150,200])o+=`<text x="${X(n)}" y="${H-p+16}" text-anchor="middle">${n}</text>`;
+  o+=`<text x="${p}" y="${p-14}">Squares among N consecutive terms: 24n + 1 (solid) and the best with difference 120 (thin)</text>`}
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Number of squares in N consecutive terms of 24n+1 and of the best progression with difference 120">${o}</svg>`}
+const FIG={'game-d':figD,'game-g':figG,'halved-fibonacci':figF,'conjecture-38':figC,'pow2-squarefree':figP,'even-tempered-threshold':figE,'protein-knots':figK,'l2-projection-grading':figL,'almagest-error-frames':figA,'millikan-table-xx':figM,'thomas-fermi-first-break':figT,'eclipse-1919-plates':figS,'rudin-strong-conjecture':figR};
 for(const el of document.querySelectorAll('[data-fig]')){const fn=FIG[el.dataset.fig];if(fn)el.innerHTML=fn(el.dataset.size==='big')}
 })();
