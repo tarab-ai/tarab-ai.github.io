@@ -113,6 +113,12 @@ function figR(big){/* most squares in N consecutive terms: 24n+1 (solid) and the
  if(big){for(const n of [50,100,150,200])o+=`<text x="${X(n)}" y="${H-p+16}" text-anchor="middle">${n}</text>`;
   o+=`<text x="${p}" y="${p-14}">Squares among N consecutive terms: 24n + 1 (solid) and the best with difference 120 (thin)</text>`}
  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Number of squares in N consecutive terms of 24n+1 and of the best progression with difference 120">${o}</svg>`}
-const FIG={'game-d':figD,'game-g':figG,'halved-fibonacci':figF,'conjecture-38':figC,'pow2-squarefree':figP,'even-tempered-threshold':figE,'protein-knots':figK,'l2-projection-grading':figL,'almagest-error-frames':figA,'millikan-table-xx':figM,'thomas-fermi-first-break':figT,'eclipse-1919-plates':figS,'rudin-strong-conjecture':figR};
+function figN(big){/* 59:29: residues k mod 59 on a circle, chord k -> 3k (conjugation by n sends y^k to y^(3k)); filled: squares mod 59 (y^k in 59A), open: non-squares (59B) */
+ const S=big?320:150,c=S/2,R=S/2-(big?22:8),P=k=>[f(c+R*Math.sin(2*Math.PI*k/59)),f(c-R*Math.cos(2*Math.PI*k/59))],sq=new Set();for(let x=1;x<59;x++)sq.add(x*x%59);
+ let o='';for(let k=1;k<59;k++){const [x1,y1]=P(k),[x2,y2]=P(3*k%59);o+=`<line class="${sq.has(k)?'l':'a'}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`}
+ for(let k=0;k<59;k++){const [x,y]=P(k);o+=k===0?`<circle class="o" cx="${x}" cy="${y}" r="${big?3.6:2.2}"/>`:sq.has(k)?`<circle class="d" cx="${x}" cy="${y}" r="${big?2.6:1.6}"/>`:`<circle class="o" cx="${x}" cy="${y}" r="${big?2.2:1.4}"/>`}
+ if(big)o+=`<text x="${c}" y="${f(c-R-8)}" text-anchor="middle">0</text>`;
+ return `<svg viewBox="0 0 ${S} ${S}" role="img" aria-label="The residues modulo 59 joined k to 3k, squares filled">${o}</svg>`}
+const FIG={'game-d':figD,'game-g':figG,'halved-fibonacci':figF,'conjecture-38':figC,'pow2-squarefree':figP,'even-tempered-threshold':figE,'protein-knots':figK,'l2-projection-grading':figL,'almagest-error-frames':figA,'millikan-table-xx':figM,'thomas-fermi-first-break':figT,'eclipse-1919-plates':figS,'rudin-strong-conjecture':figR,'monster-59-generation':figN};
 for(const el of document.querySelectorAll('[data-fig]')){const fn=FIG[el.dataset.fig];if(fn)el.innerHTML=fn(el.dataset.size==='big')}
 })();
