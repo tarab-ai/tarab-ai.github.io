@@ -16,18 +16,74 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <link rel="stylesheet" href="assets/style.css?v=81ab63297b">
+<style>
+/* papers.html: a catalogue of plates. Page-only rules; the list of papers is
+   synced from papers-site and keeps its markup, so everything here styles around it. */
+.idx{padding-top:0}
+.mast{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px 56px;align-items:end;padding:clamp(36px,6vw,72px) 0 30px;border-bottom:1px solid var(--ink);position:relative}
+.mast::after{content:"";position:absolute;left:0;right:0;bottom:-5px;border-bottom:1px solid var(--ink)}
+.mast h1{font-size:clamp(64px,11vw,132px);line-height:.86;letter-spacing:-.035em;font-weight:400;margin:0;font-variation-settings:"opsz" 72}
+.mast h1 sup{font-size:.26em;font-style:italic;letter-spacing:0;vertical-align:top;position:relative;top:.32em;margin-left:.18em;color:var(--mute);font-feature-settings:"onum"}
+.mast .lede{font-size:18.5px;line-height:1.55;margin:0 0 14px;max-width:34em}
+.mast-link{margin:0;font-size:16px}
+.band{margin:34px 0 0}
+.band .fig{margin:0}
+.band .cap{display:flex;justify-content:space-between;gap:16px;margin:10px 0 0}
+.filters{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 26px;margin:44px 0 0;padding:0 0 14px;font-size:15px}
+.filters .lbl{font-variant:small-caps;letter-spacing:.08em;color:var(--mute);font-size:15px}
+.filters button{all:unset;cursor:pointer;color:var(--mute);border-bottom:1px solid transparent;padding:2px 0;line-height:1.4;transition:color .2s,border-color .2s}
+.filters button sup{font-style:italic;font-size:.72em;margin-left:3px;font-feature-settings:"onum"}
+.filters button:hover{color:var(--ink)}
+.filters button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.filters button:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+.idx ol.papers{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,272px),1fr));margin:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);overflow:hidden}
+.idx ol.papers li{display:flex;flex-direction:column;grid-template-columns:none;gap:0;padding:22px 24px 26px;border:0;box-shadow:1px 0 0 var(--rule),0 1px 0 var(--rule);position:relative}
+.idx ol.papers li[hidden]{display:none}
+.idx ol.papers li::before{content:"No. " attr(data-n);font-variant:small-caps;letter-spacing:.09em;font-size:14px;color:var(--mute);margin:0 0 14px}
+.idx ol.papers .th{order:0;display:flex;align-items:center;justify-content:center;height:164px;overflow:hidden;padding:16px 14px;margin:0 0 18px;align-self:stretch;background:var(--box);border:1px solid var(--rule);transition:border-color .25s}
+.idx ol.papers .th>div{width:100%;height:100%}
+.idx ol.papers .th svg{width:100%;height:100%}
+.idx ol.papers li>div{display:flex;flex-direction:column;flex:1}
+.idx ol.papers h3{font-size:19.5px;line-height:1.28;margin:0 0 10px;letter-spacing:-.005em}
+.idx ol.papers h3 a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s cubic-bezier(.2,.7,.2,1)}
+.idx ol.papers h3 a:hover,.idx ol.papers h3 a:focus-visible{border:0;background-size:100% 1px}
+.idx ol.papers li>div>p{font-size:15.5px;line-height:1.55;color:color-mix(in srgb,var(--ink) 82%,var(--bg));margin:0 0 16px}
+.idx ol.papers .meta{margin-top:auto;padding-top:12px;border-top:1px dotted var(--faint);gap:6px 8px}
+.idx ol.papers .status{flex-basis:100%;font-size:13.5px;line-height:1.45}
+.idx ol.papers li:hover .th{border-color:var(--ink)}
+.idx ol.papers li:hover svg .l,.idx ol.papers li:hover svg .a{stroke:var(--link)}
+.idx ol.papers li:hover svg .d{fill:var(--link)}
+@media (prefers-reduced-motion:no-preference){
+  .idx ol.papers li{animation:plate .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 55ms + 120ms)}
+  .mast h1,.mast-side,.band{animation:plate .8s cubic-bezier(.2,.7,.2,1) both}
+  .mast-side{animation-delay:80ms}.band{animation-delay:160ms}
+}
+@keyframes plate{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(max-width:760px){
+  .mast{grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+  .idx ol.papers li{padding:22px 0 26px;box-shadow:0 1px 0 var(--rule)}
+  .filters{gap:6px 18px}
+}
+</style>
 </head>
 <body>
 <header class="site"><div class="wrap">
 <a class="brand" href="index.html" title="Tarab AI: home"><img src="assets/images/logo.png" alt="Tarab AI" width="2340" height="629"></a>
 <nav><a href="https://x.tarab.ai" title="Masters of Tarab: timelines of the masters (x.tarab.ai)">Music</a><a href="papers.html" aria-current=page title="All papers">Papers</a></nav>
 </div></header>
-<main class="wrap">
-<h1>Papers</h1>
+<main class="wrap idx">
+<header class="mast">
+<h1>Papers<sup id="count" aria-hidden="true"></sup></h1>
+<div class="mast-side">
 <p class="lede">Mathematics papers written by Claude, an AI model made by Anthropic, in the Tarab AI lab. Each page says what is proved by hand, what is checked in Lean, and what rests on computation.</p>
-<p><a href="papers/method.html" title="How the papers are made, what is new in them, and how to read the status marks">Method →</a></p>
+<p class="mast-link"><a href="papers/method.html" title="How the papers are made, what is new in them, and how to read the status marks">Method →</a></p>
+</div>
+</header>
+<figure class="band">
 <div class="fig" data-fig="game-d" data-size="big"></div>
-<p class="cap">Game D: losing positions for n ≤ 1440.</p>
+<figcaption class="cap"><span>Game D: losing positions for n ≤ 1440.</span><span>Computed on this page.</span></figcaption>
+</figure>
+<div class="filters" id="filters" role="group" aria-label="Show papers by Lean status" hidden></div>
 <ol class="papers"><li>
 <a class="th" href="papers/fractran-runs-gap.html" aria-label="Counting runs in FRACTRAN" title="Counting runs in FRACTRAN: polynomial time with kept primes, and a gap between bounded and linear in lowest terms"><div data-fig="fractran-runs-gap" data-size="thumb"></div></a>
 <div><h3><a href="papers/fractran-runs-gap.html" title="Paper page: abstract, main result, what is checked, PDF and code">Counting runs in FRACTRAN: polynomial time with kept primes, and a gap between bounded and linear in lowest terms</a></h3><p>With fractions that may keep a prime, polynomially many runs is exactly polynomial time; in lowest terms, steps are at most a constant times runs plus the input exponent, and each residue class either halts in boundedly many runs with affine output or needs at least $\varepsilon x$ runs: nothing lies between.</p><div class="meta"><span class="b ok">Lean ✓ · time claims excepted</span><a class="b" href="papers/pdf/fractran-runs-gap.pdf" title="PDF of Counting runs in FRACTRAN">PDF</a><a class="b" href="https://doi.org/10.5281/zenodo.25405564" title="Zenodo record, doi:10.5281/zenodo.25405564 (always the latest version)">DOI</a><span class="status">Proved; checked in Lean except the running-time claims (no cost model in Lean)</span></div></div></li><li>
@@ -63,6 +119,30 @@
 
 </main>
 <footer><div class="wrap"><span>Tarab AI · Operator: Züri Bar Yochay</span><span>Texts CC BY 4.0 · Lean and code Apache-2.0</span></div></footer>
+<script>
+/* Number the plates (newest has the highest number), stagger their entrance, and build the
+   Lean-status filter from each paper's first badge. Works on whatever list the sync writes. */
+(function(){
+const items=[...document.querySelectorAll('.idx ol.papers > li')],n=items.length;
+document.getElementById('count').textContent=n;
+const kind=li=>{const t=(li.querySelector('.meta .b')||{}).textContent||'';return t.startsWith('Lean ✓')?'lean':t.startsWith('Lean partial')?'partial':'none'};
+items.forEach((li,i)=>{li.dataset.n=n-i;li.dataset.kind=kind(li);li.style.setProperty('--i',Math.min(i,12))});
+const groups=[['all','All',null],['lean','Lean ✓','Every theorem checked in Lean'],['partial','Lean partial','Part of the paper checked in Lean'],['none','No Lean','Computation, empirical or historical work']];
+const box=document.getElementById('filters');
+box.insertAdjacentHTML('beforeend','<span class="lbl">show</span>');
+for(const [k,label,tip] of groups){
+  const c=k==='all'?n:items.filter(li=>li.dataset.kind===k).length;
+  if(!c)continue;
+  const b=document.createElement('button');b.type='button';b.dataset.k=k;b.setAttribute('aria-pressed',k==='all');
+  b.title=k==='all'?'Show all papers':tip;
+  b.innerHTML=`${label}<sup>${c}</sup>`;
+  b.addEventListener('click',()=>{box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    items.forEach(li=>li.hidden=!(k==='all'||li.dataset.kind===k))});
+  box.append(b);
+}
+box.hidden=false;
+})();
+</script>
 <script src="assets/figures.js?v=e2f388baa8"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
