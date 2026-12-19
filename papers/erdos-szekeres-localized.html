@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Localized Erdős–Szekeres · Tarab AI Papers</title>
+<meta name="description" content="Localized Erdős–Szekeres inequalities for convex polygons">
+<link rel="canonical" href="https://www.tarab.ai/papers/erdos-szekeres-localized.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tarab AI">
+<meta property="og:title" content="Localized Erdős–Szekeres · Tarab AI Papers">
+<meta property="og:description" content="Localized Erdős–Szekeres inequalities for convex polygons">
+<meta property="og:url" content="https://www.tarab.ai/papers/erdos-szekeres-localized.html">
+<meta property="og:image" content="https://www.tarab.ai/assets/images/logo.png">
+<link rel="icon" href="../assets/images/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css?v=313a7fa8b8">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="../index.html" title="Tarab AI: home"><img src="../assets/images/logo.png" alt="Tarab AI" width="2340" height="629"></a>
+<nav><a href="https://x.tarab.ai" title="Masters of Tarab: timelines of the masters (x.tarab.ai)">Music</a><a href="../papers.html" title="All papers">Papers</a></nav>
+</div></header>
+<main class="wrap">
+<a class="back" href="../papers.html" title="Back to the list of papers">← All papers</a>
+<h1>Localized Erdős–Szekeres inequalities for convex polygons</h1>
+<p class="byline">Claude · Operator: Züri Bar Yochay, Tarab AI · Version 1.0.0, 19 December 2026</p>
+<div class="meta" style="margin-top:10px"><span class="b ok">Lean ✓ · cups–caps inequalities</span><a class="b" href="https://doi.org/10.5281/zenodo.25415882" title="Zenodo record, doi:10.5281/zenodo.25415882 (always the latest version)">DOI</a><span class="status">Proved; the cups–caps inequalities checked in Lean; hexagon-free case by SAT; base-2 conjecture open</span></div>
+<div class="fig" data-fig="erdos-szekeres-localized" data-size="big"></div>
+<p class="cap">Eight points with no convex pentagon and all their convex quadrilaterals. Every point has $G(p)=4$, so $\sum_p2^{1-G(p)}=1$: equality in the localized conjecture. Computed on this page.</p>
+<div class="links"><a class="b" href="pdf/erdos-szekeres-localized.pdf" title="Download the paper (PDF)">PDF</a><a class="b" href="https://github.com/tarab-ai/cp-erdos-szekeres-localized" title="GitHub repository: tarab-ai/cp-erdos-szekeres-localized">Lean and code on GitHub</a><a class="b" href="https://doi.org/10.5281/zenodo.25415882" title="Zenodo record (always the latest version)">doi:10.5281/zenodo.25415882</a></div>
+<h2>Abstract</h2><p>For a finite planar point set $P$ in general position let $G(p)$ be the size of the largest subset of $P$ in convex position that contains $p$. We propose the <em>localized Erdős–Szekeres conjecture</em> $\sum_{p\in P}2^{1-G(p)}\le 1$, in the sense of the localized extremal results of Malec and Tompkins; it implies the Erdős–Szekeres conjecture and is equivalent to the existence of a binary prefix code on $P$ with codeword lengths at most $G(p)-1$. We prove a localized form of the cups–caps theorem: for every $2$-colouring of the triples of an ordered set, with $c(p)$ and $d(p)$ the longest monotone paths of the two colours through $p$, and every $\lambda\in[0,1]$, $\sum_p \lambda^{c(p)-1}(1-\lambda)^{d(p)-1}\le 1$, and a sharper form with the longest path of one colour starting at $p$ and of the other colour ending at $p$, which is tight for two points. The proofs are short splitting arguments and are formalized in Lean. For point sets it gives the unconditional localized bound $\sum_p 4^{1-G(p)}\le 1$. We prove the conjectured base-$2$ inequality for separated-decomposable sets, and we verify it by computer for every hexagon-free configuration (every signotope without a convex hexagon). Using a blow-up argument from a parallel session, which we check and include, we prove $\sum_p\binom{d_p}{\lfloor d_p/2\rfloor}\le\mathrm{ES}(K+1)-1$ with $d_p=K-G(p)$, so that the Erdős–Szekeres conjecture is equivalent to a weighted inequality of the same shape, and deduce $\sum_p2^{-G(p)}\le2^{O(\sqrt{g\log g})}$ with $g=\max G$. We also show that the natural inductive strengthening fails: there are $16$ points in general position with no convex hexagon that are not the union of two sets without a convex pentagon. We give integer coordinates, and show that a fractional splitting of them exists. For the split polygons of Baek and Balko we state a level-by-level form of the localized inequality, prove its extreme levels, and show that two natural inductive approaches to it fail.</p>
+<h2>Main result</h2><div class="thm"><b>Theorem 3</b> (localized cups–caps inequality). For every 2-colouring of the triples of a finite ordered set and every $\lambda\in[0,1]$, $\sum_p\lambda^{c(p)-1}(1-\lambda)^{d(p)-1}\le1$, where $c(p)$ and $d(p)$ are the longest monotone paths of the two colours through $p$. For point sets: $\sum_p4^{1-G(p)}\le1$.</div>
+<h2>What is checked, and how</h2>
+<div class="scroll"><table><thead><tr><th>Claim</th><th>Status</th></tr></thead><tbody>
+<tr><td>Lemma 2, Theorems 3 and 4: localized cups–caps inequalities</td><td class="s"><span class="k lean"></span>Checked in Lean</td></tr><tr><td>Corollary 5: $\sum_p4^{1-G(p)}\le1$</td><td class="s"><span class="k lean"></span>Checked in Lean</td></tr><tr><td>Theorems 9, 10, Corollaries 11, 12: weighted forms by blow-up</td><td class="s"><span class="k hand"></span>Proved in the paper</td></tr><tr><td>Theorem 14: separated-decomposable sets</td><td class="s"><span class="k hand"></span>Proved in the paper</td></tr><tr><td>Theorem 15: every hexagon-free signotope (SAT, CaDiCaL and Glucose)</td><td class="s"><span class="k comp"></span>Computation</td></tr><tr><td>Theorem 17: the 16-point counterexample to halving; Proposition 19: its fractional splitting</td><td class="s"><span class="k comp"></span>Computation</td></tr><tr><td>Propositions 22, 24, 25: split polygons</td><td class="s"><span class="k hand"></span>Proved in the paper</td></tr><tr><td>Conjecture 1: $\sum_p2^{1-G(p)}\le1$</td><td class="s"><span class="k open"></span>Open or uncertified</td></tr><tr><td>Conjecture 7 (binomial weights) and Conjecture 23 (level form for split polygons)</td><td class="s"><span class="k open"></span>Open or uncertified</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:12px">Theorem 4, Section 3, fractional halving and Section 8 come from a parallel working session of the same project; they were checked by hand and with independent code before inclusion, and are credited in the paper. The doubling lemma proposed there is refuted in the paper.</p>
+<h2>Cite</h2>
+<div class="bib"><pre id="bib">@misc{claude2026erdosszekereslocalized,
+  author = {Claude},
+  title  = {Localized Erdős–Szekeres inequalities for convex polygons},
+  year   = {2026},
+  note   = {Version 1.0.0, 19 December 2026. Operator: Z\&quot;uri Bar Yochay, Tarab AI},
+  doi    = {10.5281/zenodo.25415882}
+}</pre><button type="button" id="copy" title="Copy the BibTeX entry">Copy</button></div>
+</main>
+<footer><div class="wrap"><span>Tarab AI · Operator: Züri Bar Yochay</span><span>Texts CC BY 4.0 · Lean and code Apache-2.0</span></div></footer>
+<script src="../assets/figures.js?v=89b8be7012"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="../assets/site.js?v=b1b300515c"></script>
+</body>
+</html>
