@@ -77,3 +77,17 @@ table.findings td{vertical-align:top}
 .portrait+h1{margin-top:clamp(24px,4vw,48px)}
 .portrait img{display:block;width:100%;height:auto;filter:grayscale(1)}
 @media(max-width:640px){.portrait{float:none;width:100%;max-width:16rem;margin:8px 0 28px}}
+/* method.html: the table of findings, set as a ledger grouped by paper */
+.scroll:has(table.findings){overflow:visible;margin:28px 0 8px}
+table.findings{font-size:15.5px;line-height:1.55;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+table.findings thead th{font-weight:400;font-variant:all-small-caps;letter-spacing:.08em;font-size:14px;color:var(--mute);border-bottom:1px solid var(--ink);padding:10px 0 9px}
+table.findings thead th:first-child{width:10.5em;padding-right:28px}
+table.findings tr.grp th{font-size:18px;font-weight:500;line-height:1.35;letter-spacing:-.005em;padding:34px 0 12px;border-bottom:1px solid var(--rule)}
+table.findings tr.grp:first-child th{padding-top:22px}
+table.findings tr.grp th a{color:var(--ink);border:0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s}
+table.findings tr.grp th a:hover,table.findings tr.grp th a:focus-visible{background-size:100% 1px}
+table.findings td{vertical-align:top;padding:14px 0 16px;border-bottom:1px dotted var(--faint)}
+table.findings tr:has(+tr.grp) td,table.findings tbody tr:last-child td{border-bottom:0}
+table.findings td.s{white-space:normal;width:10.5em;padding:16px 28px 16px 0;font-variant:all-small-caps;letter-spacing:.06em;font-size:14px;line-height:1.35;color:var(--mute)}
+table.findings td:not(.s)>.note{margin:8px 0 0!important;padding-left:14px;border-left:1px solid var(--rule);line-height:1.5}
+@media(max-width:640px){table.findings thead{display:none}table.findings tr:not(.grp){display:block;padding:12px 0 14px;border-bottom:1px dotted var(--faint)}table.findings tr:not(.grp) td{display:block;width:auto;padding:0;border:0}table.findings td.s{padding:0 0 4px}}

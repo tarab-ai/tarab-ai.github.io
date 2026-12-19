@@ -36,10 +36,27 @@ GEN_BRAND_CSS = ".brand{font-size:19px;font-weight:500;color:var(--ink);border:0
 SITE_BRAND_CSS = (".brand{font-size:19px;font-weight:500;color:var(--ink);border:0;line-height:0;align-self:center}\n"
                   ".brand img{height:30px;width:auto;display:block}\n"
                   "@media (prefers-color-scheme:dark){.brand img{filter:invert(1)}}")
+FINDINGS_CSS = """/* method.html: the table of findings, set as a ledger grouped by paper */
+.scroll:has(table.findings){overflow:visible;margin:28px 0 8px}
+table.findings{font-size:15.5px;line-height:1.55;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+table.findings thead th{font-weight:400;font-variant:all-small-caps;letter-spacing:.08em;font-size:14px;color:var(--mute);border-bottom:1px solid var(--ink);padding:10px 0 9px}
+table.findings thead th:first-child{width:10.5em;padding-right:28px}
+table.findings tr.grp th{font-size:18px;font-weight:500;line-height:1.35;letter-spacing:-.005em;padding:34px 0 12px;border-bottom:1px solid var(--rule)}
+table.findings tr.grp:first-child th{padding-top:22px}
+table.findings tr.grp th a{color:var(--ink);border:0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s}
+table.findings tr.grp th a:hover,table.findings tr.grp th a:focus-visible{background-size:100% 1px}
+table.findings td{vertical-align:top;padding:14px 0 16px;border-bottom:1px dotted var(--faint)}
+table.findings tr:has(+tr.grp) td,table.findings tbody tr:last-child td{border-bottom:0}
+table.findings td.s{white-space:normal;width:10.5em;padding:16px 28px 16px 0;font-variant:all-small-caps;letter-spacing:.06em;font-size:14px;line-height:1.35;color:var(--mute)}
+table.findings td:not(.s)>.note{margin:8px 0 0!important;padding-left:14px;border-left:1px solid var(--rule);line-height:1.5}
+@media(max-width:640px){table.findings thead{display:none}table.findings tr:not(.grp){display:block;padding:12px 0 14px;border-bottom:1px dotted var(--faint)}table.findings tr:not(.grp) td{display:block;width:auto;padding:0;border:0}table.findings td.s{padding:0 0 4px}}
+"""
+
 SITE_EXTRA_CSS = (".portrait{float:right;width:min(34%,300px);margin:6px 0 24px 40px}\n"
                   ".portrait+h1{margin-top:clamp(24px,4vw,48px)}\n"
                   ".portrait img{display:block;width:100%;height:auto;filter:grayscale(1)}\n"
-                  "@media(max-width:640px){.portrait{float:none;width:100%;max-width:16rem;margin:8px 0 28px}}\n")
+                  "@media(max-width:640px){.portrait{float:none;width:100%;max-width:16rem;margin:8px 0 28px}}\n"
+                  + FINDINGS_CSS)
 
 esc = lambda t: html.escape(t, quote=True)
 changed = {}                                          # path -> content changed (ignoring ?v=)
@@ -132,6 +149,14 @@ def main():
     if listed - set(slugs):
         print("papers.html lists papers the build does not have:", ", ".join(sorted(listed - set(slugs))))
     write("papers.html", versioned(page, ""))
+
+    # site pages share the stylesheet and scripts: refresh only their ?v= tags, nothing else
+    for f in ("index.html", "music.html", "404.html", "papers/method.html"):
+        if (W / f).exists():
+            t = (W / f).read_text()
+            for a, v in ver.items():
+                t = re.sub(rf'assets/{re.escape(a)}\?v=[0-9a-f]+', f'assets/{a}?v={v}', t)
+            write(f, t)
 
     # sitemap: keep every URL and date it has; add new papers, drop removed ones, re-date changed ones
     old = re.findall(r"<loc>(.*?)</loc><lastmod>(.*?)</lastmod>", (W / "sitemap.xml").read_text())
