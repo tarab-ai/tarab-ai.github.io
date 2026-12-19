@@ -117,6 +117,9 @@ def main():
         s = re.sub(r"<title>(.*?)</title>", lambda m: f"<title>{plain_title(m.group(1))}</title>", s, count=1)
         s, n = re.subn(r'<a class="back" href="index.html"', '<a class="back" href="../papers.html"', s); assert n == 1, slug
         s = re.sub(r'(href|src)="(assets/[^"]*)"', r'\1="../\2"', s)
+        # the DOI is in the links under the figure; drop its duplicate badge from the status line at the top
+        s, n = re.subn(r'(<div class="meta" style="margin-top:10px">.*?)<a class="b" href="https://doi\.org/[^"]*"[^>]*>DOI</a>', r'\1', s, count=1)
+        assert n == 1 or "doi.org" not in s.split('<div class="links">')[0], f"{slug}: DOI badge not found at the top"
         assert not re.search(r'href="(index|about)\.html"', s), f"{slug}: unexpected link to a generator page"
         s = escape_math_lt(head_tags(s, f"{BASE}papers/{slug}.html"))
         no_tip = [a for a in re.findall(r"<a\b[^>]*>", s) if "title=" not in a]
