@@ -13,7 +13,8 @@ first argument) and writes it into this repo's layout:
   sitemap.xml           rebuilt; lastmod moves only for URLs whose content changed
 
 about.html, music.html and 404.html are hand-written and are left alone except for the
-asset version strings. Nothing is committed or pushed. Run from anywhere:
+asset version strings. Nothing is committed or pushed; papers-site/deploy.sh calls this
+script, then checks DOIs, commits and pushes. Run from anywhere:
 
   python3 tools/sync-papers.py [path/to/papers-site/site]
 """
