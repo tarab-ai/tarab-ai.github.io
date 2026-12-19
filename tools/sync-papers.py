@@ -29,7 +29,7 @@ SITE_PAPERS_PAGES = {"method.html"}                   # site pages under papers/
 LOGO = '<img src="../assets/images/logo.png" alt="Tarab AI" width="2340" height="629">'
 GEN_HEADER = re.compile(r'<a class="brand" href="index.html">Tarab AI · Papers</a>\n<nav>.*?</nav>')
 HEADER = (f'<a class="brand" href="../index.html">{LOGO}</a>\n'
-          '<nav><a href="https://x.tarab.ai">Music</a><a href="../index.html">About</a></nav>')
+          '<nav><a href="https://x.tarab.ai">Music</a><a href="../papers.html">Papers</a></nav>')
 
 GEN_BRAND_CSS = ".brand{font-size:19px;font-weight:500;color:var(--ink);border:0}"
 SITE_BRAND_CSS = (".brand{font-size:19px;font-weight:500;color:var(--ink);border:0;line-height:0;align-self:center}\n"
