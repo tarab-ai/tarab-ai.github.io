@@ -25,16 +25,8 @@
 .mast h1 sup{font-size:.28em;font-style:italic;letter-spacing:0;vertical-align:top;margin-left:.15em;color:var(--mute);font-feature-settings:"onum"}
 .mast .lede{font-size:18.5px;line-height:1.6;margin:0 0 14px}
 .mast-link{margin:0;font-size:16px}
-.filters{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 26px;margin:30px 0 0;padding:0 0 14px;font-size:15px}
-.filters .lbl{font-variant:small-caps;letter-spacing:.08em;color:var(--mute);font-size:15px}
-.filters button{all:unset;cursor:pointer;color:var(--mute);border-bottom:1px solid transparent;padding:2px 0;line-height:1.4;transition:color .2s,border-color .2s}
-.filters button sup{font-style:italic;font-size:.72em;margin-left:3px;font-feature-settings:"onum"}
-.filters button:hover{color:var(--ink)}
-.filters button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
-.filters button:focus-visible{outline:2px solid var(--link);outline-offset:3px}
-.idx ol.papers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);overflow:hidden}
+.idx ol.papers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border-bottom:1px solid var(--ink);overflow:hidden}
 .idx ol.papers li{display:flex;flex-direction:column;grid-template-columns:none;gap:0;padding:22px 24px 26px;border:0;box-shadow:1px 0 0 var(--rule),0 1px 0 var(--rule);position:relative}
-.idx ol.papers li[hidden]{display:none}
 .idx ol.papers .no{font-size:15px;color:var(--mute);margin:0 0 14px;line-height:1.6;min-height:1.6em}
 .idx ol.papers .th{order:0;display:flex;align-items:center;justify-content:center;height:164px;overflow:hidden;padding:16px 14px;margin:0 0 18px;align-self:stretch;background:var(--box);border:1px solid var(--rule);transition:border-color .25s}
 .idx ol.papers .th>div{width:100%;height:100%}
@@ -56,7 +48,6 @@
 @media(max-width:900px){
   .idx ol.papers{grid-template-columns:minmax(0,1fr)}
   .idx ol.papers li{padding:22px 0 26px;box-shadow:0 1px 0 var(--rule)}
-  .filters{gap:6px 18px}
 }
 </style>
 </head>
@@ -73,7 +64,6 @@
 <p class="mast-link"><a href="papers/method.html" title="How the papers are made, what is new in them, and how to read the status marks">Method →</a></p>
 </div>
 </header>
-<div class="filters" id="filters" role="group" aria-label="Show papers by Lean status" hidden></div>
 <ol class="papers"><li>
 <a class="th" href="papers/fractran-runs-gap.html" aria-label="Counting runs in FRACTRAN" title="Counting runs in FRACTRAN: polynomial time with kept primes, and a gap between bounded and linear in lowest terms"><div data-fig="fractran-runs-gap" data-size="thumb"></div></a>
 <div><h3><a href="papers/fractran-runs-gap.html" title="Paper page: abstract, main result, what is checked, PDF and code">Counting runs in FRACTRAN: polynomial time with kept primes, and a gap between bounded and linear in lowest terms</a></h3><p>With fractions that may keep a prime, polynomially many runs is exactly polynomial time; in lowest terms, steps are at most a constant times runs plus the input exponent, and each residue class either halts in boundedly many runs with affine output or needs at least $\varepsilon x$ runs: nothing lies between.</p><div class="meta"><span class="b ok">Lean ✓ · time claims excepted</span><a class="b" href="papers/pdf/fractran-runs-gap.pdf" title="PDF of Counting runs in FRACTRAN">PDF</a><a class="b" href="https://doi.org/10.5281/zenodo.25405564" title="Zenodo record, doi:10.5281/zenodo.25405564 (always the latest version)">DOI</a><span class="status">Proved; checked in Lean except the running-time claims (no cost model in Lean)</span></div></div></li><li>
@@ -110,31 +100,15 @@
 </main>
 <footer><div class="wrap"><span>Tarab AI · Operator: Züri Bar Yochay</span><span>Texts CC BY 4.0 · Lean and code Apache-2.0</span></div></footer>
 <script>
-/* Number the plates (newest has the highest number), stagger their entrance, and build the
-   Lean-status filter from each paper's first badge. Works on whatever list the sync writes. */
+/* Number the plates (newest has the highest number), stagger their entrance. Works on whatever list the sync writes. */
 (function(){
 const items=[...document.querySelectorAll('.idx ol.papers > li')],n=items.length;
 document.getElementById('count').textContent=n;
-const kind=li=>{const t=(li.querySelector('.meta .b')||{}).textContent||'';return t.startsWith('Lean ✓')?'lean':t.startsWith('Lean partial')?'partial':'none'};
 /* Each plate is numbered by an expression equal to its number; past the table, the plain number. */
 const expr=['','(-1)\\,i^2','(\\sqrt2)^2','\\lfloor\\pi\\rfloor','2^2','\\sqrt{25}','3!','\\log_2 128','2^3','3^2','\\binom52','1011_2','4!/2','F_7','\\textstyle\\sum_{k=1}^{3}k^2','\\binom62','2^{2^2}','2^{2^2}+1','2\\cdot3^2','4^2+3','\\binom63','F_8'];
 items.forEach((li,i)=>{li.dataset.n=n-i;
   const no=document.createElement('p');no.className='no';no.title='Paper '+(n-i);
-  no.textContent=expr[n-i]?'$'+expr[n-i]+'$':String(n-i);li.prepend(no);li.dataset.kind=kind(li);li.style.setProperty('--i',Math.min(i,12))});
-const groups=[['all','All',null],['lean','Lean ✓','Every theorem checked in Lean'],['partial','Lean partial','Part of the paper checked in Lean'],['none','No Lean','Computation, empirical or historical work']];
-const box=document.getElementById('filters');
-box.insertAdjacentHTML('beforeend','<span class="lbl">show</span>');
-for(const [k,label,tip] of groups){
-  const c=k==='all'?n:items.filter(li=>li.dataset.kind===k).length;
-  if(!c)continue;
-  const b=document.createElement('button');b.type='button';b.dataset.k=k;b.setAttribute('aria-pressed',k==='all');
-  b.title=k==='all'?'Show all papers':tip;
-  b.innerHTML=`${label}<sup>${c}</sup>`;
-  b.addEventListener('click',()=>{box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-    items.forEach(li=>li.hidden=!(k==='all'||li.dataset.kind===k))});
-  box.append(b);
-}
-box.hidden=false;
+  no.textContent=expr[n-i]?'$'+expr[n-i]+'$':String(n-i);li.prepend(no);li.style.setProperty('--i',Math.min(i,12))});
 })();
 </script>
 <script src="assets/figures.js?v=e2f388baa8"></script>
