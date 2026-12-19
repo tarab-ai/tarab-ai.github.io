@@ -20,16 +20,17 @@
 /* papers.html: one paper per row. Page-only rules; the list of papers is
    synced from papers-site and keeps its markup, so everything here styles around it. */
 .idx{padding-top:0}
+.wrap{max-width:calc(1280px + 2 * max(20px,4vw))}
 .mast{padding:clamp(32px,5vw,56px) 0 30px}
 .mast h1{font-size:clamp(44px,6vw,64px);line-height:1;letter-spacing:-.02em;font-weight:400;margin:0 0 10px}
 .mast h1 sup{font-size:.28em;font-style:italic;letter-spacing:0;vertical-align:top;margin-left:.15em;color:var(--mute);font-feature-settings:"onum"}
-.mast .lede{font-size:18.5px;line-height:1.6;margin:0 0 14px}
+.mast .lede{font-size:18.5px;line-height:1.6;margin:0 0 14px;max-width:46em}
 .mast-link{margin:0;font-size:16px}
 .idx ol.papers{display:block;margin:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
-.idx ol.papers li{display:grid;grid-template-columns:88px 220px minmax(0,1fr);gap:0 32px;align-items:start;padding:30px 0 32px;border:0;border-bottom:1px solid var(--rule)}
+.idx ol.papers li{display:grid;grid-template-columns:96px 280px minmax(0,1fr);gap:0 40px;align-items:start;padding:30px 0 32px;border:0;border-bottom:1px solid var(--rule)}
 .idx ol.papers li:last-child{border-bottom:0}
 .idx ol.papers .no{font-size:15px;color:var(--mute);margin:0;line-height:1.6;padding-top:2px}
-.idx ol.papers .th{display:flex;align-items:center;justify-content:center;height:150px;overflow:hidden;padding:14px 12px;margin:0;align-self:start;background:var(--box);border:1px solid var(--rule);transition:border-color .25s}
+.idx ol.papers .th{display:flex;align-items:center;justify-content:center;height:180px;overflow:hidden;padding:16px 14px;margin:0;align-self:start;background:var(--box);border:1px solid var(--rule);transition:border-color .25s}
 .idx ol.papers .th>div{width:100%;height:100%}
 .idx ol.papers .th svg{width:100%;height:100%}
 .idx ol.papers h3{font-size:21px;line-height:1.28;margin:0 0 10px;letter-spacing:-.005em}
