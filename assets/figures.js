@@ -119,6 +119,15 @@ function figN(big){/* 59:29: residues k mod 59 on a circle, chord k -> 3k (conju
  for(let k=0;k<59;k++){const [x,y]=P(k);o+=k===0?`<circle class="o" cx="${x}" cy="${y}" r="${big?3.6:2.2}"/>`:sq.has(k)?`<circle class="d" cx="${x}" cy="${y}" r="${big?2.6:1.6}"/>`:`<circle class="o" cx="${x}" cy="${y}" r="${big?2.2:1.4}"/>`}
  if(big)o+=`<text x="${c}" y="${f(c-R-8)}" text-anchor="middle">0</text>`;
  return `<svg viewBox="0 0 ${S} ${S}" role="img" aria-label="The residues modulo 59 joined k to 3k, squares filled">${o}</svg>`}
-const FIG={'game-d':figD,'game-g':figG,'halved-fibonacci':figF,'conjecture-38':figC,'pow2-squarefree':figP,'even-tempered-threshold':figE,'protein-knots':figK,'l2-projection-grading':figL,'almagest-error-frames':figA,'millikan-table-xx':figM,'thomas-fermi-first-break':figT,'eclipse-1919-plates':figS,'rudin-strong-conjecture':figR,'monster-59-generation':figN};
+function figJ(big){/* game 49/20, 9/98, 10/21, 28 on exponents of (2,3,5,7), run from 49: exponent of 7 per step; dots at 4*7^(3e) */
+ const F=[[-2,0,-1,2],[-1,2,0,-2],[1,-1,1,-1],[2,0,0,1]],steps=big?4200:1250;let v=[0,0,0,2];const y=[],hit=[];
+ for(let s=0;s<=steps;s++){y.push(v[3]);if(v[0]===2&&v[1]===0&&v[2]===0&&v[3]>0&&v[3]%3===0&&(!hit.length||hit[hit.length-1][1]!==v[3]))hit.push([s,v[3]]);
+  for(const d of F){if(d.every((x,i)=>v[i]+x>=0)){v=v.map((x,i)=>x+d[i]);break}}}
+ const W=big?560:160,H=big?220:110,p=big?30:6,M=Math.max(...y),X=s=>f(p+(W-2*p)*s/steps),Y=e=>f(H-p-(H-2*p)*e/M);
+ let o=`<line class="f" x1="${p}" y1="${H-p}" x2="${W-p}" y2="${H-p}"/>`,pts='';const st=big?2:5;for(let s=0;s<=steps;s+=st)pts+=`${X(s)},${Y(y[s])} `;
+ o+=`<polyline class="l" fill="none" points="${pts}"/>`;for(const [s,e] of hit)o+=`<circle class="d" cx="${X(s)}" cy="${Y(e)}" r="${big?2.6:1.6}"/>`;
+ if(big)for(const [s,e] of hit.slice(-4))o+=`<text x="${X(s)}" y="${f(Y(e)-7)}" text-anchor="middle">${e/3}</text>`;
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Exponent of 7 in the Josephus game, with dots at the Josephus numbers">${o}</svg>`}
+const FIG={'game-d':figD,'game-g':figG,'halved-fibonacci':figF,'conjecture-38':figC,'pow2-squarefree':figP,'even-tempered-threshold':figE,'protein-knots':figK,'l2-projection-grading':figL,'almagest-error-frames':figA,'millikan-table-xx':figM,'thomas-fermi-first-break':figT,'eclipse-1919-plates':figS,'rudin-strong-conjecture':figR,'monster-59-generation':figN,'fractran-runs-gap':figJ};
 for(const el of document.querySelectorAll('[data-fig]')){const fn=FIG[el.dataset.fig];if(fn)el.innerHTML=fn(el.dataset.size==='big')}
 })();

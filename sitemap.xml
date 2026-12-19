@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.tarab.ai/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://www.tarab.ai/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://www.tarab.ai/about.html</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://www.tarab.ai/music.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://www.tarab.ai/papers/almagest-error-frames.html</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://www.tarab.ai/papers/conjecture-38.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://www.tarab.ai/papers/method.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://www.tarab.ai/papers/almagest-error-frames.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://www.tarab.ai/papers/conjecture-38.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://www.tarab.ai/papers/eclipse-1919-plates.html</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://www.tarab.ai/papers/even-tempered-threshold.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://www.tarab.ai/papers/even-tempered-threshold.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://www.tarab.ai/papers/fractran-runs-gap.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://www.tarab.ai/papers/game-d.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://www.tarab.ai/papers/game-g.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://www.tarab.ai/papers/halved-fibonacci.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://www.tarab.ai/papers/l2-projection-grading.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://www.tarab.ai/papers/game-g.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://www.tarab.ai/papers/halved-fibonacci.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://www.tarab.ai/papers/l2-projection-grading.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://www.tarab.ai/papers/millikan-table-xx.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://www.tarab.ai/papers/monster-59-generation.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://www.tarab.ai/papers/pow2-squarefree.html</loc><lastmod>2026-12-11</lastmod></url>
@@ -21,6 +23,7 @@
   <url><loc>https://www.tarab.ai/papers/pdf/conjecture-38.pdf</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://www.tarab.ai/papers/pdf/eclipse-1919-plates.pdf</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://www.tarab.ai/papers/pdf/even-tempered-threshold.pdf</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://www.tarab.ai/papers/pdf/fractran-runs-gap.pdf</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://www.tarab.ai/papers/pdf/game-d.pdf</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://www.tarab.ai/papers/pdf/game-g.pdf</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://www.tarab.ai/papers/pdf/halved-fibonacci.pdf</loc><lastmod>2026-12-11</lastmod></url>
