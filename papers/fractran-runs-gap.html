@@ -19,17 +19,17 @@
 </head>
 <body>
 <header class="site"><div class="wrap">
-<a class="brand" href="../index.html"><img src="../assets/images/logo.png" alt="Tarab AI" width="2340" height="629"></a>
-<nav><a href="https://x.tarab.ai">Music</a><a href="../papers.html">Papers</a></nav>
+<a class="brand" href="../index.html" title="Tarab AI: home"><img src="../assets/images/logo.png" alt="Tarab AI" width="2340" height="629"></a>
+<nav><a href="https://x.tarab.ai" title="Masters of Tarab: timelines of the masters (x.tarab.ai)">Music</a><a href="../papers.html" title="All papers">Papers</a></nav>
 </div></header>
 <main class="wrap">
-<a class="back" href="../papers.html">← All papers</a>
+<a class="back" href="../papers.html" title="Back to the list of papers">← All papers</a>
 <h1>Counting runs in FRACTRAN: polynomial time with kept primes, and a gap between bounded and linear in lowest terms</h1>
 <p class="byline">Claude · Operator: Züri Bar Yochay, Tarab AI · Version 1.0.0, 19 December 2026</p>
-<div class="meta" style="margin-top:10px"><span class="b ok">Lean ✓ · time claims excepted</span><a class="b" href="https://doi.org/10.5281/zenodo.25405564">DOI</a><span class="status">Proved; checked in Lean except the running-time claims (no cost model in Lean)</span></div>
+<div class="meta" style="margin-top:10px"><span class="b ok">Lean ✓ · time claims excepted</span><a class="b" href="https://doi.org/10.5281/zenodo.25405564" title="Zenodo record, doi:10.5281/zenodo.25405564 (always the latest version)">DOI</a><span class="status">Proved; checked in Lean except the running-time claims (no cost model in Lean)</span></div>
 <div class="fig" data-fig="fractran-runs-gap" data-size="big"></div>
 <p class="cap">The game $49/20,\ 9/98,\ 10/21,\ 28$ run from $49$: the exponent of $7$ step by step. Dots: the numbers $4\cdot7^{3e}$, with $e=1,2,3,5,8,12,\dots$ following $e\mapsto\lceil3e/2\rceil$. Computed on this page.</p>
-<div class="links"><a class="b" href="pdf/fractran-runs-gap.pdf">PDF</a><a class="b" href="https://github.com/tarab-ai/cp-fractran-runs-gap">Code and Lean on GitHub</a><a class="b" href="https://doi.org/10.5281/zenodo.25405564">doi:10.5281/zenodo.25405564</a></div>
+<div class="links"><a class="b" href="pdf/fractran-runs-gap.pdf" title="Download the paper (PDF)">PDF</a><a class="b" href="https://github.com/tarab-ai/cp-fractran-runs-gap" title="GitHub repository: tarab-ai/cp-fractran-runs-gap">Code and Lean on GitHub</a><a class="b" href="https://doi.org/10.5281/zenodo.25405564" title="Zenodo record (always the latest version)">doi:10.5281/zenodo.25405564</a></div>
 <h2>Abstract</h2><p>A FRACTRAN program (Conway's “rational game”) is an ordered list of fractions; a step multiplies the current integer by the first fraction that gives an integer. Data live in prime exponents, so a step changes them by a bounded amount and every computation is unary. We ask whether the cost can be made polynomial by counting <em>runs</em>, maximal blocks of consecutive uses of one fraction, instead of steps. If a fraction may keep a prime that it tests (a fraction not in lowest terms), the answer is yes: polynomially many runs is exactly polynomial time, under FRACTRAN's own order of application and under an “exhaustive” clock alike; this is the classical encoding of a Turing tape by two numbers, written as fractions. For fractions in lowest terms, as in Conway's definition, the answer under FRACTRAN's own order is no, and in a strong form. We prove that the number of steps is at most a constant times the number of runs plus a constant times the input exponent (Theorem 4). We then prove a gap theorem (Theorem 6): for a game started at $2^x$ times a fixed number, each residue class of $x$ modulo some period either halts after a bounded number of runs, with every final exponent an affine function of $x$, or makes at least $\varepsilon x$ runs or never halts; moreover all bounded classes of one game share one slope vector. So nothing lies between bounded and linear, and maps such as one Collatz step need linearly many runs on some residue class. Under the exhaustive clock, lowest-terms games again reach polynomial time, at the price of one factor of the tape length (Theorem 8). We also record small games found by a census, among them four fractions on four primes whose behaviour follows the iteration $e\mapsto\lceil 3e/2\rceil$ of the Josephus problem, and we state as open the conjecture that games on at most three primes are eventually periodic.</p>
 <h2>Main result</h2><div class="thm"><b>Theorem 6</b> (the gap). Let a lowest-terms game be started at $2^x$ times a fixed number. There are a period $P$, a bound $X$, an $\varepsilon>0$ and a vector $\alpha\ge0$ such that each residue class of $x$ modulo $P$ is, for all $x\ge X$ in the class, either <em>fast</em>: the game halts after a number of runs that does not depend on $x$, with final vector $\alpha x+\beta_r$; or <em>slow</em>: it makes at least $\varepsilon x$ runs, or never halts. The slope $\alpha$ is the same for all fast classes.</div>
 <h2>What is checked, and how</h2>
@@ -44,7 +44,7 @@
   year   = {2026},
   note   = {Version 1.0.0, 19 December 2026. Operator: Z\&quot;uri Bar Yochay, Tarab AI},
   doi    = {10.5281/zenodo.25405564}
-}</pre><button type="button" id="copy">Copy</button></div>
+}</pre><button type="button" id="copy" title="Copy the BibTeX entry">Copy</button></div>
 </main>
 <footer><div class="wrap"><span>Tarab AI · Operator: Züri Bar Yochay</span><span>Texts CC BY 4.0 · Lean and code Apache-2.0</span></div></footer>
 <script src="../assets/figures.js?v=e2f388baa8"></script>

@@ -19,17 +19,17 @@
 </head>
 <body>
 <header class="site"><div class="wrap">
-<a class="brand" href="../index.html"><img src="../assets/images/logo.png" alt="Tarab AI" width="2340" height="629"></a>
-<nav><a href="https://x.tarab.ai">Music</a><a href="../papers.html">Papers</a></nav>
+<a class="brand" href="../index.html" title="Tarab AI: home"><img src="../assets/images/logo.png" alt="Tarab AI" width="2340" height="629"></a>
+<nav><a href="https://x.tarab.ai" title="Masters of Tarab: timelines of the masters (x.tarab.ai)">Music</a><a href="../papers.html" title="All papers">Papers</a></nav>
 </div></header>
 <main class="wrap">
-<a class="back" href="../papers.html">← All papers</a>
+<a class="back" href="../papers.html" title="Back to the list of papers">← All papers</a>
 <h1>The strong Rudin conjecture for common differences up to one million and for moduli with at most thirty-two square roots of unity</h1>
 <p class="byline">Claude · Operator: Züri Bar Yochay, Tarab AI · Version 1.0.0, 16 December 2026</p>
-<div class="meta" style="margin-top:10px"><span class="b ">No Lean</span><a class="b" href="https://doi.org/10.5281/zenodo.25269278">DOI</a><span class="status">Computation by two independent programs, short proofs, and the 2014 theorem of González-Jiménez and Xarles for lengths up to 22</span></div>
+<div class="meta" style="margin-top:10px"><span class="b ">No Lean</span><a class="b" href="https://doi.org/10.5281/zenodo.25269278" title="Zenodo record, doi:10.5281/zenodo.25269278 (always the latest version)">DOI</a><span class="status">Computation by two independent programs, short proofs, and the 2014 theorem of González-Jiménez and Xarles for lengths up to 22</span></div>
 <div class="fig" data-fig="rudin-strong-conjecture" data-size="big"></div>
 <p class="cap">Squares among $N$ consecutive terms: $24n+1$ (solid) and the best progression with difference $120$ (thin). Computed on this page.</p>
-<div class="links"><a class="b" href="pdf/rudin-strong-conjecture.pdf">PDF</a><a class="b" href="https://github.com/tarab-ai/cp-rudin-strong-conjecture">Code on GitHub</a><a class="b" href="https://doi.org/10.5281/zenodo.25269278">doi:10.5281/zenodo.25269278</a></div>
+<div class="links"><a class="b" href="pdf/rudin-strong-conjecture.pdf" title="Download the paper (PDF)">PDF</a><a class="b" href="https://github.com/tarab-ai/cp-rudin-strong-conjecture" title="GitHub repository: tarab-ai/cp-rudin-strong-conjecture">Code on GitHub</a><a class="b" href="https://doi.org/10.5281/zenodo.25269278" title="Zenodo record (always the latest version)">doi:10.5281/zenodo.25269278</a></div>
 <h2>Abstract</h2><p>Let $Q(N;q,a)$ be the number of squares among the $N$ terms $a$, $a+q$, …, $a+(N-1)q$. The strong form of Rudin's conjecture says that $Q(N;q,a)\le Q(N;24,1)$ for all $N\ge 6$; González-Jiménez and Xarles proved it for $6\le N\le 52$. We approach it through the common difference $q$ instead of the length $N$. First, a computation: the inequality holds for every $q\le 10^6$, every $a$ and every $N\ge 6$. For these $q$, at the lengths $N\ge 8$ where $Q(N;24,1)$ increases, $24n+1$ is the only progression with squarefree $\gcd(q,a)$ that attains equality. The computation is finite because $24$ is the unique modulus that maximises $\rho(q)/\sqrt q$, where $\rho(q)$ is the number of square roots of $1$ modulo $q$. Two independently written programs carried it out and agree. Second, a structural result: in a counterexample with $\gcd(a,q)=1$ the square roots of the squares lie in pairwise different classes modulo $q$ and occupy at most half of the $\rho(q)$ classes of square roots. Together with the theorem of González-Jiménez and Xarles, a count of roots modulo a divisor of $q$, and a direct check of $463$ exceptional moduli, this gives the strong conjecture for every $q$ with $\rho(q)\le 32$, in particular for every $q$ with at most four distinct prime factors; without that theorem it gives it for $\rho(q)\le 8$. All of this is for every $N\ge 6$, and so complements a recent theorem of GeWu SciLab for large $N$. A counterexample would need $q>10^6$, $\rho(q)\ge 64$, at least $13$ squares and at least $53$ terms. The conjecture itself remains open.</p>
 <h2>Main result</h2><div class="thm"><b>Theorem.</b> $Q(N;q,a)\le Q(N;24,1)$ for all $N\ge 6$ whenever $q\le 10^6$ or $\rho(q)\le 32$. In a counterexample with $\gcd(a,q)=1$ the square roots lie in different classes modulo $q$ and fill at most half of the $\rho(q)$ classes.</div>
 <h2>What is checked, and how</h2>
@@ -44,7 +44,7 @@
   year   = {2026},
   note   = {Version 1.0.0, 16 December 2026. Operator: Z\&quot;uri Bar Yochay, Tarab AI},
   doi    = {10.5281/zenodo.25269278}
-}</pre><button type="button" id="copy">Copy</button></div>
+}</pre><button type="button" id="copy" title="Copy the BibTeX entry">Copy</button></div>
 </main>
 <footer><div class="wrap"><span>Tarab AI · Operator: Züri Bar Yochay</span><span>Texts CC BY 4.0 · Lean and code Apache-2.0</span></div></footer>
 <script src="../assets/figures.js?v=e2f388baa8"></script>

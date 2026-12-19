@@ -27,9 +27,10 @@ GEN_PAGES = {"index.html", "about.html"}             # generator pages, never im
 SITE_PAPERS_PAGES = {"method.html"}                   # site pages under papers/ that are not papers
 
 LOGO = '<img src="../assets/images/logo.png" alt="Tarab AI" width="2340" height="629">'
-GEN_HEADER = re.compile(r'<a class="brand" href="index.html">Tarab AI · Papers</a>\n<nav>.*?</nav>')
-HEADER = (f'<a class="brand" href="../index.html">{LOGO}</a>\n'
-          '<nav><a href="https://x.tarab.ai">Music</a><a href="../papers.html">Papers</a></nav>')
+GEN_HEADER = re.compile(r'<a class="brand" href="index.html"[^>]*>Tarab AI · Papers</a>\n<nav>.*?</nav>')
+HEADER = (f'<a class="brand" href="../index.html" title="Tarab AI: home">{LOGO}</a>\n'
+          '<nav><a href="https://x.tarab.ai" title="Masters of Tarab: timelines of the masters (x.tarab.ai)">Music</a>'
+          '<a href="../papers.html" title="All papers">Papers</a></nav>')
 
 GEN_BRAND_CSS = ".brand{font-size:19px;font-weight:500;color:var(--ink);border:0}"
 SITE_BRAND_CSS = (".brand{font-size:19px;font-weight:500;color:var(--ink);border:0;line-height:0;align-self:center}\n"
@@ -97,10 +98,12 @@ def main():
         s = (S / f"{slug}.html").read_text()
         s, n = GEN_HEADER.subn(HEADER, s); assert n == 1, slug
         s = re.sub(r"<title>(.*?)</title>", lambda m: f"<title>{plain_title(m.group(1))}</title>", s, count=1)
-        s, n = re.subn(r'<a class="back" href="index.html">', '<a class="back" href="../papers.html">', s); assert n == 1, slug
+        s, n = re.subn(r'<a class="back" href="index.html"', '<a class="back" href="../papers.html"', s); assert n == 1, slug
         s = re.sub(r'(href|src)="(assets/[^"]*)"', r'\1="../\2"', s)
         assert not re.search(r'href="(index|about)\.html"', s), f"{slug}: unexpected link to a generator page"
         s = escape_math_lt(head_tags(s, f"{BASE}papers/{slug}.html"))
+        no_tip = [a for a in re.findall(r"<a\b[^>]*>", s) if "title=" not in a]
+        assert not no_tip, f"{slug}: links without a tooltip: {no_tip}"
         write(f"papers/{slug}.html", versioned(s, "../"))
 
     # PDFs: mirror; drop pages and PDFs of papers the generator no longer has
@@ -120,6 +123,8 @@ def main():
         for slug in slugs:
             gen_list = gen_list.replace(f'href="{slug}.html"', f'href="papers/{slug}.html"')
         gen_list = escape_math_lt(gen_list.replace('href="pdf/', 'href="papers/pdf/'))
+        no_tip = [a for a in re.findall(r"<a\b[^>]*>", gen_list) if "title=" not in a]
+        assert not no_tip, f"papers list: links without a tooltip: {no_tip[:3]}"
         page = re.sub(r'<ol class="papers">.*?</ol>', lambda m: gen_list, page, count=1, flags=re.S)
     listed = set(re.findall(r'<h3><a href="papers/([a-z0-9-]+)\.html"', page))
     if set(slugs) - listed:
