@@ -128,6 +128,16 @@ function figJ(big){/* game 49/20, 9/98, 10/21, 28 on exponents of (2,3,5,7), run
  o+=`<polyline class="l" fill="none" points="${pts}"/>`;for(const [s,e] of hit)o+=`<circle class="d" cx="${X(s)}" cy="${Y(e)}" r="${big?2.6:1.6}"/>`;
  if(big)for(const [s,e] of hit.slice(-4))o+=`<text x="${X(s)}" y="${f(Y(e)-7)}" text-anchor="middle">${e/3}</text>`;
  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Exponent of 7 in the Josephus game, with dots at the Josephus numbers">${o}</svg>`}
-const FIG={'game-d':figD,'game-g':figG,'halved-fibonacci':figF,'conjecture-38':figC,'pow2-squarefree':figP,'even-tempered-threshold':figE,'protein-knots':figK,'l2-projection-grading':figL,'almagest-error-frames':figA,'millikan-table-xx':figM,'thomas-fermi-first-break':figT,'eclipse-1919-plates':figS,'rudin-strong-conjecture':figR,'monster-59-generation':figN,'fractran-runs-gap':figJ};
+function figZ(big){/* eight points with no convex pentagon: G(p) by brute force over subsets, every convex quadrilateral drawn faint, sum of 2^(1-G(p)) printed */
+ const P=[[0,40],[3,13],[15,34],[17,22],[22,35],[31,40],[40,28],[60,21]],n=P.length,cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);
+ const inTri=(d,a,b,c)=>{const s=[cr(a,b,d)>0,cr(b,c,d)>0,cr(c,a,d)>0];return s[0]===s[1]&&s[1]===s[2]};
+ const conv=I=>I.every(d=>{const R=I.filter(x=>x!==d);for(let i=0;i<R.length;i++)for(let j=i+1;j<R.length;j++)for(let k=j+1;k<R.length;k++)if(inTri(P[d],P[R[i]],P[R[j]],P[R[k]]))return false;return true});
+ const G=Array(n).fill(1),quads=[];for(let m=1;m<1<<n;m++){const I=[];for(let i=0;i<n;i++)if(m>>i&1)I.push(i);if(I.length<3||conv(I)){for(const i of I)G[i]=Math.max(G[i],I.length);if(I.length===4)quads.push(I)}}
+ const W=big?420:160,H=big?300:120,p=big?26:8,sx=(W-2*p)/60,sy=(H-2*p)/40,X=x=>f(p+x*sx),Y=y=>f(H-p-y*sy);
+ let o='';for(const I of quads){const c=I.map(i=>P[i]),mx=c.reduce((a,q)=>a+q[0],0)/4,my=c.reduce((a,q)=>a+q[1],0)/4;c.sort((a,b)=>Math.atan2(a[1]-my,a[0]-mx)-Math.atan2(b[1]-my,b[0]-mx));o+=`<polygon class="f" points="${c.map(q=>X(q[0])+','+Y(q[1])).join(' ')}"/>`}
+ for(let i=0;i<n;i++)o+=`<circle class="d" cx="${X(P[i][0])}" cy="${Y(P[i][1])}" r="${big?3.4:2}"/>`;
+ if(big){let num=0;for(const g of G)num+=2**(4-g);o+=`<text x="${W-p}" y="${H-6}" text-anchor="end">G(p) = ${Math.max(...G)} for all p;  &#931; 2^(1&#8722;G(p)) = 8 &#215; 1/8 = ${num/8}</text>`}
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Eight points with no convex pentagon and all their convex quadrilaterals">${o}</svg>`}
+const FIG={'game-d':figD,'game-g':figG,'halved-fibonacci':figF,'conjecture-38':figC,'pow2-squarefree':figP,'even-tempered-threshold':figE,'protein-knots':figK,'l2-projection-grading':figL,'almagest-error-frames':figA,'millikan-table-xx':figM,'thomas-fermi-first-break':figT,'eclipse-1919-plates':figS,'rudin-strong-conjecture':figR,'monster-59-generation':figN,'fractran-runs-gap':figJ,'erdos-szekeres-localized':figZ};
 for(const el of document.querySelectorAll('[data-fig]')){const fn=FIG[el.dataset.fig];if(fn)el.innerHTML=fn(el.dataset.size==='big')}
 })();
