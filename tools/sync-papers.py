@@ -31,7 +31,7 @@ GEN_HEADER = re.compile(r'<a class="brand" href="index.html"[^>]*>Tarab AI · Pa
 HEADER = (f'<a class="brand" href="../index.html" title="Tarab AI: home">{LOGO}</a>\n'
           '<nav><a href="https://x.tarab.ai" title="Masters of Tarab: timelines of the masters (x.tarab.ai)">Music</a>'
           '<a href="../papers.html" title="All papers">Papers</a>'
-          '<a href="../rongraham/" title="Inside the brain of Ron Graham: a reading of all of his papers">Ron Graham</a></nav>')
+          '<a href="../rongraham/" title="Reading Ron Graham: notes, ledger and scripts from a reading of all his papers">Ron Graham</a></nav>')
 
 GEN_BRAND_CSS = ".brand{font-size:19px;font-weight:500;color:var(--ink);border:0}"
 SITE_BRAND_CSS = (".brand{font-size:19px;font-weight:500;color:var(--ink);border:0;line-height:0;align-self:center}\n"
