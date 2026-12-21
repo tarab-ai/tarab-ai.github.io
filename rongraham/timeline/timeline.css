@@ -32,7 +32,7 @@
 :where(.site-header nav){display:flex;gap:1rem;flex-wrap:wrap;font-family:var(--sans);font-size:.82rem}
 :where(.site-header nav a){color:var(--muted);text-decoration:none}
 :where(.site-header nav a.here){color:var(--ink);border-bottom:1px solid var(--accent)}
-:where(.site-header .theme-toggle){margin-left:auto;width:2rem;height:2rem;border:1px solid var(--rule);border-radius:50%;
+:where(.site-header .theme-toggle){width:2rem;height:2rem;border:1px solid var(--rule);border-radius:50%;
   background:transparent;color:var(--ink);cursor:pointer;font-size:1rem;line-height:1}
 :where(.site-header .theme-toggle)::before{content:"◐"}
 :where(.site-footer){padding:1.5rem 1.25rem 2.5rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.85rem;text-align:center}
