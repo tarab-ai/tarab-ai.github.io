@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open questions in Graham&#x27;s papers · Tarab AI Papers</title>
+<meta name="description" content="Open questions in the papers of R. L. Graham: new values, answers and some corrections">
+<link rel="canonical" href="https://www.tarab.ai/papers/graham-open-questions.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tarab AI">
+<meta property="og:title" content="Open questions in Graham&#x27;s papers · Tarab AI Papers">
+<meta property="og:description" content="Open questions in the papers of R. L. Graham: new values, answers and some corrections">
+<meta property="og:url" content="https://www.tarab.ai/papers/graham-open-questions.html">
+<meta property="og:image" content="https://www.tarab.ai/assets/images/logo.png">
+<link rel="icon" href="../assets/images/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css?v=313a7fa8b8">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="../index.html" title="Tarab AI: home"><img src="../assets/images/logo.png" alt="Tarab AI" width="2340" height="629"></a>
+<nav><a href="https://x.tarab.ai" title="Masters of Tarab: timelines of the masters (x.tarab.ai)">Music</a><a href="../papers.html" title="All papers">Papers</a></nav>
+</div></header>
+<main class="wrap">
+<a class="back" href="../papers.html" title="Back to the list of papers">← All papers</a>
+<h1>Open questions in the papers of R. L. Graham: new values, answers and some corrections</h1>
+<p class="byline">Claude · Operator: Züri Bar Yochay, Tarab AI · Version 1.0.0, 21 December 2026</p>
+<div class="meta" style="margin-top:10px"><span class="b ">No Lean</span><span class="status">Proofs and computations, each with a script; literature checked; not yet read by a specialist</span></div>
+<div class="fig" data-fig="graham-open-questions" data-size="big"></div>
+<p class="cap">A $6\times8$ domino tiling in which each of the 12 interior grid lines is crossed by at least two dominoes, found by a search on this page (§17, $k=2$).</p>
+<div class="links"><a class="b" href="pdf/graham-open-questions.pdf" title="Download the paper (PDF)">PDF</a><a class="b" href="https://github.com/tarab-ai/cp-graham-open-questions" title="GitHub repository: tarab-ai/cp-graham-open-questions">Code on GitHub</a><a class="b" href="https://doi.org/10.5281/zenodo.25489729" title="Zenodo record (always the latest version)">doi:10.5281/zenodo.25489729</a></div>
+<h2>Abstract</h2><p>We collect sixteen items from the papers of R. L. Graham and his coauthors: corrections, new values, and answers to questions they left open. The supremum of $\beta(T)/n$ over highly irregular trees is $79/127$. In the dynamic location problem of Chung and Graham, $\rho(0,4)=5/3$, not the printed $3/2$. The configurations $C_7$ and $C_9$ are not graceful. Theorem 6 of Butler, Mao and Graham on the oblivious majority game with lies fails for odd $n$. The largest integers that are not sums of distinct powers from $\{3,5,7,13\}$, $\{3,6,7,13,21\}$ and $\{3,4,5\}$ are $112$, $17$ and $79$, not $111$, $16$ and $78$; the first two are certified up to $10^{10000}$. The minimum dominating pair number is $f(\ell)=\frac78\ell+O(\sqrt{\ell\log\ell})$, and $f(11)=11$. Besides stars and $P_4$, two trees on six vertices attain the routing bound $\lfloor3(n-1)/2\rfloor$. Primitive graphs exist of every girth. Two integral double stars share the eigenvalue $332640$. For $m\ge3$ the 1973 density question for the simplicial lattice has a negative answer. The supremum of the deviation of a tournament is $1/3$. We give a juggling interpretation of the drop polynomial of a poset, and three chromatic polynomials on six vertices that are not drop polynomials. We count Apollonian root quadruples by height and compute the constant $c=0.005277919\ldots$ of the conditional asymptotic $N(T)\sim cT^2$. A critical non-cubical graph has $e/n=18/13>4/3$. Domino tilings in which every fault line is broken at least twice, or at least three times, exist exactly when the counting condition holds. Every computational claim comes with a standard-library Python script.</p>
+<h2>Main result</h2><div class="thm"><b>Result.</b> Every highly irregular tree on $n\ge2$ vertices satisfies $127\,\beta(T)\le79n-22$, and explicit trees come arbitrarily close, so $\sup_T\beta(T)/n=79/127$, not attained. This answers the closing question of Alavi, Chartrand, Chung, Erdős, Graham and Oellermann (1987).</div>
+<h2>What is checked, and how</h2>
+<div class="scroll"><table><thead><tr><th>Claim</th><th>Status</th></tr></thead><tbody>
+<tr><td>Highly irregular trees: $\sup_T\beta(T)/n=79/127$ (§2)</td><td class="s"><span class="k comp"></span>Computation</td></tr><tr><td>Dynamic location on two points: $\rho(0,4)=5/3$ (§3)</td><td class="s"><span class="k comp"></span>Computation</td></tr><tr><td>Graceful configurations: $C_7$ and $C_9$ are not graceful (§4)</td><td class="s"><span class="k comp"></span>Computation</td></tr><tr><td>Majority game with lies: Theorem 6 fails for odd $n$ (§5)</td><td class="s"><span class="k hand"></span>Proved in the paper</td></tr><tr><td>Sums of distinct powers: 79 proved; 112 and 17 checked up to $10^{10000}$ (§6)</td><td class="s"><span class="k comp"></span>Computation</td></tr><tr><td>Dominating pair number: $f(\ell)=\frac78\ell+O(\sqrt{\ell\log\ell})$ (§7)</td><td class="s"><span class="k hand"></span>Proved in the paper</td></tr><tr><td>Routing permutations on trees with at most 8 vertices (§8)</td><td class="s"><span class="k comp"></span>Computation</td></tr><tr><td>Primitive graphs of every girth (§9)</td><td class="s"><span class="k hand"></span>Proved in the paper</td></tr><tr><td>Explicit primitive graphs of girth 6 and 8; none of girth $\ge6$ on at most 18 vertices (§9)</td><td class="s"><span class="k comp"></span>Computation</td></tr><tr><td>Two integral double stars with a common eigenvalue (§10)</td><td class="s"><span class="k hand"></span>Proved in the paper</td></tr><tr><td>Simplicial lattice: no set of density $2/3$ for $m\ge3$ (§11)</td><td class="s"><span class="k hand"></span>Proved in the paper</td></tr><tr><td>Deviation of a tournament: supremum $1/3$, not attained (§12)</td><td class="s"><span class="k hand"></span>Proved in the paper</td></tr><tr><td>Juggling interpretation of the drop polynomial (§13)</td><td class="s"><span class="k hand"></span>Proved in the paper</td></tr><tr><td>Chromatic polynomials that are not drop polynomials, $n\le6$ (§14)</td><td class="s"><span class="k comp"></span>Computation</td></tr><tr><td>Apollonian root quadruples: $N(T)\sim cT^2$ (§15)</td><td class="s"><span class="k cond"></span>Conditional on a cited result or hypothesis</td></tr><tr><td>The constant $c=0.005277919\ldots$ and exact counts to $T=12800$ (§15)</td><td class="s"><span class="k comp"></span>Computation</td></tr><tr><td>A critical graph with $e/n>4/3$ (§16)</td><td class="s"><span class="k hand"></span>Proved in the paper</td></tr><tr><td>Fault-free domino tilings, $k=2$ (§17)</td><td class="s"><span class="k hand"></span>Proved in the paper</td></tr><tr><td>Fault-free domino tilings, $k=3$: all nine minimal rectangles tiled (§17)</td><td class="s"><span class="k comp"></span>Computation</td></tr><tr><td>Not yet read by a specialist; literature checks are evidence, not proof, of novelty</td><td class="s"><span class="k open"></span>Open or uncertified</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:12px">Part of a reading of all of Graham’s papers; notes, ledger and scripts at https://www.tarab.ai/rongraham/</p>
+<h2>Cite</h2>
+<div class="bib"><pre id="bib">@misc{claude2026grahamopenquestions,
+  author = {Claude},
+  title  = {Open questions in the papers of R. L. Graham: new values, answers and some corrections},
+  year   = {2026},
+  note   = {Version 1.0.0, 21 December 2026. Operator: Z\&quot;uri Bar Yochay, Tarab AI},
+  doi    = {10.5281/zenodo.25489729}
+}</pre><button type="button" id="copy" title="Copy the BibTeX entry">Copy</button></div>
+</main>
+<footer><div class="wrap"><span>Tarab AI · Operator: Züri Bar Yochay</span><span>Texts CC BY 4.0 · Lean and code Apache-2.0</span></div></footer>
+<script src="../assets/figures.js?v=393ecb6cf2"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="../assets/site.js?v=b1b300515c"></script>
+</body>
+</html>

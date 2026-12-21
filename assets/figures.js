@@ -137,6 +137,34 @@ function figZ(big){/* eight points with no convex pentagon: G(p) by brute force 
  let o='';for(const I of quads){const c=I.map(i=>P[i]),mx=c.reduce((a,q)=>a+q[0],0)/4,my=c.reduce((a,q)=>a+q[1],0)/4;c.sort((a,b)=>Math.atan2(a[1]-my,a[0]-mx)-Math.atan2(b[1]-my,b[0]-mx));o+=`<polygon class="f" points="${c.map(q=>X(q[0])+','+Y(q[1])).join(' ')}"/>`}
  for(let i=0;i<n;i++)o+=`<circle class="d" cx="${X(P[i][0])}" cy="${Y(P[i][1])}" r="${big?3.4:2}"/>`;
  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Eight points with no convex pentagon and all their convex quadrilaterals">${o}</svg>`}
-const FIG={'game-d':figD,'game-g':figG,'halved-fibonacci':figF,'conjecture-38':figC,'pow2-squarefree':figP,'even-tempered-threshold':figE,'protein-knots':figK,'l2-projection-grading':figL,'almagest-error-frames':figA,'millikan-table-xx':figM,'thomas-fermi-first-break':figT,'eclipse-1919-plates':figS,'rudin-strong-conjecture':figR,'monster-59-generation':figN,'fractran-runs-gap':figJ,'erdos-szekeres-localized':figZ};
+function figW(big){/* a 6x8 domino tiling in which every interior grid line is crossed by at least two dominoes (k=2), found by search on this page */
+ const R=6,C=8;if(!figW.t){const g=Array.from({length:R},()=>Array(C).fill(-1)),D=[];let found=null;
+  const ok=()=>{for(let i=1;i<R;i++){let n=0;for(const d of D)if(d[2]&&d[0]===i-1)n++;if(n<2)return false}
+   for(let j=1;j<C;j++){let n=0;for(const d of D)if(!d[2]&&d[1]===j-1)n++;if(n<2)return false}return true};
+  const go=()=>{let r=-1,c=-1;for(let i=0;i<R&&r<0;i++)for(let j=0;j<C;j++)if(g[i][j]<0){r=i;c=j;break}
+   if(r<0){if(ok()){found=D.map(d=>d.slice());return true}return false}
+   if(c+1<C&&g[r][c+1]<0){g[r][c]=g[r][c+1]=D.length;D.push([r,c,0]);if(go())return true;D.pop();g[r][c]=g[r][c+1]=-1}
+   if(r+1<R){g[r][c]=g[r+1][c]=D.length;D.push([r,c,1]);if(go())return true;D.pop();g[r][c]=g[r+1][c]=-1}return false};
+  go();figW.t=found}
+ const s=big?34:18,p=big?14:2,W=big?560:C*s+2*p,H=R*s+2*p+(big?26:0),ox=big?(W-C*s)/2:p,x=j=>ox+j*s,y=i=>p+i*s;let o='';
+ for(let i=1;i<R;i++)o+=`<line class="a" x1="${x(0)}" y1="${y(i)}" x2="${x(C)}" y2="${y(i)}" style="stroke-dasharray:2 3;stroke-width:.6"/>`;
+ for(let j=1;j<C;j++)o+=`<line class="a" x1="${x(j)}" y1="${y(0)}" x2="${x(j)}" y2="${y(R)}" style="stroke-dasharray:2 3;stroke-width:.6"/>`;
+ for(const[r,c,v]of figW.t)o+=`<rect class="l" x="${x(c)+1}" y="${y(r)+1}" width="${(v?1:2)*s-2}" height="${(v?2:1)*s-2}" rx="${big?3:1.5}"/>`;
+ if(big)o+=`<text x="${W/2}" y="${H-6}" text-anchor="middle">each interior line (dashed) is crossed at least twice</text>`;
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="A domino tiling of a 6 by 8 rectangle with every fault line broken twice">${o}</svg>`}
+function figY(big){/* Chung-Graham 1985, Claim 2: the configuration of Proposition 2.2 of the errata note; a from a^2+ab+b^2=1, all angles at S1, S2, D are 120 degrees */
+ const b=0.65,a=(-b+Math.sqrt(4-3*b*b))/2,s=0.8,c=0.01,d=2,r3=Math.sqrt(3);
+ const S2=[0,0],S1=[0,s],A=[-a*r3/2,s+a/2],B=[b*r3/2,s+b/2],Cc=[-c*r3/2,-c/2],Dd=[d*r3/2,-d/2],P=[Dd[0]+r3/2,Dd[1]+1/2],Q=[Dd[0],Dd[1]-1];
+ const ang=(o,u,v)=>{const p=[u[0]-o[0],u[1]-o[1]],q=[v[0]-o[0],v[1]-o[1]];return Math.acos((p[0]*q[0]+p[1]*q[1])/Math.hypot(...p)/Math.hypot(...q))*180/Math.PI};
+ const W=big?560:160,H=big?400:110,p=big?24:8,x0=-0.6,x1=2.8,y0=-2.1,y1=1.25,lb=big?22:0,sc=Math.min((W-2*p)/(x1-x0),(H-2*p-lb)/(y1-y0)),ox=p+((W-2*p)-(x1-x0)*sc)/2,X=u=>f(ox+(u-x0)*sc),Y=v=>f(H-p-lb-(v-y0)*sc);
+ const seg=(u,v,cl)=>`<line class="${cl}" x1="${X(u[0])}" y1="${Y(u[1])}" x2="${X(v[0])}" y2="${Y(v[1])}"/>`;
+ let o=seg(A,S1,'l')+seg(B,S1,'l')+seg(S1,S2,'l')+seg(Cc,S2,'l')+seg(Dd,S2,'l')+seg(Dd,P,'l')+seg(Dd,Q,'l')+seg(A,Cc,'a')+seg(Cc,Dd,'a');
+ for(const q of[S1,S2,Dd])o+=`<circle class="o" cx="${X(q[0])}" cy="${Y(q[1])}" r="${big?3:1.6}" style="stroke:var(--ink);fill:var(--bg)"/>`;
+ for(const q of[A,B,Cc,P,Q])o+=`<circle class="d" cx="${X(q[0])}" cy="${Y(q[1])}" r="${big?3.4:2}"/>`;
+ if(big){const L=(q,t,dx,dy)=>`<text x="${f(X(q[0])+dx)}" y="${f(Y(q[1])+dy)}">${t}</text>`;
+  o+=L(A,'A',-14,-6)+L(B,'B',8,-6)+L(Cc,'C',-16,14)+L(Dd,'D',-20,4)+L(P,'P',8,4)+L(Q,'Q',8,14);
+  o+=`<text x="${W/2}" y="${H-6}" text-anchor="middle">angle ACD = ${ang(Cc,A,Dd).toFixed(1)}°</text>`}
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The five-point Steiner configuration where the proof of Claim 2 breaks">${o}</svg>`}
+const FIG={'game-d':figD,'game-g':figG,'halved-fibonacci':figF,'conjecture-38':figC,'pow2-squarefree':figP,'even-tempered-threshold':figE,'protein-knots':figK,'l2-projection-grading':figL,'almagest-error-frames':figA,'millikan-table-xx':figM,'thomas-fermi-first-break':figT,'eclipse-1919-plates':figS,'rudin-strong-conjecture':figR,'monster-59-generation':figN,'fractran-runs-gap':figJ,'erdos-szekeres-localized':figZ,'graham-open-questions':figW,'graham-errata':figY};
 for(const el of document.querySelectorAll('[data-fig]')){const fn=FIG[el.dataset.fig];if(fn)el.innerHTML=fn(el.dataset.size==='big')}
 })();

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.tarab.ai/</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://www.tarab.ai/papers.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://www.tarab.ai/papers.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://www.tarab.ai/music.html</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://www.tarab.ai/papers/method.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://www.tarab.ai/papers/almagest-error-frames.html</loc><lastmod>2026-12-19</lastmod></url>
@@ -36,4 +36,8 @@
   <url><loc>https://www.tarab.ai/papers/pdf/thomas-fermi-first-break.pdf</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://www.tarab.ai/papers/erdos-szekeres-localized.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://www.tarab.ai/papers/pdf/erdos-szekeres-localized.pdf</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://www.tarab.ai/papers/graham-errata.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://www.tarab.ai/papers/graham-open-questions.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://www.tarab.ai/papers/pdf/graham-errata.pdf</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://www.tarab.ai/papers/pdf/graham-open-questions.pdf</loc><lastmod>2026-12-21</lastmod></url>
 </urlset>
