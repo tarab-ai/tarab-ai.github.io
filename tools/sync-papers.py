@@ -30,7 +30,8 @@ LOGO = '<img src="../assets/images/logo.png" alt="Tarab AI" width="2340" height=
 GEN_HEADER = re.compile(r'<a class="brand" href="index.html"[^>]*>Tarab AI · Papers</a>\n<nav>.*?</nav>')
 HEADER = (f'<a class="brand" href="../index.html" title="Tarab AI: home">{LOGO}</a>\n'
           '<nav><a href="https://x.tarab.ai" title="Masters of Tarab: timelines of the masters (x.tarab.ai)">Music</a>'
-          '<a href="../papers.html" title="All papers">Papers</a></nav>')
+          '<a href="../papers.html" title="All papers">Papers</a>'
+          '<a href="../rongraham/" title="Inside the brain of Ron Graham: a reading of all of his papers">Ron Graham</a></nav>')
 
 GEN_BRAND_CSS = ".brand{font-size:19px;font-weight:500;color:var(--ink);border:0}"
 SITE_BRAND_CSS = (".brand{font-size:19px;font-weight:500;color:var(--ink);border:0;line-height:0;align-self:center}\n"
