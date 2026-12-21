@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V-02: adversarial verification of FINDINGS #79, #80, #81, #86, #87, #88, #96, #98 · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a class="here" href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#79-covering-radius-of-the-extended-direct-sum-family-of-1985">#79: covering radius of the extended direct sum family of 1985_01, table (79)</a></li><li class="l2"><a href="#80-open-problem-ii-of-1985-01-index-two-subcode-radius-2r-1-">#80: open problem (ii) of 1985_01, index-two subcode radius ≤ 2R+1 and norm ≤ 3R+1</a></li><li class="l2"><a href="#81-the-grahamwinkler-determinant-theorem-1985-06-thms-46-is-">#81: the Graham–Winkler determinant theorem (1985_06 Thms 4–6) is the Cayley–Menger circumradius formula</a></li><li class="l2"><a href="#86-products-of-franklwilson-blocks-make-every-brick-with-2-l">#86: products of Frankl–Wilson blocks make every brick with Σλ² &lt; 4 sphere-Ramsey (1983_04), with #110 crediting Frankl–Rödl (1990_12 fn 4)</a></li><li class="l2"><a href="#87-in-a-negative-type-graph-the-edges-are-roots-is-non-ortho">#87: in a negative-type graph the edges are roots, θ is non-orthogonality, and the canonical factors are ADE components (1984_02)</a></li><li class="l2"><a href="#88-the-hyperplane-problem-of-1984-03-equals-the-1-anti-hadam">#88: the hyperplane problem of 1984_03 equals the ±1 anti-Hadamard problem, improving δ(n) from 1.618⁻ⁿ to 2.274⁻ⁿ</a></li><li class="l2"><a href="#96-det-d-cof-d-1977-01-lp-1987-06-v-g-1988-02-k-3-3-is-the-s">#96: det D/cof D (1977_01) = λ_LP (1987_06) = v(G) (1988_02); K_{3,3} is the smallest graph with λ &lt; λ_LP</a></li><li class="l2"><a href="#98-the-comparable-compatible-arrays-of-1987-07-are-1985-03-a">#98: the comparable/compatible arrays of 1987_07 are 1985_03 addressings of weighted tournaments, so rank M ≤ l</a></li><li class="l2"><a href="#evidence-files">Evidence files</a></li></ol></details></nav><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Method</a> · <span class="mono">zk/_verify/V-02.md</span></p><h1>V-02: adversarial verification of FINDINGS #79, #80, #81, #86, #87, #88, #96, #98</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p>
+<p>Verifier V-02. Computations are in <code><a class="ref" href="../code/V-02-checks.html">_verify/V-02-checks.py</a></code>, which uses only the standard library and was written without reusing the batch scripts. The default run takes about 6 s. <code>--slow</code> takes about 90 s: it adds the BFS of the [28,7] code, the full scan of 6-vertex graphs for <a class="ref" href="../method/findings.html#f-96">#96</a>, and t(5) for <a class="ref" href="../method/findings.html#f-98">#98</a>. Both runs end with “V-02: all checks passed”. Every decisive statement was read from the PDF page image as well as the OCR text.</p>
+<hr />
+<h2 id="79-covering-radius-of-the-extended-direct-sum-family-of-1985">#79: covering radius of the extended direct sum family of 1985_01, table (79)</h2>
+<p><strong>Restatement.</strong> <a class="ref wl-P" href="../papers/P-1985_01_covering_radius.html" title="On the Covering Radius of Codes">1985_01</a> p.39–40 [pdf 39–40], example (a): E(L,B) with L={0⁷,1⁷} and B the [7,4] Hamming code given by generator (78). Its parameters are [7m, m+3], with R ≤ ⌊21m/8⌋ by (77). Table (79), read from the page image, gives:</p>
+<ul>
+<li>(77): 2, 5, 7, 10, 13, 15, 18, 21, 23</li>
+<li>“true R”: 1, 4, 6, 9, “12 or 13”, ?, ?, ?, ?</li>
+<li>“record”: 1, 4, 6, 9, 12, 15, 18, 20, 23</li>
+</ul>
+<p>The printed 23 for m=9 is genuine, not an OCR error. Open problem (v) on p.48 asks for the true radius. The reader claims R(8q+r) = 21q + (0,1,4,6,9,12,15,18)_r, which gives 22 for the [63,12] code.</p>
+<p><strong>Premise.</strong> Correct. dist(x,E) = min_{b∈B} Σ_i φ(x_i+b), where φ(y) = min(wt y, 7−wt y). Because 1 ∈ B, b matters only modulo 1, which leaves 8 classes.</p>
+<p><strong>Independent derivation.</strong></p>
+<ol type="1">
+<li>A direct BFS over cosets of the actual code gives R = 1, 4, 6 for m = 1, 2, 3 (and 9 for m=4 with <code>--slow</code>). This uses no block model.</li>
+<li>I computed the 64 distinct block vectors directly from (78). There are 8 of type A, each equal to 3 at every class except 0 at one class (sum 21). There are 56 of type B, with entries in {1,2,3} summing to 19.</li>
+<li><strong>Upper bound for every m.</strong> Summing over the 8 classes gives 21a + 19b′ ≥ 8·min. With m = 8q+r and target ⌊21m/8⌋, this forces b′ ≤ (21r − 8F_r)/2, where F_r = ⌊21r/8⌋. That limit is at most 3 and does not depend on q. For a fixed multiset of type-B blocks, a target is reachable exactly when Σ_c ⌊(3r − 3b′ − F_r + g(c))/3⌋ ≥ r − b′, which also does not depend on q. Exhaustive search over all such multisets finds no feasible case for r = 1,…,5. So R(8q+r) ≤ 21q + F_r − 1 for all q ≥ 0, and for r = 0, 6, 7 the averaging bound (77) applies.</li>
+<li><strong>Lower bound.</strong> For m = 1..9 I built explicit vectors and checked their distance by brute force against every codeword of the actual code (4096 codewords at m=9). They reach 1, 4, 6, 9, 12, 15, 18, 21, 22. Eight type-A blocks, one per class, add exactly 21 to every class, which carries the lower bound to every q.</li>
+</ol>
+<p><strong>Attacks tried.</strong> I checked whether 22 is an artefact of the block model: the m=9 vector is at distance 22 from the real [63,12] code. I checked whether the “record” column could contradict the result: the record 20 at m=8 is below 21, so no conflict. I searched the corpus: <a class="ref wl-P" href="../papers/P-1985_01_covering_radius.html" title="On the Covering Radius of Codes">1985_01</a> is the only covering-radius paper.</p>
+<p><strong>Verdict: CONFIRMED.</strong> The [63,12] code has R = 22, not the printed 23, so t[63,12] ≤ 22 and t[64,13] ≤ 22. The formula holds for every m, and it settles “12 or 13” as 12. Strictly, the printed 23 is an upper bound and a “record”, not an erratum: the improvement is to the record.</p>
+<p><strong>Novelty hint:</strong> can’t-tell. Later tables of t[n,k] (Cohen–Lobstein–Sloane 1986; Cohen–Honkala–Litsyn–Lobstein) very likely already have t[63,12] ≤ 22 or better [external — verify]. The exact radius of this family may be new.</p>
+<hr />
+<h2 id="80-open-problem-ii-of-1985-01-index-two-subcode-radius-2r-1-">#80: open problem (ii) of 1985_01, index-two subcode radius ≤ 2R+1 and norm ≤ 3R+1</h2>
+<p><strong>Restatement.</strong> <a class="ref wl-P" href="../papers/P-1985_01_covering_radius.html" title="On the Covering Radius of Codes">1985_01</a> pp.19–20 [pdf 19–20]:</p>
+<ul>
+<li>Lemma 16, for “any code C₀”: if dist(x,C₀) = r, then the covering radius of C₀ ∪ (a+C₀) is at least ⌈r/3⌉.</li>
+<li>Corollary 17: an index-2 subcode has radius ≤ 3R+2.</li>
+<li>Corollary 18: N ≤ 4R+2.</li>
+</ul>
+<p>Open problem (ii) on p.48 says these “seem quite weak”. The reader claims R(C₀) ≤ 2R+1, with sharpness, and N ≤ 3R+1.</p>
+<p><strong>Proof check (linear C₀).</strong> Let w be the minimum weight in a+C₀, which equals dist(C₀, a+C₀), and let a′ be a word of that weight.</p>
+<ol type="1">
+<li>Take y on a geodesic from 0 to a′. Then dist(y,C₀) ≥ ⌈w/2⌉ and dist(y,a+C₀) ≥ ⌊w/2⌋, by the triangle inequality against d(c,a′) ≥ w and d(c′,0) ≥ w. So ⌊w/2⌋ ≤ R, that is w ≤ 2R+1.</li>
+<li>Walk from x towards x+a′. After ⌊w/2⌋ steps both distances are at least r − ⌈w/2⌉. This step uses dist(z, a+C₀) = dist(z+a′, C₀), which is valid because a′+C₀ = a+C₀ when C₀ is linear. So r ≤ R + ⌈w/2⌉ ≤ 2R+1.</li>
+<li>For the norm: f₀+f₁ = min + max ≤ R + (2R+1).</li>
+</ol>
+<p>Every step holds.</p>
+<p><strong>Independent check.</strong> I tested 26 308 (code, index-2 subcode) pairs: all linear codes of length ≤ 6 with all their hyperplanes, plus random codes of length 7–11. There were no violations, with equality in 568 cases. N^(i) ≤ 3R+1 held at every nontrivial coordinate. The largest N^(i) observed was 2R+1, so 3R+1 is not attained for n ≤ 6. Sharpness holds: {0ⁿ,1ⁿ} with n=2R+1 and C₀={0} gives exactly 2R+1 for R = 0..4.</p>
+<p><strong>Attack that succeeded (scope only).</strong> Lemma 16 is stated for “any code C₀”, and for non-linear C₀ both the reader’s bound and the paper’s lemma fail. Take n=3, C₀ = {000,001,011,101}, a = 111. Then C₀ ∪ (a+C₀) = F₂³, so R(C) = 0, but R(C₀) = 2. That exceeds 2R+1 = 1 and also contradicts the paper’s ⌈r/3⌉ = 1. The paper’s proof uses linearity in the step “dist(x, a+C₀) ≥ r − d”. Corollaries 17 and 18 concern linear codes, where both bounds hold.</p>
+<p><strong>Verdict: CONFIRMED-WITH-CORRECTION.</strong> For linear codes, an index-2 subcode has R(C₀) ≤ 2R+1 (sharp) and N ≤ 3R+1. Neither bound, nor the paper’s Lemma 16, holds for non-linear C₀. The sharpness of 3R+1 is open: n ≤ 6 shows only 2R+1.</p>
+<p><strong>Novelty hint:</strong> likely-known. I believe 2R+1 for subcodes and a bound N ≤ 3R+1 or better appear in Cohen–Lobstein–Sloane, “Further results on the covering radius of codes” (1986) [external — verify]. They are not in the corpus.</p>
+<hr />
+<h2 id="81-the-grahamwinkler-determinant-theorem-1985-06-thms-46-is-">#81: the Graham–Winkler determinant theorem (1985_06 Thms 4–6) is the Cayley–Menger circumradius formula</h2>
+<p><strong>Restatement.</strong> <a class="ref wl-P" href="../papers/P-1985_06_isometric.html" title="On Isometric Embeddings of Graphs">1985_06</a> p.532 [pdf 6], read from the image:</p>
+<ul>
+<li>Theorem 6 prints det(μ(S_i Δ S_j)) = (−1)ⁿ 2ⁿ⁻¹ Σμ(k) Πμ(k).</li>
+<li>“The proof of (8), which we will not give here.”</li>
+<li>The 1986 corrigendum [pdf 11] adds a factor V² to Theorems 4–6.</li>
+</ul>
+<p><strong>Independent derivation.</strong> Put p_i = (√μ_k [k∈S_i])_k. All p_i lie on the sphere with centre (√μ_k/2)_k and ρ² = Σμ/4. Write D = 2ρ²J − 2G_c, where G_c is the Gram matrix of the p_i about the centre: n+1 vectors in ℝⁿ, so det G_c = 0. The paper’s own identity (5) then gives det D = (−1)ⁿ 2ⁿ⁺¹ ρ² det[(p_i−p₀)·(p_j−p₀)], and det[(p_i−p₀)·(p_j−p₀)] = V² Πμ. This yields det D = (−1)ⁿ 2ⁿ⁻¹ (Σμ)(Πμ) V².</p>
+<p>The checks verify, in exact arithmetic on 300 random weighted families (n ≤ 6, V ∈ {1,2,3,4}), that:</p>
+<ul>
+<li>det CM = (−1)ⁿ⁺¹ 2ⁿ det G, where CM is the bordered Cayley–Menger matrix;</li>
+<li>det D = −2ρ² det CM;</li>
+<li>1/(1ᵀD⁻¹1) = 2ρ², which computes ρ² independently.</li>
+</ul>
+<p>Signs and normalisation match exactly, including V².</p>
+<p><strong>Attacks tried.</strong></p>
+<ul>
+<li>Zero weights: both sides are 0. The family is then not full-dimensional in √μ coordinates, and the circumradius identity holds trivially.</li>
+<li>“Explains V²”: partly overstated. The paper’s own Gramian proof of Theorem 4 already produces (2ⁿV)²; the slip is only the sentence “has volume 2ⁿ”. The circumradius view is a short proof of the weighted Theorem 6, which the paper leaves unproved. It does not uncover anything the corrected Theorem 4 proof hides.</li>
+<li>New small erratum: <a class="ref wl-P" href="../papers/P-1985_06_isometric.html" title="On Isometric Embeddings of Graphs">1985_06</a> p.532 prints “det(D(K₂)) = −1, cof(K₂) = 2”. The correct value is cof D(K₂) = −2, which is the value <a class="ref wl-P" href="../papers/P-1977_01_distance_matrix.html" title="On the distance matrix of a directed graph">1977_01</a> itself uses. With +2 the tree formula would come out with the wrong sign for odd n−1.</li>
+</ul>
+<p><strong>Verdict: CONFIRMED</strong> (the identification is exact). “Explains the V²” should read: “gives a three-line proof of the weighted Theorem 6 in which V² appears naturally; the unweighted slip was only the volume sentence.”</p>
+<p><strong>Novelty hint:</strong> likely-known. Hamming distance as squared Euclidean distance on the cube and the Cayley–Menger circumradius formula are both classical [external — verify]. The zettelkasten itself already has det D/cof D = 2R² (batch 10).</p>
+<hr />
+<h2 id="86-products-of-franklwilson-blocks-make-every-brick-with-2-l">#86: products of Frankl–Wilson blocks make every brick with Σλ² &lt; 4 sphere-Ramsey (1983_04), with #110 crediting Frankl–Rödl (1990_12 fn 4)</h2>
+<p><strong>Restatement.</strong> <a class="ref wl-P" href="../papers/P-1983_04_n_sphere_ramsey.html" title="Euclidean Ramsey Theorems on the n-Sphere">1983_04</a> p.111 [pdf 7] says it expects that any brick with Σλᵢ² &lt; 4 is sphere-Ramsey: “We can only prove this in the case m=1”, and “unable to prove this for even the case m=2”. <a class="ref wl-P" href="../papers/P-1990_12_euclidean_ramsey.html" title="Topics in Euclidean Ramsey Theory">1990_12</a> p.210 [pdf 12], read from the image, says: “It seems likely that this should hold in fact for any rectangular parallelepiped with main diagonal length less than 2⁴”. Footnote 4 reads: “This has now been proved by Frankl and Rödl (to appear).”</p>
+<p><strong>Proof check.</strong> The argument works step by step:</p>
+<ul>
+<li><strong>Block geometry.</strong> S_i consists of the balanced ±β_i vectors in ℝ^{2N_i}, with N_i = (1+ε)q_i and β_i² = λ_i²/(8q_i). A point has squared norm (1+ε)λ_i²/4. If two +sets meet in N−q points, the points differ in 2q coordinates and are at distance λ_i. When ε &lt; 1, N−q is the only intersection size ≡ N (mod q) in [0, N−1], so Frankl–Wilson (q a power of 2) forces that distance within any colour class larger than C(2N, q−1).</li>
+<li><strong>Inequality (2).</strong> For fixed ε it holds for every r once q is large, because H(1/(2+2ε)) &lt; ln 2. Checked for r up to 2²⁰.</li>
+<li><strong>Product step.</strong> The q_i are chosen in order with r^{|S₁|⋯|S_{i−1}|} colours, and colouring by pattern is the standard Hales–Jewett-type induction of Theorem 2. The output {α}×Π{s_i,s′_i} is congruent to the brick because the blocks occupy orthogonal coordinates.</li>
+<li><strong>Radius.</strong> α² = 1 − Σ(1+ε_i)λ_i²/4 ≥ 0 can be arranged exactly when Σλ² &lt; 4.</li>
+<li><strong>Definitions.</strong> The 1983 definition (orthogonal images) and the 1990 definition (congruent copies on S^N) agree here. A full-dimensional brick on the unit sphere always has circumradius ρ and its affine hull at distance √(1−ρ²) from the origin, so every congruent copy on the sphere is an orthogonal image.</li>
+</ul>
+<p>The exact-arithmetic check covers a 1.5×1.2 brick and the smallest Frankl–Wilson instance (20 points, independence number 4 ≤ 6). No gap found.</p>
+<p><strong>Does it match Frankl–Rödl?</strong> Within the corpus, footnote 4 is attached to exactly “rectangular parallelepiped with main diagonal length less than 2”, and diagonal² = Σλ² &lt; 4, so the statements coincide. Caution: footnote 2 on p.203 [pdf 5] uses the identical wording (“This has now been proved by Frankl and Rödl (to appear)”) for “every non-degenerate simplex is Ramsey”. Which Frankl–Rödl paper footnote 4 means, and whether its theorem is literally the brick statement, cannot be decided from the corpus. The Q-note’s identification with “A partition property of simplices in Euclidean space” is an assumption [external — verify]. I believe Matoušek–Rödl (1995) later proved the general statement that sets of circumradius &lt; 1 are sphere-Ramsey [external — verify].</p>
+<p><strong>Verdict: CONFIRMED.</strong> The argument is complete given the Frankl–Wilson theorem. Its statement is exactly the one footnote 4 credits to Frankl–Rödl, though whose proof method that is cannot be checked from the corpus.</p>
+<p><strong>Novelty hint:</strong> likely-known (Frankl–Rödl per footnote 4; Matoušek–Rödl).</p>
+<hr />
+<h2 id="87-in-a-negative-type-graph-the-edges-are-roots-is-non-ortho">#87: in a negative-type graph the edges are roots, θ is non-orthogonality, and the canonical factors are ADE components (1984_02)</h2>
+<p><strong>Premise (image of <a class="ref wl-P" href="../papers/P-1984_02_isometric_embedding.html" title="On Isometric Embeddings of Graphs">1984_02</a> p.317 [pdf 11]).</strong> The relation is “e ~ e′ ⇔ e′ intersects at least two of N(x,y), N(y,x), S(x,y)”. The equivalence classes are those of its transitive closure, the relation <a class="ref wl-P" href="../papers/P-1985_06_isometric.html" title="On Isometric Embeddings of Graphs">1985_06</a> uses for the canonical factors. With |p_u − p_v|² = 2d(u,v) (Schoenberg), (p_x−p_y)·(p_{x′}−p_{y′}) = d(x,y′) + d(y,x′) − d(x,x′) − d(y,y′) = −(a−b). Here a, b ∈ {−1,0,1} record which of N(x,y), N(y,x), S(x,y) contain x′ and y′. So “intersects two of the sets” ⇔ a ≠ b ⇔ the edge vectors are not orthogonal. The checks confirm this equivalence against Graham’s set definition on every edge pair of all graphs tested.</p>
+<p><strong>Root-lattice step.</strong> The Gram matrix is integral, so the Z-span is a lattice generated by norm-2 vectors: an even lattice, and therefore a root lattice (Witt). A root of an orthogonal sum lies in one summand. Edges connected by non-orthogonality therefore generate an irreducible component, and the θ̂-classes are the irreducible components, each of type A, D or E.</p>
+<p><strong>Independent computation.</strong> For each class I computed the rank, the discriminant of a Z-basis obtained by integer HNF, and the number of roots by reflection closure, then matched (rank, det, #roots) to the ADE table:</p>
+<table>
+<thead>
+<tr>
+<th>graph</th>
+<th>type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K₅−K₃ = K_{1,1,3}</td>
+<td>D₄ (24 roots, det 4)</td>
+</tr>
+<tr>
+<td>K₇−P₃ (both readings of P₃: two or three path edges)</td>
+<td>E₆</td>
+</tr>
+<tr>
+<td>K₇−e</td>
+<td>D₆</td>
+</tr>
+<tr>
+<td>C₅</td>
+<td>A₄</td>
+</tr>
+<tr>
+<td>K_{2,2,2,2}</td>
+<td>D₄</td>
+</tr>
+<tr>
+<td>K₃×K₃</td>
+<td>A₂ ⊕ A₂</td>
+</tr>
+</tbody>
+</table>
+<p>K₅−K₃ violates the hypermetric inequality with b = (1,1,1,−1,−1), giving +1.</p>
+<p><strong>Attacks / corrections.</strong></p>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-1984_02_isometric_embedding.html" title="On Isometric Embeddings of Graphs">1984_02</a> p.319 [pdf 13] prints the non-hypermetric example as “K₃ + {e}”, read from the image. Read literally (triangle joined to an edge) that is K₅, which is ℓ₁-embeddable. The intended graph is K̄₃ + e = K₅−K₃, as <a class="ref wl-P" href="../papers/P-1988_03_isometric_embeddings.html" title="Isometric Embeddings of Graphs">1988_03</a> p.148 [pdf 16] prints it, so the reader’s reading is right and the 1984 text has a misprint.</li>
+<li>“K₅−K₃ is the smallest graph with a D type” (batch log) is not unique: on ≤ 5 vertices exactly two negative-type graphs have a non-A class, K₅−K₃ and K₅−e, both D₄, and K₅−e is ℓ₁-embeddable. The ADE type alone does not separate negative type, hypermetric and ℓ₁, as the reader already says for K₇−e.</li>
+</ul>
+<p><strong>Verdict: CONFIRMED</strong> (definitions and examples). Minor correction: K₅−e is also D₄ on 5 vertices.</p>
+<p><strong>Novelty hint:</strong> likely-known. Root lattices of hypermetric and negative-type graphs are in Terwilliger–Deza (1987) and Deza–Laurent, <em>Geometry of Cuts and Metrics</em> [external — verify]. <a class="ref wl-P" href="../papers/P-1988_03_isometric_embeddings.html" title="Isometric Embeddings of Graphs">1988_03</a>’s note added in proof points there. Phrasing it through the Graham–Winkler θ may be less common.</p>
+<hr />
+<h2 id="88-the-hyperplane-problem-of-1984-03-equals-the-1-anti-hadam">#88: the hyperplane problem of 1984_03 equals the ±1 anti-Hadamard problem, improving δ(n) from 1.618⁻ⁿ to 2.274⁻ⁿ</h2>
+<p><strong>Restatement (images, pp.116, 124–125 [pdf 4, 12–13]).</strong> The distance from 0 to the hyperplane through the rows of a 0/1 matrix A is ‖A⁻¹1‖⁻¹ by (23). The paper has δ(n) ≥ 1/(n^{3/2}χ(n)) and “the triangular matrices t_n … imply δ(n) ≤ c·1.618⁻ⁿ”. Theorem 2 says (10) and (11) hold for ±1 matrices “with different values of c”, including μ_±(n) ≥ c·5.172ⁿ for infinitely many n. The matrices are Φ(A_k) of order 17·2^k + 1 (p.129).</p>
+<p><strong>Independent derivation.</strong> Homogenise y = 1−2x. A ±1 matrix M of order n+1, with the row of the excluded vertex and a constant column, has the hyperplane normal M⁻¹e_r. This gives 1/δ(n)² = 4 max_{M,r,j}(‖M⁻¹e_r‖² − (M⁻¹)²_{jr}); row and column sign changes let any column j serve as the constant column. Averaging and a max-entry argument give 4n·μ(M)/(n+1)² ≤ value ≤ 4μ(M), so the two problems are equivalent up to a polynomial factor in both directions.</p>
+<p>Verified exhaustively for n ≤ 4:</p>
+<ul>
+<li>0/1 side: 1/δ² = 1, 2, 3, 7;</li>
+<li>±1 side: the same maxima;</li>
+<li>the sandwich holds for every M.</li>
+</ul>
+<p>With μ_±(17·2^k+1) ≥ c·5.172<sup>{17·2</sup>k+1} and 5.172 ≈ 2.274², this gives δ(n) ≤ c√n·2.274⁻ⁿ at n = 17·2^k.</p>
+<p><strong>Attack / correction.</strong> The improvement holds only along n = 17·2^k, like Theorem 1’s (10) and (11). For all n, monotonicity (1/δ(n+1)² ≥ 1/δ(n)² + 1) only interpolates, giving roughly 2.274^{−n/2} between those points. The paper’s 1.618⁻ⁿ holds for every n. “The two problems are one problem” is true up to the factor (n+1)²/n.</p>
+<p><strong>Verdict: CONFIRMED-WITH-CORRECTION.</strong> δ(n) ≤ c√n·2.274⁻ⁿ for the infinitely many n = 17·2^k (not for all n), and 1/δ(n)² equals μ_±(n+1) up to a factor between 4n/(n+1)² and 4.</p>
+<p><strong>Novelty hint:</strong> possibly-new. It is not in the corpus. Flat simplices and threshold-gate weights (Alon–Vũ 1997) may contain it or more [external — verify].</p>
+<hr />
+<h2 id="96-det-d-cof-d-1977-01-lp-1987-06-v-g-1988-02-k-3-3-is-the-s">#96: det D/cof D (1977_01) = λ_LP (1987_06) = v(G) (1988_02); K_{3,3} is the smallest graph with λ &lt; λ_LP</h2>
+<p><strong>Premise (image of <a class="ref wl-P" href="../papers/P-1987_06_dynamic_search.html" title="Dynamic Search in Graphs">1987_06</a> p.376 [pdf 26]).</strong> λ_LP = max{z : Σ_u x(u)d(u,v) ≥ z ∀v, Σx = 1, x ≥ 0}. That is literally max_x min_v of a symmetric matrix game, i.e. v(G) of <a class="ref wl-P" href="../papers/P-1988_02_pursuit_evasion.html" title="Pursuit–Evasion Games on Graphs">1988_02</a>. <strong>λ_LP = v(G): CONFIRMED</strong> (definitional).</p>
+<p><strong>Is det D/cof D always equal to v(G)? No.</strong></p>
+<ul>
+<li>cof D = det D·1ᵀD⁻¹1, so the ratio is 1/(1ᵀD⁻¹1).</li>
+<li>It equals v(G) when D⁻¹1 &gt; 0: the equalising strategy is then optimal for both players. Checked on all connected graphs up to 6 vertices.</li>
+<li><a class="ref wl-P" href="../papers/P-1988_02_pursuit_evasion.html" title="Pursuit–Evasion Games on Graphs">1988_02</a> itself says this, at text line 294: “When the distance matrix D is completely mixed, v(D) = v(Dᵀ) because both equal the reciprocal of the sum of the elements of the inverse of D.”</li>
+</ul>
+<p>Counterexamples:</p>
+<ul>
+<li>Star K_{1,3}: det/cof = 3/2, but v = 1 (Red sits at the centre).</li>
+<li>C₄: det D = 0.</li>
+<li>Some 6-vertex graphs have det D ≠ 0 but cof D = 0.</li>
+<li>In 69 graphs on ≤ 6 vertices the ratio is defined and differs from v.</li>
+</ul>
+<p>So the “one number” holds only for completely mixed games.</p>
+<p><strong>K_{3,3}.</strong> I recomputed λ(G) independently as the maximum cycle mean (Karp) of normalised offline work functions, and λ_LP by exact simplex:</p>
+<ul>
+<li>λ = λ_LP for every connected graph on ≤ 5 vertices.</li>
+<li>On 6 vertices exactly three graphs have λ &lt; λ_LP:
+<ul>
+<li>K_{3,3}: 1 &lt; 7/6;</li>
+<li>K_{3,3} plus one edge inside a side: 1 &lt; 11/10;</li>
+<li>K_{3,3} plus one edge inside <strong>each</strong> side: 1 &lt; 15/14.</li>
+</ul></li>
+</ul>
+<p>The batch note’s “K_{3,3} plus two adjacent edges” is wrong: adding two adjacent edges in one side gives λ = λ_LP = 1. λ_LP(K_{n,n}) = (3n−2)/(2n) checked for n = 2..4.</p>
+<p><strong>Verdict: CONFIRMED-WITH-CORRECTION.</strong> λ_LP = v(G) always. det D/cof D = v(G) only when D⁻¹1 &gt; 0 (completely mixed), which <a class="ref wl-P" href="../papers/P-1988_02_pursuit_evasion.html" title="Pursuit–Evasion Games on Graphs">1988_02</a> already states in its own terms. K_{3,3} is the smallest graph with λ &lt; λ_LP (6 vertices, fewest edges). The third 6-vertex exception is K_{3,3} plus one edge in each side.</p>
+<p><strong>Novelty hint:</strong> λ_LP = v(G) is possibly-new as a cross-reference but trivial. The completely-mixed formula is known (Shapley–Snow; in <a class="ref wl-P" href="../papers/P-1988_02_pursuit_evasion.html" title="Pursuit–Evasion Games on Graphs">1988_02</a> itself). The small-graph answer is possibly-new.</p>
+<hr />
+<h2 id="98-the-comparable-compatible-arrays-of-1987-07-are-1985-03-a">#98: the comparable/compatible arrays of 1987_07 are 1985_03 addressings of weighted tournaments, so rank M ≤ l</h2>
+<p><strong>Premise.</strong> <a class="ref wl-P" href="../papers/P-1987_07_comma_free_codes.html" title="A New Result on Comma-Free Codes of Even Word-Length">1987_07</a> p.515 [pdf 3]: comparable means property (2), some r with {x_r,y_r} = {0,1}; compatible means no r ≠ s with x_r = y_s = 1 and x_s = y_r = 0. <a class="ref wl-P" href="../papers/P-1985_03_addressing_problem.html" title="On the Addressing Problem for Directed Graphs">1985_03</a> p.42 defines m_ij = |{k : a_ik = 0, a_jk = 1}|, and Theorem 4 (p.44 [pdf 4]) shows an addressing of length t ⇔ M = BC with 0/1 factors.</p>
+<p><strong>Check.</strong> With m_xy defined as in <a class="ref wl-P" href="../papers/P-1985_03_addressing_problem.html" title="On the Addressing Problem for Directed Graphs">1985_03</a>: comparable ⇔ m_xy + m_yx &gt; 0, and compatible ⇔ m_xy·m_yx = 0. Verified on every pair of words of length ≤ 4. An array of t words of length l is therefore exactly an addressing of length l of a t×t matrix with zero diagonal and m_xy·m_yx = 0 &lt; m_xy + m_yx, so rank M ≤ l. Maximum arrays reproduce t(1..5) = 2, 3, 5, 6, 8, with rank M = l in each case.</p>
+<p><strong>Attack.</strong> The consequence is true but weak. rank M ≤ l is immediate from the factorisation, and <a class="ref wl-P" href="../papers/P-1985_03_addressing_problem.html" title="On the Addressing Problem for Directed Graphs">1985_03</a> itself warns (p.44) that rank arguments fail in the best case: there are zero-diagonal positive matrices of rank 3. Collins–Shor–Stembridge arrays of about l³ rows show that weighted-tournament matrices of rank ≤ l can have about l³ rows. Any rank lower bound in terms of t would therefore have to be at most polynomial, so rank cannot by itself bound t(l) usefully.</p>
+<p><strong>Verdict: CONFIRMED</strong> (exact identification, trivial corollary). Its value as a tool for t(l) is unproven.</p>
+<p><strong>Novelty hint:</strong> possibly-new as a cross-reference (neither paper cites the other); mathematically shallow.</p>
+<hr />
+<h2 id="evidence-files">Evidence files</h2>
+<ul>
+<li><code><a class="ref" href="../code/V-02-checks.html">_verify/V-02-checks.py</a></code> (<code>check_79</code>, <code>check_80</code>, <code>check_81</code>, <code>check_86</code>, <code>check_87</code>, <code>check_88</code>, <code>check_96</code>, <code>check_98</code>)</li>
+<li>Page images (scratchpad, <code>v02_*</code>): <a class="ref wl-P" href="../papers/P-1985_01_covering_radius.html" title="On the Covering Radius of Codes">1985_01</a> p.40; <a class="ref wl-P" href="../papers/P-1985_06_isometric.html" title="On Isometric Embeddings of Graphs">1985_06</a> p.532 (pdf 6); <a class="ref wl-P" href="../papers/P-1984_02_isometric_embedding.html" title="On Isometric Embeddings of Graphs">1984_02</a> pp.317, 319 (pdf 11, 13); <a class="ref wl-P" href="../papers/P-1988_03_isometric_embeddings.html" title="Isometric Embeddings of Graphs">1988_03</a> p.148 (pdf 16); <a class="ref wl-P" href="../papers/P-1984_03_anti_hadamard.html" title="Anti-Hadamard Matrices">1984_03</a> pp.116, 124, 125 (pdf 4, 12, 13); <a class="ref wl-P" href="../papers/P-1987_06_dynamic_search.html" title="Dynamic Search in Graphs">1987_06</a> p.376 (pdf 26)</li>
+<li>Text: <a class="ref wl-P" href="../papers/P-1990_12_euclidean_ramsey.html" title="Topics in Euclidean Ramsey Theory">1990_12</a> lines 160–230 and 560–615 (footnotes 2 and 4); <a class="ref wl-P" href="../papers/P-1988_02_pursuit_evasion.html" title="Pursuit–Evasion Games on Graphs">1988_02</a> line 294; <a class="ref wl-P" href="../papers/P-1977_01_distance_matrix.html" title="On the distance matrix of a directed graph">1977_01</a> lines 150–163 (cof D(G₀) = −2); <a class="ref wl-P" href="../papers/P-1985_03_addressing_problem.html" title="On the Addressing Problem for Directed Graphs">1985_03</a> lines 192–224</li>
+</ul></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

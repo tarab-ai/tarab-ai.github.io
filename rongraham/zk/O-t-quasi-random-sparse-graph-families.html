@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T quasi random sparse graph families · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-O">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="objects.html">Objects</a> · <span class="mono">O-t-quasi-random-sparse-graph-families</span></p><h1>T quasi random sparse graph families</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2002_03_quasi_sparse.html">P-2002_03_quasi_sparse</a></dd></dl><p><strong>Definition.</strong> (Chung–Graham 2002, pp.218–221, 230–238 [pdf 2–5, 14–22].) For <span class="math inline">p=p(n)</span> with <span class="math inline">pn\to\infty</span> and a family <span class="math inline">\mathcal G_p</span> of graphs with <span class="math inline">e(G(n))\sim pn^2/2</span>:</p>
+<ul>
+<li>DISC: <span class="math inline">|e(X)-p\binom{|X|}2|=o(pn^2)</span> for all <span class="math inline">X</span>; DISC(t): the same for <span class="math inline">t</span>-walks between <span class="math inline">X,Y</span>;</li>
+<li>EIG: <span class="math inline">\lambda_1=(1+o(1))pn</span>, <span class="math inline">\lambda_i=o(pn)</span> (<span class="math inline">i&gt;1</span>); EIG(t): <span class="math inline">\sum_i|\lambda_i|^t=(1+o(1))(pn)^t</span>;</li>
+<li>CIRCUIT(t) / CYCLE(t): <span class="math inline">(1+o(1))(pn)^t</span> closed <span class="math inline">t</span>-walks / <span class="math inline">t</span>-cycles;</li>
+<li>AR: <span class="math inline">\sum_v|\deg v-pn|=o(pn^2)</span>; DEG: <span class="math inline">\deg v&lt;cpn</span>;</li>
+<li>U(t), W(t): walk-count uniformity, W(t): <span class="math inline">\sum_u\bigl(e_t(u,S)-p^tn^{t-1}|S|\bigr)^2=o(p^{2t}n^{2t-1})|S|</span> type bounds (as printed, with an extra <span class="math inline">1/\log n</span> in §8). A family is <strong><span class="math inline">t</span>-quasi-random</strong> if it has DISC &amp; U(t) — equivalently (under DEG) EIG(2t), CIRCUIT(2t), CYCLE(2t), W(t). The common count <span class="math inline">(pn)^{2t}</span> is the random value only for <span class="math inline">p\gg n^{-1+1/t}</span>, so <span class="math inline">t</span> is a sparsity scale: <span class="math inline">t=2</span> is the dense theory of <a class="wl wl-O" href="../zk/O-quasi-random-graph-properties.html" title="Quasi random graph properties">O-quasi-random-graph-properties</a>.</li>
+</ul>
+<p><strong>Examples.</strong> Erdős–Rényi polarity graphs (<span class="math inline">p\asymp n^{-1/2}</span>): 3- not 2-quasi-random. Coset graphs <span class="math inline">C_{P,t}</span> (Chung 1989; <span class="math inline">n=P^t-1</span>, degree <span class="math inline">P</span>): claimed <span class="math inline">t</span>-, actually <span class="math inline">(t+1)</span>-quasi-random [reader-computation, see <a class="wl wl-P" href="../papers/P-2002_03_quasi_sparse.html" title="Sparse Quasi-Random Graphs">P-2002_03_quasi_sparse</a> Errata]. LPS Ramanujan graphs <span class="math inline">X^{P,Q}</span>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2002_03_quasi_sparse.html" title="Sparse Quasi-Random Graphs">P-2002_03_quasi_sparse</a> — defined, equivalences, examples</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>generalizes</code> → <a class="wl wl-O" href="../zk/O-quasi-random-graph-properties.html" title="Quasi random graph properties">O-quasi-random-graph-properties</a></li>
+<li><code>same-object</code> → <a class="wl wl-O" href="../zk/O-singer-difference-set.html" title="Singer difference set">O-singer-difference-set</a> — the two algebraic examples are sum graphs of Singer and Bose–Chowla sets (<a class="wl wl-O" href="../zk/O-s-t-set.html" title="S t set">O-s-t-set</a>). [reader’s inference]</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2002_03_quasi_sparse.html">Sparse Quasi-Random Graphs</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-combinatorial-probability.html">Combinatorial identities behind probability theorems</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-does-discrepancy-imply-the-eigenvalue-property-for-sparse-graphs.html">Q-does-discrepancy-imply-the-eigenvalue-property-for-sparse-graphs</a></li><li><a class="wl wl-Q" href="../zk/Q-sparse-quasi-random-graphs-count-every-subgraph-of-girth-at-least-2t.html">Q-sparse-quasi-random-graphs-count-every-subgraph-of-girth-at-least-2t</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">2</span></h3><ul><li><a class="wl wl-O" href="../zk/O-quasi-random-graph-properties.html">O-quasi-random-graph-properties</a></li><li><a class="wl wl-O" href="../zk/O-s-t-set.html">O-s-t-set</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-29.html">Batch 29</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

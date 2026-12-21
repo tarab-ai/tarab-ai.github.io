@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K by k parity arrays for marking lines · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-T">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="techniques.html">Techniques</a> · <span class="mono">T-k-by-k-parity-arrays-for-marking-lines</span></p><h1>K by k parity arrays for marking lines</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2012_02_lines.html">P-2012_02_lines</a></dd></dl><p><strong>Statement.</strong> (Butler–Graham, <a class="ref wl-P" href="../papers/P-2012_02_lines.html" title="A note on marking lines in [k]^n">2012_02</a> Prop. 7, p.7.) To mark lines in <span class="math inline">[k]^n</span>, write a point as <span class="math inline">(x_1,\dots,x_{n-2},S+i,S+j)</span> with <span class="math inline">S=\sum_{l\le n-2}x_l \bmod k</span> and <span class="math inline">(i,j)\in[k]^2</span>. Fill each cell <span class="math inline">(i,j)</span> of a <span class="math inline">k\times k</span> array with a set of symbols from <span class="math inline">\{1,\dots,n-2,\sigma_1,\sigma_2\}</span>. Symbol <span class="math inline">l</span> in cell <span class="math inline">(i,j)</span> means: for every point of type <span class="math inline">(i,j)</span>, the line in direction <span class="math inline">l</span> marks that point. (<span class="math inline">\sigma_1,\sigma_2</span> are the last two directions.) Changing <span class="math inline">x_l</span> (<span class="math inline">l\le n-2</span>) shifts both offsets, so a point’s type moves along a diagonal. The array conditions make each line marked exactly once:</p>
+<ul>
+<li>each symbol <span class="math inline">l\le n-2</span> occurs exactly once on each “diagonal”;</li>
+<li><span class="math inline">\sigma_1</span> occurs once in each column;</li>
+<li><span class="math inline">\sigma_2</span> occurs once in each row.</li>
+</ul>
+<p>Then point <span class="math inline">(i,j)</span> is marked <span class="math inline">|{\rm cell}(i,j)|</span> times.</p>
+<p><strong>Context.</strong> This reduces the <span class="math inline">k^n</span>-point problem to a <span class="math inline">k^2</span>-cell combinatorial design, independent of <span class="math inline">n</span> except through the number of symbols. Table 2, the Appendix and the families <span class="math inline">[1,n]^n_{n-1}</span>, <span class="math inline">[1,n-1]^n_{n-2}</span> are all such arrays. [reader-computation <code>check_12_02</code>] All were verified, and one misprint was found in the <span class="math inline">[1,n]^n_{n-1}</span> family.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2012_02_lines.html" title="A note on marking lines in [k]^n">P-2012_02_lines</a> p.7 — introduced; pp.9–12 — arrays</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-thickened-hamming-balls-as-sinks-for-degree-constrained-orientations.html" title="Thickened hamming balls as sinks for degree constrained orientations">T-thickened-hamming-balls-as-sinks-for-degree-constrained-orientations</a> — sum-mod-<span class="math inline">k</span> coordinates generalise the parity used for <span class="math inline">k=2</span>. [reader’s inference]</li>
+<li><code>could-apply-to</code> → <a class="wl wl-Q" href="../zk/Q-two-value-line-markings-of-k-to-the-n-hat-guessing-with-k-colours.html" title="Two value line markings of k to the n hat guessing with k colours">Q-two-value-line-markings-of-k-to-the-n-hat-guessing-with-k-colours</a> — <strong>but not to its last <span class="math inline">n=6</span> case.</strong> [reader’s proof + reader-computation <code>check_12_02</code>] No Prop. 7 array gives <span class="math inline">[0,k]^{k+1}_k</span> for <span class="math inline">k\ge4</span>: the <span class="math inline">k+1</span> full cells would each miss one symbol, while all <span class="math inline">k-1</span> ordinary symbols must be missed on the single doubled diagonal. So <span class="math inline">[0,5]^6_5</span>, <span class="math inline">[0,6]^7_6</span> and <span class="math inline">[0,7]^8_7</span> need a different idea, for example arrays over three or more “free” coordinates.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2012_02_lines.html">A note on marking lines in [k]^n</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-two-value-line-markings-of-k-to-the-n-exist-for-at-most-five-players.html">R-two-value-line-markings-of-k-to-the-n-exist-for-at-most-five-players</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-two-value-line-markings-of-k-to-the-n-hat-guessing-with-k-colours.html">Q-two-value-line-markings-of-k-to-the-n-hat-guessing-with-k-colours</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-35.html">Batch 35</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

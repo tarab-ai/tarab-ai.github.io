@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reducing a sequence inequality to an extremal problem on permutations of a window · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-T">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="techniques.html">Techniques</a> · <span class="mono">T-reducing-a-sequence-inequality-to-an-extremal-problem-on-permutations-of-a-window</span></p><h1>Reducing a sequence inequality to an extremal problem on permutations of a window</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1981_12_irregularities.html">P-1981_12_irregularities</a></dd></dl><p><strong>Statement.</strong> To bound a constant <span class="math inline">C</span> such that <span class="math inline">|x_{m+n}-x_m|\ge C/n</span> for all large <span class="math inline">m</span> and all <span class="math inline">n</span>: take a window of <span class="math inline">N</span> consecutive terms <span class="math inline">x_{M+1},\dots,x_{M+N}</span> and sort them by value. Let <span class="math inline">\pi(i)</span> be the time index of the <span class="math inline">i</span>-th smallest. For any increasing chain <span class="math inline">i_1&lt;\dots&lt;i_t</span> of ranks the corresponding points are increasing in <span class="math inline">[0,1]</span>, so <span class="math display">1\ \ge\ \sum_k\big(x_{(i_{k+1})}-x_{(i_k)}\big)\ \ge\ C\sum_k\frac1{|\pi(i_{k+1})-\pi(i_k)|}.</span> Hence <span class="math inline">C\le1/u(\pi)\le1/u_N</span> for every <span class="math inline">N</span>, where <span class="math inline">u_N</span> is the solution of a purely combinatorial extremal problem over permutations (<a class="wl wl-R" href="../zk/R-the-extremal-numbers-u-m-for-sums-of-reciprocal-differences-along-a-permutation.html" title="The extremal numbers u m for sums of reciprocal differences along a permutation">R-the-extremal-numbers-u-m-for-sums-of-reciprocal-differences-along-a-permutation</a>). The analytic statement about real sequences has become: <em>every permutation has a chain along which the reciprocals of the jumps add up to at least <span class="math inline">u_N</span></em>.</p>
+<p><strong>Remarks.</strong> [reader’s inference] The same compression — “only the order type of a window matters” — underlies Erdős–Szekeres-type arguments and the de Bruijn–Erdős theorem (where the chain is the whole sorted window and the weights are <span class="math inline">1/\max</span> index). What is new here is letting the chain <em>skip</em> points: skipping is what makes the extremal problem a knapsack rather than a sum over consecutive gaps.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1981_12_irregularities.html" title="On Irregularities of Distribution">P-1981_12_irregularities</a> pp.185–187 [pdf 5–7]</li>
+<li><a class="wl wl-P" href="../papers/P-2018_02_2D.html" title="Well dispersed sequences in [0,1]^d">P-2018_02_2D</a> §§4–5 — generalised to <span class="math inline">d</span> permutations (sort the window by each coordinate); gives <span class="math inline">\alpha_d^{(N)}\le d/\varphi_d^{(N)}</span>, see <a class="wl wl-O" href="../zk/O-common-monotone-subsequences-of-permutations-and-phi-n.html" title="Common monotone subsequences of permutations and phi n">O-common-monotone-subsequences-of-permutations-and-phi-n</a>. (batch 39)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-the-extremal-numbers-u-m-for-sums-of-reciprocal-differences-along-a-permutation.html" title="The extremal numbers u m for sums of reciprocal differences along a permutation">R-the-extremal-numbers-u-m-for-sums-of-reciprocal-differences-along-a-permutation</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-counting-gap-types-by-starting-and-terminal-points.html" title="Counting gap types by starting and terminal points">T-counting-gap-types-by-starting-and-terminal-points</a> — the 1976 gap paper also replaces a statement about real points on a circle by combinatorics of their order.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1981_12_irregularities.html">On Irregularities of Distribution</a></li><li><a class="wl wl-P" href="../papers/P-2018_02_2D.html">Well dispersed sequences in [0,1]^d</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-distribution-modulo-one.html">Distribution modulo one and Diophantine approximation</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-every-sequence-has-c-of-x-at-most-0-3944-with-equality-for-an-even-fibonacci-sequence.html">R-every-sequence-has-c-of-x-at-most-0-3944-with-equality-for-an-even-fibonacci-sequence</a></li><li><a class="wl wl-R" href="../zk/R-the-extremal-numbers-u-m-for-sums-of-reciprocal-differences-along-a-permutation.html">R-the-extremal-numbers-u-m-for-sums-of-reciprocal-differences-along-a-permutation</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-common-monotone-subsequences-of-permutations-and-phi-n.html">O-common-monotone-subsequences-of-permutations-and-phi-n</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-15.html">Batch 15</a> · <a href="../method/batch-39.html">Batch 39</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

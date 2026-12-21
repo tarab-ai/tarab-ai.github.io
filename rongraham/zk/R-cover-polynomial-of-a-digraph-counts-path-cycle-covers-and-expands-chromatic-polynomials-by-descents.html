@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cover polynomial of a digraph counts path cycle covers and expands chromatic polynomials by descents · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-cover-polynomial-of-a-digraph-counts-path-cycle-covers-and-expands-chromatic-polynomials-by-descents</span></p><h1>Cover polynomial of a digraph counts path cycle covers and expands chromatic polynomials by descents</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1995_04_cover_polynomial.html">P-1995_04_cover_polynomial</a></dd></dl><p><strong>Statement.</strong> (Chung–Graham 1995.) For a digraph <span class="math inline">D</span> on <span class="math inline">n</span> vertices (loops allowed) with cover polynomial <span class="math inline">C(D;x,y)</span> (<a class="wl wl-O" href="../zk/O-cover-polynomial-of-a-digraph.html" title="Cover polynomial of a digraph">O-cover-polynomial-of-a-digraph</a>):</p>
+<ol type="1">
+<li><strong>Theorem 1</strong> (p.276 [pdf 4]): <span class="math inline">C(D;x,y)=\sum_{i,j}c_D(i,j)\,x^{\underline i}y^j</span>, <span class="math inline">c_D(i,j)=\#</span> covers of <span class="math inline">V</span> by <span class="math inline">i</span> disjoint directed paths and <span class="math inline">j</span> disjoint directed cycles.</li>
+<li><strong>Fact 1</strong> (p.279 [pdf 7]): <span class="math inline">c_D(n-i)=r_B(i)</span>, the rook numbers of the board of <span class="math inline">D</span>; <span class="math inline">C(D;x,1)=\Delta(D;x)=\sum_k\delta_D(k)\binom{x+k}n</span>, <span class="math inline">\delta_D(k)</span> the number of permutations with <span class="math inline">k</span> drops (<span class="math inline">u\pi(u)\in E</span>).</li>
+<li>For a poset <span class="math inline">P</span>: <span class="math inline">\Delta(P;x)=\chi(\mathrm{inc}(P);x)</span> (GJW 1978; <a class="wl wl-R" href="../zk/R-binomial-drop-polynomial-of-a-poset-is-the-chromatic-polynomial-of-its-incomparability-graph.html" title="Binomial drop polynomial of a poset is the chromatic polynomial of its incomparability graph">R-binomial-drop-polynomial-of-a-poset-is-the-chromatic-polynomial-of-its-incomparability-graph</a>).</li>
+<li><strong>Theorem 2</strong> (p.281 [pdf 9]; proof omitted): for every graph <span class="math inline">G</span>, <span class="math inline">\chi(G;x)=\sum_k\sigma_G(k)\binom{x+k}n</span>, <span class="math inline">\sigma_G(k)</span> the number of permutations with <span class="math inline">k</span> <span class="math inline">G</span>-descents (a descent of the rank <span class="math inline">\rho</span>, ties broken by label).</li>
+<li><strong>Theorem 3</strong> (p.282 [pdf 10]): <span class="math inline">C(D;x,y)=\sum_{k,c,s}\theta_D(k,c,s)\binom{x+k}{n-c}(y-1)^s</span> with non-negative <span class="math inline">\theta_D</span> counting (cycle system <span class="math inline">\gamma</span> with <span class="math inline">c</span> edges in <span class="math inline">s</span> cycles, permutation <span class="math inline">\pi</span> with <span class="math inline">\gamma\subseteq\mathrm{drop}(\pi)</span>, <span class="math inline">d(\pi)=k+c</span>).</li>
+<li>Reciprocity (Chow; Gessel; p.288 [pdf 16]): <span class="math inline">C(\bar D;x,y)=(-1)^nC(D;-x-y,y)</span>.</li>
+</ol>
+<p>[reader-computation <code>check_95_04</code>] 1, 4, 5, 6 checked on random digraphs with <span class="math inline">n\le5</span>; Theorem 2 on all labelled graphs with <span class="math inline">n\le5</span>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1995_04_cover_polynomial.html" title="On the Cover Polynomial of a Digraph">P-1995_04_cover_polynomial</a> pp.273–290 [pdf 1–17] — introduced</li>
+<li><a class="wl wl-P" href="../papers/P-2016_04_cover.html" title="The matrix cover polynomial">P-2016_04_cover</a> — weighted generalisation; Theorem 2 is the reciprocity at general <span class="math inline">t</span> (batch 38)</li>
+<li><a class="wl wl-P" href="../papers/P-2017_02_drop_poly.html" title="The drop polynomial of a weighted digraph">P-2017_02_drop_poly</a> — the <span class="math inline">y=1</span> recursion re-proved for multidigraphs (Theorem 3), reciprocity at <span class="math inline">y=1</span> (Theorem 9), uncited as such (batch 38)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>generalizes</code> → <a class="wl wl-R" href="../zk/R-binomial-drop-polynomial-of-a-poset-is-the-chromatic-polynomial-of-its-incomparability-graph.html" title="Binomial drop polynomial of a poset is the chromatic polynomial of its incomparability graph">R-binomial-drop-polynomial-of-a-poset-is-the-chromatic-polynomial-of-its-incomparability-graph</a></li>
+<li><code>generalizes</code> → <a class="wl wl-R" href="../zk/R-number-of-period-n-juggling-patterns-with-fewer-than-b-balls-is-b-to-the-n.html" title="Number of period n juggling patterns with fewer than b balls is b to the n">R-number-of-period-n-juggling-patterns-with-fewer-than-b-balls-is-b-to-the-n</a> — Worpitzky.</li>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-drops-and-descents-of-permutations-are-equidistributed.html" title="Drops and descents of permutations are equidistributed">R-drops-and-descents-of-permutations-are-equidistributed</a></li>
+<li><code>analogous-to</code> ← <a class="wl wl-R" href="../zk/R-fibonacci-permutations-and-product-formulas-for-one-sided-restricted-permutations.html" title="Fibonacci permutations and product formulas for one sided restricted permutations">R-fibonacci-permutations-and-product-formulas-for-one-sided-restricted-permutations</a> — Ferrers-board rook theory and permanents of 0/1 matrices. (batch 28)</li>
+<li><code>generalizes</code> ← <a class="wl wl-R" href="../zk/R-matrix-cover-polynomial-deletion-contraction-reciprocity-and-symmetric-function-version.html" title="Matrix cover polynomial deletion contraction reciprocity and symmetric function version">R-matrix-cover-polynomial-deletion-contraction-reciprocity-and-symmetric-function-version</a> (batch 38)</li>
+<li><code>same-object</code> ← <a class="wl wl-R" href="../zk/R-binomial-drop-polynomial-of-a-digraph-deletion-contraction-acyclic-orientations-and-reciprocity.html" title="Binomial drop polynomial of a digraph deletion contraction acyclic orientations and reciprocity">R-binomial-drop-polynomial-of-a-digraph-deletion-contraction-acyclic-orientations-and-reciprocity</a> — at <span class="math inline">y=1</span> for simple digraphs (batch 38)</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>contributes</code> ← <a class="wl wl-P" href="../papers/P-1995_04_cover_polynomial.html" title="On the Cover Polynomial of a Digraph">P-1995_04_cover_polynomial</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1995_04_cover_polynomial.html">On the Cover Polynomial of a Digraph</a></li><li><a class="wl wl-P" href="../papers/P-2016_04_cover.html">The matrix cover polynomial</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">3</span></h3><ul><li><a class="wl wl-R" href="../zk/R-drop-polynomial-partial-permutation-expansion-reduction-contraction-and-reciprocity.html">R-drop-polynomial-partial-permutation-expansion-reduction-contraction-and-reciprocity</a></li><li><a class="wl wl-R" href="../zk/R-fibonacci-permutations-and-product-formulas-for-one-sided-restricted-permutations.html">R-fibonacci-permutations-and-product-formulas-for-one-sided-restricted-permutations</a></li><li><a class="wl wl-R" href="../zk/R-matrix-cover-polynomial-deletion-contraction-reciprocity-and-symmetric-function-version.html">R-matrix-cover-polynomial-deletion-contraction-reciprocity-and-symmetric-function-version</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-rook-polynomial-descent-and-p-partition-connections-of-the-matrix-cover-polynomial.html">Q-rook-polynomial-descent-and-p-partition-connections-of-the-matrix-cover-polynomial</a></li><li><a class="wl wl-Q" href="../zk/Q-which-chromatic-polynomials-are-not-drop-polynomials-of-a-digraph.html">Q-which-chromatic-polynomials-are-not-drop-polynomials-of-a-digraph</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-26.html">Batch 26</a> · <a href="../method/batch-28.html">Batch 28</a> · <a href="../method/batch-38.html">Batch 38</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

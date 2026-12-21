@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No odd equilateral polygon in the integer lattice · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-no-odd-equilateral-polygon-in-the-integer-lattice</span></p><h1>No odd equilateral polygon in the integer lattice</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1973_04_euclidean_ramsey_ii.html">P-1973_04_euclidean_ramsey_ii</a></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1973_04_euclidean_ramsey_ii.html" title="Euclidean Ramsey theorems II">1973_04</a> Theorem 10, p.543 [pdf 15].) Let <span class="math inline">K</span> be a closed polygon with an odd number of sides, all of length <span class="math inline">d</span> (sides may cross). Then the integer lattice <span class="math inline">\mathbb Z^2</span> contains no polygon congruent to <span class="math inline">K</span>. In particular it contains no equilateral triangle of any side.</p>
+<p><strong>Proof.</strong> Let the side vectors be <span class="math inline">(x_i,y_i)</span>, <span class="math inline">x_i^2+y_i^2=d^2</span>, <span class="math inline">\sum x_i=\sum y_i=0</span>. Let <span class="math inline">2^q</span> be the largest power of 2 dividing all coordinates of all integer solutions of <span class="math inline">x^2+y^2=d^2</span>, and divide by it. Looking at <span class="math inline">d^2/2^{2q}</span> mod 4: either every reduced pair is (odd, even) in some order, or every reduced pair is (odd, odd). In the first case each step changes exactly one of the two coordinate sums by an odd amount, in the second both; an odd number of steps cannot return both sums to 0.</p>
+<p>[reader-computation] For every <span class="math inline">d^2\le130</span> closed walks with steps of length <span class="math inline">d</span> in <span class="math inline">\mathbb Z^2</span> exist with 2, 4, 6 steps and never with 1, 3, 5, 7.</p>
+<p><strong>Context.</strong> Offered as an example where rescaling a configuration does not help to find it in a lattice (unlike pairs: there are more pairs at distance 5 than at distance 1 in the <span class="math inline">n\times n</span> lattice).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1973_04_euclidean_ramsey_ii.html" title="Euclidean Ramsey theorems II">P-1973_04_euclidean_ramsey_ii</a> p.543 [pdf 15] — proved</li>
+<li><a class="wl wl-P" href="../papers/P-2010_10_lattice.html" title="Tiling polygons with lattice triangles">P-2010_10_lattice</a> p.3 [pdf 3] — the same parity step on <span class="math inline">p^2+s^2</span> (<span class="math inline">\equiv2\pmod4</span> against <span class="math inline">aq^2\equiv0\pmod4</span>) excludes 2 from vertex denominators of lattice-triangle tilings (Theorem 4). (batch 34)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-cayley-menger-determinant-modulo-m.html" title="Cayley menger determinant modulo m">T-cayley-menger-determinant-modulo-m</a> — both obstruct integer-distance configurations by a 2-adic parity count; the same authors (Graham, Rothschild, Straus) use the mod-16 version a year later.</li>
+<li><code>could-apply-to</code> → <a class="wl wl-Q" href="../zk/Q-two-distance-sets-with-odd-or-prime-to-three-distances.html" title="Two distance sets with odd or prime to three distances">Q-two-distance-sets-with-odd-or-prime-to-three-distances</a> — hypothesis: a 2-adic valuation argument on coordinates, as here, might replace the determinant when only two distances occur. [reader’s inference]</li>
+<li><code>analogous-to</code> ← <a class="wl wl-R" href="../zk/R-n-plus-two-points-with-odd-distances-iff-sixteen-divides-n-plus-two.html" title="N plus two points with odd distances iff sixteen divides n plus two">R-n-plus-two-points-with-odd-distances-iff-sixteen-divides-n-plus-two</a> — <a class="ref wl-P" href="../papers/P-1974_02_odd_distance.html" title="Are there n+2 points in E^n with odd integral distances?">1974_02</a> (three of the same authors): odd integral distances force <span class="math inline">16\mid n+2</span>. (batch 07)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">3</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1973_04_euclidean_ramsey_ii.html">Euclidean Ramsey theorems II</a></li><li><a class="wl wl-P" href="../papers/P-1974_02_odd_distance.html">Are there n+2 points in E^n with odd integral distances?</a></li><li><a class="wl wl-P" href="../papers/P-2010_10_lattice.html">Tiling polygons with lattice triangles</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-discrete-geometry.html">Discrete and extremal geometry</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-n-plus-two-points-with-odd-distances-iff-sixteen-divides-n-plus-two.html">R-n-plus-two-points-with-odd-distances-iff-sixteen-divides-n-plus-two</a></li><li><a class="wl wl-R" href="../zk/R-vertices-of-lattice-triangle-tilings-have-denominators-built-from-sums-of-two-squares.html">R-vertices-of-lattice-triangle-tilings-have-denominators-built-from-sums-of-two-squares</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-two-distance-sets-with-odd-or-prime-to-three-distances.html">Q-two-distance-sets-with-odd-or-prime-to-three-distances</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-34.html">Batch 34</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

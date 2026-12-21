@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Johnson conjecture rational sums are telescoping · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-johnson-conjecture-rational-sums-are-telescoping</span></p><h1>Johnson conjecture rational sums are telescoping</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1970-TM_certain_sums.html">P-1970-TM_certain_sums</a></dd><dt>status</dt><dd>open (in the corpus: neither proved nor refuted there); refuted as stated by a reader's counterexample, see below</dd></dl><p><strong>Statement.</strong> (S. C. Johnson, “Several Interesting Problems”, Bell Labs Memorandum for File, 1 July 1970; as quoted in the Graham–Pollak memo, p.1 [pdf 2]. All rational functions are over the reals.)</p>
+<ul>
+<li><strong>Query.</strong> For which rational functions <span class="math inline">r(x,y)</span> is <span class="math inline">R(n)=\sum_{k=1}^nr(n,k)</span> a rational function of <span class="math inline">n</span>?</li>
+<li><strong>Conjecture.</strong> <span class="math inline">R(n)</span> is a rational function of <span class="math inline">n</span> if and only if <span class="math inline">r(x,y)=s(x,y+1)-s(x,y)</span> for some rational function <span class="math inline">s(x,y)</span>.</li>
+</ul>
+<p>“No counterexamples to this conjecture are known at present” (memo p.2 [pdf 3]). Corollaries Johnson drew: <span class="math inline">\sum_{k=1}^n\frac1{k+p(n)}</span> and <span class="math inline">\sum_{k=1}^n\frac1{k^2+p^2(n)}</span> are not rational functions of <span class="math inline">n</span>.</p>
+<p><strong>Context.</strong> Arose “in nonnumerical computer methods” — symbolic summation. Graham and Pollak prove instances of the corollaries by ad hoc means (<a class="wl wl-R" href="../zk/R-graham-pollak-sums-that-are-not-rational-functions.html" title="Graham pollak sums that are not rational functions">R-graham-pollak-sums-that-are-not-rational-functions</a>) “thus providing evidence in support of the conjecture”.</p>
+<p><strong>Reader’s finding</strong> (a hypothesis in the sense of the conventions; elementary and machine-checked, <code><a class="ref" href="../code/batch-04-checks.html">_log/batch-04-checks.py</a></code>). The “only if” direction fails:</p>
+<ol type="1">
+<li><span class="math inline">r_1(x,y)=\dfrac1y-\dfrac1{x+1-y}</span>: <span class="math inline">R(n)=0</span> identically (reverse the order of summation), but <span class="math inline">r_1</span> is not a <span class="math inline">y</span>-difference of a rational function, since for generic <span class="math inline">x</span> its poles <span class="math inline">y=0</span> and <span class="math inline">y=x+1</span> are simple and lie in different cosets of <span class="math inline">\mathbb Z</span> (a difference <span class="math inline">s(y+1)-s(y)</span> has two poles in any coset where it has one).</li>
+<li><span class="math inline">r_2(x,y)=\dfrac1{x+y}-\dfrac1{2y-1}+\dfrac1{2y}</span>: <span class="math inline">R(n)=0</span> identically, by <span class="math inline">\sum_{k=1}^n\frac1{n+k}=\sum_{k=1}^{2n}\frac{(-1)^{k+1}}k</span>; poles at <span class="math inline">y=-x,\frac12,0</span>, one per coset. More generally any <span class="math inline">r(x,y)=g(x,y)-g(x,x+1-y)</span> has <span class="math inline">R\equiv0</span>. The Query (characterise all such <span class="math inline">r</span>) remains: besides telescoping one must allow at least the reflection <span class="math inline">y\mapsto x+1-y</span> and identities that rescale <span class="math inline">y</span>.</li>
+</ol>
+<p>[external — verify] Whether a rational <span class="math inline">r(y)</span> is a rational difference is decidable by Abramov’s algorithm; the parametric definite problem is the setting of creative telescoping (Zeilberger).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1970-TM_certain_sums.html" title="Some Remarks on Certain Sums of Rational Functions">P-1970-TM_certain_sums</a> pp.1–2 [pdf 2–3] — quoted; supporting cases proved</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-graham-pollak-sums-that-are-not-rational-functions.html" title="Graham pollak sums that are not rational functions">R-graham-pollak-sums-that-are-not-rational-functions</a> — the evidence offered in 1970 (all of it consistent with the corrected picture: none of those summands has the reflection symmetry).</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1970-TM_certain_sums.html" title="Some Remarks on Certain Sums of Rational Functions">P-1970-TM_certain_sums</a> (quoting Johnson)</li>
+<li><code>could-apply-to</code> ← <a class="wl wl-T" href="../zk/T-subset-sum-reflection-symmetry.html" title="Subset sum reflection symmetry">T-subset-sum-reflection-symmetry</a> (via <a class="wl wl-P" href="../papers/P-1970-TM_certain_sums.html" title="Some Remarks on Certain Sums of Rational Functions">P-1970-TM_certain_sums</a>) — the reflection of the summation range produces counterexamples. [reader’s inference]</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1970-TM_certain_sums.html">Some Remarks on Certain Sums of Rational Functions</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">3</span></h3><ul><li><a class="wl wl-H" href="../zk/H-bell-labs-applied-origins.html">Problems that walked in: Bell Labs origins</a></li><li><a class="wl wl-H" href="../zk/H-egyptian-fractions.html">Egyptian fractions (finite sums of distinct unit fractions)</a></li><li><a class="wl wl-H" href="../zk/H-enumeration-and-binomial-identities.html">Enumeration and binomial identities</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-graham-pollak-sums-that-are-not-rational-functions.html">R-graham-pollak-sums-that-are-not-rational-functions</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-subset-sum-reflection-symmetry.html">T-subset-sum-reflection-symmetry</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">2</span></h3><ul><li><a class="wl wl-A" href="../zk/A-johnson-sc.html">S. C. Johnson</a></li><li><a class="wl wl-A" href="../zk/A-pollak.html">Henry O. Pollak</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-04.html">Batch 04</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

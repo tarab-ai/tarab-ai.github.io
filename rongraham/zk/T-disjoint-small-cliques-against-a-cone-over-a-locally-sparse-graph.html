@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disjoint small cliques against a cone over a locally sparse graph · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-T">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="techniques.html">Techniques</a> · <span class="mono">T-disjoint-small-cliques-against-a-cone-over-a-locally-sparse-graph</span></p><h1>Disjoint small cliques against a cone over a locally sparse graph</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1982_05_hypergraph_decomposition.html">P-1982_05_hypergraph_decomposition</a></dd></dl><p><strong>Statement.</strong> To build two hypergraphs with many edges but only small common sub-hypergraphs:</p>
+<ul>
+<li><span class="math inline">G_1</span> = a disjoint union of complete <span class="math inline">r</span>-graphs on <span class="math inline">m</span> points each — every <em>connected</em> sub-hypergraph of <span class="math inline">G_1</span> has at most <span class="math inline">m</span> vertices;</li>
+<li><span class="math inline">G_2</span> = a cone: all edges contain one vertex <span class="math inline">v_1</span> — every sub-hypergraph of <span class="math inline">G_2</span> is connected; the link <span class="math inline">G&#39;</span> (an <span class="math inline">(r-1)</span>-graph) is chosen so that every <span class="math inline">m</span> points span few edges of <span class="math inline">G&#39;</span>.</li>
+</ul>
+<p>A common part is then a set of edges of <span class="math inline">G&#39;</span> on at most <span class="math inline">m</span> points. With <span class="math inline">G&#39;</span> random of the right density, every <span class="math inline">m</span>-set spans at most <span class="math inline">m\log n/\log\log n</span> edges (first moment: <span class="math inline">\binom n{m}\binom{\binom m2}{mL}p^{mL}&lt;1</span> for <span class="math inline">L=\log n/\log\log n</span>).</p>
+<p><strong>In the paper.</strong> <span class="math inline">r=3</span>: <span class="math inline">m=n^{1/3}</span>, <span class="math inline">n^{2/3}</span> cliques, <span class="math inline">e\approx n^{5/3}</span>, common parts <span class="math inline">\le n^{1/3}\log n/\log\log n</span>, so <span class="math inline">U\ge c\,n^{4/3}\log\log n/\log n</span> (Theorem 1). Odd <span class="math inline">r</span>: <span class="math inline">m=n^{(r-2)/(2r-3)}</span>, <span class="math inline">n^{(r-1)/(2r-3)}</span> cliques, <span class="math inline">e\approx n^{(r^2-r-1)/(2r-3)}</span> (Theorem 4; “the (probabilistic) proof … is very similar … and is omitted”).</p>
+<p><strong>Remarks.</strong> [reader’s inference] The logarithmic loss is the usual one for the densest small subgraph of a random graph and is the only loss; a deterministic graph with <span class="math inline">n^{5/3}</span> edges and <span class="math inline">O(m)</span> edges on every <span class="math inline">m=n^{1/3}</span> points would remove it. [reader-computation <code>check_82_05</code>] As printed (constant 1) the first-moment inequality on p.246 holds only for <span class="math inline">\log\log n&gt;9.88</span>; with constant 2 always.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1982_05_hypergraph_decomposition.html" title="Minimal Decompositions of Hypergraphs into Mutually Isomorphic Subhypergraphs">P-1982_05_hypergraph_decomposition</a> pp.246–247, 250 [pdf 6–7, 10]</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-degree-splitting-equitable-colouring-and-hall-embedding-into-random-bipartite-layers.html" title="Degree splitting equitable colouring and hall embedding into random bipartite layers">T-degree-splitting-equitable-colouring-and-hall-embedding-into-random-bipartite-layers</a> — the other 1982 use by the same authors of “a random graph has no small set with more than <span class="math inline">\log n/\log\log n</span> times its share of edges” (there a host must contain all guests; here two hosts must share nothing large).</li>
+<li><code>uses</code> ← <a class="wl wl-R" href="../zk/R-bounds-for-u-decompositions-of-uniform-hypergraphs.html" title="Bounds for u decompositions of uniform hypergraphs">R-bounds-for-u-decompositions-of-uniform-hypergraphs</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1982_05_hypergraph_decomposition.html">Minimal Decompositions of Hypergraphs into Mutually Isomorphic Subhypergraphs</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-extremal-and-structural-graph-theory.html">Extremal and structural graph theory</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-bounds-for-u-decompositions-of-uniform-hypergraphs.html">R-bounds-for-u-decompositions-of-uniform-hypergraphs</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-u-decompositions-of-uniform-hypergraphs.html">Q-u-decompositions-of-uniform-hypergraphs</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-16.html">Batch 16</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

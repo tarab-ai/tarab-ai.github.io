@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waring type problems on sums of k th powers · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-waring-type-problems-on-sums-of-k-th-powers</span></p><h1>Waring type problems on sums of k th powers</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">P-1980_11_number_theory</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus (as of 1980_11)</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> pp.45–47 [pdf 41–43], §5.) The chapter opens with classical problems on bases (“we do not wish to discuss the classical questions too much in this paper”). Statements marked unknown or conjectured:</p>
+<ol type="a">
+<li><p><span class="math inline">g(k)=2^k+[(3/2)^k]-2</span> “has been proved for most values of <span class="math inline">k</span> and is no doubt always true.” “The truth probably is <span class="math inline">G(k)\le4k</span> with equality if <span class="math inline">k</span> is a power of 2.” “Probably <span class="math inline">G(3)=4</span> but it is not even known at present if every large integer can be expressed as a sum <span class="math inline">x_1^3\pm x_2^3\pm x_3^3\pm x_4^3</span>.”</p></li>
+<li><p>With <span class="math inline">f_{k,l}(x)</span> the number of integers <span class="math inline">\le x</span> that are sums of <span class="math inline">l</span> nonnegative <span class="math inline">k</span>th powers: “The estimation of <span class="math inline">G(k)</span> would be greatly improved if we could prove <span class="math inline">f_{k,k}(x)&gt;x^{1-\epsilon}</span>, or even <span class="math inline">f_{k,m}(x)&gt;cx^{m/k}</span> for every <span class="math inline">m&lt;k</span> and <span class="math inline">\epsilon&gt;0</span> and every sufficiently large <span class="math inline">x</span>. This inequality seems unattackable by the methods at our disposal although the case <span class="math inline">k=2</span> is quite easy … For <span class="math inline">k&gt;2</span>, it is unknown if <span class="math inline">f_{k,k}(x)=o(x)</span> and in fact no one has even a well motivated conjecture here.”</p></li>
+<li><p>With <span class="math inline">r_{k,l}(n)</span> the number of solutions of <span class="math inline">n=\sum_{i=1}^lx_i^k</span>: the <span class="math inline">K</span>-hypothesis <span class="math inline">r_{k,k}(n)=O(n^\epsilon)</span> was disproved for <span class="math inline">k=3</span> by Mahler, <span class="math inline">r_{3,3}(n)&gt;cn^{1/12}</span> “for large <span class="math inline">n</span>, which perhaps is the right order of growth (though nothing is known about this). Probably the <span class="math inline">K</span>-hypothesis fails for every <span class="math inline">k&gt;3</span> as well.” The weaker conjecture <span class="math inline">\sum_{n=1}^xr_{k,k}(n)^2&lt;x^{1+\epsilon}</span> “is probably true but no doubt very deep.”</p></li>
+<li><p>“Mordell proved <span class="math inline">\limsup r_{3,2}(n)=\infty</span> and Mahler showed <span class="math inline">r_{3,2}(n)&gt;(\log n)^\alpha</span> for infinitely many <span class="math inline">n</span> … It is also known that <span class="math inline">\limsup r_{4,2}(n)\ge2</span> and <span class="math inline">\limsup r_{4,3}(n)=\infty</span>; beyond this, nothing much is known.”</p></li>
+<li><p>“It would be very interesting to prove that the number of integers less than <span class="math inline">n</span> of the form <span class="math inline">x_1^k+x_2^k+x_3^k</span>, <span class="math inline">k\ge3</span>, exceeds <span class="math inline">cn^{3/k}</span> or even <span class="math inline">n^{3/k-\epsilon}</span>. This would be very useful even for large <span class="math inline">k</span> but at present only much weaker results are known. For <span class="math inline">k=3</span> the sharpest inequality is an old result of Davenport: <span class="math inline">f_{3,3}(n)&gt;n^{\frac{47}{54}-\epsilon}</span>.”</p></li>
+<li><p>For the number <span class="math inline">f_k(n)</span> of solutions of <span class="math inline">n=\sum_{i=1}^kx_i^k</span>: <span class="math inline">f_k(n)&gt;n^{c/\log\log n}</span> (Erdős; Chowla); with prime <span class="math inline">x_i</span>, <span class="math inline">f_2&#39;(n)&gt;n^{c/\log\log n}</span> “and it can be shown that <span class="math inline">\max_{1\le n\le x}f_3(n)</span> tends to infinity with <span class="math inline">x</span> fairly rapidly. However, for <span class="math inline">k\ge4</span> almost nothing is known.”</p></li>
+</ol>
+<p><strong>Context.</strong> Background for the rest of the chapter; none of these is taken up elsewhere in the corpus. (The lower bounds in (f) hold for infinitely many <span class="math inline">n</span>.)</p>
+<p><strong>Later history.</strong> [external — verify] <span class="math inline">g(k)</span> is now known for all <span class="math inline">k</span> except finitely many unverified cases of the condition on <span class="math inline">(3/2)^k</span>; <span class="math inline">G(3)\le7</span> still the best; sums of three cubes: <span class="math inline">f_{3,3}(n)\gg n^{0.917}</span> (Wooley).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> pp.45–47 [pdf 41–43] — stated (§5)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-Q" href="../zk/Q-parity-of-floor-powers-of-three-halves.html" title="Parity of floor powers of three halves">Q-parity-of-floor-powers-of-three-halves</a> — the formula for <span class="math inline">g(k)</span> depends on the fractional parts of <span class="math inline">(3/2)^k</span>, the same unknown that blocks the completeness of <span class="math inline">\lfloor t(3/2)^n\rfloor</span> in chapter 6.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-are-gaps-between-sums-of-two-squares-little-o-of-the-fourth-root.html">Q-are-gaps-between-sums-of-two-squares-little-o-of-the-fourth-root</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

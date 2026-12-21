@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extended edges of regular odd polygons are not graceful for n 16t plus 13 · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-extended-edges-of-regular-odd-polygons-are-not-graceful-for-n-16t-plus-13</span></p><h1>Extended edges of regular odd polygons are not graceful for n 16t plus 13</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1993_03_plane.html">P-1993_03_plane</a></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1993_03_plane.html" title="Graceful Configurations in the Plane">1993_03</a>.) Let <span class="math inline">C_n</span> be the <span class="math inline">n</span> lines extending the edges of a regular <span class="math inline">n</span>-gon, <span class="math inline">n=2r+1</span> odd (<span class="math inline">1+(r+1)(2r+1)</span> regions, general position).</p>
+<ul>
+<li><span class="math inline">C_5</span> is not graceful (p.101 [pdf 6], case enumeration + Theorem 1).</li>
+<li><strong>Theorem 2</strong> (p.102 [pdf 7]): <span class="math inline">C_{16t+13}</span> is not graceful, <span class="math inline">t\ge0</span>.</li>
+<li><strong>Theorem 3</strong> (p.104 [pdf 9]): the configuration <span class="math inline">C^{(m)}_n</span> with each edge line replaced by <span class="math inline">m</span> equally spaced parallels is not strictly graceful if <span class="math inline">n=8u+5</span>, <span class="math inline">m\equiv2u+3\pmod4</span>, or <span class="math inline">n=16w+9</span>, <span class="math inline">m\equiv8w+20\pmod{32}</span>; for <span class="math inline">m\ge4</span> twisted labellings are not excluded.</li>
+</ul>
+<p><strong>Proof idea.</strong> The separating sets of the regions are the cyclic runs of <span class="math inline">1..r+1</span> consecutive lines, so each line weight <span class="math inline">a_i</span> enters <span class="math inline">\binom{r+2}2</span> region labels. Summing all labels, <span class="math inline">\binom R2=Rx+\binom{r+2}2\sum a_i</span>, <span class="math inline">R=1+(r+1)(2r+1)</span>; for <span class="math inline">r=8t+6</span> the resulting <span class="math inline">\sum a_i</span> is not an integer (chain (5)).</p>
+<p><strong>Reader’s extensions</strong> [reader-computation <code>check_93_03</code>, <code>graceful9</code>].</p>
+<ul>
+<li>The integrality obstruction holds <strong>exactly</strong> for <span class="math inline">r\equiv6\pmod8</span> (checked <span class="math inline">r&lt;400</span>): Theorem 2 is all the counting gives.</li>
+<li><span class="math inline">C_7</span> and <span class="math inline">C_9</span> are not graceful (exhaustive search over strict labellings, up to rotation and negation; general position rules out twists). <span class="math inline">C_3</span> is graceful. The first regular odd polygon not decided is <span class="math inline">C_{11}</span>.</li>
+</ul>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1993_03_plane.html" title="Graceful Configurations in the Plane">P-1993_03_plane</a> pp.101–104 [pdf 6–9] — proved</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-twisted-graceful-labellings-need-a-point-on-four-lines.html" title="Twisted graceful labellings need a point on four lines">R-twisted-graceful-labellings-need-a-point-on-four-lines</a></li>
+<li><code>poses</code> → <a class="wl wl-Q" href="../zk/Q-is-any-configuration-of-five-or-more-lines-in-general-position-graceful.html" title="Is any configuration of five or more lines in general position graceful">Q-is-any-configuration-of-five-or-more-lines-in-general-position-graceful</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1993_03_plane.html">Graceful Configurations in the Plane</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-is-any-configuration-of-five-or-more-lines-in-general-position-graceful.html">Q-is-any-configuration-of-five-or-more-lines-in-general-position-graceful</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-25.html">Batch 25</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyclic routes realize a flow iff a threshold digraph has a hamiltonian circuit · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-cyclic-routes-realize-a-flow-iff-a-threshold-digraph-has-a-hamiltonian-circuit</span></p><h1>Cyclic routes realize a flow iff a threshold digraph has a hamiltonian circuit</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1981_07_network_flow.html">P-1981_07_network_flow</a></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1981_07_network_flow.html" title="Efficient Realization Techniques for Network Flow Patterns">1981_07</a> pp.1775–1781 [pdf 5–11].) Put <span class="math inline">\sigma_k=x_k/q_k</span>, <span class="math inline">\delta_k=p_kx_k/q_k</span>, and assume <span class="math inline">\sum x_k=1-\prod p_k</span>.</p>
+<ol type="1">
+<li>For the cyclic family on the cyclic order <span class="math inline">(1,2,\dots,n)</span> the unique solution of <span class="math inline">x=\sum_k\alpha_kF(R_k)</span> is <span class="math inline">\alpha_{k+1}=(\sigma_{k+1}-\delta_k)/(1-p_1\cdots p_n)</span> (indices mod <span class="math inline">n</span>), <span class="math inline">R_{k+1}</span> being the rotation starting at <span class="math inline">P_{k+1}</span>. The system’s determinant is <span class="math inline">q_1\cdots q_n(1-p_1\cdots p_n)^{n-1}</span>.</li>
+<li>Hence <span class="math inline">x</span> is realizable by a cyclic family iff the digraph <span class="math inline">G(x)</span> with <span class="math inline">P_i\to P_j</span> iff <span class="math inline">\sigma_j\ge\delta_i</span> has a Hamiltonian circuit.</li>
+<li>With <span class="math inline">\sigma_1\ge\sigma_2\ge\dots\ge\sigma_n</span>: <span class="math inline">G(x)</span> has a Hamiltonian circuit iff <span class="math display">|\{i:\sigma_k\ge\delta_i\}|\ge n-k+2\qquad(2\le k\le n).\tag{4}</span> The proof inserts the vertices one at a time into a growing circuit; it yields an <span class="math inline">O(n\log n)</span> algorithm (sort, then insert).</li>
+</ol>
+<p><strong>Interval form.</strong> [reader’s inference; <code>check_81_07</code>] Because <span class="math inline">\delta_k&lt;\sigma_k</span>, (4) holds iff the union of the intervals <span class="math inline">[\delta_k,\sigma_k]=[p_k\sigma_k,\sigma_k]</span> is an interval. (Arcs “upward” in <span class="math inline">\sigma</span> always exist; an arc downward from <span class="math inline">i</span> to <span class="math inline">j</span> needs <span class="math inline">\sigma_j\in[\delta_i,\sigma_i]</span>; a circuit must come down through every level.) Verified against brute-force search for Hamiltonian circuits on 4000 random instances, <span class="math inline">n\le7</span>.</p>
+<p><strong>Approximation.</strong> If no Hamiltonian circuit exists, cover the paths by vertex-disjoint circuits of <span class="math inline">G(x)</span> and treat each separately (Tables V–VII: Cardwell’s 8-path example with circuits <span class="math inline">(1)</span>, <span class="math inline">(5\,4\,7)</span>, <span class="math inline">(2)</span>).</p>
+<p><strong>Context.</strong> Hamiltonicity is NP-complete in general; here the arc set is defined by comparing two numbers per vertex, and such threshold structure makes it trivial. Compare the role of sorting in <a class="wl wl-R" href="../zk/R-graham-scan-convex-hull-in-n-log-n-operations.html" title="Graham scan convex hull in n log n operations">R-graham-scan-convex-hull-in-n-log-n-operations</a>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1981_07_network_flow.html" title="Efficient Realization Techniques for Network Flow Patterns">P-1981_07_network_flow</a> pp.1775–1783 [pdf 5–13]</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-flow-vector-of-a-route-and-the-polytope-of-realizable-flows.html" title="Flow vector of a route and the polytope of realizable flows">O-flow-vector-of-a-route-and-the-polytope-of-realizable-flows</a></li>
+<li><code>poses</code> → <a class="wl wl-Q" href="../zk/Q-do-cyclic-routes-reach-a-positive-fraction-of-the-polytope-of-realizable-flows.html" title="Do cyclic routes reach a positive fraction of the polytope of realizable flows">Q-do-cyclic-routes-reach-a-positive-fraction-of-the-polytope-of-realizable-flows</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1981_07_network_flow.html">Efficient Realization Techniques for Network Flow Patterns</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-bell-labs-applied-origins.html">Problems that walked in: Bell Labs origins</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-graham-scan-convex-hull-in-n-log-n-operations.html">R-graham-scan-convex-hull-in-n-log-n-operations</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-do-cyclic-routes-reach-a-positive-fraction-of-the-polytope-of-realizable-flows.html">Q-do-cyclic-routes-reach-a-positive-fraction-of-the-polytope-of-realizable-flows</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-flow-vector-of-a-route-and-the-polytope-of-realizable-flows.html">O-flow-vector-of-a-route-and-the-polytope-of-realizable-flows</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-15.html">Batch 15</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

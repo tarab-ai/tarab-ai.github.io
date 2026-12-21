@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worst case of coffman graham lists on n processors · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-worst-case-of-coffman-graham-lists-on-n-processors</span></p><h1>Worst case of coffman graham lists on n processors</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1972_05_packing_bounds.html">P-1972_05_packing_bounds</a></dd><dt>status</dt><dd>solved-externally (Lam–Sethi 1977: the ratio is 2−2/m, best possible; reported in P-1979_03_scheduling_survey p.296) <span class="meta-c">updated batch 12 (was: open)</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1972_05_packing_bounds.html" title="Bounds on multiprocessing anomalies and related packing algorithms">1972_05</a> p.211 [pdf 7].) For unit tasks and <span class="math inline">n&gt;2</span> processors the Coffman–Graham labelling “no longer produces optimal lists as the example in Figure 18 shows. It would be interesting to know the worst-case behavior of the lists produced by this algorithm for general <span class="math inline">n</span>.”</p>
+<p><strong>Context.</strong> The algorithm is a critical-path rule with a canonical tie-break, so its ratio is at most that of any list, <span class="math inline">2-1/n</span>, and Fig. 27’s unit-time example (<span class="math inline">2-\frac2{n+1}</span>, reached by bad tie-breaking of the plain level rule) is the natural test. [reader-computation] On the graph of Fig. 27 every Algorithm-A list is optimal (<span class="math inline">n+1</span>) on <span class="math inline">n</span> processors, <span class="math inline">n=2,\dots,7</span>: the lexicographic rule labels <span class="math inline">S_k</span> above the <span class="math inline">T_{kj}</span>, which is the right tie-break. So Fig. 27 says nothing about this question; the three-processor counterexample (Fig. 18 here; Fig. 4 of <a class="ref wl-P" href="../papers/P-1972_04_two_processors.html" title="Optimal Scheduling for Two-Processor Systems">1972_04</a>: 5 against 4) is the only bad example in the corpus so far. [external — verify] Lam and Sethi (1977): the ratio is at most <span class="math inline">2-2/n</span>, best possible.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1972_05_packing_bounds.html" title="Bounds on multiprocessing anomalies and related packing algorithms">P-1972_05_packing_bounds</a> p.211 [pdf 7] — posed</li>
+<li><a class="wl wl-P" href="../papers/P-1979_03_scheduling_survey.html" title="Optimization and approximation in deterministic sequencing and scheduling: a survey">P-1979_03_scheduling_survey</a> p.296 [pdf 10] — answered: <span class="math inline">C_{\max}(CG)/C^*_{\max}\le2-\frac2m</span> (†), Lam–Sethi: <a class="wl wl-R" href="../zk/R-coffman-graham-lists-are-within-two-minus-two-over-m.html" title="Coffman graham lists are within two minus two over m">R-coffman-graham-lists-are-within-two-minus-two-over-m</a>. So the lexicographic rule is strictly better than the plain level rule (<span class="math inline">2-\frac1{m-1}</span>) for every <span class="math inline">m\ge3</span>. (batch 12)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>generalizes</code> → <a class="wl wl-R" href="../zk/R-coffman-graham-two-processor-optimality.html" title="Coffman graham two processor optimality">R-coffman-graham-two-processor-optimality</a> — the case <span class="math inline">n=2</span> is ratio 1.</li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-critical-path-rule-with-unit-times.html" title="Critical path rule with unit times">Q-critical-path-rule-with-unit-times</a> — the same question for the unrefined level rule.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1972_05_packing_bounds.html" title="Bounds on multiprocessing anomalies and related packing algorithms">P-1972_05_packing_bounds</a></li>
+<li><code>could-apply-to</code> ← <a class="wl wl-T" href="../zk/T-block-decomposition-lower-bound-for-two-processors.html" title="Block decomposition lower bound for two processors">T-block-decomposition-lower-bound-for-two-processors</a></li>
+<li><code>analogous-to</code> ← <a class="wl wl-R" href="../zk/R-level-rule-bound-for-unit-times-chen-liu.html" title="Level rule bound for unit times chen liu">R-level-rule-bound-for-unit-times-chen-liu</a> — the level rule’s exact worst case <span class="math inline">2-\frac1{m-1}</span> is the benchmark. (batch 09)</li>
+<li><code>answers</code> ← <a class="wl wl-R" href="../zk/R-coffman-graham-lists-are-within-two-minus-two-over-m.html" title="Coffman graham lists are within two minus two over m">R-coffman-graham-lists-are-within-two-minus-two-over-m</a>, <a class="wl wl-P" href="../papers/P-1979_03_scheduling_survey.html" title="Optimization and approximation in deterministic sequencing and scheduling: a survey">P-1979_03_scheduling_survey</a> (batch 12)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1972_05_packing_bounds.html">Bounds on multiprocessing anomalies and related packing algorithms</a></li><li><a class="wl wl-P" href="../papers/P-1979_03_scheduling_survey.html">Optimization and approximation in deterministic sequencing and scheduling: a survey</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-scheduling-and-worst-case-analysis.html">Scheduling and worst-case analysis of heuristics</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-coffman-graham-lists-are-within-two-minus-two-over-m.html">R-coffman-graham-lists-are-within-two-minus-two-over-m</a></li><li><a class="wl wl-R" href="../zk/R-level-rule-bound-for-unit-times-chen-liu.html">R-level-rule-bound-for-unit-times-chen-liu</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-block-decomposition-lower-bound-for-two-processors.html">T-block-decomposition-lower-bound-for-two-processors</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-critical-path-rule-bound-two-minus-two-over-n-plus-one.html">Q-critical-path-rule-bound-two-minus-two-over-n-plus-one</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-12.html">Batch 12</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

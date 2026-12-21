@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forty two relations under closure complement and reflexive closure · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-forty-two-relations-under-closure-complement-and-reflexive-closure</span></p><h1>Forty two relations under closure complement and reflexive closure</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1972_08_complements.html">P-1972_08_complements</a></dd></dl><p><strong>Statement.</strong> Let <span class="math inline">R^I=R\cup I</span> (<span class="math inline">I</span> the equality relation).</p>
+<ul>
+<li>Identities (p.26 [pdf 10]): <span class="math inline">R^{I-I}=R^{-I}</span>; <span class="math inline">R^{+-I-+}=R^{-I-+}</span>; “a somewhat less evident identity is <span class="math inline">R^{+-+I-+-}=R^{-I-+-+}</span>; the reader will find it instructive to prove this.”</li>
+<li><strong>Theorem 1′</strong> (p.27 [pdf 11], “We state this without proof”). At most 42 relations can be generated from <span class="math inline">R</span> by taking complements, transitive closures and reflexive closures; they are the words of Fig. 2: <span class="math inline">\emptyset</span>; <span class="math inline">+</span>, <span class="math inline">-</span>, <span class="math inline">I</span>; <span class="math inline">+-</span>, <span class="math inline">+I</span>, <span class="math inline">-+</span>, <span class="math inline">-I</span>, <span class="math inline">I-</span>; <span class="math inline">+-+</span>, <span class="math inline">+-I</span>, <span class="math inline">+I-</span>, <span class="math inline">-+-</span>, <span class="math inline">-+I</span>, <span class="math inline">-I-</span>, <span class="math inline">I-+</span>; <span class="math inline">+-+-</span>, <span class="math inline">+-+I</span>, <span class="math inline">+-I-</span>, <span class="math inline">+I-+</span>, <span class="math inline">-+-+</span>, <span class="math inline">-+-I</span>, <span class="math inline">-+I-</span>, <span class="math inline">-I-+</span>, <span class="math inline">I-+-</span>; <span class="math inline">+-+-I</span>, <span class="math inline">+-+I-</span>, <span class="math inline">+I-+-</span>, <span class="math inline">-+-+-</span>, <span class="math inline">-+-+I</span>, <span class="math inline">-+-I-</span>, <span class="math inline">-+I-+</span>, <span class="math inline">-I-+-</span>, <span class="math inline">I-+-+</span>; <span class="math inline">+-+-I-</span>, <span class="math inline">-+-+-I</span>, <span class="math inline">-+-+I-</span>, <span class="math inline">-+I-+-</span>, <span class="math inline">-I-+-+</span>, <span class="math inline">I-+-+-</span>; <span class="math inline">-+-+-I-</span>, <span class="math inline">-I-+-+-</span>. [read from Fig. 2; checked: these 42 words give 42 distinct relations on the example below — reader-computation]</li>
+<li>The bound is attained by a relation on 9 elements (matrix rows <span class="math inline">000011101</span>, <span class="math inline">001011101</span>, <span class="math inline">000011101</span>, <span class="math inline">000111101</span>, <span class="math inline">000111101</span>, <span class="math inline">000101101</span>, <span class="math inline">000111101</span>, <span class="math inline">111111111</span>, <span class="math inline">000000000</span>).</li>
+<li>(Garey, personal communication, p.27.) With complementation, transitive closure and <em>transitive reduction</em> (“the smallest relation whose transitive closure is the same as <span class="math inline">R^+</span>”) any finite relation leads to at most 34 relations, and 34 is attained.</li>
+</ul>
+<p><strong>Context.</strong> Extensions of <a class="wl wl-R" href="../zk/R-complement-of-closure-of-complement-of-closure-is-transitive.html" title="Complement of closure of complement of closure is transitive">R-complement-of-closure-of-complement-of-closure-is-transitive</a>. No proof is given for 42.</p>
+<p>[reader-computation] The three identities hold on 20000 random relations; the 9-point example generates exactly 42; exhaustive maxima on 1–4 points are 2, 6, 18, 24; a random search (60000 relations each) on 5–8 points found at most 30. Whether fewer than 9 points can carry 42 is not addressed in the paper.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1972_08_complements.html" title="Complements and Transitive Closures">P-1972_08_complements</a> pp.26–27 [pdf 10–11] — stated</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>generalizes</code> → <a class="wl wl-R" href="../zk/R-complement-of-closure-of-complement-of-closure-is-transitive.html" title="Complement of closure of complement of closure is transitive">R-complement-of-closure-of-complement-of-closure-is-transitive</a> — adds a third operation.</li>
+<li><code>uses</code> → <a class="wl wl-T" href="../zk/T-closure-complement-word-monoid.html" title="Closure complement word monoid">T-closure-complement-word-monoid</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1972_08_complements.html">Complements and Transitive Closures</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-logic-and-finite-algebras.html">Many-valued logic and finite algebras</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-garey.html">Michael R. Garey</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

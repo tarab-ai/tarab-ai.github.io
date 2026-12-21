@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chung graham conjecture on half sets of kt free graphs and the turan graph · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-chung-graham-conjecture-on-half-sets-of-kt-free-graphs-and-the-turan-graph</span></p><h1>Chung graham conjecture on half sets of kt free graphs and the turan graph</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1990_10_induced_subgraphs.html">P-1990_10_induced_subgraphs</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus; [external — verify] open in general</span></dd></dl><p><strong>Statement.</strong> (Chung–Graham 1990, Concluding remarks, p.119 [pdf 9].) Let <span class="math inline">t\ge4</span> and let <span class="math inline">b_t(n)</span> be the least number of edges spanned by <span class="math inline">\frac n2</span> vertices of the Turán graph on <span class="math inline">n</span> vertices with <span class="math inline">t-1</span> classes (the extremal <span class="math inline">K_t</span>-free graph). <strong>Conjecture:</strong> “If every set of <span class="math inline">\frac12n</span> vertices of <span class="math inline">G(n)</span> spans more than <span class="math inline">b_t(n)</span> edges then <span class="math inline">K_t\subseteq G(n)</span>.”</p>
+<p><strong>Context.</strong> For <span class="math inline">t=4</span>: three classes of <span class="math inline">n/3</span>; a half consisting of one class and half of another spans <span class="math inline">b_4(n)=n^2/18</span> edges. The triangle case is excluded because the Turán graph is then bipartite with an empty half; it is replaced by Erdős’s <span class="math inline">n^2/50</span> conjecture (<a class="wl wl-Q" href="../zk/Q-erdos-conjecture-every-triangle-free-graph-has-a-half-spanning-at-most-n-squared-over-fifty-edges.html" title="Erdos conjecture every triangle free graph has a half spanning at most n squared over fifty edges">Q-erdos-conjecture-every-triangle-free-graph-has-a-half-spanning-at-most-n-squared-over-fifty-edges</a>).</p>
+<p><strong>Reader’s notes.</strong></p>
+<ul>
+<li>[reader-computation <code>check_90_10</code>(c)] <span class="math inline">b_t(n)/n^2</span> for <span class="math inline">t=4,5,6</span>: <span class="math inline">\frac1{18}</span>, <span class="math inline">\frac1{16}</span>, <span class="math inline">\frac2{25}</span>. In general, with <span class="math inline">q=t-1</span> classes of <span class="math inline">n/q</span>: fill <span class="math inline">\lfloor q/2\rfloor</span> classes, and half of one more if <span class="math inline">q</span> is odd; <span class="math inline">b_t(n)=\binom{q/2}2\frac{n^2}{q^2}</span> for <span class="math inline">q</span> even and <span class="math inline">\big(\binom{(q-1)/2}2+\frac{q-1}4\big)\frac{n^2}{q^2}</span> for <span class="math inline">q</span> odd.</li>
+<li>[reader’s inference] For <span class="math inline">q=t-1</span> even, <span class="math inline">b_t(n)=(\frac18-\frac1{4q})n^2</span>, increasing to <span class="math inline">n^2/8</span> (half of a complete graph). At <span class="math inline">t=5</span> the value is exactly <span class="math inline">n^2/16</span>, the random value: the sparsest half of the <span class="math inline">K_5</span>-free Turán graph has “random” density, while its balanced half spans <span class="math inline">\frac3{32}n^2</span>. So the conjecture is one-sided (sparsest half) and sits on both sides of the two-sided theorem of the paper: below <span class="math inline">n^2/16</span> for <span class="math inline">t=4</span>, at it for <span class="math inline">t=5</span>, above it for <span class="math inline">t\ge6</span>.</li>
+<li>[external — verify] Usually quoted as a conjecture of Chung and Graham (for <span class="math inline">K_4</span>: every <span class="math inline">K_4</span>-free graph has <span class="math inline">n/2</span> vertices spanning at most <span class="math inline">n^2/18</span> edges); studied in “local density” form by Erdős–Faudree–Rousseau–Schelp (1994) and recently for <span class="math inline">K_4</span> under regularity assumptions. Open as far as the reader knows.</li>
+</ul>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1990_10_induced_subgraphs.html" title="On Graphs Not Containing Prescribed Induced Subgraphs">P-1990_10_induced_subgraphs</a> p.119 [pdf 9] — posed</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>generalizes</code> → <a class="wl wl-Q" href="../zk/Q-erdos-conjecture-every-triangle-free-graph-has-a-half-spanning-at-most-n-squared-over-fifty-edges.html" title="Erdos conjecture every triangle free graph has a half spanning at most n squared over fifty edges">Q-erdos-conjecture-every-triangle-free-graph-has-a-half-spanning-at-most-n-squared-over-fifty-edges</a> — in spirit: the same question for <span class="math inline">K_t</span>, with a different conjectured extremal graph.</li>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-graphs-missing-an-induced-subgraph-have-a-half-set-far-from-quarter-density.html" title="Graphs missing an induced subgraph have a half set far from quarter density">R-graphs-missing-an-induced-subgraph-have-a-half-set-far-from-quarter-density</a></li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1990_10_induced_subgraphs.html" title="On Graphs Not Containing Prescribed Induced Subgraphs">P-1990_10_induced_subgraphs</a>, <a class="wl wl-R" href="../zk/R-graphs-missing-an-induced-subgraph-have-a-half-set-far-from-quarter-density.html" title="Graphs missing an induced subgraph have a half set far from quarter density">R-graphs-missing-an-induced-subgraph-have-a-half-set-far-from-quarter-density</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1990_10_induced_subgraphs.html">On Graphs Not Containing Prescribed Induced Subgraphs</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">2</span></h3><ul><li><a class="wl wl-H" href="../zk/H-erdos-conjectures.html">Conjectures and questions of Erdős taken up by Graham</a></li><li><a class="wl wl-H" href="../zk/H-extremal-and-structural-graph-theory.html">Extremal and structural graph theory</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-graphs-missing-an-induced-subgraph-have-a-half-set-far-from-quarter-density.html">R-graphs-missing-an-induced-subgraph-have-a-half-set-far-from-quarter-density</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-erdos-conjecture-every-triangle-free-graph-has-a-half-spanning-at-most-n-squared-over-fifty-edges.html">Q-erdos-conjecture-every-triangle-free-graph-has-a-half-spanning-at-most-n-squared-over-fifty-edges</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-22.html">Batch 22</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

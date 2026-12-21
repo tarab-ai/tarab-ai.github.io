@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Periodic remainder of a floor recurrence around a polynomial main term · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-T">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="techniques.html">Techniques</a> · <span class="mono">T-periodic-remainder-of-a-floor-recurrence-around-a-polynomial-main-term</span></p><h1>Periodic remainder of a floor recurrence around a polynomial main term</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1999_03_recurrence.html">P-1999_03_recurrence</a></dd></dl><p><strong>Idea.</strong> For <span class="math inline">g(n+1)=\lfloor\frac{n+1}{n+1-\alpha}g(n)\rfloor</span> the binomial <span class="math inline">\binom n\alpha</span> is an exact solution of the recurrence without the floor. So try <span class="math display">g(n)=\tfrac pq\binom n\alpha+(\text{lower-degree polynomial with rational coefficients})+x_n .</span> The floor then acts only on the bounded remainder <span class="math inline">x_n</span>. Its increments depend on <span class="math inline">n</span> only through residues such as <span class="math inline">p\binom{n}{\alpha-1}\bmod q</span>, which are periodic in <span class="math inline">n</span>. If the drift over one period vanishes (the “balanced” condition), <span class="math inline">x_n</span> is periodic and the limit is exactly <span class="math inline">p/q</span>. If the drift is negative, the limit is below <span class="math inline">p/q</span>. Bounds of this kind (Theorem 7) exclude values.</p>
+<p><strong>Where used.</strong> <a class="wl wl-P" href="../papers/P-1999_03_recurrence.html" title="On the Limit of a Recurrence Relation">P-1999_03_recurrence</a> — Theorems 2–7, with <span class="math inline">\alpha=2</span> (period <span class="math inline">q</span>) and <span class="math inline">\alpha=3</span> (period <span class="math inline">2q</span>).</p>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-closed-form-for-the-sqrt-two-recurrence.html" title="Closed form for the sqrt two recurrence">R-closed-form-for-the-sqrt-two-recurrence</a> — the 1970 Graham–Pollak analysis also splits the sequence into an exact smooth part and a bounded “digit” remainder. There the remainder is aperiodic and carries <span class="math inline">\sqrt2</span>.</li>
+<li><code>could-apply-to</code> → <a class="wl wl-Q" href="../zk/Q-closed-forms-for-sqrt-three-and-cube-root-recurrences.html" title="Closed forms for sqrt three and cube root recurrences">Q-closed-forms-for-sqrt-three-and-cube-root-recurrences</a> — weak hypothesis: the cube-root recurrence of <a class="ref wl-P" href="../papers/P-1970_02_nonlinear.html" title="Note on a Nonlinear Recurrence Related to √2">1970_02</a> has main term <span class="math inline">\tau c^n</span>. A remainder analysis “modulo the main term” is the natural tool there too. [reader’s inference]</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>uses</code> ← <a class="wl wl-R" href="../zk/R-limits-of-the-quadratic-floor-recurrence-are-exactly-the-fractions-below-the-starting-index.html" title="Limits of the quadratic floor recurrence are exactly the fractions below the starting index">R-limits-of-the-quadratic-floor-recurrence-are-exactly-the-fractions-below-the-starting-index</a>, <a class="wl wl-R" href="../zk/R-balanced-pairs-give-rational-limits-of-the-cubic-floor-recurrence.html" title="Balanced pairs give rational limits of the cubic floor recurrence">R-balanced-pairs-give-rational-limits-of-the-cubic-floor-recurrence</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1999_03_recurrence.html">On the Limit of a Recurrence Relation</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-fibonacci-and-linear-recurrences.html">Fibonacci numbers and linear recurrences</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">3</span></h3><ul><li><a class="wl wl-R" href="../zk/R-balanced-pairs-give-rational-limits-of-the-cubic-floor-recurrence.html">R-balanced-pairs-give-rational-limits-of-the-cubic-floor-recurrence</a></li><li><a class="wl wl-R" href="../zk/R-closed-form-for-the-sqrt-two-recurrence.html">R-closed-form-for-the-sqrt-two-recurrence</a></li><li><a class="wl wl-R" href="../zk/R-limits-of-the-quadratic-floor-recurrence-are-exactly-the-fractions-below-the-starting-index.html">R-limits-of-the-quadratic-floor-recurrence-are-exactly-the-fractions-below-the-starting-index</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-closed-forms-for-sqrt-three-and-cube-root-recurrences.html">Q-closed-forms-for-sqrt-three-and-cube-root-recurrences</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-28.html">Batch 28</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

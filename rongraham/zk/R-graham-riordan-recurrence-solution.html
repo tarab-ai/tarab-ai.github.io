@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graham riordan recurrence solution · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-graham-riordan-recurrence-solution</span></p><h1>Graham riordan recurrence solution</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1966_03_recurrence.html">P-1966_03_recurrence</a></dd></dl><p><strong>Statement.</strong> (Theorem, p.605 [pdf 2].) If for <span class="math inline">n=0,1,2,\dots</span> and <span class="math inline">m=0,1,\dots,n</span> <span class="math display">x_{nm}=\sum_{k=0}^mx_{mk}\binom{n+k}{2m},\tag{4}</span> then <span class="math display">x_{nm}=\sum_{k=0}^m\frac{2k+1}{m+k+1}\binom{n+k}{m+k}\binom{n-1-k}{m-k}\,x_{kk}\tag{5}</span> “with arbitrary <span class="math inline">x_{kk}</span>”. [formula read from the page image; ocr-reconstructed in the text layer]</p>
+<p>Consequences listed (pp.606–608 [pdf 3–5]):</p>
+<ul>
+<li><span class="math inline">x_{kk}=1</span>: <span class="math inline">\binom nm^2=\sum_{k=0}^m\frac{2k+1}{m+k+1}\binom{n-1-k}{m-k}\binom{n+k}{m+k}</span> (a direct proof is also given);</li>
+<li><span class="math inline">x_{kk}=(2k+1)^{-1}</span>: <span class="math inline">x_{nm}=\frac1{2m+1}\binom{2n}{2m}</span>, whence <span class="math inline">\binom{2n}{2m}=\sum_{k=0}^m\binom{2m+1}{2k+1}\binom{n+k}{2m}</span>;</li>
+<li><span class="math inline">x_{kk}=2k+1</span>: <span class="math inline">x_{nm}=\binom{2n+1}{2m}=\sum_{k=0}^m\binom{2m+1}{2k}\binom{n+k}{2m}</span> — “a further result, which we do not take space to prove”;</li>
+<li><span class="math inline">x_{kk}=k</span>: <span class="math inline">x_{nm}=\frac12\bigl[\binom{2n+1}{2m}-\binom nm^2\bigr]</span>;</li>
+<li><span class="math inline">x_{kk}=\delta_{k0}</span>: <span class="math inline">x_{nm}=r_{nm}</span>, the Runyon numbers (<a class="wl wl-O" href="../zk/O-runyon-numbers.html" title="Runyon numbers">O-runyon-numbers</a>).</li>
+</ul>
+<p><strong>Context.</strong> Generalises the Shoo–Turán identity <span class="math inline">\binom nm^2=\sum_k\binom mk^2\binom{n+k}{2m}</span> from one array to the whole solution space of the relation it expresses.</p>
+<p>[reader-computation] (5) agrees with (4) started from a random rational diagonal for <span class="math inline">n&lt;14</span>; all five special cases check, including the unproved one.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1966_03_recurrence.html" title="The Solution of a Certain Recurrence">P-1966_03_recurrence</a> p.605 [pdf 2]; pp.606–608 — introduced</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-T" href="../zk/T-solving-a-recurrence-by-a-kernel-on-its-free-diagonal.html" title="Solving a recurrence by a kernel on its free diagonal">T-solving-a-recurrence-by-a-kernel-on-its-free-diagonal</a></li>
+<li><code>generalizes</code> → <a class="wl wl-O" href="../zk/O-runyon-numbers.html" title="Runyon numbers">O-runyon-numbers</a> — the kernel for <span class="math inline">k=0</span> is <span class="math inline">r_{nm}</span>; the other kernels <span class="math inline">X_k</span> are a one-parameter family of “higher Runyon numbers”.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1966_03_recurrence.html">The Solution of a Certain Recurrence</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-enumeration-and-binomial-identities.html">Enumeration and binomial identities</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-runyon-numbers.html">O-runyon-numbers</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-riordan.html">John Riordan</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-02.html">Batch 02</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

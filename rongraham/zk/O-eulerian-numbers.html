@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eulerian numbers · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-O">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="objects.html">Objects</a> · <span class="mono">O-eulerian-numbers</span></p><h1>Eulerian numbers</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2012_03_euler_sum.html">P-2012_03_euler_sum</a></dd></dl><p><strong>Statement.</strong> The Eulerian number <span class="math inline">\left\langle{n\atop k}\right\rangle</span> is the number of permutations of <span class="math inline">[n]</span> with <span class="math inline">k</span> descents: <span class="math inline">\left\langle{n\atop k}\right\rangle=\sum_{i=0}^{k}(-1)^i\binom{n+1}i(k+1-i)^n</span>. For example, 1, 57, 302, 302, 57, 1 for <span class="math inline">n=6</span>. Symmetric: <span class="math inline">\langle{n\atop k}\rangle=\langle{n\atop n-1-k}\rangle</span>. Convention matters at <span class="math inline">n=0</span>: Chung–Graham–Knuth (<a class="ref wl-P" href="../papers/P-2010_05_euler.html" title="A symmetrical Eulerian identity">2010_05</a>) and <a class="ref wl-P" href="../papers/P-2012_03_euler_sum.html" title="Generalized Eulerian sums">2012_03</a> need <span class="math inline">\langle{0\atop0}\rangle=0</span> for their identities in the forms (8)–(10) ([reader-computation <code>check_12_03</code>]).</p>
+<p><strong>Context.</strong> The object behind the Chung–Graham(–Knuth) symmetrical sums. It is related to drops/excedances (Foata) and to the <span class="math inline">q</span>-Eulerian polynomials of Shareshian–Wachs.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2010_05_euler.html" title="A symmetrical Eulerian identity">P-2010_05_euler</a> — the Chung–Graham–Knuth symmetrical identity and its <span class="math inline">r</span>-fold forms (<a class="wl wl-R" href="../zk/R-symmetrical-eulerian-identity-and-its-r-fold-generalisations.html" title="Symmetrical eulerian identity and its r fold generalisations">R-symmetrical-eulerian-identity-and-its-r-fold-generalisations</a>)</li>
+<li><a class="wl wl-P" href="../papers/P-2012_03_euler_sum.html" title="Generalized Eulerian sums">P-2012_03_euler_sum</a> — symmetrical and alternating sums, restricted and <span class="math inline">q</span>-versions</li>
+<li><a class="wl wl-P" href="../papers/P-1994_01_juggling.html" title="Juggling Drops and Descents">P-1994_01_juggling</a>, <a class="wl wl-P" href="../papers/P-1994_02_poset.html" title="A Note on the Binomial Drop Polynomial of a Poset">P-1994_02_poset</a> — descents/drops (<a class="wl wl-R" href="../zk/R-drops-and-descents-of-permutations-are-equidistributed.html" title="Drops and descents of permutations are equidistributed">R-drops-and-descents-of-permutations-are-equidistributed</a>) [reader’s inference: same numbers]</li>
+<li><a class="wl wl-P" href="../papers/P-2001_01_east.html" title="Combinatorics for the East Model">P-2001_01_east</a> — generalized Eulerian numbers in the East model</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-drops-and-descents-of-permutations-are-equidistributed.html" title="Drops and descents of permutations are equidistributed">R-drops-and-descents-of-permutations-are-equidistributed</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2012_03_euler_sum.html">Generalized Eulerian sums</a></li><li><a class="wl wl-P" href="../papers/P-2013_01_descent.html">Inversion-descent polynomials for restricted permutations</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-enumeration-and-binomial-identities.html">Enumeration and binomial identities</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">3</span></h3><ul><li><a class="wl wl-R" href="../zk/R-alternating-companion-of-the-symmetrical-eulerian-identity-and-its-higher-analogues.html">R-alternating-companion-of-the-symmetrical-eulerian-identity-and-its-higher-analogues</a></li><li><a class="wl wl-R" href="../zk/R-drops-and-descents-of-permutations-are-equidistributed.html">R-drops-and-descents-of-permutations-are-equidistributed</a></li><li><a class="wl wl-R" href="../zk/R-inversion-descent-generating-function-for-bounded-maxdrop-and-restricted-eulerian-coefficients.html">R-inversion-descent-generating-function-for-bounded-maxdrop-and-restricted-eulerian-coefficients</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-35.html">Batch 35</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

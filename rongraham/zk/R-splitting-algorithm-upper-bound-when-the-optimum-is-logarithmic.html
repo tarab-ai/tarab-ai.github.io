@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Splitting algorithm upper bound when the optimum is logarithmic · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-splitting-algorithm-upper-bound-when-the-optimum-is-logarithmic</span></p><h1>Splitting algorithm upper bound when the optimum is logarithmic</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1974_03_splitting.html">P-1974_03_splitting</a></dd></dl><p><strong>Statement.</strong> (Garey–Graham 1974, pp.352–354 [pdf 6–8]; equiprobable objects, unit costs.)</p>
+<ul>
+<li><strong>Lemma.</strong> Suppose for some <span class="math inline">0&lt;p\le\frac12</span> every <span class="math inline">S\subseteq\Theta</span> with <span class="math inline">|S|\ge2</span> has a test <span class="math inline">T</span> with <span class="math inline">p|S|\le|S\cap T|\le(1-p)|S|</span>. Then every splitting procedure has cost <span class="math inline">K&#39;\le\frac{\log_2M}{p\log_2(1/p)}+\frac{1-p}p</span>.</li>
+<li><strong>Theorem 2.</strong> Suppose at most <span class="math inline">c\log_2M</span> tests are ever required to identify <span class="math inline">\theta</span> in the optimal testing procedure. Then <span class="math display">\frac{K&#39;}{K_0}\le\frac{2c\log_2M}{1+\log_2c+\log_2\log_2M}+2c.</span></li>
+</ul>
+<p><strong>Proofs.</strong> Lemma: induction on <span class="math inline">M</span>; the first test splits <span class="math inline">\Theta</span> in proportions <span class="math inline">p&#39;,1-p&#39;</span> with <span class="math inline">p\le p&#39;\le\frac12</span>, and <span class="math inline">K&#39;\le p&#39;K+(1-p&#39;)\bar K+1</span>; by the induction hypothesis <span class="math inline">K&#39;\le\frac{\log_2M}{p\log_2(1/p)}+\frac1p-\frac{H(p&#39;)}{p\log_2(1/p)}</span>, and <span class="math inline">H(p&#39;)\ge H(p)\ge p\log_2(1/p)</span> (<span class="math inline">H</span> the entropy function) gives <span class="math inline">\frac1p-1</span>. Theorem 2: the Lemma applies with <span class="math inline">p=\frac1{2c\log_2M}</span> — otherwise some <span class="math inline">S</span> has no test splitting off <span class="math inline">|S|/(2c\log_2M)</span> elements, and after <span class="math inline">c\log_2M</span> tests of the optimal procedure more than <span class="math inline">|S|/2\ge1</span> candidates would remain unresolved; then divide by <span class="math inline">K_0\ge\log_2M</span>.</p>
+<p><strong>Context.</strong> “This is essentially the worst behavior of the splitting algorithm in this case”: together with Theorem 1 the ratio is <span class="math inline">\Theta(\log M/\log\log M)</span> when the optimal tree has depth <span class="math inline">O(\log M)</span>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1974_03_splitting.html" title="Performance bounds on the splitting algorithm for binary testing">P-1974_03_splitting</a> pp.352–354 [pdf 6–8] — proved</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-binary-identification-problem.html" title="Binary identification problem">O-binary-identification-problem</a></li>
+<li><code>partially-answers</code> → <a class="wl wl-Q" href="../zk/Q-how-bad-can-the-splitting-algorithm-be.html" title="How bad can the splitting algorithm be">Q-how-bad-can-the-splitting-algorithm-be</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-weighting-function-and-conservation-of-payments.html" title="Weighting function and conservation of payments">T-weighting-function-and-conservation-of-payments</a> — the heuristic is compared with the optimum not directly but through a potential (<span class="math inline">\log_2</span> of the number of candidates, discounted by the guaranteed balance <span class="math inline">p</span>) that every greedy step must decrease. [reader’s inference]</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1974_03_splitting.html">Performance bounds on the splitting algorithm for binary testing</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-combinatorial-algorithms.html">Combinatorial algorithms and generation</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-how-bad-can-the-splitting-algorithm-be.html">Q-how-bad-can-the-splitting-algorithm-be</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-binary-identification-problem.html">O-binary-identification-problem</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

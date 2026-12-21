@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explicit error bounds for the one term lattice edgeworth expansion · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-explicit-error-bounds-for-the-one-term-lattice-edgeworth-expansion</span></p><h1>Explicit error bounds for the one term lattice edgeworth expansion</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2018_05_Dice.html">P-2018_05_Dice</a></dd></dl><p><strong>Statement.</strong> (Buhler–Gamst–Graham–Hales, Theorem 17, p.20; Theorem 18, pp.20–21.) <span class="math inline">X</span> is a lattice random variable with mean 0, span 1, shift <span class="math inline">a</span> and finitely many values, <span class="math inline">\nu_k=\mu_k/\sigma^k</span>, <span class="math inline">\beta=(\frac12-\{na\})/\sigma</span>. If <span class="math inline">0&lt;s\le\min(1,\pi\sigma/3,(q_1n)^{-1/4})</span> then <span class="math display">\Pr(X[n]&lt;0)=\frac12-\frac{\beta-\nu_3/6}{\sqrt{2\pi n}}+E^-,\qquad |E^-|\le\frac{q_2}{n}+\frac{e^{-nr/2}}{2nr}+\frac{q_5}{\sqrt{2\pi}\,n^{3/2}}+e^{-ns^2/2}\Big(\dots\Big),</span> with <span class="math inline">q_1=\frac15+\frac{\nu_4}{24}</span>, <span class="math inline">q_2=\frac{p_0q_1}2+\frac{p_1}{\mu_2}</span>, <span class="math inline">q_3=|\beta|</span>, <span class="math inline">q_4=|\nu_3|/6</span>, <span class="math inline">q_5=\frac{q_3^3}6+\frac{3q_3^2q_4}2+\frac{15q_3q_4^2}2+\frac{35q_4^3}2</span>, <span class="math inline">r=\frac{16m}{(\pi C\sigma)^2}</span>, <span class="math inline">p_0=e-1</span>, <span class="math inline">p_1=3(\pi-3)/\pi^3</span> (<span class="math inline">[ocr-reconstructed]</span> for the bracketed tail terms; see p.20 for all seven). For the tilt of a span-<span class="math inline">b</span> die (Theorem 18), take <span class="math inline">n\ge\max(q_1/4,1/q_1,81b^4/(q_1\pi^4\mu_2^2))</span> and <span class="math inline">\eta=2\sqrt{n/q_1}</span>. Then <span class="math inline">T_n=\frac1{\sqrt{2\pi n}}\big(\frac{(-na)\bmod b-na\bmod b}{\sigma}-\frac{\nu_3}3\big)+E</span>, with <span class="math inline">|E|\le\frac{2q_2}n+\frac{2q_2e^{-nr/2}}{nr}+\dots</span>.</p>
+<p><strong>Examples</strong> (pp.21–26):</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>die</th>
+<th><span class="math inline">L</span></th>
+<th><span class="math inline">n_0</span></th>
+<th><span class="math inline">n_1</span></th>
+<th><span class="math inline">n_2</span></th>
+<th><span class="math inline">n_2&#39;</span></th>
+<th><span class="math inline">n_2&#39;&#39;</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">X_0,X_1,X_2,X_3</span> (the <span class="math inline">X</span> below, by class of <span class="math inline">n</span> mod 4)</td>
+<td><span class="math inline">-.16446, .43856, -.16446, -.76748</span></td>
+<td>4, 5, 2 [reader: 6], 3</td>
+<td>59, 9, 59, 3</td>
+<td>74, 37, 70, 27</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><span class="math inline">Y</span></td>
+<td><span class="math inline">-.0404226</span></td>
+<td>761</td>
+<td>682</td>
+<td>182,024</td>
+<td>1455</td>
+<td>1206</td>
+</tr>
+<tr>
+<td><span class="math inline">U</span></td>
+<td>(printed <span class="math inline">-.14028</span>; reader: <span class="math inline">+.03331</span>)</td>
+<td>9</td>
+<td>83</td>
+<td>1933</td>
+<td>83</td>
+<td></td>
+</tr>
+<tr>
+<td><span class="math inline">W</span></td>
+<td>(printed <span class="math inline">.03333</span>; reader: <span class="math inline">-.14028</span>)</td>
+<td>5</td>
+<td>1407</td>
+<td>4591</td>
+<td>1407</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Here <span class="math inline">X=(2z^{-3}+z+z^5)/4</span> and <span class="math inline">Y=(9z^{-8}+1+8z^9)/18</span>. Rows <span class="math inline">U</span>, <span class="math inline">W</span> are the Moser/Gardner dice differences. <span class="math inline">n_0</span> is the true arrival, <span class="math inline">n_1=8\pi q_2^2/L^2</span> is the principal-term barrier, and <span class="math inline">n_2</span> is what Theorem 18 proves; <span class="math inline">n_2&#39;</span>, <span class="math inline">n_2&#39;&#39;</span> come from sharper bounds on <span class="math inline">|f|</span> near its secondary peaks.</p>
+<p><strong>Moral (p.26).</strong> The principal error <span class="math inline">2q_2/n\approx1/(2n)</span> is nearly independent of <span class="math inline">X</span>, so <span class="math inline">n_2\approx\pi/(2L^2)</span>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2018_05_Dice.html" title="Explicit error bounds for lattice Edgeworth expansions">P-2018_05_Dice</a> pp.10–26 — proved, with examples</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-T" href="../zk/T-span-certificate-bound-on-a-lattice-characteristic-function.html" title="Span certificate bound on a lattice characteristic function">T-span-certificate-bound-on-a-lattice-characteristic-function</a></li>
+<li><code>generalizes</code> → <a class="wl wl-R" href="../zk/R-sign-of-the-tilt-of-iid-lattice-sums-is-set-by-the-shift-modulo-the-span.html" title="Sign of the tilt of iid lattice sums is set by the shift modulo the span">R-sign-of-the-tilt-of-iid-lattice-sums-is-set-by-the-shift-modulo-the-span</a> — makes it effective.</li>
+<li><code>corrects</code> (reader) → its own table: see <a class="wl wl-P" href="../papers/P-2018_05_Dice.html" title="Explicit error bounds for lattice Edgeworth expansions">P-2018_05_Dice</a> errata (<span class="math inline">X_2</span>, <span class="math inline">U/W</span> labels, “<span class="math inline">n_0=8</span>”).</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2018_05_Dice.html">Explicit error bounds for lattice Edgeworth expansions</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-sign-of-the-tilt-of-iid-lattice-sums-is-set-by-the-shift-modulo-the-span.html">R-sign-of-the-tilt-of-iid-lattice-sums-is-set-by-the-shift-modulo-the-span</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-explicit-bounds-for-higher-order-and-off-mean-lattice-edgeworth-expansions.html">Q-explicit-bounds-for-higher-order-and-off-mean-lattice-edgeworth-expansions</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-39.html">Batch 39</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

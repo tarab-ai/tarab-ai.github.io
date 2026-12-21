@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>60-double-stars.py · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+
+</head>
+<body class="code">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a class="here" href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="code-page"><header class="doc-head"><p class="kicker"><a href="index.html">Code</a> · <span class="mono">brain/writing/code/60-double-stars.py</span> · 106 lines</p><h1 class="mono-title">60-double-stars.py</h1></header><pre class="docstring">#60 -- two integral double stars with a common eigenvalue (Graham 1980, Europ. J. Combin. 1, p.111).
+
+The double star S(m,n) (adjacent centres of degrees m+1 and n+1, all other vertices leaves) has
+characteristic polynomial x^(m+n-2) (x^4 - (m+n+1) x^2 + mn); it is integral iff
+m+n+1 = a^2+b^2, mn = a^2 b^2 (1) for integers 0 &lt; a &lt; b.  With A = b-a, B = b+a this is
+(A^2-1)(B^2-1) = C^2 (2), and by Graham's theorem A = T_r(x), B = T_s(x) (Chebyshev).
+"Non-trivial" = m != n, i.e. C != 0, i.e. A &gt;= 2 (A = 1 gives m = n = a(a+1) for every a).
+
+Checks:
+  1. the pair a = 332640, b = 332695, b' = 333217: m, n integral and distinct; the Chebyshev form
+     a = (T_3(55)-T_1(55))/2 = (T_4(17)-T_2(17))/2;
+  2. the characteristic polynomial of S(m,n), exactly, for small m, n (Faddeev-LeVerrier);
+  3. completeness of the Chebyshev description against brute force for 2 &lt;= A &lt; B &lt;= LIM;
+  4. all non-trivial solutions with b &lt;= BMAX, grouped by a: exactly one a has two b's.
+    --quick : LIM = 400, BMAX = 10^9      default: LIM = 1500, BMAX = 10^12</pre><div class="run"><p><strong>Run</strong> from the repository root (Python 3, standard library only):</p><pre class="cmd">python3 brain/writing/code/60-double-stars.py   # options: --quick</pre><p><a class="button" href="files/60-double-stars.py" download>Download 60-double-stars.py</a></p></div><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource python numberLines"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a><span class="co">#!/usr/bin/env python3</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-label="2"></a><span class="co">&quot;&quot;&quot;#60 -- two integral double stars with a common eigenvalue (Graham 1980, Europ. J. Combin. 1, p.111).</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-label="3"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-label="4"></a><span class="co">The double star S(m,n) (adjacent centres of degrees m+1 and n+1, all other vertices leaves) has</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-label="5"></a><span class="co">characteristic polynomial x^(m+n-2) (x^4 - (m+n+1) x^2 + mn); it is integral iff</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-label="6"></a><span class="co">m+n+1 = a^2+b^2, mn = a^2 b^2 (1) for integers 0 &lt; a &lt; b.  With A = b-a, B = b+a this is</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-label="7"></a><span class="co">(A^2-1)(B^2-1) = C^2 (2), and by Graham&#39;s theorem A = T_r(x), B = T_s(x) (Chebyshev).</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-label="8"></a><span class="co">&quot;Non-trivial&quot; = m != n, i.e. C != 0, i.e. A &gt;= 2 (A = 1 gives m = n = a(a+1) for every a).</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-label="9"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-label="10"></a><span class="co">Checks:</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-label="11"></a><span class="co">  1. the pair a = 332640, b = 332695, b&#39; = 333217: m, n integral and distinct; the Chebyshev form</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-label="12"></a><span class="co">     a = (T_3(55)-T_1(55))/2 = (T_4(17)-T_2(17))/2;</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-label="13"></a><span class="co">  2. the characteristic polynomial of S(m,n), exactly, for small m, n (Faddeev-LeVerrier);</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-label="14"></a><span class="co">  3. completeness of the Chebyshev description against brute force for 2 &lt;= A &lt; B &lt;= LIM;</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-label="15"></a><span class="co">  4. all non-trivial solutions with b &lt;= BMAX, grouped by a: exactly one a has two b&#39;s.</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-label="16"></a><span class="co">    --quick : LIM = 400, BMAX = 10^9      default: LIM = 1500, BMAX = 10^12</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-label="17"></a><span class="co">&quot;&quot;&quot;</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-label="18"></a><span class="im">import</span> sys, time</span>
+<span id="cb5-19"><a href="#cb5-19" aria-label="19"></a><span class="im">from</span> math <span class="im">import</span> isqrt</span>
+<span id="cb5-20"><a href="#cb5-20" aria-label="20"></a><span class="im">from</span> fractions <span class="im">import</span> Fraction</span>
+<span id="cb5-21"><a href="#cb5-21" aria-label="21"></a>QUICK <span class="op">=</span> <span class="st">&quot;--quick&quot;</span> <span class="kw">in</span> sys.argv</span>
+<span id="cb5-22"><a href="#cb5-22" aria-label="22"></a>T0 <span class="op">=</span> time.time()</span>
+<span id="cb5-23"><a href="#cb5-23" aria-label="23"></a></span>
+<span id="cb5-24"><a href="#cb5-24" aria-label="24"></a><span class="kw">def</span> T(k, x):</span>
+<span id="cb5-25"><a href="#cb5-25" aria-label="25"></a>    a, b <span class="op">=</span> <span class="dv">1</span>, x</span>
+<span id="cb5-26"><a href="#cb5-26" aria-label="26"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(k): a, b <span class="op">=</span> b, <span class="dv">2</span> <span class="op">*</span> x <span class="op">*</span> b <span class="op">-</span> a</span>
+<span id="cb5-27"><a href="#cb5-27" aria-label="27"></a>    <span class="cf">return</span> a</span>
+<span id="cb5-28"><a href="#cb5-28" aria-label="28"></a></span>
+<span id="cb5-29"><a href="#cb5-29" aria-label="29"></a><span class="kw">def</span> mn_of(a, b):</span>
+<span id="cb5-30"><a href="#cb5-30" aria-label="30"></a>    s <span class="op">=</span> a <span class="op">*</span> a <span class="op">+</span> b <span class="op">*</span> b <span class="op">-</span> <span class="dv">1</span><span class="op">;</span> disc <span class="op">=</span> s <span class="op">*</span> s <span class="op">-</span> <span class="dv">4</span> <span class="op">*</span> a <span class="op">*</span> a <span class="op">*</span> b <span class="op">*</span> b</span>
+<span id="cb5-31"><a href="#cb5-31" aria-label="31"></a>    <span class="cf">if</span> disc <span class="op">&lt;</span> <span class="dv">0</span>: <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb5-32"><a href="#cb5-32" aria-label="32"></a>    r <span class="op">=</span> isqrt(disc)</span>
+<span id="cb5-33"><a href="#cb5-33" aria-label="33"></a>    <span class="cf">if</span> r <span class="op">*</span> r <span class="op">!=</span> disc <span class="kw">or</span> (s <span class="op">+</span> r) <span class="op">%</span> <span class="dv">2</span>: <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb5-34"><a href="#cb5-34" aria-label="34"></a>    <span class="cf">return</span> (s <span class="op">-</span> r) <span class="op">//</span> <span class="dv">2</span>, (s <span class="op">+</span> r) <span class="op">//</span> <span class="dv">2</span></span>
+<span id="cb5-35"><a href="#cb5-35" aria-label="35"></a></span>
+<span id="cb5-36"><a href="#cb5-36" aria-label="36"></a><span class="bu">print</span>(<span class="st">&quot;== 1. the coincidence a = 332640&quot;</span>)</span>
+<span id="cb5-37"><a href="#cb5-37" aria-label="37"></a>a, b, b2 <span class="op">=</span> <span class="dv">332640</span>, <span class="dv">332695</span>, <span class="dv">333217</span></span>
+<span id="cb5-38"><a href="#cb5-38" aria-label="38"></a><span class="cf">for</span> bb <span class="kw">in</span> (b, b2):</span>
+<span id="cb5-39"><a href="#cb5-39" aria-label="39"></a>    m, n <span class="op">=</span> mn_of(a, bb)</span>
+<span id="cb5-40"><a href="#cb5-40" aria-label="40"></a>    <span class="cf">assert</span> m <span class="op">+</span> n <span class="op">+</span> <span class="dv">1</span> <span class="op">==</span> a <span class="op">*</span> a <span class="op">+</span> bb <span class="op">*</span> bb <span class="kw">and</span> m <span class="op">*</span> n <span class="op">==</span> a <span class="op">*</span> a <span class="op">*</span> bb <span class="op">*</span> bb <span class="kw">and</span> m <span class="op">!=</span> n</span>
+<span id="cb5-41"><a href="#cb5-41" aria-label="41"></a>    <span class="bu">print</span>(<span class="st">&quot;   (a,b) = (</span><span class="sc">%d</span><span class="st">,</span><span class="sc">%d</span><span class="st">): (m,n) = (</span><span class="sc">%d</span><span class="st">,</span><span class="sc">%d</span><span class="st">), A = b-a = </span><span class="sc">%d</span><span class="st">, B = b+a = </span><span class="sc">%d</span><span class="st">&quot;</span> <span class="op">%</span> (a, bb, m, n, bb <span class="op">-</span> a, bb <span class="op">+</span> a))</span>
+<span id="cb5-42"><a href="#cb5-42" aria-label="42"></a><span class="cf">assert</span> (b <span class="op">-</span> a, b <span class="op">+</span> a) <span class="op">==</span> (T(<span class="dv">1</span>, <span class="dv">55</span>), T(<span class="dv">3</span>, <span class="dv">55</span>)) <span class="kw">and</span> (b2 <span class="op">-</span> a, b2 <span class="op">+</span> a) <span class="op">==</span> (T(<span class="dv">2</span>, <span class="dv">17</span>), T(<span class="dv">4</span>, <span class="dv">17</span>))</span>
+<span id="cb5-43"><a href="#cb5-43" aria-label="43"></a><span class="cf">assert</span> a <span class="op">==</span> <span class="dv">2</span> <span class="op">*</span> <span class="dv">54</span> <span class="op">*</span> <span class="dv">55</span> <span class="op">*</span> <span class="dv">56</span> <span class="op">==</span> <span class="dv">33</span> <span class="op">*</span> <span class="dv">35</span> <span class="op">*</span> <span class="dv">16</span> <span class="op">*</span> <span class="dv">18</span> <span class="op">==</span> <span class="dv">2</span><span class="op">**</span><span class="dv">5</span> <span class="op">*</span> <span class="dv">3</span><span class="op">**</span><span class="dv">3</span> <span class="op">*</span> <span class="dv">5</span> <span class="op">*</span> <span class="dv">7</span> <span class="op">*</span> <span class="dv">11</span></span>
+<span id="cb5-44"><a href="#cb5-44" aria-label="44"></a><span class="bu">print</span>(<span class="st">&quot;   A,B = T_1(55),T_3(55) and T_2(17),T_4(17);  a = 2(x-1)x(x+1)|x=55 = (2y-1)(2y+1)(y-1)(y+1)|y=17&quot;</span>)</span>
+<span id="cb5-45"><a href="#cb5-45" aria-label="45"></a></span>
+<span id="cb5-46"><a href="#cb5-46" aria-label="46"></a><span class="bu">print</span>(<span class="st">&quot;== 2. spectrum of S(m,n)&quot;</span>)</span>
+<span id="cb5-47"><a href="#cb5-47" aria-label="47"></a><span class="kw">def</span> charpoly(M):</span>
+<span id="cb5-48"><a href="#cb5-48" aria-label="48"></a>    <span class="co">&quot;&quot;&quot;Faddeev-LeVerrier, exact&quot;&quot;&quot;</span></span>
+<span id="cb5-49"><a href="#cb5-49" aria-label="49"></a>    n <span class="op">=</span> <span class="bu">len</span>(M)<span class="op">;</span> c <span class="op">=</span> [Fraction(<span class="dv">1</span>)]<span class="op">;</span> Mk <span class="op">=</span> [[Fraction(<span class="dv">0</span>)] <span class="op">*</span> n <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(n)]</span>
+<span id="cb5-50"><a href="#cb5-50" aria-label="50"></a>    I <span class="op">=</span> [[Fraction(<span class="bu">int</span>(i <span class="op">==</span> j)) <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(n)] <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n)]</span>
+<span id="cb5-51"><a href="#cb5-51" aria-label="51"></a>    <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, n <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb5-52"><a href="#cb5-52" aria-label="52"></a>        A <span class="op">=</span> [[<span class="bu">sum</span>(M[i][l] <span class="op">*</span> Mk[l][j] <span class="cf">for</span> l <span class="kw">in</span> <span class="bu">range</span>(n)) <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(n)] <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n)]</span>
+<span id="cb5-53"><a href="#cb5-53" aria-label="53"></a>        Mk <span class="op">=</span> [[A[i][j] <span class="op">+</span> c[<span class="op">-</span><span class="dv">1</span>] <span class="op">*</span> I[i][j] <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(n)] <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n)]</span>
+<span id="cb5-54"><a href="#cb5-54" aria-label="54"></a>        AM <span class="op">=</span> [[<span class="bu">sum</span>(M[i][l] <span class="op">*</span> Mk[l][j] <span class="cf">for</span> l <span class="kw">in</span> <span class="bu">range</span>(n)) <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(n)] <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n)]</span>
+<span id="cb5-55"><a href="#cb5-55" aria-label="55"></a>        c.append(<span class="op">-</span><span class="bu">sum</span>(AM[i][i] <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n)) <span class="op">/</span> k)</span>
+<span id="cb5-56"><a href="#cb5-56" aria-label="56"></a>    <span class="cf">return</span> [<span class="bu">int</span>(x) <span class="cf">for</span> x <span class="kw">in</span> c]          <span class="co"># coefficients of x^n, x^(n-1), ...</span></span>
+<span id="cb5-57"><a href="#cb5-57" aria-label="57"></a><span class="cf">for</span> m <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">0</span>, <span class="dv">4</span>):</span>
+<span id="cb5-58"><a href="#cb5-58" aria-label="58"></a>    <span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">max</span>(m, <span class="dv">2</span> <span class="op">-</span> m), <span class="dv">5</span>):</span>
+<span id="cb5-59"><a href="#cb5-59" aria-label="59"></a>        N <span class="op">=</span> m <span class="op">+</span> n <span class="op">+</span> <span class="dv">2</span><span class="op">;</span> M <span class="op">=</span> [[<span class="dv">0</span>] <span class="op">*</span> N <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(N)]</span>
+<span id="cb5-60"><a href="#cb5-60" aria-label="60"></a>        <span class="kw">def</span> e(u, v): M[u][v] <span class="op">=</span> M[v][u] <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb5-61"><a href="#cb5-61" aria-label="61"></a>        e(<span class="dv">0</span>, <span class="dv">1</span>)</span>
+<span id="cb5-62"><a href="#cb5-62" aria-label="62"></a>        <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(m): e(<span class="dv">0</span>, <span class="dv">2</span> <span class="op">+</span> i)</span>
+<span id="cb5-63"><a href="#cb5-63" aria-label="63"></a>        <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n): e(<span class="dv">1</span>, <span class="dv">2</span> <span class="op">+</span> m <span class="op">+</span> i)</span>
+<span id="cb5-64"><a href="#cb5-64" aria-label="64"></a>        want <span class="op">=</span> [<span class="dv">0</span>] <span class="op">*</span> (N <span class="op">+</span> <span class="dv">1</span>)<span class="op">;</span> want[<span class="dv">0</span>] <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> want[<span class="dv">2</span>] <span class="op">=</span> <span class="op">-</span>(m <span class="op">+</span> n <span class="op">+</span> <span class="dv">1</span>)<span class="op">;</span> want[<span class="dv">4</span>] <span class="op">=</span> m <span class="op">*</span> n</span>
+<span id="cb5-65"><a href="#cb5-65" aria-label="65"></a>        <span class="cf">assert</span> charpoly(M) <span class="op">==</span> want</span>
+<span id="cb5-66"><a href="#cb5-66" aria-label="66"></a><span class="bu">print</span>(<span class="st">&quot;   x^(m+n-2)(x^4-(m+n+1)x^2+mn) confirmed exactly for 0 &lt;= m &lt;= 3, m &lt;= n &lt;= 4&quot;</span>)</span>
+<span id="cb5-67"><a href="#cb5-67" aria-label="67"></a></span>
+<span id="cb5-68"><a href="#cb5-68" aria-label="68"></a><span class="bu">print</span>(<span class="st">&quot;== 3. completeness of the Chebyshev description&quot;</span>)</span>
+<span id="cb5-69"><a href="#cb5-69" aria-label="69"></a>LIM <span class="op">=</span> <span class="dv">400</span> <span class="cf">if</span> QUICK <span class="cf">else</span> <span class="dv">1500</span></span>
+<span id="cb5-70"><a href="#cb5-70" aria-label="70"></a>orbit <span class="op">=</span> {}</span>
+<span id="cb5-71"><a href="#cb5-71" aria-label="71"></a><span class="cf">for</span> x <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, LIM <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb5-72"><a href="#cb5-72" aria-label="72"></a>    k, vals <span class="op">=</span> <span class="dv">1</span>, <span class="bu">set</span>()</span>
+<span id="cb5-73"><a href="#cb5-73" aria-label="73"></a>    <span class="cf">while</span> T(k, x) <span class="op">&lt;=</span> LIM: vals.add(T(k, x))<span class="op">;</span> k <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb5-74"><a href="#cb5-74" aria-label="74"></a>    orbit[x] <span class="op">=</span> vals</span>
+<span id="cb5-75"><a href="#cb5-75" aria-label="75"></a>brute <span class="op">=</span> <span class="bu">set</span>()</span>
+<span id="cb5-76"><a href="#cb5-76" aria-label="76"></a><span class="cf">for</span> A <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, LIM <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb5-77"><a href="#cb5-77" aria-label="77"></a>    <span class="cf">for</span> B <span class="kw">in</span> <span class="bu">range</span>(A <span class="op">+</span> <span class="dv">1</span>, LIM <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb5-78"><a href="#cb5-78" aria-label="78"></a>        q <span class="op">=</span> (A <span class="op">*</span> A <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> (B <span class="op">*</span> B <span class="op">-</span> <span class="dv">1</span>)<span class="op">;</span> r <span class="op">=</span> isqrt(q)</span>
+<span id="cb5-79"><a href="#cb5-79" aria-label="79"></a>        <span class="cf">if</span> r <span class="op">*</span> r <span class="op">==</span> q: brute.add((A, B))</span>
+<span id="cb5-80"><a href="#cb5-80" aria-label="80"></a>both_cheb <span class="op">=</span> {(A, B) <span class="cf">for</span> (A, B) <span class="kw">in</span> brute <span class="cf">if</span> <span class="bu">any</span>(A <span class="kw">in</span> orbit[x] <span class="kw">and</span> B <span class="kw">in</span> orbit[x] <span class="cf">for</span> x <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, A <span class="op">+</span> <span class="dv">1</span>))}</span>
+<span id="cb5-81"><a href="#cb5-81" aria-label="81"></a><span class="cf">assert</span> brute <span class="op">==</span> both_cheb</span>
+<span id="cb5-82"><a href="#cb5-82" aria-label="82"></a><span class="bu">print</span>(<span class="st">&quot;   all </span><span class="sc">%d</span><span class="st"> solutions of (2) with 2 &lt;= A &lt; B &lt;= </span><span class="sc">%d</span><span class="st"> are (T_i(x), T_j(x))&quot;</span> <span class="op">%</span> (<span class="bu">len</span>(brute), LIM))</span>
+<span id="cb5-83"><a href="#cb5-83" aria-label="83"></a></span>
+<span id="cb5-84"><a href="#cb5-84" aria-label="84"></a><span class="bu">print</span>(<span class="st">&quot;== 4. all non-trivial solutions with b &lt;= BMAX&quot;</span>)</span>
+<span id="cb5-85"><a href="#cb5-85" aria-label="85"></a>BMAX <span class="op">=</span> <span class="dv">10</span> <span class="op">**</span> <span class="dv">9</span> <span class="cf">if</span> QUICK <span class="cf">else</span> <span class="dv">10</span> <span class="op">**</span> <span class="dv">12</span></span>
+<span id="cb5-86"><a href="#cb5-86" aria-label="86"></a>sols <span class="op">=</span> {}</span>
+<span id="cb5-87"><a href="#cb5-87" aria-label="87"></a>x <span class="op">=</span> <span class="dv">2</span></span>
+<span id="cb5-88"><a href="#cb5-88" aria-label="88"></a><span class="cf">while</span> <span class="dv">2</span> <span class="op">*</span> x <span class="op">*</span> x <span class="op">-</span> <span class="dv">1</span> <span class="op">&lt;=</span> <span class="dv">2</span> <span class="op">*</span> BMAX:           <span class="co"># B &gt;= T_2(x) since A &gt;= 2 forces A = T_i(x), i &gt;= 1, B = T_j(x), j &gt; i</span></span>
+<span id="cb5-89"><a href="#cb5-89" aria-label="89"></a>    vals <span class="op">=</span> [<span class="dv">1</span>, x]</span>
+<span id="cb5-90"><a href="#cb5-90" aria-label="90"></a>    <span class="cf">while</span> vals[<span class="op">-</span><span class="dv">1</span>] <span class="op">&lt;=</span> <span class="dv">2</span> <span class="op">*</span> BMAX: vals.append(<span class="dv">2</span> <span class="op">*</span> x <span class="op">*</span> vals[<span class="op">-</span><span class="dv">1</span>] <span class="op">-</span> vals[<span class="op">-</span><span class="dv">2</span>])</span>
+<span id="cb5-91"><a href="#cb5-91" aria-label="91"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="bu">len</span>(vals)):</span>
+<span id="cb5-92"><a href="#cb5-92" aria-label="92"></a>        A <span class="op">=</span> vals[i]</span>
+<span id="cb5-93"><a href="#cb5-93" aria-label="93"></a>        <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(i <span class="op">+</span> <span class="dv">1</span>, <span class="bu">len</span>(vals)):</span>
+<span id="cb5-94"><a href="#cb5-94" aria-label="94"></a>            B <span class="op">=</span> vals[j]</span>
+<span id="cb5-95"><a href="#cb5-95" aria-label="95"></a>            <span class="cf">if</span> (A <span class="op">+</span> B) <span class="op">%</span> <span class="dv">2</span>: <span class="cf">continue</span></span>
+<span id="cb5-96"><a href="#cb5-96" aria-label="96"></a>            aa, bb <span class="op">=</span> (B <span class="op">-</span> A) <span class="op">//</span> <span class="dv">2</span>, (B <span class="op">+</span> A) <span class="op">//</span> <span class="dv">2</span></span>
+<span id="cb5-97"><a href="#cb5-97" aria-label="97"></a>            <span class="cf">if</span> bb <span class="op">&gt;</span> BMAX: <span class="cf">break</span></span>
+<span id="cb5-98"><a href="#cb5-98" aria-label="98"></a>            mn <span class="op">=</span> mn_of(aa, bb)<span class="op">;</span> <span class="cf">assert</span> mn <span class="kw">and</span> mn[<span class="dv">0</span>] <span class="op">!=</span> mn[<span class="dv">1</span>]</span>
+<span id="cb5-99"><a href="#cb5-99" aria-label="99"></a>            sols.setdefault(aa, <span class="bu">set</span>()).add(bb)</span>
+<span id="cb5-100"><a href="#cb5-100" aria-label="100"></a>    x <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb5-101"><a href="#cb5-101" aria-label="101"></a>nsol <span class="op">=</span> <span class="bu">sum</span>(<span class="bu">len</span>(v) <span class="cf">for</span> v <span class="kw">in</span> sols.values())<span class="op">;</span> multi <span class="op">=</span> {k: <span class="bu">sorted</span>(v) <span class="cf">for</span> k, v <span class="kw">in</span> sols.items() <span class="cf">if</span> <span class="bu">len</span>(v) <span class="op">&gt;</span> <span class="dv">1</span>}</span>
+<span id="cb5-102"><a href="#cb5-102" aria-label="102"></a><span class="bu">print</span>(<span class="st">&quot;   </span><span class="sc">%d</span><span class="st"> non-trivial solutions (a,b), b &lt;= %.0e; values of a with two b&#39;s: </span><span class="sc">%s</span><span class="st">&quot;</span> <span class="op">%</span> (nsol, BMAX, multi))</span>
+<span id="cb5-103"><a href="#cb5-103" aria-label="103"></a><span class="cf">assert</span> multi <span class="op">==</span> {<span class="dv">332640</span>: [<span class="dv">332695</span>, <span class="dv">333217</span>]}</span>
+<span id="cb5-104"><a href="#cb5-104" aria-label="104"></a><span class="cf">if</span> <span class="kw">not</span> QUICK: <span class="cf">assert</span> nsol <span class="op">==</span> <span class="dv">513516</span></span>
+<span id="cb5-105"><a href="#cb5-105" aria-label="105"></a><span class="bu">print</span>(<span class="st">&quot;PASS: #60 a = 332640 is the only common eigenvalue for b &lt;= %.0e (</span><span class="sc">%.1f</span><span class="st">s)&quot;</span> <span class="op">%</span> (BMAX, time.time() <span class="op">-</span> T0))</span></code></pre></div></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+
+<script src="../js/site.js" defer></script>
+</body>
+</html>

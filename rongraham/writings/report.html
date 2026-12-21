@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside the brain of Ron Graham: findings report · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="writing">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a class="here" href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#what-was-done">What was done</a></li><li class="l2"><a href="#1-results-that-appear-to-be-new">1. Results that appear to be new</a></li><li class="l2"><a href="#2-errors-found-in-grahams-papers-that-appear-unreported">2. Errors found in Graham’s papers that appear unreported</a></li><li class="l2"><a href="#3-grahams-forgotten-connections">3. Graham’s forgotten connections</a></li><li class="l2"><a href="#4-gems">4. Gems</a></li><li class="l2"><a href="#5-claims-withdrawn-or-found-already-known">5. Claims withdrawn or found already known</a></li><li class="l2"><a href="#6-caveats">6. Caveats</a></li><li class="l2"><a href="#where-things-are">Where things are</a></li></ol></details></nav><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Writings</a> · 2,264 words · 10 min</p><h1>Inside the brain of Ron Graham: findings report</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p>
+<p><em>Phase 5 draft, 2026-12-21. Local file only.</em></p>
+<h2 id="what-was-done">What was done</h2>
+<ul>
+<li><strong>The corpus:</strong> 451 files: 361 research papers read in full, plus surveys, profiles and errata, 1963–2020. Text was extracted from 5,997 pages, about half of them OCR’d.</li>
+<li><strong>Reading:</strong> 41 chronological batches built a Zettelkasten in <code>zk/</code> of about 2,500 linked notes.
+<ul>
+<li>Note types: papers, results, techniques, questions, objects, people and 23 hubs.</li>
+<li>Every claim a reader made was backed by a runnable check script in <code>zk/_log/batch-NN-checks.py</code>, and I re-ran every script.</li>
+</ul></li>
+<li><strong>Phase 3, verification:</strong> 11 independent runs (<code>zk/_verify/<a class="ref" href="../method/V-01.html">V-01</a>…<a class="ref" href="../method/V-11.html">V-11</a></code>) checked candidate claims against the PDF page images: 98 verdict rows (95 distinct claims) by the recount in <a class="ref" href="../writings/method.html">writing/05-method.md</a>. <a class="ref" href="../method/findings.html#f-159">#159</a> and <a class="ref" href="../method/findings.html#f-209">#209</a>, left over from the plan, were verified in <a class="ref" href="../method/V-11.html">V-11</a> (2026-12-21); both stay out of the pieces (<a class="ref" href="../method/findings.html#f-159">#159</a> is known, <a class="ref" href="../method/findings.html#f-209">#209</a> is stated in the paper itself).
+<ul>
+<li>Each claim was re-derived with fresh code.</li>
+<li>The verifiers tried to break each claim before accepting it.</li>
+</ul></li>
+<li><strong>Phase 4, literature check:</strong> 3 runs (<code>zk/_lit/<a class="ref" href="../method/L-01.html">L-01</a>…<a class="ref" href="../method/L-03.html">L-03</a></code>) searched the published literature, including 2025–26 preprints, OEIS and the Erdős-problems databases.</li>
+<li><strong>The ledger:</strong> every claim with its full history is in <code><a class="ref" href="../method/findings.html">zk/_log/FINDINGS.md</a></code> (214 rows).</li>
+</ul>
+<p>Confidence labels below:</p>
+<ul>
+<li><strong>new (high / medium / low)</strong>: mathematically verified, and no prior source found. “Not found” is not proof of novelty.</li>
+<li><strong>known</strong>: a citation exists.</li>
+<li><strong>corpus-internal</strong>: the fact is in Graham’s own papers, but they never connect it.</li>
+</ul>
+<hr />
+<h2 id="1-results-that-appear-to-be-new">1. Results that appear to be new</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Result</th>
+<th>Verified</th>
+<th>Literature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>91</td>
+<td><strong>Highly irregular trees</strong> (Graham et al. 1987 asks for the true independence ratio, between 13/21 and 12/19): the supremum is <strong>79/127</strong>. The exact bound is β ≤ (79n−22)/127, so it is approached but never attained; explicit trees reach 0.6220469.</td>
+<td><a class="ref" href="../method/V-03.html">V-03</a>: independent DP plus an induction proof</td>
+<td>not found, <strong>high</strong> (all 99 citing papers checked)</td>
+</tr>
+<tr>
+<td>141</td>
+<td><strong>Dynamic location, 2001 Table 1:</strong> ρ(0,4) = <strong>5/3</strong>, not the printed 3/2, by exhaustive search over 65,536 strategies. The table is also extended to u+w = 4.</td>
+<td><a class="ref" href="../method/V-06.html">V-06</a></td>
+<td>not found, <strong>high</strong> (Chung’s own copy prints 3/2)</td>
+</tr>
+<tr>
+<td>124</td>
+<td><strong>Graceful configurations, 1993:</strong> C₇ and C₉ are <strong>not graceful</strong>, by exhaustive search. The paper’s counting method can only ever exclude n ≡ 13 (mod 16), so C₁₁ and beyond need a new method.</td>
+<td><a class="ref" href="../method/V-03.html">V-03</a></td>
+<td>not found, <strong>high</strong></td>
+</tr>
+<tr>
+<td>185</td>
+<td><strong>Liar games / majority, 2010, Theorem 6 is false for odd n:</strong> q* = 2t+1 for n = 3, and q* = 6 for n = 5, t = 1 (printed 3t+2 and 8). The lower-bound proof fails because a majority element always exists when n is odd.</td>
+<td><a class="ref" href="../method/V-07.html">V-07</a></td>
+<td>not found, medium-high</td>
+</tr>
+<tr>
+<td>133</td>
+<td><strong>Sums of distinct powers, 1996:</strong> the printed largest non-representable integers 111, 16 and 78 are themselves representable. The correct values are <strong>112, 17, 79</strong>: 79 is proved, and 112 and 17 are checked to 10⁶.</td>
+<td><a class="ref" href="../method/V-05.html">V-05</a></td>
+<td>not found, medium-high (Erdős <a class="ref" href="../method/findings.html#f-124">#124</a>, OEIS checked)</td>
+</tr>
+<tr>
+<td>70</td>
+<td><strong>Dominating pair, 1982:</strong> f(11) = 11, and f(ℓ) = 7ℓ/8 + O(√(ℓ log ℓ)) against the paper’s 0.954ℓ.</td>
+<td><a class="ref" href="../method/V-10.html">V-10</a></td>
+<td>not found, medium-high</td>
+</tr>
+<tr>
+<td>123</td>
+<td><strong>Routing permutations, 1994:</strong> the 2010 restatement “tree bound attained iff star or P₄” (Li–Lu–Yang) is <strong>false</strong>: two more extremal trees exist at n = 6. rt(Q₃) = 4 is known (Li–Lu–Yang 2010).</td>
+<td><a class="ref" href="../method/V-03.html">V-03</a></td>
+<td>partly known; the refutation looks new</td>
+</tr>
+<tr>
+<td>34</td>
+<td><strong>Primitive graphs (1970 question 5) of every girth:</strong> the answer follows from Graham’s own 1975 Theorem 4 argument, and neither paper says so. New explicit examples: <strong>girth 6 on 24 vertices, girth 8 on 76 vertices</strong>, and none of girth ≥ 6 up to 18 vertices, so the least order is 19–24.</td>
+<td><a class="ref" href="../method/V-01.html">V-01</a></td>
+<td>“every girth” also follows from Feghali–Lucke–Paulusma–Ries 2023 (unlinked to Graham). Explicit graphs not found, medium</td>
+</tr>
+<tr>
+<td>60</td>
+<td><strong>Integral double stars, 1980:</strong> two double stars with a common eigenvalue <strong>a = 332640</strong> (b = 332695, b′ = 333217). It is the only such coincidence among 513,516 non-trivial solutions with b ≤ 10¹².</td>
+<td><a class="ref" href="../method/V-01.html">V-01</a></td>
+<td>not found, medium</td>
+</tr>
+<tr>
+<td>24</td>
+<td><strong>Simplicial lattice, 1973 “undecided”:</strong> no density-2/3 set avoids 3 collinear unit-spaced points (Fourier on Z₃ᵐ). Bounds: ≤ 7/12, and ≥ 1/3 for all m (paper: 1/4).</td>
+<td><a class="ref" href="../method/V-01.html">V-01</a>, two solvers</td>
+<td>not found, medium</td>
+</tr>
+<tr>
+<td>112</td>
+<td><strong>Quasi-random tournaments:</strong> the deviation supremum is <strong>ρ = 1/3</strong>, with exact max dev = 1/3 − 22/(3n²) + 8/n³ for n ≥ 2. The paper has 1/3 ≤ ρ ≤ 11/12.</td>
+<td><a class="ref" href="../method/V-04.html">V-04</a></td>
+<td>not found, medium (may be folklore)</td>
+</tr>
+<tr>
+<td>151</td>
+<td><strong>Juggling on posets (open in the 2004 chapter):</strong> periodic patterns on P×ℤ that throw strictly later, with ≤ b balls, number exactly the chromatic polynomial of the incomparability graph at b.</td>
+<td><a class="ref" href="../method/V-07.html">V-07</a>, 160 cases by a second method</td>
+<td>not found, medium (one 2024 chapter unread)</td>
+</tr>
+<tr>
+<td>128</td>
+<td><strong>Cover/drop polynomials, 1995:</strong> at n = 6 exactly 3 of the 73 chromatic polynomials are not drop polynomials, each from a unique graph; there are none for n ≤ 5. The paper treats C₆ as “the only known example”.</td>
+<td><a class="ref" href="../method/V-05.html">V-05</a></td>
+<td>not found, medium</td>
+</tr>
+<tr>
+<td>157</td>
+<td><strong>Apollonian packings, open Q.3:</strong> the number of primitive root quadruples of height ≤ T is ~ <strong>0.0052779·T²</strong> (0.0086818·T² counting all). Counts are verified to T = 12,800.</td>
+<td><a class="ref" href="../method/V-06.html">V-06</a></td>
+<td>the asymptotic <em>form</em> is in Sarnak’s 2007 letter, with no number (and likely off by 2×); the constant looks new</td>
+</tr>
+<tr>
+<td>35</td>
+<td><strong>Cubical graphs, 1975:</strong> a critical graph with 13 vertices and 18 edges (e/n ≈ 1.385 &gt; 4/3) answers the paper’s question.</td>
+<td><a class="ref" href="../method/V-09.html">V-09</a></td>
+<td>not found, low-medium (Havel 1976 unread)</td>
+</tr>
+<tr>
+<td>76</td>
+<td><strong>Fault-free tilings (1981 and the monograph):</strong> k = 2 is settled for dominoes, and k = 3 reduces to nine rectangles; tilings were found for 9×28, 27×10 and 10×32.</td>
+<td><a class="ref" href="../method/V-09.html">V-09</a></td>
+<td>not found, medium</td>
+</tr>
+<tr>
+<td>41, 65, 67, 77, 158, 182, 12</td>
+<td>Smaller confirmed results: 3k−2 points suffice on the line; a flow polytope tends to the permutohedron; U(n,cn²) = Θ(n/log n); a universal-tree lower bound; Apollonian rational equivalence; cube K₄ thresholds; the census of Gale–Ryser exceptions at m = 6, 12, 18.</td>
+<td><a class="ref" href="../method/V-03.html">V-03</a> … <a class="ref" href="../method/V-10.html">V-10</a></td>
+<td>not found, low–medium each (<a class="ref" href="../method/findings.html#f-12">#12</a>’s main question: Knuth 1996)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-errors-found-in-grahams-papers-that-appear-unreported">2. Errors found in Graham’s papers that appear unreported</h2>
+<ul>
+<li><strong>The Steiner ratio (Chung–Graham 1985, ρ ≥ 0.8241): Claim 2 of the proof is incomplete.</strong> (<a class="ref" href="../method/findings.html#f-92">#92</a>, <a class="ref" href="../method/V-03.html">V-03</a>; <a class="ref" href="../method/L-01.html">L-01</a> found no mention anywhere.)
+<ul>
+<li>A formula is used as exact, but it is exact only when every angle of a certain triangle is below 120°.</li>
+<li>The verifier built a genuine Steiner minimal tree in which the omitted case occurs and both escape routes fail.</li>
+<li>The theorem survives: 2026 preprints (Ke et al., ρ ≥ 0.8559; Tomar, ρ ≥ 0.8564, Lean-checked) prove more by another route.</li>
+<li>But the 1985–2026 record rested on an incomplete proof. Graham’s own 2014 Steiner history spells out the missing &lt;120° condition (Gergonne) without connecting it.</li>
+</ul></li>
+<li><strong>Graham’s chapter in the <em>Handbook of Discrete and Computational Geometry</em> (2004 edition, p.241; same text in the 2017 manuscript), Theorem 11.1.4(f)</strong> prints “E⁴ ↛ Q² [Can96a]”. The page image was checked. Cantwell 1996 proves the <strong>opposite</strong>: every 2-colouring of E⁴ contains a monochromatic unit square. The least dimension is therefore 3 or 4, not 5. (<a class="ref" href="../method/findings.html#f-28">#28</a>/<a class="ref" href="../method/findings.html#f-134">#134</a>)</li>
+<li><strong>Covering radius, 1985:</strong> the [63,12] code has radius <strong>22</strong>. The paper prints 23 only as an upper bound and asks for the true value (problem (v)), so this is a <strong>new value, not an erratum</strong> (corrected in <a class="ref" href="../writings/errata.html">writing/03-errata.md</a> §3.1). An explicit deep hole and a q-independent upper bound give the exact formula R(8q+r) = 21q + (0,1,4,6,9,12,15,18)ᵣ for the family. (<a class="ref" href="../method/findings.html#f-79">#79</a>; literature not found, low-medium)</li>
+<li><strong>Lemma 16 of the same 1985 covering-radius paper (“any code”) fails for non-linear codes,</strong> but the paper’s standing assumption is linearity, and with [r/3] read as floor the old n = 3 example is <em>not</em> a counterexample. A genuine n = 5 non-linear counterexample is in <a class="ref" href="../writings/errata.html">writing/03-errata.md</a>. This is minor. (<a class="ref" href="../method/findings.html#f-80">#80</a>)</li>
+<li><strong>Distance matrices, 1985:</strong> cof(K₂) is printed as 2; it is −2. (<a class="ref" href="../method/findings.html#f-81">#81</a>)</li>
+<li><strong>Many more slips,</strong> each reproduced by computation, are listed in the batch logs and verification files. Examples:
+<ul>
+<li>1999 recurrence, Conjecture 1;</li>
+<li>2010 shuffling, Conjecture 1 (fails at N = 192, k = 6);</li>
+<li>2020 slow Fibonacci walks, Conjectures 8.2 and 8.4 (computational evidence only, <strong>not disproved</strong>; removed from the slips list in 03-errata);</li>
+<li>2002 {x,2x,3x} paper, Theorem 3. This one was found independently by Li–Li–Yang in Dec 2026.</li>
+</ul></li>
+</ul>
+<h2 id="3-grahams-forgotten-connections">3. Graham’s forgotten connections</h2>
+<p>This is the theme the project set out to test: an earlier result solving a later problem, or the reverse, without Graham noticing.</p>
+<ul>
+<li><strong>The 1970 question answered by the 1975 paper</strong> (primitive graphs of every girth; <a class="ref" href="../method/findings.html#f-34">#34</a>). Same author, five years apart, never linked.</li>
+<li><em>(Downgraded in <a class="ref" href="../writings/returns.html">writing/04-forgotten.md</a>: the 2016 paper is about a different game, so this is an observation about the 1972 bound, not a case of forgetting.)</em> - <strong>The 1972 unpublished “interchange-stable schedules” bound 2−2/(n+1)</strong> is the pure price of anarchy for identical machines, named only in 1999 (Finn–Horowitz 1979; Schuurman–Vredeveld). It holds under the single-job-move reading; the 1979 survey’s literal wording fails from m ≥ 4 because of ties. His 2016 price-of-anarchy paper doesn’t mention it. (<a class="ref" href="../method/findings.html#f-194">#194</a>)</li>
+<li><strong>2001 “guessing two secrets” = his 1969 (2,2)-separating systems:</strong> the same random construction, the same constant 4/log₂(8/7), and the invertible strategy is the 1969 doubling recursion. The 2004 follow-up then cites 1969. (<a class="ref" href="../method/findings.html#f-142">#142</a>)</li>
+<li><strong>The 2006 Chung–Graham packing papers</strong> both rebuild McNaughton’s wrap-around rule. Graham’s own 1979 survey (p.308) records it, together with the NP-hardness of minimising splits. (<a class="ref" href="../method/findings.html#f-160">#160</a>)</li>
+<li><strong>The 2016 horseshoe-shuffle paper:</strong>
+<ul>
+<li>Its “computer-verified” group cases (PGL(2,5), M₁₂) are already in the 1983 Diaconis–Graham–Kantor paper it cites. (<a class="ref" href="../method/findings.html#f-205">#205</a>)</li>
+<li>Its one open problem is solved by its own Theorem 2 plus a 2007 formula it cites. (<a class="ref" href="../method/findings.html#f-204">#204</a>)</li>
+</ul></li>
+<li><strong>The 2018 sum-sequence classification</strong> contains Graham–Sloane 1980 (“Kₙ harmonious iff n ≤ 4”) as the λ = 1 case. (<a class="ref" href="../method/findings.html#f-199">#199</a>)</li>
+<li><strong>The 1967 triangle partitions and the 1995 disk packings</strong> are two sides of one box-principle inequality, d_n ≥ d(n+1), and neither cites the other. (<a class="ref" href="../method/findings.html#f-125">#125</a>)</li>
+<li><strong>One number in three papers:</strong> det D/cof D (1977) and λ_LP (1987) equal the game value v(G) (1988), the first only when D⁻¹1 &gt; 0. (<a class="ref" href="../method/findings.html#f-96">#96</a>)</li>
+<li><strong>Three 1992 papers</strong> (random walk, codes, cohomology) rest on Kummer’s carry rule. Graham–MacWilliams 1966 is uncited in all three. (<a class="ref" href="../method/findings.html#f-120">#120</a>)</li>
+<li><strong>“Restricted Eulerian numbers”</strong> are defined as two different families in 2012 and 2013 by the same authors. The 2018 paper settles which one survives. (<a class="ref" href="../method/findings.html#f-191">#191</a>)</li>
+<li><strong>Lesser instances:</strong>
+<ul>
+<li>the same doubling lemma proved three times in 1964 (<a class="ref" href="../method/findings.html#f-6">#6</a>);</li>
+<li>first-fit bin packing (1976) re-using a 1963 identity (<a class="ref" href="../method/findings.html#f-42">#42</a>);</li>
+<li>the 1978 Baxter sums in the 1966 Narayana hierarchy (<a class="ref" href="../method/findings.html#f-52">#52</a>);</li>
+<li>the 1979 (α,ω)-graphs as the directed Graham–Pollak (<a class="ref" href="../method/findings.html#f-56">#56</a>).</li>
+</ul></li>
+<li><strong>The reverse direction, later papers answering earlier questions:</strong> 2007 papers imply answers to their authors’ own earlier open questions: finding favorites f(n) = n − w₂(n) for odd n, and shuffle double transitivity. (<a class="ref" href="../method/findings.html#f-165">#165</a>, <a class="ref" href="../method/findings.html#f-162">#162</a>)</li>
+</ul>
+<h2 id="4-gems">4. Gems</h2>
+<ul>
+<li><strong>π in bin-packing.</strong> In Graham’s 1978 bin-packing survey and the 1978 <em>Scientific American</em> article, the 100-number puzzle instance is the first 950 decimals of π in blocks of ten. Its last five blocks are replaced by five numbers that make the total exactly 5·10¹¹. With the true π digits, first-fit-decreasing already succeeds, so the puzzle would be trivial. (<a class="ref" href="../method/findings.html#f-55">#55</a>/<a class="ref" href="../method/findings.html#f-78">#78</a>, <a class="ref" href="../method/V-10.html">V-10</a>, digit-checked against both page images)</li>
+<li><strong>A Pell family</strong> refutes the 1976 opening conjecture: 73·74·75·146·147·148 = 1134420². Graham and Erdős already changed “3” to “4” in the 1980 monograph. (<a class="ref" href="../method/findings.html#f-44">#44</a>)</li>
+<li><strong>“Which sum is larger?” (Graham 2020, his last problem paper):</strong> the two 12-term sets are an ideal Prouhet–Tarry–Escott pair of degree 11. This predicts the 5.7·10⁻⁴⁸ gap to 0.2%. It is probably the known 1999 size-12 PTE solution. (<a class="ref" href="../method/findings.html#f-208">#208</a>)</li>
+</ul>
+<h2 id="5-claims-withdrawn-or-found-already-known">5. Claims withdrawn or found already known</h2>
+<ul>
+<li><strong>Withdrawn:</strong>
+<ul>
+<li><a class="ref" href="../method/findings.html#f-146">#146</a> Ramsey equivalence: the external result was misattributed, and the opposite is proved (Fox–Grinshpun–Liebenau–Person–Szabó).</li>
+<li><a class="ref" href="../method/findings.html#f-139">#139</a> and <a class="ref" href="../method/findings.html#f-177">#177</a> were refuted.</li>
+<li><a class="ref" href="../method/findings.html#f-153">#153</a>, <a class="ref" href="../method/findings.html#f-163">#163</a>, <a class="ref" href="../method/findings.html#f-164">#164</a>, <a class="ref" href="../method/findings.html#f-169">#169</a> and <a class="ref" href="../method/findings.html#f-184">#184</a> were weakened.</li>
+</ul></li>
+<li><strong>Known:</strong>
+<ul>
+<li><a class="ref" href="../method/findings.html#f-88">#88</a> (Alon–Vũ 1997);</li>
+<li><a class="ref" href="../method/findings.html#f-148">#148</a> (Li–Li–Yang 2026);</li>
+<li><a class="ref" href="../method/findings.html#f-69">#69</a> (OEIS A397853);</li>
+<li><a class="ref" href="../method/findings.html#f-102">#102</a> (full Chvátal conjecture, claimed in 2026 preprints);</li>
+<li><a class="ref" href="../method/findings.html#f-74">#74</a>(b, c) (Erdős #334, #481);</li>
+<li><a class="ref" href="../method/findings.html#f-199">#199</a> (Johnson 2026);</li>
+<li><a class="ref" href="../method/findings.html#f-106">#106</a> weak form (Shapira–Tyomkyn 2021);</li>
+<li><a class="ref" href="../method/findings.html#f-136">#136</a> cutoff (Ben-Hamou–Peres 2018).</li>
+</ul></li>
+</ul>
+<h2 id="6-caveats">6. Caveats</h2>
+<ul>
+<li><strong>What “new” means:</strong> “Not found” means three searches by agents. Specialist access (MathSciNet, full texts behind paywalls, the erdosproblems.com forums, which were blocked) could change any medium or low rating.</li>
+<li><strong>What was checked, and how strongly:</strong>
+<ul>
+<li>Computations were re-run, and decisive statements were checked against page images.</li>
+<li>Proofs written by agents (e.g. <a class="ref" href="../method/findings.html#f-91">#91</a>’s induction, <a class="ref" href="../method/findings.html#f-24">#24</a>’s Fourier step) were checked by a second agent, not by a human mathematician.</li>
+</ul></li>
+<li><strong>Coverage:</strong> about 70 lower-priority <code>could-apply-to</code> suggestions in the ledger were not verified.</li>
+<li><strong>Before anything leaves this machine:</strong> a human expert should read the top items (<a class="ref" href="../method/findings.html#f-91">#91</a>, <a class="ref" href="../method/findings.html#f-92">#92</a>, <a class="ref" href="../method/findings.html#f-141">#141</a>, <a class="ref" href="../method/findings.html#f-124">#124</a>, <a class="ref" href="../method/findings.html#f-185">#185</a>, <a class="ref" href="../method/findings.html#f-133">#133</a>, <a class="ref" href="../method/findings.html#f-34">#34</a>, the Handbook erratum).</li>
+</ul>
+<h2 id="where-things-are">Where things are</h2>
+<ul>
+<li><code><a class="ref" href="../method/findings.html">brain/zk/_log/FINDINGS.md</a></code>: the ledger, with every claim’s reader, verification and literature status.</li>
+<li><code>brain/zk/_verify/V-NN.md</code> and <code>V-NN-checks.py</code>: verification write-ups and runnable checks.</li>
+<li><code>brain/zk/_lit/L-NN.md</code>: literature searches, with links.</li>
+<li><code>brain/zk/</code>: the Zettelkasten (Obsidian-compatible). Start at <code>hubs/</code>.</li>
+</ul>
+</article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

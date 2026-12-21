@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does w star of k over w of k tend to zero · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-does-w-star-of-k-over-w-of-k-tend-to-zero</span></p><h1>Does w star of k over w of k tend to zero</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1983_01_recent_ramsey.html">P-1983_01_recent_ramsey</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus (as of 1983)</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1983_01_recent_ramsey.html" title="Recent Developments in Ramsey Theory">1983_01</a> p.1563 [pdf 9].) “It would be of great interest to know if <span class="math inline">W^*(k)</span> is in general significantly smaller than <span class="math inline">W(k)</span>, e.g., does <span class="math inline">W^*(k)/W(k)\to0</span> as <span class="math inline">k\to\infty</span>?” Here <span class="math inline">W^*(k)</span> is the least size of a set <span class="math inline">X</span> of integers such that every 2-colouring of <span class="math inline">X</span> has a monochromatic <span class="math inline">k</span>-term progression (<a class="wl wl-O" href="../zk/O-w-star-of-k-least-size-of-a-set-of-integers-forcing-a-monochromatic-k-term-progression.html" title="W star of k least size of a set of integers forcing a monochromatic k term progression">O-w-star-of-k-least-size-of-a-set-of-integers-forcing-a-monochromatic-k-term-progression</a>).</p>
+<p><strong>Context.</strong> Known: <span class="math inline">W^*(3)=9=W(3)</span>; <span class="math inline">W^*(4)\le27&lt;35=W(4)</span>. Implicit second question: the exact value of <span class="math inline">W^*(4)</span>.</p>
+<p><strong>Reader’s remarks.</strong></p>
+<ul>
+<li>[reader-computation <code>check_83_01</code>] The 27-point set is critical, and random deletion from intervals <span class="math inline">[0,M]</span>, <span class="math inline">34\le M\le48</span>, never went below 27; from <span class="math inline">[0,38]</span> it reproduces Graham’s set. This is weak evidence that 27 is at least a robust local optimum.</li>
+<li>[reader’s inference] A lower bound: a set <span class="math inline">X</span> with <span class="math inline">X\to AP(k)</span> carries a non-2-colourable <span class="math inline">k</span>-uniform hypergraph of progressions, which needs at least <span class="math inline">2^{k-1}</span> edges (a random colouring makes each edge monochromatic with probability <span class="math inline">2^{1-k}</span>); a progression in <span class="math inline">X</span> is determined by its first two terms, so <span class="math inline">\binom{|X|}2\ge2^{k-1}</span> and <span class="math inline">W^*(k)&gt;2^{k/2}</span>. Berlekamp’s lower bound for <span class="math inline">W</span> is about <span class="math inline">k2^k</span>: from below, nothing separates the two functions beyond a square root.</li>
+</ul>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1983_01_recent_ramsey.html" title="Recent Developments in Ramsey Theory">P-1983_01_recent_ramsey</a> p.1563 [pdf 9] — posed</li>
+<li><a class="wl wl-P" href="../papers/P-1986_02_minimal_long_AP.html" title="Large Minimal Sets Which Force Long Arithmetic Progressions">P-1986_02_minimal_long_AP</a> — not mentioned: the paper that the 1983 address cites in the same paragraph proves only that critical sets can be arbitrarily large, and says nothing about <span class="math inline">W^*</span>. (batch 19)</li>
+<li><a class="wl wl-P" href="../papers/P-1987_04_ramsey_numbers.html" title="Numbers in Ramsey Theory">P-1987_04_ramsey_numbers</a> p.147 [pdf 37] — Problem 6.11, restated from [G83] with <span class="math inline">W^*(2)=W(2)</span>, <span class="math inline">W^*(3)=W(3)</span>, <span class="math inline">W^*(4)\le27&lt;35</span>; the Graham–Nešetřil paper (<a class="wl wl-P" href="../papers/P-1986_02_minimal_long_AP.html" title="Large Minimal Sets Which Force Long Arithmetic Progressions">P-1986_02_minimal_long_AP</a>) is not mentioned. (batch 19)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-van-der-waerden-numbers.html" title="Van der waerden numbers">O-van-der-waerden-numbers</a></li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1983_01_recent_ramsey.html" title="Recent Developments in Ramsey Theory">P-1983_01_recent_ramsey</a>, <a class="wl wl-O" href="../zk/O-w-star-of-k-least-size-of-a-set-of-integers-forcing-a-monochromatic-k-term-progression.html" title="W star of k least size of a set of integers forcing a monochromatic k term progression">O-w-star-of-k-least-size-of-a-set-of-integers-forcing-a-monochromatic-k-term-progression</a></li>
+<li><code>could-apply-to</code> ← <a class="wl wl-R" href="../zk/R-ramsey-theorem-for-parameter-sets.html" title="Ramsey theorem for parameter sets">R-ramsey-theorem-for-parameter-sets</a> — hypothesis (see <a class="wl wl-P" href="../papers/P-1983_01_recent_ramsey.html" title="Recent Developments in Ramsey Theory">P-1983_01_recent_ramsey</a>): sets shaped like generalized progressions (an interval plus a few points of a coarser progression, as in the 27-point example) are where <span class="math inline">W^*</span> can drop below <span class="math inline">W</span>; a Hales–Jewett witness projected with non-generic weights is such a set.</li>
+<li><code>could-apply-to</code> ← <a class="wl wl-P" href="../papers/P-1986_02_minimal_long_AP.html" title="Large Minimal Sets Which Force Long Arithmetic Progressions">P-1986_02_minimal_long_AP</a> — weak/negative hypothesis (batch 19): locally sparse forcing sets exist, but the construction gives no control of absolute size.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">3</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1983_01_recent_ramsey.html">Recent Developments in Ramsey Theory</a></li><li><a class="wl wl-P" href="../papers/P-1986_02_minimal_long_AP.html">Large Minimal Sets Which Force Long Arithmetic Progressions</a></li><li><a class="wl wl-P" href="../papers/P-1987_04_ramsey_numbers.html">Numbers in Ramsey Theory</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-ramsey-theory.html">Ramsey theory</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-partite-amalgamation-along-hales-jewett-lines.html">T-partite-amalgamation-along-hales-jewett-lines</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-open-problems-quoted-in-the-1987-graham-rodl-survey.html">Q-open-problems-quoted-in-the-1987-graham-rodl-survey</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-w-star-of-k-least-size-of-a-set-of-integers-forcing-a-monochromatic-k-term-progression.html">O-w-star-of-k-least-size-of-a-set-of-integers-forcing-a-monochromatic-k-term-progression</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-17.html">Batch 17</a> · <a href="../method/batch-19.html">Batch 19</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drop polynomial partial permutation expansion reduction contraction and reciprocity · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-drop-polynomial-partial-permutation-expansion-reduction-contraction-and-reciprocity</span></p><h1>Drop polynomial partial permutation expansion reduction contraction and reciprocity</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2018_04_Vancouver.html">P-2018_04_Vancouver</a></dd></dl><p><strong>Statement.</strong> (Chung–Graham <a class="ref wl-P" href="../papers/P-2018_04_Vancouver.html" title="The digraph drop polynomial">2018_04</a>.) For the two-variable drop polynomial <span class="math inline">B_D(x,y)</span> of a weighted digraph (<a class="wl wl-O" href="../zk/O-two-variable-drop-polynomial-of-a-weighted-digraph.html" title="Two variable drop polynomial of a weighted digraph">O-two-variable-drop-polynomial-of-a-weighted-digraph</a>):</p>
+<ol type="1">
+<li>(Theorem 1, p.6) Deleting an edge of weight 0 does not change <span class="math inline">B_D</span>. One may therefore take <span class="math inline">E=V\times V</span>.</li>
+<li>(Theorem 2, p.10) <span class="math inline">B_D=\sum_{S\in PP(V)}\binom{x+w(S)}n(1-y)^{\underline{n-|S|}}y^{cyc(S)}</span>.</li>
+<li>(Theorem 3, pp.12–15) For a non-loop <span class="math inline">e=(u,v)</span>: <span class="math inline">B_D(x,y)=B_{D&#39;}(x,y)+B_{D&#39;&#39;}(x+w(e)-1,y)</span>. For a loop: <span class="math inline">B_D=B_{D&#39;}+y\,B_{D&#39;&#39;}(x+w(e)-1,y)</span>. Here <span class="math inline">D&#39;</span> has <span class="math inline">w&#39;(e)=w(e)-1</span>, and <span class="math inline">D&#39;&#39;</span> contracts <span class="math inline">e</span>, keeping in-edges of <span class="math inline">u</span> and out-edges of <span class="math inline">v</span>, with <span class="math inline">(v,u)</span> becoming a loop.</li>
+<li>(Theorem 4, p.16) <span class="math inline">B_D=C_D</span> (cover polynomial) for simple digraphs.</li>
+<li>(Theorem 5, p.18) <span class="math inline">B_{J(n)-D}(x,y)=(-1)^nB_D(-x-y,y)</span>, where <span class="math inline">J(n)-D</span> has weights <span class="math inline">1-w</span>.</li>
+<li>(Corollaries 2, 3) <span class="math inline">\sum_{S\in PP([n])}(1-y)^{\underline{n-|S|}}y^{cyc(S)}=n!</span> and <span class="math inline">B_{J(n)}=(x+y)^{\overline n}</span>.</li>
+</ol>
+<p>For general weights the cover polynomial satisfies a <em>different</em> recurrence: <span class="math inline">C_D=C_{D\setminus e}+w(e)C_{D/e}</span>. Yet <span class="math inline">B</span> and <span class="math inline">C</span> share the reciprocity, which “suggests that something more fundamental is responsible”.</p>
+<p><strong>Reader’s direct proof of 6</strong> [reader’s sketch]. By the exponential formula the EGF is <span class="math inline">(1-t)^{-y}\big(1+\frac t{1-t}\big)^{1-y}=(1-t)^{-1}</span>. Cycles contribute <span class="math inline">y\cdot(-\log(1-t))</span>; paths contribute <span class="math inline">(1-y)^{\underline p}</span> for <span class="math inline">p</span> paths, each with EGF <span class="math inline">t/(1-t)</span>.</p>
+<p>[reader-computation <code>check_18_04</code>] Items 2–6 checked on random weighted digraphs with <span class="math inline">n\le3</span> (and <span class="math inline">n\le5</span> for 6), with exact rational arithmetic.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2018_04_Vancouver.html" title="The digraph drop polynomial">P-2018_04_Vancouver</a> pp.6–19</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>generalizes</code> → <a class="wl wl-R" href="../zk/R-cover-polynomial-of-a-digraph-counts-path-cycle-covers-and-expands-chromatic-polynomials-by-descents.html" title="Cover polynomial of a digraph counts path cycle covers and expands chromatic polynomials by descents">R-cover-polynomial-of-a-digraph-counts-path-cycle-covers-and-expands-chromatic-polynomials-by-descents</a> — item 5 extends the Chow–Gessel reciprocity (recorded there as item 6) from simple to weighted digraphs.</li>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-cover-polynomial-of-a-digraph.html" title="Cover polynomial of a digraph">O-cover-polynomial-of-a-digraph</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2016_04_cover.html">The matrix cover polynomial</a></li><li><a class="wl wl-P" href="../papers/P-2018_04_Vancouver.html">The digraph drop polynomial</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-binomial-drop-polynomial-of-a-digraph-deletion-contraction-acyclic-orientations-and-reciprocity.html">R-binomial-drop-polynomial-of-a-digraph-deletion-contraction-acyclic-orientations-and-reciprocity</a></li><li><a class="wl wl-R" href="../zk/R-matrix-cover-polynomial-deletion-contraction-reciprocity-and-symmetric-function-version.html">R-matrix-cover-polynomial-deletion-contraction-reciprocity-and-symmetric-function-version</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-count-partial-permutations-by-size-and-number-of-cycles.html">Q-count-partial-permutations-by-size-and-number-of-cycles</a></li><li><a class="wl wl-Q" href="../zk/Q-which-weighted-digraphs-have-drop-polynomial-equal-to-cover-polynomial.html">Q-which-weighted-digraphs-have-drop-polynomial-equal-to-cover-polynomial</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-39.html">Batch 39</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

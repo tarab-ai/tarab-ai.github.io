@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smallest sierpinski number and prime free families without a covering system · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-smallest-sierpinski-number-and-prime-free-families-without-a-covering-system</span></p><h1>Smallest sierpinski number and prime free families without a covering system</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">P-1980_11_number_theory</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus (as of 1980_11)</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> p.27 [pdf 23], §3.) “It is well known that there are odd integers <span class="math inline">2m+1</span> so that none of the numbers <span class="math inline">2^k(2m+1)+1</span> is a prime. The smallest such number is not known; it is <span class="math inline">\ge3061</span> and <span class="math inline">\le78557</span>. H. C. Williams recently eliminated the long-time contender 383 by showing that <span class="math inline">383\cdot2^{6393}+1</span> is prime. Sierpiński showed that these numbers <span class="math inline">2m+1</span> have positive lower density. On the other hand, Erdős and Odlyzko recently proved that the lower density of the complementary set is positive.</p>
+<p>Are there integers <span class="math inline">m</span> with <span class="math inline">(m,6)=1</span> so that none of the numbers <span class="math inline">2^\alpha3^\beta m+1</span> is prime? What about for <span class="math inline">p_1^{\alpha_1}\dots p_r^{\alpha_r}m+1</span>? What about for <span class="math inline">q_1\dots q_rm+1</span> where the <span class="math inline">q_i</span> are primes congruent to 1 (mod 4)? If <span class="math inline">2^\alpha t+1</span> is never prime for a fixed odd <span class="math inline">t</span> where <span class="math inline">\alpha=1,2,\dots</span>, must there be a covering system responsible, i.e., must there be an <span class="math inline">N&gt;0</span> so that <span class="math inline">(2^\alpha t+1,N)&gt;1</span> for all <span class="math inline">\alpha&gt;0</span>? The answer is probably no since otherwise, for example, this would imply that there are infinitely many Fermat primes, i.e., primes of the form <span class="math inline">2^{2^t}+1</span>. This type of problem can be posed in many forms but it always seems hopeless.”</p>
+<p><strong>Context.</strong> [reader-computation <code>check_80_11_sierpinski</code>] <span class="math inline">78557\cdot2^n+1</span> is divisible by one of <span class="math inline">3,5,7,13,19,37,73</span> for every <span class="math inline">n</span> (period 36), and <span class="math inline">383\cdot2^{6393}+1</span> passes a strong pseudoprime test to twelve bases. Of the odd <span class="math inline">k&lt;3061</span>, 35 have <span class="math inline">k\cdot2^n+1</span> composite for all <span class="math inline">n&lt;60</span> (the first: <span class="math inline">47,217,257,383,481,587</span>), which shows how much computing lies behind “<span class="math inline">\ge3061</span>”.</p>
+<p><strong>Later history.</strong> [external — verify] 78557 is still the smallest <em>known</em> Sierpiński number; five candidates below it remained at last report (Seventeen or Bust / PrimeGrid). Izotov (1995) gave Sierpiński numbers (<span class="math inline">k</span> a fourth power) where compositeness comes partly from an algebraic factorisation, with no covering set — a negative answer to the “must there be a covering system” question in spirit; Filaseta–Finch–Kozek studied these.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> p.27 [pdf 23] — stated (§3)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-T" href="../zk/T-covering-congruences.html" title="Covering congruences">T-covering-congruences</a> — Sierpiński numbers are the first application after <span class="math inline">p+2^k</span>.</li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-composite-lucas-sequences-smallest-pair-and-necessity-of-a-covering-system.html" title="Composite lucas sequences smallest pair and necessity of a covering system">Q-composite-lucas-sequences-smallest-pair-and-necessity-of-a-covering-system</a> — smallest example and necessity of a covering system, for another recurrence.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-covering-the-integers.html">Covering the integers by structured sequences</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-covering-congruences.html">T-covering-congruences</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">4</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-composite-lucas-sequences-smallest-pair-and-necessity-of-a-covering-system.html">Q-composite-lucas-sequences-smallest-pair-and-necessity-of-a-covering-system</a></li><li><a class="wl wl-Q" href="../zk/Q-graham-conjecture-two-to-the-n-congruent-to-k-modulo-n.html">Q-graham-conjecture-two-to-the-n-congruent-to-k-modulo-n</a></li><li><a class="wl wl-Q" href="../zk/Q-infinitely-many-integers-not-of-the-form-n-minus-phi-of-n.html">Q-infinitely-many-integers-not-of-the-form-n-minus-phi-of-n</a></li><li><a class="wl wl-Q" href="../zk/Q-sets-a-with-all-n-minus-a-prime-and-prime-translates-of-sparse-sequences.html">Q-sets-a-with-all-n-minus-a-prime-and-prime-translates-of-sparse-sequences</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

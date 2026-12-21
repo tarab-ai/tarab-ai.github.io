@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Number of distinct t smooth parts among t consecutive integers · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-number-of-distinct-t-smooth-parts-among-t-consecutive-integers</span></p><h1>Number of distinct t smooth parts among t consecutive integers</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">P-1980_11_number_theory</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus (as of 1980_11)</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> pp.91–92 [pdf 87–88], §9.) “Set <span class="math inline">n+i=a_ib_i</span>, <span class="math inline">1\le i\le t</span>, where all prime factors of <span class="math inline">a_i</span> are less than <span class="math inline">t</span> and all prime factors of <span class="math inline">b_i</span> are greater than or equal to <span class="math inline">t</span>. Denote by <span class="math inline">f(n,t)</span> the number of distinct <span class="math inline">a_i</span>’s. Is there an <span class="math inline">\epsilon&gt;0</span> so that <span class="math display">\min_nf(n,t)/t&gt;\epsilon\ ?</span> We can only show <span class="math inline">f(n,t)&gt;\frac{ct}{\log t}</span>.”</p>
+<p><strong>Context.</strong> (The minimum is printed over “<span class="math inline">t</span>”; it must be over <span class="math inline">n</span>.) [reader-computation <code>check_80_11_distinct_smooth_parts</code>] <span class="math inline">\min_{n\le3\cdot10^5}f(n,t)=3,6,9,12,17,24,36</span> for <span class="math inline">t=5,10,15,20,30,40,60</span>: the ratio is <span class="math inline">0.6</span> in every case but one (<span class="math inline">0.567</span> at <span class="math inline">t=30</span>, <span class="math inline">n=183992</span>). No tendency to 0 is visible, but the minimum over <em>all</em> <span class="math inline">n</span> is a problem modulo a huge number and is not reached by such a search.</p>
+<p><strong>Origin in the corpus.</strong> The decomposition of consecutive integers into a small-prime part and a large-prime part is the device of the authors’ papers on prime factors of binomial coefficients (<a class="wl wl-P" href="../papers/P-1976_09_prime_factors.html" title="On the prime factors of $\binom nk$">P-1976_09_prime_factors</a>).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> pp.91–92 [pdf 87–88] — stated (§9)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-small-prime-part-of-binomial-below-n-to-the-one-minus-gamma-pi-k.html" title="Small prime part of binomial below n to the one minus gamma pi k">Q-small-prime-part-of-binomial-below-n-to-the-one-minus-gamma-pi-k</a> — the same splitting <span class="math inline">n+i=a_ib_i</span> applied to <span class="math inline">\binom{n+t}t</span>.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-grimm-conjecture-distinct-prime-divisors-of-consecutive-composites.html">Q-grimm-conjecture-distinct-prime-divisors-of-consecutive-composites</a></li><li><a class="wl wl-Q" href="../zk/Q-small-prime-parts-of-consecutive-integers-mahler-bound-and-the-least-k-smooth-part.html">Q-small-prime-parts-of-consecutive-integers-mahler-bound-and-the-least-k-smooth-part</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

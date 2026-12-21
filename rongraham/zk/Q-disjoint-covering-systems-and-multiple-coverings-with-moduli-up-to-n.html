@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disjoint covering systems and multiple coverings with moduli up to n · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-disjoint-covering-systems-and-multiple-coverings-with-moduli-up-to-n</span></p><h1>Disjoint covering systems and multiple coverings with moduli up to n</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">P-1980_11_number_theory</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus (as of 1980_11)</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> p.25 [pdf 21], §3.) “Denote by <span class="math inline">A(n)</span> the largest number of disjoint systems of covering congruences which can be formed using all moduli less than or equal to <span class="math inline">n</span>. Estimate <span class="math inline">A(n)</span> from above and below. Of course we do not yet even know that <span class="math inline">A(n)\to\infty</span>. Let <span class="math inline">B(n)</span> denote the largest integer so that for a suitable choice of <span class="math inline">a_i</span>, every integer satisfies at least <span class="math inline">B(n)</span> of the congruences <span class="math inline">a_i\pmod i</span> for <span class="math inline">1\le i\le n</span>. What is the relation between <span class="math inline">A(n)</span> and <span class="math inline">B(n)</span>? For integers <span class="math inline">n&lt;m</span> let <span class="math inline">\Delta(m,n)</span> denote the least possible density of integers not covered by the congruences <span class="math inline">a_i\pmod{n+i}</span>, <span class="math inline">1\le i\le m-n</span>, taken over all choices of <span class="math inline">a_i</span>. Trivially <span class="math display">1-\sum_i\frac1{n+i}&lt;\Delta(m,n)&lt;\prod_i\Big(1-\frac1{n+i}\Big).</span> This should be improved if <span class="math inline">m/n</span> is large. Is it true that <span class="math inline">\Delta(m,n)&gt;\epsilon_c</span> if <span class="math inline">m/n&lt;c</span> (for <span class="math inline">n</span> large)?”</p>
+<p><strong>Context.</strong> “Disjoint systems” here means systems using disjoint sets of moduli. [reader-computation <code>check_80_11_Bn</code>] <span class="math inline">B(n)\ge2</span> exactly when the moduli <span class="math inline">2,\dots,n</span> carry a covering system; none exists for <span class="math inline">n\le11</span> (moduli 7 and 11 are useless, being prime to all the others, and the remaining <span class="math inline">\{2,3,4,5,6,8,9,10\}</span> fail by exhaustive search) and <span class="math inline">\{2,3,4,6,12\}</span> works, so <span class="math inline">A(n)=0</span>, <span class="math inline">B(n)=1</span> for <span class="math inline">n\le11</span> and <span class="math inline">A(12)=1</span>, <span class="math inline">B(12)=2</span>.</p>
+<p><strong>Later history.</strong> [external — verify] The last question has a positive answer (Filaseta–Ford–Konyagin–Pomerance–Yu 2007: no covering system with distinct moduli in <span class="math inline">[n,cn]</span> for large <span class="math inline">n</span>, with a positive lower bound for the uncovered density).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> p.25 [pdf 21] — stated (§3)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-covering-system.html" title="Covering system">O-covering-system</a> — families of covering systems on disjoint sets of moduli.</li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-covering-system-with-arbitrarily-large-least-modulus.html" title="Covering system with arbitrarily large least modulus">Q-covering-system-with-arbitrarily-large-least-modulus</a> — <span class="math inline">\Delta(m,n)&gt;0</span> for <span class="math inline">m\le cn</span> is a window form of the minimum-modulus problem.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-split-the-primes-below-n-into-two-classes-each-covering-all-integers-below-n.html">Q-split-the-primes-below-n-into-two-classes-each-covering-all-integers-below-n</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

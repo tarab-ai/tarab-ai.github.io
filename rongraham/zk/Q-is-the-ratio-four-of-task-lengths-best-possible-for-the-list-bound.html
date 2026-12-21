@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is the ratio four of task lengths best possible for the list bound · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-is-the-ratio-four-of-task-lengths-best-possible-for-the-list-bound</span></p><h1>Is the ratio four of task lengths best possible for the list bound</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1976_03_scheduling_bounds.html">P-1976_03_scheduling_bounds</a></dd><dt>status</dt><dd>open</dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1976_03_scheduling_bounds.html" title="Bounds on the performance of scheduling algorithms">1976_03</a> p.176 [pdf 12], after Example 8.) The bound <span class="math inline">\omega/\omega_0\le2-\frac1m</span> for list scheduling of independent tasks is attained by examples in which <span class="math inline">\max\tau_i/\min\tau_i\le4</span> (three explicit families, for <span class="math inline">m=2r</span>, <span class="math inline">4r+1</span>, <span class="math inline">4r+3</span>). “Whether the constant 4 is best possible here is not known.” What is the least <span class="math inline">\rho</span> such that <span class="math inline">2-\frac1m</span> is attained for all (or infinitely many) <span class="math inline">m</span> with <span class="math inline">\max\tau/\min\tau\le\rho</span>?</p>
+<p><strong>Context.</strong> The classical extremal example uses times <span class="math inline">1</span> and <span class="math inline">m</span>, ratio <span class="math inline">m</span>. With all times equal the ratio is 1, so <span class="math inline">\rho&gt;1</span>. By Theorem 5.3, <span class="math inline">\omega/\omega_0\le1+(m-1)\max\tau/\sum\tau</span>, equality in <span class="math inline">2-\frac1m</span> forces <span class="math inline">\max\tau=\omega_0</span> and <span class="math inline">\sum\tau=m\omega_0</span>, i.e. an optimal schedule with no idle time in which one task fills a processor alone [reader’s inference] — a strong structural constraint that makes a finite search for small <span class="math inline">m</span> feasible.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1976_03_scheduling_bounds.html" title="Bounds on the performance of scheduling algorithms">P-1976_03_scheduling_bounds</a> p.176 [pdf 12] — posed</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>refines</code> → <a class="wl wl-R" href="../zk/R-anomaly-bound-attained-by-each-parameter-alone.html" title="Anomaly bound attained by each parameter alone">R-anomaly-bound-attained-by-each-parameter-alone</a></li>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-list-bound-in-terms-of-the-longest-task.html" title="List bound in terms of the longest task">R-list-bound-in-terms-of-the-longest-task</a></li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1976_03_scheduling_bounds.html" title="Bounds on the performance of scheduling algorithms">P-1976_03_scheduling_bounds</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1976_03_scheduling_bounds.html">Bounds on the performance of scheduling algorithms</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-scheduling-and-worst-case-analysis.html">Scheduling and worst-case analysis of heuristics</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-anomaly-bound-attained-by-each-parameter-alone.html">R-anomaly-bound-attained-by-each-parameter-alone</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

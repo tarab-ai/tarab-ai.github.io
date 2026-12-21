@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>35-critical-cubical.py · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+
+</head>
+<body class="code">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a class="here" href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="code-page"><header class="doc-head"><p class="kicker"><a href="index.html">Code</a> · <span class="mono">brain/writing/code/35-critical-cubical.py</span> · 142 lines</p><h1 class="mono-title">35-critical-cubical.py</h1></header><pre class="docstring">#35 -- a critical (minimal non-cubical) graph with e/n &gt; 4/3 (Garey-Graham 1975, question (5)).
+
+Cubical = embeddable in some hypercube Q(N): an injective vertex map sending edges to edges.
+Critical = not cubical, every proper subgraph cubical (equivalently: connected, not cubical, G-e cubical
+for every edge e).
+
+G13: 13 vertices, 18 edges.  Checks:
+  1. exhaustive embedding search (spanning tree, coordinate labels in canonical order), validated
+     against an independent direct-placement search on random graphs;
+  2. G13 not cubical (also by the hand argument in the note: the forced labels of the 3-square ladder);
+  3. an explicit cube embedding of G13 - e for each of the 18 edges (printed; each is a certificate);
+  4. images of G13 under the paper's transformation T (Thm 1: +3 vertices, +4 edges) are critical,
+     checked directly (2 iterates with --quick, 3 by default).</pre><div class="run"><p><strong>Run</strong> from the repository root (Python 3, standard library only):</p><pre class="cmd">python3 brain/writing/code/35-critical-cubical.py   # options: --quick</pre><p><a class="button" href="files/35-critical-cubical.py" download>Download 35-critical-cubical.py</a></p></div><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource python numberLines"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-label="1"></a><span class="co">#!/usr/bin/env python3</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-label="2"></a><span class="co">&quot;&quot;&quot;#35 -- a critical (minimal non-cubical) graph with e/n &gt; 4/3 (Garey-Graham 1975, question (5)).</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-label="3"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-label="4"></a><span class="co">Cubical = embeddable in some hypercube Q(N): an injective vertex map sending edges to edges.</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-label="5"></a><span class="co">Critical = not cubical, every proper subgraph cubical (equivalently: connected, not cubical, G-e cubical</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-label="6"></a><span class="co">for every edge e).</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-label="7"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-label="8"></a><span class="co">G13: 13 vertices, 18 edges.  Checks:</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-label="9"></a><span class="co">  1. exhaustive embedding search (spanning tree, coordinate labels in canonical order), validated</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-label="10"></a><span class="co">     against an independent direct-placement search on random graphs;</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-label="11"></a><span class="co">  2. G13 not cubical (also by the hand argument in the note: the forced labels of the 3-square ladder);</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-label="12"></a><span class="co">  3. an explicit cube embedding of G13 - e for each of the 18 edges (printed; each is a certificate);</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-label="13"></a><span class="co">  4. images of G13 under the paper&#39;s transformation T (Thm 1: +3 vertices, +4 edges) are critical,</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-label="14"></a><span class="co">     checked directly (2 iterates with --quick, 3 by default).</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-label="15"></a><span class="co">&quot;&quot;&quot;</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-label="16"></a><span class="im">import</span> sys, itertools, random, time</span>
+<span id="cb4-17"><a href="#cb4-17" aria-label="17"></a>QUICK <span class="op">=</span> <span class="st">&quot;--quick&quot;</span> <span class="kw">in</span> sys.argv</span>
+<span id="cb4-18"><a href="#cb4-18" aria-label="18"></a>T0 <span class="op">=</span> time.time()</span>
+<span id="cb4-19"><a href="#cb4-19" aria-label="19"></a></span>
+<span id="cb4-20"><a href="#cb4-20" aria-label="20"></a><span class="kw">def</span> adjacency(n, E):</span>
+<span id="cb4-21"><a href="#cb4-21" aria-label="21"></a>    adj <span class="op">=</span> {v: <span class="bu">set</span>() <span class="cf">for</span> v <span class="kw">in</span> <span class="bu">range</span>(n)}</span>
+<span id="cb4-22"><a href="#cb4-22" aria-label="22"></a>    <span class="cf">for</span> a, b <span class="kw">in</span> E: adj[a].add(b)<span class="op">;</span> adj[b].add(a)</span>
+<span id="cb4-23"><a href="#cb4-23" aria-label="23"></a>    <span class="cf">return</span> adj</span>
+<span id="cb4-24"><a href="#cb4-24" aria-label="24"></a></span>
+<span id="cb4-25"><a href="#cb4-25" aria-label="25"></a><span class="kw">def</span> comps(n, adj):</span>
+<span id="cb4-26"><a href="#cb4-26" aria-label="26"></a>    seen, out <span class="op">=</span> <span class="bu">set</span>(), []</span>
+<span id="cb4-27"><a href="#cb4-27" aria-label="27"></a>    <span class="cf">for</span> s <span class="kw">in</span> <span class="bu">range</span>(n):</span>
+<span id="cb4-28"><a href="#cb4-28" aria-label="28"></a>        <span class="cf">if</span> s <span class="kw">in</span> seen: <span class="cf">continue</span></span>
+<span id="cb4-29"><a href="#cb4-29" aria-label="29"></a>        c <span class="op">=</span> [s]<span class="op">;</span> seen.add(s)</span>
+<span id="cb4-30"><a href="#cb4-30" aria-label="30"></a>        <span class="cf">for</span> u <span class="kw">in</span> c:</span>
+<span id="cb4-31"><a href="#cb4-31" aria-label="31"></a>            <span class="cf">for</span> w <span class="kw">in</span> <span class="bu">sorted</span>(adj[u]):</span>
+<span id="cb4-32"><a href="#cb4-32" aria-label="32"></a>                <span class="cf">if</span> w <span class="kw">not</span> <span class="kw">in</span> seen: seen.add(w)<span class="op">;</span> c.append(w)</span>
+<span id="cb4-33"><a href="#cb4-33" aria-label="33"></a>        out.append(c)</span>
+<span id="cb4-34"><a href="#cb4-34" aria-label="34"></a>    <span class="cf">return</span> out</span>
+<span id="cb4-35"><a href="#cb4-35" aria-label="35"></a></span>
+<span id="cb4-36"><a href="#cb4-36" aria-label="36"></a><span class="kw">def</span> embed_component(order, adj):</span>
+<span id="cb4-37"><a href="#cb4-37" aria-label="37"></a>    <span class="co">&quot;&quot;&quot;positions as bitmasks; vertex order = BFS order; each new vertex is placed at parent XOR one</span></span>
+<span id="cb4-38"><a href="#cb4-38" aria-label="38"></a><span class="co">    coordinate bit; new coordinates introduced in canonical order (bit maxlab+1 only).  Complete, since any</span></span>
+<span id="cb4-39"><a href="#cb4-39" aria-label="39"></a><span class="co">    embedding can be translated (root -&gt; 0) and its coordinates permuted into this normal form.&quot;&quot;&quot;</span></span>
+<span id="cb4-40"><a href="#cb4-40" aria-label="40"></a>    idx <span class="op">=</span> {v: i <span class="cf">for</span> i, v <span class="kw">in</span> <span class="bu">enumerate</span>(order)}</span>
+<span id="cb4-41"><a href="#cb4-41" aria-label="41"></a>    par <span class="op">=</span> {v: <span class="bu">min</span>((u <span class="cf">for</span> u <span class="kw">in</span> adj[v] <span class="cf">if</span> idx[u] <span class="op">&lt;</span> idx[v]), key<span class="op">=</span><span class="kw">lambda</span> u: idx[u]) <span class="cf">for</span> v <span class="kw">in</span> order[<span class="dv">1</span>:]}</span>
+<span id="cb4-42"><a href="#cb4-42" aria-label="42"></a>    back <span class="op">=</span> {v: [u <span class="cf">for</span> u <span class="kw">in</span> adj[v] <span class="cf">if</span> idx[u] <span class="op">&lt;</span> idx[v] <span class="kw">and</span> u <span class="op">!=</span> par[v]] <span class="cf">for</span> v <span class="kw">in</span> order[<span class="dv">1</span>:]}</span>
+<span id="cb4-43"><a href="#cb4-43" aria-label="43"></a>    pos <span class="op">=</span> {order[<span class="dv">0</span>]: <span class="dv">0</span>}<span class="op">;</span> used <span class="op">=</span> {<span class="dv">0</span>}</span>
+<span id="cb4-44"><a href="#cb4-44" aria-label="44"></a>    <span class="kw">def</span> rec(i, maxlab):</span>
+<span id="cb4-45"><a href="#cb4-45" aria-label="45"></a>        <span class="cf">if</span> i <span class="op">==</span> <span class="bu">len</span>(order): <span class="cf">return</span> <span class="va">True</span></span>
+<span id="cb4-46"><a href="#cb4-46" aria-label="46"></a>        v <span class="op">=</span> order[i]</span>
+<span id="cb4-47"><a href="#cb4-47" aria-label="47"></a>        <span class="cf">for</span> lab <span class="kw">in</span> <span class="bu">range</span>(maxlab <span class="op">+</span> <span class="dv">2</span>):</span>
+<span id="cb4-48"><a href="#cb4-48" aria-label="48"></a>            x <span class="op">=</span> pos[par[v]] <span class="op">^</span> (<span class="dv">1</span> <span class="op">&lt;&lt;</span> lab)</span>
+<span id="cb4-49"><a href="#cb4-49" aria-label="49"></a>            <span class="cf">if</span> x <span class="kw">in</span> used <span class="kw">or</span> <span class="bu">any</span>(<span class="bu">bin</span>(x <span class="op">^</span> pos[u]).count(<span class="st">&quot;1&quot;</span>) <span class="op">!=</span> <span class="dv">1</span> <span class="cf">for</span> u <span class="kw">in</span> back[v]): <span class="cf">continue</span></span>
+<span id="cb4-50"><a href="#cb4-50" aria-label="50"></a>            pos[v] <span class="op">=</span> x<span class="op">;</span> used.add(x)</span>
+<span id="cb4-51"><a href="#cb4-51" aria-label="51"></a>            <span class="cf">if</span> rec(i <span class="op">+</span> <span class="dv">1</span>, <span class="bu">max</span>(maxlab, lab)): <span class="cf">return</span> <span class="va">True</span></span>
+<span id="cb4-52"><a href="#cb4-52" aria-label="52"></a>            <span class="kw">del</span> pos[v]<span class="op">;</span> used.discard(x)</span>
+<span id="cb4-53"><a href="#cb4-53" aria-label="53"></a>        <span class="cf">return</span> <span class="va">False</span></span>
+<span id="cb4-54"><a href="#cb4-54" aria-label="54"></a>    <span class="cf">return</span> <span class="bu">dict</span>(pos) <span class="cf">if</span> rec(<span class="dv">1</span>, <span class="op">-</span><span class="dv">1</span>) <span class="cf">else</span> <span class="va">None</span></span>
+<span id="cb4-55"><a href="#cb4-55" aria-label="55"></a></span>
+<span id="cb4-56"><a href="#cb4-56" aria-label="56"></a><span class="kw">def</span> embedding(n, E):</span>
+<span id="cb4-57"><a href="#cb4-57" aria-label="57"></a>    adj <span class="op">=</span> adjacency(n, E)<span class="op">;</span> pos <span class="op">=</span> {}<span class="op">;</span> shift <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb4-58"><a href="#cb4-58" aria-label="58"></a>    cs <span class="op">=</span> comps(n, adj)</span>
+<span id="cb4-59"><a href="#cb4-59" aria-label="59"></a>    <span class="cf">if</span> <span class="bu">len</span>(cs) <span class="op">==</span> <span class="dv">1</span>:</span>
+<span id="cb4-60"><a href="#cb4-60" aria-label="60"></a>        <span class="cf">return</span> embed_component(cs[<span class="dv">0</span>], adj)</span>
+<span id="cb4-61"><a href="#cb4-61" aria-label="61"></a>    <span class="cf">for</span> c <span class="kw">in</span> cs:</span>
+<span id="cb4-62"><a href="#cb4-62" aria-label="62"></a>        p <span class="op">=</span> embed_component(c, adj)</span>
+<span id="cb4-63"><a href="#cb4-63" aria-label="63"></a>        <span class="cf">if</span> p <span class="kw">is</span> <span class="va">None</span>: <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb4-64"><a href="#cb4-64" aria-label="64"></a>        width <span class="op">=</span> <span class="bu">max</span>(<span class="dv">1</span>, <span class="bu">max</span>(p.values()).bit_length())</span>
+<span id="cb4-65"><a href="#cb4-65" aria-label="65"></a>        <span class="cf">for</span> v <span class="kw">in</span> c: pos[v] <span class="op">=</span> p[v] <span class="op">&lt;&lt;</span> shift          <span class="co"># disjoint coordinate blocks; components never collide</span></span>
+<span id="cb4-66"><a href="#cb4-66" aria-label="66"></a>        shift <span class="op">+=</span> width <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb4-67"><a href="#cb4-67" aria-label="67"></a>        <span class="cf">for</span> v <span class="kw">in</span> c: pos[v] <span class="op">|=</span> <span class="dv">1</span> <span class="op">&lt;&lt;</span> (shift <span class="op">-</span> <span class="dv">1</span>)       <span class="co"># distinguish components (a private coordinate)</span></span>
+<span id="cb4-68"><a href="#cb4-68" aria-label="68"></a>    <span class="cf">return</span> pos</span>
+<span id="cb4-69"><a href="#cb4-69" aria-label="69"></a></span>
+<span id="cb4-70"><a href="#cb4-70" aria-label="70"></a><span class="kw">def</span> check_embedding(n, E, pos):</span>
+<span id="cb4-71"><a href="#cb4-71" aria-label="71"></a>    <span class="cf">return</span> <span class="bu">len</span>(<span class="bu">set</span>(pos.values())) <span class="op">==</span> n <span class="kw">and</span> <span class="bu">all</span>(<span class="bu">bin</span>(pos[a] <span class="op">^</span> pos[b]).count(<span class="st">&quot;1&quot;</span>) <span class="op">==</span> <span class="dv">1</span> <span class="cf">for</span> a, b <span class="kw">in</span> E)</span>
+<span id="cb4-72"><a href="#cb4-72" aria-label="72"></a></span>
+<span id="cb4-73"><a href="#cb4-73" aria-label="73"></a><span class="kw">def</span> is_critical(n, E):</span>
+<span id="cb4-74"><a href="#cb4-74" aria-label="74"></a>    <span class="cf">if</span> <span class="bu">len</span>(comps(n, adjacency(n, E))) <span class="op">!=</span> <span class="dv">1</span> <span class="kw">or</span> embedding(n, E) <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>: <span class="cf">return</span> <span class="va">False</span></span>
+<span id="cb4-75"><a href="#cb4-75" aria-label="75"></a>    <span class="cf">return</span> <span class="bu">all</span>(embedding(n, [f <span class="cf">for</span> f <span class="kw">in</span> E <span class="cf">if</span> f <span class="op">!=</span> e]) <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span> <span class="cf">for</span> e <span class="kw">in</span> E)</span>
+<span id="cb4-76"><a href="#cb4-76" aria-label="76"></a></span>
+<span id="cb4-77"><a href="#cb4-77" aria-label="77"></a><span class="kw">def</span> brute_cubical(n, E):</span>
+<span id="cb4-78"><a href="#cb4-78" aria-label="78"></a>    <span class="co">&quot;&quot;&quot;different search: BFS order, try all positions in Q(n-1) adjacent to every placed neighbour&quot;&quot;&quot;</span></span>
+<span id="cb4-79"><a href="#cb4-79" aria-label="79"></a>    adj <span class="op">=</span> adjacency(n, E)</span>
+<span id="cb4-80"><a href="#cb4-80" aria-label="80"></a>    <span class="cf">for</span> c <span class="kw">in</span> comps(n, adj):</span>
+<span id="cb4-81"><a href="#cb4-81" aria-label="81"></a>        d <span class="op">=</span> <span class="bu">max</span>(<span class="bu">len</span>(c) <span class="op">-</span> <span class="dv">1</span>, <span class="dv">1</span>)<span class="op">;</span> idx <span class="op">=</span> {v: i <span class="cf">for</span> i, v <span class="kw">in</span> <span class="bu">enumerate</span>(c)}<span class="op">;</span> pos <span class="op">=</span> {c[<span class="dv">0</span>]: <span class="dv">0</span>}<span class="op">;</span> used <span class="op">=</span> {<span class="dv">0</span>}</span>
+<span id="cb4-82"><a href="#cb4-82" aria-label="82"></a>        <span class="kw">def</span> rec(i):</span>
+<span id="cb4-83"><a href="#cb4-83" aria-label="83"></a>            <span class="cf">if</span> i <span class="op">==</span> <span class="bu">len</span>(c): <span class="cf">return</span> <span class="va">True</span></span>
+<span id="cb4-84"><a href="#cb4-84" aria-label="84"></a>            v <span class="op">=</span> c[i]<span class="op">;</span> pl <span class="op">=</span> [u <span class="cf">for</span> u <span class="kw">in</span> adj[v] <span class="cf">if</span> idx[u] <span class="op">&lt;</span> i]</span>
+<span id="cb4-85"><a href="#cb4-85" aria-label="85"></a>            <span class="cf">for</span> b <span class="kw">in</span> <span class="bu">range</span>(d):</span>
+<span id="cb4-86"><a href="#cb4-86" aria-label="86"></a>                x <span class="op">=</span> pos[pl[<span class="dv">0</span>]] <span class="op">^</span> (<span class="dv">1</span> <span class="op">&lt;&lt;</span> b)</span>
+<span id="cb4-87"><a href="#cb4-87" aria-label="87"></a>                <span class="cf">if</span> x <span class="kw">in</span> used <span class="kw">or</span> <span class="bu">any</span>(<span class="bu">bin</span>(x <span class="op">^</span> pos[u]).count(<span class="st">&quot;1&quot;</span>) <span class="op">!=</span> <span class="dv">1</span> <span class="cf">for</span> u <span class="kw">in</span> pl): <span class="cf">continue</span></span>
+<span id="cb4-88"><a href="#cb4-88" aria-label="88"></a>                pos[v] <span class="op">=</span> x<span class="op">;</span> used.add(x)</span>
+<span id="cb4-89"><a href="#cb4-89" aria-label="89"></a>                <span class="cf">if</span> rec(i <span class="op">+</span> <span class="dv">1</span>): <span class="cf">return</span> <span class="va">True</span></span>
+<span id="cb4-90"><a href="#cb4-90" aria-label="90"></a>                <span class="kw">del</span> pos[v]<span class="op">;</span> used.discard(x)</span>
+<span id="cb4-91"><a href="#cb4-91" aria-label="91"></a>            <span class="cf">return</span> <span class="va">False</span></span>
+<span id="cb4-92"><a href="#cb4-92" aria-label="92"></a>        <span class="cf">if</span> <span class="kw">not</span> rec(<span class="dv">1</span>): <span class="cf">return</span> <span class="va">False</span></span>
+<span id="cb4-93"><a href="#cb4-93" aria-label="93"></a>    <span class="cf">return</span> <span class="va">True</span></span>
+<span id="cb4-94"><a href="#cb4-94" aria-label="94"></a></span>
+<span id="cb4-95"><a href="#cb4-95" aria-label="95"></a><span class="bu">print</span>(<span class="st">&quot;== 1. validation of the embedding search&quot;</span>)</span>
+<span id="cb4-96"><a href="#cb4-96" aria-label="96"></a>rng <span class="op">=</span> random.Random(<span class="dv">35</span>)<span class="op">;</span> k <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb4-97"><a href="#cb4-97" aria-label="97"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">150</span> <span class="cf">if</span> QUICK <span class="cf">else</span> <span class="dv">400</span>):</span>
+<span id="cb4-98"><a href="#cb4-98" aria-label="98"></a>    n <span class="op">=</span> rng.randint(<span class="dv">5</span>, <span class="dv">9</span>)<span class="op">;</span> A <span class="op">=</span> <span class="bu">list</span>(<span class="bu">range</span>(n <span class="op">//</span> <span class="dv">2</span>))<span class="op">;</span> B <span class="op">=</span> <span class="bu">list</span>(<span class="bu">range</span>(n <span class="op">//</span> <span class="dv">2</span>, n))</span>
+<span id="cb4-99"><a href="#cb4-99" aria-label="99"></a>    E <span class="op">=</span> [(a, b) <span class="cf">for</span> a <span class="kw">in</span> A <span class="cf">for</span> b <span class="kw">in</span> B <span class="cf">if</span> rng.random() <span class="op">&lt;</span> <span class="fl">0.55</span>]</span>
+<span id="cb4-100"><a href="#cb4-100" aria-label="100"></a>    p <span class="op">=</span> embedding(n, E)<span class="op">;</span> <span class="cf">assert</span> (p <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>) <span class="op">==</span> brute_cubical(n, E)</span>
+<span id="cb4-101"><a href="#cb4-101" aria-label="101"></a>    <span class="cf">if</span> p <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>: <span class="cf">assert</span> check_embedding(n, E, p)</span>
+<span id="cb4-102"><a href="#cb4-102" aria-label="102"></a>    k <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb4-103"><a href="#cb4-103" aria-label="103"></a>K23 <span class="op">=</span> [(<span class="dv">0</span>, <span class="dv">2</span>), (<span class="dv">0</span>, <span class="dv">3</span>), (<span class="dv">0</span>, <span class="dv">4</span>), (<span class="dv">1</span>, <span class="dv">2</span>), (<span class="dv">1</span>, <span class="dv">3</span>), (<span class="dv">1</span>, <span class="dv">4</span>)]</span>
+<span id="cb4-104"><a href="#cb4-104" aria-label="104"></a><span class="cf">assert</span> is_critical(<span class="dv">5</span>, K23) <span class="kw">and</span> is_critical(<span class="dv">5</span>, [(i, (i <span class="op">+</span> <span class="dv">1</span>) <span class="op">%</span> <span class="dv">5</span>) <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5</span>)])</span>
+<span id="cb4-105"><a href="#cb4-105" aria-label="105"></a><span class="bu">print</span>(<span class="st">&quot;   </span><span class="sc">%d</span><span class="st"> random bipartite graphs: agrees with direct placement; K_{3,2} and C_5 critical&quot;</span> <span class="op">%</span> k)</span>
+<span id="cb4-106"><a href="#cb4-106" aria-label="106"></a></span>
+<span id="cb4-107"><a href="#cb4-107" aria-label="107"></a>G13 <span class="op">=</span> [(<span class="dv">0</span>, <span class="dv">1</span>), (<span class="dv">0</span>, <span class="dv">2</span>), (<span class="dv">0</span>, <span class="dv">10</span>), (<span class="dv">1</span>, <span class="dv">7</span>), (<span class="dv">2</span>, <span class="dv">3</span>), (<span class="dv">3</span>, <span class="dv">4</span>), (<span class="dv">3</span>, <span class="dv">9</span>), (<span class="dv">4</span>, <span class="dv">5</span>), (<span class="dv">5</span>, <span class="dv">6</span>), (<span class="dv">5</span>, <span class="dv">8</span>), (<span class="dv">5</span>, <span class="dv">10</span>), (<span class="dv">6</span>, <span class="dv">7</span>),</span>
+<span id="cb4-108"><a href="#cb4-108" aria-label="108"></a>       (<span class="dv">6</span>, <span class="dv">12</span>), (<span class="dv">7</span>, <span class="dv">8</span>), (<span class="dv">7</span>, <span class="dv">9</span>), (<span class="dv">8</span>, <span class="dv">11</span>), (<span class="dv">9</span>, <span class="dv">12</span>), (<span class="dv">10</span>, <span class="dv">11</span>)]</span>
+<span id="cb4-109"><a href="#cb4-109" aria-label="109"></a><span class="bu">print</span>(<span class="st">&quot;== 2.-3. G13&quot;</span>)</span>
+<span id="cb4-110"><a href="#cb4-110" aria-label="110"></a>adj <span class="op">=</span> adjacency(<span class="dv">13</span>, G13)<span class="op">;</span> <span class="cf">assert</span> <span class="bu">len</span>(comps(<span class="dv">13</span>, adj)) <span class="op">==</span> <span class="dv">1</span> <span class="kw">and</span> <span class="bu">len</span>(G13) <span class="op">==</span> <span class="dv">18</span></span>
+<span id="cb4-111"><a href="#cb4-111" aria-label="111"></a><span class="bu">print</span>(<span class="st">&quot;   degrees:&quot;</span>, <span class="bu">sorted</span>(<span class="bu">len</span>(adj[v]) <span class="cf">for</span> v <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">13</span>)), <span class="st">&quot; e/n = 18/13 = </span><span class="sc">%.4f</span><span class="st"> &gt; 4/3&quot;</span> <span class="op">%</span> (<span class="dv">18</span> <span class="op">/</span> <span class="dv">13</span>))</span>
+<span id="cb4-112"><a href="#cb4-112" aria-label="112"></a><span class="cf">assert</span> embedding(<span class="dv">13</span>, G13) <span class="kw">is</span> <span class="va">None</span></span>
+<span id="cb4-113"><a href="#cb4-113" aria-label="113"></a><span class="cf">if</span> <span class="kw">not</span> QUICK:</span>
+<span id="cb4-114"><a href="#cb4-114" aria-label="114"></a>    t <span class="op">=</span> time.time()<span class="op">;</span> <span class="cf">assert</span> <span class="kw">not</span> brute_cubical(<span class="dv">13</span>, G13)</span>
+<span id="cb4-115"><a href="#cb4-115" aria-label="115"></a>    <span class="bu">print</span>(<span class="st">&quot;   direct-placement search in Q(12) agrees (%.0fs)&quot;</span> <span class="op">%</span> (time.time() <span class="op">-</span> t))</span>
+<span id="cb4-116"><a href="#cb4-116" aria-label="116"></a><span class="bu">print</span>(<span class="st">&quot;   G13 is not cubical&quot;</span>)</span>
+<span id="cb4-117"><a href="#cb4-117" aria-label="117"></a><span class="cf">for</span> e <span class="kw">in</span> G13:</span>
+<span id="cb4-118"><a href="#cb4-118" aria-label="118"></a>    H <span class="op">=</span> [f <span class="cf">for</span> f <span class="kw">in</span> G13 <span class="cf">if</span> f <span class="op">!=</span> e]<span class="op">;</span> p <span class="op">=</span> embedding(<span class="dv">13</span>, H)<span class="op">;</span> <span class="cf">assert</span> p <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span> <span class="kw">and</span> check_embedding(<span class="dv">13</span>, H, p)</span>
+<span id="cb4-119"><a href="#cb4-119" aria-label="119"></a>    N <span class="op">=</span> <span class="bu">max</span>(p.values()).bit_length()</span>
+<span id="cb4-120"><a href="#cb4-120" aria-label="120"></a>    <span class="bu">print</span>(<span class="st">&quot;   G13 - </span><span class="sc">%-8s</span><span class="st"> embeds in Q(</span><span class="sc">%d</span><span class="st">): </span><span class="sc">%s</span><span class="st">&quot;</span> <span class="op">%</span> (e, N, <span class="st">&quot; &quot;</span>.join(<span class="bu">format</span>(p[v], <span class="st">&quot;0</span><span class="sc">%d</span><span class="st">b&quot;</span> <span class="op">%</span> N) <span class="cf">for</span> v <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">13</span>))))</span>
+<span id="cb4-121"><a href="#cb4-121" aria-label="121"></a></span>
+<span id="cb4-122"><a href="#cb4-122" aria-label="122"></a><span class="bu">print</span>(<span class="st">&quot;== 4. images under T (Fig. 3 of the paper, as reconstructed: 4-cycle a-c-b-x with deg x = 2)&quot;</span>)</span>
+<span id="cb4-123"><a href="#cb4-123" aria-label="123"></a><span class="kw">def</span> T_sites(n, E):</span>
+<span id="cb4-124"><a href="#cb4-124" aria-label="124"></a>    a_ <span class="op">=</span> adjacency(n, E)<span class="op">;</span> out <span class="op">=</span> []</span>
+<span id="cb4-125"><a href="#cb4-125" aria-label="125"></a>    <span class="cf">for</span> x <span class="kw">in</span> <span class="bu">range</span>(n):</span>
+<span id="cb4-126"><a href="#cb4-126" aria-label="126"></a>        <span class="cf">if</span> <span class="bu">len</span>(a_[x]) <span class="op">!=</span> <span class="dv">2</span>: <span class="cf">continue</span></span>
+<span id="cb4-127"><a href="#cb4-127" aria-label="127"></a>        p, q <span class="op">=</span> <span class="bu">sorted</span>(a_[x])</span>
+<span id="cb4-128"><a href="#cb4-128" aria-label="128"></a>        <span class="cf">for</span> a, b <span class="kw">in</span> ((p, q), (q, p)):</span>
+<span id="cb4-129"><a href="#cb4-129" aria-label="129"></a>            <span class="cf">for</span> c <span class="kw">in</span> a_[a] <span class="op">&amp;</span> a_[b]:</span>
+<span id="cb4-130"><a href="#cb4-130" aria-label="130"></a>                <span class="cf">if</span> c <span class="op">!=</span> x: out.append((a, c, b, x))</span>
+<span id="cb4-131"><a href="#cb4-131" aria-label="131"></a>    <span class="cf">return</span> out</span>
+<span id="cb4-132"><a href="#cb4-132" aria-label="132"></a><span class="kw">def</span> apply_T(n, E, a, c, b, x):</span>
+<span id="cb4-133"><a href="#cb4-133" aria-label="133"></a>    y, z, d <span class="op">=</span> n, n <span class="op">+</span> <span class="dv">1</span>, n <span class="op">+</span> <span class="dv">2</span></span>
+<span id="cb4-134"><a href="#cb4-134" aria-label="134"></a>    <span class="cf">return</span> n <span class="op">+</span> <span class="dv">3</span>, [e <span class="cf">for</span> e <span class="kw">in</span> E <span class="cf">if</span> <span class="bu">set</span>(e) <span class="op">!=</span> {x, b}] <span class="op">+</span> [(a, y), (y, z), (x, z), (z, d), (d, b)]</span>
+<span id="cb4-135"><a href="#cb4-135" aria-label="135"></a>n, E <span class="op">=</span> <span class="dv">13</span>, <span class="bu">list</span>(G13)</span>
+<span id="cb4-136"><a href="#cb4-136" aria-label="136"></a><span class="cf">for</span> it <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span> <span class="cf">if</span> QUICK <span class="cf">else</span> <span class="dv">3</span>):</span>
+<span id="cb4-137"><a href="#cb4-137" aria-label="137"></a>    s <span class="op">=</span> T_sites(n, E)<span class="op">;</span> <span class="cf">assert</span> s</span>
+<span id="cb4-138"><a href="#cb4-138" aria-label="138"></a>    n, E <span class="op">=</span> apply_T(n, E, <span class="op">*</span>s[<span class="dv">0</span>])<span class="op">;</span> t <span class="op">=</span> time.time()</span>
+<span id="cb4-139"><a href="#cb4-139" aria-label="139"></a>    <span class="cf">assert</span> is_critical(n, E)</span>
+<span id="cb4-140"><a href="#cb4-140" aria-label="140"></a>    <span class="bu">print</span>(<span class="st">&quot;   T^</span><span class="sc">%d</span><span class="st">(G13): </span><span class="sc">%d</span><span class="st"> vertices, </span><span class="sc">%d</span><span class="st"> edges, critical (checked directly, </span><span class="sc">%.1f</span><span class="st">s); e/n = </span><span class="sc">%.4f</span><span class="st">&quot;</span> <span class="op">%</span> (it <span class="op">+</span> <span class="dv">1</span>, n, <span class="bu">len</span>(E), time.time() <span class="op">-</span> t, <span class="bu">len</span>(E) <span class="op">/</span> n))</span>
+<span id="cb4-141"><a href="#cb4-141" aria-label="141"></a><span class="bu">print</span>(<span class="st">&quot;PASS: #35 G13 (13 vertices, 18 edges) is critical, e/n = 18/13 &gt; 4/3 (</span><span class="sc">%.1f</span><span class="st">s)&quot;</span> <span class="op">%</span> (time.time() <span class="op">-</span> T0))</span></code></pre></div></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+
+<script src="../js/site.js" defer></script>
+</body>
+</html>

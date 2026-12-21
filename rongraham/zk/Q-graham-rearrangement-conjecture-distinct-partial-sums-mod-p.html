@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graham rearrangement conjecture distinct partial sums mod p · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-graham-rearrangement-conjecture-distinct-partial-sums-mod-p</span></p><h1>Graham rearrangement conjecture distinct partial sums mod p</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1971_08_integer_sums.html">P-1971_08_integer_sums</a></dd><dt>status</dt><dd>open</dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1971_08_integer_sums.html" title="On Sums of Integers Taken from a Fixed Sequence">1971_08</a> question 10, p.36 [pdf 15].) “Let <span class="math inline">p</span> be a prime and suppose <span class="math inline">a_1,\dots,a_k</span> are distinct nonzero elements of <span class="math inline">\mathbb Z_p</span>. Conjecture: There always exists an arrangement <span class="math inline">a_{i_1},\dots,a_{i_k}</span> of the <span class="math inline">a_i</span> such that all partial sums <span class="math inline">\sum_{j=1}^ta_{i_j}</span>, <span class="math inline">1\le t\le k</span>, are distinct modulo <span class="math inline">p</span>.”</p>
+<p><strong>Context.</strong> Stated without comment among the questions added at the end of the survey; its connection with complete sequences is only that it concerns sums of distinct terms. This is the first appearance of what is now called Graham’s rearrangement conjecture [external — verify the name; open in general as far as the reader knows, proved for small <span class="math inline">k</span>, for <span class="math inline">k</span> close to <span class="math inline">p</span>, and asymptotically for large sets by recent work].</p>
+<p>[reader-computation] True for every nonempty subset of <span class="math inline">\mathbb Z_p\setminus\{0\}</span> for <span class="math inline">p=3,5,7,11,13</span> (5199 sets, backtracking).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1971_08_integer_sums.html" title="On Sums of Integers Taken from a Fixed Sequence">P-1971_08_integer_sums</a> p.36 [pdf 15] — posed as a conjecture</li>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> p.95 [pdf 91] — restated: “An old question of Graham [Gr (71)] asks if for any set <span class="math inline">\{a_1,\dots,a_t\}</span> of nonzero residues modulo a given prime <span class="math inline">p</span>, there is always a rearrangement <span class="math inline">(a_{i_1},a_{i_2},\dots,a_{i_t})</span> so that all the partial sums <span class="math inline">\sum_{k=1}^ma_{i_k}</span> are distinct modulo <span class="math inline">p</span>?” — a “question” now rather than a conjecture, with no progress reported in the nine years since 1971. [reader-computation <code>check_80_11_rearrangement</code>] true for every set when <span class="math inline">p=17</span> as well (4115 classes of subsets under multiplication by units) (batch 14)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-summing-over-cyclic-shifts.html" title="Summing over cyclic shifts">T-summing-over-cyclic-shifts</a> — hypothesis: Graham’s earlier work on partial sums of cyclic rearrangements (<a class="ref wl-P" href="../papers/P-1963_03_partial_sums.html" title="A Combinatorial Theorem for Partial Sums">1963_03</a>, the cycle lemma) is the visible ancestor: there one counts positive partial sums over the <span class="math inline">n</span> cyclic shifts of a sequence; here one asks for a single rearrangement with distinct partial sums mod <span class="math inline">p</span>. [reader’s inference]</li>
+<li><code>could-apply-to</code> ← <a class="wl wl-T" href="../zk/T-splicing-hamiltonian-cycles-of-cosets.html" title="Splicing hamiltonian cycles of cosets">T-splicing-hamiltonian-cycles-of-cosets</a> — hypothesis: an ordering with distinct partial sums is a path in the Cayley digraph of <span class="math inline">\mathbb Z_p</span> using each generator <span class="math inline">a_i</span> once and never revisiting a vertex; the splicing technique for Hamiltonian cycles in Cayley-type graphs (Goldstein–Graham transpositions memorandum) builds exactly such generator-labelled paths. [reader’s inference]</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1971_08_integer_sums.html" title="On Sums of Integers Taken from a Fixed Sequence">P-1971_08_integer_sums</a></li>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> — restated in the Erdős–Graham problem book, p.95 [pdf 91] (batch 14)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1971_08_integer_sums.html">On Sums of Integers Taken from a Fixed Sequence</a></li><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">2</span></h3><ul><li><a class="wl wl-H" href="../zk/H-complete-sequences.html">Complete sequences (subset sums covering all large integers)</a></li><li><a class="wl wl-H" href="../zk/H-erdos-conjectures.html">Conjectures and questions of Erdős taken up by Graham</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">3</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-erdos-heilbronn-conjecture-pair-sums-of-distinct-residues.html">Q-erdos-heilbronn-conjecture-pair-sums-of-distinct-residues</a></li><li><a class="wl wl-Q" href="../zk/Q-largest-set-of-distinct-residues-mod-n-with-no-zero-subset-sum.html">Q-largest-set-of-distinct-residues-mod-n-with-no-zero-subset-sum</a></li><li><a class="wl wl-Q" href="../zk/Q-zero-sum-subfamilies-of-one-size-force-two-values.html">Q-zero-sum-subfamilies-of-one-size-force-two-values</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

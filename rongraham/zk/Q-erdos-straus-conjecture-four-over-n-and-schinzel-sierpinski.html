@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erdos straus conjecture four over n and schinzel sierpinski · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-erdos-straus-conjecture-four-over-n-and-schinzel-sierpinski</span></p><h1>Erdos straus conjecture four over n and schinzel sierpinski</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">P-1980_11_number_theory</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus (as of 1980_11)</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> p.44 [pdf 40], §4.) “An old conjecture of Erdős and Straus asserts that for all <span class="math inline">n&gt;1</span>, the equation <span class="math display">(*)\qquad\frac4n=\frac1x+\frac1y+\frac1z</span> has integer solutions. This has still not been settled. However, Vaughan [Va (70)] and Webb [Web (70)] have each given estimates for the number <span class="math inline">f(N)</span> of <span class="math inline">n\le N</span> for which <span class="math inline">(*)</span> is not solvable. From these we know <span class="math inline">f(N)&lt;N\exp\{-c(\log N)^{2/3}\}</span> for some <span class="math inline">c&gt;0</span>. The equation <span class="math inline">(*)</span> is known to hold for <span class="math inline">n\le10^8</span> (see [Franc (78)], [Ter (71)], [Ya (64)], [Ya (65)]).</p>
+<p>More generally, it has been conjectured by Schinzel and Sierpiński [Sie (56)] that the equation <span class="math inline">\frac an=\frac1x+\frac1y+\frac1z</span> is always solvable for <span class="math inline">n&gt;n_0(a)</span>. Schinzel also conjectured that for every <span class="math inline">a\ge1</span> there is an <span class="math inline">n(a)</span> such that all fractions <span class="math inline">\frac an</span> with <span class="math inline">n\ge n(a)</span> can be written in the form <span class="math inline">\frac an=\frac1x\pm\frac1y\pm\frac1z</span> with <span class="math inline">x</span>, <span class="math inline">y</span> and <span class="math inline">z</span> positive integers. At present this has been proved for all <span class="math inline">a\le40</span> (see [Str-Sub (xx)]) although there is no infinite class of <span class="math inline">a</span>’s for which it is known to hold.”</p>
+<p>The chapter ends: “For a rather complete bibliography on unit fractions, the reader should consult [Cam (xx)].”</p>
+<p><strong>Context.</strong> [reader-computation <code>check_80_11_erdos_straus</code>] <span class="math inline">(*)</span> solvable for every <span class="math inline">2\le n\le2000</span> (direct search).</p>
+<p><strong>Later history.</strong> [external — verify] Still open; verified numerically far beyond <span class="math inline">10^{14}</span> (Swett; Salez <span class="math inline">10^{17}</span>); Elsholtz–Tao (2013) count solutions.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> p.44 [pdf 40] — stated (§4)</li>
+<li><a class="wl wl-P" href="../papers/P-2013_03_Egyptian.html" title="Paul Erdős and Egyptian fractions">P-2013_03_Egyptian</a> pp.3–4 — restated 33 years on: verified for <span class="math inline">n\le10^{14}</span>; exceptions up to <span class="math inline">x</span> number <span class="math inline">O(x\exp(-c(\log x)^{2/3}))</span>; Sierpiński’s <span class="math inline">5/n</span> and Schinzel’s <span class="math inline">a/n</span> “currently still” open; a historical remark that the conjecture appeared around the same time elsewhere. (batch 36)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-how-many-unit-fractions-are-needed-for-a-fraction-with-denominator-b.html" title="How many unit fractions are needed for a fraction with denominator b">Q-how-many-unit-fractions-are-needed-for-a-fraction-with-denominator-b</a> — <span class="math inline">N(4,n)\le3</span> for all <span class="math inline">n</span> is the conjecture; <span class="math inline">N(b)</span> is the general quantity.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li><li><a class="wl wl-P" href="../papers/P-2013_03_Egyptian.html">Paul Erdős and Egyptian fractions</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-straus.html">Ernst G. Straus</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-36.html">Batch 36</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

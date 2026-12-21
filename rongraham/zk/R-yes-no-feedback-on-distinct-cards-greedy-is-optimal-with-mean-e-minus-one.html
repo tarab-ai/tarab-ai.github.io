@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yes no feedback on distinct cards greedy is optimal with mean e minus one · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-yes-no-feedback-on-distinct-cards-greedy-is-optimal-with-mean-e-minus-one</span></p><h1>Yes no feedback on distinct cards greedy is optimal with mean e minus one</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1981_16_feedback.html">P-1981_16_feedback</a></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1981_16_feedback.html" title="The Analysis of Sequential Experiments with Feedback to Subjects">1981_16</a> Theorems 5, 6, p.12 [pdf 10].) Deck <span class="math inline">\{1,2,\dots,n\}</span>, yes–no feedback.</p>
+<p>(Theorem 5) A strategy maximizing the expected number of correct guesses is: guess 1 until it is correct, then 2 until it is correct, and so on. Its number <span class="math inline">G</span> of correct guesses has <span class="math inline">P(G\ge k)=\frac1{k!}</span>, so <span class="math inline">E\,G=1+\frac1{2!}+\dots+\frac1{n!}=e-1+O(\frac1{n!})</span>.</p>
+<p>(Theorem 6) A strategy minimizing it is: guess <span class="math inline">i</span> on trial <span class="math inline">i</span> until some guess is correct, then repeat that (now exhausted) guess. Its number <span class="math inline">g</span> of correct guesses is 0 or 1, <span class="math inline">P(g=0)=\frac{D_n}{n!}=\frac1e+O(\frac1{n!})</span>, <span class="math inline">E\,g=1-\frac1e+O(\frac1{n!})</span>.</p>
+<p><strong>Proof.</strong> <span class="math inline">\{G\ge k\}</span> is the event <span class="math inline">\pi^{-1}(1)&lt;\pi^{-1}(2)&lt;\dots&lt;\pi^{-1}(k)</span>. Optimality: the strategy guesses a most probable card at each stage by the monotonicity <span class="math inline">p_a&gt;p_b\iff N(\bar1;\bar p+\delta_a)&lt;N(\bar1;\bar p+\delta_b)</span> (3.11), equivalent to <strong>Efron’s lemma</strong> (3.12): shuffle a deck <span class="math inline">1,\dots,n</span> against a deck labelled <span class="math inline">a_1,\dots,a_n\in\{1,\dots,n\}</span>; the probability of no match is largest iff the <span class="math inline">a_i</span> are distinct. That every optimal strategy must be greedy is shown by <a class="wl wl-T" href="../zk/T-swapping-two-adjacent-guesses-in-a-strategy-tree-with-a-matching-swap-of-the-deck.html" title="Swapping two adjacent guesses in a strategy tree with a matching swap of the deck">T-swapping-two-adjacent-guesses-in-a-strategy-tree-with-a-matching-swap-of-the-deck</a>. Theorem 6: reduce to strategies that stop scoring after the first hit; the value is then the probability of at least one match against a fixed sequence, minimal for distinct symbols by Efron’s lemma again.</p>
+<p><strong>Context.</strong> “Theorems 5 and 6 deal with the only type of deck where we can provide a simple description of the optimal strategy.” Compare: no feedback gives 1, complete feedback <span class="math inline">H_n\approx\log n</span>. So one bit of feedback per card is worth <span class="math inline">e-2</span> cards, whatever <span class="math inline">n</span>.</p>
+<p>[reader-computation <code>check_81_16</code>] Both values confirmed for <span class="math inline">n\le7</span> by solving (3.10) exactly.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1981_16_feedback.html" title="The Analysis of Sequential Experiments with Feedback to Subjects">P-1981_16_feedback</a> pp.12, 14–16 [pdf 10, 12–14]</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-schur-concavity-and-difference-inequalities-for-the-permanents-n-a-b.html" title="Schur concavity and difference inequalities for the permanents n a b">R-schur-concavity-and-difference-inequalities-for-the-permanents-n-a-b</a> — (3.11)/Efron’s lemma is the Schur-concavity of <span class="math inline">N(\bar1;\bar b)</span> proved in <a class="ref wl-P" href="../papers/P-1981_09_permanents.html" title="On the Permanents of Complements of the Direct Sum of Identity Matrices">1981_09</a> (Theorem 3 there).</li>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-the-permanent-n-a-b-of-the-complement-of-a-direct-sum-of-blocks.html" title="The permanent n a b of the complement of a direct sum of blocks">O-the-permanent-n-a-b-of-the-complement-of-a-direct-sum-of-blocks</a></li>
+<li><code>special-case-of</code> → <a class="wl wl-Q" href="../zk/Q-describe-the-optimal-strategy-and-its-value-for-yes-no-feedback.html" title="Describe the optimal strategy and its value for yes no feedback">Q-describe-the-optimal-strategy-and-its-value-for-yes-no-feedback</a> — the one family where the answer is known.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1981_16_feedback.html">The Analysis of Sequential Experiments with Feedback to Subjects</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-greedy-guessing-is-not-optimal-under-yes-no-feedback.html">R-greedy-guessing-is-not-optimal-under-yes-no-feedback</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-swapping-two-adjacent-guesses-in-a-strategy-tree-with-a-matching-swap-of-the-deck.html">T-swapping-two-adjacent-guesses-in-a-strategy-tree-with-a-matching-swap-of-the-deck</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-describe-the-optimal-strategy-and-its-value-for-yes-no-feedback.html">Q-describe-the-optimal-strategy-and-its-value-for-yes-no-feedback</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-16.html">Batch 16</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product of prime gaps below exp n loglog n over log n for all n · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-product-of-prime-gaps-below-exp-n-loglog-n-over-log-n-for-all-n</span></p><h1>Product of prime gaps below exp n loglog n over log n for all n</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1976_12_factorial_products.html">P-1976_12_factorial_products</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus; verified for 3 &lt;= n &lt;= 10^6 (batch-10 reader-computation)</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1976_12_factorial_products.html" title="On products of factorials">1976_12</a> p.341 [pdf 5].) With <span class="math inline">d_k=p_k-p_{k-1}</span>: “With a little more complicated argument, we could show that for all sufficiently large <span class="math inline">n</span>, <span class="math display">(8)\qquad\prod_{p_k&lt;n}d_k&lt;\exp\Bigl(\frac{n\log\log n}{\log n}\Bigr).</span> Perhaps it is true that (8) holds for all <span class="math inline">n</span>.”</p>
+<p><strong>Context.</strong> The product of the prime gaps is the lower bound for the number of distinct products of factorials (<a class="wl wl-R" href="../zk/R-number-of-distinct-products-of-factorials.html" title="Number of distinct products of factorials">R-number-of-distinct-products-of-factorials</a>); (6) gives its logarithm as <span class="math inline">(1+o(1))\frac{n\log\log n}{\log n}</span>.</p>
+<p>[reader-computation <code>check_76_12</code>] (8) holds for every <span class="math inline">3\le n\le10^6</span>. The ratio <span class="math inline">\log\prod d_k\big/\frac{n\log\log n}{\log n}</span> has its maximum <span class="math inline">0.9675</span> at <span class="math inline">n=774</span> and decreases slowly afterwards (about <span class="math inline">0.93</span> near <span class="math inline">10^6</span>). At <span class="math inline">n=2</span> the right side is <span class="math inline">\exp(2\log\log2/\log2)&lt;1</span> while the empty product is 1, so “all <span class="math inline">n</span>” must mean <span class="math inline">n\ge3</span>.</p>
+<p>[reader’s inference] By the arithmetic–geometric mean inequality <span class="math inline">\prod d_k\le(n/\pi(n))^{\pi(n)}</span>, and <span class="math inline">\pi(n)\log(n/\pi(n))&lt;\frac{n\log\log n}{\log n}</span> would follow from explicit bounds for <span class="math inline">\pi(n)</span> once <span class="math inline">n</span> is large; so the question is a finite check plus explicit prime-counting estimates — plausibly provable with Rosser–Schoenfeld-type bounds, but the reader has not done it.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1976_12_factorial_products.html" title="On products of factorials">P-1976_12_factorial_products</a> p.341 [pdf 5] — posed</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-number-of-distinct-products-of-factorials.html" title="Number of distinct products of factorials">R-number-of-distinct-products-of-factorials</a></li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1976_12_factorial_products.html" title="On products of factorials">P-1976_12_factorial_products</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1976_12_factorial_products.html">On products of factorials</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-number-of-distinct-products-of-factorials.html">R-number-of-distinct-products-of-factorials</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-pomerance-primes-with-p-n-squared-exceeding-all-symmetric-products.html">Q-pomerance-primes-with-p-n-squared-exceeding-all-symmetric-products</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

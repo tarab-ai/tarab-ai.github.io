@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windex phenomenon for k servers and computing the look ahead ratios · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#appearances">Appearances</a></li><li class="l2"><a href="#links">Links</a></li><li class="l2"><a href="#incoming-links">Incoming links</a></li><li class="l2"><a href="#verification-v-06">Verification (V-06)</a></li><li class="l2"><a href="#backlinks">Linked from</a></li></ol></details></nav><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-windex-phenomenon-for-k-servers-and-computing-the-look-ahead-ratios</span></p><h1>Windex phenomenon for k servers and computing the look ahead ratios</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2001_04_dynamic_location.html">P-2001_04_dynamic_location</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus; computability of rho(u,w) answered by the reader (finite procedure)</span></dd></dl><p><strong>Statement.</strong> (Chung–Graham 2001, §6 and Conjecture 2, pp.221, 225–226 [pdf 9, 13–14].)</p>
+<ol type="1">
+<li>For <span class="math inline">k&gt;1</span> servers with excursions, is there always a <span class="math inline">WX_k(G)</span> such that <span class="math inline">\bar\rho_k^{[w]}(G)=\bar\rho_k^{[\infty]}(G)</span> for <span class="math inline">w\ge WX_k(G)</span>? This is true for <span class="math inline">K_3</span>, <span class="math inline">k=2</span>: the values are <span class="math inline">3,3</span>, then <span class="math inline">2</span> for <span class="math inline">w\ge3</span>. What happens for <span class="math inline">C_5</span>, where <span class="math inline">WX_1=\infty</span>? Characterise the <span class="math inline">G</span> with <span class="math inline">WX_k&lt;\infty</span>. What about general metric spaces, and excursion factors <span class="math inline">\gamma\ne1</span>?</li>
+<li><strong>Conjecture 2:</strong> <span class="math inline">\bar\rho_k^{[\infty]}=\rho_k</span> for all <span class="math inline">k</span>. Proved for <span class="math inline">k=1</span>; with the <span class="math inline">k</span>-server conjecture it would give <span class="math inline">\bar\rho_k^{[\infty]}=k</span>.</li>
+<li>For the two-point graph <span class="math inline">G_0</span>: does the “windex phenomenon” <span class="math inline">\rho(t,0)=\rho(4,0)</span> for <span class="math inline">t\ge4</span> occur for every <span class="math inline">w&lt;\infty</span>? Is there an efficient algorithm for <span class="math inline">\rho(u,w)</span>? What happens for unequal costs <span class="math inline">c(0)\ne c(1)</span>, other graphs, <span class="math inline">k&gt;1</span>?</li>
+<li><strong>Conjecture 3:</strong> the bound <span class="math inline">\bar\rho_1^{[w]}(G)\ge1+1/w</span> for <span class="math inline">w&lt;WX(G)</span> (Theorem 9) is best possible.</li>
+</ol>
+<p><strong>Reader’s evidence.</strong> [reader-computation <code>check_01_04</code>] <span class="math inline">\rho(u,w)</span> is computable for each fixed <span class="math inline">(u,w)</span>. It is a minimum over finitely many strategies of a maximum cycle ratio on a finite graph (positions × windows × the off-line work-function difference). This reproduces all of Table 1 with <span class="math inline">u+w\le3</span>. The procedure is doubly exponential in <span class="math inline">u+w</span>, so “efficient” is open.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2001_04_dynamic_location.html" title="Dynamic location problems with limited look-ahead">P-2001_04_dynamic_location</a> pp.221–226 [pdf 9–14] — posed</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-competitive-ratios-of-dynamic-location-with-memory-and-look-ahead-on-two-points.html" title="Competitive ratios of dynamic location with memory and look ahead on two points">R-competitive-ratios-of-dynamic-location-with-memory-and-look-ahead-on-two-points</a>, <a class="wl wl-R" href="../zk/R-excursion-algorithm-with-look-ahead-w-is-within-one-plus-two-over-half-w-of-optimal.html" title="Excursion algorithm with look ahead w is within one plus two over half w of optimal">R-excursion-algorithm-with-look-ahead-w-is-within-one-plus-two-over-half-w-of-optimal</a></li>
+<li><code>generalizes</code> → <a class="wl wl-Q" href="../zk/Q-is-there-a-window-k-algorithm-within-one-plus-one-over-k-of-the-optimal-cost.html" title="Is there a window k algorithm within one plus one over k of the optimal cost">Q-is-there-a-window-k-algorithm-within-one-plus-one-over-k-of-the-optimal-cost</a> — Conjecture 3 is the lower-bound companion of 1989’s Conjecture 10.2.</li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-polynomial-algorithm-and-largest-denominator-of-the-search-value.html" title="Polynomial algorithm and largest denominator of the search value">Q-polynomial-algorithm-and-largest-denominator-of-the-search-value</a> — the same “is this game value efficiently computable?” question, asked in 1987 for the search value <span class="math inline">\lambda(G)</span>.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-2001_04_dynamic_location.html" title="Dynamic location problems with limited look-ahead">P-2001_04_dynamic_location</a></li>
+<li><code>could-apply-to</code> ← <a class="wl wl-R" href="../zk/R-competitive-ratios-of-dynamic-location-with-memory-and-look-ahead-on-two-points.html" title="Competitive ratios of dynamic location with memory and look ahead on two points">R-competitive-ratios-of-dynamic-location-with-memory-and-look-ahead-on-two-points</a> (reader’s cycle-ratio procedure) — <strong>priority: high</strong>.</li>
+</ul>
+<h2 id="verification-v-06">Verification (V-06)</h2>
+<p>Table 1 reproduced for u+w&lt;=3 (own reachable-cycle code). u+w=4: rho(3,1)=8/3, rho(2,2)=2, rho(1,3)=2, rho(4,0)=3, but rho(0,4)=5/3 (exhaustive), not the printed 3/2; rho(0,5)=3/2. See _verify/<a class="ref" href="../method/V-06.html">V-06</a>.md.</p><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2001_04_dynamic_location.html">Dynamic location problems with limited look-ahead</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-combinatorial-algorithms.html">Combinatorial algorithms and generation</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-competitive-ratios-of-dynamic-location-with-memory-and-look-ahead-on-two-points.html">R-competitive-ratios-of-dynamic-location-with-memory-and-look-ahead-on-two-points</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-is-there-a-window-k-algorithm-within-one-plus-one-over-k-of-the-optimal-cost.html">Q-is-there-a-window-k-algorithm-within-one-plus-one-over-k-of-the-optimal-cost</a></li><li><a class="wl wl-Q" href="../zk/Q-polynomial-algorithm-and-largest-denominator-of-the-search-value.html">Q-polynomial-algorithm-and-largest-denominator-of-the-search-value</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-28.html">Batch 28</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

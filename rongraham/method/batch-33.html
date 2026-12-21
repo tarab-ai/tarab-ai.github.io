@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch 33 log — 2008–09: split pairs, primitive juggling, nonsubmodular greedy, products of universal cycles, Ramsey problems, jumping sequences, 3-D floorplans, key trees, minimum-perimeter circle packings, square packing · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a class="here" href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#papers-read">Papers read</a></li><li class="l2"><a href="#notes-created-45">Notes created (45)</a></li><li class="l2"><a href="#notes-extended-append-only-lines-tagged-batch-33">Notes extended (append-only; lines tagged “(batch 33)”)</a></li><li class="l2"><a href="#candidate-links">Candidate links</a></li><li class="l3"><a href="#priority-high-three-could-apply-to"><code>priority: high</code> (three <code>could-apply-to</code>)</a></li><li class="l3"><a href="#answers-refutes"><code>answers</code> / <code>refutes</code></a></li><li class="l3"><a href="#uncited-precedent"><code>uncited-precedent</code></a></li><li class="l3"><a href="#could-apply-to-other"><code>could-apply-to</code> (other)</a></li><li class="l3"><a href="#same-object-same-object-analogous-to"><code>same-object</code> / <code>same-object?</code> / <code>analogous-to</code></a></li><li class="l3"><a href="#threads-checked">Threads checked</a></li><li class="l2"><a href="#problems-hit">Problems hit</a></li><li class="l2"><a href="#errata-found-by-reading-may-be-known">Errata found by reading (may be known)</a></li><li class="l2"><a href="#most-interesting-thing-in-this-batch">Most interesting thing in this batch</a></li></ol></details></nav><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Method</a> · <span class="mono">zk/_log/batch-33.md</span></p><h1>Batch 33 log — 2008–09: split pairs, primitive juggling, nonsubmodular greedy, products of universal cycles, Ramsey problems, jumping sequences, 3-D floorplans, key trees, minimum-perimeter circle packings, square packing</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p>
+<p>reader_model: opus-5.5</p>
+<p><strong>Checks file.</strong> Computations are in <code><a class="ref" href="../code/batch-33-checks.html">_log/batch-33-checks.py</a></code>. It needs only plain <code>python3</code> and the standard library, and runs clean in about 22 s.</p>
+<ul>
+<li>Blocks: <code>check_08_02</code>, <code>check_08_03</code>, <code>check_08_04</code>, <code>check_08_05</code>, <code>check_08_06</code>, <code>check_08_07</code>, <code>check_08_08</code>, <code>check_09_01</code>, <code>check_09_02</code>, <code>check_09_03</code>.</li>
+<li>The optional block <code>conj8</code> (about 11 s) counts which numbers occur in optimal <span class="math inline">j/i</span> jump patterns for <span class="math inline">N\in[10^4,2\cdot10^4]</span>.</li>
+<li>To run a single block: <code>python3 <a class="ref" href="../code/batch-33-checks.html">batch-33-checks.py</a> 08_03</code>.</li>
+</ul>
+<p><strong>Scratch scripts.</strong> These use the <code>b33_</code> prefix and live outside the repo:</p>
+<ul>
+<li><code>b33_install.py</code>: exclusive-create installer.</li>
+<li><code>b33_append.py</code>, <code>b33_do_append.py</code>, <code>b33_do_people.py</code>, <code>b33_hubs.py</code>: append-only editors.</li>
+<li><code>b33_pg.py</code>: page locator.</li>
+<li><code>b33_prod.py</code>: DFS that found the 132134×132134 product.</li>
+<li><code>b33_conj8.py</code>: jump patterns to <span class="math inline">N=2\cdot10^4</span>.</li>
+<li><code>b33_c08*.py</code>, <code>b33_c09*.py</code>: prototypes.</li>
+</ul>
+<h2 id="papers-read">Papers read</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>id</th>
+<th>depth</th>
+<th>notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2008_02_split_pairs.html" title="Enumerating split-pair arrangements">2008_02_split_pairs</a></td>
+<td>deep</td>
+<td>Graham–Zang: split-pair arrangements <span class="math inline">=(-1)^{n+1}2^n(2^{2n}-1)B_{2n}</span></td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2008_03_primitive_juggling.html" title="Primitive Juggling Sequences">2008_03_primitive_juggling</a></td>
+<td>deep</td>
+<td>Chung–Graham: state-refined juggling counts, Ferrers permanents</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2008_04_greedy.html" title="Analysis of Greedy Approximations with Nonsubmodular Potential Functions">2008_04_greedy</a></td>
+<td>deep (interleaved two-column OCR)</td>
+<td>Du et al.: restricted/shifted submodularity; Chang’s heuristic <span class="math inline">\frac{11}6</span> on networks</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2008_05_products.html" title="Products of Universal Cycles">2008_05_products</a></td>
+<td>deep</td>
+<td>Diaconis–Graham: products of universal cycles; cutting down</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2008_06_old_and_new.html" title="Old and New Problems and Results in Ramsey Theory">2008_06_old_and_new</a></td>
+<td>deep</td>
+<td>Graham: Ramsey problem survey, expanded <a class="ref wl-P" href="../papers/P-2007_04_favorite_problems.html" title="Some of My Favorite Problems in Ramsey Theory">2007_04</a></td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2008_07_jumping.html" title="Jumping Sequences">2008_07_jumping</a></td>
+<td>deep</td>
+<td>Butler–Graham–Zang: Pell/Fibonacci limit sets of optimal jumping</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2008_08_floorplanning.html" title="3-D Floorplanning Using Labeled Tree and Dual Sequences">2008_08_floorplanning</a></td>
+<td>deep</td>
+<td>Wang et al.: 3-D floorplans by labeled tree + dual sequences</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2009_01_group_key.html" title="Approximately optimal trees for group key management with batch updates">2009_01_group_key</a></td>
+<td>deep</td>
+<td>Li–Feng–Zang–Graham–Yao: LR/LB/GLR key-tree heuristics</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2009_02_minimum_perimeter.html" title="Minimum perimeter rectangles that enclose congruent non-overlapping circles">2009_02_minimum_perimeter</a></td>
+<td>deep</td>
+<td>Lubachevsky–Graham: least-perimeter rectangles; <span class="math inline">L/S\to1</span></td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2009_03_square_packing.html" title="Packing equal squares into a large square">2009_03_square_packing</a></td>
+<td>deep</td>
+<td>Chung–Graham: <span class="math inline">W(x)=O(x^{(3+\sqrt2)/7}\log x)</span></td>
+</tr>
+<tr>
+<td>2007_05_approximately</td>
+<td>skim (<code>duplicate_of</code> <a class="ref wl-P" href="../papers/P-2009_01_group_key.html" title="Approximately optimal trees for group key management with batch updates">2009_01</a>)</td>
+<td>TAMC version without Zang and without GLR; differences recorded in P-2009_01</td>
+</tr>
+</tbody>
+</table>
+<h2 id="notes-created-45">Notes created (45)</h2>
+<ul>
+<li><strong>papers (10):</strong> <a class="ref wl-P" href="../papers/P-2008_02_split_pairs.html" title="Enumerating split-pair arrangements">P-2008_02_split_pairs</a>, <a class="ref wl-P" href="../papers/P-2008_03_primitive_juggling.html" title="Primitive Juggling Sequences">P-2008_03_primitive_juggling</a>, <a class="ref wl-P" href="../papers/P-2008_04_greedy.html" title="Analysis of Greedy Approximations with Nonsubmodular Potential Functions">P-2008_04_greedy</a>, <a class="ref wl-P" href="../papers/P-2008_05_products.html" title="Products of Universal Cycles">P-2008_05_products</a>, <a class="ref wl-P" href="../papers/P-2008_06_old_and_new.html" title="Old and New Problems and Results in Ramsey Theory">P-2008_06_old_and_new</a>, <a class="ref wl-P" href="../papers/P-2008_07_jumping.html" title="Jumping Sequences">P-2008_07_jumping</a>, <a class="ref wl-P" href="../papers/P-2008_08_floorplanning.html" title="3-D Floorplanning Using Labeled Tree and Dual Sequences">P-2008_08_floorplanning</a>, <a class="ref wl-P" href="../papers/P-2009_01_group_key.html" title="Approximately optimal trees for group key management with batch updates">P-2009_01_group_key</a>, <a class="ref wl-P" href="../papers/P-2009_02_minimum_perimeter.html" title="Minimum perimeter rectangles that enclose congruent non-overlapping circles">P-2009_02_minimum_perimeter</a>, <a class="ref wl-P" href="../papers/P-2009_03_square_packing.html" title="Packing equal squares into a large square">P-2009_03_square_packing</a></li>
+<li><strong>results (9):</strong>
+<ul>
+<li><a class="ref wl-R" href="../zk/R-split-pair-arrangements-are-counted-by-tangent-numbers.html" title="Split pair arrangements are counted by tangent numbers">R-split-pair-arrangements-are-counted-by-tangent-numbers</a></li>
+<li><a class="ref wl-R" href="../zk/R-primitive-juggling-sequences-counted-by-ferrers-permanents.html" title="Primitive juggling sequences counted by ferrers permanents">R-primitive-juggling-sequences-counted-by-ferrers-permanents</a></li>
+<li><a class="ref wl-R" href="../zk/R-chang-greedy-network-steiner-tree-is-eleven-sixths-approximate.html" title="Chang greedy network steiner tree is eleven sixths approximate">R-chang-greedy-network-steiner-tree-is-eleven-sixths-approximate</a></li>
+<li><a class="ref wl-R" href="../zk/R-product-of-universal-cycles.html" title="Product of universal cycles">R-product-of-universal-cycles</a></li>
+<li><a class="ref wl-R" href="../zk/R-optimal-jumping-limit-sets-pell-fibonacci-and-e-rounding.html" title="Optimal jumping limit sets pell fibonacci and e rounding">R-optimal-jumping-limit-sets-pell-fibonacci-and-e-rounding</a></li>
+<li><a class="ref wl-R" href="../zk/R-labeled-tree-and-dual-sequences-encode-every-compact-3d-placement.html" title="Labeled tree and dual sequences encode every compact 3d placement">R-labeled-tree-and-dual-sequences-encode-every-compact-3d-placement</a></li>
+<li><a class="ref wl-R" href="../zk/R-ternary-heuristics-approximate-optimal-batch-rekeying-trees-as-p-tends-to-zero.html" title="Ternary heuristics approximate optimal batch rekeying trees as p tends to zero">R-ternary-heuristics-approximate-optimal-batch-rekeying-trees-as-p-tends-to-zero</a></li>
+<li><a class="ref wl-R" href="../zk/R-minimum-perimeter-rectangles-for-congruent-circles-are-asymptotically-square.html" title="Minimum perimeter rectangles for congruent circles are asymptotically square">R-minimum-perimeter-rectangles-for-congruent-circles-are-asymptotically-square</a></li>
+<li><a class="ref wl-R" href="../zk/R-unit-squares-pack-a-large-square-with-waste-x-to-the-three-plus-root-two-over-seven.html" title="Unit squares pack a large square with waste x to the three plus root two over seven">R-unit-squares-pack-a-large-square-with-waste-x-to-the-three-plus-root-two-over-seven</a></li>
+</ul></li>
+<li><strong>techniques (2):</strong> <a class="ref wl-T" href="../zk/T-restricted-and-shifted-submodularity-for-greedy-approximation.html" title="Restricted and shifted submodularity for greedy approximation">T-restricted-and-shifted-submodularity-for-greedy-approximation</a>, <a class="ref wl-T" href="../zk/T-cutting-down-a-de-bruijn-cycle-by-a-finite-field-logarithm.html" title="Cutting down a de bruijn cycle by a finite field logarithm">T-cutting-down-a-de-bruijn-cycle-by-a-finite-field-logarithm</a></li>
+<li><strong>questions (16):</strong> Each was checked against P-1980_11 (index and text search) and the existing Q notes first; none existed. The Pythagorean problem already existed (batch 32), so it was extended rather than created.
+<ul>
+<li><a class="ref wl-Q" href="../zk/Q-bijections-and-variants-for-split-pair-arrangements.html" title="Bijections and variants for split pair arrangements">Q-bijections-and-variants-for-split-pair-arrangements</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-is-the-ground-state-the-maximizer-of-primitive-juggling-counts.html" title="Is the ground state the maximizer of primitive juggling counts">Q-is-the-ground-state-the-maximizer-of-primitive-juggling-counts</a> (status <code>solved-by:reader (negative)</code>)</li>
+<li><a class="ref wl-Q" href="../zk/Q-enumerating-prime-height-bounded-and-multiplex-juggling-sequences-by-state.html" title="Enumerating prime height bounded and multiplex juggling sequences by state">Q-enumerating-prime-height-bounded-and-multiplex-juggling-sequences-by-state</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-performance-ratio-of-changs-euclidean-steiner-heuristic.html" title="Performance ratio of changs euclidean steiner heuristic">Q-performance-ratio-of-changs-euclidean-steiner-heuristic</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-can-every-universal-cycle-be-cut-down-to-every-length.html" title="Can every universal cycle be cut down to every length">Q-can-every-universal-cycle-be-cut-down-to-every-length</a> (status <code>solved-by:reader (negative, for permutation universal cycles)</code>)</li>
+<li><a class="ref wl-Q" href="../zk/Q-product-of-universal-cycles-without-a-constant-block.html" title="Product of universal cycles without a constant block">Q-product-of-universal-cycles-without-a-constant-block</a> (status <code>partially:reader</code>)</li>
+<li><a class="ref wl-Q" href="../zk/Q-is-r-k-n-at-least-n-to-the-k-minus-one-over-a-power-of-log-n.html" title="Is r k n at least n to the k minus one over a power of log n">Q-is-r-k-n-at-least-n-to-the-k-minus-one-over-a-power-of-log-n</a> (first_seen P-1987_04, row 115)</li>
+<li><a class="ref wl-Q" href="../zk/Q-is-r-n-plus-one-n-at-least-one-plus-c-times-r-n-n.html" title="Is r n plus one n at least one plus c times r n n">Q-is-r-n-plus-one-n-at-least-one-plus-c-times-r-n-n</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-erdos-sos-increments-of-the-ramsey-numbers-r-3-n.html" title="Erdos sos increments of the ramsey numbers r 3 n">Q-erdos-sos-increments-of-the-ramsey-numbers-r-3-n</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-which-equations-have-different-real-colouring-answers-under-zfc-and-zf-plus-lm.html" title="Which equations have different real colouring answers under zfc and zf plus lm">Q-which-equations-have-different-real-colouring-answers-under-zfc-and-zf-plus-lm</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-is-the-jump-limit-set-for-weight-j-over-i-the-e-rounding-sequence.html" title="Is the jump limit set for weight j over i the e rounding sequence">Q-is-the-jump-limit-set-for-weight-j-over-i-the-e-rounding-sequence</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-limit-sets-of-optimal-jumping-for-general-weights.html" title="Limit sets of optimal jumping for general weights">Q-limit-sets-of-optimal-jumping-for-general-weights</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-structure-of-optimal-n-progressions-for-batch-rekeying.html" title="Structure of optimal n progressions for batch rekeying">Q-structure-of-optimal-n-progressions-for-batch-rekeying</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-which-n-have-irregular-minimum-perimeter-circle-packings.html" title="Which n have irregular minimum perimeter circle packings">Q-which-n-have-irregular-minimum-perimeter-circle-packings</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-double-optimal-circle-packings-and-local-optimality-of-perimeter-optima.html" title="Double optimal circle packings and local optimality of perimeter optima">Q-double-optimal-circle-packings-and-local-optimality-of-perimeter-optima</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-waste-of-packing-unit-squares-into-trapezoids-and-covering-versus-packing.html" title="Waste of packing unit squares into trapezoids and covering versus packing">Q-waste-of-packing-unit-squares-into-trapezoids-and-covering-versus-packing</a></li>
+</ul></li>
+<li><strong>people (8):</strong> <a class="ref wl-A" href="../zk/A-zang-n.html" title="Nan Zang">A-zang-n</a>, <a class="ref wl-A" href="../zk/A-pardalos.html" title="Panos M. Pardalos">A-pardalos</a>, <a class="ref wl-A" href="../zk/A-wu-w.html" title="Weili Wu">A-wu-w</a>, <a class="ref wl-A" href="../zk/A-zhao-w.html" title="Wenbo Zhao">A-zhao-w</a>, <a class="ref wl-A" href="../zk/A-feng-z.html" title="Ze Feng">A-feng-z</a>, <a class="ref wl-A" href="../zk/A-wang-r.html" title="Renshen Wang">A-wang-r</a>, <a class="ref wl-A" href="../zk/A-young-efy.html" title="Evangeline F. Y. Young">A-young-efy</a>, <a class="ref wl-A" href="../zk/A-helleloid.html" title="Geir Helleloid">A-helleloid</a></li>
+</ul>
+<h2 id="notes-extended-append-only-lines-tagged-batch-33">Notes extended (append-only; lines tagged “(batch 33)”)</h2>
+<ul>
+<li><strong><a class="ref wl-P" href="../papers/P-2008_06_old_and_new.html" title="Old and New Problems and Results in Ramsey Theory">2008_06</a> vs. <a class="ref wl-P" href="../papers/P-2007_04_favorite_problems.html" title="Some of My Favorite Problems in Ramsey Theory">2007_04</a> (batch 32).</strong> Appearances were added to the 16 shared notes:
+<ul>
+<li>Q-classical-ramsey…, Q-erdos-szekeres-happy-end…, Q-erdos-szekeres-number-is-at-most-four-minus-c…</li>
+<li><a class="ref wl-Q" href="../zk/Q-is-the-pythagorean-equation-partition-regular.html" title="Is the pythagorean equation partition regular">Q-is-the-pythagorean-equation-partition-regular</a>: now “open for over 30 years [10]”, with [10] the 1980 monograph, where the problem is not found.</li>
+<li>Q-partition-regularity…unit-fractions; Q-does-every-colouring…summing-to-one, which gets Hippler’s 208.</li>
+<li>Q-rado-conjectures…, which gets a new Challenge, and <a class="ref wl-Q" href="../zk/Q-chromatic-number-of-euclidean-n-space.html" title="Chromatic number of euclidean n space">Q-chromatic-number-of-euclidean-n-space</a>.</li>
+<li><a class="ref wl-Q" href="../zk/Q-is-every-spherical-set-ramsey.html" title="Is every spherical set ramsey">Q-is-every-spherical-set-ramsey</a>, Q-is-every-four-point…, Q-is-any-three-point…, Q-every-non-equilateral…, Q-can-four-and-sixteen…</li>
+<li>Q-van-der-waerden… (both), <a class="ref wl-Q" href="../zk/Q-quantitative-bounds-for-density-hales-jewett.html" title="Quantitative bounds for density hales jewett">Q-quantitative-bounds-for-density-hales-jewett</a>.</li>
+<li><a class="ref wl-Q" href="../zk/Q-open-problems-quoted-in-the-1987-graham-rodl-survey.html" title="Open problems quoted in the 1987 graham rodl survey">Q-open-problems-quoted-in-the-1987-graham-rodl-survey</a> (row 115), R-minimal-colourings… (<span class="math inline">x+y+z=4w</span>), <a class="ref wl-R" href="../zk/R-erdos-szekeres-upper-bound-without-the-plus-one.html" title="Erdos szekeres upper bound without the plus one">R-erdos-szekeres-upper-bound-without-the-plus-one</a>.</li>
+<li>P-2007_04 Links.</li>
+</ul></li>
+<li><strong>Juggling:</strong>
+<ul>
+<li>R-number-of-period-n-juggling-patterns…, <a class="ref wl-O" href="../zk/O-site-swap-juggling-pattern.html" title="Site swap juggling pattern">O-site-swap-juggling-pattern</a>.</li>
+<li>Q-juggling-interpretation-of-the-binomial-drop-polynomial… (incoming <code>could-apply-to</code>), Q-universal-juggling-cycles-with-small-ball-changes…, <a class="ref wl-P" href="../papers/P-2007_03_ujc.html" title="Universal Juggling Cycles">P-2007_03_ujc</a>.</li>
+</ul></li>
+<li><strong>Universal cycles:</strong> <a class="ref wl-O" href="../zk/O-universal-cycle.html" title="Universal cycle">O-universal-cycle</a>, <a class="ref wl-R" href="../zk/R-universal-cycles-for-permutations-partitions-and-k-sets.html" title="Universal cycles for permutations partitions and k sets">R-universal-cycles-for-permutations-partitions-and-k-sets</a>, <a class="ref wl-Q" href="../zk/Q-permutation-universal-cycles-with-n-plus-one-symbols.html" title="Permutation universal cycles with n plus one symbols">Q-permutation-universal-cycles-with-n-plus-one-symbols</a> (= the lumping conjecture), <a class="ref wl-Q" href="../zk/Q-counting-and-inverting-universal-cycles.html" title="Counting and inverting universal cycles">Q-counting-and-inverting-universal-cycles</a> (running forward), <a class="ref wl-P" href="../papers/P-2004_01_de_bruijn.html" title="Generalized de Bruijn Cycles">P-2004_01_de_bruijn</a>.</li>
+<li><strong>Steiner:</strong> <a class="ref wl-O" href="../zk/O-steiner-ratio.html" title="Steiner ratio">O-steiner-ratio</a>, Q-gilbert-pollak-conjecture….</li>
+<li><strong>Key trees:</strong> R-optimal-batch-rekeying-key-trees…, <a class="ref wl-P" href="../papers/P-2007_07_key_trees.html" title="Optimal Tree Structures for Group Key Management with Batch Updates">P-2007_07_key_trees</a> (two links).</li>
+<li><strong>Packing:</strong>
+<ul>
+<li><a class="ref wl-Q" href="../zk/Q-true-order-of-the-waste-in-packing-unit-squares.html" title="True order of the waste in packing unit squares">Q-true-order-of-the-waste-in-packing-unit-squares</a>: new exponent, and the $1000 conjecture reverses the √x guess.</li>
+<li>O-wasted-area…, R-unit-squares…seven-elevenths, R-erdos-graham-montgomery…, <a class="ref wl-T" href="../zk/T-tilted-strips-of-unit-squares.html" title="Tilted strips of unit squares">T-tilted-strips-of-unit-squares</a>, <a class="ref wl-P" href="../papers/P-1975_06_squares.html" title="On packing squares with equal squares">P-1975_06_squares</a> (watch item fulfilled).</li>
+<li>Q-erdos-oler-newman…, Q-are-there-infinitely-many-tight-classes….</li>
+<li><a class="ref wl-R" href="../zk/R-oler-packing-inequality.html" title="Oler packing inequality">R-oler-packing-inequality</a>, R-least-area-rectangles…, Q-infinitely-many-n-with-a-perfectly-hexagonal…, Q-frequency-of-irregular-n…, P-2003_01.</li>
+</ul></li>
+<li><strong>Floorplans:</strong> <a class="ref wl-P" href="../papers/P-2003_03_floorplan.html" title="Floorplan Representations: Complexity and Connections">P-2003_03_floorplan</a>, <a class="ref wl-R" href="../zk/R-mosaic-floorplans-are-counted-by-baxter-numbers.html" title="Mosaic floorplans are counted by baxter numbers">R-mosaic-floorplans-are-counted-by-baxter-numbers</a>.</li>
+<li><strong>people (24):</strong>
+<ul>
+<li>Coauthors: <a class="ref wl-A" href="../zk/A-chung.html" title="Fan R. K. Chung">A-chung</a>, <a class="ref wl-A" href="../zk/A-diaconis.html" title="Persi Diaconis">A-diaconis</a>, <a class="ref wl-A" href="../zk/A-du.html" title="Ding-Zhu Du">A-du</a>, <a class="ref wl-A" href="../zk/A-wan-pj.html" title="Peng-Jun Wan">A-wan-pj</a>, <a class="ref wl-A" href="../zk/A-li-m.html" title="Minming Li">A-li-m</a>, <a class="ref wl-A" href="../zk/A-yao-ff.html" title="F. Frances Yao">A-yao-ff</a>, <a class="ref wl-A" href="../zk/A-butler-s.html" title="Steve Butler">A-butler-s</a>, <a class="ref wl-A" href="../zk/A-lubachevsky.html" title="Boris D. Lubachevsky">A-lubachevsky</a>, <a class="ref wl-A" href="../zk/A-cheng-ck.html" title="Chung-Kuan Cheng">A-cheng-ck</a>, <a class="ref wl-A" href="../zk/A-zhu-y.html" title="Yi Zhu">A-zhu-y</a>.</li>
+<li>Credited or cited: <a class="ref wl-A" href="../zk/A-hurlbert.html" title="Glenn Hurlbert">A-hurlbert</a>, <a class="ref wl-A" href="../zk/A-babai.html" title="László Babai">A-babai</a>, <a class="ref wl-A" href="../zk/A-gardner.html" title="Martin Gardner">A-gardner</a> (watch item fulfilled), <a class="ref wl-A" href="../zk/A-golomb.html" title="Solomon W. Golomb">A-golomb</a>, <a class="ref wl-A" href="../zk/A-fox-j.html" title="Jacob Fox">A-fox-j</a>, <a class="ref wl-A" href="../zk/A-kleitman.html" title="Daniel J. Kleitman">A-kleitman</a>, <a class="ref wl-A" href="../zk/A-alexeev-b.html" title="Boris Alexeev">A-alexeev-b</a>, <a class="ref wl-A" href="../zk/A-sos.html" title="Vera T. Sós">A-sos</a>, <a class="ref wl-A" href="../zk/A-burr.html" title="Stefan A. Burr">A-burr</a>, <a class="ref wl-A" href="../zk/A-erdos.html" title="Paul Erdős">A-erdos</a>, <a class="ref wl-A" href="../zk/A-montgomery-hl.html" title="Hugh L. Montgomery">A-montgomery-hl</a>, <a class="ref wl-A" href="../zk/A-folkman.html" title="Jon Folkman">A-folkman</a>, <a class="ref wl-A" href="../zk/A-oler.html" title="Norman Oler">A-oler</a>, <a class="ref wl-A" href="../zk/A-nurmela.html" title="Kari J. Nurmela">A-nurmela</a>.</li>
+</ul></li>
+<li><strong>hubs</strong> (each gets “## Batch 33 additions”): <a class="ref wl-H" href="../zk/H-discrete-geometry.html" title="Discrete and extremal geometry">H-discrete-geometry</a>, <a class="ref wl-H" href="../zk/H-ramsey-theory.html" title="Ramsey theory">H-ramsey-theory</a>, <a class="ref wl-H" href="../zk/H-erdos-conjectures.html" title="Conjectures and questions of Erdős taken up by Graham">H-erdos-conjectures</a>, <a class="ref wl-H" href="../zk/H-combinatorial-algorithms.html" title="Combinatorial algorithms and generation">H-combinatorial-algorithms</a>, <a class="ref wl-H" href="../zk/H-bell-labs-applied-origins.html" title="Problems that walked in: Bell Labs origins">H-bell-labs-applied-origins</a>, <a class="ref wl-H" href="../zk/H-enumeration-and-binomial-identities.html" title="Enumeration and binomial identities">H-enumeration-and-binomial-identities</a>, <a class="ref wl-H" href="../zk/H-fibonacci-and-linear-recurrences.html" title="Fibonacci numbers and linear recurrences">H-fibonacci-and-linear-recurrences</a>, <a class="ref wl-H" href="../zk/H-coding-theory.html" title="Coding theory and finite geometry">H-coding-theory</a>, <a class="ref wl-H" href="../zk/H-matchings-and-ordered-sets.html" title="Matchings, Hall-type conditions and ranked posets">H-matchings-and-ordered-sets</a>, <a class="ref wl-H" href="../zk/H-scheduling-and-worst-case-analysis.html" title="Scheduling and worst-case analysis of heuristics">H-scheduling-and-worst-case-analysis</a>.</li>
+</ul>
+<p>All <code>[[links]]</code> in new and touched notes resolve (checked by script).</p>
+<h2 id="candidate-links">Candidate links</h2>
+<h3 id="priority-high-three-could-apply-to"><code>priority: high</code> (three <code>could-apply-to</code>)</h3>
+<ol type="1">
+<li><strong><a class="wl wl-R" href="../zk/R-optimal-jumping-limit-sets-pell-fibonacci-and-e-rounding.html" title="Optimal jumping limit sets pell fibonacci and e rounding">R-optimal-jumping-limit-sets-pell-fibonacci-and-e-rounding</a> (with <code><a class="ref wl-P" href="../papers/P-2009_04_opt_jump.html" title="Optimal jumping patterns">2009_04_opt_jump</a></code>) → <a class="wl wl-Q" href="../zk/Q-structure-of-optimal-n-progressions-for-batch-rekeying.html" title="Structure of optimal n progressions for batch rekeying">Q-structure-of-optimal-n-progressions-for-batch-rekeying</a></strong>
+<ul>
+<li><code>could-apply-to</code>, <code>priority: high</code>.</li>
+<li>Why plausibly decisive: <a class="ref wl-P" href="../papers/P-2009_01_group_key.html" title="Approximately optimal trees for group key management with batch updates">2009_01</a>’s stated obstacle is “the mathematical structure of the optimal <span class="math inline">n</span>-progression achieving <span class="math inline">F(p,n)</span>”. <span class="math inline">F(p,n)</span> is <em>literally</em> the optimal jumping problem with weight <span class="math inline">(1-q^j)/i</span>. The same authors’ <em>Optimal jumping patterns</em> bounds every jump ratio between <span class="math inline">\sqrt2</span> and <span class="math inline">\frac{19}4</span> and the number of jumps by <span class="math inline">\Theta(\min(\ln N,-\ln\ln\frac1q))</span>. With <span class="math inline">OPT\ge nF(p,n)</span>, such ratio bounds are exactly what turns GLR’s simulations into a constant-factor proof.</li>
+</ul></li>
+<li><strong><a class="wl wl-T" href="../zk/T-restricted-and-shifted-submodularity-for-greedy-approximation.html" title="Restricted and shifted submodularity for greedy approximation">T-restricted-and-shifted-submodularity-for-greedy-approximation</a> → <a class="wl wl-Q" href="../zk/Q-performance-ratio-of-changs-euclidean-steiner-heuristic.html" title="Performance ratio of changs euclidean steiner heuristic">Q-performance-ratio-of-changs-euclidean-steiner-heuristic</a></strong>
+<ul>
+<li><code>could-apply-to</code>, <code>priority: high</code>.</li>
+<li>Why plausibly decisive: the network proof uses only <span class="math inline">2\Delta_Tf\ge\Delta_Sf</span> against 3-restricted full components and the two ratios <span class="math inline">\mathrm{mst}/\mathrm{smt}</span> and <span class="math inline">\mathrm{smt}_3/\mathrm{smt}</span>. In the plane both ratios are known, and full components of a planar Steiner tree are 120° stars. If the restricted inequality transfers from graph centres to Fermat points, the same telescoping gives Chang’s Euclidean heuristic a ratio <span class="math inline">\frac12(\frac2{\sqrt3}+r_3)</span>, i.e. it would answer the “long-standing open problem”.</li>
+</ul></li>
+<li><strong><a class="wl wl-P" href="../papers/P-2008_03_primitive_juggling.html" title="Primitive Juggling Sequences">P-2008_03_primitive_juggling</a> (state formalism, Ferrers permanents) → <a class="wl wl-Q" href="../zk/Q-juggling-interpretation-of-the-binomial-drop-polynomial-of-an-arbitrary-poset.html" title="Juggling interpretation of the binomial drop polynomial of an arbitrary poset">Q-juggling-interpretation-of-the-binomial-drop-polynomial-of-an-arbitrary-poset</a></strong>
+<ul>
+<li><code>could-apply-to</code>, <code>priority: high</code>.</li>
+<li>Why plausibly decisive: the open question asks for a juggling reading of the drop polynomial of a <em>non-chain</em> poset. Chung–Graham’s Lemma 2 counts juggling patterns with a prescribed landing profile as the permanent of a Ferrers board, and Ferrers boards are exactly what rook theory attaches to chains and interval orders. A state set indexed by a poset’s order ideals is the natural candidate, and its count would come out as a product as in Lemma 2.</li>
+</ul></li>
+</ol>
+<h3 id="answers-refutes"><code>answers</code> / <code>refutes</code></h3>
+<ul>
+<li><strong>Reader → <a class="ref wl-Q" href="../zk/Q-is-the-ground-state-the-maximizer-of-primitive-juggling-counts.html" title="Is the ground state the maximizer of primitive juggling counts">Q-is-the-ground-state-the-maximizer-of-primitive-juggling-counts</a> (refutes).</strong> The paper’s own <span class="math inline">g_{1,0,1}</span> (2, 4, 8, 20, 52, 132) beats the ground state (1, 3, 7, 17, 41, 99). For <span class="math inline">b=2,3,4</span> and <span class="math inline">n=2..8</span> the ground state is never the maximiser.</li>
+<li><strong>Reader → <a class="ref wl-Q" href="../zk/Q-can-every-universal-cycle-be-cut-down-to-every-length.html" title="Can every universal cycle be cut down to every length">Q-can-every-universal-cycle-be-cut-down-to-every-length</a> (refutes, for permutation U-cycles).</strong> 132134 has no 5-cut, with a two-line proof.</li>
+<li><strong>Reader → <a class="ref wl-Q" href="../zk/Q-product-of-universal-cycles-without-a-constant-block.html" title="Product of universal cycles without a constant block">Q-product-of-universal-cycles-without-a-constant-block</a> (answers the paper’s example).</strong> 132134×132134 exists on the same 4-letter alphabet; bottom row 123123142312312341321324314321342143.</li>
+<li>External: Mattheus–Verstraëte 2023 → Q-is-r-k-n-at-least-n-to-the-k-minus-one… (<span class="math inline">k=4</span>) [external — verify].</li>
+</ul>
+<h3 id="uncited-precedent"><code>uncited-precedent</code></h3>
+<ul>
+<li><strong>Cooper–Graham 2004 (<a class="wl wl-P" href="../papers/P-2004_01_de_bruijn.html" title="Generalized de Bruijn Cycles">P-2004_01_de_bruijn</a>) Prop. 3.5 → <a class="ref wl-P" href="../papers/P-2008_05_products.html" title="Products of Universal Cycles">2008_05</a>’s cutting-down lemma.</strong> The condition <span class="math inline">x^i(x^c+1)\equiv1</span> is the same Jacobi/Zech logarithm; it is credited to Babai/folklore, and <a class="ref wl-P" href="../papers/P-2004_01_de_bruijn.html" title="Generalized de Bruijn Cycles">2004_01</a> is not cited.</li>
+<li><strong>Graham’s 1978 survey (<a class="wl wl-P" href="../papers/P-1978_15_combinatorial_scheduling.html" title="Combinatorial scheduling theory">P-1978_15_combinatorial_scheduling</a>) → <a class="ref wl-P" href="../papers/P-2009_03_square_packing.html" title="Packing equal squares into a large square">2009_03</a>.</strong> The exponent <span class="math inline">\frac{3-\sqrt3}2</span>, announced in 1978 as Erdős–Graham–Montgomery, is credited in 2009 to “Montgomery, personal communication” alone.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2009_01_group_key.html" title="Approximately optimal trees for group key management with batch updates">2009_01</a> ↔︎ <a class="ref wl-P" href="../papers/P-2008_07_jumping.html" title="Jumping Sequences">2008_07</a>.</strong> Same authors (Graham, Zang), same months, and the same optimisation (progression slope = jump weight <span class="math inline">j/i</span>); neither cites the other. <a class="ref wl-P" href="../papers/P-2008_07_jumping.html" title="Jumping Sequences">2008_07</a> cites only the unpublished [1] for the key-tree application.</li>
+<li><strong><a class="wl wl-P" href="../papers/P-1982_04_tiling.html" title="Tiling Rectangles with Rectangles">P-1982_04_tiling</a> → <a class="ref wl-P" href="../papers/P-2008_08_floorplanning.html" title="3-D Floorplanning Using Labeled Tree and Dual Sequences">2008_08</a>.</strong> The 3-D xyz-loop is the analogue of the 2-D pinwheel. Batch 30 already recorded <a class="ref wl-P" href="../papers/P-1982_04_tiling.html" title="Tiling Rectangles with Rectangles">1982_04</a> as an uncited precedent of <a class="ref wl-P" href="../papers/P-2003_03_floorplan.html" title="Floorplan Representations: Complexity and Connections">2003_03</a>; it is still uncited.</li>
+<li>Thread “uncited reuse of 1966–79 scheduling/packing results” (as with McNaughton in batch 31): <strong>none found</strong>. <a class="ref wl-P" href="../papers/P-2009_02_minimum_perimeter.html" title="Minimum perimeter rectangles that enclose congruent non-overlapping circles">2009_02</a> <em>cites</em> Folkman–Graham 1969, <a class="ref wl-P" href="../papers/P-2009_03_square_packing.html" title="Packing equal squares into a large square">2009_03</a> cites 1975, and <a class="ref wl-P" href="../papers/P-2008_04_greedy.html" title="Analysis of Greedy Approximations with Nonsubmodular Potential Functions">2008_04</a> uses Moore’s <span class="math inline">\mathrm{mst}\le2\,\mathrm{smt}</span> (in the corpus via <a class="ref wl-P" href="../papers/P-1976_10_steiner_trees.html" title="A remark on Steiner minimal trees">1976_10</a>) without attribution, but that is folklore rather than Graham’s.</li>
+</ul>
+<h3 id="could-apply-to-other"><code>could-apply-to</code> (other)</h3>
+<ul>
+<li>T-cutting-down-a-de-bruijn-cycle… → Q-can-every-universal-cycle-be-cut-down… (settles the binary de Bruijn case positively).</li>
+<li>R-optimal-jumping-limit-sets… → Q-structure-of-optimal-n-progressions… (as above; also recorded on both notes).</li>
+</ul>
+<h3 id="same-object-same-object-analogous-to"><code>same-object</code> / <code>same-object?</code> / <code>analogous-to</code></h3>
+<ul>
+<li><code>same-object</code>: <a class="ref wl-P" href="../papers/P-2009_01_group_key.html" title="Approximately optimal trees for group key management with batch updates">P-2009_01_group_key</a> ↔︎ <a class="ref wl-P" href="../papers/P-2008_07_jumping.html" title="Jumping Sequences">P-2008_07_jumping</a> (progression cost = jump weight).</li>
+<li><code>same-object</code>: T-cutting-down… ↔︎ P-2004_01 (Jacobi logarithm).</li>
+<li><code>same-object</code>: Q-is-r-k-n… ↔︎ row 115 of <a class="ref wl-Q" href="../zk/Q-open-problems-quoted-in-the-1987-graham-rodl-survey.html" title="Open problems quoted in the 1987 graham rodl survey">Q-open-problems-quoted-in-the-1987-graham-rodl-survey</a>.</li>
+<li><code>same-object?</code>: <a class="ref wl-Q" href="../zk/Q-limit-sets-of-optimal-jumping-for-general-weights.html" title="Limit sets of optimal jumping for general weights">Q-limit-sets-of-optimal-jumping-for-general-weights</a> ↔︎ <a class="ref wl-Q" href="../zk/Q-structure-of-optimal-n-progressions-for-batch-rekeying.html" title="Structure of optimal n progressions for batch rekeying">Q-structure-of-optimal-n-progressions-for-batch-rekeying</a>.</li>
+<li><code>same-object?</code>: <a class="ref wl-P" href="../papers/P-2007_07_key_trees.html" title="Optimal Tree Structures for Group Key Management with Batch Updates">P-2007_07_key_trees</a> ↔︎ <a class="ref wl-P" href="../papers/P-2008_07_jumping.html" title="Jumping Sequences">P-2008_07_jumping</a>.</li>
+<li><code>same-object?</code>: P-2008_03 ↔︎ <a class="ref wl-O" href="../zk/O-the-permanent-n-a-b-of-the-complement-of-a-direct-sum-of-blocks.html" title="The permanent n a b of the complement of a direct sum of blocks">O-the-permanent-n-a-b-of-the-complement-of-a-direct-sum-of-blocks</a> (structured 0–1 permanents that factor).</li>
+<li><code>analogous-to</code>:
+<ul>
+<li>R-split-pair… ~ R-drops-and-descents… (scheduling counts landing on Euler-family numbers).</li>
+<li>Q-which-n-have-irregular-minimum-perimeter… ~ Q-erdos-oler-newman… (“bad <span class="math inline">n+1</span> after good <span class="math inline">n</span>”).</li>
+<li>Q-waste-of-packing…trapezoids (<span class="math inline">n^2-1</span> squares need side <span class="math inline">n</span>) ~ Q-erdos-oler-newman… (<span class="math inline">T(\binom{n+1}2-1)=T(\binom{n+1}2)</span>).</li>
+<li>Q-which-equations…ZF+LM ~ <a class="ref wl-Q" href="../zk/Q-chromatic-number-of-euclidean-n-space.html" title="Chromatic number of euclidean n space">Q-chromatic-number-of-euclidean-n-space</a>.</li>
+</ul></li>
+</ul>
+<h3 id="threads-checked">Threads checked</h3>
+<ul>
+<li><strong><a class="ref wl-P" href="../papers/P-2008_06_old_and_new.html" title="Old and New Problems and Results in Ramsey Theory">2008_06</a> against the ZK, <a class="ref wl-P" href="../papers/P-2003_05_favorites.html" title="Finding Favorites">2003_05</a>, <a class="ref wl-P" href="../papers/P-2004_04_openproblems.html" title="Open problems in Euclidean Ramsey Theory">2004_04</a> and <a class="ref wl-P" href="../papers/P-2007_04_favorite_problems.html" title="Some of My Favorite Problems in Ramsey Theory">2007_04</a>.</strong> Every shared problem keeps its <a class="ref wl-P" href="../papers/P-2007_04_favorite_problems.html" title="Some of My Favorite Problems in Ramsey Theory">2007_04</a> prize. New are:
+<ul>
+<li>three off-diagonal problems;</li>
+<li>Rado’s <span class="math inline">M(n)</span> challenge;</li>
+<li>the ZF+LM question;</li>
+<li>Hippler’s 208.</li>
+</ul>
+No status change is reported within the corpus. External status changes since then are recorded as [external — verify]: <span class="math inline">R(4,n)</span> in 2023, happy end (Suk) in 2017, <span class="math inline">\chi\ge5</span> (de Grey) in 2018, Pythagorean 2-colour in 2016, DHJ (Polymath). Problem number 7 is used twice. The Pythagorean citation to the 1980 monograph does not check out.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2008_03_primitive_juggling.html" title="Primitive Juggling Sequences">2008_03</a> vs. batch 30’s juggling-on-posets (<a class="ref" href="../method/findings.html#f-151">#151</a>), <a class="ref wl-P" href="../papers/P-1994_01_juggling.html" title="Juggling Drops and Descents">1994_01</a> and <a class="ref wl-P" href="../papers/P-2004_05_juggling.html" title="Juggling Patterns, Passing, and Posets">2004_05</a>.</strong> The state formalism is new to the corpus. <a class="ref wl-P" href="../papers/P-2008_03_primitive_juggling.html" title="Primitive Juggling Sequences">2008_03</a> cites <a class="ref wl-P" href="../papers/P-1994_01_juggling.html" title="Juggling Drops and Descents">1994_01</a>, <a class="ref wl-P" href="../papers/P-1994_02_poset.html" title="A Note on the Binomial Drop Polynomial of a Poset">1994_02</a>, <a class="ref wl-P" href="../papers/P-2004_05_juggling.html" title="Juggling Patterns, Passing, and Posets">2004_05</a> and <a class="ref wl-P" href="../papers/P-2007_03_ujc.html" title="Universal Juggling Cycles">2007_03</a>, and it does not mention the poset question it could serve (priority 3 above).</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2008_08_floorplanning.html" title="3-D Floorplanning Using Labeled Tree and Dual Sequences">2008_08</a> vs. <a class="ref wl-P" href="../papers/P-2003_03_floorplan.html" title="Floorplan Representations: Complexity and Connections">2003_03</a> / <a class="ref wl-P" href="../papers/P-1982_04_tiling.html" title="Tiling Rectangles with Rectangles">1982_04</a> / batch 16 tilings.</strong> Recorded above. The pinwheel analogy is the reader’s.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2009_02_minimum_perimeter.html" title="Minimum perimeter rectangles that enclose congruent non-overlapping circles">2009_02</a> / <a class="ref wl-P" href="../papers/P-2009_03_square_packing.html" title="Packing equal squares into a large square">2009_03</a> vs. the packing thread.</strong> <a class="ref wl-P" href="../papers/P-2009_02_minimum_perimeter.html" title="Minimum perimeter rectangles that enclose congruent non-overlapping circles">2009_02</a> is the perimeter twin of <a class="ref wl-P" href="../papers/P-2003_01_circles_in_rectangles.html" title="Dense Packings of Congruent Circles in Rectangles with a Variable Aspect Ratio">2003_01</a>, with the same restricted search, which the reader re-implemented exactly. <a class="ref wl-P" href="../papers/P-2009_03_square_packing.html" title="Packing equal squares into a large square">2009_03</a> fulfils the <a class="ref wl-P" href="../papers/P-1975_06_squares.html" title="On packing squares with equal squares">1975_06</a> watch item, and its $1000 conjecture reverses the √x guess of 1975/1978.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2008_04_greedy.html" title="Analysis of Greedy Approximations with Nonsubmodular Potential Functions">2008_04</a> / <a class="ref wl-P" href="../papers/P-2008_05_products.html" title="Products of Universal Cycles">2008_05</a> vs. the Egyptian-fraction and number-theory Q notes.</strong> No contact. <a class="ref wl-P" href="../papers/P-2008_05_products.html" title="Products of Universal Cycles">2008_05</a>’s lumping conjecture is the existing <a class="ref wl-Q" href="../zk/Q-permutation-universal-cycles-with-n-plus-one-symbols.html" title="Permutation universal cycles with n plus one symbols">Q-permutation-universal-cycles-with-n-plus-one-symbols</a> (1992), so it was appended rather than duplicated.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2009_01_group_key.html" title="Approximately optimal trees for group key management with batch updates">2009_01</a> vs. <a class="ref wl-P" href="../papers/P-2007_07_key_trees.html" title="Optimal Tree Structures for Group Key Management with Batch Updates">2007_07</a> (batch 32).</strong> Lemma 13 is <a class="ref wl-P" href="../papers/P-2007_07_key_trees.html" title="Optimal Tree Structures for Group Key Management with Batch Updates">2007_07</a>’s <span class="math inline">\lambda^*</span>. The reader’s exact DP shows LB attains it for every <span class="math inline">n\le250</span>, so LB is exactly slope-optimal, not just <span class="math inline">1+\varepsilon</span>.</li>
+</ul>
+<h2 id="problems-hit">Problems hit</h2>
+<ul>
+<li><strong>Two-column OCR.</strong> In <a class="ref wl-P" href="../papers/P-2008_04_greedy.html" title="Analysis of Greedy Approximations with Nonsubmodular Potential Functions">2008_04</a> the columns are interleaved line by line, and in <a class="ref wl-P" href="../papers/P-2008_08_floorplanning.html" title="3-D Floorplanning Using Labeled Tree and Dual Sequences">2008_08</a> partly so; statements were reassembled by hand. The <a class="ref wl-P" href="../papers/P-2008_05_products.html" title="Products of Universal Cycles">2008_05</a> nonlinear recurrence and the <a class="ref wl-P" href="../papers/P-2009_03_square_packing.html" title="Packing equal squares into a large square">2009_03</a> <span class="math inline">\delta_n</span> exponent were checked on the page images.</li>
+<li><strong>Hub writing.</strong> An unquoted shell heredoc expanded <code>$…</code> in my first batch-33 hub sections. They were rewritten immediately by a Python script that touched only the trailing “## Batch 33 additions” section of each hub, after asserting that nothing followed it.</li>
+<li><strong>Time.</strong> The restricted search over <span class="math inline">R_n</span> to <span class="math inline">n=5000</span> takes about 45 s. The default check runs it to 1200, with the hybrid/dimorphism scan to 1200; the reader ran it once to 5000 (no hybrid or dimorphic <span class="math inline">n</span> in 1200–5000).</li>
+</ul>
+<h2 id="errata-found-by-reading-may-be-known">Errata found by reading (may be known)</h2>
+<ul>
+<li><strong><a class="ref wl-P" href="../papers/P-2008_03_primitive_juggling.html" title="Primitive Juggling Sequences">2008_03</a></strong>
+<ul>
+<li>p.193: the series printed for <span class="math inline">g_{0,1,1,1}</span>, and its rational function, are not the primitive series of that state. The correct series is <span class="math inline">6x^4+24x^5+96x^6+384x^7+1500x^8+\dots</span>.</li>
+<li>The paper’s own data contradicts its first concluding question.</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2008_04_greedy.html" title="Analysis of Greedy Approximations with Nonsubmodular Potential Functions">2008_04</a></strong>
+<ul>
+<li>Lemma 4.1 proof: <span class="math inline">f_1/f_2</span> and <span class="math inline">G[A\cup B]</span> vs <span class="math inline">G[A]</span>.</li>
+<li>“decomposition of <span class="math inline">S</span>” should be <span class="math inline">C</span>; “<span class="math inline">X\subseteq E\setminus B</span>” should be <span class="math inline">V\setminus B</span>.</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2008_05_products.html" title="Products of Universal Cycles">2008_05</a></strong>
+<ul>
+<li>p.14: the bars in the nonlinear recurrence are misplaced. They should be on <span class="math inline">x_{n+1},x_{n+4}</span>, not <span class="math inline">x_n,x_{n+3}</span>; the printed version does not generate the 52-cycle.</li>
+<li>“as long as <span class="math inline">c\ne2^k</span>” should read “<span class="math inline">c</span> not a multiple of <span class="math inline">2^k-1</span>”.</li>
+<li>Theorem 3: <span class="math inline">y_s</span> should be <span class="math inline">y_S</span>.</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2008_06_old_and_new.html" title="Old and New Problems and Results in Ramsey Theory">2008_06</a>:</strong> “Problem 7” is used twice; “Gregorchik” should be Grzegorczyk.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2008_07_jumping.html" title="Jumping Sequences">2008_07</a>:</strong> Thm 6’s <span class="math inline">d(n)=\lfloor e\,d(n)+0.5\rfloor</span> should use <span class="math inline">d(n-1)</span>; “Theorem 9 with <span class="math inline">\alpha=-1</span>” should be <span class="math inline">\alpha=1</span>.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2008_08_floorplanning.html" title="3-D Floorplanning Using Labeled Tree and Dual Sequences">2008_08</a>:</strong> Table 1’s “Average” row disagrees with the mean of the printed rows for three of the five columns (32.7/19.4/21.3 vs 33.7/20.7/22.6). They are probably averages over [13]’s larger case set.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2009_01_group_key.html" title="Approximately optimal trees for group key management with batch updates">2009_01</a></strong>
+<ul>
+<li>Lemma 3: the true constant is <span class="math inline">e\ln3/3=0.99545</span>, not “0.995025”. The same slip is in 2007_05, and the conclusion <span class="math inline">\ge0.995</span> survives.</li>
+<li>§7: “<span class="math inline">p\in(0,0.693)</span>” should be <span class="math inline">(0,0.307)</span>, i.e. <span class="math inline">p</span> and <span class="math inline">q</span> are swapped.</li>
+<li>Definition 1: <span class="math inline">a_1</span> should be <span class="math inline">a_0</span>.</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2009_02_minimum_perimeter.html" title="Minimum perimeter rectangles that enclose congruent non-overlapping circles">2009_02</a></strong>
+<ul>
+<li>Definition of <span class="math inline">R_n</span>: “<span class="math inline">h=k+1</span>” should be <span class="math inline">h^-=k+1</span>.</li>
+<li>“22.928293” should be 22.928203, and “22.650743” should be 22.650623.</li>
+<li>§7: <span class="math inline">\varepsilon&lt;41.623</span> should be 41.628.</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2009_03_square_packing.html" title="Packing equal squares into a large square">2009_03</a></strong>
+<ul>
+<li><span class="math inline">\delta_n\ll n^{(-5+\sqrt2)/7}</span> does not follow from Thm 1. It should be <span class="math inline">n^{(\sqrt2-4)/7}\log n</span>.</li>
+<li><span class="math inline">T(\binom{n+1}2)=n-1+2\sqrt3</span> matches neither unit diameter (<span class="math inline">n-1+\sqrt3</span>) nor unit radius (<span class="math inline">2(n-1)+2\sqrt3</span>).</li>
+</ul></li>
+</ul>
+<h2 id="most-interesting-thing-in-this-batch">Most interesting thing in this batch</h2>
+<p>Two papers written by the same people in the same months solve the same problem without saying so. In <a class="ref wl-P" href="../papers/P-2008_07_jumping.html" title="Jumping Sequences">2008_07</a> (Butler–Graham–Zang), a “jump sequence” pays <span class="math inline">w(i,j)</span> to go from <span class="math inline">j</span> down to <span class="math inline">i</span>; for <span class="math inline">(i+j)/i^2</span> the optimal patterns sieve to the Pell numbers, and for <span class="math inline">j/i</span> they track <span class="math inline">e</span>. In <a class="ref wl-P" href="../papers/P-2009_01_group_key.html" title="Approximately optimal trees for group key management with batch updates">2009_01</a> (Li–Feng–Zang–Graham–Yao), the cost of a key tree is bounded by <span class="math inline">n</span> times the cheapest “<span class="math inline">n</span>-progression”, <span class="math inline">\sum(1-q^{a_i})/a_{i-1}</span>. As <span class="math inline">p\to0</span> that is precisely the jump weight <span class="math inline">j/i</span>, and the paper’s Lemma 3 is the AM–GM step of <a class="ref wl-P" href="../papers/P-2008_07_jumping.html" title="Jumping Sequences">2008_07</a>’s Theorem 6. The open problem <a class="ref wl-P" href="../papers/P-2009_01_group_key.html" title="Approximately optimal trees for group key management with batch updates">2009_01</a> closes with, the structure of optimal <span class="math inline">n</span>-progressions, is the non-homogeneous jumping problem that the authors’ <em>Optimal jumping patterns</em> (catalog <a class="ref wl-P" href="../papers/P-2009_04_opt_jump.html" title="Optimal jumping patterns">2009_04</a>, still unread) attacks. Beyond that, three questions from the batch fell to small computations: the “intuitively clear” maximality of the juggling ground state is false on the paper’s own data; the universal-cycle Research Problem fails for 132134 at length 5; and the product of 132134 with itself, “we do not know how to form”, exists on the original alphabet.</p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

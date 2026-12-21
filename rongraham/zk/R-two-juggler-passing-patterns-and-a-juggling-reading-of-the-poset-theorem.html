@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two juggler passing patterns and a juggling reading of the poset theorem · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-two-juggler-passing-patterns-and-a-juggling-reading-of-the-poset-theorem</span></p><h1>Two juggler passing patterns and a juggling reading of the poset theorem</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2004_05_juggling.html">P-2004_05_juggling</a></dd></dl><p><strong>Statement (as printed).</strong> (Buhler–Graham 2004, p.113 [pdf 15].) Two jugglers throw at the same times and may pass to each other. Periodic patterns are rightward-moving permutations of a “double chain” with <span class="math inline">2n</span> positions per period. “There are <span class="math inline">b^n(b-1)^n</span> patterns with <span class="math inline">b</span> objects of length <span class="math inline">n</span>.” This observation led the authors to the binomial drop polynomial theorem (<a class="wl wl-R" href="../zk/R-binomial-drop-polynomial-of-a-poset-is-the-chromatic-polynomial-of-its-incomparability-graph.html" title="Binomial drop polynomial of a poset is the chromatic polynomial of its incomparability graph">R-binomial-drop-polynomial-of-a-poset-is-the-chromatic-polynomial-of-its-incomparability-graph</a>), since the double chain’s incomparability graph is <span class="math inline">n</span> disjoint edges, with <span class="math inline">\chi=(b(b-1))^n</span>.</p>
+<p><strong>Corrected count.</strong> [reader-computation <code>check_04_05</code> (g)] By direct enumeration for periods <span class="math inline">n=1,2,3</span>:</p>
+<ul>
+<li>with <strong>no empty hands</strong> (every position throws a ball, so all heights are positive), the patterns with <strong>at most <span class="math inline">b</span></strong> balls number exactly <span class="math inline">b^n(b-1)^n</span>;</li>
+<li>with empty hands allowed (the chapter’s own convention, p.101), those with fewer than <span class="math inline">b</span> balls number <span class="math inline">(b^2-b+1)^n</span>, and those with exactly <span class="math inline">b</span> balls are not a product.</li>
+</ul>
+<p><strong>General poset reading (reader’s).</strong> [reader-computation <code>check_04_05</code> (h); proof is the reader’s]</p>
+<ul>
+<li>Let <span class="math inline">P</span> be any finite poset. Order <span class="math inline">P\times\mathbb Z</span> by <span class="math inline">(x,i)&lt;(y,j)</span> iff <span class="math inline">i&lt;j</span>, or <span class="math inline">i=j</span> and <span class="math inline">x&lt;_Py</span>. A <em><span class="math inline">P</span>-juggling pattern</em> is a bijection <span class="math inline">f(x,i)=(\sigma(x),\,i+\ell(x))</span> with <span class="math inline">\sigma\in\mathrm{Sym}(P)</span>, <span class="math inline">\ell(x)\ge0</span>, and <span class="math inline">f(z)&gt;z</span> for all <span class="math inline">z</span> (every throw lands strictly later). Its number of balls is <span class="math inline">\sum_x\ell(x)</span>.</li>
+<li>For a chain this is the classical site swap with no zero throws and balls = average height. For the double chain it is two-juggler passing.</li>
+<li><strong>Claim:</strong> the number of <span class="math inline">P</span>-juggling patterns with at most <span class="math inline">b</span> balls is <span class="math inline">\chi_{G_P}(b)</span>.</li>
+<li><strong>Proof.</strong>
+<ul>
+<li>Fix <span class="math inline">\sigma</span>, and let <span class="math inline">r(\sigma)=\#\{x:x&lt;_P\sigma(x)\}</span>. A lap vector must have <span class="math inline">\ell(x)\ge1</span> exactly at the other <span class="math inline">n-r</span> points.</li>
+<li>So the lap vectors with <span class="math inline">\sum\ell\le b</span> number <span class="math inline">\binom{b-(n-r)+n}{n}=\binom{b+r}n</span>.</li>
+<li><span class="math inline">r(\sigma)</span> equals the number of drops of <span class="math inline">\sigma^{-1}</span>, so <span class="math inline">r</span> and drops are equidistributed.</li>
+<li>Hence the total is <span class="math inline">\sum_k\delta_P(k)\binom{b+k}n</span>, which is <span class="math inline">\chi_{G_P}(b)</span> by Theorem 12.</li>
+</ul></li>
+<li>Verified by brute force on 12 random posets, <span class="math inline">n\le5</span>, <span class="math inline">b\le3</span>.</li>
+</ul>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2004_05_juggling.html" title="Juggling Patterns, Passing, and Posets">P-2004_05_juggling</a> p.113 — stated (count misdescribed)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>answers</code> (proposed, reader’s) → <a class="wl wl-Q" href="../zk/Q-juggling-interpretation-of-the-binomial-drop-polynomial-of-an-arbitrary-poset.html" title="Juggling interpretation of the binomial drop polynomial of an arbitrary poset">Q-juggling-interpretation-of-the-binomial-drop-polynomial-of-an-arbitrary-poset</a> — the construction above is a juggling interpretation of <span class="math inline">\sum_k\delta_P(k)\binom{b+k}n</span> for every poset. It is the direct generalization of the chain and double-chain cases the authors had.</li>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-binomial-drop-polynomial-of-a-poset-is-the-chromatic-polynomial-of-its-incomparability-graph.html" title="Binomial drop polynomial of a poset is the chromatic polynomial of its incomparability graph">R-binomial-drop-polynomial-of-a-poset-is-the-chromatic-polynomial-of-its-incomparability-graph</a>, <a class="wl wl-O" href="../zk/O-site-swap-juggling-pattern.html" title="Site swap juggling pattern">O-site-swap-juggling-pattern</a></li>
+<li><code>generalizes</code> → <a class="wl wl-R" href="../zk/R-number-of-period-n-juggling-patterns-with-fewer-than-b-balls-is-b-to-the-n.html" title="Number of period n juggling patterns with fewer than b balls is b to the n">R-number-of-period-n-juggling-patterns-with-fewer-than-b-balls-is-b-to-the-n</a> — the chain case, after the shift <span class="math inline">f(t)\mapsto f(t)-1</span> that converts “no zero throws, at most <span class="math inline">b</span> balls” into “zero throws allowed, fewer than <span class="math inline">b</span> balls”.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2004_05_juggling.html">Juggling Patterns, Passing, and Posets</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-enumeration-and-binomial-identities.html">Enumeration and binomial identities</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-juggling-interpretation-of-the-binomial-drop-polynomial-of-an-arbitrary-poset.html">Q-juggling-interpretation-of-the-binomial-drop-polynomial-of-an-arbitrary-poset</a></li><li><a class="wl wl-Q" href="../zk/Q-multiplex-juggling-with-bounded-throw-height-or-distinguishable-balls.html">Q-multiplex-juggling-with-bounded-throw-height-or-distinguishable-balls</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-30.html">Batch 30</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

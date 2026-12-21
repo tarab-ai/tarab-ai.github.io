@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Critical density of a system of linear forms · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-O">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="objects.html">Objects</a> · <span class="mono">O-critical-density-of-a-system-of-linear-forms</span></p><h1>Critical density of a system of linear forms</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1977_05_extremal_density.html">P-1977_05_extremal_density</a></dd></dl><p><strong>Definitions.</strong> (<a class="ref wl-P" href="../papers/P-1977_05_extremal_density.html" title="On extremal density theorems for linear forms">1977_05</a> p.104 [pdf 2].) <span class="math inline">\mathcal L=\{L_i(x_1,\dots,x_m)=\sum_{j=1}^ma_{ij}x_j:1\le i\le n\}</span>, integer coefficients. <span class="math inline">R\subseteq[1,N]</span> is <em><span class="math inline">\mathcal L</span>-free</em> if for every choice of positive integers <span class="math inline">t_1,\dots,t_m</span> at least one value <span class="math inline">L_i(t_1,\dots,t_m)</span> is not in <span class="math inline">R</span>; otherwise <span class="math inline">\mathcal L</span> <em>hits</em> <span class="math inline">R</span>. <span class="math display">S_{\mathcal L}(N)=\max\{|R|:R\subseteq[1,N]\ \mathcal L\text{-free}\},\qquad\delta(\mathcal L)=\liminf_{N}S_{\mathcal L}(N)/N\quad\text{(the critical density)}.</span></p>
+<p><strong>Known values (in the corpus).</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>system</th>
+<th><span class="math inline">\delta</span></th>
+<th>source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">\{x,y,x+y\}</span></td>
+<td><span class="math inline">\frac12</span> (<span class="math inline">S(2N)=N</span>)</td>
+<td><a class="ref wl-P" href="../papers/P-1977_05_extremal_density.html" title="On extremal density theorems for linear forms">1977_05</a> introduction</td>
+</tr>
+<tr>
+<td><span class="math inline">\{x_1+kx_2:0\le k&lt;n\}</span> (<span class="math inline">n</span>-term AP)</td>
+<td><span class="math inline">0</span></td>
+<td>Szemerédi</td>
+</tr>
+<tr>
+<td>the same with <span class="math inline">x_2</span> adjoined</td>
+<td><span class="math inline">1-\frac1n</span>; <span class="math inline">S(N)=N-[N/n]</span></td>
+<td><a class="ref wl-P" href="../papers/P-1977_05_extremal_density.html" title="On extremal density theorems for linear forms">1977_05</a> Theorem 1</td>
+</tr>
+<tr>
+<td><span class="math inline">\{x,px,\dots,p^{m-1}x\}</span>, <span class="math inline">p</span> prime</td>
+<td><span class="math inline">\frac{p^m-p}{p^m-1}</span></td>
+<td><a class="ref wl-P" href="../papers/P-1977_05_extremal_density.html" title="On extremal density theorems for linear forms">1977_05</a> §6</td>
+</tr>
+<tr>
+<td><span class="math inline">\{x,nx\}</span></td>
+<td><span class="math inline">\frac n{n+1}</span></td>
+<td><a class="ref wl-P" href="../papers/P-1977_05_extremal_density.html" title="On extremal density theorems for linear forms">1977_05</a> §6</td>
+</tr>
+<tr>
+<td><span class="math inline">\{2x,3x\}</span></td>
+<td><span class="math inline">\frac34</span></td>
+<td><a class="ref wl-P" href="../papers/P-1977_05_extremal_density.html" title="On extremal density theorems for linear forms">1977_05</a> §6</td>
+</tr>
+<tr>
+<td><span class="math inline">\{x,2x,8x\}</span></td>
+<td><span class="math inline">\frac{57}{62}</span></td>
+<td><a class="ref wl-P" href="../papers/P-1977_05_extremal_density.html" title="On extremal density theorems for linear forms">1977_05</a> §6</td>
+</tr>
+<tr>
+<td><span class="math inline">\{x,2x,3x\}</span></td>
+<td><span class="math inline">\frac13\sum_{k\in K}d_k^{-1}=0.800966\ldots</span></td>
+<td><a class="ref wl-P" href="../papers/P-1977_05_extremal_density.html" title="On extremal density theorems for linear forms">1977_05</a> §4; value [reader-computation]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Context.</strong> The density analogue of partition regularity: Rado’s theorem says which systems are hit by some class of every finite colouring; <span class="math inline">\delta(\mathcal L)</span> says how dense a set must be to be hit. <span class="math inline">\delta=0</span> exactly when every set of positive density is hit (e.g. translation-invariant systems, by Szemerédi-type theorems); systems that are not translation invariant typically have <span class="math inline">\delta&gt;0</span> because a congruence class or an interval avoids them. [reader’s inference]</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1977_05_extremal_density.html" title="On extremal density theorems for linear forms">P-1977_05_extremal_density</a> — introduced</li>
+<li><a class="wl wl-P" href="../papers/P-2002_04_linear_forms.html" title="On Sparse Sets Hitting Linear Forms">P-2002_04_linear_forms</a> — (batch 29) the general setting <span class="math inline">s_A(n)</span> for matrices <span class="math inline">A</span>, with <span class="math inline">\sigma=1-\delta</span> and a continuous analogue <span class="math inline">\rho(A)</span> on <span class="math inline">(0,1]</span>; exact values for tiling configurations (<a class="wl wl-R" href="../zk/R-critical-density-is-exact-when-the-exponent-configuration-tiles-the-orthant.html" title="Critical density is exact when the exponent configuration tiles the orthant">R-critical-density-is-exact-when-the-exponent-configuration-tiles-the-orthant</a>); <span class="math inline">\rho(1,2,3)=1/5&gt;\sigma(1,2,3)</span> (<a class="wl wl-R" href="../zk/R-continuous-density-one-fifth-but-integer-density-below-one-fifth-for-x-2x-3x.html" title="Continuous density one fifth but integer density below one fifth for x 2x 3x">R-continuous-density-one-fifth-but-integer-density-below-one-fifth-for-x-2x-3x</a>).</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-rado-theorem-on-ramsey-systems-of-linear-equations.html" title="Rado theorem on ramsey systems of linear equations">R-rado-theorem-on-ramsey-systems-of-linear-equations</a></li>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-szemeredi-theorem-on-arithmetic-progressions.html" title="Szemeredi theorem on arithmetic progressions">R-szemeredi-theorem-on-arithmetic-progressions</a> (the case <span class="math inline">\delta=0</span>)</li>
+<li><code>uses</code> ← <a class="wl wl-R" href="../zk/R-progression-together-with-its-common-difference-has-critical-density-one-minus-one-over-n.html" title="Progression together with its common difference has critical density one minus one over n">R-progression-together-with-its-common-difference-has-critical-density-one-minus-one-over-n</a>, <a class="wl wl-R" href="../zk/R-critical-density-of-one-variable-systems-via-initial-segments-of-smooth-numbers.html" title="Critical density of one variable systems via initial segments of smooth numbers">R-critical-density-of-one-variable-systems-via-initial-segments-of-smooth-numbers</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1977_05_extremal_density.html">On extremal density theorems for linear forms</a></li><li><a class="wl wl-P" href="../papers/P-2002_04_linear_forms.html">On Sparse Sets Hitting Linear Forms</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-ramsey-theory.html">Ramsey theory</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">4</span></h3><ul><li><a class="wl wl-R" href="../zk/R-continuous-density-one-fifth-but-integer-density-below-one-fifth-for-x-2x-3x.html">R-continuous-density-one-fifth-but-integer-density-below-one-fifth-for-x-2x-3x</a></li><li><a class="wl wl-R" href="../zk/R-critical-density-of-one-variable-systems-via-initial-segments-of-smooth-numbers.html">R-critical-density-of-one-variable-systems-via-initial-segments-of-smooth-numbers</a></li><li><a class="wl wl-R" href="../zk/R-progression-together-with-its-common-difference-has-critical-density-one-minus-one-over-n.html">R-progression-together-with-its-common-difference-has-critical-density-one-minus-one-over-n</a></li><li><a class="wl wl-R" href="../zk/R-rado-theorem-on-ramsey-systems-of-linear-equations.html">R-rado-theorem-on-ramsey-systems-of-linear-equations</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">3</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-continuous-hitting-density-of-x-plus-y-equals-alpha-z.html">Q-continuous-hitting-density-of-x-plus-y-equals-alpha-z</a></li><li><a class="wl wl-Q" href="../zk/Q-is-sigma-rational-iff-the-exponent-configuration-tiles-the-orthant.html">Q-is-sigma-rational-iff-the-exponent-configuration-tiles-the-orthant</a></li><li><a class="wl wl-Q" href="../zk/Q-is-the-critical-density-of-x-2x-3x-irrational.html">Q-is-the-critical-density-of-x-2x-3x-irrational</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-spencer.html">Joel H. Spencer</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-29.html">Batch 29</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polynomial algorithm and largest denominator of the search value · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-polynomial-algorithm-and-largest-denominator-of-the-search-value</span></p><h1>Polynomial algorithm and largest denominator of the search value</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1987_06_dynamic_search.html">P-1987_06_dynamic_search</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1987_06_dynamic_search.html" title="Dynamic Search in Graphs">1987_06</a> p.379 [pdf 29], concluding remarks (i), (ii); also p.357 [pdf 7].)</p>
+<ol type="1">
+<li>“Is there a polynomial-time algorithm for computing <span class="math inline">\lambda(G)</span>? The algorithm of Saks runs in time <span class="math inline">O(n^n)</span>.”</li>
+<li><span class="math inline">\lambda(G)</span> is always rational. “What is <span class="math inline">q(n)=\max\{q:\lambda(G)=p/q,\ G\text{ has }n\text{ vertices}\}</span>? It seems likely that <span class="math inline">q(n)</span> can grow exponentially with <span class="math inline">n</span>.” <span class="math inline">\lambda(C_5+\text{chord})=7/6</span> shows <span class="math inline">q(5)&gt;5</span>, and “this can be easily generalized to show that <span class="math inline">q(n)&gt;n</span>”.</li>
+</ol>
+<p><strong>Reader’s notes</strong> [reader-computation <code>check_87_06</code>]. Exact values over all connected graphs: <span class="math inline">q(2),\dots,q(7)=2,3,4,6,9,21</span> (extremal: <span class="math inline">K_2,K_3,K_4</span>, the pentagon with a chord <span class="math inline">7/6</span>, a 6-vertex graph with <span class="math inline">11/9</span>, a 7-vertex graph with <span class="math inline">26/21</span>). The ratios <span class="math inline">q(n)/q(n-1)=1.5,1.33,1.5,1.5,2.33</span> do not contradict exponential growth. <span class="math inline">\lambda(G)</span> is the maximum cycle mean of the digraph of normalised work functions (<a class="wl wl-O" href="../zk/O-dynamic-search-on-a-graph-search-value-and-windex.html" title="Dynamic search on a graph search value and windex">O-dynamic-search-on-a-graph-search-value-and-windex</a>); the denominator is a cycle length there, so <span class="math inline">q(n)</span> is at most the number of 1-Lipschitz functions on <span class="math inline">G</span> with minimum 0, which is at most <span class="math inline">(\mathrm{diam}+1)^{n}</span> — exponential, not <span class="math inline">n^n</span> [reader’s inference]. A polynomial algorithm would need a polynomial bound on the <em>relevant</em> work functions.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1987_06_dynamic_search.html" title="Dynamic Search in Graphs">P-1987_06_dynamic_search</a> pp.357, 379 [pdf 7, 29] — posed</li>
+<li><a class="wl wl-P" href="../papers/P-1989_03_dynamic_location.html" title="A Dynamic Location Problem for Graphs">P-1989_03_dynamic_location</a> p.129 [pdf 19] — restated: “it is unknown whether <span class="math inline">\lambda(G)</span> is polynomially computable”. Status unchanged. (batch 21)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-dynamic-search-on-a-graph-search-value-and-windex.html" title="Dynamic search on a graph search value and windex">O-dynamic-search-on-a-graph-search-value-and-windex</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-growth-rate-of-the-largest-denominator-of-tau-star-for-three-graphs-with-n-edges.html" title="Growth rate of the largest denominator of tau star for three graphs with n edges">Q-growth-rate-of-the-largest-denominator-of-tau-star-for-three-graphs-with-n-edges</a> — the same question (how fast can the denominator of an LP-type graph invariant grow?) asked by Chung and Graham a year later for <span class="math inline">\tau^*</span>, there with an exponential answer.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1987_06_dynamic_search.html" title="Dynamic Search in Graphs">P-1987_06_dynamic_search</a></li>
+<li><code>analogous-to</code> ← <a class="wl wl-Q" href="../zk/Q-windex-phenomenon-for-k-servers-and-computing-the-look-ahead-ratios.html" title="Windex phenomenon for k servers and computing the look ahead ratios">Q-windex-phenomenon-for-k-servers-and-computing-the-look-ahead-ratios</a> — the same computability question for <span class="math inline">\rho(u,w)</span>; the reader shows it is a finite cycle-ratio computation for fixed <span class="math inline">(u,w)</span>. (batch 28)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">3</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1987_06_dynamic_search.html">Dynamic Search in Graphs</a></li><li><a class="wl wl-P" href="../papers/P-1988_01_fractional_covering.html">On the Fractional Covering Number of Hypergraphs</a></li><li><a class="wl wl-P" href="../papers/P-1989_03_dynamic_location.html">A Dynamic Location Problem for Graphs</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-combinatorial-algorithms.html">Combinatorial algorithms and generation</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-growth-rate-of-the-largest-denominator-of-tau-star-for-three-graphs-with-n-edges.html">Q-growth-rate-of-the-largest-denominator-of-tau-star-for-three-graphs-with-n-edges</a></li><li><a class="wl wl-Q" href="../zk/Q-windex-phenomenon-for-k-servers-and-computing-the-look-ahead-ratios.html">Q-windex-phenomenon-for-k-servers-and-computing-the-look-ahead-ratios</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-20.html">Batch 20</a> · <a href="../method/batch-21.html">Batch 21</a> · <a href="../method/batch-28.html">Batch 28</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

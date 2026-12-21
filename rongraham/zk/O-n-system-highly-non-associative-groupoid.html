@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>N system highly non associative groupoid · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-O">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="objects.html">Objects</a> · <span class="mono">O-n-system-highly-non-associative-groupoid</span></p><h1>N system highly non associative groupoid</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1972_11_groupoids.html">P-1972_11_groupoids</a></dd></dl><p><strong>Definition.</strong> (Folkman–Graham 1972, p.1 [pdf 1].) A groupoid <span class="math inline">(S,F)</span>, <span class="math inline">F:S\times S\to S</span>, is an <strong><span class="math inline">[n]</span>-system</strong> if for all <span class="math inline">x_1,\dots,x_n\in S</span> and any two distinct well-formed products <span class="math inline">E,E&#39;</span> of <span class="math inline">x_1,\dots,x_n</span> (in this order) <span class="math inline">E(x_1,\dots,x_n)\ne E&#39;(x_1,\dots,x_n)</span>. There are <span class="math inline">C=\frac1{2n-1}\binom{2n-1}n</span> products, so <span class="math inline">|S|\ge C</span>; the system is <strong>exact</strong> if <span class="math inline">|S|=C</span>. <span class="math inline">S(n)</span> is the least size of an <span class="math inline">[n]</span>-system.</p>
+<p><strong>Examples</strong> (p.2 [pdf 2]).</p>
+<ol type="1">
+<li><span class="math inline">n=3</span>: <span class="math inline">S=\{a,b\}</span>, <span class="math inline">F(a,\cdot)=b</span>, <span class="math inline">F(b,\cdot)=a</span>.</li>
+<li><span class="math inline">n=4</span>: six elements, rows <span class="math inline">a,b,c</span> equal to <span class="math inline">e\,f\,d\,e\,f\,d</span> and rows <span class="math inline">d,e,f</span> equal to <span class="math inline">b\,c\,a\,b\,c\,a</span>.</li>
+<li>all <span class="math inline">n</span>: <span class="math inline">S=\{1,2,3,\dots\}</span>, <span class="math inline">F(x,y)=x\cdot2^{2+[\log_2y]}+2y</span>. Also every free groupoid on infinitely many generators.</li>
+</ol>
+<p><strong>Elementary properties.</strong> An <span class="math inline">[n]</span>-system is an <span class="math inline">[m]</span>-system for <span class="math inline">m\le n</span> (p.2). [reader’s sketch] The class is closed under subgroupoids, under direct product with an arbitrary groupoid, and under homomorphic <em>pre</em>images: if <span class="math inline">\pi:S\to\bar S</span> is a homomorphism and <span class="math inline">\bar S</span> is an <span class="math inline">[n]</span>-system then so is <span class="math inline">S</span>, since <span class="math inline">\pi(E(x))=E(\pi x)</span>. A direct product <span class="math inline">S_1\times S_2</span> is an <span class="math inline">[n]</span>-system as soon as every pair of bracketings is separated (for all arguments) in one of the factors — which is how Example 2 <span class="math inline">=(\mathbb Z_2,x+1)\times(\mathbb Z_3,y+1)</span> works.</p>
+<p><strong>Context.</strong> “Highly non-associative”: the opposite extreme from semigroups. The authors expect structure theorems (“In view of the strength of condition <span class="math inline">(C_n&#39;)</span> … it seems quite possible that such theorems exist”, p.10 [pdf 10]). [external — verify] Later literature uses names such as “<span class="math inline">n</span>-dissociative”/“antiassociative” groupoids.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1972_11_groupoids.html" title="On Highly Non-Associative Groupoids">P-1972_11_groupoids</a> §1 — introduced</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>instance-of</code> ← <a class="wl wl-R" href="../zk/R-smallest-n-system-values-and-bounds.html" title="Smallest n system values and bounds">R-smallest-n-system-values-and-bounds</a> · <a class="wl wl-R" href="../zk/R-no-exact-n-system-for-n-at-least-four.html" title="No exact n system for n at least four">R-no-exact-n-system-for-n-at-least-four</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-O" href="../zk/O-n-valued-sheffer-function.html" title="N valued sheffer function">O-n-valued-sheffer-function</a> — another class of two-place operations on a finite set singled out by a property of all composition trees.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1972_11_groupoids.html">On Highly Non-Associative Groupoids</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-logic-and-finite-algebras.html">Many-valued logic and finite algebras</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-smallest-n-system-values-and-bounds.html">R-smallest-n-system-values-and-bounds</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-folkman.html">Jon Folkman</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

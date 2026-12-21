@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is the rectilinear steiner maximum in the unit square at most root n plus one · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-is-the-rectilinear-steiner-maximum-in-the-unit-square-at-most-root-n-plus-one</span></p><h1>Is the rectilinear steiner maximum in the unit square at most root n plus one</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1981_08_bounded_steiner_trees.html">P-1981_08_bounded_steiner_trees</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1981_08_bounded_steiner_trees.html" title="On Steiner Trees for Bounded Point Sets">1981_08</a> conjecture (7), p.354 [pdf 2]; p.360 [pdf 8].) <strong>Conjecture:</strong> <span class="math inline">s^*(n)\le n^{1/2}+1</span> for all <span class="math inline">n\ge2</span>. Further: “It also appears that <span class="math inline">s^*(r^2)=s^*(r^2+1)=r+1</span> … it can be shown that <span class="math inline">s^*(r^2+2)&gt;r+1</span>. Whether these are the only cases of equality is not known.”</p>
+<p><strong>Context.</strong> Proved: <span class="math inline">s^*(n)\le n^{1/2}+1+o(1)</span> and equality at <span class="math inline">n=r^2</span>. The known small values (Table I, corrected) are consistent: <span class="math inline">s^*(4)=s^*(5)=3</span>, <span class="math inline">s^*(9)=s^*(10)=4</span>. Note that “<span class="math inline">s^*(r^2+2)&gt;r+1</span>” together with the conjecture would give <span class="math inline">r+1&lt;s^*(r^2+2)\le\sqrt{r^2+2}+1</span>, a window of width <span class="math inline">\approx1/r</span>; <span class="math inline">s^*(6)=\frac{10}3</span> sits in <span class="math inline">(3,\,3.449]</span>. [external — verify] the reader does not know the later status.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1981_08_bounded_steiner_trees.html" title="On Steiner Trees for Bounded Point Sets">P-1981_08_bounded_steiner_trees</a> pp.354, 360 [pdf 2, 8]</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-rectilinear-steiner-trees-in-the-unit-square-are-at-most-root-n-plus-one-plus-little-o.html" title="Rectilinear steiner trees in the unit square are at most root n plus one plus little o">R-rectilinear-steiner-trees-in-the-unit-square-are-at-most-root-n-plus-one-plus-little-o</a></li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1981_08_bounded_steiner_trees.html" title="On Steiner Trees for Bounded Point Sets">P-1981_08_bounded_steiner_trees</a></li>
+<li><code>could-apply-to</code> ← <a class="wl wl-T" href="../zk/T-two-interleaved-comb-trees-with-local-steiner-savings.html" title="Two interleaved comb trees with local steiner savings">T-two-interleaved-comb-trees-with-local-steiner-savings</a> — hypothesis: for the rectilinear metric the comb bound (19) already gives <span class="math inline">r+1+\frac m{2r}</span>, and <span class="math inline">\sqrt{r^2+m}+1=r+1+\frac m{2r}-\frac{m^2}{8r^3}+\dots</span>, so the conjecture asks for a saving of only <span class="math inline">m^2/8r^3</span> beyond the comb — a second-order local saving of exactly the kind step (2) of the technique produces in the Euclidean case. Test: <span class="math inline">n=6,7,8</span> against Table I (<span class="math inline">\frac{10}3\le3.449</span>, <span class="math inline">\frac72\le3.646</span>, <span class="math inline">\frac{11}3\le3.828</span> — all hold).</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1981_08_bounded_steiner_trees.html">On Steiner Trees for Bounded Point Sets</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-discrete-geometry.html">Discrete and extremal geometry</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-rectilinear-steiner-trees-in-the-unit-square-are-at-most-root-n-plus-one-plus-little-o.html">R-rectilinear-steiner-trees-in-the-unit-square-are-at-most-root-n-plus-one-plus-little-o</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-15.html">Batch 15</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

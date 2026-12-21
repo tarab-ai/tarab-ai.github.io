@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D resilient permutation · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-O">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="objects.html">Objects</a> · <span class="mono">O-d-resilient-permutation</span></p><h1>D resilient permutation</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2018_06_deletion.html">P-2018_06_deletion</a></dd></dl><p><strong>Definition.</strong> (Alon–Butler–Graham–Rajkumar, Definition 1, p.2.) <span class="math inline">\sigma\in S_n</span> in two-line notation. Relabel by a bijection <span class="math inline">\varphi:[n]\to S</span>, delete at most <span class="math inline">d</span> symbols from each row (no symbol from both) and contract, giving <span class="math inline">\tau</span> (top) and <span class="math inline">\beta</span> (bottom). <span class="math inline">\sigma</span> is <em><span class="math inline">d</span>-resilient</em> if <span class="math inline">(\tau,\beta)</span> always determines <span class="math inline">\varphi</span>. Associated graph: <span class="math inline">H_\sigma</span> on <span class="math inline">[n]</span>, the union of the Hamiltonian path <span class="math inline">1,2,\dots,n</span> (top row) and the path <span class="math inline">\sigma(1),\dots,\sigma(n)</span> (bottom row). For each deletion set <span class="math inline">D</span> there is also the block multigraph <span class="math inline">G(\sigma,D)</span>.</p>
+<p><strong>Examples.</strong> <span class="math inline">2413</span> is the smallest 1-resilient permutation. The smallest 2-resilient permutations have <span class="math inline">n=18</span>. <span class="math inline">741852963</span> is not 2-resilient (Example 2).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2018_06_deletion.html" title="Permutations resilient to deletions">P-2018_06_deletion</a> — defined</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>same-object?</code> → Hertzsprung permutations (no two adjacent positions with consecutive values) for <span class="math inline">d=1</span> [reader-computation; external — verify A002464]</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2018_06_deletion.html">Permutations resilient to deletions</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-d-resilient-permutations-are-those-whose-two-path-union-has-girth-above-2d.html">R-d-resilient-permutations-are-those-whose-two-path-union-has-girth-above-2d</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-39.html">Batch 39</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

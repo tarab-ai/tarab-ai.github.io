@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V-06 — adversarial verification of ledger rows #136/#177, #139, #140, #141, #145/#157, #158, #146, #147/#148 · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a class="here" href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#136-with-177-aldous-cube-walk">#136 (with #177) — Aldous cube walk</a></li><li class="l2"><a href="#139-2001-07-prop-4-1-lorentzian-reverse-cauchyschwarz-vs-the">#139 — 2001_07 Prop 4.1 (Lorentzian reverse Cauchy–Schwarz) vs the “another type overtakes” step of persistence (feasibility only)</a></li><li class="l2"><a href="#140-2001-04-thm-5-vs-the-1989-window-k-conjecture">#140 — 2001_04 Thm 5 vs the 1989 window-k conjecture</a></li><li class="l2"><a href="#141-2001-04-table-1-rho-u-w-on-g-0-extended-to-u-w-4">#141 — 2001_04 Table 1, <span class="math inline">\rho(u,w)</span> on <span class="math inline">G_0</span>, extended to <span class="math inline">u+w=4</span></a></li><li class="l2"><a href="#145-157-apollonian-root-quadruples-by-euclidean-height-n-t-s">#145 / #157 — Apollonian root quadruples by Euclidean height, <span class="math inline">N(T)\sim cT^2</span>, c = 0.0052779</a></li><li class="l2"><a href="#158-2006-02-part-iii-8-rational-equivalence-of-q-d-q-w-and-q">#158 — 2006_02 Part III §8: rational equivalence of <span class="math inline">Q_D</span>, <span class="math inline">Q_W</span> and <span class="math inline">Q_L</span></a></li><li class="l2"><a href="#146-2002-01-problems-2-and-3-vs-clique-plus-pendant-edge">#146 — 2002_01 Problems 2 and 3 vs “clique plus pendant edge”</a></li><li class="l2"><a href="#147-148-x-2x-3x-1-2-3-f-k-vs-g-k">#147 / #148 — {x,2x,3x}: σ(1,2,3), f(k) vs g(k)</a></li></ol></details></nav><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Method</a> · <span class="mono">zk/_verify/V-06.md</span></p><h1>V-06 — adversarial verification of ledger rows #136/#177, #139, #140, #141, #145/#157, #158, #146, #147/#148</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p>
+<p>Script: <code><a class="ref" href="../code/V-06-checks.html">_verify/V-06-checks.py</a></code>, standard library only. The default run takes 3 s and <code>--slow</code> takes 27 s; both end with <code>V-06 checks: ALL PASSED</code>.</p>
+<p>The longest one-off runs were done in C in the scratchpad: <code>v06_fk.c</code>, <code>v06_apol.c</code>, <code>v06_rho.c</code> and <code>v06_rho_enum.c</code>. Their numbers are quoted in the script and labelled as C results. The python <code>--slow</code> mode reproduces the decisive ones independently:</p>
+<ul>
+<li>f(k) for k≤200;</li>
+<li>the counts to T=800;</li>
+<li>ρ(0,4)=5/3;</li>
+<li>Hasse–Minkowski to n=150.</li>
+</ul>
+<p>Page images checked:</p>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-1997_06_stratified.html" title="Stratified Random Walks on the n-Cube">1997_06</a> p.207 [pdf 9];</li>
+<li><a class="ref wl-P" href="../papers/P-1989_03_dynamic_location.html" title="A Dynamic Location Problem for Graphs">1989_03</a> p.129 [pdf 19];</li>
+<li><a class="ref wl-P" href="../papers/P-2001_04_dynamic_location.html" title="Dynamic location problems with limited look-ahead">2001_04</a> p.215 [pdf 3] (Table 1);</li>
+<li><a class="ref wl-P" href="../papers/P-2002_04_linear_forms.html" title="On Sparse Sets Hitting Linear Forms">2002_04</a> p.10 [pdf 10];</li>
+<li><a class="ref wl-P" href="../papers/P-2003_02_appolonian.html" title="Apollonian Circle Packings: Number Theory">2003_02</a> p.17 [pdf 17] (Thm 4.1);</li>
+<li><a class="ref wl-P" href="../papers/P-2006_02_apollonian.html" title="Apollonian Circle Packings: Geometry and Group Theory III. Higher Dimensions">2006_02</a> p.68 [pdf 32].</li>
+</ul>
+<p>All background processes were finished or killed before the end of the run. One job did not complete: the permissive-model ρ(u,w) runs for (1,3) and (2,2). I killed them because they are not needed; the strict model gives these values.</p>
+<hr />
+<h2 id="136-with-177-aldous-cube-walk">#136 (with #177) — Aldous cube walk</h2>
+<p><strong>Restatement.</strong></p>
+<ul>
+<li><strong>The walk and the paper.</strong> The walk is <span class="math inline">W_A</span> of Chung–Graham, <em>Stratified random walks on the n-cube</em>, Random Structures &amp; Algorithms 11 (1997) 199–222. In the corpus it is <code><a class="ref wl-P" href="../papers/P-1997_06_stratified.html" title="Stratified Random Walks on the n-Cube">1997_06_stratified</a></code>; <code><a class="ref wl-P" href="../papers/P-1997_06_stratified.html" title="Stratified Random Walks on the n-Cube">1997_06_alternate</a></code> is the preprint duplicate. The walk was suggested by Aldous (1994 IMS talk).
+<ul>
+<li>It lives on the punctured cube <span class="math inline">Q_n\setminus\{0\}</span>. Each step picks a uniform ordered pair <span class="math inline">(i,j)</span> with <span class="math inline">i\ne j</span> and sets <span class="math inline">x_i\leftarrow x_i+x_j \pmod 2</span>.</li>
+<li>Equivalently it is the <span class="math inline">p</span>-walk with <span class="math inline">p_k=k/(n-1)</span> (§5, eq. (12): <span class="math inline">q(k,k)=1-k/n</span>).</li>
+<li>It is also the product-replacement walk for <span class="math inline">G=\mathbb Z_2</span>, as <a class="ref wl-P" href="../papers/P-1997_05_generating_set.html" title="Random Walks on Generating Sets for Finite Groups">1997_05</a> notes.</li>
+</ul></li>
+<li><strong>What the paper proves and asks.</strong>
+<ul>
+<li>It proves <span class="math inline">\rho&#39;\le1-\frac1{3n}</span> for <span class="math inline">P_0</span> (13), so <span class="math inline">\lambda_1\ge\frac{n+1}{3n(n-1)}</span>.</li>
+<li>It proves <span class="math inline">D_{TV}(s)\le2^{2-a/9}</span> for <span class="math inline">s\ge an\log n</span>, where <span class="math inline">D_{TV}=\sup_y</span> over starting vertices (p.217).</li>
+<li>It asks whether <span class="math inline">D_{TV}\to0</span> for <span class="math inline">s\ge c_0n\log n</span> (p.218 [pdf 20]).</li>
+<li>It asks for “the correct coefficient of <span class="math inline">n^2</span>” in relative pointwise distance, and whether the walk has a cutoff (p.219 [pdf 21]).</li>
+</ul></li>
+<li><strong>What the reader says.</strong>
+<ul>
+<li><span class="math inline">n\cdot</span>gap → 1.</li>
+<li>The cutoff is heuristically near <span class="math inline">\frac12n\log n</span>.</li>
+<li>“Gap in <span class="math inline">P_0</span>” fails for 3≤n≤7, contrary to p.207.</li>
+</ul></li>
+</ul>
+<p><strong>Premise.</strong></p>
+<ul>
+<li>The identification is exact. Check (a) verifies, edge by edge, that the pair walk equals the <span class="math inline">p</span>-walk with <span class="math inline">p_k=k/(n-1)</span> for n=3..6.</li>
+<li>p.207 (page image) says: “all other eigenvalues of <span class="math inline">Q_A</span> … are significantly smaller than this”. In context, “this” is the bound <span class="math inline">1-\frac1{3n}</span> of (13).</li>
+</ul>
+<p><strong>Independent derivation.</strong></p>
+<ul>
+<li><strong>Block spectrum.</strong> I did not trust the block spectrum on faith. Check (b) verifies, exactly, <span class="math inline">\mathrm{tr}(Q^m)=\sum_j\big(\binom nj-\binom n{j-1}\big)\mathrm{tr}(P_j^m)</span> for every <span class="math inline">m\le2^n-1</span>, against the full <span class="math inline">(2^n-1)</span>-state integer matrix (n=3..6). So the blocks with these multiplicities <em>are</em> the spectrum.</li>
+<li><strong>Eigenvalues.</strong> Computed by Sturm sequences, with exact rational separators for small n.</li>
+<li><strong>Where the gap sits.</strong> For n=3..7 the walk’s second eigenvalue lies in <span class="math inline">P_1</span>; for n=8..12 it lies in <span class="math inline">P_0</span> (exact).</li>
+<li><strong>Size of the gap.</strong>
+<ul>
+<li><span class="math inline">n\cdot</span>gap = 0.9414, 0.9733, 0.9871, 0.9937, 0.9969, 0.9984 at n=40, 80, 160, 320, 640, 1280.</li>
+<li>Rigorous upper bound: the Rayleigh quotient of <span class="math inline">f=</span>weight gives <span class="math inline">n\cdot\mathrm{gap}\le1+4n/2^n</span> for every n.</li>
+<li>So the relaxation time is ~n, against the paper’s 3n.</li>
+<li>A lower bound <span class="math inline">n\cdot</span>gap ≥ 1−o(1) is <strong>numerical only</strong>.</li>
+</ul></li>
+<li><strong>Cutoff.</strong> I computed exact total variation from a given start by lumping onto the weights inside and outside the start’s support. This is exact because the law stays uniform on stabiliser orbits.
+<ul>
+<li>From a weight-1 vertex, <span class="math inline">t_{1/2}/(n\log n)</span> = 1.237, 1.303, 1.345, 1.372, 1.391, 1.405 at n=50…1600.</li>
+<li>This rises towards 3/2, and the 0.75→0.10 window shrinks as 0.71, 0.62, 0.55, 0.49 (in units of <span class="math inline">n\log n</span>), consistent with a window O(n).</li>
+<li>From a weight-n/2 vertex it is 0.429, 0.436, 0.444, rising towards ½.</li>
+<li>Heuristic: about <span class="math inline">n\log n</span> steps are needed to escape low weight (Yule-like growth at rate <span class="math inline">k/n</span>), plus <span class="math inline">\frac12n\log n</span> to equilibrate from the middle.</li>
+</ul></li>
+</ul>
+<p><strong>Attacks.</strong></p>
+<ol type="1">
+<li>The reader’s <span class="math inline">\frac12n\log n</span> is the ℓ² heuristic using multiplicities <span class="math inline">\binom nj</span>. It ignores the start: eigenfunctions are huge at low weight. For the paper’s <span class="math inline">D_{TV}</span> (a sup over starts), weight-1 starts dominate, and the cutoff is at ≈ <span class="math inline">\frac32n\log n</span>, <strong>not</strong> ½. [external — verify] I recall that Ben-Hamou–Peres, <em>Cutoff for a stratified random walk on the hypercube</em> (ECP 2018), prove a cutoff at <span class="math inline">\frac32n\log n</span> with window n, answering this question of Chung–Graham.</li>
+<li>The “gap in <span class="math inline">P_0</span>” location fact is true for 3≤n≤7. But every <span class="math inline">P_j</span> with j≥1 lies below <span class="math inline">1-\frac1{3n}</span> for all n (checked exactly for n=3..12; this also follows from the paper’s (34)). So p.207 is literally correct with “this” = the bound (13). It is <strong>not an erratum</strong>; it is wrong only under the reading “smaller than <span class="math inline">\lambda_2(P_0)</span>”.</li>
+<li>By-product on the <span class="math inline">n^2</span> question. At a weight-1 vertex the walk stays put with probability <span class="math inline">q(1,1)=1-1/n</span>. Hence <span class="math inline">D(s)\ge(2^n-1)(1-1/n)^s-1</span>, so the coefficient is ≥ log 2 − o(1) (rigorous). With <span class="math inline">\lambda_1\sim1/n</span>, the standard bound gives ~<span class="math inline">n^2\log2</span>. So the answer to p.219’s question is log 2, assuming <span class="math inline">n\cdot</span>gap → 1. The paper’s bound is <span class="math inline">3n^2\log2</span>.</li>
+</ol>
+<p><strong><a class="ref" href="../method/findings.html#f-177">#177</a> (LRB card-drawing → Aldous constants).</strong></p>
+<ul>
+<li>The Aldous moves are bijections, so this is a group walk. An idempotent bijection is the identity, so it is never an LRB walk.</li>
+<li>The natural “set” variant <span class="math inline">x_i:=x_j</span> is not even a band: <span class="math inline">(c_{23}c_{12})^2\ne c_{23}c_{12}</span> (check (f)).</li>
+<li>The LRB walk on the cube is coordinate refresh (spectrum <span class="math inline">|T|/n</span>). Its edge rates exceed Aldous’s <span class="math inline">k/(n(n-1))</span> by a factor <span class="math inline">(n-1)/2k</span> at low weight. Comparison therefore loses a factor of about n, and it cannot see the low-weight bottleneck that produces the 3/2.</li>
+</ul>
+<p><strong>Verdict.</strong></p>
+<ul>
+<li><a class="ref" href="../method/findings.html#f-136">#136</a>: <strong>CONFIRMED-WITH-CORRECTION</strong>.
+<ul>
+<li>Confirmed: the walk and the paper; relaxation time ~n (<span class="math inline">n\cdot</span>gap → 1 numerically, with a rigorous ≤1+4n/2ⁿ); the gap location for 3≤n≤7.</li>
+<li>Corrections:
+<ul>
+<li>The worst-start cutoff is ≈ <span class="math inline">\frac32n\log n</span> (½ holds only from the bulk).</li>
+<li>The p.207 sentence is not false under its natural reading.</li>
+</ul></li>
+</ul></li>
+<li><a class="ref" href="../method/findings.html#f-177">#177</a>: <strong>REFUTED</strong> as a route to the constants.</li>
+</ul>
+<p><strong>Novelty hint.</strong> likely-known. The cutoff at <span class="math inline">\frac32n\log n</span> is, I believe, Ben-Hamou–Peres 2018 [external — verify].</p>
+<p><strong>Evidence.</strong> Checks A(a)–(f). Scratch: <code>v06_aldous_tv2.py</code> and <code>v06_aldous_tv3.out</code> (n ≤ 1600).</p>
+<hr />
+<h2 id="139-2001-07-prop-4-1-lorentzian-reverse-cauchyschwarz-vs-the">#139 — 2001_07 Prop 4.1 (Lorentzian reverse Cauchy–Schwarz) vs the “another type overtakes” step of persistence (feasibility only)</h2>
+<p><strong>Restatement.</strong> <a class="ref wl-P" href="../papers/P-1981_09_permanents.html" title="On the Permanents of Complements of the Direct Sum of Identity Matrices">1981_09</a> p.136, and <a class="ref wl-P" href="../papers/P-1981_16_feedback.html" title="The Analysis of Sequential Experiments with Feedback to Subjects">1981_16</a> p.14: after a wrong guess of type k, the next guess should again be k. The reader suggests that mixed instances <span class="math inline">\langle x,y\rangle^2\ge\langle x,x\rangle\langle y,y\rangle</span> of <span class="math inline">\langle x,y\rangle=\mathrm{Per}(V,x,y)</span> control the missing half, “no other type overtakes”.</p>
+<p><strong>Premise and formulation.</strong></p>
+<ul>
+<li>Take positions t (wrong guess) and t+1 as the two free columns, and write <span class="math inline">u=1_K+1_J+r</span>.</li>
+<li>With <span class="math inline">A=\langle1_K,1_K\rangle</span>, <span class="math inline">B=\langle1_J,1_J\rangle</span>, <span class="math inline">R=\langle r,r\rangle</span>, <span class="math inline">C=\langle1_K,1_J\rangle</span>, <span class="math inline">X=\langle1_K,r\rangle</span>, <span class="math inline">Y=\langle1_J,r\rangle</span>:
+<ul>
+<li>“K is most likely” means <span class="math inline">A+X\ge B+Y</span> and <span class="math inline">A+C\ge Y+R</span>.</li>
+<li>“J does not overtake after a wrong K” means <span class="math inline">C+X\ge B+Y</span>.</li>
+</ul></li>
+</ul>
+<p><strong>Independent derivation and attacks.</strong></p>
+<ol type="1">
+<li><strong>Abstract obstruction (exact rationals).</strong> Take <span class="math inline">G=vv^T-ww^T-zz^T</span>. It has nonnegative entries and at most one positive eigenvalue, so every mixed reverse Cauchy–Schwarz instance holds. It satisfies both hypotheses, yet <span class="math inline">C+X&lt;B+Y</span>:
+<ul>
+<li>A,B,R,C,X,Y = 171/50, 14/5, 3/20, 331/100, 107/50, 67/25.</li>
+<li>So the Lorentzian inequalities on the relevant span <strong>do not imply</strong> the step.</li>
+</ul></li>
+<li><strong>Real decks (own DP).</strong> I checked every reachable state of decks (2,2,2), (1,2,3), (1,1,1,1), (2,2,2,2), (3,3,3), (2,3,4) and (1,1,2,3), about 11k states:
+<ul>
+<li>persistence never fails;</li>
+<li>the <em>probability</em> form of the step (if k is most likely, it stays most likely after a wrong k) never fails;</li>
+<li>but the DP-optimal guess is often <strong>not</strong> the most likely type (6–64 states per deck).</li>
+<li>So persistence is a statement about the value function. No single permanent inequality is the missing step.</li>
+</ul></li>
+</ol>
+<p><strong>Verdict.</strong> <strong>REFUTED</strong> as “covers the missing step”. <strong>WEAKER</strong> true statement: the probability form of the step held in every one of the ~11k states checked. It would need more than the mixed Alexandrov inequality, for example more of the Lorentzian-polynomial structure, and even then the gap between DP-optimal and greedy guesses remains.</p>
+<p><strong>Novelty hint.</strong> can’t-tell. Diaconis–Graham–He–Spiro (c. 2020) revisited yes/no feedback [external — verify].</p>
+<p><strong>Evidence.</strong> Check B.</p>
+<hr />
+<h2 id="140-2001-04-thm-5-vs-the-1989-window-k-conjecture">#140 — 2001_04 Thm 5 vs the 1989 window-k conjecture</h2>
+<p><strong>Restatement.</strong></p>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-1989_03_dynamic_location.html" title="A Dynamic Location Problem for Graphs">1989_03</a> Conjecture 10.2 (p.129 [pdf 19], page image): “Let G be any graph and k ≥ 1. Then there exists an algorithm A for the DLP on G that operates within window k such that on any problem instance ϱ, <span class="math inline">C_A(\varrho)\le(1+\frac1k)\mathrm{OPT}(\varrho)</span>.”
+<ul>
+<li>The cost is <span class="math inline">\sum d(s_{i-1},s_i)+d(s_i,r_i)</span> in the graph metric.</li>
+<li>“Window k” means <span class="math inline">s_i</span> depends on <span class="math inline">s_0</span> and on <span class="math inline">r_j</span> for <span class="math inline">j&lt;i+k</span>.</li>
+<li>The bound is per instance, with no additive constant.</li>
+</ul></li>
+<li><a class="ref wl-P" href="../papers/P-2001_04_dynamic_location.html" title="Dynamic location problems with limited look-ahead">2001_04</a> Thm 5 (p.222): an on-line excursion algorithm with look-ahead w ≥ 2 satisfies <span class="math inline">\bar C^{[w]}(\sigma)\le(1+\frac2{\lfloor w/2\rfloor})\overline{\rm OFF}(\sigma)</span> for all σ.</li>
+</ul>
+<p><strong>Premise.</strong></p>
+<ul>
+<li>The two models are the same:
+<ul>
+<li>the excursion cost with γ=1 and one server is exactly the 1989 DLP cost;</li>
+<li>look-ahead w (seeing <span class="math inline">\sigma_t..\sigma_{t+w-1}</span>) is exactly window k=w.</li>
+</ul></li>
+<li><a class="ref wl-P" href="../papers/P-2001_04_dynamic_location.html" title="Dynamic location problems with limited look-ahead">2001_04</a> itself restates the conjecture as Conjecture 3 (“(7) is best possible”), next to the lower bound Thm 9, <span class="math inline">\bar\rho_1^{[w]}\ge1+\frac1w</span> for <span class="math inline">w&lt;WX(G)</span>. So the authors present this as partial progress.</li>
+</ul>
+<p><strong>Independent derivation.</strong></p>
+<ul>
+<li>I re-proved Thm 5: pinned blocks cost at most the OFF segment by the triangle inequality, and <span class="math inline">\sum_i d(\sigma_i,\sigma_{i+1})\le2\,\overline{\rm OFF}</span>.</li>
+<li>The cut ranges of successive blocks are disjoint for even w. For odd w, drop the last index and the ranges become disjoint again. So the bound <span class="math inline">1+2/\lfloor w/2\rfloor</span> holds for all w.</li>
+<li>I implemented the algorithm and the exact offline DP on <span class="math inline">K_3</span>, <span class="math inline">C_6</span> and <span class="math inline">P_5</span>, w=2..8, with random and alternating sequences. The bound always holds; the worst ratios are 1.5 at w=6 and 1.4 at w=8.</li>
+<li>My first implementation sent the server to <span class="math inline">\sigma_1</span> first, as the paper’s accounting assumes (<span class="math inline">s_0=\sigma_1</span>). That produced a spurious violation, (K3, w=6, [1,0,0,0,0]). Starting the first block from the true initial position fixes it; this is harmless to the theorem.</li>
+</ul>
+<p><strong>Corrections.</strong> <span class="math inline">1+2/\lfloor w/2\rfloor</span> equals <span class="math inline">1+4/w</span> only for even w; for odd w it is <span class="math inline">1+4/(w-1)</span>. It beats the trivial factor 2 only from w=6.</p>
+<p><strong>Verdict.</strong> <strong>CONFIRMED-WITH-CORRECTION</strong>. The 1989 conjecture asks for constant 1 in <span class="math inline">1+c/k</span>, per instance, on every graph; Thm 5 gives c=4 (even w) on every metric space. What remains open is exactly the constant.</p>
+<p><strong>Novelty hint.</strong> likely-known. It is in the corpus and the authors’ own framing; the reader’s contribution is the explicit link to 1989.</p>
+<p><strong>Evidence.</strong> Check C.</p>
+<hr />
+<h2 id="141-2001-04-table-1-rho-u-w-on-g-0-extended-to-u-w-4">#141 — 2001_04 Table 1, <span class="math inline">\rho(u,w)</span> on <span class="math inline">G_0</span>, extended to <span class="math inline">u+w=4</span></h2>
+<p><strong>Restatement.</strong> Table 1 (page image p.215) prints:</p>
+<table>
+<thead>
+<tr>
+<th>u</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>*</td>
+<td>4</td>
+<td>2</td>
+<td>2</td>
+<td><strong>3/2</strong></td>
+</tr>
+<tr>
+<td>1</td>
+<td>6</td>
+<td>3</td>
+<td>2</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>4</td>
+<td>8/3</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>10/3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>The reader’s cycle-ratio procedure reproduced u+w ≤ 3.</p>
+<p><strong>Independent derivation.</strong></p>
+<ul>
+<li><strong>My model (own code, different from the reader’s).</strong>
+<ul>
+<li>With w ≥ 1, the only allowed move is to the current request, as in §2(i). With w=0, the move is decided before the request is seen, as in the proof of Thm 2.</li>
+<li>The OFF work-function difference is capped at ±2.</li>
+<li>Strategies are deterministic functions f(position, window).</li>
+<li>Only cycles <strong>reachable</strong> from the start count. The reader used all states.</li>
+</ul></li>
+<li><strong>Computation.</strong>
+<ul>
+<li>Python: depth-first search over strategies, pruning on positive cycles reachable through decided states.</li>
+<li>C: exhaustive search over all <span class="math inline">2^{16}</span> strategies for the w ≥ 1 cases with u+w=4.</li>
+</ul></li>
+<li><strong>Reproduction.</strong> All 9 printed entries with u+w ≤ 3 are reproduced exactly.</li>
+<li><strong>u+w=4.</strong>
+<ul>
+<li>ρ(3,1) = 8/3.</li>
+<li>ρ(2,2) = 2.</li>
+<li>ρ(1,3) = 2.</li>
+<li>ρ(4,0) = 3 (matches the print; branch-and-bound on the all-states graph).</li>
+<li><strong>ρ(0,4) = 5/3, not the printed 3/2.</strong>
+<ul>
+<li>Exhaustive: 8 of 65536 strategies attain 5/3, and none does better.</li>
+<li>The same 5/3 comes out of the reader’s more permissive model (free flips).</li>
+<li>The python reachable-cycle search confirms it in <code>--slow</code>.</li>
+</ul></li>
+<li>ρ(0,5) = 3/2 (all-states branch-and-bound). So the printed 3/2 is plausibly the w=5 value, or there is an unstated modelling difference.</li>
+</ul></li>
+</ul>
+<p><strong>Verdict.</strong> <strong>CONFIRMED</strong> (reproduction), with a new discrepancy: Table 1’s ρ(0,4)=3/2 conflicts with the model that reproduces every other entry. The memory windex value ρ(4,0)=3 holds (all-states search; the reachable-only lower bound for w=0 was not run).</p>
+<p><strong>Novelty hint.</strong> possibly-new erratum.</p>
+<p><strong>Evidence.</strong> Check D. Scratch: <code>v06_rho.c</code>, <code>v06_rho_enum.c</code>.</p>
+<hr />
+<h2 id="145-157-apollonian-root-quadruples-by-euclidean-height-n-t-s">#145 / #157 — Apollonian root quadruples by Euclidean height, <span class="math inline">N(T)\sim cT^2</span>, c = 0.0052779</h2>
+<p><strong>Restatement.</strong></p>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2003_02_appolonian.html" title="Apollonian Circle Packings: Number Theory">2003_02</a> §8 (3), p.42: “Concerning root quadruples, what are the asymptotics of the total number of root quadruples having Euclidean height below T?”</li>
+<li>Root quadruple (Def 3.2; p.17 page image): <span class="math inline">a\le0\le b\le c\le d</span> and <span class="math inline">d&#39;=2(a+b+c)-d\ge d&gt;0</span>.</li>
+<li>The reader’s answer is <span class="math inline">c=\frac3{2L(2,\chi_{-4})}\cdot\frac{\mathrm{area}(\Omega_R)}{8\pi}</span> with area 0.0810010, so c = 0.0052779.</li>
+</ul>
+<p><strong>Independent derivation.</strong></p>
+<ul>
+<li><strong>Counts.</strong> Direct (n,b,c) search: test whether <span class="math inline">bc-n(b+c)</span> is a square, with <span class="math inline">d=b+c-n-2r</span>. This is cross-checked against the Thm 4.1 parametrisation to T=400 and run in C to T=12800.
+<ul>
+<li>Primitive counts: 64, 240, 894, 3476, 13735, 54423, 217016, <strong>866123</strong>. This reproduces all the reader’s counts.</li>
+<li>N/T² at T=12800 is 0.0052864, and its excess over c roughly halves with each doubling of T.</li>
+</ul></li>
+<li><strong>Constant.</strong> On the cone, <span class="math inline">v=s(e_0+\omega)</span> with <span class="math inline">\omega\in S^2</span> in the <span class="math inline">J_0</span> basis.
+<ul>
+<li>Euclidean height is <span class="math inline">\sqrt2\,s</span>, so it is SO(3)-invariant.</li>
+<li>The root inequalities cut out a region bounded by small circles.</li>
+<li>I computed the area with exact arc lengths per latitude: <strong>0.0810010</strong>.</li>
+<li>So <strong>c = 0.0052779</strong>, confirmed.</li>
+</ul></li>
+</ul>
+<p><strong>Attacks and corrections.</strong></p>
+<ol type="1">
+<li><strong>Ingredients.</strong> Part II Thms 6.3 and 7.1 are not needed. By Def 3.2, root quadruples are simply the primitive zeros of <span class="math inline">Q_D</span> in a polyhedral cone. The asymptotic is a sector count, and needs equidistribution of rational points on <span class="math inline">S^2</span> by height (classical, Duke/Hecke type) [external — verify].</li>
+<li><strong>The question says “total number of root quadruples”.</strong> If non-primitive packings count too, the constant is ζ(2)c = <strong>0.0086818</strong>. The all-quadruple counts reach N/T² = 0.0087640 at T=12800 and are still decreasing.</li>
+<li><strong>Small errors in <a class="ref wl-P" href="../papers/P-2003_02_appolonian.html" title="Apollonian Circle Packings: Number Theory">2003_02</a>.</strong>
+<ul>
+<li>The OCR of (4.1) drops signs. The page image reads <span class="math inline">d=-2m+d_1+d_2-x</span>.</li>
+<li>The printed proof says “<span class="math inline">d&#39;=2m</span>”, but in fact <span class="math inline">d&#39;-d=4m</span>. This is minor.</li>
+</ul></li>
+<li><strong>Corpus search.</strong> “Root quadruple” occurs only in <a class="ref wl-P" href="../papers/P-2003_02_appolonian.html" title="Apollonian Circle Packings: Number Theory">2003_02</a> and <a class="ref wl-P" href="../papers/P-2006_01_apollonian.html" title="Apollonian Circle Packings: Geometry and Group Theory II. Super-Apollonian Group and Integral Packings">2006_01</a>. Neither <a class="ref wl-P" href="../papers/P-2005_03_apollonian.html" title="Apollonian Circle Packings: Geometry and Group Theory I. The Apollonian Group">2005_03</a>, <a class="ref wl-P" href="../papers/P-2006_01_apollonian.html" title="Apollonian Circle Packings: Geometry and Group Theory II. Super-Apollonian Group and Integral Packings">2006_01</a>, <a class="ref wl-P" href="../papers/P-2006_02_apollonian.html" title="Apollonian Circle Packings: Geometry and Group Theory III. Higher Dimensions">2006_02</a>, <a class="ref wl-P" href="../papers/P-2010_07_irreducible.html" title="Irreducible Apollonian configurations and packings">2010_07</a> nor <a class="ref wl-P" href="../papers/P-2013_09_petals.html" title="An interstice relationship for flowers with four petals">2013_09</a> states this count or its asymptotic.</li>
+</ol>
+<p><strong>Verdict.</strong> <strong>CONFIRMED-WITH-CORRECTION</strong>. c = 0.0052779 is right for primitive root quadruples (ζ(2)c for all), and the counts are right. The asymptotic itself is conditional on a classical equidistribution input, not on Part II.</p>
+<p><strong>Novelty hint.</strong> can’t-tell. It is not in the series, and I know of no paper with this constant [external — verify].</p>
+<p><strong>Evidence.</strong> Check E. Scratch: <code>v06_apol.c</code>, <code>v06_area.py</code>.</p>
+<hr />
+<h2 id="158-2006-02-part-iii-8-rational-equivalence-of-q-d-q-w-and-q">#158 — 2006_02 Part III §8: rational equivalence of <span class="math inline">Q_D</span>, <span class="math inline">Q_W</span> and <span class="math inline">Q_L</span></h2>
+<p><strong>Restatement.</strong></p>
+<ul>
+<li>p.68 [pdf 32] (page image): for (Descartes, Lorentz) and (Wilker, Lorentz) “we gave the necessary conditions <span class="math inline">n=2k^2</span> and <span class="math inline">n=2k</span>, respectively. It remains to determine necessary and sufficient conditions.”</li>
+<li>The reader says both conditions are sufficient.</li>
+</ul>
+<p><strong>Independent derivation.</strong></p>
+<ul>
+<li>The paper’s own (6.13) gives <span class="math inline">Q_W\simeq\mathrm{diag}(-2,2I_{n+1})</span>.</li>
+<li>Then <span class="math inline">\langle2,2\rangle\simeq\langle1,1\rangle</span> via [[1,1],[1,−1]], and <span class="math inline">\langle-2,2\rangle\simeq\langle-1,1\rangle</span> via [[3/2,1/2],[1/2,3/2]], both checked exactly.</li>
+<li>For even n, pair up the coordinates to get <span class="math inline">Q_W\simeq Q_L</span>.</li>
+<li>I built an explicit rational P with <span class="math inline">P^TQ_LP=Q_W</span> and verified it for n=2, 4, 6, 8, 10.</li>
+<li>For <span class="math inline">n=2k^2</span> (even), <span class="math inline">Q_D\simeq Q_W\simeq Q_L</span> by Thm 6.3.</li>
+<li>Independent Hasse–Minkowski check:
+<ul>
+<li><span class="math inline">Q_D</span> is diagonalised by a Helmert basis, giving diag(k(k+1), k=1..n+1; −2(n+2)/n), which does not use Lemma 6.6. It is cross-checked by elimination for n ≤ 30.</li>
+<li>The Hilbert-symbol code passes the product formula on all pairs in [−30,30]².</li>
+<li>For n=2..150, all three statements hold, including the paper’s own Thm 6.3 iff (<span class="math inline">n=2k^2</span> or <span class="math inline">(2k-1)^2</span>).</li>
+</ul></li>
+</ul>
+<p><strong>Verdict.</strong> <strong>CONFIRMED</strong>. The proof is two lines from the paper’s own (6.13) and Thm 6.3.</p>
+<p><strong>Novelty hint.</strong> possibly-new as a printed statement, but elementary; the authors stopped one step short.</p>
+<p><strong>Evidence.</strong> Check F.</p>
+<hr />
+<h2 id="146-2002-01-problems-2-and-3-vs-clique-plus-pendant-edge">#146 — 2002_01 Problems 2 and 3 vs “clique plus pendant edge”</h2>
+<p><strong>Restatement.</strong></p>
+<ul>
+<li>Problem 2 (p.418 [pdf 6]): when does <span class="math inline">(G_1..G_r)\leftrightarrow(H_1..H_s)</span> force r=s and identical multisets?</li>
+<li>Problem 3: when does <span class="math inline">(G,G)\to(H,H)\Rightarrow G\supseteq H</span> ((7)) hold?</li>
+<li>The paper says it is true for complete graphs. It notes it fails for stars, and that (7) <em>holds</em> for <span class="math inline">H=K_3^+</span>.</li>
+</ul>
+<p><strong>The external fact needed.</strong> Szabó–Zumstein–Zürcher, <em>On the minimum degree of minimal Ramsey graphs</em>, J. Graph Theory 64 (2010) [external — verify]: for every k ≥ 4, any graph F with <span class="math inline">F\to(K_k,K_k)</span> also satisfies <span class="math inline">F\to(K_k\cdot K_2,K_k\cdot K_2)</span>. That is, <span class="math inline">K_k</span> and <span class="math inline">K_k\cdot K_2</span> are Ramsey-equivalent for 2 colours; the converse direction is trivial.</p>
+<p><strong>Consequences.</strong></p>
+<ul>
+<li>In <a class="ref wl-P" href="../papers/P-2002_01_ramsey_families.html" title="Ramsey Properties of Families of Graphs">2002_01</a>’s notation, <span class="math inline">(K_k,K_k)\leftrightarrow(K_k\cdot K_2,K_k\cdot K_2)</span> with r=s=2 but different multisets. So Problem 2’s conclusion fails when one side is complete and the other is connected.</li>
+<li>(7) fails for <span class="math inline">G=K_k</span>, <span class="math inline">H=K_k\cdot K_2</span>, because <span class="math inline">H\not\subseteq G</span>.</li>
+</ul>
+<p><strong>Attacks.</strong></p>
+<ul>
+<li>k=3 really is different, consistent with the paper’s <span class="math inline">K_3^+</span> remark. Colour <span class="math inline">K_6</span> as two red triangles plus a blue <span class="math inline">K_{3,3}</span>: it arrows <span class="math inline">(K_3,K_3)</span> but not <span class="math inline">(K_3^+,K_3^+)</span>.</li>
+<li>“Break both” overstates it. Problems 2 and 3 ask “under what conditions”, so the example only shows that completeness (or high connectivity) of one side is not enough. It does not contradict the “highly connected” guess, since <span class="math inline">K_k\cdot K_2</span> has a cut vertex.</li>
+<li>Correction to <code><a class="ref wl-Q" href="../zk/Q-are-ramsey-equivalent-families-of-graphs-identical.html" title="Are ramsey equivalent families of graphs identical">Q-are-ramsey-equivalent-families-of-graphs-identical</a></code>: “with r=s=1 this asks when two graphs have the same Ramsey graphs” is wrong. (G)↔︎(H) means G ⊇ H ⊇ G. Ramsey equivalence is the case r=s=2 with <span class="math inline">G_1=G_2</span>.</li>
+<li>The corpus does not mention it: there is no “Ramsey equivalent”, Szabó–Zumstein or Zürcher hit.</li>
+</ul>
+<p><strong>Verdict.</strong> <strong>CONFIRMED-WITH-CORRECTION</strong>, conditional on the external SZZ 2010 theorem. It shows that one-sided completeness does not suffice; it does not resolve either problem.</p>
+<p><strong>Novelty hint.</strong> likely-known (SZZ 2010; Fox–Grinshpun–Liebenau–Person–Szabó 2014) [external — verify].</p>
+<p><strong>Evidence.</strong> No computation; this is an argument.</p>
+<hr />
+<h2 id="147-148-x-2x-3x-1-2-3-f-k-vs-g-k">#147 / #148 — {x,2x,3x}: σ(1,2,3), f(k) vs g(k)</h2>
+<p><strong>Restatement.</strong></p>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2002_04_linear_forms.html" title="On Sparse Sets Hitting Linear Forms">2002_04</a> Thm 3 (p.9–10, page image): “σ(1,2,3) &gt; 0.1990389”, from (5) with M=50.</li>
+<li>p.9: “as far as we can tell, f(k)=g(k)”.</li>
+<li>p.10: if f=g then σ = 0.199680516197…</li>
+<li>The reader says:
+<ul>
+<li>the lower bound is false;</li>
+<li>σ ∈ [0.19903407, 0.19903426];</li>
+<li>f=g fails at k=45.</li>
+</ul></li>
+</ul>
+<p><strong>Independent derivation.</strong></p>
+<ul>
+<li>f(k) is computed by a column DP with a subset-minimum transform. Every value comes with an explicit hitting-set certificate. Brute-force branch-and-bound agrees for k ≤ 30. Python goes to k ≤ 200 (<code>--slow</code>), C to k ≤ 330.</li>
+<li>Table 2 is right except <strong>f(24)=7</strong> (printed 8).</li>
+<li><strong>k=45:</strong> f(45)=14, while <span class="math inline">\min_j|G_j|=15</span>. It is also 15 after dropping points that lie in no L. So f&lt;g holds under any reading of g.
+<ul>
+<li>Full list of f&lt;g up to 330: 45, 61, 70, 138, 165, 166, 180, 181, 195, 196, 211, 212, 228, 229, 282, 283, 321, 322. This matches and extends the reader’s list.</li>
+</ul></li>
+<li><strong>Rigorous upper bound:</strong> σ ≤ (exact f to K) + (<span class="math inline">\min_j|G_j|</span> to k=4000) + (k/3 tail).
+<ul>
+<li>Already with exact f to K=70 the upper bound is 0.1990368 &lt; 0.1990389.</li>
+<li>With f to 200 (python): <strong>0.19903407 ≤ σ ≤ 0.19903425</strong>.</li>
+<li>With f to 330 (C): <strong>σ ∈ [0.199034243, 0.199034245]</strong>.</li>
+<li>This lies inside the reader’s interval and is about 100× tighter.</li>
+</ul></li>
+</ul>
+<p><strong>Attacks.</strong></p>
+<ul>
+<li>The formula is (2), <span class="math inline">\sigma=\frac13\sum f(k)(1/d_k-1/d_{k+1})</span>. Sanity check: with f=k/3 it gives 1/3.</li>
+<li>f is nondecreasing, so (5) is a valid lower bound. But (5) with M=50 and the true f gives only <strong>0.1984656</strong>. With g it gives 0.19849. So the printed 0.1990389 cannot come from the stated method.</li>
+<li>Summing g over all k gives ≈0.1990636, not 0.199680516. Thm 2’s upper bound 0.1997 remains valid.</li>
+</ul>
+<p><strong>Verdict.</strong></p>
+<ul>
+<li><a class="ref" href="../method/findings.html#f-148">#148</a>: <strong>CONFIRMED</strong>, sharpened. Thm 3 is false as printed; f=g fails first at k=45.</li>
+<li><a class="ref" href="../method/findings.html#f-147">#147</a>: the irrationality route is <strong>UNDECIDED</strong>. The defects recur, from k=165 on in consecutive pairs, but there is no proof.</li>
+</ul>
+<p><strong>Novelty hint.</strong> possibly-new erratum. The k=45 failure was also found in batch 10 against 1977.</p>
+<p><strong>Evidence.</strong> Check G. Scratch: <code>v06_fk.c</code>, <code>v06_fk330.txt</code>.</p>
+<hr />
+<p><strong>Most important lesson.</strong> Check <em>which</em> quantity a paper’s open question is about before accepting a heuristic answer. <a class="ref wl-P" href="../papers/P-1997_06_stratified.html" title="Stratified Random Walks on the n-Cube">1997_06</a> defines <span class="math inline">D_{TV}</span> as a sup over starting vertices, and that turns the reader’s ½ n log n into 3/2 n log n. Likewise, <a class="ref wl-P" href="../papers/P-2003_02_appolonian.html" title="Apollonian Circle Packings: Number Theory">2003_02</a> asks for the “total number” of root quadruples, so the constant changes by a factor of ζ(2).</p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

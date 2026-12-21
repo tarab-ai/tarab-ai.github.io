@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triangular zero one matrices have inverse entries at most fibonacci · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-triangular-zero-one-matrices-have-inverse-entries-at-most-fibonacci</span></p><h1>Triangular zero one matrices have inverse entries at most fibonacci</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1984_03_anti_hadamard.html">P-1984_03_anti_hadamard</a></dd></dl><p><strong>Statement.</strong> (Graham–Sloane 1984, Theorem 4 and Lemma 9, pp.116, 131–133 [pdf 4, 19–21]; <span class="math inline">F_0=F_1=1</span>.) For invertible triangular (0,1) matrices of order <span class="math inline">n</span>: <span class="math inline">\lambda_t(n)=1</span>, <span class="math display">\chi_t(n)=F_{n-2},\qquad\mu_t(n)=F_{n-1}^2+n+\tfrac12[(-1)^n-1]=\tfrac15\Big(\tfrac{3+\sqrt5}2\Big)^n+O(n),</span> attained by <span class="math inline">t_n=T(0\dots0\,\mathbf1\,101010\dots)</span> (ones on the diagonal and on the odd superdiagonals), whose inverse is <span class="math inline">T(0,\dots,0,1,-F_0,F_1,-F_2,\dots,\pm F_{n-2})</span>. <strong>Lemma 9.</strong> The greatest determinant <span class="math inline">h(n)</span> of an <span class="math inline">n\times n</span> (0,1) matrix with <span class="math inline">a_{ij}=0</span> for <span class="math inline">j-i\ge2</span> is <span class="math inline">h(1)=1</span>, <span class="math inline">h(n)=F_{n-1}</span> (<span class="math inline">n\ge2</span>).</p>
+<p><strong>Proof.</strong> For upper triangular <span class="math inline">A</span> with inverse <span class="math inline">B</span>, <span class="math inline">|b_{ij}|\le h(j-i)</span> by cofactors, so <span class="math inline">\mu(A)\le\sum_{i\le j}h(j-i)^2</span> and <span class="math inline">\chi_t(n)=h(n-1)</span>. To bound <span class="math inline">b_{1n}</span>: subtract rows <span class="math inline">2,\dots,n-1</span> from row 1, then rows <span class="math inline">3,\dots</span> from row 2, and so on; at the <span class="math inline">r</span>th step the first row is <span class="math inline">(1,0,\dots,0,x_r,\dots)</span> and by induction <span class="math inline">x_r\in[-F_{r-1},F_r]</span> or <span class="math inline">x_r\in[-F_r,F_{r-1}]</span>.</p>
+<p><strong>Reader’s notes.</strong> [reader-computation <code>check_84_03</code>] Exhaustive over all unit triangular (0,1) matrices for <span class="math inline">n\le6</span> (7 in slow mode): <span class="math inline">\mu_t=1,3,6,13,29,70,175</span> and <span class="math inline">\chi_t=F_{n-2}</span>; (36), (37) for <span class="math inline">n\le30</span>; <span class="math inline">h(n)=1,1,2,3,5</span> for <span class="math inline">n\le5</span>. The golden ratio enters because the inverse of a unit triangular (0,1) matrix is computed by a recurrence with coefficients 0 or <span class="math inline">-1</span>, of which the alternating choice is the worst.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1984_03_anti_hadamard.html" title="Anti-Hadamard Matrices">P-1984_03_anti_hadamard</a> pp.116, 131–133 [pdf 4, 19–21]</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-fibonacci-numbers.html" title="Fibonacci numbers">O-fibonacci-numbers</a> (with the convention <span class="math inline">F_0=F_1=1</span>, shifted by one from that note)</li>
+<li><code>used-in</code> → <a class="wl wl-Q" href="../zk/Q-how-close-to-a-vertex-can-a-hyperplane-through-n-other-vertices-of-the-n-cube-pass.html" title="How close to a vertex can a hyperplane through n other vertices of the n cube pass">Q-how-close-to-a-vertex-can-a-hyperplane-through-n-other-vertices-of-the-n-cube-pass</a> — the paper’s bound <span class="math inline">\delta(n)\le c\,1.618^{-n}</span>.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1984_03_anti_hadamard.html">Anti-Hadamard Matrices</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-fibonacci-and-linear-recurrences.html">Fibonacci numbers and linear recurrences</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-how-close-to-a-vertex-can-a-hyperplane-through-n-other-vertices-of-the-n-cube-pass.html">Q-how-close-to-a-vertex-can-a-hyperplane-through-n-other-vertices-of-the-n-cube-pass</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-fibonacci-numbers.html">O-fibonacci-numbers</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-17.html">Batch 17</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

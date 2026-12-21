@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>N plus two points with odd distances iff sixteen divides n plus two · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-n-plus-two-points-with-odd-distances-iff-sixteen-divides-n-plus-two</span></p><h1>N plus two points with odd distances iff sixteen divides n plus two</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1974_02_odd_distance.html">P-1974_02_odd_distance</a></dd></dl><p><strong>Statement.</strong> (Graham–Rothschild–Straus 1974, Theorem 1.) “For the existence of <span class="math inline">n+2</span> points in <span class="math inline">E^n</span> so that the distance between any two of them is an odd integer, it is necessary and sufficient that <span class="math inline">n+2\equiv0\pmod{16}</span>.” Consequently (Remark) no <span class="math inline">n+3</span> points of <span class="math inline">E^n</span> have all distances odd integers, since both <span class="math inline">n+2</span> and <span class="math inline">n+3</span> would be divisible by 16.</p>
+<p><strong>Proof.</strong> Necessity: <a class="wl wl-T" href="../zk/T-cayley-menger-determinant-modulo-m.html" title="Cayley menger determinant modulo m">T-cayley-menger-determinant-modulo-m</a> (<span class="math inline">0=\Delta\equiv(-1)^n(n+2)\bmod16</span>). Sufficiency: for <span class="math inline">n=16s-2</span>, the vertices of a regular <span class="math inline">(n-1)</span>-simplex of edge <span class="math inline">8s-1</span> centred at the origin of the hyperplane <span class="math inline">x_n=0</span>, and the two points <span class="math inline">(0,\dots,0,\pm(2s-\frac12))</span>; by Lemma 2 the circumradius squared is <span class="math inline">(8s-1)^2\frac{16s-3}{2(16s-2)}=\frac{128s^2-40s+3}4</span>, so the distance from an apex to a vertex is <span class="math inline">\sqrt{\frac14(144s^2-48s+4)}=6s-1</span>. Distances <span class="math inline">4s-1</span> (once), <span class="math inline">6s-1</span> (<span class="math inline">2n</span> times), <span class="math inline">8s-1</span> (<span class="math inline">\binom n2</span> times).</p>
+<p><strong>Context.</strong> For <span class="math inline">n=2</span>: three points with odd distances exist, four do not. The first dimension with <span class="math inline">n+2</span> points is 14.</p>
+<p>[reader-computation] <span class="math inline">s=1</span>: distances 3, 5, 7 on sixteen points of <span class="math inline">E^{14}</span>; Gram rank 14.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1974_02_odd_distance.html" title="Are there n+2 points in E^n with odd integral distances?">P-1974_02_odd_distance</a> pp.21–24 [pdf 1–4] — proved</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-T" href="../zk/T-cayley-menger-determinant-modulo-m.html" title="Cayley menger determinant modulo m">T-cayley-menger-determinant-modulo-m</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-no-odd-equilateral-polygon-in-the-integer-lattice.html" title="No odd equilateral polygon in the integer lattice">R-no-odd-equilateral-polygon-in-the-integer-lattice</a> — parity of the number of points forced by integrality of distances.</li>
+<li><code>generalizes</code> ← <a class="wl wl-R" href="../zk/R-n-plus-two-points-with-integral-distances-prime-to-three-or-six.html" title="N plus two points with integral distances prime to three or six">R-n-plus-two-points-with-integral-distances-prime-to-three-or-six</a> — same method modulo 3.</li>
+<li><code>could-apply-to</code> ← <a class="wl wl-P" href="../papers/P-1973_06_euclidean_ramsey_iii.html" title="Euclidean Ramsey theorems III">P-1973_06_euclidean_ramsey_iii</a> — Corollary 23 there asks for a triangle with odd integer sides satisfying <span class="math inline">R</span> (batch 07; see that note).</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1973_06_euclidean_ramsey_iii.html">Euclidean Ramsey theorems III</a></li><li><a class="wl wl-P" href="../papers/P-1974_02_odd_distance.html">Are there n+2 points in E^n with odd integral distances?</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-discrete-geometry.html">Discrete and extremal geometry</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-n-plus-two-points-with-integral-distances-prime-to-three-or-six.html">R-n-plus-two-points-with-integral-distances-prime-to-three-or-six</a></li><li><a class="wl wl-R" href="../zk/R-no-odd-equilateral-polygon-in-the-integer-lattice.html">R-no-odd-equilateral-polygon-in-the-integer-lattice</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-how-many-points-in-a-disc-with-all-distances-far-from-integers.html">Q-how-many-points-in-a-disc-with-all-distances-far-from-integers</a></li><li><a class="wl wl-Q" href="../zk/Q-two-distance-sets-with-odd-or-prime-to-three-distances.html">Q-two-distance-sets-with-odd-or-prime-to-three-distances</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">2</span></h3><ul><li><a class="wl wl-A" href="../zk/A-rothschild.html">Bruce L. Rothschild</a></li><li><a class="wl wl-A" href="../zk/A-straus.html">Ernst G. Straus</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

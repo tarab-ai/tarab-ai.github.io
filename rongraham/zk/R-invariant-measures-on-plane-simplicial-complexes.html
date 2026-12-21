@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invariant measures on plane simplicial complexes · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-invariant-measures-on-plane-simplicial-complexes</span></p><h1>Invariant measures on plane simplicial complexes</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1972_12_minkowski.html">P-1972_12_minkowski</a></dd></dl><p><strong>Statement.</strong> (Graham–Witsenhausen–Zassenhaus 1972, Theorem 3, p.708 [pdf 10].) Call a real function <span class="math inline">f</span> of finite plane simplicial complexes an <em>invariant measure</em> if (1) it depends only on the support, (2) <span class="math inline">f(\mathscr S_1)+f(\mathscr S_2)=f(\mathscr S_1\cup\mathscr S_2)+f(\mathscr S_1\cap\mathscr S_2)</span> for compatible complexes, (3) it is translation invariant, (4) on a single segment <span class="math inline">[PQ]</span> it is a linear function of the Minkowski length <span class="math inline">|PQ|</span>, (5) it is continuous. Then the invariant measures form the 4-dimensional space spanned by <span class="math inline">1</span>, <span class="math inline">\chi</span> (Euler–Poincaré characteristic), <span class="math inline">\mathscr P</span> (perimeter, with nonbounding edges counted twice) and <span class="math inline">\mathscr A</span> (area). Corollary: <span class="math inline">\chi,\mathscr P,\mathscr A</span> are characterized up to a factor by vanishing on <span class="math inline">\emptyset</span> and being homogeneous of degrees 0, 1, 2 under homotheties.</p>
+<p><strong>Proof idea.</strong> Subtract multiples of <span class="math inline">1,\chi,\mathscr P</span> to make <span class="math inline">f</span> vanish on the empty complex, points and segments; then <span class="math inline">f</span> is strictly additive on complexes sharing no triangle, and on rectangles it is <span class="math inline">\alpha\beta f(\text{unit square})</span> “by the usual Euclid–Riemann–Jordan area theory”.</p>
+<p><strong>Context.</strong> A valuation theorem in the spirit of Hadwiger’s (footnote: “Compare Blaschke”); axiom (4) plays the role of rotation invariance, tying the degree-1 part to the given norm [external — verify the comparison]. It is what gives “best packing inequality” a meaning: the competitors are the combinations <span class="math inline">\lambda_0+\lambda_1\chi+\lambda_2\mathscr P+\lambda_3\mathscr A</span>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1972_12_minkowski.html" title="On Tightest Packings in the Minkowski Plane">P-1972_12_minkowski</a> §7 — proved</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> ← <a class="wl wl-R" href="../zk/R-best-packing-inequality-in-the-minkowski-plane.html" title="Best packing inequality in the minkowski plane">R-best-packing-inequality-in-the-minkowski-plane</a></li>
+<li><code>could-apply-to</code> → <a class="wl wl-Q" href="../zk/Q-higher-dimensional-packing-inequality.html" title="Higher dimensional packing inequality">Q-higher-dimensional-packing-inequality</a> — tells what the right-hand side of an <span class="math inline">m</span>-dimensional inequality may contain. [reader’s inference]</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1972_12_minkowski.html">On Tightest Packings in the Minkowski Plane</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-discrete-geometry.html">Discrete and extremal geometry</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-best-packing-inequality-in-the-minkowski-plane.html">R-best-packing-inequality-in-the-minkowski-plane</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-higher-dimensional-packing-inequality.html">Q-higher-dimensional-packing-inequality</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-06.html">Batch 06</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

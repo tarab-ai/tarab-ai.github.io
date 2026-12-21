@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is the multifit ratio twenty seventeenths · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-is-the-multifit-ratio-twenty-seventeenths</span></p><h1>Is the multifit ratio twenty seventeenths</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1978_03_scheduling.html">P-1978_03_scheduling</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus; [external — verify] answered negatively: the ratio is 13/11</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1978_03_scheduling.html" title="Performance Guarantees for Scheduling Algorithms">1978_03</a> p.11 [pdf 9].) MULTIFIT “has a worst-case ratio for the general problem that is provably less than 1.22 and probably equals <span class="math inline">20/17=1.176\ldots</span>”. Determine the worst-case performance ratio of MULTIFIT.</p>
+<p><strong>Context.</strong> The conjecture is Coffman–Garey–Johnson’s (their paper was “to appear”). For <span class="math inline">m=2</span> the exact value <span class="math inline">\frac87</span> is quoted. [external — verify] Friesen (1984) gave examples with ratio <span class="math inline">\frac{13}{11}</span> and proved <span class="math inline">\le1.2</span>; Yue (1990) proved <span class="math inline">\frac{13}{11}</span>. So the true value exceeds the conjectured one by <span class="math inline">\frac1{187}</span>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1978_03_scheduling.html" title="Performance Guarantees for Scheduling Algorithms">P-1978_03_scheduling</a> p.11 [pdf 9] — “probably equals 20/17”</li>
+<li><a class="wl wl-P" href="../papers/P-1979_03_scheduling_survey.html" title="Optimization and approximation in deterministic sequencing and scheduling: a survey">P-1979_03_scheduling_survey</a> p.301 [pdf 15] — quotes only the proved <span class="math inline">C_{\max}(MF_k)/C^*_{\max}\le1.22+2^{-k}</span>; the guess <span class="math inline">\frac{20}{17}</span> is not repeated. (batch 12)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-multifit-bound-for-independent-tasks.html" title="Multifit bound for independent tasks">R-multifit-bound-for-independent-tasks</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-ffd-worst-case-eleven-ninths.html" title="Ffd worst case eleven ninths">Q-ffd-worst-case-eleven-ninths</a> — the same first-fit-decreasing rule measured by number of bins; there the conjectured constant survived.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1978_03_scheduling.html" title="Performance Guarantees for Scheduling Algorithms">P-1978_03_scheduling</a></li>
+<li><code>could-apply-to</code> ← <a class="wl wl-T" href="../zk/T-weighting-function-and-conservation-of-payments.html" title="Weighting function and conservation of payments">T-weighting-function-and-conservation-of-payments</a> — hypothesis: a weighting function on task sizes relative to the deadline <span class="math inline">D</span>, as for FFD in <a class="ref wl-P" href="../papers/P-1973_08_packing.html" title="An analysis of some packing algorithms">1973_08</a>, is the natural tool for the exact constant ([external — verify] Yue’s proof is of this type).</li>
+<li><code>could-apply-to</code> ← <a class="wl wl-T" href="../zk/T-alternating-between-guarantees-and-bad-examples.html" title="Alternating between guarantees and bad examples">T-alternating-between-guarantees-and-bad-examples</a> — the authors’ own method; the gap <span class="math inline">[20/17,1.22]</span> was left by them.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1978_03_scheduling.html">Performance Guarantees for Scheduling Algorithms</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-scheduling-and-worst-case-analysis.html">Scheduling and worst-case analysis of heuristics</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-multifit-bound-for-independent-tasks.html">R-multifit-bound-for-independent-tasks</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-12.html">Batch 12</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packing inequality for planar simplicial complexes · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-packing-inequality-for-planar-simplicial-complexes</span></p><h1>Packing inequality for planar simplicial complexes</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1969_08_packing.html">P-1969_08_packing</a></dd></dl><p><strong>Statement.</strong> (Folkman–Graham.) Let <span class="math inline">K</span> be a finite simplicial complex in the plane (simplexes of dimension 0, 1, 2 meeting along faces) such that any two distinct vertices are at distance <span class="math inline">\ge1</span>. Let <span class="math inline">\alpha_0(K)</span> be the number of vertices, <span class="math inline">A(K)</span> the total area of the triangles, <span class="math inline">P(K)=\sum_\sigma(2-\varepsilon(\sigma,K))\,m(\sigma)</span> summed over the edges <span class="math inline">\sigma</span> of length <span class="math inline">m(\sigma)</span> lying in <span class="math inline">\varepsilon(\sigma,K)\in\{0,1,2\}</span> triangles, and <span class="math inline">\chi(K)=\alpha_0-\alpha_1+\alpha_2</span>. Then <span class="math display">\alpha_0(K)\le\frac2{\sqrt3}A(K)+\frac12P(K)+\chi(K).\tag{3}</span></p>
+<ul>
+<li>(Lemma 1) A triangle with sides <span class="math inline">s_1\ge s_2\ge s_3\ge1</span> and area <span class="math inline">A</span> satisfies <span class="math inline">\frac4{\sqrt3}A+s_1\ge s_2+s_3</span>.</li>
+<li>(Lemma 2) A convex quadrilateral with area <span class="math inline">A</span>, perimeter <span class="math inline">P</span>, in which each diagonal is at least as long as each side and each side is <span class="math inline">\ge1</span>, satisfies <span class="math inline">\frac4{\sqrt3}A-P+2\ge0</span>.</li>
+</ul>
+<p><strong>Context.</strong> In <span class="math inline">P(K)</span> an isolated edge counts twice, a boundary edge of a triangle once, an interior edge not at all — the perimeter of <span class="math inline">|K|</span> “suitably defined”; <span class="math inline">A(K)</span>, <span class="math inline">P(K)</span>, <span class="math inline">\chi(K)</span> depend only on <span class="math inline">|K|</span>. Equality for complexes of unit equilateral triangles. [reader-computation] Lemmas tested numerically on random instances (minimum slack found: 0.001 for Lemma 1, 0.09 for Lemma 2; equality cases unit triangle, unit rhombus).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1969_08_packing.html" title="A Packing Inequality for Compact Convex Subsets of the Plane">P-1969_08_packing</a> pp.746–751 [pdf 2–7] — introduced, with proof</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-T" href="../zk/T-longest-edge-of-minimum-length-triangulation.html" title="Longest edge of minimum length triangulation">T-longest-edge-of-minimum-length-triangulation</a> — the proof.</li>
+<li><code>generalizes</code> → <a class="wl wl-R" href="../zk/R-oler-packing-inequality.html" title="Oler packing inequality">R-oler-packing-inequality</a> — the convex case (<span class="math inline">\chi=1</span>).</li>
+<li><code>generalizes</code> ← <a class="wl wl-R" href="../zk/R-best-packing-inequality-in-the-minkowski-plane.html" title="Best packing inequality in the minkowski plane">R-best-packing-inequality-in-the-minkowski-plane</a> — any norm: <span class="math inline">\frac2{\sqrt3}</span> becomes <span class="math inline">1/(2\Delta^*)</span>; also the optimality of the coefficients, which “was not shown explicitly” in <a class="ref wl-P" href="../papers/P-1969_08_packing.html" title="A Packing Inequality for Compact Convex Subsets of the Plane">1969_08</a> (<a class="ref wl-P" href="../papers/P-1972_12_minkowski.html" title="On Tightest Packings in the Minkowski Plane">1972_12</a>, footnote 3). (batch 06)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1969_08_packing.html">A Packing Inequality for Compact Convex Subsets of the Plane</a></li><li><a class="wl wl-P" href="../papers/P-1972_12_minkowski.html">On Tightest Packings in the Minkowski Plane</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">2</span></h3><ul><li><a class="wl wl-H" href="../zk/H-discrete-geometry.html">Discrete and extremal geometry</a></li><li><a class="wl wl-H" href="../zk/H-elementary-reproofs.html">Elementary / combinatorial re-proofs of known theorems</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-best-packing-inequality-in-the-minkowski-plane.html">R-best-packing-inequality-in-the-minkowski-plane</a></li><li><a class="wl wl-R" href="../zk/R-oler-packing-inequality.html">R-oler-packing-inequality</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-higher-dimensional-packing-inequality.html">Q-higher-dimensional-packing-inequality</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-folkman.html">Jon Folkman</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-03.html">Batch 03</a> · <a href="../method/batch-06.html">Batch 06</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

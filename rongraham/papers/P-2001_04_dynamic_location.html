@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynamic location problems with limited look-ahead · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="paper has-findings">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a class="here" href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#commentary">Commentary</a></li><li class="l3"><a href="#precis">Précis</a></li><li class="l3"><a href="#contributes">Contributes</a></li><li class="l3"><a href="#uses">Uses</a></li><li class="l3"><a href="#cites-own-earlier-work">Cites own earlier work</a></li><li class="l3"><a href="#links-typed-with-why">Links (typed, with why)</a></li><li class="l3"><a href="#fingerprints">Fingerprints</a></li><li class="l3"><a href="#readers-notes">Reader’s notes</a></li><li class="l3"><a href="#cited-by-later-appearances">Cited by / later appearances</a></li><li class="l3"><a href="#errata-found-by-reading">Errata found by reading</a></li><li class="l2"><a href="#findings">Findings</a></li><li class="l2"><a href="#connections">Connections</a></li><li class="l2"><a href="#backlinks">Linked from</a></li></ol></details></nav><article class="prose"><header class="bib"><p class="kicker"><a href="index.html">Papers</a> · <span class="mono">P-2001_04_dynamic_location</span> · research</p><h1><span class="tex-auto">Dynamic location problems with limited look-ahead</span></h1><p class="authors">F. R. K. Chung, R. L. Graham</p><p class="venue">Theoret. Comput. Sci. 261 (2001) 213–226 · 2001</p><p class="hubs"><a class="hub" href="../zk/H-combinatorial-algorithms.html">Combinatorial algorithms and generation</a><a class="hub" href="../zk/H-graph-distance-matrices-and-addressing.html">Graph distance matrices and addressing</a></p><p class="pdf"><a class="pdf-link" href="https://mathweb.ucsd.edu/~ronspubs/01_04_dynamic_location.pdf" rel="noopener">Original paper (PDF, UCSD)</a> <span class="muted small">on Graham’s publication page at UC San Diego</span></p></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><section class="commentary" aria-labelledby="commentary"><h2 id="commentary">Commentary</h2><p class="small muted">The project’s reading note on this paper, as written by the reader and extended by later batches.</p><dl class="meta"><dt>received</dt><dd>accepted 14 March 2000</dd><dt>promises</dt><dd><span class="muted">—</span></dd><dt>kind</dt><dd>research</dd><dt>source</dt><dd>2001_04_dynamic_location.pdf</dd><dt>text quality</dt><dd>text <span class="meta-c">super/subscripts (bars, [w]) partly lost; read in context</span></dd></dl><h3 id="precis">Précis</h3>
+<p>The motivation is web caching. There are <span class="math inline">k</span> servers in a metric space <span class="math inline">M</span>. Each request <span class="math inline">\sigma_t</span> is either served by moving a server to it, at cost <span class="math inline">c(\sigma_t)</span>, or left unserved, at cost <span class="math inline">\min_kd(S_k,\sigma_t)</span>. A <span class="math inline">(u,w)</span>-window algorithm sees the last <span class="math inline">u</span> requests and the next <span class="math inline">w</span>. The quantity studied is <span class="math inline">\rho(u,w)</span>, the best ratio to the off-line optimum OFF.</p>
+<ul>
+<li><p><strong>§2, the two-point graph <span class="math inline">G_0</span></strong> (<span class="math inline">d(0,1)=1</span>, <span class="math inline">c=2</span>, <span class="math inline">k=1</span>). <strong>Table 1</strong> (p.215 [pdf 3]) gives <span class="math inline">\rho(u,w)</span>:</p>
+<table>
+<thead>
+<tr>
+<th><span class="math inline">u\backslash w</span></th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>*</td>
+<td>4</td>
+<td>2</td>
+<td>2</td>
+<td>3/2</td>
+</tr>
+<tr>
+<td>1</td>
+<td>6</td>
+<td>3</td>
+<td>2</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>4</td>
+<td>8/3</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>10/3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Proofs are given only for <span class="math inline">\rho(0,2)=2</span> (Theorem 1) and <span class="math inline">\rho(2,0)=4</span> (Theorem 2): “the remaining ones can be proved in similar ways”. Theorems 3–4 (p.216 [pdf 4]): with move cost <span class="math inline">\gamma\ge2</span>, <span class="math inline">1+\frac2{w+2}\le\rho(0,w)\le1+\frac{4\gamma^2}{w}</span>.</p></li>
+<li><p><strong>§3, the classical <span class="math inline">k</span>-server model</strong> (no option (ii)). <strong>Fact 1</strong> (p.217 [pdf 5]): finite look-ahead does not help, <span class="math inline">\rho_k^{[w]}=\rho_k</span>. Repeating each request <span class="math inline">w</span> times defeats the window.</p></li>
+<li><p><strong>§4, excursions</strong> (Manasse–McGeoch–Sleator): a server may move to an intermediate point <span class="math inline">x</span> and serve from there.</p>
+<ul>
+<li><strong>Fact 2</strong> (p.219 [pdf 7]): <span class="math inline">\mathrm{OFF}\le2\,\overline{\mathrm{OFF}}</span>.</li>
+<li><strong>Lemma 1:</strong> <span class="math inline">\bar\rho_k^{[\infty]}\ge\rho_k</span>.</li>
+<li><strong>Conjecture 2:</strong> <span class="math inline">\bar\rho_k^{[\infty]}=\rho_k</span>.</li>
+<li><strong>Theorem 5</strong> (p.222 [pdf 10]): for <span class="math inline">k=1</span> there is an excursion algorithm with look-ahead <span class="math inline">w\ge2</span> costing at most <span class="math inline">(1+2/\lfloor w/2\rfloor)\,\overline{\mathrm{OFF}}</span>. It solves each block optimally and cuts at the shortest hop in the second half of the window. Hence Conjecture 2 holds for <span class="math inline">k=1</span>.</li>
+</ul></li>
+<li><p><strong>§5, the windex</strong> (pp.223–225 [pdf 11–13]). A survey of [3] = <a class="wl wl-P" href="../papers/P-1987_06_dynamic_search.html" title="Dynamic Search in Graphs">P-1987_06_dynamic_search</a> and [4] = <a class="wl wl-P" href="../papers/P-1989_03_dynamic_location.html" title="A Dynamic Location Problem for Graphs">P-1989_03_dynamic_location</a>:</p>
+<ul>
+<li>Theorem 6: the windex exists.</li>
+<li>Theorem 7: <span class="math inline">WX=2</span> iff median graph, iff retract of a cube.</li>
+<li>Theorem 8: finite windex iff retract of a product of cliques.</li>
+<li>Theorem 9: <span class="math inline">\bar\rho_1^{[w]}\ge1+1/w</span> for <span class="math inline">w&lt;WX</span>.</li>
+<li>Conjecture 3: the bound of Theorem 9 is best possible.</li>
+</ul></li>
+<li><p><strong>§6, open questions:</strong> windex for <span class="math inline">k&gt;1</span> (for <span class="math inline">K_3</span> with <span class="math inline">k=2</span> the values are 3, 3, 2, 2, …), <span class="math inline">C_5</span>, characterising <span class="math inline">WX_k&lt;\infty</span>, general metrics, excursion factors <span class="math inline">\gamma\ne1</span>, an efficient algorithm for <span class="math inline">\rho(u,w)</span>, and the <span class="math inline">\bar\lambda</span> values of cycles <span class="math inline">m/2</span> and <span class="math inline">m(m+1)/(2m+1)</span>.</p></li>
+</ul>
+<h3 id="contributes">Contributes</h3>
+<ul>
+<li><a class="wl wl-R" href="../zk/R-competitive-ratios-of-dynamic-location-with-memory-and-look-ahead-on-two-points.html" title="Competitive ratios of dynamic location with memory and look ahead on two points">R-competitive-ratios-of-dynamic-location-with-memory-and-look-ahead-on-two-points</a> — Table 1, Theorems 1–4, Fact 1</li>
+<li><a class="wl wl-R" href="../zk/R-excursion-algorithm-with-look-ahead-w-is-within-one-plus-two-over-half-w-of-optimal.html" title="Excursion algorithm with look ahead w is within one plus two over half w of optimal">R-excursion-algorithm-with-look-ahead-w-is-within-one-plus-two-over-half-w-of-optimal</a> — Fact 2, Lemma 1, Theorem 5</li>
+<li><a class="wl wl-Q" href="../zk/Q-windex-phenomenon-for-k-servers-and-computing-the-look-ahead-ratios.html" title="Windex phenomenon for k servers and computing the look ahead ratios">Q-windex-phenomenon-for-k-servers-and-computing-the-look-ahead-ratios</a> — §6, Conjecture 2</li>
+</ul>
+<h3 id="uses">Uses</h3>
+<ul>
+<li>Manasse–McGeoch–Sleator (excursions, the <span class="math inline">k</span>-server conjecture); Borodin–El-Yaniv survey.</li>
+</ul>
+<h3 id="cites-own-earlier-work">Cites own earlier work</h3>
+<ul>
+<li>[3] = <a class="wl wl-P" href="../papers/P-1987_06_dynamic_search.html" title="Dynamic Search in Graphs">P-1987_06_dynamic_search</a>, [4] = <a class="wl wl-P" href="../papers/P-1989_03_dynamic_location.html" title="A Dynamic Location Problem for Graphs">P-1989_03_dynamic_location</a>.</li>
+</ul>
+<h3 id="links-typed-with-why">Links (typed, with why)</h3>
+<ul>
+<li><code>partially-answers</code> → <a class="wl wl-Q" href="../zk/Q-is-there-a-window-k-algorithm-within-one-plus-one-over-k-of-the-optimal-cost.html" title="Is there a window k algorithm within one plus one over k of the optimal cost">Q-is-there-a-window-k-algorithm-within-one-plus-one-over-k-of-the-optimal-cost</a> — Theorem 5 is stated for any metric space, hence for graphs. It gives a window-<span class="math inline">w</span> algorithm with ratio <span class="math inline">1+2/\lfloor w/2\rfloor\approx1+4/w</span> against the excursion optimum. That is the 1989 model: the server sits anywhere and pays its distance to the request. So 1989’s Conjecture 10.2, <span class="math inline">(1+1/w)</span>, holds up to the constant 4, though the paper does not say so. Conjecture 3 is its companion lower bound.</li>
+<li><code>extends</code> → <a class="wl wl-R" href="../zk/R-finite-windex-graphs-are-the-weak-retracts-of-products-of-cliques.html" title="Finite windex graphs are the weak retracts of products of cliques">R-finite-windex-graphs-are-the-weak-retracts-of-products-of-cliques</a> — Theorem 8 restates it. The windex is now one point on a curve <span class="math inline">w\mapsto\bar\rho_1^{[w]}(G)</span>, with Theorem 5 bounding the curve everywhere.</li>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-graphs-of-windex-two-are-exactly-the-median-graphs.html" title="Graphs of windex two are exactly the median graphs">R-graphs-of-windex-two-are-exactly-the-median-graphs</a> — Theorem 7 restated (unique Steiner property, retract of <span class="math inline">Q_n</span>, majority-closed).</li>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-search-value-of-trees-cycles-and-general-bounds.html" title="Search value of trees cycles and general bounds">R-search-value-of-trees-cycles-and-general-bounds</a> — <span class="math inline">\bar\lambda(C_{2m})=m/2</span>, <span class="math inline">\bar\lambda(C_{2m+1})=m(m+1)/(2m+1)</span> (p.225) are <a class="ref wl-P" href="../papers/P-1987_06_dynamic_search.html" title="Dynamic Search in Graphs">1987_06</a>’s values.</li>
+<li><code>analogous-to</code> → <a class="wl wl-O" href="../zk/O-dynamic-search-on-a-graph-search-value-and-windex.html" title="Dynamic search on a graph search value and windex">O-dynamic-search-on-a-graph-search-value-and-windex</a> — the same object with a cost for moving the server.</li>
+<li><code>uses</code> → <a class="wl wl-A" href="../zk/A-chung.html" title="Fan R. K. Chung">A-chung</a>, <a class="wl wl-A" href="../zk/A-saks.html" title="Michael E. Saks">A-saks</a> (coauthor of [4]).</li>
+</ul>
+<h3 id="fingerprints">Fingerprints</h3>
+<ul>
+<li><span class="math inline">\rho(1,0)=6</span>, <span class="math inline">\rho(0,1)=4</span>, <span class="math inline">\rho(2,0)=4</span>, <span class="math inline">\rho(1,1)=3</span>, <span class="math inline">\rho(2,1)=8/3</span>, <span class="math inline">\rho(3,0)=10/3</span>, <span class="math inline">\rho(0,4)=3/2</span>, <span class="math inline">\rho(4,0)=3</span></li>
+<li><span class="math inline">1+\frac2{w+2}\le\rho(0,w)\le1+\frac{4\gamma^2}w</span>; <span class="math inline">(1+2/\lfloor w/2\rfloor)</span>; <span class="math inline">\mathrm{OFF}\le2\overline{\mathrm{OFF}}</span></li>
+<li>excursions: “requests are fires, servers are firehouses and assistants are fire trucks”</li>
+</ul>
+<h3 id="readers-notes">Reader’s notes</h3>
+<ul>
+<li>[reader-computation <code>check_01_04</code>] <strong>All nine entries of Table 1 with <span class="math inline">u+w\le3</span> are reproduced</strong> by an exact computation: 6, 4, 4, 3, 2, 10/3, 8/3, 2, 2.
+<ul>
+<li>Method: a deterministic <span class="math inline">(u,w)</span> strategy is a map from (server position, window contents) to “move or stay”. Adding the off-line work-function difference <span class="math inline">D=W_1-W_0\in[-3,3]</span> makes the game a finite graph. The strategy’s ratio is the largest cycle ratio (algorithm cost)/(OFF increment), found by bisection with a positive-cycle test (Bellman–Ford). Minimising over all <span class="math inline">2^{2^{u+w+1}}</span> strategies gives <span class="math inline">\rho(u,w)</span>.</li>
+<li><span class="math inline">u+w=4</span> (<span class="math inline">2^{32}</span> strategies) is out of reach by brute force, so the entries <span class="math inline">\rho(4,0)=3</span> and <span class="math inline">\rho(0,4)=\frac32</span> remain unchecked.</li>
+<li>Since the method is a finite decision procedure for each <span class="math inline">(u,w)</span>, it answers half of the paper’s “is there an efficient algorithm for <span class="math inline">\rho(u,w)</span>”: computable, yes; efficient, no.</li>
+</ul></li>
+<li>[reader’s inference] Theorem 9 is attributed to [4] (<a class="ref wl-P" href="../papers/P-1989_03_dynamic_location.html" title="A Dynamic Location Problem for Graphs">1989_03</a>), but <a class="ref wl-P" href="../papers/P-1989_03_dynamic_location.html" title="A Dynamic Location Problem for Graphs">1989_03</a> contains no such theorem. Its §10 states only the upper-bound Conjecture 10.2, and the reductions of §§3, 5 show only that bounded windows fail. Theorem 9 is therefore first stated here, without proof.</li>
+</ul>
+<h3 id="cited-by-later-appearances">Cited by / later appearances</h3><h3 id="errata-found-by-reading">Errata found by reading</h3>
+<ul>
+<li>p.225 [pdf 13]: “we have <span class="math inline">\rho(0;4)=3=\rho(t;0)</span> for all <span class="math inline">t\ge4</span> … if you cannot see into the future at all, then it does not help to see more than four steps into the past”. By Table 1 and by the sentence itself this must be <span class="math inline">\rho(4;0)</span>; <span class="math inline">\rho(0,4)=\frac32</span>.</li>
+<li>p.214 [pdf 2]: <span class="math inline">\rho(u,w):=\inf\mathrm{OPT}^{(u,w)}(\sigma)/\mathrm{OFF}(\sigma)</span> “over all <span class="math inline">\sigma</span>”. The intended definition is <span class="math inline">\inf_A\sup_\sigma</span> (or <span class="math inline">\limsup</span>) of <span class="math inline">A(\sigma)/\mathrm{OFF}(\sigma)</span>; as written it is an infimum over request sequences.</li>
+<li>p.218 [pdf 6]: “the inequality in (5)” refers to display (2).</li>
+<li>p.222 [pdf 10]: “if both Conjectures 1 and 2 hold” — no Conjecture 1 is stated anywhere in the paper. Presumably it is the <span class="math inline">k</span>-server conjecture <span class="math inline">\rho_k=k</span> of Manasse–McGeoch–Sleator.</li>
+<li>p.224 [pdf 12], Theorem 8: “<span class="math inline">WX(G)=\max\{m_i\}</span> for <span class="math inline">G</span> a retract of <span class="math inline">K_{m_1}\square\cdots\square K_{m_r}</span>” depends on the chosen product. With the paper’s definition of retract, which allows edges to collapse (1989’s <em>weak</em> retract), <span class="math inline">K_2</span> is a retract of <span class="math inline">K_3</span>, so the formula would give <span class="math inline">WX(K_2)=3</span>. The theorem of <a class="ref wl-P" href="../papers/P-1989_03_dynamic_location.html" title="A Dynamic Location Problem for Graphs">1989_03</a> says <span class="math inline">WX(G)=\omega(G)</span>. This repeats in a new form the defect of <a class="ref wl-P" href="../papers/P-1989_03_dynamic_location.html" title="A Dynamic Location Problem for Graphs">1989_03</a>’s §9 method (B) (see <a class="wl wl-P" href="../papers/P-1989_03_dynamic_location.html" title="A Dynamic Location Problem for Graphs">P-1989_03_dynamic_location</a>, Errata).</li>
+</ul>
+</section><section class="findings" aria-labelledby="findings"><h2 id="findings">Findings <span class="muted">2</span></h2><p class="small muted">Rows of the <a href="../method/findings.html">findings ledger</a> that concern this paper, with their verification (V-NN) and literature (L-NN) verdicts.</p><ol class="findings-list"><li><a class="fnum" href="../method/findings.html#f-140">#140</a><div class="fbody"><p class="claim">2001_04 excursion algorithm → 1989 window-k conjecture: Thm 5 already gives 1+4/w on every metric space; only the constant remains <span class="fkind">answer (partial)</span></p><p class="fstatus"><a class="ref" href="../method/V-06.html">V-06</a> <span class="vd vd-corr">CONFIRMED-WITH-CORRECTION</span>: bound 1+2/⌊w/2⌋ (=1+4/w only even w); 1989 conj asks 1+1/k; <span class="sl">likely-known</span></p></div></li><li><a class="fnum" href="../method/findings.html#f-144">#144</a><div class="fbody"><p class="claim">errata: <a class="ref wl-P" href="../papers/P-1999_03_recurrence.html" title="On the Limit of a Recurrence Relation">1999_03</a> Conj 1 false + g(6)=15 wrong; <a class="ref wl-P" href="../papers/P-2001_01_east.html" title="Combinatorics for the East Model">2001_01</a> S_n asymptotic off by 1/ln2; <a class="ref wl-P" href="../papers/P-2001_06_guessing_long.html" title="Guessing Secrets">2001_06</a> missing two intersecting triple-system families (slow check: 15 classes, 7 with τ≤2 vs 5 listed); <a class="ref wl-P" href="../papers/P-2001_07_permutations.html" title="Statistical Problems Involving Permutations with Restricted Positions">2001_07</a> Remark 3.4; 2001_04 Thm 9 misattributed <span class="fkind">errata</span></p><p class="fstatus"><span class="sl">reported</span></p></div></li></ol></section><section class="connections" aria-labelledby="connections"><h2 id="connections">Connections</h2><figure class="minitl"><svg viewBox="0 0 640 90" role="img" aria-label="Connected papers by year"><line class="axis" x1="20" x2="620" y1="44" y2="44"/><line class="tick" x1="96.7" x2="96.7" y1="40" y2="48"/><text x="96.7" y="62">1970</text><line class="tick" x1="200.6" x2="200.6" y1="40" y2="48"/><text x="200.6" y="62">1980</text><line class="tick" x1="304.4" x2="304.4" y1="40" y2="48"/><text x="304.4" y="62">1990</text><line class="tick" x1="408.3" x2="408.3" y1="40" y2="48"/><text x="408.3" y="62">2000</text><line class="tick" x1="512.1" x2="512.1" y1="40" y2="48"/><text x="512.1" y="62">2010</text><line class="tick" x1="616.0" x2="616.0" y1="40" y2="48"/><text x="616.0" y="62">2020</text><a href="P-1987_06_dynamic_search.html"><circle class="dot-m" cx="273.3" cy="34" r="3.2"><title>1987 · Dynamic Search in Graphs</title></circle></a><a href="P-1989_03_dynamic_location.html"><circle class="dot-m" cx="294.0" cy="34" r="3.2"><title>1989 · A Dynamic Location Problem for Graphs</title></circle></a><line class="self" x1="418.7" x2="418.7" y1="26" y2="62"/></svg><figcaption><span class="k k-m"></span>cited (Graham’s own references) <span class="k k-f"></span>found by the readers <span class="k k-ab"></span>strict uncited precedent (A/B)</figcaption></figure><div class="conn-group conn-cites"><h3>Cites (earlier papers it mentions) <span class="muted">2</span></h3><ul><li><a class="plink" href="P-1987_06_dynamic_search.html"><span class="py">1987</span> <span class="tex-auto">Dynamic Search in Graphs</span></a> — <span class="why tex-auto">, [4] = [[<a class="ref wl-P" href="../papers/P-1989_03_dynamic_location.html" title="A Dynamic Location Problem for Graphs">P-1989_03_dynamic_location</a>]].</span></li><li><a class="plink" href="P-1989_03_dynamic_location.html"><span class="py">1989</span> <span class="tex-auto">A Dynamic Location Problem for Graphs</span></a> — <span class="why tex-auto">, [4] = [[<a class="ref wl-P" href="../papers/P-1989_03_dynamic_location.html" title="A Dynamic Location Problem for Graphs">P-1989_03_dynamic_location</a>]].</span></li></ul></div></section><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1987_06_dynamic_search.html">Dynamic Search in Graphs</a></li><li><a class="wl wl-P" href="../papers/P-1989_03_dynamic_location.html">A Dynamic Location Problem for Graphs</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">3</span></h3><ul><li><a class="wl wl-H" href="../zk/H-bell-labs-applied-origins.html">Problems that walked in: Bell Labs origins</a></li><li><a class="wl wl-H" href="../zk/H-combinatorial-algorithms.html">Combinatorial algorithms and generation</a></li><li><a class="wl wl-H" href="../zk/H-graph-distance-matrices-and-addressing.html">Graph distance matrices and addressing</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">5</span></h3><ul><li><a class="wl wl-R" href="../zk/R-competitive-ratios-of-dynamic-location-with-memory-and-look-ahead-on-two-points.html">R-competitive-ratios-of-dynamic-location-with-memory-and-look-ahead-on-two-points</a></li><li><a class="wl wl-R" href="../zk/R-excursion-algorithm-with-look-ahead-w-is-within-one-plus-two-over-half-w-of-optimal.html">R-excursion-algorithm-with-look-ahead-w-is-within-one-plus-two-over-half-w-of-optimal</a></li><li><a class="wl wl-R" href="../zk/R-finite-windex-graphs-are-the-weak-retracts-of-products-of-cliques.html">R-finite-windex-graphs-are-the-weak-retracts-of-products-of-cliques</a></li><li><a class="wl wl-R" href="../zk/R-graphs-of-windex-two-are-exactly-the-median-graphs.html">R-graphs-of-windex-two-are-exactly-the-median-graphs</a></li><li><a class="wl wl-R" href="../zk/R-search-value-of-trees-cycles-and-general-bounds.html">R-search-value-of-trees-cycles-and-general-bounds</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-is-there-a-window-k-algorithm-within-one-plus-one-over-k-of-the-optimal-cost.html">Q-is-there-a-window-k-algorithm-within-one-plus-one-over-k-of-the-optimal-cost</a></li><li><a class="wl wl-Q" href="../zk/Q-windex-phenomenon-for-k-servers-and-computing-the-look-ahead-ratios.html">Q-windex-phenomenon-for-k-servers-and-computing-the-look-ahead-ratios</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-dynamic-search-on-a-graph-search-value-and-windex.html">O-dynamic-search-on-a-graph-search-value-and-windex</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">2</span></h3><ul><li><a class="wl wl-A" href="../zk/A-chung.html">Fan R. K. Chung</a></li><li><a class="wl wl-A" href="../zk/A-saks.html">Michael E. Saks</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/V-06.html">V-06</a> · <a href="../method/batch-28.html">Batch 28</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

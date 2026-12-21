@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constructing points through folding and intersection · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="paper has-findings">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a class="here" href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#commentary">Commentary</a></li><li class="l3"><a href="#precis">Précis</a></li><li class="l3"><a href="#contributes">Contributes</a></li><li class="l3"><a href="#uses">Uses</a></li><li class="l3"><a href="#cites-own-earlier-work">Cites own earlier work</a></li><li class="l3"><a href="#links-typed-with-why">Links (typed, with why)</a></li><li class="l3"><a href="#fingerprints">Fingerprints</a></li><li class="l3"><a href="#readers-notes">Reader’s notes</a></li><li class="l3"><a href="#errata-found-by-reading">Errata found by reading</a></li><li class="l2"><a href="#findings">Findings</a></li><li class="l2"><a href="#connections">Connections</a></li><li class="l2"><a href="#backlinks">Linked from</a></li></ol></details></nav><article class="prose"><header class="bib"><p class="kicker"><a href="index.html">Papers</a> · <span class="mono">P-2013_08_folding</span> · research</p><h1><span class="tex-auto">Constructing points through folding and intersection</span></h1><p class="authors">S. Butler, E. Demaine, R. Graham, T. Tachi</p><p class="venue">Int. J. Comput. Geom. Appl. 23 (2013) · 2013</p><p class="hubs"><a class="hub" href="../zk/H-discrete-geometry.html">Discrete and extremal geometry</a><a class="hub" href="../zk/H-polynomials-over-the-integers.html">Integer polynomials through their value sequences</a></p><p class="pdf"><a class="pdf-link" href="https://mathweb.ucsd.edu/~ronspubs/13_08_folding.pdf" rel="noopener">Original paper (PDF, UCSD)</a> <span class="muted small">on Graham’s publication page at UC San Diego</span></p></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><section class="commentary" aria-labelledby="commentary"><h2 id="commentary">Commentary</h2><p class="small muted">The project’s reading note on this paper, as written by the reader and extended by later batches.</p><dl class="meta"><dt>kind</dt><dd>research</dd><dt>source</dt><dd>2013_08_folding.pdf</dd><dt>text quality</dt><dd>text (15 pages; p.N = pdf N)</dd></dl><h3 id="precis">Précis</h3>
+<p><strong>The promised “Butler–Demaine–Graham–Tachi, in preparation” of <a class="wl wl-P" href="../papers/P-2012_04_origami.html" title="Origami rings">P-2012_04_origami</a></strong>, which it cites as [1] “to appear”.</p>
+<ul>
+<li><strong>Setup.</strong> Start from the line <span class="math inline">y=0</span> and the points <span class="math inline">(0,0)</span>, <span class="math inline">(1,0)</span>. <em>Fold</em>: through a known point, draw a line at angle <span class="math inline">i\pi/n</span> to a known line through it. <em>Intersect</em>: two lines give a point.</li>
+<li><strong>Theorem 1</strong> (p.2): an explicit description of the constructible points for <span class="math inline">n=3,4,5,6,8,10,12,24</span>.
+<ul>
+<li><span class="math inline">n=3</span>: the triangular lattice.</li>
+<li><span class="math inline">n=4</span>: dyadic rationals <span class="math inline">(a/2^k,b/2^k)</span>.</li>
+<li><span class="math inline">n=5</span>: <span class="math inline">\frac{a+b\sqrt5}2(1,0)+\frac{c+d\sqrt5}2(\frac12,\frac12\sqrt{5-2\sqrt5})</span> with parity conditions.</li>
+<li>and so on.</li>
+</ul></li>
+<li><strong>Lemma 2</strong> (p.3): constructions of <span class="math inline">(2,0)</span>, of scaling, and of sums.</li>
+<li><strong>Theorem 3</strong> (p.6): for <span class="math inline">n=8</span>, the point <span class="math inline">((a+b\sqrt2)/2^k,(c+d\sqrt2)/2^k)</span> needs only <span class="math inline">A\sum\lg(1+|\cdot|)+Bk+C</span> folds (logarithmic cost).</li>
+<li><strong>Theorem 4</strong> (p.9): a closure criterion. If additive groups <span class="math inline">X_n\ni0,1</span> and <span class="math inline">Y_n\ni0</span> are stable under the trigonometric multipliers <span class="math inline">CC_n,CS_n,SS_n</span>, then constructible points lie in <span class="math inline">X_n\times Y_n</span>. This gives the upper-bound halves of Theorem 1.</li>
+<li><strong>§6</strong> (pp.11–12):
+<ul>
+<li>The number <span class="math inline">a_n(k)</span> of points after <span class="math inline">k</span> generations is at most double-exponential.</li>
+<li>Open: how many points need at most <span class="math inline">m</span> lines?</li>
+<li>With the unit square as start, <span class="math inline">n=6</span> behaves like <span class="math inline">n=12</span>.</li>
+<li>“There remain many interesting problems to explore about how to fold a piece of paper.”</li>
+</ul></li>
+</ul>
+<h3 id="contributes">Contributes</h3>
+<ul>
+<li><a class="wl wl-R" href="../zk/R-folding-at-multiples-of-pi-over-n-constructs-explicit-point-sets-for-n-up-to-24.html" title="Folding at multiples of pi over n constructs explicit point sets for n up to 24">R-folding-at-multiples-of-pi-over-n-constructs-explicit-point-sets-for-n-up-to-24</a></li>
+<li><a class="wl wl-Q" href="../zk/Q-how-many-points-are-constructible-with-at-most-m-folds.html" title="How many points are constructible with at most m folds">Q-how-many-points-are-constructible-with-at-most-m-folds</a></li>
+</ul>
+<h3 id="uses">Uses</h3>
+<ul>
+<li>Trigonometric multipliers <span class="math inline">CC_n(i,j)</span>, <span class="math inline">CS_n(i,j)</span>, <span class="math inline">SS_n(i,j)</span> from solving the intersection equations.</li>
+</ul>
+<h3 id="cites-own-earlier-work">Cites own earlier work</h3>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2012_04_origami.html" title="Origami rings">P-2012_04_origami</a> [1].</li>
+</ul>
+<h3 id="links-typed-with-why">Links (typed, with why)</h3>
+<ul>
+<li><code>special-case-of</code> → <a class="wl wl-R" href="../zk/R-origami-constructible-points-with-angles-multiple-of-pi-over-n-form-z-zeta-n-or-z-zeta-n-one-over-n.html" title="Origami constructible points with angles multiple of pi over n form z zeta n or z zeta n one over n">R-origami-constructible-points-with-angles-multiple-of-pi-over-n-form-z-zeta-n-or-z-zeta-n-one-over-n</a> — <a class="ref wl-P" href="../papers/P-2012_04_origami.html" title="Origami rings">2012_04</a> settles all <span class="math inline">n</span> at once as a ring. This paper does eight <span class="math inline">n</span> by hand, plus cost (Theorem 3). Despite the publication order it is the earlier work. [reader-computation: the <span class="math inline">n=5</span> form equals <span class="math inline">\mathbb Z[\zeta_5]</span> in coordinates, below]</li>
+<li><code>fulfils-promise-of</code> → <a class="wl wl-P" href="../papers/P-2012_04_origami.html" title="Origami rings">P-2012_04_origami</a> — the “in preparation” item.</li>
+<li><code>could-apply-to</code> → <a class="wl wl-Q" href="../zk/Q-which-subrings-of-the-complex-plane-are-origami-rings.html" title="Which subrings of the complex plane are origami rings">Q-which-subrings-of-the-complex-plane-are-origami-rings</a> — Theorem 4’s closure criterion is a ready tool for the <em>upper</em> half of identifying <span class="math inline">R(U)</span> for non-cyclic angle sets, e.g. <span class="math inline">\{0,\pi/4,\pi/2\}</span> giving <span class="math inline">\mathbb Z+i\mathbb Z</span>. Find additive <span class="math inline">X,Y</span> stable under the multipliers of the given angles. [reader’s inference]</li>
+</ul>
+<h3 id="fingerprints">Fingerprints</h3>
+<ul>
+<li><span class="math inline">n=3,4,5,6,8,10,12,24</span>; 22.5°; generations <span class="math inline">2,4,8,20,60,204</span> (<span class="math inline">n=3</span>); <span class="math inline">2,8,39,277</span> (<span class="math inline">n=4</span>); <span class="math inline">2,14,176</span>; <span class="math inline">2,22,529</span>; <span class="math inline">2,44,3239</span>; <span class="math inline">2,74,18195</span>; <span class="math inline">a_n(k+1)\le a_n(k)^2n(n-1)/2</span>; <span class="math inline">(1/\sqrt5,0)</span></li>
+</ul>
+<h3 id="readers-notes">Reader’s notes</h3>
+<ul>
+<li>[reader-computation <code>check_13_08</code>] Exact generation-by-generation construction reproduces the printed counts:
+<ul>
+<li><span class="math inline">n=3</span>: <span class="math inline">[2,4,8,20,60,204]</span></li>
+<li><span class="math inline">n=4</span>: <span class="math inline">[2,8,39,277]</span></li>
+<li><span class="math inline">n=5</span>: <span class="math inline">[2,14,176]</span></li>
+<li><span class="math inline">n=6</span>: <span class="math inline">[2,22,529]</span></li>
+<li><span class="math inline">n=8</span>: <span class="math inline">[2,44,3239]</span></li>
+<li><span class="math inline">n=10</span>: <span class="math inline">[2,74,18195]</span></li>
+</ul></li>
+<li>[reader-computation] Lemma 2’s construction of <span class="math inline">(2,0)</span> works for <span class="math inline">n=3,4,5,7,9</span>.</li>
+<li>[reader-computation] The <span class="math inline">n=5</span> generator <span class="math inline">(\frac12,\frac12\sqrt{5-2\sqrt5})=(\varphi-1)e^{i\pi/5}</span> is a unit times a root of unity, consistent with <span class="math inline">\mathbb Z[\zeta_5]</span> of <a class="ref wl-P" href="../papers/P-2012_04_origami.html" title="Origami rings">2012_04</a>.</li>
+</ul>
+<h3 id="errata-found-by-reading">Errata found by reading</h3>
+<ul>
+<li>p.12: from <span class="math inline">a_n(0)=2</span> and <span class="math inline">a_n(k+1)\le\binom{a_n(k)}2n(n-1)&lt;(na_n(k))^2/2</span>, the paper concludes <span class="math inline">a_n(k)\le n^{2^{k+1}-2}/2^{2^k-1}</span>. This is false.
+<ul>
+<li>It fails already at <span class="math inline">k=0</span> (the right side is <span class="math inline">1&lt;2</span>), and at <span class="math inline">k=1</span> for <span class="math inline">n\ge5</span>.
+<ul>
+<li>The printed expression is the exact solution of <span class="math inline">a(k+1)=(na(k))^2/2</span> with <span class="math inline">a(0)=1</span>. Starting from the stated <span class="math inline">a(0)=2</span>, the same iteration gives <span class="math inline">a_n(k)\le2n^{2^{k+1}-2}</span>, a factor <span class="math inline">2^{2^k}</span> above the printed bound.</li>
+</ul></li>
+<li>[reader-computation <code>check_13_08</code>] The printed bound is violated by the paper’s own counts at <span class="math inline">(n,k)=(3,0),(4,0),(5,0),(5,1),(6,0),(6,1),(8,0),(8,1),(10,0),(10,1)</span>. <span class="math inline">2n^{2^{k+1}-2}</span> holds for all of them.</li>
+<li>The conclusion “at most double exponential” is unaffected.</li>
+</ul></li>
+</ul></section><section class="findings" aria-labelledby="findings"><h2 id="findings">Findings <span class="muted">2</span></h2><p class="small muted">Rows of the <a href="../method/findings.html">findings ledger</a> that concern this paper, with their verification (V-NN) and literature (L-NN) verdicts.</p><ol class="findings-list"><li><a class="fnum" href="../method/findings.html#f-189">#189</a><div class="fbody"><p class="claim">2013_08 Thm 4 closure criterion → which subrings are origami rings <span class="fkind">could-apply</span></p><p class="fstatus"><span class="sl">priority-high</span></p></div></li><li><a class="fnum" href="../method/findings.html#f-193">#193</a><div class="fbody"><p class="claim">errata ~20: <a class="ref wl-P" href="../papers/P-2013-mis_18_digits.html" title="Sets of reals with few m-tuple sums">mis_18</a> uniqueness false ({0,1,3,4}); 2013_08 double-exponential bound fails on own counts; <a class="ref wl-P" href="../papers/P-2013_07_irregularities.html" title="A note on irregularities of distribution">2013_07</a> Warmus x13 misprint; <a class="ref wl-P" href="../papers/P-2013_03_Egyptian.html" title="Paul Erdős and Egyptian fractions">2013_03</a> three misprints; <a class="ref wl-P" href="../papers/P-2013_01_descent.html" title="Inversion-descent polynomials for restricted permutations">2013_01</a> published erratum verified <span class="fkind">errata</span></p><p class="fstatus"><span class="sl">reported</span></p></div></li></ol></section><section class="connections" aria-labelledby="connections"><h2 id="connections">Connections</h2><figure class="minitl"><svg viewBox="0 0 640 90" role="img" aria-label="Connected papers by year"><line class="axis" x1="20" x2="620" y1="44" y2="44"/><line class="tick" x1="96.7" x2="96.7" y1="40" y2="48"/><text x="96.7" y="62">1970</text><line class="tick" x1="200.6" x2="200.6" y1="40" y2="48"/><text x="200.6" y="62">1980</text><line class="tick" x1="304.4" x2="304.4" y1="40" y2="48"/><text x="304.4" y="62">1990</text><line class="tick" x1="408.3" x2="408.3" y1="40" y2="48"/><text x="408.3" y="62">2000</text><line class="tick" x1="512.1" x2="512.1" y1="40" y2="48"/><text x="512.1" y="62">2010</text><line class="tick" x1="616.0" x2="616.0" y1="40" y2="48"/><text x="616.0" y="62">2020</text><a href="P-2015-pre_paperclip.html"><circle class="dot-f" cx="564.1" cy="54" r="3.2"><title>2015 · Paperclip Graphs</title></circle></a><a href="P-2012_04_origami.html"><circle class="dot-f" cx="532.9" cy="54" r="3.2"><title>2012 · Origami rings</title></circle></a><a href="P-2012_04_origami.html"><circle class="dot-m" cx="532.9" cy="34" r="3.2"><title>2012 · Origami rings</title></circle></a><line class="self" x1="543.3" x2="543.3" y1="26" y2="62"/></svg><figcaption><span class="k k-m"></span>cited (Graham’s own references) <span class="k k-f"></span>found by the readers <span class="k k-ab"></span>strict uncited precedent (A/B)</figcaption></figure><div class="conn-group conn-cites"><h3>Cites (earlier papers it mentions) <span class="muted">1</span></h3><ul><li><a class="plink" href="P-2012_04_origami.html"><span class="py">2012</span> <span class="tex-auto">Origami rings</span></a> — <span class="why tex-auto">[1].</span></li></ul></div><div class="conn-group conn-fout"><h3>Found links to earlier papers <span class="muted">2</span></h3><ul><li><span class="lt lt-other">fulfils-promise-of</span> <a class="plink" href="P-2012_04_origami.html"><span class="py">2012</span> <span class="tex-auto">Origami rings</span></a> — <span class="why tex-auto">the "in preparation" item.</span></li><li><span class="lt lt-other">promise-fulfilled-by</span> <a class="plink" href="P-2012_04_origami.html"><span class="py">2012</span> <span class="tex-auto">Origami rings</span></a> — <span class="why tex-auto">the "Butler–Demaine–Graham–Tachi, in preparation" item, published 2013 (batch 36)</span></li></ul></div><div class="conn-group conn-fin"><h3>Found links from later papers <span class="muted">1</span></h3><ul><li><span class="lt lt-analogy">analogous-to</span> <a class="plink" href="P-2015-pre_paperclip.html"><span class="py">2015</span> <span class="tex-auto">Paperclip Graphs</span></a> — <span class="why tex-auto">and [[P-2013_08_folding]] — the other Butler–Demaine–Graham folding papers of the same years (2012_04, 2013_08). Same group, same "fold count" flavour (2013_08 counts folds per point, here $\mathrm{fold}(G)$ per graph); no mathematical overlap.</span></li></ul></div></section><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2012_04_origami.html">Origami rings</a></li><li><a class="wl wl-P" href="../papers/P-2015-pre_paperclip.html">Paperclip Graphs</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">2</span></h3><ul><li><a class="wl wl-H" href="../zk/H-discrete-geometry.html">Discrete and extremal geometry</a></li><li><a class="wl wl-H" href="../zk/H-polynomials-over-the-integers.html">Integer polynomials through their value sequences</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-folding-at-multiples-of-pi-over-n-constructs-explicit-point-sets-for-n-up-to-24.html">R-folding-at-multiples-of-pi-over-n-constructs-explicit-point-sets-for-n-up-to-24</a></li><li><a class="wl wl-R" href="../zk/R-origami-constructible-points-with-angles-multiple-of-pi-over-n-form-z-zeta-n-or-z-zeta-n-one-over-n.html">R-origami-constructible-points-with-angles-multiple-of-pi-over-n-form-z-zeta-n-or-z-zeta-n-one-over-n</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-how-many-points-are-constructible-with-at-most-m-folds.html">Q-how-many-points-are-constructible-with-at-most-m-folds</a></li><li><a class="wl wl-Q" href="../zk/Q-which-subrings-of-the-complex-plane-are-origami-rings.html">Q-which-subrings-of-the-complex-plane-are-origami-rings</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">3</span></h3><ul><li><a class="wl wl-A" href="../zk/A-butler-s.html">Steve Butler</a></li><li><a class="wl wl-A" href="../zk/A-demaine.html">Erik D. Demaine</a></li><li><a class="wl wl-A" href="../zk/A-tachi.html">Tomohiro Tachi</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-36.html">Batch 36</a> · <a href="../writings/portrait.html">Portrait</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

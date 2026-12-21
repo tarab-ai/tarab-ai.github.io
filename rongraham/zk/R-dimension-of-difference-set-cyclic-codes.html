@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dimension of difference set cyclic codes · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-dimension-of-difference-set-cyclic-codes</span></p><h1>Dimension of difference set cyclic codes</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1966_02_information_symbols.html">P-1966_02_information_symbols</a></dd></dl><p><strong>Statement.</strong> (Theorem 2’, p.1067 [pdf 11].) Let <span class="math inline">d_1,\dots,d_l</span> be a Singer difference set modulo <span class="math inline">n=p^{2s}+p^s+1</span> (<span class="math inline">p</span> prime, <span class="math inline">l=p^s+1</span>), <span class="math inline">\theta(x)=\sum_{i=1}^lx^{d_i}</span>, and <span class="math inline">R=GF(p)[x]/(x^n-1)</span>. Then the cyclic code <span class="math inline">R\,\theta(x)</span> has <span class="math display">\text{dimension }\binom{p+1}2^{\!s}+1\qquad\text{and minimum distance }p^s+1 .</span></p>
+<p>Steps:</p>
+<ul>
+<li>(Appendix B, pp.1069–1070) the dimension is the rank of the circulant of <span class="math inline">\theta</span>, which equals the number of zeros of <span class="math inline">x^n-1</span> that are not zeros of <span class="math inline">\theta</span>;</li>
+<li>(Theorem 1, p.1058 [pdf 2]) that number equals the number of <span class="math inline">t</span>, <span class="math inline">1\le t\le n</span>, such that <span class="math inline">\binom{tr}{jr}\not\equiv0\pmod p</span> for some <span class="math inline">1\le j\le t-1</span>, where <span class="math inline">r=p^s-1</span> (Lemma 1: <span class="math inline">\theta(\zeta^t)</span> is, up to a unit, <span class="math inline">\sum_{j=1}^{t-1}\binom{tr}{jr}\nu^{tr(d_1-d_2)j}</span>; Lemma 2: since <span class="math inline">d_1-d_2</span> can be any non-zero residue, this vanishes iff all the binomials do);</li>
+<li>(Corollary 1, p.1061) hence the dimension is the same for every Singer difference set;</li>
+<li>(Theorem 2) the count is <span class="math inline">\binom{p+1}2^s</span> plus one for <span class="math inline">t=n</span> — see <a class="wl wl-R" href="../zk/R-digit-sums-of-multiples-of-p-to-the-s-minus-one.html" title="Digit sums of multiples of p to the s minus one">R-digit-sums-of-multiples-of-p-to-the-s-minus-one</a>;</li>
+<li>(Section V) <span class="math inline">\zeta^t</span> is a zero for <span class="math inline">t=1,\dots,p^s</span> (<span class="math inline">p^s</span> consecutive powers), so by the BCH argument the minimum distance is <span class="math inline">\ge p^s+1</span>; <span class="math inline">\theta</span> itself has weight <span class="math inline">p^s+1</span>.</li>
+</ul>
+<p>Equivalent statement [reader’s remark, following the paper’s abstract]: the incidence matrix of the Desarguesian projective plane of order <span class="math inline">q=p^s</span> has rank <span class="math inline">\binom{p+1}2^s+1</span> over <span class="math inline">GF(p)</span>.</p>
+<p><strong>Context.</strong> Settles the number of information symbols of Weldon’s difference-set cyclic codes, known before only numerically (<span class="math inline">3^s+1</span> for <span class="math inline">p=2</span>, <span class="math inline">s\le5</span>).</p>
+<p>[reader-computation] Circulant ranks for <span class="math inline">q=2,3,4,5,7,8,9,16</span>: 4, 7, 10, 16, 29, 28, 37, 82, as predicted.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1966_02_information_symbols.html" title="On the Number of Information Symbols in Difference-Set Cyclic Codes">P-1966_02_information_symbols</a> pp.1058, 1061, 1067 [pdf 2, 5, 11] — introduced</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-singer-difference-set.html" title="Singer difference set">O-singer-difference-set</a></li>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-digit-sums-of-multiples-of-p-to-the-s-minus-one.html" title="Digit sums of multiples of p to the s minus one">R-digit-sums-of-multiples-of-p-to-the-s-minus-one</a> — the counting half.</li>
+<li><code>uses</code> → <a class="wl wl-T" href="../zk/T-carry-free-addition-criterion-for-binomials-mod-p.html" title="Carry free addition criterion for binomials mod p">T-carry-free-addition-criterion-for-binomials-mod-p</a></li>
+<li><code>analogous-to</code> ← <a class="wl wl-R" href="../zk/R-constant-weight-code-lower-bounds-from-partitions-by-symmetric-functions.html" title="Constant weight code lower bounds from partitions by symmetric functions">R-constant-weight-code-lower-bounds-from-partitions-by-symmetric-functions</a> — Graham’s second coding paper built on difference sets / <span class="math inline">S_t</span>-sets, thirteen years after <a class="ref wl-P" href="../papers/P-1966_02_information_symbols.html" title="On the Number of Information Symbols in Difference-Set Cyclic Codes">1966_02</a>. (batch 12)</li>
+<li><code>analogous-to</code> ← <a class="wl wl-P" href="../papers/P-1980_02_t_designs.html" title="On the structure of t-designs">P-1980_02_t_designs</a> — (batch 13) again a rank of an incidence structure (<span class="math inline">t</span>-subsets against <span class="math inline">k</span>-subsets, over <span class="math inline">\mathbb Z</span>) computed by exhibiting an explicit basis of polynomials.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">4</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1966_02_information_symbols.html">On the Number of Information Symbols in Difference-Set Cyclic Codes</a></li><li><a class="wl wl-P" href="../papers/P-1980_02_t_designs.html">On the structure of t-designs</a></li><li><a class="wl wl-P" href="../papers/P-1990_09_bootstrap.html">Balanced Design of Bootstrap Simulations</a></li><li><a class="wl wl-P" href="../papers/P-1992_04_binomial_codes.html">Binomial coefficient codes over GF(2)</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">2</span></h3><ul><li><a class="wl wl-H" href="../zk/H-bell-labs-applied-origins.html">Problems that walked in: Bell Labs origins</a></li><li><a class="wl wl-H" href="../zk/H-coding-theory.html">Coding theory and finite geometry</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-constant-weight-code-lower-bounds-from-partitions-by-symmetric-functions.html">R-constant-weight-code-lower-bounds-from-partitions-by-symmetric-functions</a></li><li><a class="wl wl-R" href="../zk/R-digit-sums-of-multiples-of-p-to-the-s-minus-one.html">R-digit-sums-of-multiples-of-p-to-the-s-minus-one</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">2</span></h3><ul><li><a class="wl wl-O" href="../zk/O-binomial-coefficient-code.html">O-binomial-coefficient-code</a></li><li><a class="wl wl-O" href="../zk/O-singer-difference-set.html">O-singer-difference-set</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">2</span></h3><ul><li><a class="wl wl-A" href="../zk/A-macwilliams.html">(Florence) Jessie MacWilliams</a></li><li><a class="wl wl-A" href="../zk/A-weldon.html">E. J. Weldon, Jr.</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-02.html">Batch 02</a> · <a href="../method/batch-12.html">Batch 12</a> · <a href="../method/batch-13.html">Batch 13</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

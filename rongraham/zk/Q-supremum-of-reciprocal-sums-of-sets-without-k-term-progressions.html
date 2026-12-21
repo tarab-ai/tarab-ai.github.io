@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supremum of reciprocal sums of sets without k term progressions · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-supremum-of-reciprocal-sums-of-sets-without-k-term-progressions</span></p><h1>Supremum of reciprocal sums of sets without k term progressions</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">P-1980_11_number_theory</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus (as of 1980_11)</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> pp.11–12 [pdf 7–8], §2.) Set <span class="math inline">\alpha_k=\sup_{A_k}\sum_{a\in A_k}\frac1a</span>, “where <span class="math inline">A_k</span> ranges over all sets of positive integers which do not contain a <span class="math inline">k</span>-term A.P. As far as we know, <span class="math inline">\alpha_k=\infty</span> is possible, but this seems unlikely. The best lower bound known for <span class="math inline">\alpha_k</span> is due to Gerver: <span class="math inline">\alpha_k&gt;(1+o(1))k\log k</span>. Trivially, <span class="math inline">\alpha_k\ge\frac12\log W(k)</span>. It would be interesting to show that <span class="math display">\alpha_k/\log W(k)&gt;\tfrac12+c\qquad\text{or even}\qquad\lim_{k\to\infty}\alpha_k/\log W(k)=\infty</span> but at present we have no idea how to attack these questions.”</p>
+<p><strong>Context.</strong> <span class="math inline">\alpha_k&lt;\infty</span> for all <span class="math inline">k</span> is exactly the $3000 conjecture. The “trivial” bound: a 2-colouring of <span class="math inline">[1,W(k)-1]</span> without monochromatic <span class="math inline">k</span>-term A.P. has a class with reciprocal sum at least <span class="math inline">\frac12\sum_{n&lt;W(k)}\frac1n</span>. [reader’s inference] So the two requests compare the <em>harmonic</em> density of progression-free sets with the logarithm of the <em>colouring</em> threshold — the same comparison of density and partition versions that runs through §2.</p>
+<p><strong>Later history.</strong> [external — verify] <span class="math inline">\alpha_3&lt;\infty</span> follows from Bloom–Sisask (2020); numerical lower bounds for <span class="math inline">\alpha_3</span> (about 3.008, Wróblewski) are known; finiteness for <span class="math inline">k\ge4</span> is open.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> pp.11–12 [pdf 7–8] — stated (§2)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>special-case-of</code> → <a class="wl wl-Q" href="../zk/Q-erdos-conjecture-divergent-reciprocal-sum-forces-long-arithmetic-progressions.html" title="Erdos conjecture divergent reciprocal sum forces long arithmetic progressions">Q-erdos-conjecture-divergent-reciprocal-sum-forces-long-arithmetic-progressions</a> — <span class="math inline">\alpha_k&lt;\infty</span> for every <span class="math inline">k</span> is that conjecture.</li>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-van-der-waerden-numbers.html" title="Van der waerden numbers">O-van-der-waerden-numbers</a> — the normalisation is by <span class="math inline">\log W(k)</span>.</li>
+<li><code>could-apply-to</code> → <a class="wl wl-Q" href="../zk/Q-growth-of-van-der-waerden-numbers.html" title="Growth of van der waerden numbers">Q-growth-of-van-der-waerden-numbers</a> — hypothesis: Gerver’s <span class="math inline">\alpha_k&gt;(1+o(1))k\log k</span> together with any proof of <span class="math inline">\alpha_k\le C\log W(k)</span> would give <span class="math inline">W(k)\ge k^{k/C}</span>, beating Berlekamp’s <span class="math inline">k2^k</span>; conversely Berlekamp plus the trivial bound gives only <span class="math inline">\alpha_k\ge(\frac{\log2}2+o(1))k</span>, so Gerver’s construction already shows the trivial inequality is not sharp unless <span class="math inline">W(k)\ge k^{2k}</span>.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-erdos-conjecture-divergent-reciprocal-sum-forces-long-arithmetic-progressions.html">Q-erdos-conjecture-divergent-reciprocal-sum-forces-long-arithmetic-progressions</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-van-der-waerden-numbers.html">O-van-der-waerden-numbers</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

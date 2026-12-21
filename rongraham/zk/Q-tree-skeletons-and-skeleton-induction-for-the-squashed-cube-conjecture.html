@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tree skeletons and skeleton induction for the squashed cube conjecture · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-tree-skeletons-and-skeleton-induction-for-the-squashed-cube-conjecture</span></p><h1>Tree skeletons and skeleton induction for the squashed cube conjecture</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1976_06_skeletons.html">P-1976_06_skeletons</a></dd><dt>status</dt><dd>solved-externally (as a consequence of Winkler 1983 [external — verify]: N(G) ≤ n−1 for all graphs); open in the corpus so far</dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1976_06_skeletons.html" title="On addressing graphs which have simple skeletons">1976_06</a> p.6 [pdf 6].) “It seems likely that a similar result holds as long as the skeleton of <span class="math inline">G</span> is an arbitrary tree although at present we do not see how to do this. More generally, it may be true that … if a graph <span class="math inline">G</span> has a skeleton <span class="math inline">H</span> satisfying (2) then <span class="math inline">G</span> itself also satisfies (2)”, where (2) is <span class="math inline">N(G)\le|V(G)|-1</span>.</p>
+<p><strong>Context.</strong> The first part asks to extend Theorems 1–3 (complete graph, path, star) to tree skeletons by the same method; the second would make skeletons an induction scheme for the squashed-cube conjecture.</p>
+<p>[reader-computation <code><a class="ref wl-P" href="../papers/P-1976_06_skeletons.html" title="On addressing graphs which have simple skeletons">1976_06</a></code>] (a) The method of the paper — keep one product per skeleton edge, enlarge its two sides, add one product per outside vertex — <strong>had a solution in every case tested</strong>: all 85,056 graphs with a path skeleton of 2–5 vertices and 3–4 outside vertices, and several thousand random graphs with tree skeletons of up to 8 vertices and up to 6 outside vertices (backtracking over the outside vertices’ choices). (b) No <em>local</em> rule was found: the paper’s rule for paths fails on 6 vertices; rooted rules of the same kind (anchor = least neighbour in preorder; drop the vertex from the cuts where its deficiency changes, with the choice of “first change / last change / every change” depending on the direction of the edge) pass all 251,976 cases with at most three outside vertices and fail rarely with four. So the difficulty is coordination among outside vertices, not existence.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1976_06_skeletons.html" title="On addressing graphs which have simple skeletons">P-1976_06_skeletons</a> p.6 [pdf 6] — posed</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>special-case-of</code> → <a class="wl wl-Q" href="../zk/Q-squashed-cube-conjecture-n-minus-one.html" title="Squashed cube conjecture n minus one">Q-squashed-cube-conjecture-n-minus-one</a></li>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-skeleton-of-a-graph.html" title="Skeleton of a graph">O-skeleton-of-a-graph</a>, <a class="wl wl-T" href="../zk/T-extending-the-cuts-of-a-skeleton.html" title="Extending the cuts of a skeleton">T-extending-the-cuts-of-a-skeleton</a></li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1976_06_skeletons.html" title="On addressing graphs which have simple skeletons">P-1976_06_skeletons</a>, <a class="wl wl-R" href="../zk/R-addressing-bound-for-graphs-with-a-complete-path-or-star-skeleton.html" title="Addressing bound for graphs with a complete path or star skeleton">R-addressing-bound-for-graphs-with-a-complete-path-or-star-skeleton</a></li>
+<li><code>could-apply-to</code> ← <a class="wl wl-P" href="../papers/P-1976_06_skeletons.html" title="On addressing graphs which have simple skeletons">P-1976_06_skeletons</a>, <a class="wl wl-T" href="../zk/T-extending-the-cuts-of-a-skeleton.html" title="Extending the cuts of a skeleton">T-extending-the-cuts-of-a-skeleton</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1976_06_skeletons.html">On addressing graphs which have simple skeletons</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-graph-distance-matrices-and-addressing.html">Graph distance matrices and addressing</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-addressing-bound-for-graphs-with-a-complete-path-or-star-skeleton.html">R-addressing-bound-for-graphs-with-a-complete-path-or-star-skeleton</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-extending-the-cuts-of-a-skeleton.html">T-extending-the-cuts-of-a-skeleton</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-squashed-cube-conjecture-n-minus-one.html">Q-squashed-cube-conjecture-n-minus-one</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charging footrule displacement to inversions and critical configurations of cycles · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-T">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="techniques.html">Techniques</a> · <span class="mono">T-charging-footrule-displacement-to-inversions-and-critical-configurations-of-cycles</span></p><h1>Charging footrule displacement to inversions and critical configurations of cycles</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1977_04_spearmans.html">P-1977_04_spearmans</a></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1977_04_spearmans.html" title="Spearman&#x27;s footrule as a measure of disarray">1977_04</a> pp.265–266 [pdf 4–5].) To prove <span class="math inline">D(\pi)\ge I(\pi)+T(\pi)</span>:</p>
+<ol type="1">
+<li><em>Two types of inversion.</em> An inversion <span class="math inline">[k;l]</span> (<span class="math inline">k&lt;l</span>, <span class="math inline">\pi(k)&gt;\pi(l)</span>) is of Type I if <span class="math inline">\pi(k)\ge l</span> and of Type II if <span class="math inline">\pi(l)\le k</span>; every inversion is of at least one type. For fixed <span class="math inline">k</span> the Type I inversions <span class="math inline">[k;y]</span> have <span class="math inline">k&lt;y\le\pi(k)</span>, so there are at most <span class="math inline">\pi(k)-k</span>; for fixed <span class="math inline">l</span> the Type II inversions number at most <span class="math inline">l-\pi(l)</span>. Since <span class="math inline">D=\sum_{\pi(k)&gt;k}(\pi(k)-k)+\sum_{\pi(l)&lt;l}(l-\pi(l))</span>, this gives <span class="math inline">D\ge\#\text{Type I}+\#\text{Type II}\ge I</span>.</li>
+<li><em>Where the slack is.</em> The first inequality loses 1 for each <span class="math inline">y</span> with <span class="math inline">k&lt;y\le\pi(k)&lt;\pi(y)</span> (3.6) and each <span class="math inline">x</span> with <span class="math inline">\pi(x)&lt;\pi(l)\le x&lt;l</span> (3.7); the second loses 1 for each inversion of both types (3.8). These are the <em>critical configurations</em>.</li>
+<li><em>Each <span class="math inline">m</span>-cycle has at least <span class="math inline">m-1</span> critical configurations.</em> Induction on <span class="math inline">m</span>, by contradiction. Case 1: some <span class="math inline">x</span> in the cycle has <span class="math inline">x&lt;\pi(x)&lt;\pi^2(x)</span> (3.6′); Case 2: the mirror image (3.7′). Delete <span class="math inline">x</span> from the cycle: the <span class="math inline">(m-1)</span>-cycle left has at least one critical configuration fewer. Case 3: some <span class="math inline">x</span> has <span class="math inline">x&lt;\pi^2(x)&lt;\pi(x)&lt;\pi^3(x)</span>; Case 4: <span class="math inline">y&gt;\pi^2(y)&gt;\pi(y)&gt;\pi^3(y)</span>. Delete the two elements <span class="math inline">\pi(x),\pi^2(x)</span> and lose at least two configurations. If none of the cases occurs, then for the least element <span class="math inline">c</span> of the cycle <span class="math inline">\pi^{k+2}(c)</span> lies strictly between <span class="math inline">\pi^k(c)</span> and <span class="math inline">\pi^{k+1}(c)</span> for every <span class="math inline">k\ge0</span> — the orbit nests forever, impossible in a cycle. [Cases 3–4 read from the page image] Summing over cycles, <span class="math inline">D-I\ge\sum(|C|-1)=n-C(\pi)=T</span>.</li>
+</ol>
+<p>For the other direction (<span class="math inline">D\le2I</span>) the argument is a walk: an adjacent transposition changes <span class="math inline">D</span> by 0 or 2.</p>
+<p><strong>Why it works.</strong> Displacement <span class="math inline">|\pi(k)-k|</span> counts the positions an element must cross; each crossing is either an inversion or a “non-inverting overtaking” inside a cycle, and a cycle of length <span class="math inline">m</span> cannot be closed without <span class="math inline">m-1</span> of the latter.</p>
+<p>[reader-computation <code>check_77_04</code>] The decomposition “<span class="math inline">D-I</span> = number of critical configurations” was not re-derived term by term; the inequality itself and the per-cycle surplus <span class="math inline">D-I\ge n-C</span> were verified exhaustively for <span class="math inline">n\le9</span>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1977_04_spearmans.html" title="Spearman&#x27;s footrule as a measure of disarray">P-1977_04_spearmans</a> pp.265–266 [pdf 4–5] — proof of Theorem 2</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>proves</code> → <a class="wl wl-R" href="../zk/R-diaconis-graham-inequality-i-plus-t-le-d-le-2i.html" title="Diaconis graham inequality i plus t le d le 2i">R-diaconis-graham-inequality-i-plus-t-le-d-le-2i</a></li>
+<li><code>could-apply-to</code> → <a class="wl wl-Q" href="../zk/Q-characterize-the-permutations-with-footrule-equal-to-inversions-plus-transpositions.html" title="Characterize the permutations with footrule equal to inversions plus transpositions">Q-characterize-the-permutations-with-footrule-equal-to-inversions-plus-transpositions</a> — equality means every cycle has exactly <span class="math inline">m-1</span> critical configurations; reversing the deletions of step 3 should generate exactly those permutations. [reader’s inference]</li>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-minimal-counterexample-then-exchange-normal-form.html" title="Minimal counterexample then exchange normal form">T-minimal-counterexample-then-exchange-normal-form</a> — induction by deleting an element from a minimal bad cycle.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1977_04_spearmans.html">Spearman's footrule as a measure of disarray</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-combinatorial-probability.html">Combinatorial identities behind probability theorems</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-diaconis-graham-inequality-i-plus-t-le-d-le-2i.html">R-diaconis-graham-inequality-i-plus-t-le-d-le-2i</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-characterize-the-permutations-with-footrule-equal-to-inversions-plus-transpositions.html">Q-characterize-the-permutations-with-footrule-equal-to-inversions-plus-transpositions</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

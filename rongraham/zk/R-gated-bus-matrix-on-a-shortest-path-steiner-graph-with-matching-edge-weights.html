@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gated bus matrix on a shortest path steiner graph with matching edge weights · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-gated-bus-matrix-on-a-shortest-path-steiner-graph-with-matching-edge-weights</span></p><h1>Gated bus matrix on a shortest path steiner graph with matching edge weights</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2010_11_bus.html">P-2010_11_bus</a></dd></dl><p><strong>Statement.</strong> (Wang–Young–Graham–Cheng, <a class="ref wl-P" href="../papers/P-2010_11_bus.html" title="Physical Synthesis of Bus Matrix for High Bandwidth Low Power On-chip Communications">2010_11</a> pp.92–94 [pdf 2–4]; journal form <a class="ref wl-P" href="../papers/P-2011_01_bus.html" title="Bus Matrix Synthesis based on Steiner Graphs for Power Efficient System-on-Chip Communications">2011_01</a>.) Let <span class="math inline">m</span> masters and <span class="math inline">n</span> slaves be placed in the plane. In a <em>bus matrix graph</em> <span class="math inline">G</span>, a planar Steiner graph, each master–slave arc <span class="math inline">(s_i,t_j)</span> is assigned a path <span class="math inline">P_{ij}</span> in <span class="math inline">G</span>.</p>
+<ul>
+<li><strong>Practical formulation</strong> (Def. 2): the paths are fixed. A set of simultaneous transactions is a matching <span class="math inline">M</span> of masters to slaves.</li>
+<li><strong>Edge width:</strong> edge <span class="math inline">e</span> must carry <span class="math inline">\omega(e)=\nu(B_e)</span> lines, where <span class="math inline">B_e</span> is the bipartite graph of arcs whose paths use <span class="math inline">e</span> and <span class="math inline">\nu</span> is the maximum matching size. So <span class="math inline">\omega(e)</span> = the minimum vertex cover of <span class="math inline">B_e</span> (König). This is exactly the largest number of simultaneous transactions through <span class="math inline">e</span>.</li>
+<li><strong>Ideal formulation</strong> (Def. 1): paths may depend on <span class="math inline">M</span>. It is at least as cheap, but the paper does not use it algorithmically.</li>
+<li><strong>Objective:</strong> total weighted wire <span class="math inline">\sum_e\omega(e)\,\ell(e)</span>, subject to every <span class="math inline">P_{ij}</span> being a shortest path (or within a path-length budget). The dynamic power of a transaction is proportional to <span class="math inline">|P_{ij}|</span> because gates switch on only the used segments.</li>
+<li><strong>Heuristic:</strong> merging parallel segments trades wire for path length at rate <span class="math inline">\Delta l/\Delta p=(c_r-c_l)/2+(h-(c_r-c_m)w)/(w+2\delta)</span>, which is extremal at <span class="math inline">\delta\in\{0,w/2\}</span>.</li>
+</ul>
+<p><strong>Context.</strong> This is the combinatorial core of an engineering paper pair. The matching weight is what makes a bus <em>matrix</em> (parallel transactions) cheaper than a crossbar: arcs that can never be simultaneously active (they share a master or a slave) share wires.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2010_11_bus.html" title="Physical Synthesis of Bus Matrix for High Bandwidth Low Power On-chip Communications">P-2010_11_bus</a> pp.92–94 — introduced (Defs 1–2, Lemma on <span class="math inline">\omega(e)</span>, merging ratio)</li>
+<li><a class="wl wl-P" href="../papers/P-2011_01_bus.html" title="Bus Matrix Synthesis based on Steiner Graphs for Power Efficient System-on-Chip Communications">P-2011_01_bus</a> pp.3–8 [pdf 3–8] — restated; Rao–Sadayappan–Hwang–Shor arborescence start (RSA/G), control overhead, Fig. 8 example (108 vs 266)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-steiner-minimal-tree.html" title="Steiner minimal tree">O-steiner-minimal-tree</a> — shortest-path (arborescence) Steiner graphs.</li>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-replacing-a-biclique-by-a-star-through-a-steiner-vertex.html" title="Replacing a biclique by a star through a steiner vertex">T-replacing-a-biclique-by-a-star-through-a-steiner-vertex</a> — a complete bipartite demand routed through shared Steiner structure without lengthening any <span class="math inline">i\to j</span> distance. [reader’s inference]</li>
+<li><code>analogous-to</code> → <a class="wl wl-P" href="../papers/P-2002_06_interconnect_topology.html" title="Balancing the Interconnect Topology for Arrays of Processors between Cost and Power">P-2002_06_interconnect_topology</a> — the wire-versus-path-length trade-off. [reader’s inference]</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2010_11_bus.html">Physical Synthesis of Bus Matrix for High Bandwidth Low Power On-chip Communications</a></li><li><a class="wl wl-P" href="../papers/P-2011_01_bus.html">Bus Matrix Synthesis based on Steiner Graphs for Power Efficient System-on-Chip Communications</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-bell-labs-applied-origins.html">Problems that walked in: Bell Labs origins</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-replacing-a-biclique-by-a-star-through-a-steiner-vertex.html">T-replacing-a-biclique-by-a-star-through-a-steiner-vertex</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-wang-r.html">Renshen Wang</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-35.html">Batch 35</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V-03 — verification of FINDINGS #92 (with #126, #138, #197, #211), #135, #170†, #91, #93, #97, #123, #124 · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a class="here" href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#92-1985-09-claim-2-omits-the-case-of-an-angle-120">#92 — 1985_09 Claim 2 omits the case of an angle ≥ 120°</a></li><li class="l2"><a href="#135-1997-01-thm-4-1-ratio-attained-by-5-points-d-d">#135 — 1997_01 Thm 4.1 + “ratio attained by ≤ 5 points” ⇒ ρ(D)=ρ(D*)</a></li><li class="l2"><a href="#170-restricted-submodularity-euclidean-ratio-of-changs-heuri">#170† — restricted submodularity → Euclidean ratio of Chang’s heuristic (feasibility only)</a></li><li class="l2"><a href="#91-highly-irregular-trees-sup-n-79-127-not-attained">#91 — highly irregular trees: sup β/n = 79/127, not attained</a></li><li class="l2"><a href="#93-kernel-systems-optimal-for-cyclic-translates-x-2-and-n-6">#93 — kernel systems optimal for cyclic translates: |X|=2, and n ≤ 6</a></li><li class="l2"><a href="#97-1988-01-remark-5-3-12-log-2-vs-band-3-graphs">#97 — 1988_01 Remark 5.3 “½ log 2” vs band 3-graphs</a></li><li class="l2"><a href="#123-1994-04-routing-numbers">#123 — 1994_04 routing numbers</a></li><li class="l2"><a href="#124-1993-03-graceful-configurations-c7-and-c9-are-not-gracef">#124 — 1993_03 graceful configurations: C₇ and C₉ are not graceful</a></li><li class="l2"><a href="#the-most-important-thing-learned">The most important thing learned</a></li></ol></details></nav><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Method</a> · <span class="mono">zk/_verify/V-03.md</span></p><h1>V-03 — verification of FINDINGS #92 (with #126, #138, #197, #211), #135, #170†, #91, #93, #97, #123, #124</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p>
+<p>Verifier V-03. Checks are in <code><a class="ref" href="../code/V-03-checks.html">_verify/V-03-checks.py</a></code> (stdlib only). The default run takes about 25 s and ends with “V-03 checks: all passed”. <code>--slow</code> adds the C_9 search in pure Python, the 830,156-vertex tree, and band graphs up to n=160. Scratch work is in the session scratchpad with prefix <code>v03_</code>. It includes a C version of the graceful search (<code>v03_grace.c</code>), which agrees node for node with the Python search. Page images I checked: <a class="ref wl-P" href="../papers/P-1985_09_euclidean_steiner.html" title="A New Bound for Euclidean Steiner Minimal Trees">1985_09</a> pp.331, 332, 334, 343 [pdf 4, 5, 7, 16] and <a class="ref wl-P" href="../papers/P-1988_01_fractional_covering.html" title="On the Fractional Covering Number of Hypergraphs">1988_01</a> p.49 [pdf 5].</p>
+<hr />
+<h2 id="92-1985-09-claim-2-omits-the-case-of-an-angle-120">#92 — 1985_09 Claim 2 omits the case of an angle ≥ 120°</h2>
+<p><strong>Restatement.</strong> <a class="ref wl-P" href="../papers/P-1985_09_euclidean_steiner.html" title="A New Bound for Euclidean Steiner Minimal Trees">1985_09</a> p.332 [pdf 5] (image checked) states Claim 2 as <span class="math inline">m=s+c+d&lt;f(b)=\frac{(\rho_0-b)(2a+b-\rho_0)}{a+2b-2\rho_0}</span>. The proof takes <span class="math inline">s&#39;=L_S(\{A,C,D\})</span> and deletes B. That gives <span class="math inline">m+a+b-s&#39;&lt;\rho_0</span> (this step is correct). It then says “A straightforward computation gives <span class="math inline">s&#39;=(a^2+am+m^2)^{1/2}</span>” and concludes <span class="math inline">(m+a+b-\rho_0)^2&lt;a^2+am+m^2</span>. The reader says the formula fails when some angle of triangle ACD is at least 120°, and gives a configuration in which the conclusion fails.</p>
+<p><strong>Premise.</strong> The reader is right. <span class="math inline">\sqrt{a^2+am+m^2}=|AE|</span>, where E is the Melzak equilateral point of C, D. By S1–S2–E collinearity, <span class="math inline">|S_1E|=s+c+d</span> and <span class="math inline">\angle AS_1E=120^\circ</span>. By Ptolemy’s inequality, |AE| is a <strong>lower</strong> bound for every tree joining A, C and D. It equals <span class="math inline">L_S(A,C,D)</span> exactly when the triangle has a non-degenerate Fermat point: this is the Torricelli/Gergonne condition that every angle is below 120°. The deduction needs an <strong>upper</strong> bound on s′, so the step is invalid in the degenerate case.</p>
+<p>I checked this on 3000 random configurations: equality holds in every non-degenerate case and strict inequality in every degenerate one. The degenerate case is not exotic. As c→0, ∠ACD tends to 120° + ∠AS₂S₁, which exceeds 120°. So the case occurs for every short edge S₂C (and, symmetrically, for a short S₂D).</p>
+<p><strong>Independent derivation.</strong></p>
+<ul>
+<li><strong>The reader’s configuration is valid.</strong> It is a=b=1/√3, s=.6, c=.05, d=3, with D a Steiner point carrying two unit edges. I minimised each of the 15 full topologies on the five terminals with my own Weiszfeld code. The given tree is the Steiner minimal tree, and the next topology is 0.069 longer, matching the reader’s figure. ∠ACD = 145.7°. Deleting B saves 0.758 &lt; ρ₀, while m = 3.65 &gt; f(b) = 2.677.</li>
+<li><strong>m is unbounded.</strong> In this regime the saving from deleting B tends to <span class="math inline">s+a+b-|AS_2|</span>, which does not depend on d. With d = 10 or 100 the saving stays at 0.758, while m goes up to 100.65.</li>
+<li><strong>Correction: the reader’s configuration does not refute Claim 2’s conclusion.</strong> Because a=b, the mirror labelling is also allowed: delete A and reconnect {B,C,D}. That saves 0.834 &gt; ρ₀ (and the saving grows with d), so this configuration cannot occur in a minimal counterexample.</li>
+<li><strong>A configuration that defeats both single deletions.</strong> I found one with a&lt;b: a=.5015, b=.65, s=.8, c=.01, d=2, plus two unit edges at D. It is again the Steiner minimal tree of its five points (runner-up topology +0.20). Here m = 2.81 &gt; f(b) = 0.942, and the savings are 0.818 (delete B) and 0.776 (delete A), both below ρ₀. So no argument that deletes one of A, B and reconnects locally can prove Claim 2 in the degenerate case.</li>
+<li><strong>Theorem.</strong> <a class="ref wl-P" href="../papers/P-2020_02_favorite.html" title="Some of my favorite problems (I)">2020_02</a> [pdf 10] (text l.483–487) says that “the best current bound is ρ₀ = .8241”. <a class="ref wl-P" href="../papers/P-1993_05_steiner.html" title="Minimum Steiner Trees in Normed Planes">1993_05</a>, <a class="ref wl-P" href="../papers/P-1995_05_steiner_minkowski.html" title="A Tight Lower Bound for the Steiner Ratio in Minkowski Planes">1995_05</a>, <a class="ref wl-P" href="../papers/P-1997_01_steiner_ratio.html" title="The Steiner Ratio for the Dual Normed Plane">1997_01</a> and <a class="ref wl-P" href="../papers/P-2014_02_Steiner.html" title="On the History of the Euclidean Steiner Tree Problem">2014_02</a> never repair or cite Claim 2 (consistent with <a class="ref" href="../method/findings.html#f-126">#126</a>, <a class="ref" href="../method/findings.html#f-138">#138</a>, <a class="ref" href="../method/findings.html#f-197">#197</a>). The theorem is <strong>not refuted</strong>: neither configuration is a counterexample to the ratio, and the 5-point case is known.</li>
+</ul>
+<p><strong>Can it be repaired? (Partly tested.)</strong></p>
+<ul>
+<li><strong>Where m &lt; f(b) is used.</strong> The weakened Claim 2 feeds into Claim 3 Case 1, Claim 4 (via s ≤ f(b)), the proof of (4) (which says “if f(b) &lt; s+c′+d then by a calculation similar to that used in Claim 2…”, so the same formula with P in place of the CD-equilateral point), (7), Case 3 of (5) (“contradicts Claim 2”), and (14) in Case 4.</li>
+<li><strong>Evidence that the hole is closable.</strong> On the “hole” — Pollak (15) holds, m &gt; f(b), and both single deletions fail — the paper’s final inequality (5) holds with slack ≥ 0.043 over about 750 sampled configurations, and ≈ 0.038 at the local-search minimum (c→0). This is with ω₁, ω₂ measured to <strong>S₂</strong>, as on p.334 [pdf 7]; the OCR’s “S₁” is wrong. So a plausible repair is: “if ACD is degenerate, go directly to (5)”.</li>
+<li><strong>What is missing.</strong> That repair needs Claim 5, the ω bounds, and through (4) Claim 5 again depends on Claim 2. A complete repair has to redo Claim 5/(4) and Claim 4 on the enlarged region.</li>
+<li><strong>Gergonne.</strong> The &lt;120° condition (<a class="ref wl-P" href="../papers/P-2014_02_Steiner.html" title="On the History of the Euclidean Steiner Tree Problem">2014_02</a> p.11, <a class="ref" href="../method/findings.html#f-197">#197</a>) names exactly the missing case but does not fill it.</li>
+<li><strong>The reader’s “(5) ≈ −0.003” point is not a second gap.</strong> It lies in Case 2 of the proof of (5), where <span class="math inline">a+(2-\sqrt3)b\ge\rho_0 d(A,S_2)</span> holds (0.732 ≥ 0.641), so that case’s own A-deletion argument excludes it.</li>
+</ul>
+<p><strong>Attacks tried.</strong></p>
+<ul>
+<li>The OCR’s ω (S₁ vs S₂), checked on the image.</li>
+<li>The mirror deletion, which kills the reader’s example.</li>
+<li>Whether the configurations are genuine SMTs (yes).</li>
+<li>Whether the degenerate case is excluded by Claim 3 (Pollak’s acute-angle condition holds in both examples).</li>
+<li>Whether Case 4 of (5) fails at boundaries. With the correct ω I found no admissible negative point (random restarts with local search).</li>
+</ul>
+<p><strong>Verdict: CONFIRMED-WITH-CORRECTION.</strong></p>
+<ul>
+<li>The gap in the <em>proof</em> of Claim 2 is real and load-bearing.</li>
+<li>The reader’s configuration breaks the argument but not the claim’s conclusion (the mirror deletion excludes it). My a&lt;b configuration shows the argument cannot be patched by choosing which leaf to delete.</li>
+<li>The theorem’s status is <strong>UNDECIDED</strong>: not refuted, no longer fully proved as written. Numerical evidence (above) suggests a repair through (5), pending Claim 5/(4).</li>
+<li>If the gap stands, the best fully proved planar bound would fall back to Du–Hwang’s 0.8 (1983) [external — verify].</li>
+</ul>
+<p><strong>Novelty hint:</strong> possibly-new. I know of no published erratum to Chung–Graham [external — verify]. <a class="ref wl-P" href="../papers/P-2020_02_favorite.html" title="Some of my favorite problems (I)">2020_02</a> still quotes ρ₀ as the best bound.</p>
+<p><strong>Evidence:</strong> <code><a class="ref" href="../code/V-03-checks.html">V-03-checks.py</a></code> <code>check_92</code>; scratch <code>v03_steiner.py</code>, <code>v03_melzak.py</code>, <code>v03_p5.py</code>, <code>v03_g9b.py</code>, <code>v03_hole.py</code>.</p>
+<hr />
+<h2 id="135-1997-01-thm-4-1-ratio-attained-by-5-points-d-d">#135 — 1997_01 Thm 4.1 + “ratio attained by ≤ 5 points” ⇒ ρ(D)=ρ(D*)</h2>
+<p><strong>Restatement.</strong> <a class="ref wl-P" href="../papers/P-1997_01_steiner_ratio.html" title="The Steiner Ratio for the Dual Normed Plane">1997_01</a> Thm 4.1: <span class="math inline">\rho_n(D)=\rho_n(D^*)</span> for n = 3, 4, 5, where <span class="math inline">\rho(D)=\inf_n\rho_n(D)</span> (text l.82–88, 423). <a class="ref wl-P" href="../papers/P-1993_05_steiner.html" title="Minimum Steiner Trees in Normed Planes">1993_05</a> has Conjecture 3, <span class="math inline">\rho(D)=\rho(D^*)</span>, and Conjecture 4, that the ratio is achieved by at most 4 points (text l.598–603).</p>
+<p><strong>Derivation.</strong> Suppose <span class="math inline">\rho(D)=\rho_5(D)</span> for every norm. Then <span class="math inline">\rho(D)=\rho_5(D)=\rho_5(D^*)\ge\rho(D^*)</span>. Applying the same to D* and using D** = D gives equality. Conjecture 4 implies <span class="math inline">\rho=\rho_4=\rho_5</span>, because <span class="math inline">\rho_4\ge\rho_5\ge\rho</span>. So Conjecture 4, applied to both D and D*, implies Conjecture 3. <a class="ref wl-P" href="../papers/P-1995_05_steiner_minkowski.html" title="A Tight Lower Bound for the Steiner Ratio in Minkowski Planes">1995_05</a>’s “ρ_k = ρ for some finite k” (l.696) would also need Theorem 4.1 at that k.</p>
+<p><strong>Attacks.</strong></p>
+<ul>
+<li>The implication is a one-liner and is correct.</li>
+<li>“Dual-norm conjecture true for ≤5 points” is <em>literally</em> Theorem 4.1. That part is the paper’s, not new.</li>
+<li>The reduction is conditional on Theorem 4.1. Its proof rests on Lemma 2.5 (Du–Hwang critical structures, quoted from [7] = the Du–Hwang Gilbert–Pollak paper, l.188, 451) and on Conjecture 4.2 being checked for ≤5 vertices. <a class="ref wl-P" href="../papers/P-2020_02_favorite.html" title="Some of my favorite problems (I)">2020_02</a> l.483–487 reports that the Du–Hwang proof is considered incomplete, so the foundation is shakier than it looks.</li>
+<li>No corpus paper states the implication (grep of <a class="ref wl-P" href="../papers/P-1993_05_steiner.html" title="Minimum Steiner Trees in Normed Planes">1993_05</a>, <a class="ref wl-P" href="../papers/P-1995_05_steiner_minkowski.html" title="A Tight Lower Bound for the Steiner Ratio in Minkowski Planes">1995_05</a>, <a class="ref wl-P" href="../papers/P-1997_01_steiner_ratio.html" title="The Steiner Ratio for the Dual Normed Plane">1997_01</a>).</li>
+</ul>
+<p><strong>Verdict: CONFIRMED-WITH-CORRECTION.</strong> The implication holds. The “≤5 points” half is not new, and both halves inherit the Du–Hwang caveat. <strong>Novelty hint:</strong> likely-known/folklore (immediate from the definitions), can’t-tell whether it is in print.</p>
+<hr />
+<h2 id="170-restricted-submodularity-euclidean-ratio-of-changs-heuri">#170† — restricted submodularity → Euclidean ratio of Chang’s heuristic (feasibility only)</h2>
+<p><strong>Reading of <a class="ref wl-P" href="../papers/P-2008_04_greedy.html" title="Analysis of Greedy Approximations with Nonsubmodular Potential Functions">2008_04</a> §3 (text pp.3–7).</strong></p>
+<ul>
+<li><strong>Metric-only steps.</strong> Lemma 3.1 (restricted submodularity of <span class="math inline">g^*,f^*</span>), Corollary 3.1, and the whole induction of Lemma 3.3 use only the following: mst(R:H) depends only on the partition of terminals induced by H; MST rank submodularity on terminal graphs; and edges e₁ between consecutive terminals. All of these hold in any metric, so for V = ℝ².</li>
+<li><strong>Lemma 3.2.</strong> The only graph-specific step, where a star’s centre lies in V(H), is handled by the replication G⁺. In the plane, replication is free, because a centre is just a fresh vertex at the same location.</li>
+<li><strong>Candidate stars.</strong> Lemma 3.3 needs every full component of a shortest 3-restricted tree to be a greedy candidate. Those components are optimal Fermat stars on three terminals, so the Euclidean greedy must consider all terminal triples. That is Chang’s candidate set as the paper describes it.</li>
+</ul>
+<p><strong>Numerical test.</strong> I implemented Euclidean CST: greedy over edges and Fermat 3-stars on terminals in distinct components, gain = Δmst(R:H) − length. I compared it with exact smt₃ (enumeration of hyperforests) on 200 instances with n=4..7, including near-lattice ones. In no instance did CST exceed (mst+smt₃)/2.</p>
+<p><strong>Corrections.</strong></p>
+<ul>
+<li>The reader’s constant ½(2/√3 + r₃) uses Gilbert–Pollak, which is unproved. With proved bounds it is ½(1/ρ + r₃), with ρ ≥ 0.824 subject to <a class="ref" href="../method/findings.html#f-92">#92</a>.</li>
+<li>r₃ (the Euclidean 3-restricted Steiner ratio) must be taken from the literature [external — verify].</li>
+<li>Whether Chang’s 1972 heuristic is exactly CST in the plane (candidate leaves only terminals, or also earlier Steiner points) is not settled by the corpus.</li>
+</ul>
+<p><strong>Verdict: UNDECIDED, leaning feasible.</strong> I found no obstruction in the proof, and the transferred inequality holds on every test. What is missing is a written check of Lemma 3.3 Cases 2–3 in G⁺ = ℝ² and confirmation of Chang’s exact rule. <strong>Novelty hint:</strong> can’t-tell. It is surprising that the 2008 authors (Graham among them) call the problem open, so there may be a subtlety I did not find.</p>
+<hr />
+<h2 id="91-highly-irregular-trees-sup-n-79-127-not-attained">#91 — highly irregular trees: sup β/n = 79/127, not attained</h2>
+<p><strong>Restatement.</strong> <a class="ref wl-P" href="../papers/P-1987_03_highly_irregular.html" title="Highly Irregular Graphs">1987_03</a> p.248–249 [pdf 14–15]: β(T) ≤ 12n/19 (proof omitted), and trees <span class="math inline">T_k</span> with ratio → 13/21. “It would be quite interesting to know what the ‘truth’ is.” The reader says sup = 79/127 = 0.622047, not attained.</p>
+<p><strong>Independent derivation.</strong> I used my own formulation: a λ-parametric dynamic programme over (tree, independent set) pairs. A branch type is (root degree k, parent degree p, in/out). Children have k−1 distinct degrees, all ≠ p. Branch values are <span class="math inline">|I|-\lambda|B|</span>, iterated from −∞ in exact rationals.</p>
+<ul>
+<li><strong>Upper bound.</strong> At λ = 79/127, with degrees ≤ 10 (and ≤ 12) the iteration stabilises. The best whole tree has value exactly −22/127.</li>
+<li><strong>All degrees.</strong> For degrees above K I proved an explicit decreasing bound B(k) by induction on height. Checks: B(K+1) lies below the selection threshold of every small type (margin 1.0 at K=10); the case “p small, one child of degree k” leaves a non-positive remainder; and roots of degree &gt; K are far below. So <strong>β ≤ (79n − 22)/127 for every highly irregular tree</strong>, which means 79/127 is never attained.</li>
+<li><strong>Lower bound.</strong> At λ = 79/127 − 10⁻⁶ and − 10⁻⁹ the values diverge, so ratios above λ exist.</li>
+<li><strong>Explicit trees.</strong> I built them from the DP and checked each with an independent MIS routine and a highly-irregular check: n = 998, 3998, 13732, …. One has n = 830,156 and β = 516,396, ratio 0.6220469 &gt; 23/37 (<code>--slow</code>).</li>
+<li><strong>Paper’s tree A.</strong> The 26-vertex tree with β = 16 meets the bound with equality: 127·16 − 79·26 = −22.</li>
+<li><strong>Asymptotic sup by maximum degree.</strong> 13/21 (degree ≤ 4), 23/37 (≤ 5), 79/127 (≤ 6): each converges at the value and diverges 10⁻⁴ below it. So degree 6 is needed, and the paper’s construction is optimal for degree ≤ 4.</li>
+<li><strong>Small correction.</strong> For degree ≤ 3 the reader’s 3/5 is attained by a small tree; the asymptotic value is lower (it diverges at 1/2 − 10⁻⁴ but converges at 3/5 − 10⁻⁴).</li>
+</ul>
+<p><strong>Attacks.</strong></p>
+<ul>
+<li>Degree cap: handled by the induction above.</li>
+<li>Parent-degree exclusion: types carry p, and p = K+1 represents “any large p”.</li>
+<li>Whether DP values are realised by real trees: yes, every recursion step builds a legal highly irregular branch, and explicit builds were verified.</li>
+</ul>
+<p><strong>Verdict: CONFIRMED</strong> (both halves, independent method). The extremal statement “≤3 ⇒ 3/5” needs the attained/asymptotic distinction above. <strong>Novelty hint:</strong> possibly-new. The question is obscure, and the corpus has no later answer.</p>
+<hr />
+<h2 id="93-kernel-systems-optimal-for-cyclic-translates-x-2-and-n-6">#93 — kernel systems optimal for cyclic translates: |X|=2, and n ≤ 6</h2>
+<p><strong>Restatement.</strong> <a class="ref wl-P" href="../papers/P-1986_03_intersection.html" title="Some Intersection Theorems for Ordered Sets and Graphs">1986_03</a> Conjecture 1 (text l.340–344): <span class="math inline">u(B(X))=2^{n-|X|}</span> for the cyclic translates of any X ⊆ ℤ_n.</p>
+<p><strong>Independent derivation.</strong></p>
+<ul>
+<li><strong>|X| = 2.</strong> For X={0,d}, the circulant graph ±d is a union of gcd(n,d) cycles of length n/gcd. A proper colouring uses k=2 classes (even length, or the matching when d = n/2) or k=3. Every translate is then split, so Theorem 2 with j=2 gives <span class="math inline">u\le2^{n-k}g(k,2)=2^{n-2}</span>, using g(2,2)=1 and g(3,2)=2 (I brute-forced Katona’s values). I constructed and checked the colouring for every n ≤ 40 and every d.</li>
+<li><strong>n ≤ 6.</strong> Max clique on the “contains a translate” sets, for all X up to rotation and multiplication by units: the conjecture holds for every X.</li>
+<li><strong>n = 7: not completed.</strong> The pure-Python max-clique run did not finish within 10 minutes and was stopped. Conjecture 1 for n = 7 is unverified, and the run is not in the checks file.</li>
+</ul>
+<p><strong>Attacks.</strong> When gcd(d,n)=1, X ≅ {0,1} under multiplication by d⁻¹, which is already the paper’s block case (Section III and Theorem 3, t=2). So the |X|=2 statement is new only for gcd(d,n) &gt; 1. It uses verbatim the colouring method the paper applies to blocks.</p>
+<p><strong>Verdict: CONFIRMED-WITH-CORRECTION</strong> (the new content is only gcd(d,n) &gt; 1). <strong>Novelty hint:</strong> likely-known (a one-line extension of the paper’s own Section III).</p>
+<hr />
+<h2 id="97-1988-01-remark-5-3-12-log-2-vs-band-3-graphs">#97 — 1988_01 Remark 5.3 “½ log 2” vs band 3-graphs</h2>
+<p><strong>What the remark says</strong> (p.49 [pdf 5], image checked). <span class="math inline">d_r(n)</span> is the maximum denominator of τ* over r-graphs with ≤ n edges. “The examples in §3 and Theorem 4.1 imply <span class="math inline">n\log\sqrt2+O(1)\le\log d_3(n)\le n\log\sqrt3</span>. It seems likely that <span class="math inline">\lim\log d_3(n)/n</span> exists. If so, is it equal to ½ log 2?” In other words, it asks whether the paper’s own lower bound is asymptotically tight.</p>
+<p><strong>Independent derivation.</strong> Edges are {i−1, i, i+2} ∩ [0,n), with the three short edges padded by private vertices (τ* unchanged; the graph is 3-uniform with n edges). I used integer Bareiss elimination, a different method from the reader’s Fraction band solver.</p>
+<ul>
+<li>|det A| = Narayana a(n), which grows like 1.4656ⁿ.</li>
+<li>The all-tight primal t = A⁻¹1 and dual w = A⁻ᵀ1 are both positive for 7 ≤ n ≤ 80 (160 in <code>--slow</code>). So by LP duality τ* = 1ᵀA⁻¹1 exactly. This reproduces 650/129 (n=14) and denominator 1773314929 (n=57).</li>
+</ul>
+<p><strong>Correction.</strong> The reader’s “cofactor g_n ≤ 1222” is a finite-range artefact.</p>
+<ul>
+<li>I find a(n)/den = 871 at n=64, 1222 at n=90 and <strong>6419 at n=129</strong>.</li>
+<li>At 28 values of n in [14,80] the reduced denominator is ≤ 2^{n/2}.</li>
+<li>Because d₃ is monotone, the running maximum is what counts: d₃(n)/2^{n/2} ≥ 10.6 at n=80 and ≥ 92 at n=160 (<code>--slow</code>).</li>
+</ul>
+<p><strong>Verdict: CONFIRMED-WITH-CORRECTION, as evidence only.</strong> These are rigorous lower bounds for each computed n, and they beat √2ⁿ by a growing factor. That is real evidence that the answer to Remark 5.3 is “no”. It is not a proof: positivity for all n is unproved, and the gcd cofactor is <em>not</em> bounded, so the proof route has to show it is subexponential. <strong>Novelty hint:</strong> can’t-tell.</p>
+<hr />
+<h2 id="123-1994-04-routing-numbers">#123 — 1994_04 routing numbers</h2>
+<p><strong>Restatement.</strong></p>
+<ul>
+<li>Paper p.520 (text l.457–459): “The exact value of rt(Qₙ) is still unknown”. Fig. 5 gives rt(Qₙ) ≥ n+1 for n=2,3, and Corollary 1 gives ≤ 2n−1.</li>
+<li>p.517 (l.299–302): Conjecture rt(T) ≤ ⌊3(n−1)/2⌋, “we suspect that the equality can only be achieved when the tree is the star”.</li>
+</ul>
+<p><strong>Independent derivation.</strong> I ran my own breadth-first search over all n! arrangements, with moves = all nonempty matchings. rt(G) is the eccentricity of the identity, which equals the diameter because the generating set is symmetric.</p>
+<ul>
+<li>rt(Q₂) = 3 and <strong>rt(Q₃) = 4</strong>.</li>
+<li>I generated trees by leaf addition with canonical forms (counts 1,1,1,2,3,6,11,23). All 47 trees with ≤ 8 vertices satisfy the bound.</li>
+<li>Extremal trees: n=4 has the star and P₄; n=6 has the star, the star with one edge subdivided (degrees 4,2) and the double star (3,3); n = 5, 7, 8 have the star only.</li>
+<li>P₄ also follows from the paper’s own statement rt(Pₙ) = n.</li>
+</ul>
+<p><strong>Verdict: CONFIRMED.</strong> <strong>Novelty hint:</strong> rt(Q₃)=4 is likely-known (later hypercube routing papers [external — verify]). The failure of the star-only suspicion is possibly-new, though trivial given rt(P₄)=4.</p>
+<hr />
+<h2 id="124-1993-03-graceful-configurations-c7-and-c9-are-not-gracef">#124 — 1993_03 graceful configurations: C₇ and C₉ are not graceful</h2>
+<p><strong>Restatement.</strong> <a class="ref wl-P" href="../papers/P-1993_03_plane.html" title="Graceful Configurations in the Plane">1993_03</a> §6(i): “are the extended edge configurations C_{2k+1} … all nongraceful?” Theorem 2 excludes C_{16t+13} by a sum argument. C₅ is excluded by enumeration.</p>
+<p><strong>Independent derivation.</strong></p>
+<ul>
+<li><strong>Region structure.</strong> I computed it geometrically from sign vectors of the arrangement. The regions are the centre plus the cyclic intervals of length 1..r+1, which is <span class="math inline">1+(r+1)(2r+1)</span> regions and equals <span class="math inline">1+n+\binom n2</span>, so the arrangement is in general position. Checked for r ≤ 5.</li>
+<li><strong>Twisted labellings.</strong> In general position Theorem 1 rules them out, so labels are 0 ∪ interval sums of <span class="math inline">a_i</span>, and these must be <span class="math inline">R</span> consecutive integers.</li>
+<li><strong>Search.</strong> I wrote my own search. It fixes the window x and the total T from the first-moment identity <span class="math inline">\binom{r+2}2T=Rx+\binom R2</span>, uses negation symmetry for x, uses rotation symmetry by taking a₀ = max, and prunes with a bitmask.</li>
+<li><strong>Results.</strong> Controls: C₃ has solutions, and C₅ has none, as the paper says. <strong>C₇: none</strong> (121,791 nodes). <strong>C₉: none</strong> (10,380,388 nodes; C 2.4 s, Python <code>--slow</code>).</li>
+<li><strong>Counting.</strong> The first-moment obstruction exists exactly when r ≡ 6 (mod 8) (checked r ≤ 3000), i.e. n ≡ 13 (mod 16).</li>
+</ul>
+<p><strong>Verdict: CONFIRMED.</strong> “Counting can only exclude 13 mod 16” holds for the paper’s first-moment argument; higher moments were not examined. <strong>Novelty hint:</strong> possibly-new (this is an obscure Math. Mag. note).</p>
+<hr />
+<h2 id="the-most-important-thing-learned">The most important thing learned</h2>
+<p>The proof of Claim 2 in Chung–Graham 1985 really does use <span class="math inline">L_S(A,C,D)=|AE|</span> outside its range of validity. The failing case is generic: it occurs whenever S₂C or S₂D is short. Once deleting either A or B is allowed, the reader’s own example is excluded, but a configuration with a&lt;b defeats both deletions, so “the best bound ρ₀ = .8241” (<a class="ref wl-P" href="../papers/P-2020_02_favorite.html" title="Some of my favorite problems (I)">2020_02</a>) currently rests on an incomplete argument. Numerically, the paper’s final inequality (5) appears to cover the hole with slack ≈ 0.04, but that inequality relies on Claim 5, whose proof again uses Claim 2.</p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L-02: literature check (Phase 4) · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a class="here" href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#124-c7-and-c9-are-not-graceful-the-first-moment-count-exclud">#124: C₇ and C₉ are not graceful; the first-moment count excludes exactly n ≡ 13 (mod 16)</a></li><li class="l2"><a href="#128-drop-polynomials-n-6-exactly-3-of-the-73-chromatic-polyn">#128: drop polynomials, n = 6: exactly 3 of the 73 chromatic polynomials are not drop polynomials</a></li><li class="l2"><a href="#133-errata-in-burrerdosgrahamli-1996-largest-non-representab">#133: errata in Burr–Erdős–Graham–Li 1996: largest non-representable integers are 112, 17, 79 (printed 111, 16, 78)</a></li><li class="l2"><a href="#141-chunggraham-2001-table-1-0-4-5-3-not-3-2">#141: Chung–Graham 2001, Table 1: ρ(0,4) = 5/3, not 3/2</a></li><li class="l2"><a href="#148-1-2-3-0-199034243-0-199034245-2002-thm-3-gt-0-1990389-is">#148: σ(1,2,3) ∈ [0.199034243, 0.199034245]; 2002 Thm 3 (σ &gt; 0.1990389) is false; f(45) &lt; g(45); f(24) = 7</a></li><li class="l2"><a href="#151-juggling-on-pz-patterns-with-b-balls-are-counted-by-g-p-">#151: juggling on P×ℤ: patterns with ≤ b balls are counted by χ_{G_P}(b)</a></li><li class="l2"><a href="#185-butlermaograham-how-to-play-the-majority-game-with-a-lia">#185: Butler–Mao–Graham, “How to play the majority game with a liar” (Discrete Math. 2010), Theorem 6 false for odd n</a></li><li class="l2"><a href="#157-primitive-integral-apollonian-root-quadruples-of-euclide">#157: primitive integral Apollonian root quadruples of Euclidean height ≤ T: N(T) ~ c·T², c = 0.0052779 (ζ(2)c = 0.0086818 for all)</a></li><li class="l2"><a href="#69-simple-tilings-by-rectangles-simple-baxter-permutations-c">#69: simple tilings by rectangles ↔︎ simple Baxter permutations; counts 0,0,2,0,12,24,116,…; growth ≈ 5.52</a></li><li class="l2"><a href="#70-1982-dominating-pair-f-l-7l-8-o-l-log-l-f-11-11-printed-f">#70: 1982 dominating pair: f(ℓ) = 7ℓ/8 + O(√(ℓ log ℓ)); f(11) = 11; printed F lacks 15 edges</a></li><li class="l2"><a href="#41-1976-union-of-aps-3k-2-points-suffice-on-the-line-the-pap">#41: 1976 union of APs: 3k − 2 points suffice on the line (the paper’s O(k²) guess is wrong)</a></li><li class="l2"><a href="#external-attributions">External attributions</a></li><li class="l3"><a href="#cantwell-28-134-e4-does-not-force-a-monochromatic-unit-squar">Cantwell (#28, #134): “E⁴ does not force a monochromatic unit square”: <strong>EXTERNAL-WRONG</strong></a></li><li class="l3"><a href="#szabozumsteinzurcher-2010-146-k-k-and-k-kk-2-are-ramsey-equi">Szabó–Zumstein–Zürcher 2010 (#146): “K_k and K_k·K_2 are Ramsey-equivalent”: <strong>EXTERNAL-WRONG</strong></a></li><li class="l3"><a href="#green-2021-159-w-3-k-not-polynomial-external-confirmed">Green 2021 (#159): W(3,k) not polynomial: <strong>EXTERNAL-CONFIRMED</strong></a></li><li class="l3"><a href="#ben-hamouperes-2018-136-cutoff-at-3-2-n-log-n-external-confi">Ben-Hamou–Peres 2018 (#136): cutoff at (3/2) n log n: <strong>EXTERNAL-CONFIRMED</strong></a></li><li class="l3"><a href="#finnhorowitz-1979-194-pure-poa-2-2-m-1-external-confirmed">Finn–Horowitz 1979 (#194): pure PoA 2 − 2/(m+1): <strong>EXTERNAL-CONFIRMED</strong></a></li><li class="l3"><a href="#glockjooskuhnosthus-211-universal-cycles-for-k-subsets-exter">Glock–Joos–Kühn–Osthus (#211): universal cycles for k-subsets: <strong>EXTERNAL-CONFIRMED</strong></a></li><li class="l2"><a href="#most-important-finding">Most important finding</a></li></ol></details></nav><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Method</a> · <span class="mono">zk/_lit/L-02.md</span></p><h1>L-02: literature check (Phase 4)</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p>
+<p>Checker L-02, 2026-12-21. Claims are rows of <code>_log/FINDINGS.md</code>. The exact claims come from <code>_verify/<a class="ref" href="../method/V-03.html">V-03</a>, <a class="ref" href="../method/V-05.html">V-05</a>, <a class="ref" href="../method/V-06.html">V-06</a>, <a class="ref" href="../method/V-07.html">V-07</a>, <a class="ref" href="../method/V-08.html">V-08</a>, <a class="ref" href="../method/V-10.html">V-10</a></code>. Tools used: web search, arXiv, OpenAlex citing-works lists (stand-in for Google Scholar “cited by”), OEIS, erdosproblems.com, and full-text grep of fetched PDFs.</p>
+<p>Summary of verdicts:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>verdict</th>
+<th>key source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>124</td>
+<td>NOT-FOUND (high)</td>
+<td>1993 paper has 0 citing works</td>
+</tr>
+<tr>
+<td>128</td>
+<td>NOT-FOUND (medium)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>133</td>
+<td>NOT-FOUND (medium-high)</td>
+<td>Erdős <a class="ref" href="../method/findings.html#f-124">#124</a> thread and OEIS silent on 112/17/79</td>
+</tr>
+<tr>
+<td>141</td>
+<td>NOT-FOUND (high)</td>
+<td>author-hosted preprint prints the same 3/2</td>
+</tr>
+<tr>
+<td>148</td>
+<td><strong>KNOWN</strong></td>
+<td>Li–Li–Yang, arXiv:2612.11149 (Dec 2026); Erdős Problem <a class="ref" href="../method/findings.html#f-168">#168</a> (Alexeev); OEIS A386439</td>
+</tr>
+<tr>
+<td>151</td>
+<td>NOT-FOUND (medium)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>185</td>
+<td>NOT-FOUND (medium-high)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>157</td>
+<td><strong>PARTLY-KNOWN</strong></td>
+<td>Sarnak, letter to Lagarias (2007), answers Q.3 by the same method; numeric constant not given there</td>
+</tr>
+<tr>
+<td>69</td>
+<td><strong>KNOWN</strong></td>
+<td>OEIS A397853 (Majumder, Aug 2026); Felsner–Fusy–Noy 2010 (p_n); ABP 2006</td>
+</tr>
+<tr>
+<td>70</td>
+<td>NOT-FOUND (medium-high)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>41</td>
+<td>NOT-FOUND (medium)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>28/134 Cantwell</td>
+<td><strong>EXTERNAL-WRONG</strong></td>
+<td>Cantwell JCTA 73 (1996) proves E⁴ <strong>does</strong> force a monochromatic unit square</td>
+</tr>
+<tr>
+<td>146 SZZ</td>
+<td><strong>EXTERNAL-WRONG</strong></td>
+<td>Fox–Grinshpun–Liebenau–Person–Szabó: K_k and K_k·K_2 are <strong>not</strong> Ramsey-equivalent</td>
+</tr>
+<tr>
+<td>159 Green</td>
+<td>EXTERNAL-CONFIRMED</td>
+<td>Green, Forum Math. Pi 10 (2022) e18</td>
+</tr>
+<tr>
+<td>136 Ben-Hamou–Peres</td>
+<td>EXTERNAL-CONFIRMED</td>
+<td>ECP 23 (2018); cutoff (3/2) n log n, window n</td>
+</tr>
+<tr>
+<td>194 Finn–Horowitz</td>
+<td>EXTERNAL-CONFIRMED</td>
+<td>Finn–Horowitz BIT 1979 + Schuurman–Vredeveld 2007, as cited for 2−2/(m+1)</td>
+</tr>
+<tr>
+<td>211 GJKO</td>
+<td>EXTERNAL-CONFIRMED</td>
+<td>Glock–Joos–Kühn–Osthus, Combinatorica 2020</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="124-c7-and-c9-are-not-graceful-the-first-moment-count-exclud">#124: C₇ and C₉ are not graceful; the first-moment count excludes exactly n ≡ 13 (mod 16)</h2>
+<p><strong>Claim (<a class="ref" href="../method/V-03.html">V-03</a>).</strong> Chung–Graham–Taylor, “Graceful configurations in the plane”, Math. Mag. 66 (1993) 96–104, §6(i). C₇ and C₉ (extended edges of the regular 7- and 9-gon) have no graceful labelling (exhaustive search). The paper’s region-sum argument gives an obstruction exactly when n ≡ 13 (mod 16).</p>
+<p><strong>Searches.</strong></p>
+<ol type="1">
+<li>“graceful configurations lines in the plane extended edge configuration C_7 not graceful”</li>
+<li>“"Graceful Configurations in the Plane" Chung Graham Taylor”</li>
+<li>“"graceful" line arrangement regions labeled consecutive integers Graham Mathematics Magazine 1993”</li>
+<li>“graceful line configuration Knuth regions labelled 0..m difference across each line depends only on line”</li>
+<li>Gallian, <em>Dynamic Survey of Graph Labeling</em> (2024 edition), full-text grep for “configurations in the plane”, “Taylor” and “line configuration”: the only hit was an unrelated Bloom–Hell–Taylor paper. The survey does not cite the 1993 paper.</li>
+<li>Knuth’s 2021–26 notes “Amazing grace” and “Coups de grâceful graphs”: no mention of line configurations.</li>
+<li>Citing papers (OpenAlex W2091181879): <strong>0 citations</strong>.</li>
+</ol>
+<p><strong>Findings.</strong> No later work on graceful line configurations was found. The paper appears to be uncited.</p>
+<p><strong>Verdict.</strong> NOT-FOUND. <strong>Confidence that it is new: high.</strong> The topic is obscure, and the C₇/C₉ result is a computation.</p>
+<hr />
+<h2 id="128-drop-polynomials-n-6-exactly-3-of-the-73-chromatic-polyn">#128: drop polynomials, n = 6: exactly 3 of the 73 chromatic polynomials are not drop polynomials</h2>
+<p><strong>Claim (<a class="ref" href="../method/V-05.html">V-05</a>).</strong> Chung–Graham, “On the cover polynomial of a digraph”, JCTB 65 (1995), §8(b), say C₆ is “the only example known” (citing Goldman–Joichi–White 1978) of a chromatic polynomial that is not a drop (= factorial rook) polynomial. The claim:</p>
+<ul>
+<li>for n ≤ 5 there is none;</li>
+<li>at n = 6 there are exactly three: C₆, an 8-edge graph and a 9-edge graph.</li>
+</ul>
+<p><strong>Searches.</strong></p>
+<ol type="1">
+<li>“cover polynomial chromatic polynomial "not a cover polynomial" C_6 Chung Graham drop polynomial”</li>
+<li>“chromatic polynomial equals factorial rook polynomial of a board which graphs Goldman Joichi White hexagon C_6”</li>
+<li>“"rook theory III" chromatic structure of graphs factorial polynomial board chromatic polynomial characterization later work”</li>
+<li>“which chromatic polynomials are factorial rook polynomials smallest graphs counterexample six vertices …” (extended search)</li>
+<li>Full text of Chow, “Symmetric function generalizations of graph polynomials” (thesis, arXiv math/0103229), grepped for C₆/hexagon/drop. It confirms the identification factorial polynomial R(D;i) = C(D;i,1) = drop polynomial (Prop. 3) but does not list non-examples.</li>
+<li>Citing papers of the 1995 paper (OpenAlex, 68). The titles were scanned for anything on which chromatic polynomials are cover/drop polynomials: Chow 1997/1999/2001, Dworkin 1997/98, Gessel-type rook papers, Haglund 2000, Goldman–Haglund 2000, Butler 2004, Mitchell 2004 (“inverse rook problem on Ferrers boards”), Bläser–Dell complexity papers, Chung–Graham 2016 “matrix cover polynomial”, Chung–Graham 2017 “drop polynomial of a weighted digraph”, Tewari (Gessel polynomials/Linial boards) and others. None addresses the classification at n = 6.</li>
+</ol>
+<p><strong>Findings.</strong></p>
+<ul>
+<li>Known: GJW 1978 show that every factorial polynomial is chromatic. The converse fails, and C₆ is their example.</li>
+<li>No source enumerates the failures at n = 6 or identifies the two additional graphs.</li>
+<li>I did not obtain full texts of Brenti or Dohmen. Neither showed up in title or abstract searches on this question.</li>
+</ul>
+<p><strong>Verdict.</strong> NOT-FOUND. <strong>Confidence: medium.</strong> It is a natural computation, and a full-text search of the 1978–2000 rook-theory literature, especially GJW III itself, was not possible.</p>
+<hr />
+<h2 id="133-errata-in-burrerdosgrahamli-1996-largest-non-representab">#133: errata in Burr–Erdős–Graham–Li 1996: largest non-representable integers are 112, 17, 79 (printed 111, 16, 78)</h2>
+<p><strong>Claim (<a class="ref" href="../method/V-05.html">V-05</a>).</strong> Burr–Erdős–Graham–Li, “Complete sequences of sets of integer powers”, Acta Arith. 77 (1996) 133–138, p.137, gives 581, 111, 16, 78 for {3,4,7}, {3,5,7,13}, {3,6,7,13,21}, {3,4,5}. The printed 111, 16 and 78 are themselves representable. The correct values are 112, 17 and 79.</p>
+<p><strong>Searches.</strong></p>
+<ol type="1">
+<li>“"Complete sequences of sets of integer powers" Burr Erdős Graham Li {3,4,5} largest integer not representable”</li>
+<li>“powers of 3, 5, 7, 13 distinct sums largest non-representable integer 112 Burr Erdős Graham Li conjecture”</li>
+<li>OEIS: “Burr Erdos Graham Li”. Only A327621 (sums of distinct powers of 3 and 4) came back, which is a different set. OEIS “powers of 3 4 and 5 distinct”: nothing relevant.</li>
+<li>erdosproblems.com/124 (this is the BEGL conjecture). I read the problem page and its 15-comment forum thread, and grepped for 78/79/111/112/581/“typo”. The only typos discussed are in the displayed condition (1/(d_r−1)) and in the formal-conjectures Lean statement. Nothing on these values.</li>
+<li>google-deepmind/formal-conjectures <code>ErdosProblems/124.lean</code>: no numeric values.</li>
+<li>Fan, “Strongly complete sets and a conjecture of Erdős”, arXiv:2607.14071: no mention of the sets or values.</li>
+<li>van Doorn, arXiv:2602.23394; Conlon–Fox–Pham, arXiv:2104.14766; Melfi, math/0404555: none of them gives these values.</li>
+</ol>
+<p><strong>Findings.</strong></p>
+<ul>
+<li>The BEGL conjecture is now Erdős Problem <a class="ref" href="../method/findings.html#f-124">#124</a>. Its first form (k = 0) was solved by Alexeev/Aristotle, and variants were proved in 2026.</li>
+<li>Nobody, as far as I can find, has recomputed or corrected the p.137 table.</li>
+</ul>
+<p><strong>Verdict.</strong> NOT-FOUND. <strong>Confidence: medium-high</strong> that the erratum is unrecorded. It would take a minute for anyone to compute, but no record of it was found.</p>
+<hr />
+<h2 id="141-chunggraham-2001-table-1-0-4-5-3-not-3-2">#141: Chung–Graham 2001, Table 1: ρ(0,4) = 5/3, not 3/2</h2>
+<p><strong>Claim (<a class="ref" href="../method/V-06.html">V-06</a>).</strong> “Dynamic location problems with limited look-ahead”, Theor. Comput. Sci. 261 (2001). Under the model that reproduces every other entry, ρ(0,4) = 5/3; the printed value is 3/2. Also ρ(0,5) = 3/2, and the u+w = 4 entries are ρ(3,1)=8/3, ρ(2,2)=2, ρ(1,3)=2.</p>
+<p><strong>Searches.</strong></p>
+<ol type="1">
+<li>“Chung Graham Saks dynamic location problem windex memory Table cycle ratio follow-up”</li>
+<li>“"windex" dynamic location limited look-ahead competitive ratio table server memory Chung Graham 2001”</li>
+<li>“online server problem two points lookahead w requests memory u optimal ratio 5/3 3/2 G_0 Chung Graham Table 1 erratum”</li>
+<li>Citing papers (OpenAlex W2097577819): only Wildstrom 2010 (“Dynamic resource location with tropical algebra”, LAA) and Neglia et al. 2021 (similarity caching). Wildstrom’s citer is about tropical algebra, not this table.</li>
+<li>Fan Chung’s author-hosted PDF (cseweb.ucsd.edu/~fan/research/papers/dynamic_location.pdf): Table 1 prints the same 3/2 at (0,4). No corrected version exists.</li>
+</ol>
+<p><strong>Verdict.</strong> NOT-FOUND. <strong>Confidence: high</strong> that the erratum and the u+w = 4 values are unpublished.</p>
+<hr />
+<h2 id="148-1-2-3-0-199034243-0-199034245-2002-thm-3-gt-0-1990389-is">#148: σ(1,2,3) ∈ [0.199034243, 0.199034245]; 2002 Thm 3 (σ &gt; 0.1990389) is false; f(45) &lt; g(45); f(24) = 7</h2>
+<p><strong>Claim (<a class="ref" href="../method/V-06.html">V-06</a>).</strong> About Chung–Erdős–Graham, “On sparse sets hitting linear forms” (2002):</p>
+<ul>
+<li>the Thm 3 bound is false;</li>
+<li>f = g fails first at k = 45;</li>
+<li>Table 2’s f(24) = 8 should be 7;</li>
+<li>σ lies in the interval above.</li>
+</ul>
+<p><strong>Searches.</strong></p>
+<ol type="1">
+<li>“Chung Erdős Graham sets avoiding x 2x 3x maximum density 0.1990 lower bound”. This led directly to the paper below.</li>
+<li>Full text of that paper, arXiv:2612.11149, which led to its references.</li>
+</ol>
+<p><strong>Findings: KNOWN, in every detail.</strong> J. Li, S. Li, X. Yang, <em>An exact formula for the density of sets without {n,2n,3n}</em>, arXiv:2612.11149 (7 Dec 2026), Lean-formalised:</p>
+<ul>
+<li>They prove an exact formula for τ(t), the minimum hitting set of the staircase, and give ρ = 0.80096575500655898909…, so <strong>σ(1,2,3) = 1 − ρ = 0.19903424499…</strong>. This lies inside our interval.</li>
+<li>Remark 8.2 / §8 “Comparison with [2]” (= CEG 2002) says: “Their Theorem 3 asserts σ(1,2,3) &gt; 0.1990389 … by the value above this is false.” With correct f(k), k ≤ 50, inequality (5) gives only σ &gt; 0.19846 (<a class="ref" href="../method/V-06.html">V-06</a> got 0.1984656). “Their Table 2 also lists f(24) = 8, whereas f(24) = τ(162) = 7.” Under f = g the series sums to 0.19906357…, not 0.199680516 (<a class="ref" href="../method/V-06.html">V-06</a> got 0.1990636). The true values “differ from g_CEG first at k = 45, v₄₅ = 1536”.</li>
+<li>They also note an error in GSW 1977 Table 1 (f(30)): the “1977 guess fails for 688 of 3334 values k ≤ 5000”.</li>
+<li>The k = 45 / t = 1536 failure is credited to <strong>Boris Alexeev</strong> on Erdős Problem <a class="ref" href="../method/findings.html#f-168">#168</a> (erdosproblems.com/168 and its thread).</li>
+<li>The density constant is OEIS <strong>A386439</strong> (S. Eberhard, 2025).</li>
+<li>See also Veselinov, arXiv:2604.15515 (2026).</li>
+</ul>
+<p><strong>Verdict.</strong> KNOWN: the 2002 Thm 3 error, the f(24) misprint, the k = 45 failure and σ to 11+ digits are all published (2026) or on Erdős <a class="ref" href="../method/findings.html#f-168">#168</a> and OEIS (2025). Our σ interval is consistent with the exact value. Nothing of <a class="ref" href="../method/findings.html#f-148">#148</a> remains new. For <a class="ref" href="../method/findings.html#f-147">#147</a> (irrationality), Li–Li–Yang state that irrationality of ρ remains open.</p>
+<hr />
+<h2 id="151-juggling-on-pz-patterns-with-b-balls-are-counted-by-g-p-">#151: juggling on P×ℤ: patterns with ≤ b balls are counted by χ_{G_P}(b)</h2>
+<p><strong>Claim (<a class="ref" href="../method/V-07.html">V-07</a>).</strong> For any finite poset P, bijections f(x,i) = (σ(x), i+ℓ(x)) of P×ℤ (lexicographic order) with f(z) &gt; z and Σℓ ≤ b are counted by the chromatic polynomial of the incomparability graph at b. This answers the open question in Buhler–Graham 1994 / “Juggling patterns, passing, and posets” (2004).</p>
+<p><strong>Searches.</strong></p>
+<ol type="1">
+<li>“juggling interpretation poset binomial drop polynomial chromatic polynomial incomparability graph juggling patterns”</li>
+<li>arXiv API: all:juggling AND all:poset. The two hits were Horan, “Universal and overlap cycles for posets, words, and juggling patterns” (1405.5938), and Benedetti et al., magic multiplex juggling (2001.03219). Neither is relevant.</li>
+<li>Citing papers of Buhler–Graham 1994, “A note on the binomial drop polynomial of a poset” (OpenAlex, 15): Ehrenborg–Readdy 1996, Chung–Graham 1995/2008/2012/2017, Butler–Graham 2010, Stadler 1997/1999, Steingrímsson 1998, Chow 2001, Shang 2011, Stanley 2002, Chung–Graham–Knuth 2010. By title and abstract none gives a poset juggling model. Ehrenborg–Readdy’s abstract concerns q-analogues and crossings.</li>
+<li>Citing papers of “Juggling drops and descents” (89), scanned by title.</li>
+<li>“"Passing drops and descents" Bass Butler juggling”. Bass–Butler 2024 (Springer chapter, doi 10.1007/978-3-031-62166-6_3) <strong>could not be read</strong>: there is no abstract or arXiv version. From its title it extends drops/descents to passing (several jugglers), i.e. P = antichain×chain-type time posets, not arbitrary P.</li>
+</ol>
+<p><strong>Verdict.</strong> NOT-FOUND. <strong>Confidence: medium.</strong> The construction is the obvious one, and the Bass–Butler 2024 chapter is unread and is the one place it could plausibly appear.</p>
+<hr />
+<h2 id="185-butlermaograham-how-to-play-the-majority-game-with-a-lia">#185: Butler–Mao–Graham, “How to play the majority game with a liar” (Discrete Math. 2010), Theorem 6 false for odd n</h2>
+<p><strong>Claim (<a class="ref" href="../method/V-07.html">V-07</a>).</strong> The oblivious q* = ⌈(t+½)n⌉ fails for odd n:</p>
+<ul>
+<li>q*(3) = 2t+1;</li>
+<li>q*(5) = 6 at t = 1;</li>
+<li>in general q*(odd n) ≤ ⌈(t+½)(n−1)⌉.</li>
+</ul>
+<p><strong>Searches.</strong></p>
+<ol type="1">
+<li>“oblivious majority problem liars Chung Graham Mao Yao "3t+2" odd n correction”</li>
+<li>“majority game with liars oblivious strategy lies "t lies" … odd number of balls lower bound counterexample Butler Mao Graham”</li>
+<li>“non-adaptive majority problem with lies query graph minimum number of comparisons ⌈(t+1/2)n⌉”</li>
+<li>Citing papers of the 2010 paper (OpenAlex): only Borzyszkowski 2014 (“Computing majority via multiple queries”) and Gerbner–Vizer 2018 (“Majority problems of large query size”, arXiv:1610.09114). Neither treats lies; the Gerbner–Vizer abstract was checked.</li>
+<li>Citing papers of Chung–Graham–Mao–Yao 2007 (10): De Marco–Kranakis–Wiener, Eppstein–Hirschberg, Gerbner et al., Gawrychowski–Suomela–Uznański and others, all without lies.</li>
+</ol>
+<p><strong>Findings.</strong></p>
+<ul>
+<li>No correction was found.</li>
+<li>Context: in the lie-free non-adaptive problem, Gerbner–Vizer’s formula is already parity-dependent (⌈(n−2)/(k−1)⌉ for odd n). The odd-n saving is the same phenomenon.</li>
+</ul>
+<p><strong>Verdict.</strong> NOT-FOUND. <strong>Confidence: medium-high</strong> that the erratum is new.</p>
+<hr />
+<h2 id="157-primitive-integral-apollonian-root-quadruples-of-euclide">#157: primitive integral Apollonian root quadruples of Euclidean height ≤ T: N(T) ~ c·T², c = 0.0052779 (ζ(2)c = 0.0086818 for all)</h2>
+<p><strong>Claim (<a class="ref" href="../method/V-06.html">V-06</a>).</strong> This answers Q.3 of Graham–Lagarias–Mallows–Wilks–Yan, “Apollonian circle packings: number theory” (J. Number Theory 2003; corpus <a class="ref wl-P" href="../papers/P-2003_02_appolonian.html" title="Apollonian Circle Packings: Number Theory">2003_02</a> §8). The formula is c = (3/(2L(2,χ₋₄)))·area(Ω)/(8π), with area 0.0810010, via Duke-type equidistribution.</p>
+<p><strong>Searches.</strong></p>
+<ol type="1">
+<li>“number of integral Apollonian root quadruples asymptotic count height T^2 constant …” (extended)</li>
+<li>“counting integral Apollonian packings ordered by root quadruple asymptotic …” (extended)</li>
+<li>Full text of GLMWY (arXiv math/0009113): Thm 2.2 gives all and primitive Descartes quadruples, π²/(4L(2,χ₋₄))·T² and 3/(2L(2,χ₋₄))·T². There is no root-quadruple count.</li>
+<li>Sarnak, “Integral Apollonian packings” (Amer. Math. Monthly 2011; IAS PDF), §3: “There are infinitely many root quadruples; in fact, one can count their number asymptotically when they are ordered by the Euclidean norm (see [Letter to Lagarias]).”</li>
+<li>Sarnak, <em>Letter to J. Lagarias about integral Apollonian packings</em> (June 2007), web.math.princeton.edu/sarnak/AppolonianPackings.pdf.</li>
+</ol>
+<p><strong>Findings: PARTLY-KNOWN.</strong></p>
+<ul>
+<li>Sarnak’s letter explicitly takes up “Q.3: This asks for the number N_r(T) of root quadruples of height at most T”.</li>
+<li>He maps to the Lorentz cone via J₀ (as GLMWY do), reduces to w² = x²+y²+z² with 0 &lt; w ≤ T/√2 and (x,y,z)/w in a spherical region F, and applies <strong>Duke’s equidistribution theorem</strong> (Invent. Math. 92, 1988). The result is N_r(T) ~ (area(F)/4π)·c₁T², with c₁ the constant of GLMWY (2.9), the all-quadruples constant.</li>
+<li>So the asymptotic and the method (sector count plus equidistribution) were known in 2007, and are cited in Sarnak’s Monthly article.</li>
+<li><strong>What was not found in print:</strong>
+<ul>
+<li>the numerical value of area(F) and of the constant (0.0052779 primitive, 0.0086818 all);</li>
+<li>the counts to T = 12800.</li>
+</ul></li>
+<li><strong>Caution on normalisation.</strong>
+<ul>
+<li>Taken literally, the letter’s (6), with c₁ = π²/(4L) and area(F) = 0.0810010, gives 0.01736 = 2 × 0.0086818.</li>
+<li>His own reduction has w ≤ T/√2, which supplies the missing factor ½.</li>
+<li>So our ζ(2)c agrees with Sarnak’s derivation, and his displayed (6) seems to drop a factor ½ (or uses a different height normalisation).</li>
+<li>The letter’s quadruples are not required to be primitive. That matches <a class="ref" href="../method/V-06.html">V-06</a>’s correction that the “total number” constant is ζ(2)c.</li>
+</ul></li>
+</ul>
+<p><strong>Verdict.</strong> PARTLY-KNOWN. The asymptotic N(T) ~ const·T² with the constant as a spherical area is known (Sarnak 2007 letter; Duke 1988). The explicit numerical constant, the primitive/all distinction, the verified counts and the possible factor-2 slip appear new. <strong>Confidence for the “new” part: medium.</strong></p>
+<hr />
+<h2 id="69-simple-tilings-by-rectangles-simple-baxter-permutations-c">#69: simple tilings by rectangles ↔︎ simple Baxter permutations; counts 0,0,2,0,12,24,116,…; growth ≈ 5.52</h2>
+<p><strong>Claim (<a class="ref" href="../method/V-10.html">V-10</a>).</strong> Beyond Yao–Chen–Cheng–Graham 2003 (mosaic floorplans ↔︎ Baxter):</p>
+<ul>
+<li>simple (no proper sub-rectangle union) generic tilings correspond to simple Baxter permutations;</li>
+<li>the counts are as above;</li>
+<li>the substitution equation is F = x + 2F²/(1+F) + S(F);</li>
+<li>the growth rate is ≈ 5.52, against the paper’s 20000ⁿ.</li>
+</ul>
+<p><strong>Searches.</strong></p>
+<ol type="1">
+<li>“simple rectangulations simple Baxter permutations bijection … 2, 0, 12, 24, 116” (extended)</li>
+<li>OEIS search “2,0,12,24,116”, which found the entry below.</li>
+</ol>
+<p><strong>Findings: KNOWN.</strong> <strong>OEIS A397853</strong>, “Number of simple Baxter permutations of length n” (Meghanto Majumder, Aug 09 2026; asymptotics by V. Kotešovec, Aug 10 2026). The entry has:</p>
+<ul>
+<li>data 1, 2, 0, 0, 2, 0, 12, 24, 116, 418, 1722, 7046, 29774, …;</li>
+<li>the comment “a(n) counts prime mosaic floorplans with n rooms (rectangle dissections with no proper sub-block forming a rectangle). Under the Ackerman–Barequet–Pinter bijection, blocks correspond to intervals and ‘prime’ corresponds to ‘simple’”;</li>
+<li>the identification with Felsner–Fusy–Noy’s p_n (prime 2-orientations; DMTCS 12, 2010);</li>
+<li>a(n) = 0 exactly for n = 3, 4, 6, with positivity for n ≥ 7 via Balachandran–Koroth (arXiv:1112.1374, Thm 6);</li>
+<li>the formula B = x + 2B²/(1+B) + A(B) (our substitution equation);</li>
+<li>the growth rate γ ≈ 5.5195689.</li>
+</ul>
+<p>Felsner–Fusy–Noy (2010) already had the generating-function route for prime objects. The underlying correspondence is Ackerman–Barequet–Pinter (Discrete Appl. Math. 154, 2006).</p>
+<p><strong>Verdict.</strong> KNOWN. The correspondence, the counts, the substitution equation and the growth rate are all in A397853 (2026), building on ABP 2006 and FFN 2010.</p>
+<p><strong>Residual.</strong></p>
+<ul>
+<li>The link to Chung–Gilbert–Graham–Shearer–van Lint 1982 (where the “no 6-element simple tiling” remark and the 20000ⁿ bound come from) does not appear in A397853; it cross-references A340984 instead. So only the cross-paper observation (“the 1982 question is answered by A397853”) is new.</li>
+<li>The cross-free caveat from <a class="ref" href="../method/V-10.html">V-10</a> still applies.</li>
+</ul>
+<hr />
+<h2 id="70-1982-dominating-pair-f-l-7l-8-o-l-log-l-f-11-11-printed-f">#70: 1982 dominating pair: f(ℓ) = 7ℓ/8 + O(√(ℓ log ℓ)); f(11) = 11; printed F lacks 15 edges</h2>
+<p><strong>Claim (<a class="ref" href="../method/V-10.html">V-10</a>).</strong> Chung–Graham–Cockayne–Miller, “On the minimum dominating pair number of a class of graphs” (1982):</p>
+<ul>
+<li>lower bound (ℓ+1)(7ℓ−1)/(8ℓ);</li>
+<li>upper bound via G(2ℓ, ¼);</li>
+<li>f(11) = 11.</li>
+</ul>
+<p><strong>Searches.</strong></p>
+<ol type="1">
+<li>“dominating pair number graph 2l vertices binom(l,2) edges f(l) Chung Graham Cockayne Miller 7/8”</li>
+<li>“extremal graph minimize maximum closed neighborhood of a pair of vertices given number of edges "dominating pair number"”</li>
+<li>Citing papers (OpenAlex W7248889799): <strong>0 citations recorded</strong>.</li>
+<li>The “dominating pair” literature found (Hedetniemi et al. disjoint domination; Henning–Löwenstein–Rautenbach; Balbuena–Hansberg–Haynes–Henning) uses “dominating pair” in different senses and does not address max_{u,v}|N[{u,v}]| against edge count.</li>
+</ol>
+<p><strong>Verdict.</strong> NOT-FOUND. <strong>Confidence: medium-high</strong> that it is new. The argument is elementary, but no follow-up to this paper exists in the indexes.</p>
+<hr />
+<h2 id="41-1976-union-of-aps-3k-2-points-suffice-on-the-line-the-pap">#41: 1976 union of APs: 3k − 2 points suffice on the line (the paper’s O(k²) guess is wrong)</h2>
+<p><strong>Claim (<a class="ref" href="../method/V-10.html">V-10</a>).</strong> Chung–Graham, “On the set of distances determined by the union of arithmetic progressions” (1976): an explicit k-progression configuration of 3k − 2 points with 3k − 3 distinct gaps, for every k. The circle case is open.</p>
+<p><strong>Searches.</strong></p>
+<ol type="1">
+<li>“union of k arithmetic progressions distinct consecutive gaps 3k-3 distances Chung Graham minimum number of points”</li>
+<li>“"set of distances determined by the union of arithmetic progressions"”</li>
+<li>“disjoint union of arithmetic progressions on a line all gaps distinct circle k progressions 3k points Graham problem”</li>
+<li>Citing papers (OpenAlex W7249058719): 0 recorded.</li>
+<li>Related but different problems found: Gilboa–Pinchasi (union size of APs with distinct differences, 1310.4348); Alon–Dębski–Grytczuk–Przybyło 2026 (tilings of [nk] by APs with distinct gaps, 2603.02786); Sandberg-Clark–Taylor–Yavicoli 2026 (AP gap sets in Cantor sets). None concerns distinct consecutive gaps of a union of k APs.</li>
+</ol>
+<p><strong>Verdict.</strong> NOT-FOUND. <strong>Confidence: medium.</strong> The construction is simple, and the 1976 paper is in a hard-to-index proceedings volume.</p>
+<hr />
+<h2 id="external-attributions">External attributions</h2>
+<h3 id="cantwell-28-134-e4-does-not-force-a-monochromatic-unit-squar">Cantwell (#28, #134): “E⁴ does not force a monochromatic unit square”: <strong>EXTERNAL-WRONG</strong></h3>
+<ul>
+<li>K. Cantwell, “Finite Euclidean Ramsey theory”, JCTA 73 (1996) 273–285. Abstract: “when K is a square of side 1, it can be proved that R(K, 4, 2) holds”. §2 is titled “Any 2-coloring of 4-dimensional space must contain a monochromatic square of side a” (Theorem 2.10). I read the first pages of the scan (gasarch R4square.pdf).</li>
+<li>Confirmed independently:
+<ul>
+<li>Gasarch–Gezalyan course notes (UMD 2025) state “For all COL: R⁴ → [2] there exists a mono unit square”, attributed to Cantwell.</li>
+<li>arXiv:2611.14131 (2026) says Burr’s argument gives E⁶ and “Cantwell lowered the dimension to 4”.</li>
+<li>The Computational Complexity blog (15 Mar 2026) says “The problem for R³ is open”.</li>
+</ul></li>
+<li><strong>Consequence.</strong> The crossed arrow “E⁴ ↛₂ Q² [Can96a]” that <a class="ref" href="../method/V-05.html">V-05</a> read in the 2004 Handbook Thm 11.1.4(f) is either a misprint in the Handbook (the cited paper proves the opposite) or a misreading. “Least dimension 5” (<a class="ref" href="../method/findings.html#f-28">#28</a>, <a class="ref" href="../method/findings.html#f-134">#134</a>) is <strong>false</strong>: E⁴ forces, E² does not, and <strong>E³ is open</strong>. <a class="ref" href="../method/findings.html#f-28">#28</a>’s 40-point E⁵ configuration is subsumed by Cantwell’s E⁴ theorem (Cantwell also notes that the EGMRSS E⁶ construction already works in E⁵).</li>
+</ul>
+<h3 id="szabozumsteinzurcher-2010-146-k-k-and-k-kk-2-are-ramsey-equi">Szabó–Zumstein–Zürcher 2010 (#146): “K_k and K_k·K_2 are Ramsey-equivalent”: <strong>EXTERNAL-WRONG</strong></h3>
+<ul>
+<li>Fox, Grinshpun, Liebenau, Person, Szabó, “What is Ramsey-equivalent to a clique?”, arXiv:1312.0299 (2013; journal version JCTB 2014 — volume/pages not verified). They prove that <strong>the only connected graph Ramsey-equivalent to K_k is K_k itself</strong>. This answers <em>negatively</em> a question of Szabó–Zumstein–Zürcher on whether K_k is Ramsey-equivalent to K_k·K_2.</li>
+<li>The proof uses s(K_k·K_2) = k−1 (SZZ) against s(K_k) = (k−1)² (Burr–Erdős–Lovász).</li>
+<li>SZZ 2010 posed the question; they did not prove equivalence.</li>
+<li><strong>Consequence for <a class="ref" href="../method/findings.html#f-146">#146</a>.</strong> The proposed counterexample to <a class="ref wl-P" href="../papers/P-2002_01_ramsey_families.html" title="Ramsey Properties of Families of Graphs">2002_01</a> Problems 2–3 collapses. In fact FGLPS 2014 <em>supports</em> the 2002 belief for connected H vs K_k. Disconnected variants (K_k + disjoint K_t; Bloom–Liebenau, Bodkin–Szabó) are the live Ramsey-equivalence direction.</li>
+</ul>
+<h3 id="green-2021-159-w-3-k-not-polynomial-external-confirmed">Green 2021 (#159): W(3,k) not polynomial: <strong>EXTERNAL-CONFIRMED</strong></h3>
+<ul>
+<li>B. Green, “New lower bounds for van der Waerden numbers”, Forum Math. Pi 10 (2022) e18; arXiv:2102.01543 (2021). It proves w(3,k) ≥ k^{b(k)} with b(k) = c(log k / log log k)^{1/3}, so w(3,k) is superpolynomial.</li>
+<li>Improved by Z. Hunter (arXiv:2111.01099) to b(k) = c·log k / log log k.</li>
+<li>Cite it as 2021 (arXiv) / 2022 (journal).</li>
+</ul>
+<h3 id="ben-hamouperes-2018-136-cutoff-at-3-2-n-log-n-external-confi">Ben-Hamou–Peres 2018 (#136): cutoff at (3/2) n log n: <strong>EXTERNAL-CONFIRMED</strong></h3>
+<ul>
+<li>A. Ben-Hamou, Y. Peres, “Cutoff for a stratified random walk on the hypercube”, Electron. Commun. Probab. 23 (2018) (doi 10.1214/18-ECP132); also APPROX/RANDOM 2017 (LIPIcs 81:29); arXiv:1705.06153.</li>
+<li>The walk is (i,j): x_j ← x_j + x_i mod 2, i.e. the Chung–Graham 1997 / Aldous walk. It has cutoff at (3/2) n log n with window n, “answering a question of Chung and Graham”.</li>
+<li>This matches <a class="ref" href="../method/V-06.html">V-06</a>’s numerics, so the reader’s ½ n log n was wrong and <a class="ref" href="../method/findings.html#f-136">#136</a>’s cutoff part is KNOWN.</li>
+</ul>
+<h3 id="finnhorowitz-1979-194-pure-poa-2-2-m-1-external-confirmed">Finn–Horowitz 1979 (#194): pure PoA 2 − 2/(m+1): <strong>EXTERNAL-CONFIRMED</strong></h3>
+<ul>
+<li>G. Finn, E. Horowitz, “A linear time approximation algorithm for multiprocessor scheduling”, BIT 19 (1979) 312–320.</li>
+<li>Immorlica–Li–Mirrokni–Schulz, “Coordination mechanisms for selfish scheduling” (Theoret. Comput. Sci., 2009; author PDF), Table 1: P||C_max, Makespan policy, pure PoA 2 − 2/(m+1), citing [16] Finn–Horowitz 1979 and [32] Schuurman–Vredeveld, “Performance guarantees of local search for multiprocessor scheduling” (INFORMS J. Comput. 19 (2007) 52–63; IPCO 2001). They note that Nash equilibria under that policy are jump-optimal schedules.</li>
+<li>Chen et al. arXiv:1611.04159 also give pure PoA 2 − 2/(m+1).</li>
+<li>So the bound and its tightness are standard. I could not see whether Finn–Horowitz credit Graham’s unpublished 1972 bound (the BIT full text was not accessible), so the “attribution back to Graham 1972” angle is unresolved.</li>
+</ul>
+<h3 id="glockjooskuhnosthus-211-universal-cycles-for-k-subsets-exter">Glock–Joos–Kühn–Osthus (#211): universal cycles for k-subsets: <strong>EXTERNAL-CONFIRMED</strong></h3>
+<ul>
+<li>S. Glock, F. Joos, D. Kühn, D. Osthus, “Euler tours in hypergraphs”, Combinatorica (2020); arXiv:1808.07720.</li>
+<li>Quasirandom k-graphs with k | all degrees have tight Euler tours. This confirms the 1989 Chung–Diaconis–Graham conjecture that universal cycles for k-subsets of [n] exist for all n ≥ n₀(k) whenever k | C(n−1, k−1).</li>
+</ul>
+<hr />
+<h2 id="most-important-finding">Most important finding</h2>
+<p>Two external attributions are reversed in the literature.</p>
+<ul>
+<li><strong>Cantwell 1996 proves E⁴ → monochromatic unit square.</strong> So “least dimension 5” (<a class="ref" href="../method/findings.html#f-28">#28</a>/<a class="ref" href="../method/findings.html#f-134">#134</a>) is false: the answer is 4 or 3, and E³ is open.</li>
+<li><strong>Fox–Grinshpun–Liebenau–Person–Szabó 2014 prove K_k and K_k·K_2 are not Ramsey-equivalent</strong>, so <a class="ref" href="../method/findings.html#f-146">#146</a>’s counterexample does not exist.</li>
+</ul>
+<p>Separately, <a class="ref" href="../method/findings.html#f-148">#148</a> is fully published: Li–Li–Yang (Dec 2026) give exact σ, the Thm 3 error and f(24) = 7, and Erdős <a class="ref" href="../method/findings.html#f-168">#168</a> (Alexeev) has the k = 45 failure. <a class="ref" href="../method/findings.html#f-69">#69</a> is in OEIS A397853 (Aug 2026).</p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

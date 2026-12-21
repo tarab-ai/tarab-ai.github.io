@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Irreducible graphs of d alpha come from rings of short and long intervals · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-irreducible-graphs-of-d-alpha-come-from-rings-of-short-and-long-intervals</span></p><h1>Irreducible graphs of d alpha come from rings of short and long intervals</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1985_10_interval_graphs.html">P-1985_10_interval_graphs</a></dd></dl><p><strong>Statement.</strong> (Fishburn–Graham 1985.) Let <span class="math inline">\alpha=p/q\ge1</span> in lowest terms, <span class="math inline">n=p+q</span>, and let <span class="math inline">E(\alpha)=\bigcup_RE(R)</span> be the graphs built from rings as in <a class="wl wl-O" href="../zk/O-classes-c-alpha-of-interval-graphs-with-lengths-between-one-and-alpha.html" title="Classes c alpha of interval graphs with lengths between one and alpha">O-classes-c-alpha-of-interval-graphs-with-lengths-between-one-and-alpha</a>.</p>
+<ul>
+<li><strong>Theorem 2</strong> (p.466 [pdf 8]). A finite interval graph is in <span class="math inline">D(\alpha)</span> iff it has an induced subgraph in <span class="math inline">E(\alpha)</span> and none in <span class="math inline">\bigcup\{E(\beta):\beta&gt;\alpha\text{ rational}\}</span>. Every proper induced subgraph of a graph in <span class="math inline">E(\alpha)</span> is in <span class="math inline">C(\alpha)</span>.</li>
+<li><strong>Theorem 3</strong> (p.468 [pdf 10]). <span class="math inline">E(n)=\{K_{1,n+2}\}</span> and <span class="math inline">|E(\frac{2n+1}2)|=1+\binom{n+2}3</span>.</li>
+<li><strong>Theorem 4</strong> (p.469 [pdf 11]). Inequivalent rings give disjoint sets: <span class="math inline">E(R)\cap E(R&#39;)=\emptyset</span>.</li>
+<li><strong>Theorem 5</strong> (p.470 [pdf 12]). <span class="math inline">|E(\alpha)|\ge|\mathscr R(\alpha)|=\frac1{2n}\binom np+\frac12\binom{\lfloor(n-1)/2\rfloor}{\lfloor p/2\rfloor}</span>.</li>
+<li><strong>Theorem 6 and Corollary</strong> (p.471 [pdf 13]). If <span class="math inline">p=q+1</span> then <span class="math inline">|E(R)|=1</span> for every ring, so <span class="math inline">|E(\frac{q+1}q)|=\frac12\bigl[\frac1{q+1}\binom{2q}q+\binom q{\lfloor q/2\rfloor}\bigr]\approx4^q/(2\sqrt\pi\,q^{3/2})</span>.</li>
+</ul>
+<p><strong>Proof ideas.</strong></p>
+<ul>
+<li>Theorem 2 rests on two lemmas about interval orders: a graph is in <span class="math inline">C(\alpha)</span> iff every agreeing interval order is in <span class="math inline">C^*(\alpha)</span> (Lemma 3, after Hanlon), and an interval order is in <span class="math inline">C^*(p/q)</span> iff it has no forbidden restriction on at most <span class="math inline">p+q+2r</span> points, <span class="math inline">r&lt;q</span>, of a specified cyclic kind (Lemma 4, Fishburn’s “picycles”). The forbidden restrictions are then matched with the ring construction.</li>
+<li>Theorem 3: for <span class="math inline">q=2</span> the ring with the two L’s adjacent gives one graph; the ring <span class="math inline">S^tLS^{2n+1-t}L</span> (<span class="math inline">n&lt;t\le2n</span>) has two inside secondaries, each with <span class="math inline">t-n</span> possible intersection patterns, and by symmetry <span class="math inline">\binom{t-n+1}2</span> graphs; <span class="math inline">\sum_t\binom{t-n+1}2=\binom{n+2}3</span>.</li>
+<li>Theorem 4: in any representation of a graph of <span class="math inline">E(R)</span> the long primaries are forced to be the L’s, so the ring can be read off.</li>
+<li>Theorem 5: Pólya’s theorem with the cycle index of the dihedral group; because <span class="math inline">\gcd(n,p)=1</span> only the identity and the reflections contribute.</li>
+<li>Theorem 6: with lengths <span class="math inline">q</span> and <span class="math inline">q+1</span> a secondary lengthened from <span class="math inline">q</span> to <span class="math inline">q+1</span> meets nothing new; one case is written out (a new intersection would force <span class="math inline">(q+1)/q=a/(b+3)</span> for counts <span class="math inline">a\le q+1</span> of S’s and <span class="math inline">b</span> of L’s passed, which is impossible).</li>
+</ul>
+<p><strong>Reader’s checks and additions</strong> [reader-computation <code>check_85_10</code>]. All of the above confirmed by carrying out the construction: ring counts for <span class="math inline">p+q\le12</span>; <span class="math inline">|E|=2,5,11</span> for <span class="math inline">\alpha=\frac32,\frac52,\frac72</span>; Theorem 6 for <span class="math inline">q\le4</span>; disjointness across rings throughout. New values under the construction: <span class="math inline">|E(\frac53)|=9</span> and <span class="math inline">|E(\frac73)|=48</span>, so the bound of Theorem 5 (5 and 8) is far from the truth as soon as <span class="math inline">q\ge3</span> and <span class="math inline">p&gt;q+1</span>. For <span class="math inline">p=q+1</span> the rings correspond one-to-one to connected unit interval graphs on <span class="math inline">q+1</span> vertices (object note).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1985_10_interval_graphs.html" title="Classes of Interval Graphs under Expanding Length Restrictions">P-1985_10_interval_graphs</a> pp.464–472 [pdf 6–14]</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-interval-graph-classes-c-alpha-increase-exactly-at-rational-alpha.html" title="Interval graph classes c alpha increase exactly at rational alpha">R-interval-graph-classes-c-alpha-increase-exactly-at-rational-alpha</a> — only rational <span class="math inline">\alpha</span> need a characterisation.</li>
+<li><code>uncited-precedent</code> ← <a class="wl wl-R" href="../zk/R-cycle-lemma-ballot-theorem.html" title="Cycle lemma ballot theorem">R-cycle-lemma-ballot-theorem</a> — the number of rings up to rotation alone is <span class="math inline">\frac1n\binom np</span> by the cycle lemma (coprimality makes every rotation class free); the Corollary’s <span class="math inline">\frac1{q+1}\binom{2q}q</span> is the Catalan number. [reader’s inference]</li>
+<li><code>poses</code> → <a class="wl wl-Q" href="../zk/Q-exact-number-of-irreducible-interval-graphs-e-of-p-over-q.html" title="Exact number of irreducible interval graphs e of p over q">Q-exact-number-of-irreducible-interval-graphs-e-of-p-over-q</a>.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1985_10_interval_graphs.html">Classes of Interval Graphs under Expanding Length Restrictions</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">2</span></h3><ul><li><a class="wl wl-H" href="../zk/H-enumeration-and-binomial-identities.html">Enumeration and binomial identities</a></li><li><a class="wl wl-H" href="../zk/H-extremal-and-structural-graph-theory.html">Extremal and structural graph theory</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-cycle-lemma-ballot-theorem.html">R-cycle-lemma-ballot-theorem</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-exact-number-of-irreducible-interval-graphs-e-of-p-over-q.html">Q-exact-number-of-irreducible-interval-graphs-e-of-p-over-q</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-classes-c-alpha-of-interval-graphs-with-lengths-between-one-and-alpha.html">O-classes-c-alpha-of-interval-graphs-with-lengths-between-one-and-alpha</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-fishburn.html">Peter C. Fishburn</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-19.html">Batch 19</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

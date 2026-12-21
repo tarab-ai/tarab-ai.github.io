@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smallest second order balanced bootstrap designs and screening of bad designs · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-smallest-second-order-balanced-bootstrap-designs-and-screening-of-bad-designs</span></p><h1>Smallest second order balanced bootstrap designs and screening of bad designs</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1990_09_bootstrap.html">P-1990_09_bootstrap</a></dd><dt>status</dt><dd>partially:P-1990_09_bootstrap <span class="meta-c">the paper gives constructions; reader (batch 22): B = n for all odd prime powers and n = 15, B = n impossible for even non-square n; the screening question is open</span></dd></dl><p><strong>Statement.</strong> (Graham–Hinkley–John–Shi 1990; assembled from pp.191–193 [pdf 7–9] and p.201 [pdf 17].) Three things are left open, none stated as a formal problem.</p>
+<ol type="1">
+<li><strong>How small can <span class="math inline">B</span> be?</strong> “The exact second-order balance of <span class="math inline">\xi</span> requires <span class="math inline">B\ge n^2</span>, but corresponding balance of <span class="math inline">f^*</span> may be possible for much smaller values of <span class="math inline">B</span>.” The paper gives <span class="math inline">B=n</span> for primes <span class="math inline">n=4m+3</span>, <span class="math inline">B=2n</span> for some even <span class="math inline">n</span> (“appears to work for <span class="math inline">B=2n</span>, <span class="math inline">n</span> any even integer”), and trial-and-error designs with <span class="math inline">B=15</span> and <span class="math inline">B=10</span> for <span class="math inline">n=5</span>. For which <span class="math inline">n</span> is <span class="math inline">B=n</span> possible, and what is the minimum otherwise?</li>
+<li><strong>Screening.</strong> “Unfortunately our detailed inspection of many second-order designs has not yet yielded a simple, programmable criterion for screening out bad designs. Quite possibly it would be wiser to seek out low discrepancy first-order balanced designs.”</li>
+<li><strong>Higher order.</strong> Second-order balance “is not positively correlated with third- or higher order balance”; Latin cubes give third-order balance only with <span class="math inline">B=n^3</span>.</li>
+</ol>
+<p><strong>Reader’s partial answer to 1</strong> [reader-computation <code>check_90_09</code>; reader’s proof]. See <a class="wl wl-R" href="../zk/R-second-order-balanced-bootstrap-designs-from-latin-squares-difference-families-and-quadratic-residues.html" title="Second order balanced bootstrap designs from latin squares difference families and quadratic residues">R-second-order-balanced-bootstrap-designs-from-latin-squares-difference-families-and-quadratic-residues</a>: <span class="math inline">B=n</span> is attained for every odd prime power <span class="math inline">n</span> (residue block; so <span class="math inline">n=5</span> needs only 5 samples) and whenever a conference matrix of order <span class="math inline">n+1</span> exists (<span class="math inline">n=15</span>); <span class="math inline">B</span> is always a multiple of <span class="math inline">n</span>; <span class="math inline">B=n</span> is impossible for even non-square <span class="math inline">n</span> (determinant) and for <span class="math inline">n=4</span> (search), so <span class="math inline">B=2n</span> is then optimal when the doubled-BIBD design exists. Open: odd <span class="math inline">n</span> with no conference matrix of order <span class="math inline">n+1</span> (first case <span class="math inline">n=21</span>, where <span class="math inline">n\equiv1\pmod 4</span> is not a sum of two squares, so a <span class="math inline">\{0,1,2\}</span>-design of the form <span class="math inline">J+C</span> cannot exist, but other frequency patterns are not excluded); even squares <span class="math inline">n=16,36,\dots</span>.</p>
+<p><strong>Reader’s note on 2.</strong> [reader’s inference] A criterion suggested by the simulations: require each row’s frequency profile to be typical of a multinomial sample (e.g. the number of zeros within a few standard deviations of <span class="math inline">n(1-\frac1n)^n</span>), which the cyclic residue designs violate maximally and which is a first-order-in-rows property that moment balance across rows cannot see. [external — verify] The later literature moved to other variance-reduction devices (importance resampling, Johns 1988; antithetic and control-variate methods; Efron 1990 “More efficient bootstrap computations”), and balanced designs of order two saw little use.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1990_09_bootstrap.html" title="Balanced Design of Bootstrap Simulations">P-1990_09_bootstrap</a> pp.191–193 [pdf 7–9], p.201 [pdf 17] — raised in passing</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-balanced-bootstrap-design.html" title="Balanced bootstrap design">O-balanced-bootstrap-design</a></li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1990_09_bootstrap.html" title="Balanced Design of Bootstrap Simulations">P-1990_09_bootstrap</a>, <a class="wl wl-R" href="../zk/R-second-order-balanced-bootstrap-designs-from-latin-squares-difference-families-and-quadratic-residues.html" title="Second order balanced bootstrap designs from latin squares difference families and quadratic residues">R-second-order-balanced-bootstrap-designs-from-latin-squares-difference-families-and-quadratic-residues</a></li>
+<li><code>could-apply-to</code> ← <a class="wl wl-R" href="../zk/R-paley-tournaments-have-schutte-property.html" title="Paley tournaments have schutte property">R-paley-tournaments-have-schutte-property</a> (batch 22) — the Jacobsthal matrix of the 1971 paper gives the optimal designs for all odd prime powers; see <code>_log/<a class="ref" href="../method/batch-22.html">batch-22.md</a></code>.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1990_09_bootstrap.html">Balanced Design of Bootstrap Simulations</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-combinatorial-probability.html">Combinatorial identities behind probability theorems</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-paley-tournaments-have-schutte-property.html">R-paley-tournaments-have-schutte-property</a></li><li><a class="wl wl-R" href="../zk/R-second-order-balanced-bootstrap-designs-from-latin-squares-difference-families-and-quadratic-residues.html">R-second-order-balanced-bootstrap-designs-from-latin-squares-difference-families-and-quadratic-residues</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-22.html">Batch 22</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

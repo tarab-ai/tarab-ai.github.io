@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>History of the minimum spanning tree problem priority chart · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-history-of-the-minimum-spanning-tree-problem-priority-chart</span></p><h1>History of the minimum spanning tree problem priority chart</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1985_07_minimum_spanning_tree.html">P-1985_07_minimum_spanning_tree</a></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1985_07_minimum_spanning_tree.html" title="On the History of the Minimum Spanning Tree Problem">1985_07</a> “Conclusions”, pp.53–54 [pdf 11–12], and Figure 6.) A historical finding, in the authors’ words:</p>
+<ul>
+<li>“As far as we can determine, the MSTP was first formulated in 1926 by Otakar Borůvka, who was interested in the most economical layout of a power-line network. Borůvka also developed the first solution of the MSTP, using Algorithm 3, and gave the theoretical justification of the greedy method. Independent discoveries of Algorithm 3 include [Choquet 1938], [Florek et al. 1951], and [Sollin 1961].”</li>
+<li>“Before Borůvka, the anthropologist Jan Czekanowski, in his work on various classification schemes [1909, 1911, 1928], fell just short of acknowledging the problem and describing a greedy algorithm for its solution. These steps were taken by Florek et al., who built on the work of Czekanowski.”</li>
+<li>“Algorithm 2 appears to have been discovered by Vojtěch Jarník [1930]. Jarník viewed his work as a simplification of [Bor26]; in fact, he subtitled his paper, ‘From a letter to O. Borůvka.’ Other discoveries of Algorithm 2 appear in [Kruskal 1956] (with a suitable interpretation of <span class="math inline">V</span>), [Loberman–Weinberger 1957], [Prim 1957], and [Dijkstra 1959], the last two also specifying an implementation.”</li>
+<li>“Algorithm 1, perhaps conceptually the simplest greedy algorithm, appears not to have been considered until [Kruskal 1956], despite the number of previous papers dealing with the problem. At nearly the same time, it was formulated in [Loberman–Weinberger 1957].”</li>
+</ul>
+<p><strong>Figure 6</strong> (p.54 [pdf 12]; “the historical developments and motivations of the MSTP up to about 1965”), as a table:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>sources placed in the row</th>
+<th>motivation heading above</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Algorithm 1</td>
+<td>[Kru56] ⇢ [LobWei57]</td>
+<td>travelling salesman; wire connections</td>
+</tr>
+<tr>
+<td>Algorithm 2</td>
+<td>[Jar30]; ([Kru56]); ([LobWei57]); [Pri57]; [Dij59]</td>
+<td>(Jarník: from Borůvka); telephone leased lines</td>
+</tr>
+<tr>
+<td>Algorithm 3</td>
+<td>[Bor26, 26a]; [Cho38]; [Sol61]; [FLPSZ51]</td>
+<td>power line networks; road systems; pipeline networks; (taxonomy)</td>
+</tr>
+<tr>
+<td>Algorithm 4</td>
+<td>[Kru56] ⇢ [Kot61]</td>
+<td></td>
+</tr>
+<tr>
+<td>Algorithm 5</td>
+<td>[Kal60]; [Dij60]; [Ros67]</td>
+<td></td>
+</tr>
+<tr>
+<td>similar ideas used for clustering, taxonomy</td>
+<td>[Cze09]; [Sor48]; [McQ57]; [Sne57]; [ArkBra67]; [Joh67]</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Arrows legible in the figure: [Bor26] → [Jar30]; [Bor26] → [Kru56]; [Cze09] → [FLPSZ51]; dashed (independent, then aware) [Kru56] ⇢ [LobWei57] and [Kru56] ⇢ [Kot61]; arrows into the Algorithm 5 row from [Pri57]/[Dij59] and a dashed link [Kal60] ⇢ [Ros67]. (The exact routing of two long arrows is hard to read; the table gives rows and headings only.)</p>
+<p>Who knew of whom (from the text): Kruskal and Prim cite Borůvka; Kruskal’s Construction B contains Algorithm 2; Loberman–Weinberger learned of Kruskal “after their procedures had been formulated”; Dijkstra “was apparently unaware of” Prim; Kotzig “found out about [Kru56] from a referee”; Cartan, Borůvka’s host in Paris in 1926–27, communicated Choquet’s note in 1938 (“apparently Cartan was not present, or did not remember the result”); Sollin’s manuscript “was never published, although it was carefully referenced in the book of Berge and Ghouila-Houri”.</p>
+<p><strong>Chronology.</strong> 1909 Czekanowski (diagram of differences) · 1926 Borůvka (problem, Algorithm 3, proof; and an engineers’ version) · spring 1927 Borůvka lectures on it in Coolidge’s seminar in Paris · 1930 Jarník (Algorithm 2) · 1938 Choquet (Algorithm 3) · 1950–51 Florek, Łukaszewicz, Perkal, Steinhaus, Zubrzycki (Algorithm 3; “Wrocław taxonomy”) · 1956 Kruskal (Algorithms 1, 4; Construction B) · 1957 Loberman–Weinberger (1, 2), Prim (2, with implementation) · 1959 Dijkstra (2) · 1960 Dijkstra, Kalaba (5) · 1961 Sollin (3), Kotzig (4) · 1967 Rosenstiehl (5 and duals) · 1975–76 Yao, Cheriton–Tarjan (<span class="math inline">O(e\log\log v)</span> via Algorithm 3).</p>
+<p><strong>Context.</strong> “It is standard practice … to refer to Kruskal and Prim as the sources of the problem and its first efficient solutions, even though both of these papers refer to Borůvka.” [external — verify] After this paper “Borůvka’s algorithm” and “Jarník–Prim” (or “DJP”) became textbook names.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1985_07_minimum_spanning_tree.html" title="On the History of the Minimum Spanning Tree Problem">P-1985_07_minimum_spanning_tree</a> pp.53–54 [pdf 11–12] — the conclusions and Figure 6</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-minimum-spanning-tree-problem-and-its-five-classical-algorithms.html" title="Minimum spanning tree problem and its five classical algorithms">O-minimum-spanning-tree-problem-and-its-five-classical-algorithms</a></li>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-boruvka-1926-first-formulation-and-solution-of-the-minimum-spanning-tree-problem.html" title="Boruvka 1926 first formulation and solution of the minimum spanning tree problem">R-boruvka-1926-first-formulation-and-solution-of-the-minimum-spanning-tree-problem</a>, <a class="wl wl-R" href="../zk/R-jarnik-1930-nearest-neighbour-algorithm-before-prim-and-dijkstra.html" title="Jarnik 1930 nearest neighbour algorithm before prim and dijkstra">R-jarnik-1930-nearest-neighbour-algorithm-before-prim-and-dijkstra</a>, <a class="wl wl-R" href="../zk/R-rediscoveries-of-the-all-nearest-fragments-algorithm-choquet-wroclaw-sollin.html" title="Rediscoveries of the all nearest fragments algorithm choquet wroclaw sollin">R-rediscoveries-of-the-all-nearest-fragments-algorithm-choquet-wroclaw-sollin</a>, <a class="wl wl-R" href="../zk/R-dual-and-cycle-elimination-algorithms-for-minimum-spanning-trees.html" title="Dual and cycle elimination algorithms for minimum spanning trees">R-dual-and-cycle-elimination-algorithms-for-minimum-spanning-trees</a> — the evidence.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1985_07_minimum_spanning_tree.html">On the History of the Minimum Spanning Tree Problem</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">2</span></h3><ul><li><a class="wl wl-H" href="../zk/H-bell-labs-applied-origins.html">Problems that walked in: Bell Labs origins</a></li><li><a class="wl wl-H" href="../zk/H-combinatorial-algorithms.html">Combinatorial algorithms and generation</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-minimum-spanning-tree-lies-in-the-delaunay-triangulation.html">R-minimum-spanning-tree-lies-in-the-delaunay-triangulation</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-minimum-spanning-tree-problem-and-its-five-classical-algorithms.html">O-minimum-spanning-tree-problem-and-its-five-classical-algorithms</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">2</span></h3><ul><li><a class="wl wl-A" href="../zk/A-hell.html">Pavol Hell</a></li><li><a class="wl wl-A" href="../zk/A-kruskal.html">Joseph B. Kruskal</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-18.html">Batch 18</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

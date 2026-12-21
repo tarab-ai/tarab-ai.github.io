@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wan conjecture chromatic number of the square of the cube is a power of two · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-wan-conjecture-chromatic-number-of-the-square-of-the-cube-is-a-power-of-two</span></p><h1>Wan conjecture chromatic number of the square of the cube is a power of two</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2002_02_hypercube_coloring.html">P-2002_02_hypercube_coloring</a></dd><dt>status</dt><dd>solved-externally <span class="meta-c">false: chi(Q_8^2) &lt;= 14 &lt; 16 — reader-computation batch 29; known since Hougardy 1991 [external — verify]</span></dd></dl><p><strong>Statement.</strong> (Wan 1997, restated in <a class="ref wl-P" href="../papers/P-2002_02_hypercube_coloring.html" title="New Bounds on a Hypercube Coloring Problem">2002_02</a> p.265 [pdf 1].) <span class="math inline">n+1\le\chi_{\bar2}(n)\le2^{\lceil\log_2(n+1)\rceil}</span>, “and it was conjectured that the upper bound is the truth, i.e., <span class="math inline">\chi_{\bar2}(n)=2^{\lceil\log_2(n+1)\rceil}</span>.”</p>
+<p><strong>Status.</strong> [reader-computation <code>check_02_02</code>] False: an explicit 14-colouring of <span class="math inline">Q_8^2</span> (embedded in the checks file) gives <span class="math inline">\chi_{\bar2}(8)\le14&lt;16</span>; with <span class="math inline">A(8,3)=20</span>, <span class="math inline">\chi_{\bar2}(8)\in\{13,14\}</span>. [external — verify] Known: Hougardy 1991 (<span class="math inline">\chi(Q_8^2)\le14</span>); Ziegler 2001 surveys colourings of <span class="math inline">Q_n^2</span>; the asymptotics <span class="math inline">\chi(Q_n^2)\sim n</span> (Östergård 2004) — so the conjecture fails for all large <span class="math inline">n</span> not of the form <span class="math inline">2^m-1</span>. Since <span class="math inline">\chi_{\bar3}(n)=2\chi_{\bar2}(n-1)</span>, this also gives <span class="math inline">\chi_{\bar3}(9)\le28&lt;32</span>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2002_02_hypercube_coloring.html" title="New Bounds on a Hypercube Coloring Problem">P-2002_02_hypercube_coloring</a> p.265 [pdf 1] — restated as open; Theorem 1 does not improve it for <span class="math inline">k=2</span></li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-distance-k-chromatic-number-of-the-hypercube.html" title="Distance k chromatic number of the hypercube">O-distance-k-chromatic-number-of-the-hypercube</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-integer-zeros-of-krawtchouk-polynomials.html" title="Integer zeros of krawtchouk polynomials">Q-integer-zeros-of-krawtchouk-polynomials</a> — both are questions about the distance-<span class="math inline">\le r</span> structure of <span class="math inline">Q_n</span> that the Krawtchouk spectrum alone does not settle (the Hoffman bound for <span class="math inline">Q_n^2</span> is exactly <span class="math inline">n+1</span>).</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-2002_02_hypercube_coloring.html" title="New Bounds on a Hypercube Coloring Problem">P-2002_02_hypercube_coloring</a> (restates Wan)</li>
+<li><code>refutes</code> ← <a class="ref" href="../method/batch-29.html">batch-29</a> reader-computation (<code>check_02_02</code>)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2002_02_hypercube_coloring.html">New Bounds on a Hypercube Coloring Problem</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-coding-theory.html">Coding theory and finite geometry</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-hypercube-distance-k-colouring-bounds-from-codes.html">R-hypercube-distance-k-colouring-bounds-from-codes</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-wan-pj.html">Peng-Jun Wan</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-29.html">Batch 29</a> · <a href="../writings/portrait.html">Portrait</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erdos heilbronn conjecture pair sums of distinct residues · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-erdos-heilbronn-conjecture-pair-sums-of-distinct-residues</span></p><h1>Erdos heilbronn conjecture pair sums of distinct residues</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">P-1980_11_number_theory</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus (as of 1980_11)</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> p.95 [pdf 91], §9.) “Is it true that if <span class="math inline">a_1,\dots,a_k</span> are distinct residues modulo <span class="math inline">p</span> then the pair sums <span class="math inline">a_i+a_j</span>, <span class="math inline">i\ne j</span>, represent at least <span class="math inline">2k-3</span> distinct residue classes modulo <span class="math inline">p</span> (or all of <span class="math inline">\mathbb Z_p</span> if <span class="math inline">p\le2k-3</span>)? It is surprising this old question of Erdős and Heilbronn [Er-He (64)] is still open.</p>
+<p>Very recently White [Wh (78)] proved that if <span class="math inline">a_1,\dots,a_k</span> are distinct elements of a (not necessarily Abelian) group and no subset sum of the <span class="math inline">a_i</span>’s is 0 (the identity of the group) then these subset sums represent at least <span class="math inline">2k-1</span> distinct elements of the group. Furthermore, this bound is attained only if <span class="math inline">k\le3</span> or the <span class="math inline">a_i</span> generate a dihedral group.”</p>
+<p><strong>Context.</strong> Without the restriction <span class="math inline">i\ne j</span> the bound is <span class="math inline">2k-1</span> (Cauchy–Davenport); an arithmetic progression shows that <span class="math inline">2k-3</span> would be best possible. [reader-computation <code>check_80_11_erdos_heilbronn</code>] <span class="math inline">|\{a_i+a_j:i&lt;j\}|\ge\min(p,2k-3)</span> for every set of residues modulo every prime <span class="math inline">p\le17</span>. White’s bound, in the cyclic groups <span class="math inline">\mathbb Z_m</span> with <span class="math inline">m\le24</span>: every set of <span class="math inline">k</span> distinct elements with no zero subset sum has at least <span class="math inline">2k-1</span> distinct subset sums, with equality only for <span class="math inline">k\le3</span>.</p>
+<p><strong>Later history.</strong> [external — verify] Proved by Dias da Silva and Hamidoune (1994, by exterior algebra and representation theory of the symmetric group) and again by Alon, Nathanson and Ruzsa (1995, by the polynomial method).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> p.95 [pdf 91] — stated (§9)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-kneser-theorem-on-multiple-sumsets-mod-largest-element.html" title="Kneser theorem on multiple sumsets mod largest element">T-kneser-theorem-on-multiple-sumsets-mod-largest-element</a> — the unrestricted sumset bounds (Cauchy–Davenport, Kneser) are the corpus’s tool for sumsets in cyclic groups; the restricted sumset is exactly the case they do not reach.</li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-graham-rearrangement-conjecture-distinct-partial-sums-mod-p.html" title="Graham rearrangement conjecture distinct partial sums mod p">Q-graham-rearrangement-conjecture-distinct-partial-sums-mod-p</a> — stated in the preceding paragraph: sums of distinct residues modulo a prime.</li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-largest-zero-sum-free-set-of-distinct-residues-selfridge-and-devitt-lam.html" title="Largest zero sum free set of distinct residues selfridge and devitt lam">Q-largest-zero-sum-free-set-of-distinct-residues-selfridge-and-devitt-lam</a> — White’s <span class="math inline">2k-1</span> distinct subset sums give <span class="math inline">a(m)\le m/2</span> at once; the true size is about <span class="math inline">\sqrt{2m}</span>.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-erdos-conjectures.html">Conjectures and questions of Erdős taken up by Graham</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-largest-set-of-distinct-residues-mod-n-with-no-zero-subset-sum.html">Q-largest-set-of-distinct-residues-mod-n-with-no-zero-subset-sum</a></li><li><a class="wl wl-Q" href="../zk/Q-largest-zero-sum-free-set-of-distinct-residues-selfridge-and-devitt-lam.html">Q-largest-zero-sum-free-set-of-distinct-residues-selfridge-and-devitt-lam</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

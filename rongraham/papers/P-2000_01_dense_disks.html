@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Improving Dense Packings of Equal Disks in a Square · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="paper has-findings">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a class="here" href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#commentary">Commentary</a></li><li class="l3"><a href="#precis">Précis</a></li><li class="l3"><a href="#contributes">Contributes</a></li><li class="l3"><a href="#uses">Uses</a></li><li class="l3"><a href="#cites-own-earlier-work">Cites own earlier work</a></li><li class="l3"><a href="#links-typed-with-why">Links (typed, with why)</a></li><li class="l3"><a href="#fingerprints">Fingerprints</a></li><li class="l3"><a href="#readers-notes">Reader’s notes</a></li><li class="l3"><a href="#cited-by-later-appearances">Cited by / later appearances</a></li><li class="l3"><a href="#errata-found-by-reading">Errata found by reading</a></li><li class="l2"><a href="#findings">Findings</a></li><li class="l2"><a href="#connections">Connections</a></li><li class="l2"><a href="#backlinks">Linked from</a></li></ol></details></nav><article class="prose"><header class="bib"><p class="kicker"><a href="index.html">Papers</a> · <span class="mono">P-2000_01_dense_disks</span> · research</p><h1><span class="tex-auto">Improving Dense Packings of Equal Disks in a Square</span></h1><p class="authors">D. W. Boll, J. Donovan, R. L. Graham, B. D. Lubachevsky</p><p class="venue">Electron. J. Combin. 7 (2000) #R46 · 2000</p><p class="hubs"><a class="hub" href="../zk/H-discrete-geometry.html">Discrete and extremal geometry</a><a class="hub" href="../zk/H-combinatorial-algorithms.html">Combinatorial algorithms and generation</a></p><p class="pdf"><a class="pdf-link" href="https://mathweb.ucsd.edu/~ronspubs/00_01_dense_disks.pdf" rel="noopener">Original paper (PDF, UCSD)</a> <span class="muted small">on Graham’s publication page at UC San Diego</span></p></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><section class="commentary" aria-labelledby="commentary"><h2 id="commentary">Commentary</h2><p class="small muted">The project’s reading note on this paper, as written by the reader and extended by later batches.</p><dl class="meta"><dt>received</dt><dd>submitted June 8, 2000; accepted August 1, 2000</dd><dt>promises</dt><dd>we are currently experimenting with such algorithms' (additional heuristics, p.8)</dd><dt>kind</dt><dd>research</dd><dt>source</dt><dd>2000_01_dense_disks.pdf</dd><dt>text quality</dt><dd>text <span class="meta-c">9 pages; packing diagrams are figures</span></dd></dl><h3 id="precis">Précis</h3>
+<p>The problem is to spread <span class="math inline">n</span> points in a unit square so that the minimum distance <span class="math inline">m_n</span> is as large as possible. A new two-phase heuristic re-confirms every earlier record ([NO1], [NO2], [GL] = <a class="wl wl-P" href="../papers/P-1996_07_dense_disks.html" title="Repeated Patterns of Dense Packings of Equal Disks in a Square">P-1996_07_dense_disks</a>) except <span class="math inline">n=32,37,48,50</span>, where it finds better packings (Figs. 2.1–2.2, pp.2–3):</p>
+<table>
+<thead>
+<tr>
+<th><span class="math inline">n</span></th>
+<th>new <span class="math inline">m</span></th>
+<th>bonds</th>
+<th>old <span class="math inline">m</span></th>
+<th>bonds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>32</td>
+<td>0.21317456258988</td>
+<td>63</td>
+<td>0.21308235294443</td>
+<td>61</td>
+</tr>
+<tr>
+<td>37</td>
+<td>0.19642918462957</td>
+<td>77</td>
+<td>0.19623810145141</td>
+<td>73</td>
+</tr>
+<tr>
+<td>48</td>
+<td>0.16940542937029</td>
+<td>111</td>
+<td>0.16938210954876</td>
+<td>101</td>
+</tr>
+<tr>
+<td>50</td>
+<td>0.16652657734355</td>
+<td>100</td>
+<td>0.16645462588286</td>
+<td>104</td>
+</tr>
+</tbody>
+</table>
+<p>For 32 and 48 the new packings are small variations of the old ones. For 37 and 50 they are different and mirror-symmetric, which the old ones are not.</p>
+<p>The paper also discusses evidence and method:</p>
+<ul>
+<li><strong>Existence (§3, pp.4–6).</strong> The paper only describes how existence <em>could</em> be proved: eliminate variables by resultants from the bond equations, or run a 100-digit gradient iteration. It proves neither. Optimality is known only for <span class="math inline">n\le27</span>.</li>
+<li><strong>Method (§§4–5, pp.6–8).</strong> Phase 1 is a new “shrinking step with repulsion” heuristic, with <span class="math inline">s_0=0.25</span>, <span class="math inline">q=0.43</span>, tolerance 1000, <span class="math inline">\epsilon=10^{-10}</span> and repulsion exponent <span class="math inline">\alpha=1</span>. Phase 2 is the Lubachevsky billiards simulation. The combination finds the 32-disk record in under 30 attempts, against more than 1000 for billiards alone; for 37 disks the figures are 100 and 5000.</li>
+<li><strong>Conclusion (p.8–9).</strong> Prove optimality, and uniqueness up to rattlers. “Even more ambitious would then be to prove optimality for infinite families of packings, as can be done when packing <span class="math inline">n(n+1)/2</span> equal disks in an equilateral triangle.”</li>
+</ul>
+<h3 id="contributes">Contributes</h3>
+<ul>
+<li><a class="wl wl-R" href="../zk/R-improved-packings-of-32-37-48-and-50-disks-in-a-square.html" title="Improved packings of 32 37 48 and 50 disks in a square">R-improved-packings-of-32-37-48-and-50-disks-in-a-square</a> — Figs. 2.1–2.2</li>
+<li><a class="wl wl-T" href="../zk/T-shrinking-step-repulsion-heuristic-as-a-starting-point-for-billiards.html" title="Shrinking step repulsion heuristic as a starting point for billiards">T-shrinking-step-repulsion-heuristic-as-a-starting-point-for-billiards</a> — §5</li>
+</ul>
+<h3 id="uses">Uses</h3>
+<ul>
+<li><a class="wl wl-A" href="../zk/A-lubachevsky.html" title="Boris D. Lubachevsky">A-lubachevsky</a>’s billiards simulation ([L] 1991) as Phase 2; records of <a class="wl wl-A" href="../zk/A-nurmela.html" title="Kari J. Nurmela">A-nurmela</a>–<a class="wl wl-A" href="../zk/A-ostergard.html" title="Patric R. J. Östergård">A-ostergard</a> [NO1–NO3] and Graham–Lubachevsky [GL].</li>
+</ul>
+<h3 id="cites-own-earlier-work">Cites own earlier work</h3>
+<ul>
+<li>[GL] = <a class="wl wl-P" href="../papers/P-1996_07_dense_disks.html" title="Repeated Patterns of Dense Packings of Equal Disks in a Square">P-1996_07_dense_disks</a>. The triangle remark points to Oler’s theorem (<a class="wl wl-R" href="../zk/R-oler-packing-inequality.html" title="Oler packing inequality">R-oler-packing-inequality</a>) and <a class="wl wl-P" href="../papers/P-1995_01_equilateral.html" title="Dense Packings of Equal Disks in an Equilateral Triangle: From 22 to 34 and Beyond">P-1995_01_equilateral</a>, neither cited by name.</li>
+</ul>
+<h3 id="links-typed-with-why">Links (typed, with why)</h3>
+<ul>
+<li><code>extends</code> → <a class="wl wl-R" href="../zk/R-repeated-patterns-of-dense-disk-packings-in-a-square.html" title="Repeated patterns of dense disk packings in a square">R-repeated-patterns-of-dense-disk-packings-in-a-square</a> — the record at <span class="math inline">n=48</span> (<span class="math inline">k=7</span> of the <span class="math inline">k^2-1</span> series) is raised again, from <span class="math inline">0.169382</span> to <span class="math inline">0.169405</span>. The pattern value <span class="math inline">1/(4+\sqrt{2+\sqrt3})=0.168581</span> is now further behind.</li>
+<li><code>partially-answers</code> → <a class="wl wl-Q" href="../zk/Q-optimality-of-the-repeated-pattern-packings-of-disks-in-a-square.html" title="Optimality of the repeated pattern packings of disks in a square">Q-optimality-of-the-repeated-pattern-packings-of-disks-in-a-square</a> — negative evidence for <span class="math inline">n=32,37,48,50</span>, which are not optimal as recorded. The other [GL] records survive a new and more efficient search; this is positive evidence, not a proof.</li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-conjectured-optimal-packings-of-equal-disks-in-a-triangle-from-billiards-simulation.html" title="Conjectured optimal packings of equal disks in a triangle from billiards simulation">R-conjectured-optimal-packings-of-equal-disks-in-a-triangle-from-billiards-simulation</a> — same simulation and same style of evidence. The paper itself contrasts the square, where no infinite family is proved, with the triangle numbers <span class="math inline">n(n+1)/2</span>.</li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-pattern-sequences-and-frustrated-packings-from-billiards-simulation.html" title="Pattern sequences and frustrated packings from billiards simulation">R-pattern-sequences-and-frustrated-packings-from-billiards-simulation</a> — <a class="ref wl-P" href="../papers/P-1997_03_disk_packings.html" title="Patterns and Structures in Disk Packings">1997_03</a> explains why billiards alone needs thousands of restarts (“frustrated” jammed states); Phase 1 is the practical answer.</li>
+<li><code>uses</code> → <a class="wl wl-A" href="../zk/A-boll.html" title="David W. Boll">A-boll</a>, <a class="wl wl-A" href="../zk/A-donovan.html" title="Jerry Donovan">A-donovan</a>, <a class="wl wl-A" href="../zk/A-lubachevsky.html" title="Boris D. Lubachevsky">A-lubachevsky</a>.</li>
+</ul>
+<h3 id="fingerprints">Fingerprints</h3>
+<ul>
+<li><span class="math inline">m_{32}=0.21317456258988</span>, <span class="math inline">m_{37}=0.19642918462957</span>, <span class="math inline">m_{48}=0.16940542937029</span>, <span class="math inline">m_{50}=0.16652657734355</span></li>
+<li>bonds 63, 77, 111, 100; <span class="math inline">s_0=0.25</span>, <span class="math inline">q=0.43</span>, tolerance <span class="math inline">=1000</span>, <span class="math inline">\epsilon=10^{-10}</span></li>
+<li>“rattler” in a cage of seven neighbours (disk 27 of the new 50-packing)</li>
+</ul>
+<h3 id="readers-notes">Reader’s notes</h3>
+<ul>
+<li>[reader-computation <code>check_00_01</code>] The relative gains are <span class="math inline">4.3\cdot10^{-4}</span>, <span class="math inline">9.7\cdot10^{-4}</span>, <span class="math inline">1.4\cdot10^{-4}</span> and <span class="math inline">4.3\cdot10^{-4}</span>. All four values satisfy Oler’s bound <span class="math inline">n\le\frac2{\sqrt3}m^{-2}+2m^{-1}+1</span>, and <span class="math inline">m_n</span> stays decreasing between the [GL] neighbours 47, 49 and 51.</li>
+<li>The heuristic is a nonlinear-optimisation “basin hopping” idea without the name. Its value is as a <em>seed</em> generator: it lands in the right jammed basin, and billiards then supplies the digits. [reader’s inference]</li>
+<li>On the <a class="ref" href="../method/batch-25.html">batch-25</a> triangle duality (partition ↔︎ packing): the paper’s remark about <span class="math inline">n(n+1)/2</span> in the triangle is the only place where the square is compared with the triangle. It gives no reason why the square has no provable infinite family. [reader’s inference] Oler’s inequality is tight on the triangle and has slack in the square. In the [GL] table its smallest slack is 2.48 disks, at <span class="math inline">n=25</span> (<code>check_96_07</code>, batch 26), which is why Oler proves the triangle numbers but no square pattern.</li>
+</ul>
+<h3 id="cited-by-later-appearances">Cited by / later appearances</h3><h3 id="errata-found-by-reading">Errata found by reading</h3>
+<ul>
+<li>None found. The bond counts are printed on the figures and could not be checked without coordinates.</li>
+</ul>
+</section><section class="findings" aria-labelledby="findings"><h2 id="findings">Findings <span class="muted">1</span></h2><p class="small muted">Rows of the <a href="../method/findings.html">findings ledger</a> that concern this paper, with their verification (V-NN) and literature (L-NN) verdicts.</p><ol class="findings-list"><li><a class="fnum" href="../method/findings.html#f-143">#143</a><div class="fbody"><p class="claim"><a class="ref wl-P" href="../papers/P-2001_07_permutations.html" title="Statistical Problems Involving Permutations with Restricted Positions">2001_07</a> re-proves <a class="ref wl-P" href="../papers/P-1981_09_permanents.html" title="On the Permanents of Complements of the Direct Sum of Identity Matrices">1981_09</a> log-concavity via the Alexandrov argument the <a class="ref" href="../method/batch-15.html">batch-15</a> reader proposed; 2000_01 beats <a class="ref wl-P" href="../papers/P-1996_07_dense_disks.html" title="Repeated Patterns of Dense Packings of Equal Disks in a Square">1996_07</a>'s 48-disk record <span class="fkind">confirmation</span></p><p class="fstatus"><span class="sl">reported</span></p></div></li></ol></section><section class="connections" aria-labelledby="connections"><h2 id="connections">Connections</h2><figure class="minitl"><svg viewBox="0 0 640 90" role="img" aria-label="Connected papers by year"><line class="axis" x1="20" x2="620" y1="44" y2="44"/><line class="tick" x1="96.7" x2="96.7" y1="40" y2="48"/><text x="96.7" y="62">1970</text><line class="tick" x1="200.6" x2="200.6" y1="40" y2="48"/><text x="200.6" y="62">1980</text><line class="tick" x1="304.4" x2="304.4" y1="40" y2="48"/><text x="304.4" y="62">1990</text><line class="tick" x1="408.3" x2="408.3" y1="40" y2="48"/><text x="408.3" y="62">2000</text><line class="tick" x1="512.1" x2="512.1" y1="40" y2="48"/><text x="512.1" y="62">2010</text><line class="tick" x1="616.0" x2="616.0" y1="40" y2="48"/><text x="616.0" y="62">2020</text><a href="P-1996_07_dense_disks.html"><circle class="dot-m" cx="366.7" cy="34" r="3.2"><title>1996 · Repeated Patterns of Dense Packings of Equal Disks in a Square</title></circle></a><a href="P-1995_01_equilateral.html"><circle class="dot-m" cx="356.4" cy="34" r="3.2"><title>1995 · Dense Packings of Equal Disks in an Equilateral Triangle: From 22 to 34 and Beyond</title></circle></a><line class="self" x1="408.3" x2="408.3" y1="26" y2="62"/></svg><figcaption><span class="k k-m"></span>cited (Graham’s own references) <span class="k k-f"></span>found by the readers <span class="k k-ab"></span>strict uncited precedent (A/B)</figcaption></figure><div class="conn-group conn-cites"><h3>Cites (earlier papers it mentions) <span class="muted">2</span></h3><ul><li><a class="plink" href="P-1995_01_equilateral.html"><span class="py">1995</span> <span class="tex-auto">Dense Packings of Equal Disks in an Equilateral Triangle: From 22 to 34 and Beyond</span></a> — <span class="why tex-auto">. The triangle remark points to Oler's theorem ([[<a class="ref wl-R" href="../zk/R-oler-packing-inequality.html" title="Oler packing inequality">R-oler-packing-inequality</a>]]) and [[<a class="ref wl-P" href="../papers/P-1995_01_equilateral.html" title="Dense Packings of Equal Disks in an Equilateral Triangle: From 22 to 34 and Beyond">P-1995_01_equilateral</a>]], neither cited by name.</span></li><li><a class="plink" href="P-1996_07_dense_disks.html"><span class="py">1996</span> <span class="tex-auto">Repeated Patterns of Dense Packings of Equal Disks in a Square</span></a> — <span class="why tex-auto">. The triangle remark points to Oler's theorem ([[<a class="ref wl-R" href="../zk/R-oler-packing-inequality.html" title="Oler packing inequality">R-oler-packing-inequality</a>]]) and [[<a class="ref wl-P" href="../papers/P-1995_01_equilateral.html" title="Dense Packings of Equal Disks in an Equilateral Triangle: From 22 to 34 and Beyond">P-1995_01_equilateral</a>]], neither cited by name.</span></li></ul></div></section><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1996_07_dense_disks.html">Repeated Patterns of Dense Packings of Equal Disks in a Square</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">2</span></h3><ul><li><a class="wl wl-H" href="../zk/H-combinatorial-algorithms.html">Combinatorial algorithms and generation</a></li><li><a class="wl wl-H" href="../zk/H-discrete-geometry.html">Discrete and extremal geometry</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">4</span></h3><ul><li><a class="wl wl-R" href="../zk/R-conjectured-optimal-packings-of-equal-disks-in-a-triangle-from-billiards-simulation.html">R-conjectured-optimal-packings-of-equal-disks-in-a-triangle-from-billiards-simulation</a></li><li><a class="wl wl-R" href="../zk/R-improved-packings-of-32-37-48-and-50-disks-in-a-square.html">R-improved-packings-of-32-37-48-and-50-disks-in-a-square</a></li><li><a class="wl wl-R" href="../zk/R-pattern-sequences-and-frustrated-packings-from-billiards-simulation.html">R-pattern-sequences-and-frustrated-packings-from-billiards-simulation</a></li><li><a class="wl wl-R" href="../zk/R-repeated-patterns-of-dense-disk-packings-in-a-square.html">R-repeated-patterns-of-dense-disk-packings-in-a-square</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-shrinking-step-repulsion-heuristic-as-a-starting-point-for-billiards.html">T-shrinking-step-repulsion-heuristic-as-a-starting-point-for-billiards</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-optimality-of-the-repeated-pattern-packings-of-disks-in-a-square.html">Q-optimality-of-the-repeated-pattern-packings-of-disks-in-a-square</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">5</span></h3><ul><li><a class="wl wl-A" href="../zk/A-boll.html">David W. Boll</a></li><li><a class="wl wl-A" href="../zk/A-donovan.html">Jerry Donovan</a></li><li><a class="wl wl-A" href="../zk/A-lubachevsky.html">Boris D. Lubachevsky</a></li><li><a class="wl wl-A" href="../zk/A-nurmela.html">Kari J. Nurmela</a></li><li><a class="wl wl-A" href="../zk/A-ostergard.html">Patric R. J. Östergård</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-28.html">Batch 28</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

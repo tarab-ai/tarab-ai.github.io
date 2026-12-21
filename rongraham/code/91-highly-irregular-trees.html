@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>91-highly-irregular-trees.py · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+
+</head>
+<body class="code">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a class="here" href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="code-page"><header class="doc-head"><p class="kicker"><a href="index.html">Code</a> · <span class="mono">brain/writing/code/91-highly-irregular-trees.py</span> · 315 lines</p><h1 class="mono-title">91-highly-irregular-trees.py</h1></header><pre class="docstring">#91  Independence ratio of highly irregular trees (Alavi-Chartrand-Chung-Erdos-Graham-Oellermann 1987).
+
+Claim.  Every highly irregular tree on n &gt;= 2 vertices has  127*beta(T) &lt;= 79*n - 22,
+and the explicit trees T_m (n = 254m+100) have beta = 158m+62, so sup beta/n = 79/127, not attained.
+
+Method (stdlib only, exact rationals).
+  Upper bound: a branch potential W_s(k,p) (s = in/out of the independent set, k = degree of the branch root,
+  p = degree of its parent, p = 0 meaning "no parent or parent degree &gt; K") is computed as the least fixed point of
+      W_in (k,p) = 1 - lam + top_{k-1} { W_out(d,k)            : 1&lt;=d&lt;=K, d != p }
+      W_out(k,p) =   - lam + top_{k-1} { max(W_in,W_out)(d,k)   : 1&lt;=d&lt;=K, d != p }
+  at lam = 79/127 with K = 9.  Degrees &gt; K are handled by an explicit decreasing bound B(k) (see check_big).
+  By induction on the height of a branch, |I cap branch| - lam*|branch| &lt;= W (resp. B) for every branch of every
+  highly irregular tree; rooting the tree at any vertex then gives beta - lam*n &lt;= max root value = -22/127.
+  Lower bound: the explicit family T_m below, checked for high irregularity and with exact tree MIS.
+Usage:  python3 91-highly-irregular-trees.py [--quick]</pre><div class="run"><p><strong>Run</strong> from the repository root (Python 3, standard library only):</p><pre class="cmd">python3 brain/writing/code/91-highly-irregular-trees.py   # options: --quick</pre><p><a class="button" href="files/91-highly-irregular-trees.py" download>Download 91-highly-irregular-trees.py</a></p></div><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource python numberLines"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-label="1"></a><span class="co">#!/usr/bin/env python3</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-label="2"></a><span class="co">&quot;&quot;&quot;#91  Independence ratio of highly irregular trees (Alavi-Chartrand-Chung-Erdos-Graham-Oellermann 1987).</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-label="3"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-label="4"></a><span class="co">Claim.  Every highly irregular tree on n &gt;= 2 vertices has  127*beta(T) &lt;= 79*n - 22,</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-label="5"></a><span class="co">and the explicit trees T_m (n = 254m+100) have beta = 158m+62, so sup beta/n = 79/127, not attained.</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-label="6"></a></span>
+<span id="cb8-7"><a href="#cb8-7" aria-label="7"></a><span class="co">Method (stdlib only, exact rationals).</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-label="8"></a><span class="co">  Upper bound: a branch potential W_s(k,p) (s = in/out of the independent set, k = degree of the branch root,</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-label="9"></a><span class="co">  p = degree of its parent, p = 0 meaning &quot;no parent or parent degree &gt; K&quot;) is computed as the least fixed point of</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-label="10"></a><span class="co">      W_in (k,p) = 1 - lam + top_{k-1} { W_out(d,k)            : 1&lt;=d&lt;=K, d != p }</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-label="11"></a><span class="co">      W_out(k,p) =   - lam + top_{k-1} { max(W_in,W_out)(d,k)   : 1&lt;=d&lt;=K, d != p }</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-label="12"></a><span class="co">  at lam = 79/127 with K = 9.  Degrees &gt; K are handled by an explicit decreasing bound B(k) (see check_big).</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-label="13"></a><span class="co">  By induction on the height of a branch, |I cap branch| - lam*|branch| &lt;= W (resp. B) for every branch of every</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-label="14"></a><span class="co">  highly irregular tree; rooting the tree at any vertex then gives beta - lam*n &lt;= max root value = -22/127.</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-label="15"></a><span class="co">  Lower bound: the explicit family T_m below, checked for high irregularity and with exact tree MIS.</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-label="16"></a><span class="co">Usage:  python3 91-highly-irregular-trees.py [--quick]</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-label="17"></a><span class="co">&quot;&quot;&quot;</span></span>
+<span id="cb8-18"><a href="#cb8-18" aria-label="18"></a><span class="im">import</span> sys, time</span>
+<span id="cb8-19"><a href="#cb8-19" aria-label="19"></a><span class="im">from</span> fractions <span class="im">import</span> Fraction <span class="im">as</span> F</span>
+<span id="cb8-20"><a href="#cb8-20" aria-label="20"></a></span>
+<span id="cb8-21"><a href="#cb8-21" aria-label="21"></a>QUICK <span class="op">=</span> <span class="st">&#39;--quick&#39;</span> <span class="kw">in</span> sys.argv</span>
+<span id="cb8-22"><a href="#cb8-22" aria-label="22"></a>T0 <span class="op">=</span> time.time()</span>
+<span id="cb8-23"><a href="#cb8-23" aria-label="23"></a>LAM <span class="op">=</span> F(<span class="dv">79</span>, <span class="dv">127</span>)</span>
+<span id="cb8-24"><a href="#cb8-24" aria-label="24"></a></span>
+<span id="cb8-25"><a href="#cb8-25" aria-label="25"></a></span>
+<span id="cb8-26"><a href="#cb8-26" aria-label="26"></a><span class="kw">def</span> top(vals, m):</span>
+<span id="cb8-27"><a href="#cb8-27" aria-label="27"></a>    v <span class="op">=</span> [x <span class="cf">for</span> x <span class="kw">in</span> vals <span class="cf">if</span> x <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>]</span>
+<span id="cb8-28"><a href="#cb8-28" aria-label="28"></a>    <span class="cf">if</span> <span class="bu">len</span>(v) <span class="op">&lt;</span> m:</span>
+<span id="cb8-29"><a href="#cb8-29" aria-label="29"></a>        <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb8-30"><a href="#cb8-30" aria-label="30"></a>    v.sort(reverse<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb8-31"><a href="#cb8-31" aria-label="31"></a>    <span class="cf">return</span> <span class="bu">sum</span>(v[:m], F(<span class="dv">0</span>))</span>
+<span id="cb8-32"><a href="#cb8-32" aria-label="32"></a></span>
+<span id="cb8-33"><a href="#cb8-33" aria-label="33"></a></span>
+<span id="cb8-34"><a href="#cb8-34" aria-label="34"></a><span class="kw">def</span> mx(a, b):</span>
+<span id="cb8-35"><a href="#cb8-35" aria-label="35"></a>    <span class="cf">if</span> a <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb8-36"><a href="#cb8-36" aria-label="36"></a>        <span class="cf">return</span> b</span>
+<span id="cb8-37"><a href="#cb8-37" aria-label="37"></a>    <span class="cf">if</span> b <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb8-38"><a href="#cb8-38" aria-label="38"></a>        <span class="cf">return</span> a</span>
+<span id="cb8-39"><a href="#cb8-39" aria-label="39"></a>    <span class="cf">return</span> <span class="bu">max</span>(a, b)</span>
+<span id="cb8-40"><a href="#cb8-40" aria-label="40"></a></span>
+<span id="cb8-41"><a href="#cb8-41" aria-label="41"></a></span>
+<span id="cb8-42"><a href="#cb8-42" aria-label="42"></a><span class="kw">def</span> lfp(lam, K, maxit<span class="op">=</span><span class="dv">4000</span>, cap<span class="op">=</span><span class="dv">100</span>):</span>
+<span id="cb8-43"><a href="#cb8-43" aria-label="43"></a>    <span class="co">&quot;&quot;&quot;Least fixed point by iteration from -infinity (None).  Returns (Win, Wout, iterations) or None if divergent.&quot;&quot;&quot;</span></span>
+<span id="cb8-44"><a href="#cb8-44" aria-label="44"></a>    T <span class="op">=</span> [(k, p) <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, K <span class="op">+</span> <span class="dv">1</span>) <span class="cf">for</span> p <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">0</span>, K <span class="op">+</span> <span class="dv">1</span>)]</span>
+<span id="cb8-45"><a href="#cb8-45" aria-label="45"></a>    Wi <span class="op">=</span> {t: <span class="va">None</span> <span class="cf">for</span> t <span class="kw">in</span> T}</span>
+<span id="cb8-46"><a href="#cb8-46" aria-label="46"></a>    Wo <span class="op">=</span> <span class="bu">dict</span>(Wi)</span>
+<span id="cb8-47"><a href="#cb8-47" aria-label="47"></a>    <span class="cf">for</span> it <span class="kw">in</span> <span class="bu">range</span>(maxit):</span>
+<span id="cb8-48"><a href="#cb8-48" aria-label="48"></a>        ni, no <span class="op">=</span> {}, {}</span>
+<span id="cb8-49"><a href="#cb8-49" aria-label="49"></a>        <span class="cf">for</span> k, p <span class="kw">in</span> T:</span>
+<span id="cb8-50"><a href="#cb8-50" aria-label="50"></a>            ds <span class="op">=</span> [d <span class="cf">for</span> d <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, K <span class="op">+</span> <span class="dv">1</span>) <span class="cf">if</span> d <span class="op">!=</span> p]</span>
+<span id="cb8-51"><a href="#cb8-51" aria-label="51"></a>            s <span class="op">=</span> top([Wo[d, k] <span class="cf">for</span> d <span class="kw">in</span> ds], k <span class="op">-</span> <span class="dv">1</span>)</span>
+<span id="cb8-52"><a href="#cb8-52" aria-label="52"></a>            ni[k, p] <span class="op">=</span> <span class="va">None</span> <span class="cf">if</span> s <span class="kw">is</span> <span class="va">None</span> <span class="cf">else</span> <span class="dv">1</span> <span class="op">-</span> lam <span class="op">+</span> s</span>
+<span id="cb8-53"><a href="#cb8-53" aria-label="53"></a>            s <span class="op">=</span> top([mx(Wi[d, k], Wo[d, k]) <span class="cf">for</span> d <span class="kw">in</span> ds], k <span class="op">-</span> <span class="dv">1</span>)</span>
+<span id="cb8-54"><a href="#cb8-54" aria-label="54"></a>            no[k, p] <span class="op">=</span> <span class="va">None</span> <span class="cf">if</span> s <span class="kw">is</span> <span class="va">None</span> <span class="cf">else</span> <span class="op">-</span>lam <span class="op">+</span> s</span>
+<span id="cb8-55"><a href="#cb8-55" aria-label="55"></a>        <span class="cf">if</span> ni <span class="op">==</span> Wi <span class="kw">and</span> no <span class="op">==</span> Wo:</span>
+<span id="cb8-56"><a href="#cb8-56" aria-label="56"></a>            <span class="cf">return</span> Wi, Wo, it</span>
+<span id="cb8-57"><a href="#cb8-57" aria-label="57"></a>        Wi, Wo <span class="op">=</span> ni, no</span>
+<span id="cb8-58"><a href="#cb8-58" aria-label="58"></a>        <span class="cf">if</span> <span class="bu">any</span>(v <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span> <span class="kw">and</span> v <span class="op">&gt;</span> cap <span class="cf">for</span> v <span class="kw">in</span> <span class="bu">list</span>(Wi.values()) <span class="op">+</span> <span class="bu">list</span>(Wo.values())):</span>
+<span id="cb8-59"><a href="#cb8-59" aria-label="59"></a>            <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb8-60"><a href="#cb8-60" aria-label="60"></a>    <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb8-61"><a href="#cb8-61" aria-label="61"></a></span>
+<span id="cb8-62"><a href="#cb8-62" aria-label="62"></a></span>
+<span id="cb8-63"><a href="#cb8-63" aria-label="63"></a><span class="kw">def</span> root_max(Wi, Wo, K):</span>
+<span id="cb8-64"><a href="#cb8-64" aria-label="64"></a>    best <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb8-65"><a href="#cb8-65" aria-label="65"></a>    <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, K <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb8-66"><a href="#cb8-66" aria-label="66"></a>        a <span class="op">=</span> top([Wo[d, k] <span class="cf">for</span> d <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, K <span class="op">+</span> <span class="dv">1</span>)], k)</span>
+<span id="cb8-67"><a href="#cb8-67" aria-label="67"></a>        b <span class="op">=</span> top([mx(Wi[d, k], Wo[d, k]) <span class="cf">for</span> d <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, K <span class="op">+</span> <span class="dv">1</span>)], k)</span>
+<span id="cb8-68"><a href="#cb8-68" aria-label="68"></a>        <span class="cf">for</span> v <span class="kw">in</span> (<span class="dv">1</span> <span class="op">-</span> LAM <span class="op">+</span> a, <span class="op">-</span>LAM <span class="op">+</span> b):</span>
+<span id="cb8-69"><a href="#cb8-69" aria-label="69"></a>            best <span class="op">=</span> v <span class="cf">if</span> best <span class="kw">is</span> <span class="va">None</span> <span class="kw">or</span> v <span class="op">&gt;</span> best <span class="cf">else</span> best</span>
+<span id="cb8-70"><a href="#cb8-70" aria-label="70"></a>    <span class="cf">return</span> best</span>
+<span id="cb8-71"><a href="#cb8-71" aria-label="71"></a></span>
+<span id="cb8-72"><a href="#cb8-72" aria-label="72"></a></span>
+<span id="cb8-73"><a href="#cb8-73" aria-label="73"></a><span class="kw">def</span> certify(K, bigmax<span class="op">=</span><span class="dv">80</span>):</span>
+<span id="cb8-74"><a href="#cb8-74" aria-label="74"></a>    Wi, Wo, it <span class="op">=</span> lfp(LAM, K)</span>
+<span id="cb8-75"><a href="#cb8-75" aria-label="75"></a>    <span class="cf">assert</span> <span class="bu">all</span>(v <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span> <span class="cf">for</span> v <span class="kw">in</span> <span class="bu">list</span>(Wi.values()) <span class="op">+</span> <span class="bu">list</span>(Wo.values()))</span>
+<span id="cb8-76"><a href="#cb8-76" aria-label="76"></a>    <span class="co"># fixed point (post-fixed point is all that the induction needs)</span></span>
+<span id="cb8-77"><a href="#cb8-77" aria-label="77"></a>    <span class="co"># Big degrees k &gt; K: children = all K small degrees (type (d,0)) + big degrees K+1..k-1.</span></span>
+<span id="cb8-78"><a href="#cb8-78" aria-label="78"></a>    S_in <span class="op">=</span> <span class="bu">sum</span>(Wo[d, <span class="dv">0</span>] <span class="cf">for</span> d <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, K <span class="op">+</span> <span class="dv">1</span>))</span>
+<span id="cb8-79"><a href="#cb8-79" aria-label="79"></a>    S_mx <span class="op">=</span> <span class="bu">sum</span>(mx(Wi[d, <span class="dv">0</span>], Wo[d, <span class="dv">0</span>]) <span class="cf">for</span> d <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, K <span class="op">+</span> <span class="dv">1</span>))</span>
+<span id="cb8-80"><a href="#cb8-80" aria-label="80"></a>    Bi, Bo, Bm <span class="op">=</span> {}, {}, {}</span>
+<span id="cb8-81"><a href="#cb8-81" aria-label="81"></a>    <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(K <span class="op">+</span> <span class="dv">1</span>, bigmax <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb8-82"><a href="#cb8-82" aria-label="82"></a>        Bi[k] <span class="op">=</span> <span class="dv">1</span> <span class="op">-</span> LAM <span class="op">+</span> S_in <span class="op">+</span> <span class="bu">sum</span>((Bo[j] <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(K <span class="op">+</span> <span class="dv">1</span>, k)), F(<span class="dv">0</span>))</span>
+<span id="cb8-83"><a href="#cb8-83" aria-label="83"></a>        Bo[k] <span class="op">=</span> <span class="op">-</span>LAM <span class="op">+</span> S_mx <span class="op">+</span> <span class="bu">sum</span>((Bm[j] <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(K <span class="op">+</span> <span class="dv">1</span>, k)), F(<span class="dv">0</span>))</span>
+<span id="cb8-84"><a href="#cb8-84" aria-label="84"></a>        Bm[k] <span class="op">=</span> <span class="bu">max</span>(Bi[k], Bo[k])</span>
+<span id="cb8-85"><a href="#cb8-85" aria-label="85"></a>    bigtop <span class="op">=</span> Bm[K <span class="op">+</span> <span class="dv">1</span>]</span>
+<span id="cb8-86"><a href="#cb8-86" aria-label="86"></a>    <span class="co"># (1) B is negative and decreasing (B(k+1)-B(k) = B_out(k) or Bmax(k) &lt; 0)</span></span>
+<span id="cb8-87"><a href="#cb8-87" aria-label="87"></a>    <span class="cf">assert</span> bigtop <span class="op">&lt;</span> <span class="dv">0</span> <span class="kw">and</span> <span class="bu">all</span>(Bm[k <span class="op">+</span> <span class="dv">1</span>] <span class="op">&lt;</span> Bm[k] <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(K <span class="op">+</span> <span class="dv">1</span>, bigmax))</span>
+<span id="cb8-88"><a href="#cb8-88" aria-label="88"></a>    <span class="co"># (2) every small child value of a big vertex is &gt;= every big bound -&gt; taking all small degrees is optimal</span></span>
+<span id="cb8-89"><a href="#cb8-89" aria-label="89"></a>    <span class="cf">assert</span> bigtop <span class="op">&lt;=</span> <span class="bu">min</span>(Wo[d, <span class="dv">0</span>] <span class="cf">for</span> d <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, K <span class="op">+</span> <span class="dv">1</span>)) <span class="kw">and</span> bigtop <span class="op">&lt;=</span> <span class="bu">min</span>(mx(Wi[d, <span class="dv">0</span>], Wo[d, <span class="dv">0</span>]) <span class="cf">for</span> d <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, K <span class="op">+</span> <span class="dv">1</span>))</span>
+<span id="cb8-90"><a href="#cb8-90" aria-label="90"></a>    <span class="co"># (3) for every small type, a big child never beats the (k-1)-th best admissible small child (swap argument)</span></span>
+<span id="cb8-91"><a href="#cb8-91" aria-label="91"></a>    <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, K <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb8-92"><a href="#cb8-92" aria-label="92"></a>        <span class="cf">for</span> p <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">0</span>, K <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb8-93"><a href="#cb8-93" aria-label="93"></a>            ds <span class="op">=</span> [d <span class="cf">for</span> d <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, K <span class="op">+</span> <span class="dv">1</span>) <span class="cf">if</span> d <span class="op">!=</span> p]</span>
+<span id="cb8-94"><a href="#cb8-94" aria-label="94"></a>            <span class="cf">assert</span> bigtop <span class="op">&lt;=</span> <span class="bu">sorted</span>([Wo[d, k] <span class="cf">for</span> d <span class="kw">in</span> ds], reverse<span class="op">=</span><span class="va">True</span>)[k <span class="op">-</span> <span class="dv">2</span>]</span>
+<span id="cb8-95"><a href="#cb8-95" aria-label="95"></a>            <span class="cf">assert</span> bigtop <span class="op">&lt;=</span> <span class="bu">sorted</span>([mx(Wi[d, k], Wo[d, k]) <span class="cf">for</span> d <span class="kw">in</span> ds], reverse<span class="op">=</span><span class="va">True</span>)[k <span class="op">-</span> <span class="dv">2</span>]</span>
+<span id="cb8-96"><a href="#cb8-96" aria-label="96"></a>    <span class="co"># (4) roots of degree k &lt;= K: same swap argument with the k-th best</span></span>
+<span id="cb8-97"><a href="#cb8-97" aria-label="97"></a>    <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, K <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb8-98"><a href="#cb8-98" aria-label="98"></a>        <span class="cf">assert</span> bigtop <span class="op">&lt;=</span> <span class="bu">sorted</span>([Wo[d, k] <span class="cf">for</span> d <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, K <span class="op">+</span> <span class="dv">1</span>)], reverse<span class="op">=</span><span class="va">True</span>)[k <span class="op">-</span> <span class="dv">1</span>]</span>
+<span id="cb8-99"><a href="#cb8-99" aria-label="99"></a>        <span class="cf">assert</span> bigtop <span class="op">&lt;=</span> <span class="bu">sorted</span>([mx(Wi[d, k], Wo[d, k]) <span class="cf">for</span> d <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, K <span class="op">+</span> <span class="dv">1</span>)], reverse<span class="op">=</span><span class="va">True</span>)[k <span class="op">-</span> <span class="dv">1</span>]</span>
+<span id="cb8-100"><a href="#cb8-100" aria-label="100"></a>    R <span class="op">=</span> root_max(Wi, Wo, K)</span>
+<span id="cb8-101"><a href="#cb8-101" aria-label="101"></a>    <span class="co"># (5) roots of degree k &gt; K are bounded by Bmax(k+1) &lt;= Bmax(K+2) &lt; R</span></span>
+<span id="cb8-102"><a href="#cb8-102" aria-label="102"></a>    <span class="cf">assert</span> Bm[K <span class="op">+</span> <span class="dv">2</span>] <span class="op">&lt;</span> R</span>
+<span id="cb8-103"><a href="#cb8-103" aria-label="103"></a>    <span class="cf">return</span> R, it, Wi, Wo, <span class="bu">float</span>(bigtop)</span>
+<span id="cb8-104"><a href="#cb8-104" aria-label="104"></a></span>
+<span id="cb8-105"><a href="#cb8-105" aria-label="105"></a></span>
+<span id="cb8-106"><a href="#cb8-106" aria-label="106"></a><span class="co"># ------------------------------------------------------------------ explicit family T_m</span></span>
+<span id="cb8-107"><a href="#cb8-107" aria-label="107"></a>GADGETS <span class="op">=</span> {            <span class="co"># name: (degree, in?, children)   -- children are gadget names</span></span>
+<span id="cb8-108"><a href="#cb8-108" aria-label="108"></a>    <span class="st">&#39;I1&#39;</span>:  (<span class="dv">1</span>, <span class="va">True</span>,  []),</span>
+<span id="cb8-109"><a href="#cb8-109" aria-label="109"></a>    <span class="st">&#39;O2&#39;</span>:  (<span class="dv">2</span>, <span class="va">False</span>, [<span class="st">&#39;I1&#39;</span>]),</span>
+<span id="cb8-110"><a href="#cb8-110" aria-label="110"></a>    <span class="st">&#39;I2&#39;</span>:  (<span class="dv">2</span>, <span class="va">True</span>,  [<span class="st">&#39;O2&#39;</span>]),</span>
+<span id="cb8-111"><a href="#cb8-111" aria-label="111"></a>    <span class="st">&#39;O3&#39;</span>:  (<span class="dv">3</span>, <span class="va">False</span>, [<span class="st">&#39;I1&#39;</span>, <span class="st">&#39;I2&#39;</span>]),</span>
+<span id="cb8-112"><a href="#cb8-112" aria-label="112"></a>    <span class="st">&#39;I3a&#39;</span>: (<span class="dv">3</span>, <span class="va">True</span>,  [<span class="st">&#39;O3&#39;</span>, <span class="st">&#39;O2&#39;</span>]),</span>
+<span id="cb8-113"><a href="#cb8-113" aria-label="113"></a>    <span class="st">&#39;O4&#39;</span>:  (<span class="dv">4</span>, <span class="va">False</span>, [<span class="st">&#39;I1&#39;</span>, <span class="st">&#39;I2&#39;</span>, <span class="st">&#39;I3a&#39;</span>]),</span>
+<span id="cb8-114"><a href="#cb8-114" aria-label="114"></a>    <span class="st">&#39;O4b&#39;</span>: (<span class="dv">4</span>, <span class="va">False</span>, [<span class="st">&#39;I1&#39;</span>, <span class="st">&#39;I2&#39;</span>, <span class="st">&#39;O4&#39;</span>]),</span>
+<span id="cb8-115"><a href="#cb8-115" aria-label="115"></a>    <span class="st">&#39;I3&#39;</span>:  (<span class="dv">3</span>, <span class="va">True</span>,  [<span class="st">&#39;O3&#39;</span>, <span class="st">&#39;O4b&#39;</span>]),</span>
+<span id="cb8-116"><a href="#cb8-116" aria-label="116"></a>    <span class="st">&#39;I4a&#39;</span>: (<span class="dv">4</span>, <span class="va">True</span>,  [<span class="st">&#39;O4&#39;</span>, <span class="st">&#39;O3&#39;</span>, <span class="st">&#39;O2&#39;</span>]),</span>
+<span id="cb8-117"><a href="#cb8-117" aria-label="117"></a>    <span class="st">&#39;O5&#39;</span>:  (<span class="dv">5</span>, <span class="va">False</span>, [<span class="st">&#39;I1&#39;</span>, <span class="st">&#39;I2&#39;</span>, <span class="st">&#39;I3&#39;</span>, <span class="st">&#39;I4a&#39;</span>]),</span>
+<span id="cb8-118"><a href="#cb8-118" aria-label="118"></a>    <span class="st">&#39;O5b&#39;</span>: (<span class="dv">5</span>, <span class="va">False</span>, [<span class="st">&#39;I1&#39;</span>, <span class="st">&#39;I2&#39;</span>, <span class="st">&#39;I3&#39;</span>, <span class="st">&#39;O5&#39;</span>]),</span>
+<span id="cb8-119"><a href="#cb8-119" aria-label="119"></a>    <span class="st">&#39;I4b&#39;</span>: (<span class="dv">4</span>, <span class="va">True</span>,  [<span class="st">&#39;O4&#39;</span>, <span class="st">&#39;O3&#39;</span>, <span class="st">&#39;O5b&#39;</span>]),</span>
+<span id="cb8-120"><a href="#cb8-120" aria-label="120"></a>    <span class="st">&#39;O6&#39;</span>:  (<span class="dv">6</span>, <span class="va">False</span>, [<span class="st">&#39;I1&#39;</span>, <span class="st">&#39;I2&#39;</span>, <span class="st">&#39;I3&#39;</span>, <span class="st">&#39;I4b&#39;</span>, <span class="st">&#39;O5&#39;</span>]),</span>
+<span id="cb8-121"><a href="#cb8-121" aria-label="121"></a>}</span>
+<span id="cb8-122"><a href="#cb8-122" aria-label="122"></a></span>
+<span id="cb8-123"><a href="#cb8-123" aria-label="123"></a></span>
+<span id="cb8-124"><a href="#cb8-124" aria-label="124"></a><span class="kw">def</span> size(g):</span>
+<span id="cb8-125"><a href="#cb8-125" aria-label="125"></a>    deg, inn, ch <span class="op">=</span> GADGETS[g]</span>
+<span id="cb8-126"><a href="#cb8-126" aria-label="126"></a>    n, i <span class="op">=</span> <span class="dv">1</span>, <span class="bu">int</span>(inn)</span>
+<span id="cb8-127"><a href="#cb8-127" aria-label="127"></a>    <span class="cf">for</span> c <span class="kw">in</span> ch:</span>
+<span id="cb8-128"><a href="#cb8-128" aria-label="128"></a>        a, b <span class="op">=</span> size(c)</span>
+<span id="cb8-129"><a href="#cb8-129" aria-label="129"></a>        n <span class="op">+=</span> a</span>
+<span id="cb8-130"><a href="#cb8-130" aria-label="130"></a>        i <span class="op">+=</span> b</span>
+<span id="cb8-131"><a href="#cb8-131" aria-label="131"></a>    <span class="cf">return</span> n, i</span>
+<span id="cb8-132"><a href="#cb8-132" aria-label="132"></a></span>
+<span id="cb8-133"><a href="#cb8-133" aria-label="133"></a></span>
+<span id="cb8-134"><a href="#cb8-134" aria-label="134"></a><span class="kw">def</span> build_T(m):</span>
+<span id="cb8-135"><a href="#cb8-135" aria-label="135"></a>    <span class="co">&quot;&quot;&quot;Backbone x_1 y_1 z_1 x_2 ... y_m z_m x_{m+1};  x in I (deg 4), y out (deg 6), z out (deg 5).&quot;&quot;&quot;</span></span>
+<span id="cb8-136"><a href="#cb8-136" aria-label="136"></a>    adj, inI <span class="op">=</span> [], []</span>
+<span id="cb8-137"><a href="#cb8-137" aria-label="137"></a></span>
+<span id="cb8-138"><a href="#cb8-138" aria-label="138"></a>    <span class="kw">def</span> new(flag):</span>
+<span id="cb8-139"><a href="#cb8-139" aria-label="139"></a>        adj.append([])</span>
+<span id="cb8-140"><a href="#cb8-140" aria-label="140"></a>        inI.append(flag)</span>
+<span id="cb8-141"><a href="#cb8-141" aria-label="141"></a>        <span class="cf">return</span> <span class="bu">len</span>(adj) <span class="op">-</span> <span class="dv">1</span></span>
+<span id="cb8-142"><a href="#cb8-142" aria-label="142"></a></span>
+<span id="cb8-143"><a href="#cb8-143" aria-label="143"></a>    <span class="kw">def</span> edge(u, v):</span>
+<span id="cb8-144"><a href="#cb8-144" aria-label="144"></a>        adj[u].append(v)</span>
+<span id="cb8-145"><a href="#cb8-145" aria-label="145"></a>        adj[v].append(u)</span>
+<span id="cb8-146"><a href="#cb8-146" aria-label="146"></a></span>
+<span id="cb8-147"><a href="#cb8-147" aria-label="147"></a>    <span class="kw">def</span> hang(g, parent):</span>
+<span id="cb8-148"><a href="#cb8-148" aria-label="148"></a>        deg, inn, ch <span class="op">=</span> GADGETS[g]</span>
+<span id="cb8-149"><a href="#cb8-149" aria-label="149"></a>        v <span class="op">=</span> new(inn)</span>
+<span id="cb8-150"><a href="#cb8-150" aria-label="150"></a>        edge(parent, v)</span>
+<span id="cb8-151"><a href="#cb8-151" aria-label="151"></a>        <span class="cf">for</span> c <span class="kw">in</span> ch:</span>
+<span id="cb8-152"><a href="#cb8-152" aria-label="152"></a>            hang(c, v)</span>
+<span id="cb8-153"><a href="#cb8-153" aria-label="153"></a></span>
+<span id="cb8-154"><a href="#cb8-154" aria-label="154"></a>    x <span class="op">=</span> new(<span class="va">True</span>)</span>
+<span id="cb8-155"><a href="#cb8-155" aria-label="155"></a>    <span class="cf">for</span> g <span class="kw">in</span> (<span class="st">&#39;O4&#39;</span>, <span class="st">&#39;O3&#39;</span>, <span class="st">&#39;O5b&#39;</span>):</span>
+<span id="cb8-156"><a href="#cb8-156" aria-label="156"></a>        hang(g, x)</span>
+<span id="cb8-157"><a href="#cb8-157" aria-label="157"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(m):</span>
+<span id="cb8-158"><a href="#cb8-158" aria-label="158"></a>        y <span class="op">=</span> new(<span class="va">False</span>)</span>
+<span id="cb8-159"><a href="#cb8-159" aria-label="159"></a>        edge(x, y)</span>
+<span id="cb8-160"><a href="#cb8-160" aria-label="160"></a>        <span class="cf">for</span> g <span class="kw">in</span> (<span class="st">&#39;I1&#39;</span>, <span class="st">&#39;I2&#39;</span>, <span class="st">&#39;I3&#39;</span>, <span class="st">&#39;O6&#39;</span>):</span>
+<span id="cb8-161"><a href="#cb8-161" aria-label="161"></a>            hang(g, y)</span>
+<span id="cb8-162"><a href="#cb8-162" aria-label="162"></a>        z <span class="op">=</span> new(<span class="va">False</span>)</span>
+<span id="cb8-163"><a href="#cb8-163" aria-label="163"></a>        edge(y, z)</span>
+<span id="cb8-164"><a href="#cb8-164" aria-label="164"></a>        <span class="cf">for</span> g <span class="kw">in</span> (<span class="st">&#39;I1&#39;</span>, <span class="st">&#39;I2&#39;</span>, <span class="st">&#39;I3&#39;</span>):</span>
+<span id="cb8-165"><a href="#cb8-165" aria-label="165"></a>            hang(g, z)</span>
+<span id="cb8-166"><a href="#cb8-166" aria-label="166"></a>        x <span class="op">=</span> new(<span class="va">True</span>)</span>
+<span id="cb8-167"><a href="#cb8-167" aria-label="167"></a>        edge(z, x)</span>
+<span id="cb8-168"><a href="#cb8-168" aria-label="168"></a>        <span class="cf">for</span> g <span class="kw">in</span> (<span class="st">&#39;O4&#39;</span>, <span class="st">&#39;O3&#39;</span>):</span>
+<span id="cb8-169"><a href="#cb8-169" aria-label="169"></a>            hang(g, x)</span>
+<span id="cb8-170"><a href="#cb8-170" aria-label="170"></a>    hang(<span class="st">&#39;O2&#39;</span>, x)</span>
+<span id="cb8-171"><a href="#cb8-171" aria-label="171"></a>    <span class="cf">return</span> adj, inI</span>
+<span id="cb8-172"><a href="#cb8-172" aria-label="172"></a></span>
+<span id="cb8-173"><a href="#cb8-173" aria-label="173"></a></span>
+<span id="cb8-174"><a href="#cb8-174" aria-label="174"></a><span class="kw">def</span> is_highly_irregular(adj):</span>
+<span id="cb8-175"><a href="#cb8-175" aria-label="175"></a>    deg <span class="op">=</span> [<span class="bu">len</span>(a) <span class="cf">for</span> a <span class="kw">in</span> adj]</span>
+<span id="cb8-176"><a href="#cb8-176" aria-label="176"></a>    <span class="cf">return</span> <span class="bu">all</span>(<span class="bu">len</span>({deg[w] <span class="cf">for</span> w <span class="kw">in</span> a}) <span class="op">==</span> <span class="bu">len</span>(a) <span class="cf">for</span> a <span class="kw">in</span> adj)</span>
+<span id="cb8-177"><a href="#cb8-177" aria-label="177"></a></span>
+<span id="cb8-178"><a href="#cb8-178" aria-label="178"></a></span>
+<span id="cb8-179"><a href="#cb8-179" aria-label="179"></a><span class="kw">def</span> is_tree(adj):</span>
+<span id="cb8-180"><a href="#cb8-180" aria-label="180"></a>    n <span class="op">=</span> <span class="bu">len</span>(adj)</span>
+<span id="cb8-181"><a href="#cb8-181" aria-label="181"></a>    <span class="cf">if</span> <span class="bu">sum</span>(<span class="bu">len</span>(a) <span class="cf">for</span> a <span class="kw">in</span> adj) <span class="op">!=</span> <span class="dv">2</span> <span class="op">*</span> (n <span class="op">-</span> <span class="dv">1</span>):</span>
+<span id="cb8-182"><a href="#cb8-182" aria-label="182"></a>        <span class="cf">return</span> <span class="va">False</span></span>
+<span id="cb8-183"><a href="#cb8-183" aria-label="183"></a>    seen, st <span class="op">=</span> {<span class="dv">0</span>}, [<span class="dv">0</span>]</span>
+<span id="cb8-184"><a href="#cb8-184" aria-label="184"></a>    <span class="cf">while</span> st:</span>
+<span id="cb8-185"><a href="#cb8-185" aria-label="185"></a>        v <span class="op">=</span> st.pop()</span>
+<span id="cb8-186"><a href="#cb8-186" aria-label="186"></a>        <span class="cf">for</span> w <span class="kw">in</span> adj[v]:</span>
+<span id="cb8-187"><a href="#cb8-187" aria-label="187"></a>            <span class="cf">if</span> w <span class="kw">not</span> <span class="kw">in</span> seen:</span>
+<span id="cb8-188"><a href="#cb8-188" aria-label="188"></a>                seen.add(w)</span>
+<span id="cb8-189"><a href="#cb8-189" aria-label="189"></a>                st.append(w)</span>
+<span id="cb8-190"><a href="#cb8-190" aria-label="190"></a>    <span class="cf">return</span> <span class="bu">len</span>(seen) <span class="op">==</span> n</span>
+<span id="cb8-191"><a href="#cb8-191" aria-label="191"></a></span>
+<span id="cb8-192"><a href="#cb8-192" aria-label="192"></a></span>
+<span id="cb8-193"><a href="#cb8-193" aria-label="193"></a><span class="kw">def</span> tree_mis(adj):</span>
+<span id="cb8-194"><a href="#cb8-194" aria-label="194"></a>    n <span class="op">=</span> <span class="bu">len</span>(adj)</span>
+<span id="cb8-195"><a href="#cb8-195" aria-label="195"></a>    order, par, st, seen <span class="op">=</span> [], [<span class="op">-</span><span class="dv">1</span>] <span class="op">*</span> n, [<span class="dv">0</span>], [<span class="va">False</span>] <span class="op">*</span> n</span>
+<span id="cb8-196"><a href="#cb8-196" aria-label="196"></a>    seen[<span class="dv">0</span>] <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb8-197"><a href="#cb8-197" aria-label="197"></a>    <span class="cf">while</span> st:</span>
+<span id="cb8-198"><a href="#cb8-198" aria-label="198"></a>        v <span class="op">=</span> st.pop()</span>
+<span id="cb8-199"><a href="#cb8-199" aria-label="199"></a>        order.append(v)</span>
+<span id="cb8-200"><a href="#cb8-200" aria-label="200"></a>        <span class="cf">for</span> w <span class="kw">in</span> adj[v]:</span>
+<span id="cb8-201"><a href="#cb8-201" aria-label="201"></a>            <span class="cf">if</span> <span class="kw">not</span> seen[w]:</span>
+<span id="cb8-202"><a href="#cb8-202" aria-label="202"></a>                seen[w] <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb8-203"><a href="#cb8-203" aria-label="203"></a>                par[w] <span class="op">=</span> v</span>
+<span id="cb8-204"><a href="#cb8-204" aria-label="204"></a>                st.append(w)</span>
+<span id="cb8-205"><a href="#cb8-205" aria-label="205"></a>    a, b <span class="op">=</span> [<span class="dv">1</span>] <span class="op">*</span> n, [<span class="dv">0</span>] <span class="op">*</span> n</span>
+<span id="cb8-206"><a href="#cb8-206" aria-label="206"></a>    <span class="cf">for</span> v <span class="kw">in</span> <span class="bu">reversed</span>(order):</span>
+<span id="cb8-207"><a href="#cb8-207" aria-label="207"></a>        <span class="cf">for</span> w <span class="kw">in</span> adj[v]:</span>
+<span id="cb8-208"><a href="#cb8-208" aria-label="208"></a>            <span class="cf">if</span> w <span class="op">!=</span> par[v]:</span>
+<span id="cb8-209"><a href="#cb8-209" aria-label="209"></a>                a[v] <span class="op">+=</span> b[w]</span>
+<span id="cb8-210"><a href="#cb8-210" aria-label="210"></a>                b[v] <span class="op">+=</span> <span class="bu">max</span>(a[w], b[w])</span>
+<span id="cb8-211"><a href="#cb8-211" aria-label="211"></a>    <span class="cf">return</span> <span class="bu">max</span>(a[<span class="dv">0</span>], b[<span class="dv">0</span>])</span>
+<span id="cb8-212"><a href="#cb8-212" aria-label="212"></a></span>
+<span id="cb8-213"><a href="#cb8-213" aria-label="213"></a></span>
+<span id="cb8-214"><a href="#cb8-214" aria-label="214"></a><span class="kw">def</span> exact_max_beta(N, K<span class="op">=</span><span class="dv">6</span>):</span>
+<span id="cb8-215"><a href="#cb8-215" aria-label="215"></a>    <span class="co">&quot;&quot;&quot;Independent check without lambda: exact maximum of beta over all highly irregular trees with n &lt;= N vertices.</span></span>
+<span id="cb8-216"><a href="#cb8-216" aria-label="216"></a><span class="co">    For each branch type (root degree k, parent degree p, size s) keep the Pareto set of (a, b) = (largest</span></span>
+<span id="cb8-217"><a href="#cb8-217" aria-label="217"></a><span class="co">    independent set of the branch with the root in, with the root out).  N &lt; 64 forces maximum degree &lt;= 5.&quot;&quot;&quot;</span></span>
+<span id="cb8-218"><a href="#cb8-218" aria-label="218"></a>    <span class="im">import</span> itertools <span class="im">as</span> it</span>
+<span id="cb8-219"><a href="#cb8-219" aria-label="219"></a></span>
+<span id="cb8-220"><a href="#cb8-220" aria-label="220"></a>    <span class="kw">def</span> pareto(S):</span>
+<span id="cb8-221"><a href="#cb8-221" aria-label="221"></a>        out, bestb <span class="op">=</span> [], <span class="op">-</span><span class="dv">1</span></span>
+<span id="cb8-222"><a href="#cb8-222" aria-label="222"></a>        <span class="cf">for</span> a, b <span class="kw">in</span> <span class="bu">sorted</span>(<span class="bu">set</span>(S), reverse<span class="op">=</span><span class="va">True</span>):</span>
+<span id="cb8-223"><a href="#cb8-223" aria-label="223"></a>            <span class="cf">if</span> b <span class="op">&gt;</span> bestb:</span>
+<span id="cb8-224"><a href="#cb8-224" aria-label="224"></a>                out.append((a, b))</span>
+<span id="cb8-225"><a href="#cb8-225" aria-label="225"></a>                bestb <span class="op">=</span> b</span>
+<span id="cb8-226"><a href="#cb8-226" aria-label="226"></a>        <span class="cf">return</span> out</span>
+<span id="cb8-227"><a href="#cb8-227" aria-label="227"></a>    B <span class="op">=</span> {}</span>
+<span id="cb8-228"><a href="#cb8-228" aria-label="228"></a></span>
+<span id="cb8-229"><a href="#cb8-229" aria-label="229"></a>    <span class="kw">def</span> combos(D, k, total, final):</span>
+<span id="cb8-230"><a href="#cb8-230" aria-label="230"></a>        res <span class="op">=</span> []</span>
+<span id="cb8-231"><a href="#cb8-231" aria-label="231"></a></span>
+<span id="cb8-232"><a href="#cb8-232" aria-label="232"></a>        <span class="kw">def</span> rec(i, rem, a, b):</span>
+<span id="cb8-233"><a href="#cb8-233" aria-label="233"></a>            <span class="cf">if</span> i <span class="op">==</span> <span class="bu">len</span>(D):</span>
+<span id="cb8-234"><a href="#cb8-234" aria-label="234"></a>                <span class="cf">if</span> rem <span class="op">==</span> <span class="dv">0</span>:</span>
+<span id="cb8-235"><a href="#cb8-235" aria-label="235"></a>                    res.append(<span class="bu">max</span>(<span class="dv">1</span> <span class="op">+</span> a, b) <span class="cf">if</span> final <span class="cf">else</span> (<span class="dv">1</span> <span class="op">+</span> a, b))</span>
+<span id="cb8-236"><a href="#cb8-236" aria-label="236"></a>                <span class="cf">return</span></span>
+<span id="cb8-237"><a href="#cb8-237" aria-label="237"></a>            <span class="cf">for</span> cs <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, rem <span class="op">-</span> (<span class="bu">len</span>(D) <span class="op">-</span> i <span class="op">-</span> <span class="dv">1</span>) <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb8-238"><a href="#cb8-238" aria-label="238"></a>                <span class="cf">for</span> ca, cb <span class="kw">in</span> B.get((D[i], k, cs), []):</span>
+<span id="cb8-239"><a href="#cb8-239" aria-label="239"></a>                    rec(i <span class="op">+</span> <span class="dv">1</span>, rem <span class="op">-</span> cs, a <span class="op">+</span> cb, b <span class="op">+</span> <span class="bu">max</span>(ca, cb))</span>
+<span id="cb8-240"><a href="#cb8-240" aria-label="240"></a>        rec(<span class="dv">0</span>, total, <span class="dv">0</span>, <span class="dv">0</span>)</span>
+<span id="cb8-241"><a href="#cb8-241" aria-label="241"></a>        <span class="cf">return</span> res</span>
+<span id="cb8-242"><a href="#cb8-242" aria-label="242"></a>    <span class="cf">for</span> size <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, N <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb8-243"><a href="#cb8-243" aria-label="243"></a>        <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, K <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb8-244"><a href="#cb8-244" aria-label="244"></a>            <span class="cf">for</span> p <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, K <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb8-245"><a href="#cb8-245" aria-label="245"></a>                <span class="cf">if</span> k <span class="op">==</span> <span class="dv">1</span>:</span>
+<span id="cb8-246"><a href="#cb8-246" aria-label="246"></a>                    <span class="cf">if</span> size <span class="op">==</span> <span class="dv">1</span>:</span>
+<span id="cb8-247"><a href="#cb8-247" aria-label="247"></a>                        B[<span class="dv">1</span>, p, <span class="dv">1</span>] <span class="op">=</span> [(<span class="dv">1</span>, <span class="dv">0</span>)]</span>
+<span id="cb8-248"><a href="#cb8-248" aria-label="248"></a>                    <span class="cf">continue</span></span>
+<span id="cb8-249"><a href="#cb8-249" aria-label="249"></a>                res <span class="op">=</span> []</span>
+<span id="cb8-250"><a href="#cb8-250" aria-label="250"></a>                <span class="cf">for</span> D <span class="kw">in</span> it.combinations([d <span class="cf">for</span> d <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, K <span class="op">+</span> <span class="dv">1</span>) <span class="cf">if</span> d <span class="op">!=</span> p], k <span class="op">-</span> <span class="dv">1</span>):</span>
+<span id="cb8-251"><a href="#cb8-251" aria-label="251"></a>                    res <span class="op">+=</span> combos(D, k, size <span class="op">-</span> <span class="dv">1</span>, <span class="va">False</span>)</span>
+<span id="cb8-252"><a href="#cb8-252" aria-label="252"></a>                <span class="cf">if</span> res:</span>
+<span id="cb8-253"><a href="#cb8-253" aria-label="253"></a>                    B[k, p, size] <span class="op">=</span> pareto(res)</span>
+<span id="cb8-254"><a href="#cb8-254" aria-label="254"></a>    best <span class="op">=</span> {}</span>
+<span id="cb8-255"><a href="#cb8-255" aria-label="255"></a>    <span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, N <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb8-256"><a href="#cb8-256" aria-label="256"></a>        vals <span class="op">=</span> []</span>
+<span id="cb8-257"><a href="#cb8-257" aria-label="257"></a>        <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, K <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb8-258"><a href="#cb8-258" aria-label="258"></a>            <span class="cf">for</span> D <span class="kw">in</span> it.combinations(<span class="bu">range</span>(<span class="dv">1</span>, K <span class="op">+</span> <span class="dv">1</span>), k):</span>
+<span id="cb8-259"><a href="#cb8-259" aria-label="259"></a>                vals <span class="op">+=</span> combos(D, k, n <span class="op">-</span> <span class="dv">1</span>, <span class="va">True</span>)</span>
+<span id="cb8-260"><a href="#cb8-260" aria-label="260"></a>        <span class="cf">if</span> vals:</span>
+<span id="cb8-261"><a href="#cb8-261" aria-label="261"></a>            best[n] <span class="op">=</span> <span class="bu">max</span>(vals)</span>
+<span id="cb8-262"><a href="#cb8-262" aria-label="262"></a>    <span class="cf">return</span> best</span>
+<span id="cb8-263"><a href="#cb8-263" aria-label="263"></a></span>
+<span id="cb8-264"><a href="#cb8-264" aria-label="264"></a></span>
+<span id="cb8-265"><a href="#cb8-265" aria-label="265"></a><span class="kw">def</span> main():</span>
+<span id="cb8-266"><a href="#cb8-266" aria-label="266"></a>    <span class="bu">print</span>(<span class="st">&#39;#91  highly irregular trees, lambda = 79/127&#39;</span>)</span>
+<span id="cb8-267"><a href="#cb8-267" aria-label="267"></a>    <span class="co"># gadget table</span></span>
+<span id="cb8-268"><a href="#cb8-268" aria-label="268"></a>    <span class="cf">for</span> g <span class="kw">in</span> GADGETS:</span>
+<span id="cb8-269"><a href="#cb8-269" aria-label="269"></a>        n, i <span class="op">=</span> size(g)</span>
+<span id="cb8-270"><a href="#cb8-270" aria-label="270"></a>        <span class="bu">print</span>(<span class="st">&#39;   gadget </span><span class="sc">%-4s</span><span class="st"> deg </span><span class="sc">%d</span><span class="st"> </span><span class="sc">%-3s</span><span class="st"> children </span><span class="sc">%-22s</span><span class="st"> n=</span><span class="sc">%3d</span><span class="st"> |I|=</span><span class="sc">%3d</span><span class="st">&#39;</span> <span class="op">%</span> (g, GADGETS[g][<span class="dv">0</span>], <span class="st">&#39;in&#39;</span> <span class="cf">if</span> GADGETS[g][<span class="dv">1</span>] <span class="cf">else</span> <span class="st">&#39;out&#39;</span>,</span>
+<span id="cb8-271"><a href="#cb8-271" aria-label="271"></a>                                                                    <span class="st">&#39;,&#39;</span>.join(GADGETS[g][<span class="dv">2</span>]), n, i))</span>
+<span id="cb8-272"><a href="#cb8-272" aria-label="272"></a>    <span class="co"># upper bound certificate</span></span>
+<span id="cb8-273"><a href="#cb8-273" aria-label="273"></a>    <span class="cf">for</span> K <span class="kw">in</span> ((<span class="dv">9</span>,) <span class="cf">if</span> QUICK <span class="cf">else</span> (<span class="dv">9</span>, <span class="dv">10</span>, <span class="dv">12</span>)):</span>
+<span id="cb8-274"><a href="#cb8-274" aria-label="274"></a>        R, it, Wi, Wo, bt <span class="op">=</span> certify(K)</span>
+<span id="cb8-275"><a href="#cb8-275" aria-label="275"></a>        <span class="cf">assert</span> R <span class="op">==</span> F(<span class="op">-</span><span class="dv">22</span>, <span class="dv">127</span>)</span>
+<span id="cb8-276"><a href="#cb8-276" aria-label="276"></a>        <span class="bu">print</span>(<span class="st">&#39;   K=</span><span class="sc">%d</span><span class="st">: least fixed point after </span><span class="sc">%d</span><span class="st"> rounds; big-degree bound Bmax(K+1)=</span><span class="sc">%.3f</span><span class="st">; max root value </span><span class="sc">%s</span><span class="st">&#39;</span> <span class="op">%</span> (K, it, bt, R))</span>
+<span id="cb8-277"><a href="#cb8-277" aria-label="277"></a>    <span class="bu">print</span>(<span class="st">&#39;   =&gt; every highly irregular tree with n&gt;=2 has 127*beta &lt;= 79n - 22&#39;</span>)</span>
+<span id="cb8-278"><a href="#cb8-278" aria-label="278"></a>    <span class="co"># print the K=6 part of the K=9 table (the part used by the extremal trees)</span></span>
+<span id="cb8-279"><a href="#cb8-279" aria-label="279"></a>    R, it, Wi, Wo, bt <span class="op">=</span> certify(<span class="dv">9</span>)</span>
+<span id="cb8-280"><a href="#cb8-280" aria-label="280"></a>    <span class="bu">print</span>(<span class="st">&#39;   W_in/W_out (times 127) for k&lt;=6, p=0 (no exclusion):&#39;</span>,</span>
+<span id="cb8-281"><a href="#cb8-281" aria-label="281"></a>          [(k, <span class="bu">int</span>(Wi[k, <span class="dv">0</span>] <span class="op">*</span> <span class="dv">127</span>), <span class="bu">int</span>(Wo[k, <span class="dv">0</span>] <span class="op">*</span> <span class="dv">127</span>)) <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">7</span>)])</span>
+<span id="cb8-282"><a href="#cb8-282" aria-label="282"></a>    <span class="co"># explicit trees</span></span>
+<span id="cb8-283"><a href="#cb8-283" aria-label="283"></a>    ms <span class="op">=</span> (<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">5</span>) <span class="cf">if</span> QUICK <span class="cf">else</span> (<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">40</span>)</span>
+<span id="cb8-284"><a href="#cb8-284" aria-label="284"></a>    <span class="cf">for</span> m <span class="kw">in</span> ms:</span>
+<span id="cb8-285"><a href="#cb8-285" aria-label="285"></a>        adj, inI <span class="op">=</span> build_T(m)</span>
+<span id="cb8-286"><a href="#cb8-286" aria-label="286"></a>        n <span class="op">=</span> <span class="bu">len</span>(adj)</span>
+<span id="cb8-287"><a href="#cb8-287" aria-label="287"></a>        I <span class="op">=</span> [v <span class="cf">for</span> v <span class="kw">in</span> <span class="bu">range</span>(n) <span class="cf">if</span> inI[v]]</span>
+<span id="cb8-288"><a href="#cb8-288" aria-label="288"></a>        <span class="cf">assert</span> is_tree(adj) <span class="kw">and</span> is_highly_irregular(adj)</span>
+<span id="cb8-289"><a href="#cb8-289" aria-label="289"></a>        <span class="cf">assert</span> <span class="bu">all</span>(<span class="kw">not</span> inI[w] <span class="cf">for</span> v <span class="kw">in</span> I <span class="cf">for</span> w <span class="kw">in</span> adj[v])            <span class="co"># I is independent</span></span>
+<span id="cb8-290"><a href="#cb8-290" aria-label="290"></a>        beta <span class="op">=</span> tree_mis(adj)</span>
+<span id="cb8-291"><a href="#cb8-291" aria-label="291"></a>        <span class="cf">assert</span> n <span class="op">==</span> <span class="dv">254</span> <span class="op">*</span> m <span class="op">+</span> <span class="dv">100</span> <span class="kw">and</span> <span class="bu">len</span>(I) <span class="op">==</span> <span class="dv">158</span> <span class="op">*</span> m <span class="op">+</span> <span class="dv">62</span> <span class="op">==</span> beta</span>
+<span id="cb8-292"><a href="#cb8-292" aria-label="292"></a>        <span class="cf">assert</span> <span class="dv">127</span> <span class="op">*</span> beta <span class="op">-</span> <span class="dv">79</span> <span class="op">*</span> n <span class="op">==</span> <span class="op">-</span><span class="dv">26</span></span>
+<span id="cb8-293"><a href="#cb8-293" aria-label="293"></a>        <span class="cf">assert</span> <span class="bu">max</span>(<span class="bu">len</span>(a) <span class="cf">for</span> a <span class="kw">in</span> adj) <span class="op">==</span> (<span class="dv">6</span> <span class="cf">if</span> m <span class="cf">else</span> <span class="dv">5</span>)</span>
+<span id="cb8-294"><a href="#cb8-294" aria-label="294"></a>    <span class="bu">print</span>(<span class="st">&#39;   T_m, m in </span><span class="sc">%s</span><span class="st">: highly irregular trees, max degree 6, n = 254m+100, beta = 158m+62 (exact tree MIS);&#39;</span> <span class="op">%</span> (ms,))</span>
+<span id="cb8-295"><a href="#cb8-295" aria-label="295"></a>    <span class="bu">print</span>(<span class="st">&#39;   127*beta - 79n = -26, so beta/n -&gt; 79/127 from below&#39;</span>)</span>
+<span id="cb8-296"><a href="#cb8-296" aria-label="296"></a>    <span class="co"># exhaustive check without lambda for small orders</span></span>
+<span id="cb8-297"><a href="#cb8-297" aria-label="297"></a>    N <span class="op">=</span> <span class="dv">44</span> <span class="cf">if</span> QUICK <span class="cf">else</span> <span class="dv">60</span></span>
+<span id="cb8-298"><a href="#cb8-298" aria-label="298"></a>    best <span class="op">=</span> exact_max_beta(N)</span>
+<span id="cb8-299"><a href="#cb8-299" aria-label="299"></a>    <span class="cf">assert</span> <span class="bu">all</span>(<span class="dv">127</span> <span class="op">*</span> b <span class="op">&lt;=</span> <span class="dv">79</span> <span class="op">*</span> n <span class="op">-</span> <span class="dv">22</span> <span class="cf">for</span> n, b <span class="kw">in</span> best.items())</span>
+<span id="cb8-300"><a href="#cb8-300" aria-label="300"></a>    eq <span class="op">=</span> [n <span class="cf">for</span> n, b <span class="kw">in</span> best.items() <span class="cf">if</span> <span class="dv">127</span> <span class="op">*</span> b <span class="op">==</span> <span class="dv">79</span> <span class="op">*</span> n <span class="op">-</span> <span class="dv">22</span>]</span>
+<span id="cb8-301"><a href="#cb8-301" aria-label="301"></a>    <span class="cf">assert</span> eq <span class="op">==</span> [<span class="dv">26</span>] <span class="kw">and</span> best[<span class="dv">26</span>] <span class="op">==</span> <span class="dv">16</span> <span class="kw">and</span> <span class="dv">127</span> <span class="op">*</span> <span class="dv">16</span> <span class="op">-</span> <span class="dv">79</span> <span class="op">*</span> <span class="dv">26</span> <span class="op">==</span> <span class="op">-</span><span class="dv">22</span></span>
+<span id="cb8-302"><a href="#cb8-302" aria-label="302"></a>    <span class="bu">print</span>(<span class="st">&#39;   exhaustive (no lambda): max beta over all highly irregular trees with n &lt;= </span><span class="sc">%d</span><span class="st"> obeys the bound;&#39;</span> <span class="op">%</span> N)</span>
+<span id="cb8-303"><a href="#cb8-303" aria-label="303"></a>    <span class="bu">print</span>(<span class="st">&#39;   equality only at n = 26, beta = 16 (the order and independence number of the paper</span><span class="ch">\&#39;</span><span class="st">s tree A)&#39;</span>)</span>
+<span id="cb8-304"><a href="#cb8-304" aria-label="304"></a>    <span class="co"># degree-restricted suprema (exact DP with K = D; convergence = upper bound, divergence = ratios above)</span></span>
+<span id="cb8-305"><a href="#cb8-305" aria-label="305"></a>    <span class="cf">if</span> <span class="kw">not</span> QUICK:</span>
+<span id="cb8-306"><a href="#cb8-306" aria-label="306"></a>        <span class="cf">for</span> D, l <span class="kw">in</span> ((<span class="dv">4</span>, F(<span class="dv">13</span>, <span class="dv">21</span>)), (<span class="dv">5</span>, F(<span class="dv">23</span>, <span class="dv">37</span>)), (<span class="dv">6</span>, F(<span class="dv">79</span>, <span class="dv">127</span>))):</span>
+<span id="cb8-307"><a href="#cb8-307" aria-label="307"></a>            <span class="cf">assert</span> lfp(l, D, maxit<span class="op">=</span><span class="dv">3000</span>) <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span> <span class="kw">and</span> lfp(l <span class="op">-</span> F(<span class="dv">1</span>, <span class="dv">10</span><span class="op">**</span><span class="dv">4</span>), D, maxit<span class="op">=</span><span class="dv">3000</span>) <span class="kw">is</span> <span class="va">None</span></span>
+<span id="cb8-308"><a href="#cb8-308" aria-label="308"></a>        <span class="bu">print</span>(<span class="st">&#39;   max degree &lt;= 4, 5, 6: fixed point exists at 13/21, 23/37, 79/127 and not 1e-4 below&#39;</span>)</span>
+<span id="cb8-309"><a href="#cb8-309" aria-label="309"></a>    <span class="bu">print</span>(<span class="st">&#39;PASS  #91: beta &lt;= (79n-22)/127 for all highly irregular trees; sup beta/n = 79/127, not attained  (</span><span class="sc">%.1f</span><span class="st">s)&#39;</span></span>
+<span id="cb8-310"><a href="#cb8-310" aria-label="310"></a>          <span class="op">%</span> (time.time() <span class="op">-</span> T0))</span>
+<span id="cb8-311"><a href="#cb8-311" aria-label="311"></a></span>
+<span id="cb8-312"><a href="#cb8-312" aria-label="312"></a></span>
+<span id="cb8-313"><a href="#cb8-313" aria-label="313"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">&#39;__main__&#39;</span>:</span>
+<span id="cb8-314"><a href="#cb8-314" aria-label="314"></a>    main()</span></code></pre></div></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+
+<script src="../js/site.js" defer></script>
+</body>
+</html>

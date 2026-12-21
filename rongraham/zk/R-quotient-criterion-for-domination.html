@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quotient criterion for domination · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-quotient-criterion-for-domination</span></p><h1>Quotient criterion for domination</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1969_07_bipartite.html">P-1969_07_bipartite</a></dd></dl><p><strong>Statement.</strong> With <span class="math inline">\rho_{ij}=\inf_{\emptyset\ne X\subseteq A_i}v_B(D(X)\cap B_j)/v_A(X)</span> and, for a nonnegative matrix <span class="math inline">R=(\rho_{ij})</span> with positive row sums, <span class="math display">\mathcal L(R)=\inf_{S}\ \max_j\sum_i\sigma_{ij}\quad\text{over }S=(\sigma_{ij})\ge0\text{ with }\sum_j\sigma_{ij}\rho_{ij}\ge1\text{ for all }i:</span></p>
+<ul>
+<li>(Fact 1) the infimum is attained by some <span class="math inline">T</span> with <span class="math inline">\sum_j\tau_{ij}\rho_{ij}=1</span> for all <span class="math inline">i</span> (and with all column sums equal to <span class="math inline">\mathcal L(R)</span> if <span class="math inline">R&gt;0</span>);</li>
+<li>(Theorem 1) <span class="math inline">\mathcal L(R)\le1</span> implies <span class="math inline">v_B</span> dominates <span class="math inline">v_A</span>.</li>
+</ul>
+<p><strong>Context.</strong> A sufficient condition checkable on an <span class="math inline">m\times n</span> matrix instead of on <span class="math inline">2^{|A|}</span> subsets. Proof: split <span class="math inline">v_B(D(X))</span> over the blocks <span class="math inline">B_j</span>, weight block <span class="math inline">j</span> by <span class="math inline">\sum_i\tau_{ij}\le1</span>, and use <span class="math inline">\rho_{ij}v_A(X\cap A_i)\le v_B(D(X)\cap B_j)</span>. In flow terms: <span class="math inline">\tau_{ij}\rho_{ij}</span> is the fraction of <span class="math inline">A_i</span>’s mass routed to <span class="math inline">B_j</span>, and no <span class="math inline">B_j</span> is over-filled [reader’s inference].</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1969_07_bipartite.html" title="Some Results on Matching in Bipartite Graphs">P-1969_07_bipartite</a> p.1018 [pdf 2] — introduced</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-measure-domination-in-bipartite-graphs.html" title="Measure domination in bipartite graphs">O-measure-domination-in-bipartite-graphs</a> — definitions.</li>
+<li><code>generalizes</code> → <a class="wl wl-R" href="../zk/R-partition-lattice-12-level-6-matches-into-level-5.html" title="Partition lattice 12 level 6 matches into level 5">R-partition-lattice-12-level-6-matches-into-level-5</a> — the worked application.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1969_07_bipartite.html">Some Results on Matching in Bipartite Graphs</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-matchings-and-ordered-sets.html">Matchings, Hall-type conditions and ranked posets</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-duality-of-the-quotient-functional.html">R-duality-of-the-quotient-functional</a></li><li><a class="wl wl-R" href="../zk/R-partition-lattice-12-level-6-matches-into-level-5.html">R-partition-lattice-12-level-6-matches-into-level-5</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-harper.html">Lawrence H. Harper</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-03.html">Batch 03</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Addition compatible binary encoding · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-addition-compatible-binary-encoding</span></p><h1>Addition compatible binary encoding</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1970_03_magnetic.html">P-1970_03_magnetic</a></dd><dt>status</dt><dd>open</dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1970_03_magnetic.html" title="A Mathematical Study of a Model of Magnetic Domain Interactions">1970_03</a> p.1643 [pdf 17].) With <span class="math inline">d</span> the Hamming distance: “What we would like is a mapping <span class="math inline">m\to\tau(m)</span> of integers into binary sequences for which we have <span class="math display">d(\tau(m),\tau(m&#39;))+d(\tau(n),\tau(n&#39;))\ \ge\ d(\tau(m+n),\tau(m&#39;+n&#39;))</span> [printed with the arguments on the left paired as <span class="math inline">(m,n)</span>, <span class="math inline">(m&#39;,n&#39;)</span> — a misprint, see the paper note]. With only this constraint there are trivial solutions, for example <span class="math inline">m\to11\cdots1</span> (<span class="math inline">m</span> ones) … Hence, we might require in addition that the number of binary sequences of length <span class="math inline">t</span> which are in the range of the mapping <span class="math inline">\tau</span> be at least <span class="math inline">\alpha^t</span> for some fixed <span class="math inline">\alpha&gt;1</span>. Is it possible to find a suitable <span class="math inline">\tau</span> for which an addition program <em>is</em> possible in this model of bubble interactions?”</p>
+<p><strong>Context.</strong> The overlap theorem (<a class="wl wl-R" href="../zk/R-non-decreasing-overlap-theorem.html" title="Non decreasing overlap theorem">R-non-decreasing-overlap-theorem</a>) forbids binary addition because nearby summands can have distant sums. The question asks for a number system in which addition is non-expanding for Hamming distance, with exponentially many codewords per length — and then whether a program exists (the inequality is only necessary).</p>
+<p><strong>Reader’s evidence</strong> (hypothesis). [reader-computation] Let <span class="math inline">N(t)</span> be the largest <span class="math inline">N</span> such that some injective <span class="math inline">\tau:\{0,\dots,N-1\}\to\{0,1\}^t</span> satisfies the inequality whenever both sums are <span class="math inline">&lt;N</span>. Exhaustive search: <span class="math inline">N(t)=2,4,7,11,16</span> for <span class="math inline">t=1,\dots,5</span>, i.e. <span class="math inline">N(t)=1+\binom{t+1}2</span> in this range (e.g. <span class="math inline">t=3</span>: <span class="math inline">000,001,011,111,110,100,101</span>). If the pattern persists the answer to the exponential-range question is <strong>no</strong> (quadratically many integers at most), at least for encodings in which the integers below a bound use the short words. [reader’s inference] Why growth must be slow: with <span class="math inline">n=n&#39;</span> the inequality says <span class="math inline">d(\tau(m+n),\tau(m&#39;+n))\le d(\tau(m),\tau(m&#39;))</span> — translation never increases distance — a strong rigidity.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1970_03_magnetic.html" title="A Mathematical Study of a Model of Magnetic Domain Interactions">P-1970_03_magnetic</a> p.1643 [pdf 17] — posed</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-non-decreasing-overlap-theorem.html" title="Non decreasing overlap theorem">R-non-decreasing-overlap-theorem</a> — source of the constraint.</li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-addressing-length-upper-bounds.html" title="Addressing length upper bounds">R-addressing-length-upper-bounds</a> — the loop-switching addressing problem (<a class="ref wl-P" href="../papers/P-1971_05_loop_switching.html" title="On the Addressing Problem for Loop Switching">1971_05</a>) also asks for words whose Hamming distances reproduce a prescribed metric (graph distance); here the metric constraint comes from addition on the integers, and in both the question is how long the words must be.</li>
+<li><code>analogous-to</code> → <a class="wl wl-O" href="../zk/O-lee-metric.html" title="Lee metric">O-lee-metric</a> — a metric on residues adapted to <span class="math inline">\pm1</span> steps; the present question wants a code on which <em>all</em> translations are contractions. [reader’s inference]</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1970_03_magnetic.html" title="A Mathematical Study of a Model of Magnetic Domain Interactions">P-1970_03_magnetic</a>, <a class="wl wl-R" href="../zk/R-non-decreasing-overlap-theorem.html" title="Non decreasing overlap theorem">R-non-decreasing-overlap-theorem</a></li>
+<li><code>could-apply-to</code> ← <a class="wl wl-P" href="../papers/P-1970_03_magnetic.html" title="A Mathematical Study of a Model of Magnetic Domain Interactions">P-1970_03_magnetic</a> — small-case search (hypothesis <span class="math inline">N(t)=1+\binom{t+1}2</span>).</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1970_03_magnetic.html">A Mathematical Study of a Model of Magnetic Domain Interactions</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-bell-labs-applied-origins.html">Problems that walked in: Bell Labs origins</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-addressing-length-upper-bounds.html">R-addressing-length-upper-bounds</a></li><li><a class="wl wl-R" href="../zk/R-non-decreasing-overlap-theorem.html">R-non-decreasing-overlap-theorem</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-lee-metric.html">O-lee-metric</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-04.html">Batch 04</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

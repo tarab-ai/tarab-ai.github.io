@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slow Fibonacci walks · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="paper has-findings">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a class="here" href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#commentary">Commentary</a></li><li class="l3"><a href="#precis">Précis</a></li><li class="l3"><a href="#contributes">Contributes</a></li><li class="l3"><a href="#uses">Uses</a></li><li class="l3"><a href="#cites-own-earlier-work">Cites own earlier work</a></li><li class="l3"><a href="#links-typed-with-why">Links (typed, with why)</a></li><li class="l3"><a href="#fingerprints">Fingerprints</a></li><li class="l3"><a href="#readers-notes">Reader’s notes</a></li><li class="l3"><a href="#errata-found-by-reading">Errata found by reading</a></li><li class="l2"><a href="#findings">Findings</a></li><li class="l2"><a href="#connections">Connections</a></li><li class="l2"><a href="#backlinks">Linked from</a></li></ol></details></nav><article class="prose"><header class="bib"><p class="kicker"><a href="index.html">Papers</a> · <span class="mono">P-2020_01_fibonacci</span> · research</p><h1><span class="tex-auto">Slow Fibonacci walks</span></h1><p class="authors">F. Chung, R. Graham, S. Spiro</p><p class="venue">J. Number Theory 210 (2020) 142–170 · 2020</p><p class="hubs"><a class="hub" href="../zk/H-fibonacci-and-linear-recurrences.html">Fibonacci numbers and linear recurrences</a></p><p class="pdf"><a class="pdf-link" href="https://mathweb.ucsd.edu/~ronspubs/20_01_fibonacci.pdf" rel="noopener">Original paper (PDF, UCSD)</a> <span class="muted small">on Graham’s publication page at UC San Diego</span></p></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><section class="commentary" aria-labelledby="commentary"><h2 id="commentary">Commentary</h2><p class="small muted">The project’s reading note on this paper, as written by the reader and extended by later batches.</p><dl class="meta"><dt>received</dt><dd>20 March 2019; revised 22 September 2019; accepted 23 September 2019</dd><dt>promises</dt><dd>a follow-up paper on w_{k+2} = α w_{k+1} + β w_k</dd><dt>kind</dt><dd>research</dd><dt>source</dt><dd>2020_01_fibonacci.pdf</dd><dt>text quality</dt><dd>text</dd></dl><h3 id="precis">Précis</h3>
+<p>A <strong>Fibonacci walk</strong> is a sequence of positive integers with <span class="math inline">w_{k+2}=w_{k+1}+w_k</span>, written <span class="math inline">w_k(a,b)</span> when it starts <span class="math inline">a,b</span>. It is <strong><span class="math inline">n</span>-slow</strong> if <span class="math inline">w_s=n</span> with <span class="math inline">s=s(n)</span> as large as possible; the starting pair is then <strong><span class="math inline">n</span>-good</strong>.</p>
+<p><strong>Stanley’s question</strong> (personal communication, 1981, [4]). For most <span class="math inline">n</span>, is there an <span class="math inline">n</span>-slow walk with <span class="math inline">w_{s+1}=N(\varphi n)</span>, the nearest integer? This is the basis of a magic trick.</p>
+<p><strong>Results.</strong></p>
+<ul>
+<li><strong>Theorem 1.1:</strong> every <span class="math inline">n\ge2</span> is uniquely <span class="math inline">n=af_t+bf_{t-1}</span> with <span class="math inline">1\le a\le b\le f_t</span>.
+<ul>
+<li>Then <span class="math inline">(b,a)</span> is <span class="math inline">n</span>-good, <span class="math inline">s=t+1</span>, and <span class="math inline">w_{s+1}=\lfloor\varphi n\rfloor</span> (<span class="math inline">t</span> even) or <span class="math inline">\lceil\varphi n\rceil</span> (<span class="math inline">t</span> odd).</li>
+<li>There is a second good pair <span class="math inline">(b+f_t,a-f_{t-1})</span> iff <span class="math inline">a&gt;f_{t-1}</span>.</li>
+<li>Mostly implicit in Englund–Bicknell-Johnson and Jones–Kiss.</li>
+</ul></li>
+<li>So every <span class="math inline">n</span> is a <strong>down-integer</strong> (<span class="math inline">D</span>) or an <strong>up-integer</strong> (<span class="math inline">U</span>).</li>
+<li><strong>Theorems 1.2–1.4, Corollary 1.5:</strong> densities of <span class="math inline">n</span> with two good pairs, of <span class="math inline">D</span>, and of “<span class="math inline">d</span>-paradoxical” <span class="math inline">n</span>. All oscillate with <span class="math inline">n=\frac1{\sqrt5}c\varphi^p</span>.
+<ul>
+<li>Stanley’s conjecture holds only for a positive fraction of <span class="math inline">n</span>, so it is false as stated.</li>
+</ul></li>
+<li><strong>Theorem 1.6:</strong> <span class="math inline">\{d_{k+1}-d_k\}=\{u_{k+1}-u_k\}=\{1,2,3,5\}</span>.</li>
+<li><strong>Theorem 1.7:</strong> <span class="math inline">\{d_{k+2}-d_k\}=\{u_{k+2}-u_k\}=\{2,3,4,5,6,8,10\}</span>.</li>
+<li>§6: the “reverse” walk <span class="math inline">R(n,b)=(n,b,n-b,\dots)</span> for computing <span class="math inline">s(n)</span>. §7: two magic tricks, one of them Stanley’s (generalised by van Leeuwen).</li>
+</ul>
+<p><strong>§8, open problems (pp.169–170).</strong> With <span class="math inline">D_\ell=\{d_{k+\ell}-d_k\}</span> and <span class="math inline">D_\ell(m)=\{d_k:d_{k+\ell}-d_k=m\}</span>:</p>
+<ul>
+<li>“computations suggest <span class="math inline">D_3=U_3=\{3,4,5,6,7,8,10,11,13\}</span>”;</li>
+<li>Problem 8.1: determine <span class="math inline">D_\ell,U_\ell</span>;</li>
+<li><strong>Conjecture 8.2:</strong> <span class="math inline">D_\ell=U_\ell</span> for all <span class="math inline">\ell</span>;</li>
+<li>Problem 8.3: densities of <span class="math inline">D_\ell(m)</span>, <span class="math inline">U_\ell(m)</span>; “the smallest element of <span class="math inline">U_2(10)</span> is 1917”;</li>
+<li><strong>Conjecture 8.4:</strong> <span class="math inline">|D_\ell(m)|=\infty</span> for all <span class="math inline">m\in D_\ell</span>;</li>
+<li>Question 8.5: tribonacci walks;</li>
+<li>Problem 8.6: more magic tricks.</li>
+</ul>
+<h3 id="contributes">Contributes</h3>
+<ul>
+<li><a class="wl wl-R" href="../zk/R-slow-fibonacci-walks-characterisation-and-gap-sets.html" title="Slow fibonacci walks characterisation and gap sets">R-slow-fibonacci-walks-characterisation-and-gap-sets</a></li>
+<li><a class="wl wl-Q" href="../zk/Q-gap-sets-of-down-and-up-integers-for-slow-fibonacci-walks.html" title="Gap sets of down and up integers for slow fibonacci walks">Q-gap-sets-of-down-and-up-integers-for-slow-fibonacci-walks</a></li>
+</ul>
+<h3 id="uses">Uses</h3>
+<ul>
+<li>Englund–Bicknell-Johnson, Jones–Kiss (maximal subscripts); Concrete Mathematics; Stanley; van Leeuwen.</li>
+</ul>
+<h3 id="cites-own-earlier-work">Cites own earlier work</h3>
+<ul>
+<li>[2] <em>Concrete Mathematics</em> only.</li>
+</ul>
+<h3 id="links-typed-with-why">Links (typed, with why)</h3>
+<ul>
+<li><code>answers</code> (negative) → <strong>Stanley’s 1981 conjecture</strong>, stated inside the paper: true for a positive but not full-density set of <span class="math inline">n</span> (Corollary 1.5).</li>
+<li><code>refutes</code> (computational) → <strong>Conjecture 8.2 and Conjecture 8.4</strong>, as literally stated with <span class="math inline">k\ge1</span> [reader-computation <code>check_20_01</code>, all <span class="math inline">n\le2\cdot10^7</span>].
+<ul>
+<li><strong>8.2:</strong> <span class="math inline">D_4\ne U_4</span>. The gap 9 occurs in <span class="math inline">U_4</span> (from <span class="math inline">u=8</span>: <span class="math inline">8,11,14,16,17</span>) and never in <span class="math inline">D_4</span>. Also <span class="math inline">D_7\ne U_7</span> (17 only in <span class="math inline">D_7</span>, at <span class="math inline">d=9</span>) and <span class="math inline">D_8\ne U_8</span> (17 only in <span class="math inline">U_8</span>, at <span class="math inline">u=25</span>; 27 only in <span class="math inline">D_8</span>, at <span class="math inline">d=96</span>).</li>
+<li><span class="math inline">D_3=U_3</span>, <span class="math inline">D_5=U_5</span> and <span class="math inline">D_6=U_6</span> hold in this range.</li>
+<li><strong>8.4:</strong> <span class="math inline">D_7(17)=\{9\}</span> and <span class="math inline">D_8(27)=\{96\}</span> are finite (single elements) up to <span class="math inline">2\cdot10^7</span>.</li>
+<li>All the exceptions sit at the very start of the sequences, where the walk lengths are short. The conjectures may still hold for “<span class="math inline">k</span> large” or “all but finitely many <span class="math inline">k</span>”. That restriction must be added.</li>
+</ul></li>
+<li><code>confirms</code> → the paper’s computational claims: the lists (1), (2), Theorems 1.6–1.7, the suggested <span class="math inline">D_3=U_3</span>, and <span class="math inline">\min U_2(10)=1917</span> are all reproduced. Theorem 1.1 is reproduced by brute force for <span class="math inline">n\le3000</span>, and at most two good pairs ever occur. [reader-computation]</li>
+<li><code>analogous-to</code> → <a class="wl wl-P" href="../papers/P-1964_06_fibonacci.html" title="A Fibonacci-like Sequence of Composite Numbers">P-1964_06_fibonacci</a>: Graham’s 1964 problem also turns on choosing the starting pair of a Fibonacci-like recurrence (there, to avoid primes). Here the pair is chosen to make <span class="math inline">n</span> appear as late as possible.</li>
+<li><code>analogous-to</code> → Zeckendorf/Fibonacci-representation threads in <a class="wl wl-H" href="../zk/H-fibonacci-and-linear-recurrences.html" title="Fibonacci numbers and linear recurrences">H-fibonacci-and-linear-recurrences</a>: <span class="math inline">n=af_t+bf_{t-1}</span> with <span class="math inline">a\le b\le f_t</span> is a two-term Fibonacci representation.</li>
+</ul>
+<h3 id="fingerprints">Fingerprints</h3>
+<ul>
+<li>“<span class="math inline">n</span>-slow”, “<span class="math inline">n</span>-good”, down-/up-integers, <span class="math inline">d</span>-paradoxical; <span class="math inline">D=\{2,5,7,9,10,12,\dots\}</span>; 1917; “(We told you it was wimpy!)”; tribonacci walks.</li>
+</ul>
+<h3 id="readers-notes">Reader’s notes</h3>
+<p>[reader-computation <code>check_20_01</code>] <span class="math inline">s(n)</span> is computed by brute force for <span class="math inline">n\le3000</span>. For <span class="math inline">n\le2\cdot10^6</span> the classification is computed from Theorem 1.1 after cross-checking it against the brute force. A separate run to <span class="math inline">2\cdot10^7</span> was used for the exceptional gaps.</p>
+<ul>
+<li><span class="math inline">D_\ell</span> for <span class="math inline">\ell=3..8</span>:
+<ul>
+<li><span class="math inline">D_3=U_3=\{3,4,5,6,7,8,10,11,13\}</span></li>
+<li><span class="math inline">D_4=\{5,6,7,8,10,11,13,16,18\}</span>, and <span class="math inline">U_4=D_4\cup\{9\}</span></li>
+<li><span class="math inline">D_5=U_5=\{6,\dots,16,18,19,21\}</span></li>
+<li><span class="math inline">D_6=U_6=\{7,\dots,16,18,19,21,23,24,26\}</span></li>
+<li><span class="math inline">D_7=U_7\cup\{17\}</span></li>
+<li><span class="math inline">D_8\cup\{17\}=U_8\cup\{27\}</span></li>
+</ul></li>
+<li><span class="math inline">\min D_2(10)=746</span>; <span class="math inline">\min U_2(10)=1917</span> is confirmed.</li>
+</ul>
+<h3 id="errata-found-by-reading">Errata found by reading</h3>
+<ul>
+<li>p.169 [pdf 28], wimpy trick: “<span class="math inline">N=5a-8b</span>”, “<span class="math inline">b=\frac{5a-N}8</span>” and “sixth number <span class="math inline">13b-8a=5b-3a-N</span>” describe the walk <span class="math inline">w_{k+2}=w_k-w_{k+1}</span>. For the Fibonacci walk <span class="math inline">a,b,\dots</span>, five additions give <span class="math inline">N=5a+8b</span>, then <span class="math inline">b=\frac{N-5a}8</span>, and the next term is <span class="math inline">8a+13b=N+3a+5b</span>. The congruence <span class="math inline">a\equiv5N\pmod8</span> is unaffected [reader-computation].</li>
+<li>§8 Conjectures 8.2 and 8.4 fail as stated (see Links).</li>
+</ul>
+<p>No published erratum is filed.</p></section><section class="findings" aria-labelledby="findings"><h2 id="findings">Findings <span class="muted">1</span></h2><p class="small muted">Rows of the <a href="../method/findings.html">findings ledger</a> that concern this paper, with their verification (V-NN) and literature (L-NN) verdicts.</p><ol class="findings-list"><li><a class="fnum" href="../method/findings.html#f-212">#212</a><div class="fbody"><p class="claim">2020_01 Conjectures 8.2 (D_ℓ=U_ℓ) and 8.4 fail as stated at ℓ=4 (computation to 2·10^7, start effects); wimpy-trick formulas should be 5a+8b, 8a+13b <span class="fkind">counterexample/errata</span></p><p class="fstatus"><span class="sl">reported</span></p></div></li></ol></section><section class="connections" aria-labelledby="connections"><h2 id="connections">Connections</h2><figure class="minitl"><svg viewBox="0 0 640 90" role="img" aria-label="Connected papers by year"><line class="axis" x1="20" x2="620" y1="44" y2="44"/><line class="tick" x1="96.7" x2="96.7" y1="40" y2="48"/><text x="96.7" y="62">1970</text><line class="tick" x1="200.6" x2="200.6" y1="40" y2="48"/><text x="200.6" y="62">1980</text><line class="tick" x1="304.4" x2="304.4" y1="40" y2="48"/><text x="304.4" y="62">1990</text><line class="tick" x1="408.3" x2="408.3" y1="40" y2="48"/><text x="408.3" y="62">2000</text><line class="tick" x1="512.1" x2="512.1" y1="40" y2="48"/><text x="512.1" y="62">2010</text><line class="tick" x1="616.0" x2="616.0" y1="40" y2="48"/><text x="616.0" y="62">2020</text><a href="P-1964_06_fibonacci.html"><circle class="dot-f" cx="34.4" cy="54" r="3.2"><title>1964 · A Fibonacci-like Sequence of Composite Numbers</title></circle></a><line class="self" x1="616.0" x2="616.0" y1="26" y2="62"/></svg><figcaption><span class="k k-m"></span>cited (Graham’s own references) <span class="k k-f"></span>found by the readers <span class="k k-ab"></span>strict uncited precedent (A/B)</figcaption></figure><div class="conn-group conn-fout"><h3>Found links to earlier papers <span class="muted">1</span></h3><ul><li><span class="lt lt-analogy">analogous-to</span> <a class="plink" href="P-1964_06_fibonacci.html"><span class="py">1964</span> <span class="tex-auto">A Fibonacci-like Sequence of Composite Numbers</span></a> — <span class="why tex-auto">again the starting pair of a Fibonacci-type walk is the object of study. (batch 40)</span></li></ul></div></section><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1964_06_fibonacci.html">A Fibonacci-like Sequence of Composite Numbers</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-fibonacci-and-linear-recurrences.html">Fibonacci numbers and linear recurrences</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-slow-fibonacci-walks-characterisation-and-gap-sets.html">R-slow-fibonacci-walks-characterisation-and-gap-sets</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-gap-sets-of-down-and-up-integers-for-slow-fibonacci-walks.html">Q-gap-sets-of-down-and-up-integers-for-slow-fibonacci-walks</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">3</span></h3><ul><li><a class="wl wl-A" href="../zk/A-chung.html">Fan R. K. Chung</a></li><li><a class="wl wl-A" href="../zk/A-spiro-s.html">Sam Spiro</a></li><li><a class="wl wl-A" href="../zk/A-stanley.html">Richard P. Stanley</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-40.html">Batch 40</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

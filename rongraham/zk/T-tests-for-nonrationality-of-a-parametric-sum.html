@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tests for nonrationality of a parametric sum · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-T">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="techniques.html">Techniques</a> · <span class="mono">T-tests-for-nonrationality-of-a-parametric-sum</span></p><h1>Tests for nonrationality of a parametric sum</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1970-TM_certain_sums.html">P-1970-TM_certain_sums</a></dd></dl><p><strong>Statement.</strong> Three ways to show that <span class="math inline">R(n)=\sum_{k=1}^nr(n,k)</span> is not a rational function of <span class="math inline">n</span> (Graham–Pollak memo, 1970), after a normalisation (Proposition 1: if <span class="math inline">r</span> has rational coefficients, so may <span class="math inline">P,Q</span> in <span class="math inline">R=P/Q</span>):</p>
+<ol type="1">
+<li><strong>Denominators.</strong> A rational function with integer coefficients has values whose denominators grow polynomially. If each <span class="math inline">R(n)</span>, in lowest terms, has a denominator divisible by many primes (a prime dividing exactly one of the denominators <span class="math inline">n+k</span>; in general the <em>isolated prime power</em> principle for sums of unit fractions), then <span class="math inline">R</span> is not rational. Needs prime number theory of the strength of Bertrand/Chebyshev.</li>
+<li><strong>Limits.</strong> <span class="math inline">R(n)</span> or <span class="math inline">n^cR(n)</span> tends to a Riemann integral; if the limit is irrational (or transcendental, when the coefficients are algebraic) <span class="math inline">R</span> is not rational: <span class="math inline">\log2</span>, <span class="math inline">\pi/4</span>.</li>
+<li><strong>Growth.</strong> If <span class="math inline">R(n)\asymp n^\theta</span> with <span class="math inline">\theta</span> not an integer — which happens when “<span class="math inline">r(n,1)</span> and <span class="math inline">r(n,n)</span> have different orders of growth” — <span class="math inline">R</span> is not rational. Plus a specialisation trick (Proposition 7): replace a transcendental parameter by an indeterminate and argue by divisibility and degree.</li>
+</ol>
+<p><strong>Context.</strong> Arithmetic, analytic and asymptotic obstructions to a closed form, deliberately shown on small examples. [reader’s inference] A fourth, algebraic test — the pole-coset criterion for <span class="math inline">s(y+1)-s(y)</span> — is what decides Johnson’s conjecture itself; it is not in the memo.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1970-TM_certain_sums.html" title="Some Remarks on Certain Sums of Rational Functions">P-1970-TM_certain_sums</a> pp.2–10 [pdf 3–11] — introduced</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-prescribing-local-conditions-at-finitely-many-primes.html" title="Prescribing local conditions at finitely many primes">T-prescribing-local-conditions-at-finitely-many-primes</a> — method 1 is a local obstruction at one well-chosen prime; in <a class="ref wl-P" href="../papers/P-1964_03_quadruples.html" title="On Quadruples of Consecutive kth Power Residues">1964_03</a> local conditions at several primes are imposed to construct, here one prime is found to obstruct.</li>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-clearing-denominators-reduces-unit-fractions-to-completeness.html" title="Clearing denominators reduces unit fractions to completeness">T-clearing-denominators-reduces-unit-fractions-to-completeness</a> — the same attention to which prime powers survive in the denominator of a sum of unit fractions.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1970-TM_certain_sums.html">Some Remarks on Certain Sums of Rational Functions</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">2</span></h3><ul><li><a class="wl wl-H" href="../zk/H-egyptian-fractions.html">Egyptian fractions (finite sums of distinct unit fractions)</a></li><li><a class="wl wl-H" href="../zk/H-enumeration-and-binomial-identities.html">Enumeration and binomial identities</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-graham-pollak-sums-that-are-not-rational-functions.html">R-graham-pollak-sums-that-are-not-rational-functions</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">2</span></h3><ul><li><a class="wl wl-T" href="../zk/T-clearing-denominators-reduces-unit-fractions-to-completeness.html">T-clearing-denominators-reduces-unit-fractions-to-completeness</a></li><li><a class="wl wl-T" href="../zk/T-prescribing-local-conditions-at-finitely-many-primes.html">T-prescribing-local-conditions-at-finitely-many-primes</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">5</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-are-euclidean-steiner-tree-and-travelling-salesman-in-np.html">Q-are-euclidean-steiner-tree-and-travelling-salesman-in-np</a></li><li><a class="wl wl-Q" href="../zk/Q-can-sum-1-over-a-n-and-sum-1-over-a-n-plus-one-both-be-rational-and-stolarsky-conjecture.html">Q-can-sum-1-over-a-n-and-sum-1-over-a-n-plus-one-both-be-rational-and-stolarsky-conjecture</a></li><li><a class="wl wl-Q" href="../zk/Q-how-close-to-one-can-sums-of-distinct-unit-fractions-come.html">Q-how-close-to-one-can-sums-of-distinct-unit-fractions-come</a></li><li><a class="wl wl-Q" href="../zk/Q-irrationality-of-sums-of-reciprocals-of-products-of-f-n-consecutive-integers.html">Q-irrationality-of-sums-of-reciprocals-of-products-of-f-n-consecutive-integers</a></li><li><a class="wl wl-Q" href="../zk/Q-sums-of-reciprocals-of-blocks-of-consecutive-integers.html">Q-sums-of-reciprocals-of-blocks-of-consecutive-integers</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-04.html">Batch 04</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Even fibonacci numeration with digits 0 1 2 · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-even-fibonacci-numeration-with-digits-0-1-2</span></p><h1>Even fibonacci numeration with digits 0 1 2</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1981_12_irregularities.html">P-1981_12_irregularities</a></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1981_12_irregularities.html" title="On Irregularities of Distribution">1981_12</a> Lemma 1, p.183 [pdf 3].) Every integer <span class="math inline">n\ge0</span> has a unique representation <span class="math display">n=\sum_{i\ge1}\epsilon_iF_{2i},\qquad\epsilon_i\in\{0,1,2\},</span> such that between any two digits equal to 2 there is a digit 0 (i.e. no factor <span class="math inline">2\,1\,1\cdots1\,2</span>). Here <span class="math inline">F_2=1,F_4=3,F_6=8,F_8=21,\dots</span></p>
+<p><strong>Remarks.</strong> [reader’s inference; reader-computation <code>check_81_12</code>] This is the greedy expansion in the linear numeration system of the recurrence <span class="math inline">F_{2i+2}=3F_{2i}-F_{2i-2}</span>, i.e. base <span class="math inline">\tau^2=\frac{3+\sqrt5}2</span>, whose expansion of 1 is <span class="math inline">2\,1\,1\,1\ldots</span>; the forbidden factors are exactly the words <span class="math inline">\ge2\,1^k\,2</span> in the lexicographic (Parry) condition. Uniqueness and “= greedy” verified for all <span class="math inline">n&lt;F_{18}=2584</span>. It is the even-index analogue of Zeckendorf’s theorem (digits <span class="math inline">0,1</span>, no two adjacent 1’s, all Fibonacci numbers).</p>
+<p><strong>Use.</strong> Defines <span class="math inline">x^*_n=\alpha\sum\epsilon_i(n)/F_{2i}</span>: the digits of <span class="math inline">n</span> are re-read with reciprocal weights (a radical-inverse construction).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1981_12_irregularities.html" title="On Irregularities of Distribution">P-1981_12_irregularities</a> p.183 [pdf 3]</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-fibonacci-numbers.html" title="Fibonacci numbers">O-fibonacci-numbers</a></li>
+<li><code>uses</code> ← <a class="wl wl-R" href="../zk/R-every-sequence-has-c-of-x-at-most-0-3944-with-equality-for-an-even-fibonacci-sequence.html" title="Every sequence has c of x at most 0 3944 with equality for an even fibonacci sequence">R-every-sequence-has-c-of-x-at-most-0-3944-with-equality-for-an-even-fibonacci-sequence</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-O" href="../zk/O-beatty-sequence.html" title="Beatty sequence">O-beatty-sequence</a> — both encode the golden ratio’s continued fraction combinatorially; the order type of <span class="math inline">x^*</span> is that of the multiples of <span class="math inline">\tau^{-2}</span>.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1981_12_irregularities.html">On Irregularities of Distribution</a></li><li><a class="wl wl-P" href="../papers/P-2018_02_2D.html">Well dispersed sequences in [0,1]^d</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-fibonacci-and-linear-recurrences.html">Fibonacci numbers and linear recurrences</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-every-sequence-has-c-of-x-at-most-0-3944-with-equality-for-an-even-fibonacci-sequence.html">R-every-sequence-has-c-of-x-at-most-0-3944-with-equality-for-an-even-fibonacci-sequence</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-interleaving-binary-digits-to-lift-a-one-dimensional-sequence.html">T-interleaving-binary-digits-to-lift-a-one-dimensional-sequence</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-irrationality-of-sum-a-n-over-two-to-the-a-n-and-representations-of-n-over-two-to-the-n.html">Q-irrationality-of-sum-a-n-over-two-to-the-a-n-and-representations-of-n-over-two-to-the-n</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-fibonacci-numbers.html">O-fibonacci-numbers</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-15.html">Batch 15</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

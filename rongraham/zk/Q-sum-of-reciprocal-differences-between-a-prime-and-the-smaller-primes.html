@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sum of reciprocal differences between a prime and the smaller primes · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-sum-of-reciprocal-differences-between-a-prime-and-the-smaller-primes</span></p><h1>Sum of reciprocal differences between a prime and the smaller primes</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">P-1980_11_number_theory</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus (as of 1980_11)</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> p.105 [pdf 101], §10.) “The following question is related to Problem 56. Denote by <span class="math inline">f(p_j)</span> the sum <span class="math inline">\sum_{p_i&lt;p_j}\frac1{p_j-p_i}</span> where <span class="math inline">p_k</span> denotes the <span class="math inline">k</span>th prime. Probably <span class="math display">\liminf_{j\to\infty}f(p_j)=1</span> but we cannot even prove <span class="math display">\frac1n\sum_{j=1}^nf(p_j)\to1.&quot;</span></p>
+<p><strong>Context.</strong> Two statements: (a) <span class="math inline">\liminf f(p_j)=1</span>; (b) the mean of <span class="math inline">f(p_j)</span> tends to 1.</p>
+<p>[reader-computation <code>check_80_11_p56_prime_differences</code>] The mean of <span class="math inline">f(p_j)</span> over <span class="math inline">j\le100,\ 1000,\ 3000</span> is <span class="math inline">0.887,\ 0.937,\ 0.943</span>. The minimum over <span class="math inline">1500&lt;j\le3000</span> is <span class="math inline">0.63</span>, at <span class="math inline">p=19373</span>, which follows a gap of 40; the maximum over <span class="math inline">j\le3000</span> is <span class="math inline">1.59</span>, at <span class="math inline">p=9439</span>.</p>
+<p>[reader’s inference] Why the numbers do not contradict the conjecture. Heuristically the term <span class="math inline">d=p_j-p_i</span> is present with probability about <span class="math inline">1/\log p_j</span>, so <span class="math inline">f(p_j)\approx\frac1{\log p_j}\sum_{d&lt;p_j}\frac1d\approx1</span>; a prime that follows a gap of length <span class="math inline">g</span> loses the terms with <span class="math inline">d&lt;g</span>, about <span class="math inline">\log g/\log p_j</span> (for <span class="math inline">p=19373</span>, <span class="math inline">g=40</span>: <span class="math inline">0.37</span>, as observed). Since the largest gaps are expected to be of order <span class="math inline">\log^2p</span>, the loss tends to 0, but only like <span class="math inline">\log\log p/\log p</span>; so both the mean and the lower limit approach 1 extremely slowly. In the other direction a cluster of primes just below <span class="math inline">p_j</span> makes <span class="math inline">f(p_j)</span> exceed 1 (a twin prime alone contributes <span class="math inline">\frac12</span>), which is presumably why the conjecture is about the lower limit.</p>
+<p><strong>Origin in the corpus.</strong> Stated by the authors as “related to Problem 56” of [Er (63)*]; no earlier corpus paper states it.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> p.105 [pdf 101] — stated (§10)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-order-patterns-of-consecutive-prime-gaps.html" title="Order patterns of consecutive prime gaps">Q-order-patterns-of-consecutive-prime-gaps</a> — §9 (p.92): another statistic of the gaps just below a prime for which the expected behaviour cannot be proved.</li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-largest-sets-missing-a-residue-class-modulo-every-prime.html" title="Largest sets missing a residue class modulo every prime">Q-largest-sets-missing-a-residue-class-modulo-every-prime</a> — how large <span class="math inline">f(p_j)</span> can be depends on how many primes can crowd just below a prime, i.e. on sets of differences that miss a residue class modulo every prime — the objects of the question related to Problem 54.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

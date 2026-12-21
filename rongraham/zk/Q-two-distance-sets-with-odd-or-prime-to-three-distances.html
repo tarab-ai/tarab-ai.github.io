@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two distance sets with odd or prime to three distances · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-two-distance-sets-with-odd-or-prime-to-three-distances</span></p><h1>Two distance sets with odd or prime to three distances</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1974_02_odd_distance.html">P-1974_02_odd_distance</a></dd><dt>status</dt><dd>open</dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1974_02_odd_distance.html" title="Are there n+2 points in E^n with odd integral distances?">1974_02</a> p.25 [pdf 5].) “Our examples involve sets of points determining three distinct distances. One might ask whether there are examples involving <span class="math inline">(n+2)</span>-tuples of points with only two distinct distances. The answer appears to be in the negative for odd distances, while there are certain dimensions in which there are examples of <span class="math inline">(n+2)</span>-tuples with only two distinct distances both prime to 3.” — Prove that no <span class="math inline">n+2</span> points of <span class="math inline">E^n</span> have exactly two distinct distances, both odd integers; determine the dimensions for which two distances prime to 3 suffice. Also: “One could generalize the above results to conditions on integral distances of the form <span class="math inline">d_{ij}^2\equiv1\pmod m</span> for general moduli <span class="math inline">m</span>. However this does not appear as attractive as the above treated problems.”</p>
+<p><strong>Reader’s data</strong> [reader-computation; reader’s construction].</p>
+<ul>
+<li>Prime to 3: <span class="math inline">k</span> points at mutual distance <span class="math inline">k</span> and <span class="math inline">k+1</span> points at mutual distance <span class="math inline">k+1</span> in orthogonal subspaces with a common centroid have cross distance <span class="math inline">k</span>; this is a two-distance set of <span class="math inline">n+2=2k+1</span> points in <span class="math inline">E^{2k-1}</span>, with both distances prime to 3 iff <span class="math inline">k\equiv1\pmod3</span>, i.e. <span class="math inline">n\equiv1\pmod6</span> (first case <span class="math inline">n=7</span>, distances 4 and 5). Searching all sets made of two regular simplices in orthogonal subspaces with <span class="math inline">n+2&lt;2000</span> gives 366 examples prime to 3.</li>
+<li>Odd: the same search (two simplices of equal edge with a second cross distance; or of edges <span class="math inline">a,b</span> with cross distance <span class="math inline">a</span>), <span class="math inline">n+2&lt;2000</span>, <span class="math inline">16\mid n+2</span>: no example.</li>
+<li>[reader’s inference] A two-distance set of <span class="math inline">n+2</span> points corresponds to a graph on <span class="math inline">n+2</span> vertices, and the vanishing of <span class="math inline">\Delta</span> is one polynomial equation for the ratio of the two squared distances; the refined congruence <span class="math inline">n+2+2(e_x(x^2-1)+e_y(y^2-1))\equiv0\pmod{64}</span> from Lemma 1 is a necessary condition not exploited in the paper.</li>
+</ul>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1974_02_odd_distance.html" title="Are there n+2 points in E^n with odd integral distances?">P-1974_02_odd_distance</a> p.25 [pdf 5] — raised; “appears to be in the negative”</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-n-plus-two-points-with-odd-distances-iff-sixteen-divides-n-plus-two.html" title="N plus two points with odd distances iff sixteen divides n plus two">R-n-plus-two-points-with-odd-distances-iff-sixteen-divides-n-plus-two</a></li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1974_02_odd_distance.html" title="Are there n+2 points in E^n with odd integral distances?">P-1974_02_odd_distance</a>, <a class="wl wl-R" href="../zk/R-n-plus-two-points-with-integral-distances-prime-to-three-or-six.html" title="N plus two points with integral distances prime to three or six">R-n-plus-two-points-with-integral-distances-prime-to-three-or-six</a></li>
+<li><code>could-apply-to</code> ← <a class="wl wl-R" href="../zk/R-no-odd-equilateral-polygon-in-the-integer-lattice.html" title="No odd equilateral polygon in the integer lattice">R-no-odd-equilateral-polygon-in-the-integer-lattice</a> — the 2-adic descent of <a class="ref wl-P" href="../papers/P-1973_04_euclidean_ramsey_ii.html" title="Euclidean Ramsey theorems II">1973_04</a> Theorem 10.</li>
+<li><code>could-apply-to</code> ← <a class="wl wl-T" href="../zk/T-cayley-menger-determinant-modulo-m.html" title="Cayley menger determinant modulo m">T-cayley-menger-determinant-modulo-m</a> — the modulus 64.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1974_02_odd_distance.html">Are there n+2 points in E^n with odd integral distances?</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-discrete-geometry.html">Discrete and extremal geometry</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-n-plus-two-points-with-integral-distances-prime-to-three-or-six.html">R-n-plus-two-points-with-integral-distances-prime-to-three-or-six</a></li><li><a class="wl wl-R" href="../zk/R-no-odd-equilateral-polygon-in-the-integer-lattice.html">R-no-odd-equilateral-polygon-in-the-integer-lattice</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-cayley-menger-determinant-modulo-m.html">T-cayley-menger-determinant-modulo-m</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

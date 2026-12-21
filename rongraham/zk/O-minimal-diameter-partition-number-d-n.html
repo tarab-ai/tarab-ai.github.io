@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimal diameter partition number d n · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-O">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="objects.html">Objects</a> · <span class="mono">O-minimal-diameter-partition-number-d-n</span></p><h1>Minimal diameter partition number d n</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1967_01_triangle.html">P-1967_01_triangle</a></dd></dl><p><strong>Statement.</strong> For a closed equilateral triangle <span class="math inline">T</span> of side 1 and an integer <span class="math inline">n\ge1</span>, <span class="math inline">d_n=d_n(T)</span> is “the infimum of all those <span class="math inline">x</span> for which it is possible to partition <span class="math inline">T</span> into <span class="math inline">n</span> subsets, each subset having a diameter not exceeding <span class="math inline">x</span>”, where <span class="math inline">d(A)=\sup_{a,b\in A}\rho(a,b)</span> (p.394 [pdf 1]). By a theorem of Blaschke the infimum is attained (p.407).</p>
+<p>General facts used or implied:</p>
+<ul>
+<li><span class="math inline">d_n</span> is non-increasing in <span class="math inline">n</span>;</li>
+<li>(box principle) if <span class="math inline">T</span> contains <span class="math inline">n+1</span> points with all mutual distances <span class="math inline">\ge x</span> then <span class="math inline">d_n\ge x</span>;</li>
+<li>(hexagon covering) <span class="math inline">d_n\le4/\{\sqrt{24n+3}-3\sqrt3\}</span> (p.407);</li>
+<li>(Lenz) <span class="math inline">\sqrt{\sqrt3/(n\pi)}&lt;d_n&lt;\sqrt2/[\sqrt n]</span> for <span class="math inline">n\ge2</span> (footnote p.407);</li>
+<li>[reader’s remark] (self-similarity) <span class="math inline">d_{nk^2}\le d_n/k</span>, since <span class="math inline">T</span> is a union of <span class="math inline">k^2</span> triangles of side <span class="math inline">1/k</span>.</li>
+</ul>
+<p>Known values: see <a class="wl wl-R" href="../zk/R-values-of-d-n-for-the-equilateral-triangle.html" title="Values of d n for the equilateral triangle">R-values-of-d-n-for-the-equilateral-triangle</a>.</p>
+<p><strong>Context.</strong> A Borsuk-type quantity for one fixed shape: Borsuk asks for the least number of pieces of smaller diameter, here the number of pieces is fixed and the diameter minimised.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1967_01_triangle.html" title="On Partitions of an Equilateral Triangle">P-1967_01_triangle</a> p.394 [pdf 1] — introduced</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li>(incoming) questions: <a class="wl wl-Q" href="../zk/Q-is-d-n-asymptotic-to-two-over-root-six-n.html" title="Is d n asymptotic to two over root six n">Q-is-d-n-asymptotic-to-two-over-root-six-n</a>, <a class="wl wl-Q" href="../zk/Q-is-d-n-eventually-strictly-decreasing.html" title="Is d n eventually strictly decreasing">Q-is-d-n-eventually-strictly-decreasing</a>, <a class="wl wl-Q" href="../zk/Q-value-of-d-14.html" title="Value of d 14">Q-value-of-d-14</a>.</li>
+<li><code>analogous-to</code> → <a class="wl wl-O" href="../zk/O-packing-number.html" title="Packing number">O-packing-number</a> — (batch 03) the dual extremal quantity; a packing of <span class="math inline">k+1</span> points at distance <span class="math inline">\ge x</span> forces <span class="math inline">d_k\ge x</span>.</li>
+<li><code>uncited-precedent</code> ← <a class="wl wl-P" href="../papers/P-1975_02_hexagon.html" title="The largest small hexagon">P-1975_02_hexagon</a> (batch 08) — both are Lenz diameter problems solved by recording which pairs realise the extreme distance; <a class="ref wl-P" href="../papers/P-1975_02_hexagon.html" title="The largest small hexagon">1975_02</a> does not cite <a class="ref wl-P" href="../papers/P-1967_01_triangle.html" title="On Partitions of an Equilateral Triangle">1967_01</a>. See <a class="wl wl-O" href="../zk/O-diameter-graph-of-a-point-set.html" title="Diameter graph of a point set">O-diameter-graph-of-a-point-set</a>.</li>
+<li><code>analogous-to</code> ← <a class="wl wl-R" href="../zk/R-eight-partitions-of-masses-in-three-space-and-their-impossibility-in-dimension-five.html" title="Eight partitions of masses in three space and their impossibility in dimension five">R-eight-partitions-of-masses-in-three-space-and-their-impossibility-in-dimension-five</a> (batch 22) — Borsuk–Ulam used for an equipartition (three planes, eight octants); the only other Borsuk-type argument in the corpus.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">3</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1967_01_triangle.html">On Partitions of an Equilateral Triangle</a></li><li><a class="wl wl-P" href="../papers/P-1975_02_hexagon.html">The largest small hexagon</a></li><li><a class="wl wl-P" href="../papers/P-1990_08_whirlwind.html">A Whirlwind Tour of Computational Geometry</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-discrete-geometry.html">Discrete and extremal geometry</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-eight-partitions-of-masses-in-three-space-and-their-impossibility-in-dimension-five.html">R-eight-partitions-of-masses-in-three-space-and-their-impossibility-in-dimension-five</a></li><li><a class="wl wl-R" href="../zk/R-values-of-d-n-for-the-equilateral-triangle.html">R-values-of-d-n-for-the-equilateral-triangle</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">3</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-is-d-n-asymptotic-to-two-over-root-six-n.html">Q-is-d-n-asymptotic-to-two-over-root-six-n</a></li><li><a class="wl wl-Q" href="../zk/Q-is-d-n-eventually-strictly-decreasing.html">Q-is-d-n-eventually-strictly-decreasing</a></li><li><a class="wl wl-Q" href="../zk/Q-least-dimension-forcing-a-monochromatic-regular-simplex.html">Q-least-dimension-forcing-a-monochromatic-regular-simplex</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">2</span></h3><ul><li><a class="wl wl-O" href="../zk/O-diameter-graph-of-a-point-set.html">O-diameter-graph-of-a-point-set</a></li><li><a class="wl wl-O" href="../zk/O-packing-number.html">O-packing-number</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-02.html">Batch 02</a> · <a href="../method/batch-03.html">Batch 03</a> · <a href="../method/batch-22.html">Batch 22</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

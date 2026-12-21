@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixed points of a random commutator are asymptotically poisson · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-fixed-points-of-a-random-commutator-are-asymptotically-poisson</span></p><h1>Fixed points of a random commutator are asymptotically poisson</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2014_05_pairs.html">P-2014_05_pairs</a></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-2014_05_pairs.html" title="Unseparated pairs and fixed points in random permutations">2014_05</a> §6, pp.117–123 [pdf 16–22].) Let <span class="math inline">\eta\in S_n</span> be fixed and <span class="math inline">\Pi</span> uniform, and let <span class="math inline">\chi</span> be the number of fixed points of the commutator <span class="math inline">[\eta,\Pi]=\eta^{-1}\Pi^{-1}\eta\Pi</span>.</p>
+<ul>
+<li>If <span class="math inline">\eta</span> has a bounded number of fixed points and 2-cycles, the law of <span class="math inline">\chi</span> is within total variation <span class="math inline">K/n</span> of Poisson(1). The proof uses Stein’s method with exchangeable pairs.</li>
+<li>If <span class="math inline">\eta</span> is a fixed-point-free involution, <span class="math inline">\chi</span> is even and <span class="math inline">\chi/2\Rightarrow</span> Poisson(1/2).</li>
+<li>Exactly, <span class="math inline">E\chi=n\big[\big(\frac{n-f}n\big)^2\frac1{n-1}+\big(\frac fn\big)^2\big]</span>, where <span class="math inline">f</span> is the number of fixed points of <span class="math inline">\eta</span>.</li>
+</ul>
+<p><strong>Context.</strong> §6 asks how far a commutator is from a uniform permutation. A commutator lies in <span class="math inline">A_n</span>, so it cannot be close in total variation, but its fixed-point count can be.</p>
+<p>[reader-computation <code>check_14_05</code>] <span class="math inline">E\chi</span> checked exhaustively for <span class="math inline">n\le6</span> (four choices of <span class="math inline">\eta</span>). The involution falling moments checked for <span class="math inline">m=3,4</span>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2014_05_pairs.html" title="Unseparated pairs and fixed points in random permutations">P-2014_05_pairs</a> §6 — proved</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-successions-of-a-random-permutation-are-distributed-as-its-fixed-points.html" title="Successions of a random permutation are distributed as its fixed points">R-successions-of-a-random-permutation-are-distributed-as-its-fixed-points</a> — another statistic with a Poisson(1) limit, by another method.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2014_05_pairs.html">Unseparated pairs and fixed points in random permutations</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-combinatorial-probability.html">Combinatorial identities behind probability theorems</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-37.html">Batch 37</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

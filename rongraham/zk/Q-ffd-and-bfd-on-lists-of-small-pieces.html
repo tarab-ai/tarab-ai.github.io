@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ffd and bfd on lists of small pieces · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-ffd-and-bfd-on-lists-of-small-pieces</span></p><h1>Ffd and bfd on lists of small pieces</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>status</dt><dd>partially:P-1974_04_one_dimensional_packing</dd><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1972_14_allocation.html">P-1972_14_allocation</a></dd></dl><p><strong>Question.</strong> (Garey–Graham–Ullman 1972, open problem (3), p.150 [pdf 8].) For first fit and best fit, lists with all pieces <span class="math inline">\le\alpha&lt;\frac12</span> satisfy <span class="math inline">A^{FF}/A^*\le1+\lfloor\alpha^{-1}\rfloor^{-1}+\epsilon</span> for large <span class="math inline">A^*</span>, best possible (Theorem 3, stated without proof). For the decreasing rules only <span class="math inline">A^{FFD}/A^*&lt;\frac1{1-\alpha}+\frac1{A^*}</span> is known. “What more can be said about FFD and BFD applied to such restricted lists?”</p>
+<p><strong>Reader’s note.</strong> [external — verify] Answered in D. S. Johnson’s thesis and in <code><a class="ref wl-P" href="../papers/P-1974_04_one_dimensional_packing.html" title="Worst-case performance bounds for simple one-dimensional packing algorithms">1974_04_one_dimensional_packing</a></code> (e.g. <span class="math inline">\frac{71}{60}</span> for pieces <span class="math inline">\le\frac12</span>).</p>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>motivates</code> ← <a class="wl wl-R" href="../zk/R-ffd-bins-bounded-through-the-last-bin-opening-piece.html" title="Ffd bins bounded through the last bin opening piece">R-ffd-bins-bounded-through-the-last-bin-opening-piece</a></li>
+</ul>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1972_14_allocation.html" title="Worst-Case Analysis of Memory Allocation Algorithms">P-1972_14_allocation</a> p.150 — posed</li>
+<li><a class="wl wl-P" href="../papers/P-1974_04_one_dimensional_packing.html" title="Worst-case performance bounds for simple one-dimensional packing algorithms">P-1974_04_one_dimensional_packing</a> pp.314–322 [pdf 16–24] — <strong>partly answered</strong>: <span class="math inline">\lim R^\alpha_{FFD}=\frac{71}{60}</span> for <span class="math inline">\alpha\in(\frac8{29},\frac12]</span>, <span class="math inline">\frac76</span> for <span class="math inline">\alpha\in(\frac14,\frac8{29}]</span>, <span class="math inline">\frac{23}{20}</span> for <span class="math inline">\alpha\in(\frac15,\frac14]</span> (<a class="wl wl-R" href="../zk/R-ffd-bounds-for-lists-of-small-pieces.html" title="Ffd bounds for lists of small pieces">R-ffd-bounds-for-lists-of-small-pieces</a>); and restated in two-sided form in §5 (i), p.324: the worst case of BFD and FFD for lists in <span class="math inline">(\alpha,\beta)</span>, where “the precise bounds … will probably be rather complicated functions of <span class="math inline">\alpha</span> and <span class="math inline">\beta</span>, depending on certain of their number-theoretic properties” (the FF and BF versions are in Johnson’s thesis). Watch <code><a class="ref wl-P" href="../papers/P-1976_11_bin_packing.html" title="On a number-theoretic bin packing conjecture">1976_11_bin_packing</a></code>. (batch 07)</li>
+<li><code>partially-answers</code> ← <a class="wl wl-R" href="../zk/R-ffd-bounds-for-lists-of-small-pieces.html" title="Ffd bounds for lists of small pieces">R-ffd-bounds-for-lists-of-small-pieces</a> (batch 07)</li>
+<li><a class="wl wl-P" href="../papers/P-1976_03_scheduling_bounds.html" title="Bounds on the performance of scheduling algorithms">P-1976_03_scheduling_bounds</a> p.221 [pdf 57] — Theorem 5.11 settles FFD for all <span class="math inline">\alpha&gt;\frac15</span>; <strong>Conjecture [J2]</strong> for <span class="math inline">\alpha\le\frac14</span>: <span class="math inline">R_{FFD}(\alpha)=1+\frac{k-2}{k(k-1)}</span> — printed with <span class="math inline">k=\lfloor\alpha^{-1}\rfloor</span>, which contradicts the theorem on <span class="math inline">(\frac15,\frac14]</span>; with <span class="math inline">k=\lfloor\alpha^{-1}\rfloor+1</span> it gives <span class="math inline">\frac{23}{20},\frac{17}{15},\dots</span> [reader-computation <code><a class="ref wl-P" href="../papers/P-1976_03_scheduling_bounds.html" title="Bounds on the performance of scheduling algorithms">1976_03</a></code>]</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">3</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1972_14_allocation.html">Worst-Case Analysis of Memory Allocation Algorithms</a></li><li><a class="wl wl-P" href="../papers/P-1974_04_one_dimensional_packing.html">Worst-case performance bounds for simple one-dimensional packing algorithms</a></li><li><a class="wl wl-P" href="../papers/P-1976_03_scheduling_bounds.html">Bounds on the performance of scheduling algorithms</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-scheduling-and-worst-case-analysis.html">Scheduling and worst-case analysis of heuristics</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-ffd-bins-bounded-through-the-last-bin-opening-piece.html">R-ffd-bins-bounded-through-the-last-bin-opening-piece</a></li><li><a class="wl wl-R" href="../zk/R-ffd-bounds-for-lists-of-small-pieces.html">R-ffd-bounds-for-lists-of-small-pieces</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

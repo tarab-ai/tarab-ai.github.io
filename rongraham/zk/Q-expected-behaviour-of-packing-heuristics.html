@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expected behaviour of packing heuristics · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-expected-behaviour-of-packing-heuristics</span></p><h1>Expected behaviour of packing heuristics</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1973_08_packing.html">P-1973_08_packing</a></dd><dt>status</dt><dd>open</dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1973_08_packing.html" title="An analysis of some packing algorithms">1973_08</a> p.46 [pdf 8].) “The determination of the worst-case behavior for these algorithms can also be considered as a first step in the analysis of their expected behavior. While generally being more useful in day-to-day applications, results of this type have typically been more difficult to obtain. A major problem in this regard is that accurate assumptions regarding the statistics of a ‘random’ problem may be impossible to obtain.” Explicitly in <a class="ref wl-P" href="../papers/P-1974_04_one_dimensional_packing.html" title="Worst-case performance bounds for simple one-dimensional packing algorithms">1974_04</a> §5 (vi), p.324 [pdf 26]: what is the <em>expected</em> number of bins used by FF, BF, FFD, BFD, e.g. for pieces uniform on <span class="math inline">[0,1]</span>?</p>
+<p><strong>Evidence quoted.</strong> Simulations (private communication of “J. Curry” in <a class="ref wl-P" href="../papers/P-1972_14_allocation.html" title="Worst-Case Analysis of Memory Allocation Algorithms">1972_14</a>, “J. Cuny” in <a class="ref wl-P" href="../papers/P-1974_04_one_dimensional_packing.html" title="Worst-case performance bounds for simple one-dimensional packing algorithms">1974_04</a> — presumably the same person; Johnson’s thesis): FFD and BFD almost always beat FF and BF, with BF occasionally slightly better than FF; “extensive experimentation with randomly generated lists … has failed to uncover a single instance in which <span class="math inline">A^{FFD}\ne A^{BFD}</span>” (<a class="ref wl-P" href="../papers/P-1972_14_allocation.html" title="Worst-Case Analysis of Memory Allocation Algorithms">1972_14</a>).</p>
+<p><strong>Context.</strong> The same tension as for the scheduling anomalies: the worst case is clean, the typical case is what users see. [external — verify] Later answered in good part: for uniform pieces the expected waste of FFD/BFD is <span class="math inline">\Theta(\sqrt n)</span>, of BF <span class="math inline">\Theta(\sqrt n\log^{3/4}n)</span>, of FF <span class="math inline">\Theta(n^{2/3})</span> (Frederickson; Shor; Coffman, Lueker and others) — so all four are asymptotically optimal on average for that distribution.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1973_08_packing.html" title="An analysis of some packing algorithms">P-1973_08_packing</a> p.46 [pdf 8] — raised as the next step</li>
+<li><a class="wl wl-P" href="../papers/P-1974_04_one_dimensional_packing.html" title="Worst-case performance bounds for simple one-dimensional packing algorithms">P-1974_04_one_dimensional_packing</a> p.324 [pdf 26] — concluding remark; simulations cited</li>
+<li><a class="wl wl-P" href="../papers/P-1978_03_scheduling.html" title="Performance Guarantees for Scheduling Algorithms">P-1978_03_scheduling</a> pp.4–5 [pdf 2–3] — the probabilistic alternative discussed and set aside: hard to choose a distribution, and “many additional, and unjustified, assumptions must usually be made to complete a probabilistic analysis of even the most simple-minded algorithms” (ref. Karp) (batch 11)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-how-typical-are-multiprocessing-anomalies.html" title="How typical are multiprocessing anomalies">Q-how-typical-are-multiprocessing-anomalies</a> — the same question for the scheduling model (1966): how often does the bad case occur?</li>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-bin-packing-first-fit-and-best-fit-rules.html" title="Bin packing first fit and best fit rules">O-bin-packing-first-fit-and-best-fit-rules</a></li>
+<li><code>analogous-to</code> ← <a class="wl wl-Q" href="../zk/Q-expected-bandwidth-of-random-graphs.html" title="Expected bandwidth of random graphs">Q-expected-bandwidth-of-random-graphs</a> (batch 11) — average-case question appended to a worst-case paper.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1973_08_packing.html" title="An analysis of some packing algorithms">P-1973_08_packing</a>, <a class="wl wl-P" href="../papers/P-1974_04_one_dimensional_packing.html" title="Worst-case performance bounds for simple one-dimensional packing algorithms">P-1974_04_one_dimensional_packing</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">3</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1973_08_packing.html">An analysis of some packing algorithms</a></li><li><a class="wl wl-P" href="../papers/P-1974_04_one_dimensional_packing.html">Worst-case performance bounds for simple one-dimensional packing algorithms</a></li><li><a class="wl wl-P" href="../papers/P-1978_03_scheduling.html">Performance Guarantees for Scheduling Algorithms</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-scheduling-and-worst-case-analysis.html">Scheduling and worst-case analysis of heuristics</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-expected-bandwidth-of-random-graphs.html">Q-expected-bandwidth-of-random-graphs</a></li><li><a class="wl wl-Q" href="../zk/Q-how-typical-are-multiprocessing-anomalies.html">Q-how-typical-are-multiprocessing-anomalies</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-11.html">Batch 11</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tverberg homogeneous system proof that complete graphs need n minus one bicliques · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-T">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="techniques.html">Techniques</a> · <span class="mono">T-tverberg-homogeneous-system-proof-that-complete-graphs-need-n-minus-one-bicliques</span></p><h1>Tverberg homogeneous system proof that complete graphs need n minus one bicliques</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1984_02_isometric_embedding.html">P-1984_02_isometric_embedding</a></dd></dl><p><strong>The move.</strong> (Tverberg 1982, as reproduced in <a class="ref wl-P" href="../papers/P-1984_02_isometric_embedding.html" title="On Isometric Embeddings of Graphs">1984_02</a> pp.310–311 [pdf 4–5].) Suppose the edges of <span class="math inline">K_n</span> are partitioned into <span class="math inline">t</span> complete bipartite graphs with sides <span class="math inline">A_k,B_k</span>. Then identically <span class="math display">\sum_{i&lt;j}x_ix_j=\sum_{k=1}^t\Big(\sum_{a\in A_k}x_a\Big)\Big(\sum_{b\in B_k}x_b\Big).</span> Consider the <span class="math inline">t+1</span> homogeneous linear equations <span class="math inline">\sum_{a\in A_k}x_a=0</span> (<span class="math inline">1\le k\le t</span>) and <span class="math inline">\sum_ix_i=0</span> in <span class="math inline">n</span> unknowns. A real solution <span class="math inline">y</span> satisfies <span class="math inline">0=(\sum y_i)^2=\sum y_i^2+2\sum_k(\sum_{A_k}y_a)(\sum_{B_k}y_b)=\sum y_i^2</span>, so <span class="math inline">y=0</span>. Hence <span class="math inline">t+1\ge n</span>.</p>
+<p><strong>Why it works.</strong> A quadratic form that is a sum of <span class="math inline">t</span> products of linear forms vanishes on a subspace of codimension <span class="math inline">t</span>; <span class="math inline">\sum_{i&lt;j}x_ix_j</span> is negative definite on <span class="math inline">\sum x_i=0</span>. This is the inertia argument (<a class="wl wl-R" href="../zk/R-witsenhausen-inertia-lower-bound-for-addressing.html" title="Witsenhausen inertia lower bound for addressing">R-witsenhausen-inertia-lower-bound-for-addressing</a>) with the eigenvalues replaced by one positive-definiteness statement.</p>
+<p><strong>When it applies.</strong> Any decomposition statement that can be written as “a definite form equals a sum of few products of linear forms”. Graham’s comment: “At present no purely combinatorial proof of this is known.”</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1984_02_isometric_embedding.html" title="On Isometric Embeddings of Graphs">P-1984_02_isometric_embedding</a> pp.310–311 [pdf 4–5] — given in full</li>
+<li><a class="wl wl-P" href="../papers/P-1988_03_isometric_embeddings.html" title="Isometric Embeddings of Graphs">P-1988_03_isometric_embeddings</a> pp.137–138 [pdf 5–6] — reproduced in full (cited as [32], should be [33]). (batch 20)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>proves</code> → <a class="wl wl-R" href="../zk/R-graham-pollak-complete-graph-needs-n-minus-one-bicliques.html" title="Graham pollak complete graph needs n minus one bicliques">R-graham-pollak-complete-graph-needs-n-minus-one-bicliques</a></li>
+<li><code>partially-answers</code> → <a class="wl wl-Q" href="../zk/Q-eigenvalue-free-proof-of-graham-pollak.html" title="Eigenvalue free proof of graham pollak">Q-eigenvalue-free-proof-of-graham-pollak</a> — no eigenvalues, still linear algebra over an ordered field.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1984_02_isometric_embedding.html">On Isometric Embeddings of Graphs</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-graph-distance-matrices-and-addressing.html">Graph distance matrices and addressing</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-graham-pollak-complete-graph-needs-n-minus-one-bicliques.html">R-graham-pollak-complete-graph-needs-n-minus-one-bicliques</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-largest-biclique-splits-a-covered-tournament-into-two-independent-subproblems.html">T-largest-biclique-splits-a-covered-tournament-into-two-independent-subproblems</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-eigenvalue-free-proof-of-graham-pollak.html">Q-eigenvalue-free-proof-of-graham-pollak</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-17.html">Batch 17</a> · <a href="../method/batch-20.html">Batch 20</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

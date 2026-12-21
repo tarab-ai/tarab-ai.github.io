@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beatty parameters recovered from sums products symmetric polynomials and iterated floors · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-beatty-parameters-recovered-from-sums-products-symmetric-polynomials-and-iterated-floors</span></p><h1>Beatty parameters recovered from sums products symmetric polynomials and iterated floors</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2010_09_beatty.html">P-2010_09_beatty</a></dd></dl><p><strong>Statement.</strong> (Graham–O’Bryant, <em>Can you hear the shape of a Beatty sequence?</em>)</p>
+<ol type="1">
+<li><strong>Theorem 1</strong> (p.3 [pdf 3]): if <span class="math inline">\sum_i\lfloor n\alpha_i+\gamma_i\rfloor=\sum_i\lfloor n\beta_i+\delta_i\rfloor</span> for all <span class="math inline">n\ge1</span> and <span class="math inline">\bar\alpha</span> is irrational (no integer relation <span class="math inline">\bar c\cdot\bar\alpha\in\mathbb Z</span>), then <span class="math inline">\beta_i=\alpha_{\sigma(i)}+\zeta_i</span>, <span class="math inline">\delta_i=\gamma_{\sigma(i)}+\eta_i</span> with <span class="math inline">\zeta,\eta\in\mathbb Z^d</span>, <span class="math inline">\sum\zeta=\sum\eta=0</span>.</li>
+<li><strong>Theorem 2</strong> (p.3): if <span class="math inline">\prod\lfloor n\alpha_i\rfloor=\prod\lfloor n\beta_i\rfloor</span> for all <span class="math inline">n</span>, then some <span class="math inline">\alpha_i\in\mathbb Z</span> or <span class="math inline">\{\alpha_i\}=\{\beta_i\}</span> as multisets. Lemma 1 (p.5): <span class="math inline">|\lfloor n\alpha\rfloor|</span> contains arbitrarily large primes when <span class="math inline">\alpha\notin\mathbb Z</span> (false with a shift for rational <span class="math inline">\alpha</span>).</li>
+<li><strong>Theorem 3</strong> (p.3): the same for <span class="math inline">K=S+R</span> with <span class="math inline">S=\prod x_i</span>, <span class="math inline">\sum x_i^r</span>, or <span class="math inline">\sum_{i\le j}x_ix_j</span> (printed <span class="math inline">\sum_{i,j}</span>; see <a class="wl wl-P" href="../papers/P-2010_09_beatty.html" title="Can You Hear the Shape of a Beatty Sequence?">P-2010_09_beatty</a> errata), <span class="math inline">\deg R&lt;\deg S</span>, positive <span class="math inline">\alpha_i</span> without low-degree algebraic relations.</li>
+<li><strong>Theorem 4</strong> (p.4): for irrational <span class="math inline">\bar\alpha,\bar\beta\in[1,\infty)\times[2,\infty)^{d-1}</span>, equal iterated floors <span class="math inline">\lfloor\cdots\lfloor n\alpha_1\rfloor\cdots\alpha_d\rfloor</span> force <span class="math inline">\{\{\alpha_i\}\}=\{\{\beta_i\}\}</span>.</li>
+</ol>
+<p><strong>Proofs.</strong> 1 and 4: <a class="wl wl-T" href="../zk/T-recovering-parameters-as-roots-of-a-jump-frequency-polynomial.html" title="Recovering parameters as roots of a jump frequency polynomial">T-recovering-parameters-as-roots-of-a-jump-frequency-polynomial</a>. 2: large primes, by induction on <span class="math inline">d</span> (the printed step needs a repair; see the paper note). 3: limit points of normalized differences form a “cube” <span class="math inline">\{\sum[\alpha_i]\partial_iS\}</span>, which determines its generators (Lemma 2, via <span class="math inline">\prod(1+z^{x_j})</span>).</p>
+<p>[reader-computation <code>check_10_09</code>] Lemma 3, the <span class="math inline">T_{d,k}</span> formulas and the inversion were checked; the counterexample to the printed Theorem 2 step and the partials for Theorem 3 were confirmed.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2010_09_beatty.html" title="Can You Hear the Shape of a Beatty Sequence?">P-2010_09_beatty</a> pp.3–11 — introduced</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-T" href="../zk/T-recovering-parameters-as-roots-of-a-jump-frequency-polynomial.html" title="Recovering parameters as roots of a jump frequency polynomial">T-recovering-parameters-as-roots-of-a-jump-frequency-polynomial</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-nearly-linear-sequences-are-initial-segments-of-spectra.html" title="Nearly linear sequences are initial segments of spectra">R-nearly-linear-sequences-are-initial-segments-of-spectra</a></li>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-beatty-sequence.html" title="Beatty sequence">O-beatty-sequence</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2010_09_beatty.html">Can You Hear the Shape of a Beatty Sequence?</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-recovering-parameters-as-roots-of-a-jump-frequency-polynomial.html">T-recovering-parameters-as-roots-of-a-jump-frequency-polynomial</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-do-iterated-beatty-floors-determine-their-multipliers-rasmussen-conjecture.html">Q-do-iterated-beatty-floors-determine-their-multipliers-rasmussen-conjecture</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-34.html">Batch 34</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

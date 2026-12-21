@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deleted two cube partition numbers two r and between eleven thirds and twenty six sevenths r · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-deleted-two-cube-partition-numbers-two-r-and-between-eleven-thirds-and-twenty-six-sevenths-r</span></p><h1>Deleted two cube partition numbers two r and between eleven thirds and twenty six sevenths r</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1985_05_hilbert.html">P-1985_05_hilbert</a></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1985_05_hilbert.html" title="Quantitative Forms of a Theorem of Hilbert">1985_05</a> Theorem 2, pp.213–215 [pdf 4–6].)</p>
+<ol type="i">
+<li><span class="math inline">\bar h(2,r)=2r</span>; (ii) <span class="math inline">h^*(2,r)\ge(1+o(1))\frac{11}3r</span>; (iii) <span class="math inline">h^*(2,r)\le(1+o(1))\frac{26}7r</span>.</li>
+</ol>
+<p><strong>Proofs.</strong> (i) Two elements <span class="math inline">u&lt;v</span> of <span class="math inline">[r,2r]</span> in one class give <span class="math inline">\bar Q(2u-v,v-u,v-u)</span>; the partition <span class="math inline">[2r-1]=\bigcup_{k&lt;r}\{k,k+r\}\cup\{r\}</span> shows <span class="math inline">2r-1</span> is not enough.</p>
+<ol start="2" type="i">
+<li>A set has no <span class="math inline">\{a+x,a+y,a+x+y\}</span> with <span class="math inline">a\ge0</span>, <span class="math inline">1\le x&lt;y</span> iff <span class="math display">u&lt;v&lt;w\ \text{in}\ A\ \Rightarrow\ u+v&lt;w.\qquad(9)</span> The classes <span class="math inline">A(k)=\{2n-2k,2n+k,4n-k+1,7n-k+1,11n-2k+3\}</span>, <span class="math inline">B(k)=\{2n-2k-1,7n+k,9n-k\}</span>, <span class="math inline">C(k)=\{5n-k,6n-k,11n-2k+2\}</span>, <span class="math inline">1\le k&lt;n</span>, satisfy (9) and cover <span class="math inline">[11n]</span> up to a bounded number of elements.</li>
+<li>Partition <span class="math inline">[\frac{11}{39}n,n]</span> into classes satisfying (9): no class has 5 elements; let there be <span class="math inline">an</span>, <span class="math inline">bn</span>, <span class="math inline">cn</span> classes of sizes 4, 3, 2. Summing <span class="math inline">a_1+a_2&lt;a_3</span> (and <span class="math inline">2a_2+a_1&lt;a_4</span>) over the classes and estimating both sides gives <span class="math inline">\frac72a^2+5ab+\frac52b^2\le\frac6{39}a+\frac{17}{39}b</span> (15), together with <span class="math inline">4a+3b+2c\ge\frac{28}{39}</span>; the minimum of <span class="math inline">a+b+c</span> is <span class="math inline">\frac7{26}</span>, at <span class="math inline">a=\frac1{39}</span>, <span class="math inline">b=\frac5{39}</span>, <span class="math inline">c=\frac3{26}</span>.</li>
+</ol>
+<p>“With more complicated arguments, it is possible to increase the bound <span class="math inline">\frac7{26}n</span> somewhat, but at present we are unable to close the gap between the lower bound and the upper bound of <span class="math inline">\frac3{11}n</span> (which may well be the ‘truth’).”</p>
+<p>[reader-computation <code>check_85_05</code>] <span class="math inline">\bar h(2,r)=2r</span> for <span class="math inline">r\le8</span>; exact <span class="math inline">h^*(2,r)=3,6,10,14,17,21</span> for <span class="math inline">r\le6</span>; the construction and the quadratic programme verified (see the paper note). (The paper prints (12) with <span class="math inline">\le</span>; the count of elements needs <span class="math inline">\ge</span>, or equality.)</p>
+<p><strong>Context.</strong> “It makes a rather substantial difference whether we allow <span class="math inline">x=y</span> or not.”</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1985_05_hilbert.html" title="Quantitative Forms of a Theorem of Hilbert">P-1985_05_hilbert</a> pp.212–215 [pdf 3–6] — proved</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-hilbert-cube-function-h-m-r.html" title="Hilbert cube function h m r">O-hilbert-cube-function-h-m-r</a></li>
+<li><code>partially-answers</code> → <a class="wl wl-Q" href="../zk/Q-is-the-deleted-two-cube-partition-constant-eleven-thirds.html" title="Is the deleted two cube partition constant eleven thirds">Q-is-the-deleted-two-cube-partition-constant-eleven-thirds</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-dickson-sum-free-extensions-eventually-periodic-and-the-ulam-sequence.html" title="Dickson sum free extensions eventually periodic and the ulam sequence">Q-dickson-sum-free-extensions-eventually-periodic-and-the-ulam-sequence</a> — sets in which no element is (here: at most) the sum of two smaller ones.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1985_05_hilbert.html">Quantitative Forms of a Theorem of Hilbert</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-ramsey-theory.html">Ramsey theory</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-dickson-sum-free-extensions-eventually-periodic-and-the-ulam-sequence.html">Q-dickson-sum-free-extensions-eventually-periodic-and-the-ulam-sequence</a></li><li><a class="wl wl-Q" href="../zk/Q-is-the-deleted-two-cube-partition-constant-eleven-thirds.html">Q-is-the-deleted-two-cube-partition-constant-eleven-thirds</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-hilbert-cube-function-h-m-r.html">O-hilbert-cube-function-h-m-r</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-brown-tc.html">Tom C. Brown</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-18.html">Batch 18</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

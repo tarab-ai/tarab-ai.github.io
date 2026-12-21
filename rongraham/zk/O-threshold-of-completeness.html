@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Threshold of completeness · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-O">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="objects.html">Objects</a> · <span class="mono">O-threshold-of-completeness</span></p><h1>Threshold of completeness</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1964_01_unit_fractions.html">P-1964_01_unit_fractions</a></dd></dl><p><strong>Statement.</strong> For a complete sequence <span class="math inline">S</span>, the <strong>threshold of completeness</strong> <span class="math inline">\theta(S)</span> is the least non-negative integer <span class="math inline">\theta</span> such that every integer <span class="math inline">\ge\theta</span> belongs to <span class="math inline">P(S)</span>; <span class="math inline">S</span> is entirely complete iff <span class="math inline">\theta=0</span> (<a class="ref wl-P" href="../papers/P-1964_01_unit_fractions.html" title="On Finite Sums of Unit Fractions">1964_01</a> Def 5, p.194). In <a class="ref wl-P" href="../papers/P-1964_04_polynomial.html" title="Complete Sequences of Polynomial Values">1964_04</a> (p.285) Graham instead writes <span class="math inline">\lambda(f)</span> for the <em>largest integer not in</em> <span class="math inline">P(S(f))</span>, <span class="math inline">S(f)=(f(1),f(2),\dots)</span>; thus <span class="math inline">\theta=\lambda+1</span>.</p>
+<p>Values listed in <a class="ref wl-P" href="../papers/P-1964_04_polynomial.html" title="Complete Sequences of Polynomial Values">1964_04</a>, p.285:</p>
+<table>
+<thead>
+<tr>
+<th><span class="math inline">f</span></th>
+<th><span class="math inline">\lambda(f)</span></th>
+<th>source given</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">(x^2+x)/2</span></td>
+<td>33</td>
+<td>Richert 1949</td>
+</tr>
+<tr>
+<td><span class="math inline">x^2</span></td>
+<td>128</td>
+<td>Sprague 1947/48</td>
+</tr>
+<tr>
+<td><span class="math inline">x^3</span></td>
+<td>12758</td>
+<td>Graham, “to appear”</td>
+</tr>
+<tr>
+<td><span class="math inline">x^4</span></td>
+<td><span class="math inline">&gt;2400000</span></td>
+<td>Graham, “to appear”</td>
+</tr>
+<tr>
+<td><span class="math inline">ax-a+1</span> (<span class="math inline">a\ge1</span>)</td>
+<td><span class="math inline">a^2(a-1)/2</span></td>
+<td>Graham, “to appear”</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Context.</strong> The constant 77 of <a class="wl wl-R" href="../zk/R-partition-distinct-parts-reciprocals-sum-to-one-above-77.html" title="Partition distinct parts reciprocals sum to one above 77">R-partition-distinct-parts-reciprocals-sum-to-one-above-77</a> is the same kind of object for a constrained representation problem. Graham’s promised paper “On the threshold of completeness for certain sequences of polynomial values” is not in the catalog.</p>
+<p>[reader-computation] Exhaustive subset-sum tables confirm 33, 128, 12758 and <span class="math inline">a^2(a-1)/2</span> for <span class="math inline">2\le a\le8</span>, and give <span class="math inline">\lambda(x^4)=5134240</span> (see <a class="wl wl-Q" href="../zk/Q-threshold-of-completeness-of-polynomial-values.html" title="Threshold of completeness of polynomial values">Q-threshold-of-completeness-of-polynomial-values</a>).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1964_01_unit_fractions.html" title="On Finite Sums of Unit Fractions">P-1964_01_unit_fractions</a> p.194 [pdf 2] — introduced as <span class="math inline">\theta</span>; used in the proof of Theorem 1 (pp.196–203)</li>
+<li><a class="wl wl-P" href="../papers/P-1964_04_polynomial.html" title="Complete Sequences of Polynomial Values">P-1964_04_polynomial</a> p.285 [pdf 11] — <span class="math inline">\lambda(f)</span>; table of known values; determination called “not easy”</li>
+<li><a class="wl wl-P" href="../papers/P-1963_02_partitions.html" title="A Theorem on Partitions">P-1963_02_partitions</a> pp.435, 441 [pdf 1, 7] — analogous exact threshold 77 (and <span class="math inline">r(\alpha,\beta)</span>) for partitions with prescribed reciprocal sum</li>
+<li><a class="wl wl-P" href="../papers/P-1971_08_integer_sums.html" title="On Sums of Integers Taken from a Fixed Sequence">P-1971_08_integer_sums</a> pp.31–33 [pdf 10–12] — generalized to <span class="math inline">\theta_S(n)</span>, the threshold of the tail <span class="math inline">(s_n,s_{n+1},\dots)</span>; Table 1; the Graham–Linnik theorem for squares (batch 05)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>same-object?</code> → <a class="wl wl-R" href="../zk/R-unit-fraction-corollaries-special-denominator-sets.html" title="Unit fraction corollaries special denominator sets">R-unit-fraction-corollaries-special-denominator-sets</a> — the sequence <span class="math inline">(a+1,2a+1,3a+1,\dots)</span> “considered” for result (1) of <a class="ref wl-P" href="../papers/P-1964_01_unit_fractions.html" title="On Finite Sums of Unit Fractions">1964_01</a> §4 is <span class="math inline">S(ax-a+1)</span> without its first term 1; its completeness (needed to apply the main theorem) is what <span class="math inline">\lambda(ax-a+1)=a^2(a-1)/2</span> quantifies. Suspected that the unpublished threshold paper grew out of that application; needs check.</li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-least-threshold-r-alpha-beta.html" title="Least threshold r alpha beta">Q-least-threshold-r-alpha-beta</a> — <span class="math inline">r(\alpha,\beta)</span> is the threshold of completeness of a constrained problem.</li>
+<li><code>generalizes</code> ← <a class="wl wl-R" href="../zk/R-table-of-thresholds-of-completeness-1971.html" title="Table of thresholds of completeness 1971">R-table-of-thresholds-of-completeness-1971</a> — bears on the <a class="ref" href="../method/batch-01.html">batch-01</a> <code>same-object?</code> above (which stays a candidate): the arithmetic-progression row of the 1971 table, “<span class="math inline">a(n+1)+b</span>” with value <span class="math inline">\frac{(a-2)a(a+1)}2+ab+1</span>, is the general-<span class="math inline">b</span> form of <a class="ref wl-P" href="../papers/P-1964_04_polynomial.html" title="Complete Sequences of Polynomial Values">1964_04</a>’s <span class="math inline">\lambda(ax-a+1)=a^2(a-1)/2</span> (put <span class="math inline">b=1</span>: <span class="math inline">a^2(a-1)/2+1</span>); so progressions <span class="math inline">a+1,2a+1,\dots</span> were still on Graham’s list of computed thresholds in 1971, consistent with a common origin with <a class="ref wl-P" href="../papers/P-1964_01_unit_fractions.html" title="On Finite Sums of Unit Fractions">1964_01</a> [reader’s inference]. [reader-computation] the exact thresholds are <span class="math inline">\frac{(a-2)a(a+1)}2+ab+ja^2</span> when the progression starts at <span class="math inline">ja+b</span>, <span class="math inline">j=0,1,2</span> (<span class="math inline">a\ge2</span>); the printed “+1” and the shift in the label are slips. (batch 05)</li>
+<li><code>analogous-to</code> ← <a class="wl wl-P" href="../papers/P-1980_10_exact_order.html" title="On bases with an exact order">P-1980_10_exact_order</a>, <a class="wl wl-O" href="../zk/O-eight-extremal-functions-for-two-fold-sums.html" title="Eight extremal functions for two fold sums">O-eight-extremal-functions-for-two-fold-sums</a> (batch 13)</li>
+<li><code>generalizes</code> → <a class="wl wl-O" href="../zk/O-a-of-k-largest-integer-not-a-sum-of-distinct-k-prime-products.html" title="A of k largest integer not a sum of distinct k prime products">O-a-of-k-largest-integer-not-a-sum-of-distinct-k-prime-products</a> — <a class="ref wl-P" href="../papers/P-2015_04_egyptian.html" title="Egyptian fractions with each denominator having three distinct prime divisors">2015_04</a>’s <span class="math inline">a(k)=6,23,299,3439,51637,894211</span> are the thresholds of completeness of the squarefree <span class="math inline">k</span>-prime products. (batch 37)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">4</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1964_01_unit_fractions.html">On Finite Sums of Unit Fractions</a></li><li><a class="wl wl-P" href="../papers/P-1964_04_polynomial.html">Complete Sequences of Polynomial Values</a></li><li><a class="wl wl-P" href="../papers/P-1972_01_frobenius.html">On a linear diophantine problem of Frobenius</a></li><li><a class="wl wl-P" href="../papers/P-1980_10_exact_order.html">On bases with an exact order</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-complete-sequences.html">Complete sequences (subset sums covering all large integers)</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">4</span></h3><ul><li><a class="wl wl-R" href="../zk/R-graham-linnik-threshold-of-tails-of-squares.html">R-graham-linnik-threshold-of-tails-of-squares</a></li><li><a class="wl wl-R" href="../zk/R-partition-distinct-parts-reciprocals-sum-to-one-above-77.html">R-partition-distinct-parts-reciprocals-sum-to-one-above-77</a></li><li><a class="wl wl-R" href="../zk/R-table-of-thresholds-of-completeness-1971.html">R-table-of-thresholds-of-completeness-1971</a></li><li><a class="wl wl-R" href="../zk/R-unit-fraction-corollaries-special-denominator-sets.html">R-unit-fraction-corollaries-special-denominator-sets</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">3</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-behaviour-of-threshold-of-tails-of-complete-sequences.html">Q-behaviour-of-threshold-of-tails-of-complete-sequences</a></li><li><a class="wl wl-Q" href="../zk/Q-least-threshold-r-alpha-beta.html">Q-least-threshold-r-alpha-beta</a></li><li><a class="wl wl-Q" href="../zk/Q-threshold-of-completeness-of-polynomial-values.html">Q-threshold-of-completeness-of-polynomial-values</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">4</span></h3><ul><li><a class="wl wl-O" href="../zk/O-a-of-k-largest-integer-not-a-sum-of-distinct-k-prime-products.html">O-a-of-k-largest-integer-not-a-sum-of-distinct-k-prime-products</a></li><li><a class="wl wl-O" href="../zk/O-complete-sequence.html">O-complete-sequence</a></li><li><a class="wl wl-O" href="../zk/O-eight-extremal-functions-for-two-fold-sums.html">O-eight-extremal-functions-for-two-fold-sums</a></li><li><a class="wl wl-O" href="../zk/O-frobenius-number.html">O-frobenius-number</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-01.html">Batch 01</a> · <a href="../method/batch-13.html">Batch 13</a> · <a href="../method/batch-37.html">Batch 37</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

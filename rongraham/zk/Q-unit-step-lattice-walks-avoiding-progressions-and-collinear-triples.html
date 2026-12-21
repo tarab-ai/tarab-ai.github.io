@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit step lattice walks avoiding progressions and collinear triples · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-unit-step-lattice-walks-avoiding-progressions-and-collinear-triples</span></p><h1>Unit step lattice walks avoiding progressions and collinear triples</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">P-1980_11_number_theory</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus (as of 1980_11)</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> pp.20–21 [pdf 16–17], §2.) (a) “let <span class="math inline">p_i=(x_i,y_i)</span>, <span class="math inline">i=1,2,\dots</span> be an infinite set of lattice points in <span class="math inline">E^2</span> so that <span class="math inline">p_{i+1}-p_i</span> is either <span class="math inline">(0,1)</span> or <span class="math inline">(1,0)</span>. Must the <span class="math inline">p_i</span> contain arbitrarily long A.P.’s? Surprisingly, the answer is no. It is possible to use the strongly non-repetitive sequences of Dekking to construct such a sequence of <span class="math inline">p_i</span> having no 5-term A.P. On the other hand, it is not hard to see that 4-term A.P.’s cannot be avoided. Similar techniques can be used to show that there are increasing unit-step sequences of lattice points in <span class="math inline">E^5</span> containing no 3-term A.P. <strong>Whether or not this can be done in <span class="math inline">E^3</span> or <span class="math inline">E^4</span> is not known.</strong>”</p>
+<ol start="2" type="a">
+<li>Pomerance: bounded average step size forces arbitrarily many collinear points (also for the points <span class="math inline">(n,p_n)</span>), not effectively. Gerver and Ramsey: an <span class="math inline">S</span>-walk of length <span class="math inline">N</span> in <span class="math inline">\mathbb Z^2</span> (<span class="math inline">S</span> finite, steps in <span class="math inline">S</span>) has at least <span class="math inline">C(M,\epsilon)(\log N)^{1/4-\epsilon}</span> collinear points; in <span class="math inline">\mathbb Z^3</span> “they construct an infinite sequence <span class="math inline">B=(b_1,b_2,\dots)</span> of lattice points in <span class="math inline">\mathbb Z^3</span> for which <span class="math inline">b_{k+1}-b_k</span> is a unit vector for all <span class="math inline">k</span> and such that <span class="math inline">B</span> has at most <span class="math inline">5^{11}</span> collinear points. They conjecture that 3 is actually the correct bound for their construction. <strong>It is not known whether there is an infinite <span class="math inline">S</span>-walk in <span class="math inline">\mathbb Z^3</span> for <span class="math inline">S</span> finite which has no three points collinear.</strong>”</li>
+</ol>
+<p><strong>Context.</strong> An A.P. of points <span class="math inline">p_{i_1},\dots,p_{i_k}</span> in a unit-step walk in the positive directions is a run of <span class="math inline">k-1</span> consecutive blocks of the step word with equal Parikh vectors — an “abelian power”. So (a) is the question of avoiding abelian squares over 3 or 4 letters and abelian 4th powers over 2 letters; Dekking’s words avoid abelian 4th powers over 2 letters and abelian cubes over 3. [reader-computation <code>check_80_11_abelian</code>] The longest binary word without an abelian cube has length 9 (so every walk of 10 steps in <span class="math inline">E^2</span> has a 4-term A.P., as stated), and the longest ternary word without an abelian square has length 7. Hence <strong>in <span class="math inline">E^3</span> every such walk of 8 steps already contains a 3-term A.P.: the case <span class="math inline">E^3</span> of the “not known” is settled by a finite check</strong>, and only <span class="math inline">E^4</span> (abelian squares over four letters, Erdős’s 1961 question) was really open. [reader’s inference] Either the authors had more general “unit-step” walks in mind (steps <span class="math inline">\pm e_i</span>?), or “<span class="math inline">E^3</span>” is an oversight.</p>
+<p><strong>Later history.</strong> [external — verify] (a) was settled by Keränen (1992): there is an infinite word over 4 letters without abelian squares, so <span class="math inline">E^4</span> suffices; over 3 letters abelian squares are unavoidable (longest word has length 7), so <span class="math inline">E^3</span> fails for walks with positive unit steps.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> pp.20–21 [pdf 16–17] — stated (§2)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-monotone-progressions-in-infinite-permutations-three-forced-five-avoidable.html" title="Monotone progressions in infinite permutations three forced five avoidable">R-monotone-progressions-in-infinite-permutations-three-forced-five-avoidable</a> — the same 3-forced / 5-avoidable / 4-open shape as the permutation problem of <a class="ref wl-P" href="../papers/P-1977_06_no_long_aps.html" title="On permutations containing no long arithmetic progressions">1977_06</a>, by a different mechanism.</li>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-van-der-waerden-theorem.html" title="Van der waerden theorem">R-van-der-waerden-theorem</a> — the one-dimensional statement (bounded gaps force long progressions) is the motivating corollary.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li><li><a class="wl wl-P" href="../papers/P-1981_10_homogenous.html">Homogeneous Collinear Sets in Partitions of Z^n</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-ramsey-theory.html">Ramsey theory</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

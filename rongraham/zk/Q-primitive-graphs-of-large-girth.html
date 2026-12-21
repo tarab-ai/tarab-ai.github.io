@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Primitive graphs of large girth · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#appearances">Appearances</a></li><li class="l2"><a href="#links">Links</a></li><li class="l2"><a href="#incoming-links">Incoming links</a></li><li class="l2"><a href="#verification-v-01">Verification (V-01)</a></li><li class="l2"><a href="#backlinks">Linked from</a></li></ol></details></nav><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-primitive-graphs-of-large-girth</span></p><h1>Primitive graphs of large girth</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1970_04_primitive_graphs.html">P-1970_04_primitive_graphs</a></dd><dt>status</dt><dd>open (in the corpus); the case k = 5 settled by a reader-computation, see below; batch 08: answered yes for every k by the argument of Theorem 4 of P-1975_01_cubical [reader's inference], see Incoming links</dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1970_04_primitive_graphs.html" title="On Primitive Graphs and Optimal Vertex Assignments">1970_04</a> §VII, question 5, pp.185–186 [pdf 16–17], verbatim.) “Can a primitive graph have smallest cycle length <span class="math inline">\ge k</span>? At present, the answer is known to be in the affirmative only for <span class="math inline">k\le4</span>.”</p>
+<p><strong>Reader’s evidence</strong> (hypothesis until checked against the literature). [reader-computation]</p>
+<ul>
+<li><strong><span class="math inline">k=5</span>: yes.</strong> The graph on vertices <span class="math inline">0,\dots,11</span> with the 18 edges 01, 02, 08, 13, 17, 24, 26, 35, 36, 45, 47, 58, 69, 6·10, 79, 7·11, 8·10, 8·11 is primitive and has girth 5 (degrees <span class="math inline">2^33^64^3</span>). It is the only primitive graph of girth <span class="math inline">\ge5</span> on at most 12 vertices; there are five on 13 vertices (19–21 edges). Confirmed by an independent brute force.</li>
+<li><strong><span class="math inline">k=6</span>:</strong> no primitive graph of girth <span class="math inline">\ge6</span> has 17 or fewer vertices (all graphs without cycles of length less than 6, generated up to isomorphism by adding one minimum-degree vertex at a time: 39,412 on 14 vertices, 154,937 on 15, 683,392 on 16, 3,359,363 on 17; none primitive). The checks file reproduces this up to 15 vertices under <code>--heavy</code>; 16 and 17 are the same code run longer and are not re-run by default. Open beyond.</li>
+</ul>
+<p><strong>Context.</strong> Large girth and no matching cut pull in opposite directions for small graphs: a vertex of degree 2 on a long cycle offers matching cuts, and minimality forbids dense patches. [reader’s inference]</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1970_04_primitive_graphs.html" title="On Primitive Graphs and Optimal Vertex Assignments">P-1970_04_primitive_graphs</a> pp.185–186 [pdf 16–17] — posed</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-primitive-graph.html" title="Primitive graph">O-primitive-graph</a></li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1970_04_primitive_graphs.html" title="On Primitive Graphs and Optimal Vertex Assignments">P-1970_04_primitive_graphs</a></li>
+<li><code>could-apply-to</code> ← <a class="wl wl-P" href="../papers/P-1970_04_primitive_graphs.html" title="On Primitive Graphs and Optimal Vertex Assignments">P-1970_04_primitive_graphs</a> — enumeration by girth (reader-computation: girth 5 exists on 12 vertices).</li>
+<li><code>answers</code> ← <a class="wl wl-R" href="../zk/R-critical-graphs-density-bound-and-large-girth.html" title="Critical graphs density bound and large girth">R-critical-graphs-density-bound-and-large-girth</a> (batch 08) — <strong>yes for every <span class="math inline">k</span></strong> [reader’s inference]. The proof of Theorem 4 of <a class="ref wl-P" href="../papers/P-1975_01_cubical.html" title="On cubical graphs">1975_01</a> applies verbatim: Erdős’s graphs of girth <span class="math inline">&gt;m</span> with <span class="math inline">cn^{1+\epsilon}</span> edges exceed the bound <span class="math inline">W(n-1)</span> of <a class="wl wl-R" href="../zk/R-completely-decomposable-graph-has-at-most-W-n-minus-1-edges.html" title="Completely decomposable graph has at most W n minus 1 edges">R-completely-decomposable-graph-has-at-most-W-n-minus-1-edges</a>, so they are not completely decomposable and contain a primitive subgraph (<a class="ref wl-P" href="../papers/P-1970_04_primitive_graphs.html" title="On Primitive Graphs and Optimal Vertex Assignments">1970_04</a> Fact 1), which is not a tree and so has girth <span class="math inline">&gt;m</span>. Neither <a class="ref wl-P" href="../papers/P-1970_04_primitive_graphs.html" title="On Primitive Graphs and Optimal Vertex Assignments">1970_04</a> nor <a class="ref wl-P" href="../papers/P-1975_01_cubical.html" title="On cubical graphs">1975_01</a> remarks this. Consistent with the <a class="ref" href="../method/batch-04.html">batch-04</a> search (none of girth <span class="math inline">\ge6</span> up to 17 vertices): the argument is non-constructive and the graphs are large.</li>
+</ul>
+<h2 id="verification-v-01">Verification (V-01)</h2>
+<p>#34 CONFIRMED: the <a class="ref wl-P" href="../papers/P-1975_01_cubical.html" title="On cubical graphs">1975_01</a> Thm 4 argument goes through with <span class="math inline">\mathcal D</span> (the double cover isn’t needed). Explicit examples: a primitive graph of girth 6 on 24 vertices (inside the PG(2,3) incidence graph) and one of girth 8 on 76 vertices (inside the W(3) GQ incidence graph). #20 counts reproduced independently; none of girth ≥6 on ≤18 vertices, so the least order is 19–24. See <code>_verify/<a class="ref" href="../method/V-01.html">V-01</a>.md</code>.</p><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1970_04_primitive_graphs.html">On Primitive Graphs and Optimal Vertex Assignments</a></li><li><a class="wl wl-P" href="../papers/P-1975_01_cubical.html">On cubical graphs</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-extremal-and-structural-graph-theory.html">Extremal and structural graph theory</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-critical-graphs-density-bound-and-large-girth.html">R-critical-graphs-density-bound-and-large-girth</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-classify-primitive-graphs.html">Q-classify-primitive-graphs</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-04.html">Batch 04</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

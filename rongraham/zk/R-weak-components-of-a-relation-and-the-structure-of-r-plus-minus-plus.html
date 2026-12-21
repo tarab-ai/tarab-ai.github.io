@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weak components of a relation and the structure of r plus minus plus · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-weak-components-of-a-relation-and-the-structure-of-r-plus-minus-plus</span></p><h1>Weak components of a relation and the structure of r plus minus plus</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1972_08_complements.html">P-1972_08_complements</a></dd></dl><p><strong>Definitions</strong> (<a class="ref wl-P" href="../papers/P-1972_08_complements.html" title="Complements and Transitive Closures">1972_08</a> §2, pp.19–20 [pdf 3–4]). For a relation <span class="math inline">R</span> on <span class="math inline">A</span>:</p>
+<ul>
+<li><span class="math inline">a\leftrightarrow b\ (R)</span> if <span class="math inline">a=b</span>, or <span class="math inline">aR^+b</span> and <span class="math inline">bR^+a</span>: the classes are the <strong>strong components</strong>.</li>
+<li><span class="math inline">a\Leftrightarrow b\ (R)</span> if <span class="math inline">a\leftrightarrow b\ (R)</span> or <span class="math inline">a\leftrightarrow b\ (R^{+-})</span>: an equivalence; its classes are the <strong>weak components</strong>.</li>
+<li><span class="math inline">R^+</span> induces a partial order on the strong components and a <em>total</em> order on the weak components; these are the finest partitions with those properties. Write <span class="math inline">a&lt;b\ (R)</span> if <span class="math inline">a\not\Leftrightarrow b</span> and <span class="math inline">aR^+b</span>.</li>
+<li>A weak component is <strong>simple</strong> if it is a single strong component; a component is <strong>trivial</strong> if it has one element.</li>
+</ul>
+<p><strong>Lemma 2.</strong> With <span class="math inline">R^M=\{(a,b):aR^{+-}b\text{ and }bR^{+-}a\}</span> (mutually unreachable pairs): <span class="math inline">a\Leftrightarrow b\ (R)</span> iff <span class="math inline">a\leftrightarrow b\ (R)</span> or <span class="math inline">aR^{M+}b</span>.</p>
+<p><strong>Theorem 2</strong> (p.21 [pdf 5]). For <span class="math inline">a\ne b</span>: <span class="math inline">aR^{+-+}b</span> iff <span class="math inline">a</span> and <span class="math inline">b</span> are in the same nonsimple weak <span class="math inline">R</span>-component or <span class="math inline">b&lt;a\ (R)</span>. Also <span class="math inline">aR^{+-+}a</span> iff <span class="math inline">a</span> is in a nonsimple weak <span class="math inline">R</span>-component, or <span class="math inline">a</span> is in a trivial weak <span class="math inline">R</span>-component and <span class="math inline">aR^-a</span>. Hence for <span class="math inline">a\ne b</span>: <span class="math inline">aR^{+-+-}b</span> iff <span class="math inline">a,b</span> lie in the same simple weak <span class="math inline">R</span>-component or <span class="math inline">a&lt;b\ (R)</span>; <span class="math inline">aR^{+-+-}a</span> iff <span class="math inline">a</span> is in a simple nontrivial weak component, or in a trivial weak component with <span class="math inline">aRa</span>. “This relation is clearly transitive.”</p>
+<p><strong>Lemma 3</strong> (p.22 [pdf 6]). Every nonsimple weak <span class="math inline">R</span>-component is contained in some simple weak <span class="math inline">R^-</span>-component.</p>
+<p><strong>Degenerate case</strong> (p.19). If <span class="math inline">R</span> is not connected then <span class="math inline">R^{-+}=A\times A</span>, <span class="math inline">R^{-+-}=\emptyset</span>, <span class="math inline">R^{+-+}=A\times A</span>, and at most 6 relations arise (exactly 6 iff <span class="math inline">R</span> is not transitive).</p>
+<p><strong>Context.</strong> The structural explanation of <a class="wl wl-R" href="../zk/R-complement-of-closure-of-complement-of-closure-is-transitive.html" title="Complement of closure of complement of closure is transitive">R-complement-of-closure-of-complement-of-closure-is-transitive</a>: passing from <span class="math inline">R</span> to <span class="math inline">R^{+-+-}</span> keeps the total order of weak components, fills each simple nontrivial component completely and empties each nonsimple one. Illustrated by a 15-point digraph with 9 strong and 4 weak components (Fig. 1).</p>
+<p><strong>Consequence</strong> [reader’s inference + reader-computation]. The relations that are both closed and open (<span class="math inline">R</span> and <span class="math inline">R^-</span> transitive) are exactly the “ordered partitions with each block marked full or empty”: all pairs from lower to higher blocks, inside a block all pairs or none. Their number on <span class="math inline">n</span> points is <span class="math inline">\sum_k2^kk!\,S(n,k)=2,10,74,730</span> for <span class="math inline">n=1,\dots,4</span> (verified by enumeration) — the sequence of “generalized weak orders” [external — verify].</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1972_08_complements.html" title="Complements and Transitive Closures">P-1972_08_complements</a> pp.19–22 [pdf 3–6] — introduced</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>re-proves</code> → <a class="wl wl-R" href="../zk/R-complement-of-closure-of-complement-of-closure-is-transitive.html" title="Complement of closure of complement of closure is transitive">R-complement-of-closure-of-complement-of-closure-is-transitive</a> — second proof of Theorem 1.</li>
+<li><code>generalizes</code> → <a class="wl wl-R" href="../zk/R-maximal-transitive-relations.html" title="Maximal transitive relations">R-maximal-transitive-relations</a> — the two-block, both-full case of the closed-and-open relations is the 1969 list <span class="math inline">U\times U-V\times(U-V)</span> (<span class="math inline">2^n-2</span> relations). [reader’s inference]</li>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-quotient-graph-reduction-of-hall-condition.html" title="Quotient graph reduction of hall condition">T-quotient-graph-reduction-of-hall-condition</a> — same move as Graham–Harper 1969: decide a property of a relation on a canonical quotient (there orbits, here strong and weak components) where it becomes an order statement.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1972_08_complements.html">Complements and Transitive Closures</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-logic-and-finite-algebras.html">Many-valued logic and finite algebras</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">3</span></h3><ul><li><a class="wl wl-R" href="../zk/R-complement-of-closure-of-complement-of-closure-is-transitive.html">R-complement-of-closure-of-complement-of-closure-is-transitive</a></li><li><a class="wl wl-R" href="../zk/R-free-relations-need-five-elements-and-ten-pairs.html">R-free-relations-need-five-elements-and-ten-pairs</a></li><li><a class="wl wl-R" href="../zk/R-maximal-transitive-relations.html">R-maximal-transitive-relations</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

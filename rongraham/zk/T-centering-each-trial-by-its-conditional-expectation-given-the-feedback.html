@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centering each trial by its conditional expectation given the feedback · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-T">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="techniques.html">Techniques</a> · <span class="mono">T-centering-each-trial-by-its-conditional-expectation-given-the-feedback</span></p><h1>Centering each trial by its conditional expectation given the feedback</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1981_16_feedback.html">P-1981_16_feedback</a></dd></dl><p><strong>Statement.</strong> To evaluate a sequential experiment in which the subject’s information (and hence the null distribution of each outcome) changes from trial to trial in a way that depends on an unknown strategy, subtract from each outcome its conditional expectation given everything the subject has been told: <span class="math inline">S=\sum_i(Z_i-E[Z_i\mid\mathscr F_{i-1}])</span>. The terms are martingale differences whatever the strategy, so <span class="math inline">E\,S=0</span> exactly, and a martingale central limit theorem applies as soon as the conditional variances <span class="math inline">\sum p_i(1-p_i)</span> are asymptotically non-random. “To compute <span class="math inline">S</span>, only the observed guesses <span class="math inline">G_1,\dots,G_n</span> need be known, not the entire guessing strategy” (p.17).</p>
+<p><strong>Why it works.</strong> The strategy enters only through which conditional probabilities <span class="math inline">p_i</span> are selected; if all available <span class="math inline">p_i</span> are close to a common value on average (here <span class="math inline">\frac1r</span>, because best and worst play differ from blind play by <span class="math inline">O(\sqrt n)</span>), the variance is strategy-free.</p>
+<p><strong>Cost.</strong> Trials whose outcome the feedback has made certain contribute nothing; the method fails (non-normal, strategy-dependent limits) when single trials carry probabilities near 0, as for a deck of distinct cards.</p>
+<p><strong>Extensions suggested</strong> (p.18): weights <span class="math inline">W_i</span> depending on previous results, (4.6); feedback that depends on earlier outcomes, reports “close” misses, or is given only after some guesses, (4.1a–c).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1981_16_feedback.html" title="The Analysis of Sequential Experiments with Feedback to Subjects">P-1981_16_feedback</a> §4, pp.16–20 [pdf 14–18] — “skill scoring”</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>proves</code> → <a class="wl wl-R" href="../zk/R-skill-score-is-asymptotically-normal-uniformly-in-the-guessing-strategy.html" title="Skill score is asymptotically normal uniformly in the guessing strategy">R-skill-score-is-asymptotically-normal-uniformly-in-the-guessing-strategy</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-weighting-function-and-conservation-of-payments.html" title="Weighting function and conservation of payments">T-weighting-function-and-conservation-of-payments</a> — both replace a quantity that depends on an adversary’s choices (a packing; a guessing strategy) by a sum of local terms whose total is controlled whatever the choices are. Loose analogy; recorded because it is the first martingale argument in the corpus.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1981_16_feedback.html">The Analysis of Sequential Experiments with Feedback to Subjects</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-skill-score-is-asymptotically-normal-uniformly-in-the-guessing-strategy.html">R-skill-score-is-asymptotically-normal-uniformly-in-the-guessing-strategy</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-replacing-linear-extensions-by-maps-into-a-long-chain.html">T-replacing-linear-extensions-by-maps-into-a-long-chain</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-16.html">Batch 16</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

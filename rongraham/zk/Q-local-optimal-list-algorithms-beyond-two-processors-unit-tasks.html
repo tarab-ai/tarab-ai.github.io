@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local optimal list algorithms beyond two processors unit tasks · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-local-optimal-list-algorithms-beyond-two-processors-unit-tasks</span></p><h1>Local optimal list algorithms beyond two processors unit tasks</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1972_04_two_processors.html">P-1972_04_two_processors</a></dd><dt>status</dt><dd>partially: two processors with times 1 and 2 is NP-complete (Ullman; reported in P-1978_15_combinatorial_scheduling p.199 and P-1979_03_scheduling_survey p.297), so no such algorithm unless P=NP; three or more processors with unit tasks open — see Q-is-unit-time-precedence-scheduling-on-three-processors-np-hard <span class="meta-c">updated batch 12 (was: open)</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1972_04_two_processors.html" title="Optimal Scheduling for Two-Processor Systems">1972_04</a> p.208 [pdf 10].) “We remark that Algorithm A might be termed a ‘local’ algorithm in the sense that it recursively labels a task <span class="math inline">T</span> of <span class="math inline">G</span> just according to the labels of the immediate successors of <span class="math inline">T</span>. It would be interesting to know if local algorithms for optimal lists exist for the extensions mentioned” — i.e. three or more processors with unit tasks, and two processors with execution times 1 and 2.</p>
+<p><strong>Context.</strong> <a class="ref wl-P" href="../papers/P-1972_05_packing_bounds.html" title="Bounds on multiprocessing anomalies and related packing algorithms">1972_05</a> (concluding remark 3) expects that “efficient algorithms” exist for exactly these two cases: <span class="math inline">n=3</span>, <span class="math inline">\mu_i=1</span> and <span class="math inline">n=2</span>, <span class="math inline">\mu_i\in\{1,2\}</span>. [external — verify] The second case was shown NP-complete by Ullman (1975); unit tasks on a fixed number <span class="math inline">n\ge3</span> of processors is still open.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1972_04_two_processors.html" title="Optimal Scheduling for Two-Processor Systems">P-1972_04_two_processors</a> p.208 [pdf 10] — posed</li>
+<li><a class="wl wl-P" href="../papers/P-1972_05_packing_bounds.html" title="Bounds on multiprocessing anomalies and related packing algorithms">P-1972_05_packing_bounds</a> p.216 [pdf 12], concluding remark 3 — restated as an expectation</li>
+<li><a class="wl wl-P" href="../papers/P-1978_15_combinatorial_scheduling.html" title="Combinatorial scheduling theory">P-1978_15_combinatorial_scheduling</a> p.199 [pdf 17] — three processors: “this tantalizing question remains completely unanswered”; times 1 or 2 on two processors “has recently been shown to be NP-complete”. <a class="wl wl-P" href="../papers/P-1979_03_scheduling_survey.html" title="Optimization and approximation in deterministic sequencing and scheduling: a survey">P-1979_03_scheduling_survey</a> pp.295–297 [pdf 9–11] — the same boundary in the <span class="math inline">\alpha|\beta|\gamma</span> table. (batch 12)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>generalizes</code> → <a class="wl wl-R" href="../zk/R-coffman-graham-two-processor-optimality.html" title="Coffman graham two processor optimality">R-coffman-graham-two-processor-optimality</a> — asks for the same kind of algorithm one step beyond.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1972_04_two_processors.html" title="Optimal Scheduling for Two-Processor Systems">P-1972_04_two_processors</a></li>
+<li><code>partially-answers</code> ← <a class="wl wl-R" href="../zk/R-no-list-is-optimal-for-both-two-and-three-processors.html" title="No list is optimal for both two and three processors">R-no-list-is-optimal-for-both-two-and-three-processors</a> — <a class="ref wl-P" href="../papers/P-1976_03_scheduling_bounds.html" title="Bounds on the performance of scheduling algorithms">1976_03</a> Example 12: no single list is optimal for both <span class="math inline">m=2</span> and <span class="math inline">m=3</span>. (batch 09)</li>
+<li><code>partially-answers</code> ← <a class="wl wl-P" href="../papers/P-1979_03_scheduling_survey.html" title="Optimization and approximation in deterministic sequencing and scheduling: a survey">P-1979_03_scheduling_survey</a>; <code>analogous-to</code> ← <a class="wl wl-Q" href="../zk/Q-is-unit-time-precedence-scheduling-on-three-processors-np-hard.html" title="Is unit time precedence scheduling on three processors np hard">Q-is-unit-time-precedence-scheduling-on-three-processors-np-hard</a> (the sharp form of the open half) (batch 12)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1972_04_two_processors.html">Optimal Scheduling for Two-Processor Systems</a></li><li><a class="wl wl-P" href="../papers/P-1979_03_scheduling_survey.html">Optimization and approximation in deterministic sequencing and scheduling: a survey</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-scheduling-and-worst-case-analysis.html">Scheduling and worst-case analysis of heuristics</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-no-list-is-optimal-for-both-two-and-three-processors.html">R-no-list-is-optimal-for-both-two-and-three-processors</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-is-unit-time-precedence-scheduling-on-three-processors-np-hard.html">Q-is-unit-time-precedence-scheduling-on-three-processors-np-hard</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-12.html">Batch 12</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maximal subsemigroups of rees matrix semigroup · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-maximal-subsemigroups-of-rees-matrix-semigroup</span></p><h1>Maximal subsemigroups of rees matrix semigroup</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1969_01_semigroups.html">P-1969_01_semigroups</a></dd></dl><p><strong>Statement.</strong> (Theorem 4.) Let <span class="math inline">M^0=M^0(A,B,G,C)</span> be regular (and not a group with zero over a trivial group). The maximal subsemigroups of <span class="math inline">M^0</span> are <span class="math inline">M^0-\{0\}</span> when that is a subsemigroup, and the sets <span class="math inline">Q\cup\{0\}</span> of four types:</p>
+<ol type="1">
+<li><span class="math inline">Q=G&#39;\times A\times B</span> (after a suitable normalization of <span class="math inline">C</span>) for a maximal subgroup <span class="math inline">G&#39;</span> of <span class="math inline">G</span> which is <span class="math inline">C</span>-admissible;</li>
+<li><span class="math inline">Q=G\times(A-\{a\})\times B</span>, provided <span class="math inline">C</span> restricted to <span class="math inline">B\times(A-\{a\})</span> is still regular;</li>
+<li>the dual, deleting one <span class="math inline">b\in B</span>;</li>
+<li><span class="math inline">Q=M^0-\{0\}-G\times(A-Y)\times(B-X)</span>, where <span class="math inline">X\times Y\subseteq B\times A</span> is a maximal rectangle of zeros of <span class="math inline">C</span> (“a fact first pointed out by D. Allen”).</li>
+</ol>
+<p><strong>Context.</strong> The “local” half of the classification of maximal subsemigroups of finite semigroups; the “global” half is <a class="ref wl-P" href="../papers/P-1968_02_semigroups.html" title="Maximal Subsemigroups of Finite Semigroups">1968_02</a>. [reader-computation] Agrees with a direct enumeration in 410 small cases; type 1 occurs for <span class="math inline">G=\mathbb{Z}_2</span> exactly when <span class="math inline">C</span> can be normalized to 0/1 entries. The degenerate sentence about <span class="math inline">G^{(0)}</span> is wrong as printed (see errata in the paper note).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1969_01_semigroups.html" title="On Finite 0-Simple Semigroups and Graph Theory">P-1969_01_semigroups</a> pp.336–339 [pdf 12–15] — introduced, with proof</li>
+<li><a class="wl wl-P" href="../papers/P-1968_02_semigroups.html" title="Maximal Subsemigroups of Finite Semigroups">P-1968_02_semigroups</a> Remark 1 — stated without proof, without the admissibility condition, attributed to D. Allen, Jr.</li>
+<li><a class="wl wl-P" href="../papers/P-1968_02_semigroups.html" title="Maximal Subsemigroups of Finite Semigroups">P-1968_02_semigroups</a> p.208 [pdf 6] — <a class="ref" href="../method/batch-02.html">batch-02</a> reading of Remark 1: four forms “in some coordinate system” — (1) <span class="math inline">G&#39;\times A\times B</span>, <span class="math inline">G&#39;</span> maximal in <span class="math inline">G</span>; (2) <span class="math inline">G\times A\times(B-\{b\})</span> with <span class="math inline">C</span> still regular on the remaining rows; (3) dually; (4) <span class="math inline">G\times A\times B-G\times A&#39;\times B&#39;</span> with <span class="math inline">A&#39;=A-Y</span>, <span class="math inline">B&#39;=B-X</span>, <span class="math inline">X\times Y</span> a maximal rectangle of zeros of <span class="math inline">C</span> — and conversely every such set (with all but one <span class="math inline">\mathcal J</span>-class) is maximal. [reader-computation, <a class="ref" href="../code/batch-02-checks.html">batch-02-checks.py</a>] On 48 random regular Rees matrix semigroups over <span class="math inline">\mathbb Z_1,\mathbb Z_2,\mathbb Z_3</span> every maximal subsemigroup has one of these shapes (264 instances) and every maximal zero rectangle gives one; the degenerate clause about <span class="math inline">(\mathbb Z_p,+)</span> is wrong (<span class="math inline">\{0\}</span> is maximal in <span class="math inline">G^0</span> only for trivial <span class="math inline">G</span>), as the <a class="ref" href="../method/batch-03.html">batch-03</a> reader also found.</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-idempotent-generated-subsemigroup-block-normal-form.html" title="Idempotent generated subsemigroup block normal form">R-idempotent-generated-subsemigroup-block-normal-form</a> — <span class="math inline">C</span>-admissibility comes from Theorem 3′.</li>
+<li><code>re-proves</code> → <a class="wl wl-P" href="../papers/P-1968_02_semigroups.html" title="Maximal Subsemigroups of Finite Semigroups">P-1968_02_semigroups</a> — supplies the proof and the precise form of Remark 1 there.</li>
+<li><code>generalizes</code> → <a class="wl wl-R" href="../zk/R-maximal-transitive-relations.html" title="Maximal transitive relations">R-maximal-transitive-relations</a> — that is the case <span class="math inline">G</span> trivial, <span class="math inline">C</span> = identity matrix, type 4.</li>
+<li><code>special-case-of</code> → <a class="wl wl-R" href="../zk/R-maximal-subsemigroups-of-finite-semigroups.html" title="Maximal subsemigroups of finite semigroups">R-maximal-subsemigroups-of-finite-semigroups</a> — (added by the <a class="ref" href="../method/batch-02.html">batch-02</a> reader) the Proposition of <a class="ref wl-P" href="../papers/P-1968_02_semigroups.html" title="Maximal Subsemigroups of Finite Semigroups">1968_02</a> applied to a 0-simple <span class="math inline">S</span>, sharpened: there the rectangle may be any <span class="math inline">A&#39;\times B&#39;</span>, here a single row, a single column, or a maximal zero rectangle.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1968_02_semigroups.html">Maximal Subsemigroups of Finite Semigroups</a></li><li><a class="wl wl-P" href="../papers/P-1969_01_semigroups.html">On Finite 0-Simple Semigroups and Graph Theory</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-semigroups.html">Finite semigroups</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-maximal-subsemigroups-of-finite-semigroups.html">R-maximal-subsemigroups-of-finite-semigroups</a></li><li><a class="wl wl-R" href="../zk/R-maximal-transitive-relations.html">R-maximal-transitive-relations</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-allen-d.html">Dennis Allen, Jr.</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-02.html">Batch 02</a> · <a href="../method/batch-03.html">Batch 03</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

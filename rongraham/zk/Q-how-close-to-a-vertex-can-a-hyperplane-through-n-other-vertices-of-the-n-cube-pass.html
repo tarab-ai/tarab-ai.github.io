@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How close to a vertex can a hyperplane through n other vertices of the n cube pass · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-how-close-to-a-vertex-can-a-hyperplane-through-n-other-vertices-of-the-n-cube-pass</span></p><h1>How close to a vertex can a hyperplane through n other vertices of the n cube pass</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1984_03_anti_hadamard.html">P-1984_03_anti_hadamard</a></dd><dt>status</dt><dd>open</dd></dl><p><strong>Statement.</strong> (Graham–Sloane 1984, “The Hyperplane Problem”, pp.124–125 [pdf 12–13].) Take <span class="math inline">n</span> vertices of the cube <span class="math inline">\{0,1\}^n</span> and the hyperplane <span class="math inline">H</span> through them. “The problem is to determine how close <span class="math inline">H</span> can be to the origin … without actually passing through the origin.” If the vertices are the rows of <span class="math inline">A</span> and <span class="math inline">B=A^{-1}</span>, the distance is <span class="math inline">\big(\sum_j(\sum_ib_{ij})^2\big)^{-1/2}</span> (23). Let <span class="math inline">\delta(n)</span> be the minimum. In the paper: <span class="math inline">\delta(n)\ge\frac1{n^{3/2}\chi(n)}\ge\frac1{2n^{3/2}}(\frac4n)^{n/2}</span>, “while the triangular matrices <span class="math inline">t_n</span> … imply <span class="math inline">\delta(n)\le c\,1.618^{-n}</span>”.</p>
+<p><strong>Reader’s results.</strong> [reader’s proof; reader-computation <code>check_84_03</code>]</p>
+<ul>
+<li>Exact: <span class="math inline">1/\delta(n)^2=1,2,3,7</span> for <span class="math inline">n=1,\dots,4</span> (<span class="math inline">n=4</span>: <span class="math inline">-2x_1+x_2+x_3+x_4=1</span>).</li>
+<li><span class="math inline">(\pm1)</span> form: writing <span class="math inline">y=1-2x</span> and adding a homogenising coordinate, a hyperplane through <span class="math inline">n</span> vertices that misses a given vertex is a column of the inverse of a <span class="math inline">(\pm1)</span> matrix <span class="math inline">M</span> of order <span class="math inline">n+1</span> (rows: the missed vertex and the <span class="math inline">n</span> others), and <span class="math display">\frac1{\delta(n)^2}=4\max_{M,\,r,\,j}\Big(\|M^{-1}e_r\|^2-(M^{-1})_{jr}^2\Big)\ \ge\ \frac{4n}{(n+1)^2}\,\mu_\pm(n+1).</span> (Checked against the exhaustive values for <span class="math inline">n\le4</span>.) Hence, by Theorem 2 of the paper, <span class="math inline">\delta(n)\le c\sqrt n\,(2.274)^{-n}</span> for <span class="math inline">n=17\cdot2^k</span> — the exponential rate of the anti-Hadamard problem, not the golden ratio.</li>
+<li>From the record matrices of Table 1: <span class="math inline">1/\delta(n)^2\ge1,2,3,7,19,59,203,1016,4931,18092,189776,1164995</span> for <span class="math inline">n\le12</span> (the <span class="math inline">t_n</span> give <span class="math inline">1,1,2,3,7,16,41,105,274,715,1871,4896</span>).</li>
+<li>Why the paper stopped at <span class="math inline">t_n</span>: its best matrices have well-signed inverses, so the column sums in (23) nearly cancel (for (4.1), (5.1), (6.1) the sum of squares is 2). Sign changes of rows and columns of the <span class="math inline">(\pm1)</span> form remove the cancellation.</li>
+</ul>
+<p>[external — verify] The same quantity appears later as the weight size of threshold gates and as “flat simplices” in Alon–Vũ (1997).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1984_03_anti_hadamard.html" title="Anti-Hadamard Matrices">P-1984_03_anti_hadamard</a> pp.124–125 [pdf 12–13] — posed, with the two bounds</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-anti-hadamard-matrices-and-the-functions-lambda-sigma-chi-mu.html" title="Anti hadamard matrices and the functions lambda sigma chi mu">O-anti-hadamard-matrices-and-the-functions-lambda-sigma-chi-mu</a>, <a class="wl wl-R" href="../zk/R-triangular-zero-one-matrices-have-inverse-entries-at-most-fibonacci.html" title="Triangular zero one matrices have inverse entries at most fibonacci">R-triangular-zero-one-matrices-have-inverse-entries-at-most-fibonacci</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-determinant-of-the-hamming-distance-matrix-of-a-full-dimensional-set-in-the-cube.html" title="Determinant of the hamming distance matrix of a full dimensional set in the cube">R-determinant-of-the-hamming-distance-matrix-of-a-full-dimensional-set-in-the-cube</a> — simplices with vertices in the cube again: there the volume, here the height.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1984_03_anti_hadamard.html" title="Anti-Hadamard Matrices">P-1984_03_anti_hadamard</a></li>
+<li><code>could-apply-to</code> ← <a class="wl wl-P" href="../papers/P-1984_03_anti_hadamard.html" title="Anti-Hadamard Matrices">P-1984_03_anti_hadamard</a> (the map <span class="math inline">\phi</span> and Theorem 2; reader) — <strong>priority: high</strong> (batch 17): the identity makes the hyperplane problem the same problem as <span class="math inline">\mu_\pm(n+1)</span>.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1984_03_anti_hadamard.html">Anti-Hadamard Matrices</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-coding-theory.html">Coding theory and finite geometry</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-triangular-zero-one-matrices-have-inverse-entries-at-most-fibonacci.html">R-triangular-zero-one-matrices-have-inverse-entries-at-most-fibonacci</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-17.html">Batch 17</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

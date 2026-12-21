@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E4-distance-cofactor.py · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+
+</head>
+<body class="code">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a class="here" href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="code-page"><header class="doc-head"><p class="kicker"><a href="index.html">Code</a> · <span class="mono">brain/writing/code/E4-distance-cofactor.py</span> · 93 lines</p><h1 class="mono-title">E4-distance-cofactor.py</h1></header><pre class="docstring">E4 -- Graham &amp; Winkler, "On isometric embeddings of graphs", Trans. AMS 288 (1985), p.532.
+
+Printed: "any tree T_n with n edges has exactly n blocks, each being a single edge K_2 having det(D(K_2)) = -1,
+cof(K_2) = 2."  Here cof(H) is the sum of the cofactors of the distance matrix D(H).
+Check: cof D(K_2) = -2.  With the [GHH] block formulas
+    cof D(G) = prod_k cof D(G_k),   det D(G) = sum_k det D(G_k) prod_{i != k} cof D(G_i),
+the value -2 gives det D(T_n) = n(-1)(-2)^(n-1) = (-1)^n n 2^(n-1) (Graham-Pollak, the paper's (2)) and
+cof D(T_n) = (-2)^n; the printed +2 gives -n 2^(n-1), wrong in sign for every even n.
+We verify on every tree with at most 8 vertices (Pruefer codes) in exact integer arithmetic.  --quick: &lt;= 7 vertices.</pre><div class="run"><p><strong>Run</strong> from the repository root (Python 3, standard library only):</p><pre class="cmd">python3 brain/writing/code/E4-distance-cofactor.py   # options: --quick</pre><p><a class="button" href="files/E4-distance-cofactor.py" download>Download E4-distance-cofactor.py</a></p></div><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource python numberLines"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-label="1"></a><span class="co">#!/usr/bin/env python3</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-label="2"></a><span class="co">&quot;&quot;&quot;E4 -- Graham &amp; Winkler, &quot;On isometric embeddings of graphs&quot;, Trans. AMS 288 (1985), p.532.</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-label="3"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-label="4"></a><span class="co">Printed: &quot;any tree T_n with n edges has exactly n blocks, each being a single edge K_2 having det(D(K_2)) = -1,</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-label="5"></a><span class="co">cof(K_2) = 2.&quot;  Here cof(H) is the sum of the cofactors of the distance matrix D(H).</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-label="6"></a><span class="co">Check: cof D(K_2) = -2.  With the [GHH] block formulas</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-label="7"></a><span class="co">    cof D(G) = prod_k cof D(G_k),   det D(G) = sum_k det D(G_k) prod_{i != k} cof D(G_i),</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-label="8"></a><span class="co">the value -2 gives det D(T_n) = n(-1)(-2)^(n-1) = (-1)^n n 2^(n-1) (Graham-Pollak, the paper&#39;s (2)) and</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-label="9"></a><span class="co">cof D(T_n) = (-2)^n; the printed +2 gives -n 2^(n-1), wrong in sign for every even n.</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-label="10"></a><span class="co">We verify on every tree with at most 8 vertices (Pruefer codes) in exact integer arithmetic.  --quick: &lt;= 7 vertices.</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-label="11"></a><span class="co">&quot;&quot;&quot;</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-label="12"></a><span class="im">import</span> sys, itertools, time</span>
+<span id="cb3-13"><a href="#cb3-13" aria-label="13"></a><span class="im">from</span> fractions <span class="im">import</span> Fraction</span>
+<span id="cb3-14"><a href="#cb3-14" aria-label="14"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-label="15"></a>QUICK <span class="op">=</span> <span class="st">&#39;--quick&#39;</span> <span class="kw">in</span> sys.argv</span>
+<span id="cb3-16"><a href="#cb3-16" aria-label="16"></a>T0 <span class="op">=</span> time.time()</span>
+<span id="cb3-17"><a href="#cb3-17" aria-label="17"></a></span>
+<span id="cb3-18"><a href="#cb3-18" aria-label="18"></a><span class="kw">def</span> ok(cond, msg):</span>
+<span id="cb3-19"><a href="#cb3-19" aria-label="19"></a>    <span class="cf">if</span> <span class="kw">not</span> cond:</span>
+<span id="cb3-20"><a href="#cb3-20" aria-label="20"></a>        <span class="bu">print</span>(<span class="st">&#39;FAIL:&#39;</span>, msg)<span class="op">;</span> sys.exit(<span class="dv">1</span>)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-label="21"></a></span>
+<span id="cb3-22"><a href="#cb3-22" aria-label="22"></a><span class="kw">def</span> det(M):</span>
+<span id="cb3-23"><a href="#cb3-23" aria-label="23"></a>    A <span class="op">=</span> [[Fraction(x) <span class="cf">for</span> x <span class="kw">in</span> row] <span class="cf">for</span> row <span class="kw">in</span> M]<span class="op">;</span> n <span class="op">=</span> <span class="bu">len</span>(A)<span class="op">;</span> d <span class="op">=</span> Fraction(<span class="dv">1</span>)</span>
+<span id="cb3-24"><a href="#cb3-24" aria-label="24"></a>    <span class="cf">for</span> c <span class="kw">in</span> <span class="bu">range</span>(n):</span>
+<span id="cb3-25"><a href="#cb3-25" aria-label="25"></a>        p <span class="op">=</span> <span class="bu">next</span>((r <span class="cf">for</span> r <span class="kw">in</span> <span class="bu">range</span>(c, n) <span class="cf">if</span> A[r][c] <span class="op">!=</span> <span class="dv">0</span>), <span class="va">None</span>)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-label="26"></a>        <span class="cf">if</span> p <span class="kw">is</span> <span class="va">None</span>: <span class="cf">return</span> <span class="dv">0</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-label="27"></a>        <span class="cf">if</span> p <span class="op">!=</span> c: A[c], A[p] <span class="op">=</span> A[p], A[c]<span class="op">;</span> d <span class="op">=</span> <span class="op">-</span>d</span>
+<span id="cb3-28"><a href="#cb3-28" aria-label="28"></a>        d <span class="op">*=</span> A[c][c]</span>
+<span id="cb3-29"><a href="#cb3-29" aria-label="29"></a>        <span class="cf">for</span> r <span class="kw">in</span> <span class="bu">range</span>(c <span class="op">+</span> <span class="dv">1</span>, n):</span>
+<span id="cb3-30"><a href="#cb3-30" aria-label="30"></a>            f <span class="op">=</span> A[r][c] <span class="op">/</span> A[c][c]</span>
+<span id="cb3-31"><a href="#cb3-31" aria-label="31"></a>            <span class="cf">if</span> f:</span>
+<span id="cb3-32"><a href="#cb3-32" aria-label="32"></a>                <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(c, n): A[r][k] <span class="op">-=</span> f <span class="op">*</span> A[c][k]</span>
+<span id="cb3-33"><a href="#cb3-33" aria-label="33"></a>    <span class="cf">return</span> <span class="bu">int</span>(d)</span>
+<span id="cb3-34"><a href="#cb3-34" aria-label="34"></a></span>
+<span id="cb3-35"><a href="#cb3-35" aria-label="35"></a><span class="kw">def</span> cof(M):</span>
+<span id="cb3-36"><a href="#cb3-36" aria-label="36"></a>    <span class="co">&quot;&quot;&quot;sum of all cofactors = sum_{i,j} (-1)^{i+j} det(M minus row i, column j)&quot;&quot;&quot;</span></span>
+<span id="cb3-37"><a href="#cb3-37" aria-label="37"></a>    n <span class="op">=</span> <span class="bu">len</span>(M)<span class="op">;</span> s <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb3-38"><a href="#cb3-38" aria-label="38"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n):</span>
+<span id="cb3-39"><a href="#cb3-39" aria-label="39"></a>        <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(n):</span>
+<span id="cb3-40"><a href="#cb3-40" aria-label="40"></a>            minor <span class="op">=</span> [row[:j] <span class="op">+</span> row[j <span class="op">+</span> <span class="dv">1</span>:] <span class="cf">for</span> k, row <span class="kw">in</span> <span class="bu">enumerate</span>(M) <span class="cf">if</span> k <span class="op">!=</span> i]</span>
+<span id="cb3-41"><a href="#cb3-41" aria-label="41"></a>            s <span class="op">+=</span> (<span class="op">-</span><span class="dv">1</span>) <span class="op">**</span> (i <span class="op">+</span> j) <span class="op">*</span> (det(minor) <span class="cf">if</span> minor <span class="cf">else</span> <span class="dv">1</span>)</span>
+<span id="cb3-42"><a href="#cb3-42" aria-label="42"></a>    <span class="cf">return</span> s</span>
+<span id="cb3-43"><a href="#cb3-43" aria-label="43"></a></span>
+<span id="cb3-44"><a href="#cb3-44" aria-label="44"></a>DK2 <span class="op">=</span> [[<span class="dv">0</span>, <span class="dv">1</span>], [<span class="dv">1</span>, <span class="dv">0</span>]]</span>
+<span id="cb3-45"><a href="#cb3-45" aria-label="45"></a>ok(det(DK2) <span class="op">==</span> <span class="op">-</span><span class="dv">1</span>, <span class="st">&#39;det D(K2) = -1&#39;</span>)</span>
+<span id="cb3-46"><a href="#cb3-46" aria-label="46"></a>ok(cof(DK2) <span class="op">==</span> <span class="op">-</span><span class="dv">2</span>, <span class="st">&#39;cof D(K2) = -2&#39;</span>)</span>
+<span id="cb3-47"><a href="#cb3-47" aria-label="47"></a><span class="bu">print</span>(<span class="st">&#39;D(K2) = [[0,1],[1,0]]: det = </span><span class="sc">%d</span><span class="st">, cofactors C11 = C22 = 0, C12 = C21 = -1, cof = </span><span class="sc">%d</span><span class="st"> (printed: 2)&#39;</span></span>
+<span id="cb3-48"><a href="#cb3-48" aria-label="48"></a>      <span class="op">%</span> (det(DK2), cof(DK2)))</span>
+<span id="cb3-49"><a href="#cb3-49" aria-label="49"></a></span>
+<span id="cb3-50"><a href="#cb3-50" aria-label="50"></a><span class="kw">def</span> prufer_trees(V):</span>
+<span id="cb3-51"><a href="#cb3-51" aria-label="51"></a>    <span class="cf">if</span> V <span class="op">==</span> <span class="dv">2</span>:</span>
+<span id="cb3-52"><a href="#cb3-52" aria-label="52"></a>        <span class="cf">yield</span> [(<span class="dv">0</span>, <span class="dv">1</span>)]<span class="op">;</span> <span class="cf">return</span></span>
+<span id="cb3-53"><a href="#cb3-53" aria-label="53"></a>    <span class="cf">for</span> seq <span class="kw">in</span> itertools.product(<span class="bu">range</span>(V), repeat<span class="op">=</span>V <span class="op">-</span> <span class="dv">2</span>):</span>
+<span id="cb3-54"><a href="#cb3-54" aria-label="54"></a>        deg <span class="op">=</span> [<span class="dv">1</span>] <span class="op">*</span> V</span>
+<span id="cb3-55"><a href="#cb3-55" aria-label="55"></a>        <span class="cf">for</span> x <span class="kw">in</span> seq: deg[x] <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb3-56"><a href="#cb3-56" aria-label="56"></a>        edges <span class="op">=</span> []<span class="op">;</span> seq <span class="op">=</span> <span class="bu">list</span>(seq)</span>
+<span id="cb3-57"><a href="#cb3-57" aria-label="57"></a>        <span class="cf">for</span> x <span class="kw">in</span> seq:</span>
+<span id="cb3-58"><a href="#cb3-58" aria-label="58"></a>            leaf <span class="op">=</span> <span class="bu">min</span>(i <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(V) <span class="cf">if</span> deg[i] <span class="op">==</span> <span class="dv">1</span>)</span>
+<span id="cb3-59"><a href="#cb3-59" aria-label="59"></a>            edges.append((leaf, x))<span class="op">;</span> deg[leaf] <span class="op">-=</span> <span class="dv">1</span><span class="op">;</span> deg[x] <span class="op">-=</span> <span class="dv">1</span></span>
+<span id="cb3-60"><a href="#cb3-60" aria-label="60"></a>        u, v <span class="op">=</span> [i <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(V) <span class="cf">if</span> deg[i] <span class="op">==</span> <span class="dv">1</span>]</span>
+<span id="cb3-61"><a href="#cb3-61" aria-label="61"></a>        edges.append((u, v))<span class="op">;</span> <span class="cf">yield</span> edges</span>
+<span id="cb3-62"><a href="#cb3-62" aria-label="62"></a></span>
+<span id="cb3-63"><a href="#cb3-63" aria-label="63"></a><span class="kw">def</span> dist_matrix(V, edges):</span>
+<span id="cb3-64"><a href="#cb3-64" aria-label="64"></a>    adj <span class="op">=</span> [[] <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(V)]</span>
+<span id="cb3-65"><a href="#cb3-65" aria-label="65"></a>    <span class="cf">for</span> u, v <span class="kw">in</span> edges: adj[u].append(v)<span class="op">;</span> adj[v].append(u)</span>
+<span id="cb3-66"><a href="#cb3-66" aria-label="66"></a>    D <span class="op">=</span> []</span>
+<span id="cb3-67"><a href="#cb3-67" aria-label="67"></a>    <span class="cf">for</span> s <span class="kw">in</span> <span class="bu">range</span>(V):</span>
+<span id="cb3-68"><a href="#cb3-68" aria-label="68"></a>        d <span class="op">=</span> [<span class="op">-</span><span class="dv">1</span>] <span class="op">*</span> V<span class="op">;</span> d[s] <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> Q <span class="op">=</span> [s]</span>
+<span id="cb3-69"><a href="#cb3-69" aria-label="69"></a>        <span class="cf">for</span> x <span class="kw">in</span> Q:</span>
+<span id="cb3-70"><a href="#cb3-70" aria-label="70"></a>            <span class="cf">for</span> y <span class="kw">in</span> adj[x]:</span>
+<span id="cb3-71"><a href="#cb3-71" aria-label="71"></a>                <span class="cf">if</span> d[y] <span class="op">&lt;</span> <span class="dv">0</span>: d[y] <span class="op">=</span> d[x] <span class="op">+</span> <span class="dv">1</span><span class="op">;</span> Q.append(y)</span>
+<span id="cb3-72"><a href="#cb3-72" aria-label="72"></a>        D.append(d)</span>
+<span id="cb3-73"><a href="#cb3-73" aria-label="73"></a>    <span class="cf">return</span> D</span>
+<span id="cb3-74"><a href="#cb3-74" aria-label="74"></a></span>
+<span id="cb3-75"><a href="#cb3-75" aria-label="75"></a>Vmax <span class="op">=</span> <span class="dv">7</span> <span class="cf">if</span> QUICK <span class="cf">else</span> <span class="dv">8</span></span>
+<span id="cb3-76"><a href="#cb3-76" aria-label="76"></a>seen <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb3-77"><a href="#cb3-77" aria-label="77"></a><span class="cf">for</span> V <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, Vmax <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb3-78"><a href="#cb3-78" aria-label="78"></a>    n <span class="op">=</span> V <span class="op">-</span> <span class="dv">1</span></span>
+<span id="cb3-79"><a href="#cb3-79" aria-label="79"></a>    shapes <span class="op">=</span> <span class="bu">set</span>()</span>
+<span id="cb3-80"><a href="#cb3-80" aria-label="80"></a>    <span class="cf">for</span> edges <span class="kw">in</span> prufer_trees(V):</span>
+<span id="cb3-81"><a href="#cb3-81" aria-label="81"></a>        D <span class="op">=</span> dist_matrix(V, edges)</span>
+<span id="cb3-82"><a href="#cb3-82" aria-label="82"></a>        key <span class="op">=</span> <span class="bu">tuple</span>(<span class="bu">sorted</span>(<span class="bu">sum</span>(row) <span class="cf">for</span> row <span class="kw">in</span> D))      <span class="co"># cheap dedup of isomorphic copies</span></span>
+<span id="cb3-83"><a href="#cb3-83" aria-label="83"></a>        <span class="cf">if</span> key <span class="kw">in</span> shapes: <span class="cf">continue</span></span>
+<span id="cb3-84"><a href="#cb3-84" aria-label="84"></a>        shapes.add(key)<span class="op">;</span> seen <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb3-85"><a href="#cb3-85" aria-label="85"></a>        dD, cD <span class="op">=</span> det(D), cof(D)</span>
+<span id="cb3-86"><a href="#cb3-86" aria-label="86"></a>        ok(dD <span class="op">==</span> (<span class="op">-</span><span class="dv">1</span>) <span class="op">**</span> n <span class="op">*</span> n <span class="op">*</span> <span class="dv">2</span> <span class="op">**</span> (n <span class="op">-</span> <span class="dv">1</span>), <span class="st">&#39;Graham-Pollak det formula&#39;</span>)</span>
+<span id="cb3-87"><a href="#cb3-87" aria-label="87"></a>        ok(cD <span class="op">==</span> (<span class="op">-</span><span class="dv">2</span>) <span class="op">**</span> n, <span class="st">&#39;cof D(T) = (-2)^n&#39;</span>)</span>
+<span id="cb3-88"><a href="#cb3-88" aria-label="88"></a>        ok(dD <span class="op">==</span> n <span class="op">*</span> (<span class="op">-</span><span class="dv">1</span>) <span class="op">*</span> (<span class="op">-</span><span class="dv">2</span>) <span class="op">**</span> (n <span class="op">-</span> <span class="dv">1</span>), <span class="st">&#39;GHH with cof(K2) = -2&#39;</span>)</span>
+<span id="cb3-89"><a href="#cb3-89" aria-label="89"></a>        <span class="cf">if</span> n <span class="op">%</span> <span class="dv">2</span> <span class="op">==</span> <span class="dv">0</span>: ok(dD <span class="op">!=</span> n <span class="op">*</span> (<span class="op">-</span><span class="dv">1</span>) <span class="op">*</span> <span class="dv">2</span> <span class="op">**</span> (n <span class="op">-</span> <span class="dv">1</span>), <span class="st">&#39;GHH with +2 has the wrong sign for even n&#39;</span>)</span>
+<span id="cb3-90"><a href="#cb3-90" aria-label="90"></a><span class="bu">print</span>(<span class="st">&#39;trees with &lt;= </span><span class="sc">%d</span><span class="st"> vertices (</span><span class="sc">%d</span><span class="st"> checked): det D = (-1)^n n 2^(n-1) = n(-1)(-2)^(n-1), cof D = (-2)^n; &#39;</span></span>
+<span id="cb3-91"><a href="#cb3-91" aria-label="91"></a>      <span class="st">&#39;with cof(K2) = +2 the block formula gives -n 2^(n-1)&#39;</span> <span class="op">%</span> (Vmax, seen))</span>
+<span id="cb3-92"><a href="#cb3-92" aria-label="92"></a><span class="bu">print</span>(<span class="st">&#39;</span><span class="ch">\n</span><span class="st">PASS  E4: cof D(K2) = -2, not 2 (</span><span class="sc">%.1f</span><span class="st">s)&#39;</span> <span class="op">%</span> (time.time() <span class="op">-</span> T0))</span></code></pre></div></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+
+<script src="../js/site.js" defer></script>
+</body>
+</html>

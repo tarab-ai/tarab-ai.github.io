@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch 38 log — 2016–17: matrix cover polynomial, time-restricted LPT, flip/horseshoe shuffles, juggling cards, drop polynomials, tree parking, Euclidean Ramsey (manuscript) · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a class="here" href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#papers-read">Papers read</a></li><li class="l2"><a href="#published-errata">Published errata</a></li><li class="l2"><a href="#notes-created-33">Notes created (33)</a></li><li class="l2"><a href="#notes-extended-append-only">Notes extended (append-only)</a></li><li class="l2"><a href="#candidate-links">Candidate links</a></li><li class="l2"><a href="#answers-partial-answers-found">Answers / partial answers found</a></li><li class="l2"><a href="#uncited-precedents">Uncited precedents</a></li><li class="l2"><a href="#same-problem-pairs">Same-problem pairs</a></li><li class="l2"><a href="#problems-hit">Problems hit</a></li><li class="l2"><a href="#errata-found-by-reading">Errata found by reading</a></li><li class="l2"><a href="#most-interesting">Most interesting</a></li></ol></details></nav><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Method</a> · <span class="mono">zk/_log/batch-38.md</span></p><h1>Batch 38 log — 2016–17: matrix cover polynomial, time-restricted LPT, flip/horseshoe shuffles, juggling cards, drop polynomials, tree parking, Euclidean Ramsey (manuscript)</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p>
+<p>reader_model: opus-5.5</p>
+<p><strong>Checks file.</strong> Computations are in <code><a class="ref" href="../code/batch-38-checks.html">_log/batch-38-checks.py</a></code>. It needs only plain <code>python3</code> and the standard library, runs clean in about 6 s, exits 0, and ends with <code>ALL BATCH-38 CHECKS PASSED</code>.</p>
+<ul>
+<li>Blocks: <code>16_04</code>, <code>16_05</code>, <code>16_06</code>, <code>17_01</code>, <code>17_02</code>, <code>17_03</code>, <code>17_04</code>.</li>
+<li>To run a single block: <code>python3 <a class="ref" href="../code/batch-38-checks.html">batch-38-checks.py</a> 16_06</code>.</li>
+</ul>
+<p><strong>Scratch scripts.</strong> These use the <code>b38_</code> prefix in the session scratchpad, outside the repo:</p>
+<ul>
+<li><code>b38_p4*.py</code>: <span class="math inline">P_4</span> brute force and formula fitting.</li>
+<li><code>b38_loc.py</code>: page locator.</li>
+<li><code>b38_install.py</code>: exclusive-create installer.</li>
+<li><code>b38_append.py</code>: append-in-section editor, with inputs <code>b38_app1–5.txt</code>.</li>
+</ul>
+<h2 id="papers-read">Papers read</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>id</th>
+<th>depth</th>
+<th>notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2016_04_cover.html" title="The matrix cover polynomial">2016_04_cover</a></td>
+<td>deep</td>
+<td>Chung–Graham: the matrix cover polynomial (preprint of J. Comb. 7 (2016))</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2016_05_worst_case.html" title="Worst-case analysis of the LPT algorithm for single processor scheduling with time restrictions">2016_05_worst_case</a></td>
+<td>deep</td>
+<td>Braun–Chung–Graham: LPT/list scheduling, ≤B jobs per unit window (OR Spectrum 2016)</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2014_04_bradley.html" title="Single processor scheduling with time restrictions">2014_04_bradley</a></td>
+<td>skim (dup)</td>
+<td><strong>catalog error</strong>: not a version of <a class="ref wl-P" href="../papers/P-2016_05_worst_case.html" title="Worst-case analysis of the LPT algorithm for single processor scheduling with time restrictions">2016_05</a>. It is the predecessor 2014a (J. Sched. 17, 399–403): the <span class="math inline">\frac43</span> bound for <span class="math inline">B=2</span>, constant 3 for <span class="math inline">B\ge3</span>, NP-hardness for variable <span class="math inline">B</span>. Covered in P-2016_05.</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2016_06_horseshoe.html" title="The Mathematics of the Flip and Horseshoe Shuffles">2016_06_horseshoe</a></td>
+<td>deep</td>
+<td>Butler–Diaconis–Graham: flip and horseshoe shuffles (Monthly 2016)</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2017_01_cards.html" title="Juggling card sequences">2017_01_cards</a></td>
+<td>deep</td>
+<td>Butler–Chung–Cummings–Graham: juggling card sequences (J. Comb. 2017)</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2017_02_drop_poly.html" title="The drop polynomial of a weighted digraph">2017_02_drop_poly</a></td>
+<td>deep</td>
+<td>Chung–Graham: the drop polynomial of a weighted digraph (JCTB 2017)</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2017_03_parking.html" title="Parking distributions on trees">2017_03_parking</a></td>
+<td>deep</td>
+<td>Butler–Graham–Yan: parking distributions on trees (EJC 2017)</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2017_04_Euclidean.html" title="Euclidean Ramsey Theory (Handbook chapter 11, LaTeX manuscript)">2017_04_Euclidean</a></td>
+<td>deep (diff)</td>
+<td>Handbook ch. 11 manuscript. Word-for-word the <a class="ref wl-P" href="../papers/P-1997_04_euclidean_ramsey.html" title="Euclidean Ramsey Theory (Handbook of Discrete and Computational Geometry, Chapter 11)">1997_04</a> corpus text (2004 edition), pre-2003 state ([Nech00] “to appear”). Not new content.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="published-errata">Published errata</h2>
+<ul>
+<li><strong><a class="ref wl-P" href="../papers/P-2017_02_drop_poly.html" title="The drop polynomial of a weighted digraph">2017_02</a></strong> (<code>sources/other/2017_02_errata.txt</code>, recorded in P-2017_02 as “(published errata)”): Figure 3 (p.67), right side. The arrows “uv to a” and “c to uv” should be “uv to d” and “b to uv”: contraction keeps in-edges of <span class="math inline">u</span> and out-edges of <span class="math inline">v</span>. Batch 39 notes that <a class="ref wl-P" href="../papers/P-2018_04_Vancouver.html" title="The digraph drop polynomial">2018_04</a>’s Figure 1 already draws this correctly.</li>
+<li>No other paper in this batch has a filed erratum.</li>
+</ul>
+<h2 id="notes-created-33">Notes created (33)</h2>
+<ul>
+<li><strong>papers (7):</strong> <a class="ref wl-P" href="../papers/P-2016_04_cover.html" title="The matrix cover polynomial">P-2016_04_cover</a>, <a class="ref wl-P" href="../papers/P-2016_05_worst_case.html" title="Worst-case analysis of the LPT algorithm for single processor scheduling with time restrictions">P-2016_05_worst_case</a>, <a class="ref wl-P" href="../papers/P-2016_06_horseshoe.html" title="The Mathematics of the Flip and Horseshoe Shuffles">P-2016_06_horseshoe</a>, <a class="ref wl-P" href="../papers/P-2017_01_cards.html" title="Juggling card sequences">P-2017_01_cards</a>, <a class="ref wl-P" href="../papers/P-2017_02_drop_poly.html" title="The drop polynomial of a weighted digraph">P-2017_02_drop_poly</a>, <a class="ref wl-P" href="../papers/P-2017_03_parking.html" title="Parking distributions on trees">P-2017_03_parking</a>, <a class="ref wl-P" href="../papers/P-2017_04_Euclidean.html" title="Euclidean Ramsey Theory (Handbook chapter 11, LaTeX manuscript)">P-2017_04_Euclidean</a></li>
+<li><strong>results (7):</strong>
+<ul>
+<li><a class="ref wl-R" href="../zk/R-matrix-cover-polynomial-deletion-contraction-reciprocity-and-symmetric-function-version.html" title="Matrix cover polynomial deletion contraction reciprocity and symmetric function version">R-matrix-cover-polynomial-deletion-contraction-reciprocity-and-symmetric-function-version</a></li>
+<li><a class="ref wl-R" href="../zk/R-unit-window-capacity-scheduling-list-and-lpt-worst-case-bounds.html" title="Unit window capacity scheduling list and lpt worst case bounds">R-unit-window-capacity-scheduling-list-and-lpt-worst-case-bounds</a></li>
+<li><a class="ref wl-R" href="../zk/R-horseshoe-and-flip-shuffle-groups-via-faro-shuffles-of-twice-the-deck.html" title="Horseshoe and flip shuffle groups via faro shuffles of twice the deck">R-horseshoe-and-flip-shuffle-groups-via-faro-shuffles-of-twice-the-deck</a></li>
+<li><a class="ref wl-R" href="../zk/R-shortest-horseshoe-route-to-the-top-is-an-elmsley-problem-in-the-doubled-faro-deck.html" title="Shortest horseshoe route to the top is an elmsley problem in the doubled faro deck">R-shortest-horseshoe-route-to-the-top-is-an-elmsley-problem-in-the-doubled-faro-deck</a> (reader’s result)</li>
+<li><a class="ref wl-R" href="../zk/R-juggling-card-sequences-stirling-counts-narayana-crossings-and-one-over-b-cycles.html" title="Juggling card sequences stirling counts narayana crossings and one over b cycles">R-juggling-card-sequences-stirling-counts-narayana-crossings-and-one-over-b-cycles</a></li>
+<li><a class="ref wl-R" href="../zk/R-binomial-drop-polynomial-of-a-digraph-deletion-contraction-acyclic-orientations-and-reciprocity.html" title="Binomial drop polynomial of a digraph deletion contraction acyclic orientations and reciprocity">R-binomial-drop-polynomial-of-a-digraph-deletion-contraction-acyclic-orientations-and-reciprocity</a></li>
+<li><a class="ref wl-R" href="../zk/R-parking-distributions-on-rooted-trees-characterisation-generating-functions-and-log-concavity.html" title="Parking distributions on rooted trees characterisation generating functions and log concavity">R-parking-distributions-on-rooted-trees-characterisation-generating-functions-and-log-concavity</a></li>
+</ul></li>
+<li><strong>questions (13):</strong> None overlaps the Erdős–Graham monograph (P-1980_11 has no scheduling, shuffle, juggling, parking or cover-polynomial items).
+<ul>
+<li><a class="ref wl-Q" href="../zk/Q-study-chows-signed-path-cycle-symmetric-function-xi-hat.html" title="Study chows signed path cycle symmetric function xi hat">Q-study-chows-signed-path-cycle-symmetric-function-xi-hat</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-expand-the-matrix-cover-symmetric-function-in-other-bases.html" title="Expand the matrix cover symmetric function in other bases">Q-expand-the-matrix-cover-symmetric-function-in-other-bases</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-rook-polynomial-descent-and-p-partition-connections-of-the-matrix-cover-polynomial.html" title="Rook polynomial descent and p partition connections of the matrix cover polynomial">Q-rook-polynomial-descent-and-p-partition-connections-of-the-matrix-cover-polynomial</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-is-single-processor-scheduling-with-time-restrictions-np-hard-for-fixed-b.html" title="Is single processor scheduling with time restrictions np hard for fixed b">Q-is-single-processor-scheduling-with-time-restrictions-np-hard-for-fixed-b</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-heuristics-beating-lpt-for-time-restricted-scheduling.html" title="Heuristics beating lpt for time restricted scheduling">Q-heuristics-beating-lpt-for-time-restricted-scheduling</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-multiprocessor-and-resource-variants-of-time-restricted-scheduling.html" title="Multiprocessor and resource variants of time restricted scheduling">Q-multiprocessor-and-resource-variants-of-time-restricted-scheduling</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-moving-the-ith-card-to-the-top-with-horseshoe-shuffles.html" title="Moving the ith card to the top with horseshoe shuffles">Q-moving-the-ith-card-to-the-top-with-horseshoe-shuffles</a> (status open, with the reader’s candidate answer)</li>
+<li><a class="ref wl-Q" href="../zk/Q-crossing-number-counts-p-2k-of-primitive-juggling-card-sequences.html" title="Crossing number counts p 2k of primitive juggling card sequences">Q-crossing-number-counts-p-2k-of-primitive-juggling-card-sequences</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-analogue-of-the-acyclic-drop-free-formula-for-higher-binomial-drop-polynomials.html" title="Analogue of the acyclic drop free formula for higher binomial drop polynomials">Q-analogue-of-the-acyclic-drop-free-formula-for-higher-binomial-drop-polynomials</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-general-theory-of-well-defined-deletion-contraction-invariants.html" title="General theory of well defined deletion contraction invariants">Q-general-theory-of-well-defined-deletion-contraction-invariants</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-distinct-rooted-trees-with-equal-parking-distribution-counts-or-generating-functions.html" title="Distinct rooted trees with equal parking distribution counts or generating functions">Q-distinct-rooted-trees-with-equal-parking-distribution-counts-or-generating-functions</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-closed-form-for-the-bump-q-analogue-of-caterpillar-parking-distributions.html" title="Closed form for the bump q analogue of caterpillar parking distributions">Q-closed-form-for-the-bump-q-analogue-of-caterpillar-parking-distributions</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-other-tree-families-with-explicit-parking-distribution-counts.html" title="Other tree families with explicit parking distribution counts">Q-other-tree-families-with-explicit-parking-distribution-counts</a></li>
+<li>The <a class="ref wl-P" href="../papers/P-2017_02_drop_poly.html" title="The drop polynomial of a weighted digraph">2017_02</a> complexity question was <strong>not</strong> duplicated. Batch 39 had just created <a class="ref wl-Q" href="../zk/Q-complexity-of-evaluating-the-drop-polynomial-of-a-weighted-digraph.html" title="Complexity of evaluating the drop polynomial of a weighted digraph">Q-complexity-of-evaluating-the-drop-polynomial-of-a-weighted-digraph</a> from <a class="ref wl-P" href="../papers/P-2018_04_Vancouver.html" title="The digraph drop polynomial">2018_04</a>; <a class="ref wl-P" href="../papers/P-2017_02_drop_poly.html" title="The drop polynomial of a weighted digraph">2017_02</a>’s earlier one-variable version is appended there.</li>
+</ul></li>
+<li><strong>objects (3):</strong> <a class="ref wl-O" href="../zk/O-juggling-card-sequence.html" title="Juggling card sequence">O-juggling-card-sequence</a>, <a class="ref wl-O" href="../zk/O-parking-distribution-on-a-rooted-tree.html" title="Parking distribution on a rooted tree">O-parking-distribution-on-a-rooted-tree</a>, <a class="ref wl-O" href="../zk/O-horseshoe-and-flip-shuffles.html" title="Horseshoe and flip shuffles">O-horseshoe-and-flip-shuffles</a></li>
+<li><strong>people (3):</strong> <a class="ref wl-A" href="../zk/A-braun-o.html" title="Oliver Braun">A-braun-o</a>, <a class="ref wl-A" href="../zk/A-rayner-j.html" title="Jeremy Rayner">A-rayner-j</a>, <a class="ref wl-A" href="../zk/A-morrison-k.html" title="Kent E. Morrison">A-morrison-k</a> (Kent Morrison; distinct from <a class="ref wl-A" href="../zk/A-morrison-ja.html" title="John A. Morrison">A-morrison-ja</a>)</li>
+</ul>
+<h2 id="notes-extended-append-only">Notes extended (append-only)</h2>
+<ul>
+<li><strong>Cover/drop:</strong>
+<ul>
+<li><a class="ref wl-Q" href="../zk/Q-symmetric-function-version-of-the-cover-polynomial.html" title="Symmetric function version of the cover polynomial">Q-symmetric-function-version-of-the-cover-polynomial</a> (status → <code>partially:<a class="ref wl-P" href="../papers/P-2016_04_cover.html" title="The matrix cover polynomial">P-2016_04_cover</a></code>, old status kept in comment)</li>
+<li><a class="ref wl-O" href="../zk/O-cover-polynomial-of-a-digraph.html" title="Cover polynomial of a digraph">O-cover-polynomial-of-a-digraph</a></li>
+<li><a class="ref wl-R" href="../zk/R-cover-polynomial-of-a-digraph-counts-path-cycle-covers-and-expands-chromatic-polynomials-by-descents.html" title="Cover polynomial of a digraph counts path cycle covers and expands chromatic polynomials by descents">R-cover-polynomial-of-a-digraph-counts-path-cycle-covers-and-expands-chromatic-polynomials-by-descents</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-which-chromatic-polynomials-are-not-drop-polynomials-of-a-digraph.html" title="Which chromatic polynomials are not drop polynomials of a digraph">Q-which-chromatic-polynomials-are-not-drop-polynomials-of-a-digraph</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-complexity-of-evaluating-the-drop-polynomial-of-a-weighted-digraph.html" title="Complexity of evaluating the drop polynomial of a weighted digraph">Q-complexity-of-evaluating-the-drop-polynomial-of-a-weighted-digraph</a> (batch 39’s)</li>
+<li><a class="ref wl-O" href="../zk/O-two-variable-drop-polynomial-of-a-weighted-digraph.html" title="Two variable drop polynomial of a weighted digraph">O-two-variable-drop-polynomial-of-a-weighted-digraph</a> (batch 39’s)</li>
+<li><a class="ref wl-R" href="../zk/R-binomial-drop-polynomial-of-a-poset-is-the-chromatic-polynomial-of-its-incomparability-graph.html" title="Binomial drop polynomial of a poset is the chromatic polynomial of its incomparability graph">R-binomial-drop-polynomial-of-a-poset-is-the-chromatic-polynomial-of-its-incomparability-graph</a></li>
+<li><a class="ref wl-R" href="../zk/R-drops-and-descents-of-permutations-are-equidistributed.html" title="Drops and descents of permutations are equidistributed">R-drops-and-descents-of-permutations-are-equidistributed</a></li>
+</ul></li>
+<li><strong>Shuffles:</strong>
+<ul>
+<li><a class="ref wl-R" href="../zk/R-the-group-generated-by-in-and-out-shuffles-of-2n-cards.html" title="The group generated by in and out shuffles of 2n cards">R-the-group-generated-by-in-and-out-shuffles-of-2n-cards</a></li>
+<li><a class="ref wl-R" href="../zk/R-shuffles-of-twenty-four-cards-act-on-the-twelve-pairs-as-the-mathieu-group-m12.html" title="Shuffles of twenty four cards act on the twelve pairs as the mathieu group m12">R-shuffles-of-twenty-four-cards-act-on-the-twelve-pairs-as-the-mathieu-group-m12</a></li>
+<li><a class="ref wl-R" href="../zk/R-milk-monge-and-down-and-under-shuffles-and-levy-cycle-types.html" title="Milk monge and down and under shuffles and levy cycle types">R-milk-monge-and-down-and-under-shuffles-and-levy-cycle-types</a></li>
+<li><a class="ref wl-R" href="../zk/R-optimal-in-out-shuffle-word-bringing-card-p-to-position-q.html" title="Optimal in out shuffle word bringing card p to position q">R-optimal-in-out-shuffle-word-bringing-card-p-to-position-q</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-diameter-of-the-perfect-shuffle-group-and-two-card-placement.html" title="Diameter of the perfect shuffle group and two card placement">Q-diameter-of-the-perfect-shuffle-group-and-two-card-placement</a></li>
+<li><a class="ref wl-P" href="../papers/P-1983_05_shuffles.html" title="The Mathematics of Perfect Shuffles">P-1983_05_shuffles</a>, <a class="ref wl-P" href="../papers/P-2007_01_elmsley.html" title="The Solutions to Elmsley&#x27;s Problem">P-2007_01_elmsley</a></li>
+<li><a class="ref wl-O" href="../zk/O-perfect-shuffles-in-and-out-and-the-shuffle-group.html" title="Perfect shuffles in and out and the shuffle group">O-perfect-shuffles-in-and-out-and-the-shuffle-group</a></li>
+</ul></li>
+<li><strong>Juggling/probability:</strong>
+<ul>
+<li><a class="ref wl-T" href="../zk/T-stationary-law-of-a-left-regular-band-walk-by-drawing-cards-without-replacement.html" title="Stationary law of a left regular band walk by drawing cards without replacement">T-stationary-law-of-a-left-regular-band-walk-by-drawing-cards-without-replacement</a></li>
+<li><a class="ref wl-P" href="../papers/P-2012_01_flipping.html" title="Edge flipping in graphs">P-2012_01_flipping</a>, <a class="ref wl-O" href="../zk/O-site-swap-juggling-pattern.html" title="Site swap juggling pattern">O-site-swap-juggling-pattern</a></li>
+<li><a class="ref wl-R" href="../zk/R-primitive-juggling-sequences-counted-by-ferrers-permanents.html" title="Primitive juggling sequences counted by ferrers permanents">R-primitive-juggling-sequences-counted-by-ferrers-permanents</a></li>
+<li><a class="ref wl-R" href="../zk/R-multiplex-juggling-sequences-counted-by-a-transfer-matrix-over-partitions.html" title="Multiplex juggling sequences counted by a transfer matrix over partitions">R-multiplex-juggling-sequences-counted-by-a-transfer-matrix-over-partitions</a></li>
+</ul></li>
+<li><strong>Enumeration:</strong> <a class="ref wl-O" href="../zk/O-runyon-numbers.html" title="Runyon numbers">O-runyon-numbers</a>, <a class="ref wl-R" href="../zk/R-log-concavity-of-counts-of-bounded-nonincreasing-sequences.html" title="Log concavity of counts of bounded nonincreasing sequences">R-log-concavity-of-counts-of-bounded-nonincreasing-sequences</a>, <a class="ref wl-R" href="../zk/R-cycle-lemma-ballot-theorem.html" title="Cycle lemma ballot theorem">R-cycle-lemma-ballot-theorem</a></li>
+<li><strong>Scheduling:</strong>
+<ul>
+<li><a class="ref wl-T" href="../zk/T-weighting-function-and-conservation-of-payments.html" title="Weighting function and conservation of payments">T-weighting-function-and-conservation-of-payments</a></li>
+<li><a class="ref wl-O" href="../zk/O-scheduling-with-limited-resources.html" title="Scheduling with limited resources">O-scheduling-with-limited-resources</a>, <a class="ref wl-R" href="../zk/R-resource-constrained-list-scheduling-bounds.html" title="Resource constrained list scheduling bounds">R-resource-constrained-list-scheduling-bounds</a></li>
+<li><a class="ref wl-R" href="../zk/R-list-scheduling-anomaly-bound.html" title="List scheduling anomaly bound">R-list-scheduling-anomaly-bound</a>, <a class="ref wl-R" href="../zk/R-lpt-bound-four-thirds.html" title="Lpt bound four thirds">R-lpt-bound-four-thirds</a></li>
+<li><a class="ref wl-R" href="../zk/R-interchange-stable-schedules-within-two-minus-two-over-n-plus-one.html" title="Interchange stable schedules within two minus two over n plus one">R-interchange-stable-schedules-within-two-minus-two-over-n-plus-one</a> (thread result: negative)</li>
+</ul></li>
+<li><strong>Euclidean Ramsey:</strong> <a class="ref wl-P" href="../papers/P-1997_04_euclidean_ramsey.html" title="Euclidean Ramsey Theory (Handbook of Discrete and Computational Geometry, Chapter 11)">P-1997_04_euclidean_ramsey</a> and 13 Q notes (Appearances lines):
+<ul>
+<li>spherical $1000, strip, unit square, 4-point circle, Ramsey⇒sphere-Ramsey, hexagon edge-Ramsey</li>
+<li><span class="math inline">W(m)\le2^{m^2}</span>, 4/16 colours, <span class="math inline">\chi(E^n)</span>, non-equilateral triangles</li>
+<li>Erdős–Szekeres, Graham’s squares, Erdős $3000</li>
+</ul></li>
+<li><strong>People:</strong> <a class="ref wl-A" href="../zk/A-butler-s.html" title="Steve Butler">A-butler-s</a>, <a class="ref wl-A" href="../zk/A-chung.html" title="Fan R. K. Chung">A-chung</a>, <a class="ref wl-A" href="../zk/A-diaconis.html" title="Persi Diaconis">A-diaconis</a>, <a class="ref wl-A" href="../zk/A-cummings-j.html" title="Jay Cummings">A-cummings-j</a>, <a class="ref wl-A" href="../zk/A-stong.html" title="Richard Stong">A-stong</a>, <a class="ref wl-A" href="../zk/A-yan-ch.html" title="Catherine H. Yan">A-yan-ch</a></li>
+<li><strong>Hubs</strong> (a “Batch 38 additions” section in each): scheduling-and-worst-case-analysis, combinatorial-probability, enumeration-and-binomial-identities, matchings-and-ordered-sets, ramsey-theory, discrete-geometry, combinatorial-algorithms</li>
+</ul>
+<p><strong>Concurrency.</strong> Batch 39 (2018) was writing the two-variable drop polynomial notes (<a class="ref wl-P" href="../papers/P-2018_04_Vancouver.html" title="The digraph drop polynomial">2018_04</a>) while I worked.</p>
+<ul>
+<li>I re-checked existence before every create, and all creates were exclusive (<code>open(...,'x')</code>).</li>
+<li>I appended to their O-two-variable… and Q-complexity… notes rather than creating parallels.</li>
+<li>At the coordinator’s request I added the reverse <code>same-object?</code> link P-2017_02 → P-2018_04 and <strong>verified the identification</strong> (see candidate links).</li>
+</ul>
+<h2 id="candidate-links">Candidate links</h2>
+<p><strong>priority: high</strong></p>
+<ol type="1">
+<li><code>answers</code> (reader’s candidate) <a class="wl wl-R" href="../zk/R-shortest-horseshoe-route-to-the-top-is-an-elmsley-problem-in-the-doubled-faro-deck.html" title="Shortest horseshoe route to the top is an elmsley problem in the doubled faro deck">R-shortest-horseshoe-route-to-the-top-is-an-elmsley-problem-in-the-doubled-faro-deck</a> → <a class="wl wl-Q" href="../zk/Q-moving-the-ith-card-to-the-top-with-horseshoe-shuffles.html" title="Moving the ith card to the top with horseshoe shuffles">Q-moving-the-ith-card-to-the-top-with-horseshoe-shuffles</a>.
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2016_06_horseshoe.html" title="The Mathematics of the Flip and Horseshoe Shuffles">2016_06</a> poses, as its one open Problem, how to bring card <span class="math inline">i</span> to the top by horseshoe shuffles (“A complete solution is still not known”). Its own Theorem 2 (flip deck = top half of a doubled faro deck) turns this into Elmsley’s problem for <span class="math inline">4n</span> cards, for card <span class="math inline">i</span> or <span class="math inline">4n-1-i</span>.</li>
+<li>Elmsley’s problem is solved by an explicit binary formula in the paper it cites as [1] (<a class="ref wl-P" href="../papers/P-2007_01_elmsley.html" title="The Solutions to Elmsley&#x27;s Problem">2007_01</a>).</li>
+<li>Why it is plausibly decisive: BFS confirms the reduction and the formula’s optimality for every even deck up to 40 and every <span class="math inline">i</span>, and it reproduces Table 2 exactly. Only the in/out bit convention needs a human check.</li>
+</ul></li>
+<li><code>re-proves</code> <a class="wl wl-R" href="../zk/R-horseshoe-and-flip-shuffle-groups-via-faro-shuffles-of-twice-the-deck.html" title="Horseshoe and flip shuffle groups via faro shuffles of twice the deck">R-horseshoe-and-flip-shuffle-groups-via-faro-shuffles-of-twice-the-deck</a> → <a class="wl wl-R" href="../zk/R-the-group-generated-by-in-and-out-shuffles-of-2n-cards.html" title="The group generated by in and out shuffles of 2n cards">R-the-group-generated-by-in-and-out-shuffles-of-2n-cards</a> (DGK 1983, cited as [3]).
+<ul>
+<li>Why it is plausibly decisive: forgetting orientation, the horseshoe shuffle of <span class="math inline">2n</span> cards <em>is</em> the <span class="math inline">4n</span>-card faro acting on centrally symmetric pairs (checked pointwise). So <span class="math inline">\mathrm{Horse}(2n)=\bar G</span>, and Theorem 3, with its two “verified by computer” cases (<span class="math inline">PGL(2,5)</span> at 6, <span class="math inline">M_{12}</span> at 12), is the 1983 theorem’s <span class="math inline">\bar G</span> column.</li>
+<li>The out-horseshoe is Conway’s milk shuffle.</li>
+</ul></li>
+<li><code>same-object</code> / <code>re-proves</code> <a class="wl wl-P" href="../papers/P-2017_02_drop_poly.html" title="The drop polynomial of a weighted digraph">P-2017_02_drop_poly</a> → <a class="wl wl-O" href="../zk/O-cover-polynomial-of-a-digraph.html" title="Cover polynomial of a digraph">O-cover-polynomial-of-a-digraph</a> (<a class="ref wl-P" href="../papers/P-1995_04_cover_polynomial.html" title="On the Cover Polynomial of a Digraph">1995_04</a>), and the verified <code>same-object?</code> with batch 39’s <a class="wl wl-P" href="../papers/P-2018_04_Vancouver.html" title="The digraph drop polynomial">P-2018_04_Vancouver</a>.
+<ul>
+<li>For simple digraphs <span class="math inline">B_D(x)=C(D;x,1)</span>, 1995’s own “binomial drop polynomial”, with the same recursion and reciprocity. 2017 never states this in the one-variable case.</li>
+<li><a class="ref wl-P" href="../papers/P-2018_04_Vancouver.html" title="The digraph drop polynomial">2018_04</a>’s <span class="math inline">B_D(x,y)</span> at <span class="math inline">y=1</span> is exactly 2017’s <span class="math inline">B_D(x)</span> for arbitrary real weights, and 2018’s Theorems 3 and 5 at <span class="math inline">y=1</span> are 2017’s Theorems 7 and 9.</li>
+<li>Why it is plausibly decisive: the lineage 1994 → 1995 → <a class="ref wl-P" href="../papers/P-2016_04_cover.html" title="The matrix cover polynomial">2016_04</a> → <a class="ref wl-P" href="../papers/P-2017_02_drop_poly.html" title="The drop polynomial of a weighted digraph">2017_02</a> → <a class="ref wl-P" href="../papers/P-2018_04_Vancouver.html" title="The digraph drop polynomial">2018_04</a> is a single programme whose middle link hides its debt. The checks make the identities exact, not analogies. 2017’s complexity question is also settled at <span class="math inline">x=0</span>: <span class="math inline">B_D(0)=\operatorname{per}</span>, #P-complete for 0/1 matrices (Valiant) [external — verify].</li>
+</ul></li>
+</ol>
+<p><strong>other</strong></p>
+<ul>
+<li><code>corrects</code> (reader) <a class="ref wl-P" href="../papers/P-2017_01_cards.html" title="Juggling card sequences">2017_01</a>’s “<span class="math inline">P_4</span>” formula. It is <span class="math inline">Q_4=\sum_k\binom nkP_4(k,b)</span>, not <span class="math inline">P_4</span>.
+<ul>
+<li>It agrees with brute force for all <span class="math inline">b\le6</span>, <span class="math inline">n\le12</span>, while <span class="math inline">P_4(7,3)=14\ne35</span>.</li>
+<li>“Cummings’ confirmation” must be of <span class="math inline">Q_4</span>. The table entries at <span class="math inline">(9,6)</span> and <span class="math inline">(11,6)</span> are misprinted.</li>
+</ul></li>
+<li><code>uncited-precedent</code> <a class="wl wl-O" href="../zk/O-scheduling-with-limited-resources.html" title="Scheduling with limited resources">O-scheduling-with-limited-resources</a> / <a class="wl wl-R" href="../zk/R-resource-constrained-list-scheduling-bounds.html" title="Resource constrained list scheduling bounds">R-resource-constrained-list-scheduling-bounds</a> → P-2016_05. 2016 reformulates its model as “<span class="math inline">B</span> processors + one resource”, and 2014a asks for a “resource (such as power)” variant; Garey–Graham 1973/75 are not cited.</li>
+<li><code>analogous-to</code> (uncited) <a class="wl wl-T" href="../zk/T-weighting-function-and-conservation-of-payments.html" title="Weighting function and conservation of payments">T-weighting-function-and-conservation-of-payments</a> → 2014a/2016_05: zero-jobs weighted <span class="math inline">\frac1{B-1}</span>, block contents <span class="math inline">\le2-\theta</span>.</li>
+<li><code>same-object?</code> <a class="wl wl-O" href="../zk/O-juggling-card-sequence.html" title="Juggling card sequence">O-juggling-card-sequence</a> (random cards) ↔︎ bottom-to-random shuffle / <a class="wl wl-T" href="../zk/T-stationary-law-of-a-left-regular-band-walk-by-drawing-cards-without-replacement.html" title="Stationary law of a left regular band walk by drawing cards without replacement">T-stationary-law-of-a-left-regular-band-walk-by-drawing-cards-without-replacement</a>. <a class="ref wl-P" href="../papers/P-2017_01_cards.html" title="Juggling card sequences">2017_01</a> Theorem 2 is an exact <span class="math inline">n</span>-step law; neither paper cites the other.</li>
+<li><code>analogous-to</code> P-2017_03 Theorem 11 ↔︎ <a class="wl wl-R" href="../zk/R-log-concavity-of-counts-of-bounded-nonincreasing-sequences.html" title="Log concavity of counts of bounded nonincreasing sequences">R-log-concavity-of-counts-of-bounded-nonincreasing-sequences</a> (<a class="ref wl-P" href="../papers/P-1980_08_unimodality.html" title="On unimodality for linear extensions of partial orders">1980_08</a>): the same staircase lattice paths, a different log-concavity, uncited.</li>
+<li><code>same-object</code> Narayana: <a class="ref wl-P" href="../papers/P-2017_01_cards.html" title="Juggling card sequences">2017_01</a> Theorem 7 and <a class="ref wl-P" href="../papers/P-2017_03_parking.html" title="Parking distributions on trees">2017_03</a> (path distributions by support, reader) ↔︎ <a class="wl wl-O" href="../zk/O-runyon-numbers.html" title="Runyon numbers">O-runyon-numbers</a> (<a class="ref wl-P" href="../papers/P-1966_03_recurrence.html" title="The Solution of a Certain Recurrence">1966_03</a>).</li>
+<li><code>partially-answers</code> <a class="wl wl-R" href="../zk/R-matrix-cover-polynomial-deletion-contraction-reciprocity-and-symmetric-function-version.html" title="Matrix cover polynomial deletion contraction reciprocity and symmetric function version">R-matrix-cover-polynomial-deletion-contraction-reciprocity-and-symmetric-function-version</a> → <a class="wl wl-Q" href="../zk/Q-symmetric-function-version-of-the-cover-polynomial.html" title="Symmetric function version of the cover polynomial">Q-symmetric-function-version-of-the-cover-polynomial</a> (1995 §8(d)).</li>
+<li><code>could-apply-to</code> P-2017_02 → <a class="wl wl-Q" href="../zk/Q-which-chromatic-polynomials-are-not-drop-polynomials-of-a-digraph.html" title="Which chromatic polynomials are not drop polynomials of a digraph">Q-which-chromatic-polynomials-are-not-drop-polynomials-of-a-digraph</a>: test whether <span class="math inline">C_6</span> and the two other <span class="math inline">n=6</span> exceptions become <span class="math inline">B_D</span> of multidigraphs (hypothesis).</li>
+<li><code>could-apply-to</code> <a class="wl wl-R" href="../zk/R-multiplex-juggling-sequences-counted-by-a-transfer-matrix-over-partitions.html" title="Multiplex juggling sequences counted by a transfer matrix over partitions">R-multiplex-juggling-sequences-counted-by-a-transfer-matrix-over-partitions</a> → <a class="wl wl-Q" href="../zk/Q-crossing-number-counts-p-2k-of-primitive-juggling-card-sequences.html" title="Crossing number counts p 2k of primitive juggling card sequences">Q-crossing-number-counts-p-2k-of-primitive-juggling-card-sequences</a> (transfer matrix with crossing weights).</li>
+<li><code>could-apply-to</code> <a class="wl wl-R" href="../zk/R-resource-constrained-list-scheduling-bounds.html" title="Resource constrained list scheduling bounds">R-resource-constrained-list-scheduling-bounds</a> → <a class="wl wl-Q" href="../zk/Q-multiprocessor-and-resource-variants-of-time-restricted-scheduling.html" title="Multiprocessor and resource variants of time restricted scheduling">Q-multiprocessor-and-resource-variants-of-time-restricted-scheduling</a>.</li>
+<li><code>same-object</code> <a class="wl wl-P" href="../papers/P-2017_04_Euclidean.html" title="Euclidean Ramsey Theory (Handbook chapter 11, LaTeX manuscript)">P-2017_04_Euclidean</a> ↔︎ <a class="wl wl-P" href="../papers/P-1997_04_euclidean_ramsey.html" title="Euclidean Ramsey Theory (Handbook of Discrete and Computational Geometry, Chapter 11)">P-1997_04_euclidean_ramsey</a>.</li>
+</ul>
+<h2 id="answers-partial-answers-found">Answers / partial answers found</h2>
+<ul>
+<li><strong>Horseshoe-Elmsley problem (<a class="ref wl-P" href="../papers/P-2016_06_horseshoe.html" title="The Mathematics of the Flip and Horseshoe Shuffles">2016_06</a>):</strong> reader’s candidate solution via the paper’s own Theorem 2 and <a class="ref wl-P" href="../papers/P-2007_01_elmsley.html" title="The Solutions to Elmsley&#x27;s Problem">2007_01</a> (high-priority link 1).</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2017_02_drop_poly.html" title="The drop polynomial of a weighted digraph">2017_02</a> complexity question:</strong> answered at <span class="math inline">x=0</span> by the paper’s own remark plus Valiant.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2016_04_cover.html" title="The matrix cover polynomial">2016_04</a></strong> re-derives and extends Chow’s answer to 1995’s symmetric-function question.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2016_05_worst_case.html" title="Worst-case analysis of the LPT algorithm for single processor scheduling with time restrictions">2016_05</a></strong> proves 2014a’s conjecture (<span class="math inline">\frac B{B-1}</span>).</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2016_05_worst_case.html" title="Worst-case analysis of the LPT algorithm for single processor scheduling with time restrictions">2016_05</a>’s unproved heuristic-<span class="math inline">H</span> claim</strong> (<span class="math inline">\tau_H-\tau_o\le\frac12</span>, <span class="math inline">B=2</span>) survived exhaustive-order tests on 700 random instances. The bound <span class="math inline">\frac12</span> is attained.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2017_04_Euclidean.html" title="Euclidean Ramsey Theory (Handbook chapter 11, LaTeX manuscript)">2017_04</a> open list vs the Zettelkasten:</strong>
+<ul>
+<li>the strip conjecture (11.1.2) is listed as open but is already refuted in the corpus (<a class="ref wl-P" href="../papers/P-2010_14_euclid.html" title="Open problems in Euclidean Ramsey Theory">2010_14</a>);</li>
+<li>least dimension for the unit square is 5 (already solved-in-corpus);</li>
+<li>the $1000 spherical ⇒ Ramsey conjecture is still open;</li>
+<li>bricks with diagonal <span class="math inline">&lt;2</span> are not mentioned (already solved-externally).</li>
+</ul></li>
+</ul>
+<h2 id="uncited-precedents">Uncited precedents</h2>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2016_06_horseshoe.html" title="The Mathematics of the Flip and Horseshoe Shuffles">2016_06</a> cites DGK 1983 [3] only for <span class="math inline">|\mathrm{Faro}(4n)|</span>, not for the <span class="math inline">\bar G</span> results that are its Theorem 3. Nor does it cite <a class="ref wl-P" href="../papers/P-2007_01_elmsley.html" title="The Solutions to Elmsley&#x27;s Problem">2007_01</a> [1] as the solution of its open problem.</li>
+<li><a class="ref wl-P" href="../papers/P-2017_02_drop_poly.html" title="The drop polynomial of a weighted digraph">2017_02</a> cites <a class="ref wl-P" href="../papers/P-1995_04_cover_polynomial.html" title="On the Cover Polynomial of a Digraph">1995_04</a> [9] for the recursion style but not for <span class="math inline">B_D=C(\cdot;x,1)</span>.</li>
+<li>2014a / <a class="ref wl-P" href="../papers/P-2016_05_worst_case.html" title="Worst-case analysis of the LPT algorithm for single processor scheduling with time restrictions">2016_05</a>: Garey–Graham resource-constrained scheduling (<a class="ref wl-P" href="../papers/P-1973_07_scheduling.html" title="Bounds on scheduling with limited resources">1973_07</a>, <a class="ref wl-P" href="../papers/P-1975_04_multiprocessor.html" title="Bounds for multiprocessor scheduling with resource constraints">1975_04</a>); the bin-packing weighting functions (1972–74).</li>
+<li><a class="ref wl-P" href="../papers/P-2017_03_parking.html" title="Parking distributions on trees">2017_03</a> ↔︎ <a class="ref wl-P" href="../papers/P-1980_08_unimodality.html" title="On unimodality for linear extensions of partial orders">1980_08</a> (staircase lattice paths); <a class="ref wl-P" href="../papers/P-2017_01_cards.html" title="Juggling card sequences">2017_01</a> ↔︎ <a class="ref wl-P" href="../papers/P-2012_01_flipping.html" title="Edge flipping in graphs">2012_01</a> (card-walk stationary laws).</li>
+<li><strong>Thread (batch 37’s lead):</strong> no further uncited reuse of the 1972 interchange-stable bound or of PoA ideas in <a class="ref wl-P" href="../papers/P-2016_05_worst_case.html" title="Worst-case analysis of the LPT algorithm for single processor scheduling with time restrictions">2016_05</a>. The 1966–79 reuse is of the weighting-function and resource-constraint kind instead.</li>
+</ul>
+<h2 id="same-problem-pairs">Same-problem pairs</h2>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2017_04_Euclidean.html" title="Euclidean Ramsey Theory (Handbook chapter 11, LaTeX manuscript)">2017_04</a> = <a class="ref wl-P" href="../papers/P-1997_04_euclidean_ramsey.html" title="Euclidean Ramsey Theory (Handbook of Discrete and Computational Geometry, Chapter 11)">1997_04</a> (the same chapter; manuscript vs the 2004 print).</li>
+<li><a class="ref wl-P" href="../papers/P-2016_05_worst_case.html" title="Worst-case analysis of the LPT algorithm for single processor scheduling with time restrictions">2016_05</a> vs <a class="ref wl-P" href="../papers/P-2014_04_bradley.html" title="Single processor scheduling with time restrictions">2014_04</a> (catalog “duplicate”): predecessor and sequel, not duplicates.</li>
+<li><a class="ref wl-P" href="../papers/P-2017_02_drop_poly.html" title="The drop polynomial of a weighted digraph">2017_02</a> vs <a class="ref wl-P" href="../papers/P-2018_04_Vancouver.html" title="The digraph drop polynomial">2018_04</a> (batch 39): the <span class="math inline">y=1</span> specialisation, verified.</li>
+<li><a class="ref wl-P" href="../papers/P-2017_02_drop_poly.html" title="The drop polynomial of a weighted digraph">2017_02</a> vs <a class="ref wl-P" href="../papers/P-1995_04_cover_polynomial.html" title="On the Cover Polynomial of a Digraph">1995_04</a>: the same polynomial for simple digraphs.</li>
+<li><a class="ref wl-P" href="../papers/P-2016_06_horseshoe.html" title="The Mathematics of the Flip and Horseshoe Shuffles">2016_06</a> vs <a class="ref wl-P" href="../papers/P-1983_05_shuffles.html" title="The Mathematics of Perfect Shuffles">1983_05</a>: the same groups.</li>
+</ul>
+<h2 id="problems-hit">Problems hit</h2>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2017_01_cards.html" title="Juggling card sequences">2017_01</a>’s <span class="math inline">P_4</span>: the formula and the table disagreed with each other. I resolved it by brute force, after first fitting reparametrisations of the formula, which failed.</li>
+<li>My first Schreier–Sims added new strong generators only at their own level, which gave wrong orders (<span class="math inline">|\mathrm{Horse}(4)|=9</span>). Fixed by adding them to all lower levels; cross-checked by closure.</li>
+<li>Python <code>Counter -=</code> silently drops negative counts. That broke the <span class="math inline">N_T</span> check until I switched to <code>subtract</code>.</li>
+<li><a class="ref wl-P" href="../papers/P-2017_03_parking.html" title="Parking distributions on trees">2017_03</a> Corollary 13’s <span class="math inline">k=2</span> case read from OCR as “<span class="math inline">C(a_1-1,2)</span>”. The page image shows <span class="math inline">a_1(a_2+\frac{a_1-1}2)</span>, which is still wrong (should be <span class="math inline">+\frac{a_1+1}2</span>).</li>
+<li>A suspected “<span class="math inline">u-1</span> for <span class="math inline">w-1</span>” slip in <a class="ref wl-P" href="../papers/P-2017_02_drop_poly.html" title="The drop polynomial of a weighted digraph">2017_02</a>’s Theorem 6 proof was <strong>not</strong> confirmed on the page image, so it is not recorded.</li>
+<li><a class="ref wl-P" href="../papers/P-2016_04_cover.html" title="The matrix cover polynomial">2016_04</a> (32)–(33): the meaning of <span class="math inline">x/t</span> is ambiguous. Only the plethystic reading makes Theorem 4 true for <span class="math inline">t\ne1</span>.</li>
+</ul>
+<h2 id="errata-found-by-reading">Errata found by reading</h2>
+<ul>
+<li><strong><a class="ref wl-P" href="../papers/P-2016_04_cover.html" title="The matrix cover polynomial">2016_04</a>:</strong>
+<ul>
+<li>Table 1 “u | uw | xx” should be “v | uw | xx”.</li>
+<li>The characteristic polynomial is <span class="math inline">(-1)^nC(\lambda I-M;0,-1)</span>.</li>
+<li>(33) needs <span class="math inline">t^{\#\lambda}</span>, not <span class="math inline">t^{|\lambda|}</span>. [reader-computation]</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2016_05_worst_case.html" title="Worst-case analysis of the LPT algorithm for single processor scheduling with time restrictions">2016_05</a>:</strong> p.539, “(B−1)t+1 zero-jobs 1” should be “jobs of length 1”. The tight examples need <span class="math inline">B\mid(B-2)t</span> (Theorem 2) and <span class="math inline">t\ge2</span> (2014a). Catalog: <a class="ref wl-P" href="../papers/P-2014_04_bradley.html" title="Single processor scheduling with time restrictions">2014_04</a> is not a duplicate.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2016_06_horseshoe.html" title="The Mathematics of the Flip and Horseshoe Shuffles">2016_06</a>:</strong>
+<ul>
+<li>Lemma 2’s <span class="math inline">0+2+\dots+2(n-1)=n(n+1)</span> should be <span class="math inline">n(n-1)</span> (the parity survives).</li>
+<li>“faro” for “horseshoe” in the parenthesis after Theorem 3.</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2017_01_cards.html" title="Juggling card sequences">2017_01</a>:</strong>
+<ul>
+<li>The <span class="math inline">P_4</span> formula is <span class="math inline">Q_4</span>.</li>
+<li>Table 1 has <span class="math inline">P_4(9,6)=504</span> for 252 and <span class="math inline">P_4(11,6)=23760</span> for 7920.</li>
+<li>Lemma 10’s “<span class="math inline">m_0+m_2+m_2+m_3</span>” should be <span class="math inline">m_0+m_1+m_2+m_3</span>. [reader-computation]</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2017_02_drop_poly.html" title="The drop polynomial of a weighted digraph">2017_02</a>:</strong>
+<ul>
+<li>p.64, “4 permutations with 4 drops” should be 2.</li>
+<li>Theorem 1, “removing all <span class="math inline">s</span> loops from <span class="math inline">v</span>” should be “all <span class="math inline">s</span> edges from <span class="math inline">u</span> to <span class="math inline">v</span>”.</li>
+<li>The published Figure 3 erratum is listed separately above.</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2017_03_parking.html" title="Parking distributions on trees">2017_03</a>:</strong>
+<ul>
+<li>Corollary 4 needs <span class="math inline">N_{T_i}(q,qx)</span>.</li>
+<li><span class="math inline">\mathrm{Cat}(a_1,a_2)</span>: <span class="math inline">a_1(a_2+\frac{a_1+1}2)</span>, not <span class="math inline">\frac{a_1-1}2</span> (e.g. 5, not 3, for <span class="math inline">\mathrm{Cat}(2,1)=P_3</span>).</li>
+<li>The text says “Bruner”, the reference list “Lackner” (a surname change). [reader-computation]</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2017_04_Euclidean.html" title="Euclidean Ramsey Theory (Handbook chapter 11, LaTeX manuscript)">2017_04</a>:</strong> the Introduction’s “(in Section 11.4)” for homothetic sets should be 11.5. The polychromatic item (iv) copy of (iii) is confirmed in the source (page image).</li>
+</ul>
+<h2 id="most-interesting">Most interesting</h2>
+<ul>
+<li><strong><a class="ref wl-P" href="../papers/P-2016_06_horseshoe.html" title="The Mathematics of the Flip and Horseshoe Shuffles">2016_06</a> poses an open problem that the paper already contains the tools to solve.</strong> It leaves open how to bring a card to the top with horseshoe shuffles, and calls this “Elmsley’s problem”, citing Diaconis–Graham 2007. Its own Theorem 2 turns any horseshoe question into a faro question on a deck twice the size. In that form, the problem is exactly the 2007 problem, which the 2007 paper solves with a binary formula.</li>
+<li><strong>The same pattern recurs in the group theory.</strong> The horseshoe groups, including the <span class="math inline">M_{12}</span> case “verified by computer”, are the 1983 Diaconis–Graham–Kantor action on pairs.</li>
+<li><strong>The juggling-card paper has its own lineage slip.</strong> Its “confirmed” <span class="math inline">P_4</span> formula is the formula for a different count (<span class="math inline">Q_4</span>, which allows the trivial card), and two of its table entries are misprinted.</li>
+</ul></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A of k largest integer not a sum of distinct k prime products · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-O">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="objects.html">Objects</a> · <span class="mono">O-a-of-k-largest-integer-not-a-sum-of-distinct-k-prime-products</span></p><h1>A of k largest integer not a sum of distinct k prime products</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2015_04_egyptian.html">P-2015_04_egyptian</a></dd></dl><p><strong>Definition.</strong> (<a class="ref wl-P" href="../papers/P-2015_04_egyptian.html" title="Egyptian fractions with each denominator having three distinct prime divisors">2015_04</a> p.8.) <span class="math inline">a(k)</span> is the largest integer that is not a sum of distinct squarefree integers with exactly <span class="math inline">k</span> prime factors. Equivalently, it is the threshold of completeness of that set. The paper’s wording is “each having <span class="math inline">k</span> distinct prime divisors”. The printed values fit the squarefree reading only.</p>
+<p><strong>Values.</strong> <span class="math inline">a(1)=6</span>, <span class="math inline">a(2)=23</span>, <span class="math inline">a(3)=299</span>, <span class="math inline">a(4)=3439</span>, <span class="math inline">a(5)=51637</span>, <span class="math inline">a(6)=894211</span> (p.8). “The large contiguous block in the center of <span class="math inline">L_n(k)</span> will always start after <span class="math inline">a(k)</span> … one can think of <span class="math inline">a(k)+1</span> as marking the start of the infinite contiguous block in <span class="math inline">L_\infty(k)</span>.”</p>
+<p>[reader-computation <code>check_15_04</code>] The values <span class="math inline">a(1)</span>–<span class="math inline">a(5)</span> are confirmed. Allowing prime powers (<span class="math inline">\omega(m)=k</span>) gives instead <span class="math inline">1,23,269,3259</span> for <span class="math inline">k\le4</span>.</p>
+<p><strong>Question implicit in the text.</strong> How does <span class="math inline">a(k)</span> grow? The ratios are <span class="math inline">3.8,13,11.5,15,17.3</span>. [reader’s inference; not posed as such]</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2015_04_egyptian.html" title="Egyptian fractions with each denominator having three distinct prime divisors">P-2015_04_egyptian</a> p.8 — defined, tabulated</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>special-case-of</code> → <a class="wl wl-O" href="../zk/O-threshold-of-completeness.html" title="Threshold of completeness">O-threshold-of-completeness</a> — the threshold of completeness of the set of <span class="math inline">k</span>-prime squarefree products.</li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-table-of-thresholds-of-completeness-1971.html" title="Table of thresholds of completeness 1971">R-table-of-thresholds-of-completeness-1971</a> — Graham’s 1971 table of thresholds, for other sequences.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2015_04_egyptian.html">Egyptian fractions with each denominator having three distinct prime divisors</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-complete-sequences.html">Complete sequences (subset sums covering all large integers)</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-threshold-of-completeness.html">O-threshold-of-completeness</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-37.html">Batch 37</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

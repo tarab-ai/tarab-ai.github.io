@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimum number of points attaining three k gaps · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-minimum-number-of-points-attaining-three-k-gaps</span></p><h1>Minimum number of points attaining three k gaps</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1976_05_distances.html">P-1976_05_distances</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus; batch 09 reader-computation: the line case is 3k−2 exactly, the circle case 3k for k = 2..5</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1976_05_distances.html" title="On the set of distances determined by the union of arithmetic progressions">1976_05</a> p.75 [pdf 19].) “It seems likely that in order to achieve <span class="math inline">|D^*(P_k)|=3k-3</span> (or <span class="math inline">3k</span> on a circle), one must have a fairly large total number of points. In our constructions, we used <span class="math inline">O(k^2)</span> points. Perhaps this is the correct order of magnitude for the minimum number required.” What is the least number of points in a union of <span class="math inline">k</span> progressions with <span class="math inline">3k-3</span> (line) or <span class="math inline">3k</span> (circle) distinct gaps?</p>
+<p><strong>Context.</strong> [reader-computation <code><a class="ref wl-P" href="../papers/P-1976_05_distances.html" title="On the set of distances determined by the union of arithmetic progressions">1976_05</a></code>] <strong>Linear, not quadratic.</strong> <span class="math inline">N</span> points on a line have <span class="math inline">N-1</span> gaps, so <span class="math inline">N\ge3k-2</span>; and <span class="math inline">3k-2</span> suffice: <span class="math inline">k-2</span> progressions of two points, one of three, one of <span class="math inline">k-1</span>, with generic offsets (explicit in the checks file, verified for <span class="math inline">k=2,\dots,40</span>) — every gap is different. On a circle <span class="math inline">N\ge3k</span> and <span class="math inline">N=3k</span> is attained for <span class="math inline">k=2,3,4,5</span> (random search; for <span class="math inline">k=1</span> four points are needed). The charging argument of <a class="wl wl-T" href="../zk/T-counting-gap-types-by-starting-and-terminal-points.html" title="Counting gap types by starting and terminal points">T-counting-gap-types-by-starting-and-terminal-points</a> explains why short progressions are best: only the ends of progressions create new lengths, and a two-point progression is all ends. Open [reader’s inference]: a construction with <span class="math inline">3k</span> points on the circle for every <span class="math inline">k\ge2</span>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1976_05_distances.html" title="On the set of distances determined by the union of arithmetic progressions">P-1976_05_distances</a> p.75 [pdf 19] — posed (guess <span class="math inline">O(k^2)</span>)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-three-k-gap-theorem-for-unions-of-arithmetic-progressions.html" title="Three k gap theorem for unions of arithmetic progressions">R-three-k-gap-theorem-for-unions-of-arithmetic-progressions</a></li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1976_05_distances.html" title="On the set of distances determined by the union of arithmetic progressions">P-1976_05_distances</a>, <a class="wl wl-R" href="../zk/R-three-k-gap-theorem-for-unions-of-arithmetic-progressions.html" title="Three k gap theorem for unions of arithmetic progressions">R-three-k-gap-theorem-for-unions-of-arithmetic-progressions</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1976_05_distances.html">On the set of distances determined by the union of arithmetic progressions</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-distribution-modulo-one.html">Distribution modulo one and Diophantine approximation</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-three-k-gap-theorem-for-unions-of-arithmetic-progressions.html">R-three-k-gap-theorem-for-unions-of-arithmetic-progressions</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

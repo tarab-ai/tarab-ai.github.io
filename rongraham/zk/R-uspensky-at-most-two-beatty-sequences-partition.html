@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uspensky at most two beatty sequences partition · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-uspensky-at-most-two-beatty-sequences-partition</span></p><h1>Uspensky at most two beatty sequences partition</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1963_01_uspensky.html">P-1963_01_uspensky</a></dd></dl><p><strong>Statement.</strong> Let <span class="math inline">\alpha_1,\dots,\alpha_n</span> be positive real numbers such that every positive integer occurs exactly once in exactly one of the sequences <span class="math inline">S_{\alpha_1},\dots,S_{\alpha_n}</span>, where <span class="math inline">S_\alpha=(\lfloor k\alpha\rfloor)_{k\ge1}</span>. Then <span class="math inline">n&lt;3</span>. (Uspensky 1927; stated in <a class="ref wl-P" href="../papers/P-1963_01_uspensky.html" title="On a Theorem of Uspensky">1963_01</a>, p.407.)</p>
+<p><strong>Proof (Graham, pp.408–409).</strong> Assume <span class="math inline">n\ge3</span>, <span class="math inline">\alpha_1&lt;\alpha_2&lt;\dots&lt;\alpha_n</span> (all <span class="math inline">&gt;1</span>). Then <span class="math inline">\lfloor\alpha_1\rfloor=1</span>, <span class="math inline">\alpha_1=1+\delta</span>, <span class="math inline">0&lt;\delta&lt;1</span>.</p>
+<ol type="1">
+<li>Since <span class="math inline">\alpha_1&lt;2</span>, no two consecutive integers are missing from <span class="math inline">S_{\alpha_1}</span>.</li>
+<li>Let <span class="math inline">m</span> be the least integer missing from <span class="math inline">S_{\alpha_1}</span>: <span class="math inline">(m-1)\delta&lt;1\le m\delta</span>. It must be the first term of <span class="math inline">S_{\alpha_2}</span>: <span class="math inline">\alpha_2=m+\epsilon</span>, <span class="math inline">0\le\epsilon&lt;1</span>.</li>
+<li>If <span class="math inline">x</span> is missing from <span class="math inline">S_{\alpha_1}</span>, the next missing integer is <span class="math inline">x+m</span> or <span class="math inline">x+m+1</span>.</li>
+<li>Consecutive terms of <span class="math inline">S_{\alpha_2}</span> differ by <span class="math inline">m</span> or <span class="math inline">m+1</span>.</li>
+<li>If the <span class="math inline">k</span>-th missing integer <span class="math inline">x_k</span> equals the <span class="math inline">k</span>-th term <span class="math inline">y_k</span> of <span class="math inline">S_{\alpha_2}</span>, then <span class="math inline">x_{k+1},y_{k+1}\in\{x_k+m,x_k+m+1\}</span> are both missing from <span class="math inline">S_{\alpha_1}</span> (the second by disjointness), so by 1 they coincide. As <span class="math inline">x_1=m=y_1</span>, induction gives <span class="math inline">S_{\alpha_2}=\mathbb{Z}^+\setminus S_{\alpha_1}</span>, contradicting <span class="math inline">n\ge3</span>.</li>
+</ol>
+<p><strong>Context.</strong> Uspensky’s proof used Kronecker’s approximation theorem; Graham’s is purely combinatorial and never uses irrationality or <span class="math inline">1/\alpha_1+1/\alpha_2=1</span>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1963_01_uspensky.html" title="On a Theorem of Uspensky">P-1963_01_uspensky</a> pp.407–409 [pdf 1–3] — re-proved (new elementary proof)</li>
+<li><a class="wl wl-P" href="../papers/P-1978_01_spectra.html" title="Spectra of Numbers">P-1978_01_spectra</a> p.174–175 [pdf 1–2] — restated twice: “an old result”, and in the stronger form “for any three spectra some pair of them must have infinitely many elements in common” (no proof; refs. Niven, Uspensky, Graham <a class="ref wl-P" href="../papers/P-1963_01_uspensky.html" title="On a Theorem of Uspensky">1963_01</a>, Fraenkel) (batch 11)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-T" href="../zk/T-gap-pattern-rigidity-of-floor-sequences.html" title="Gap pattern rigidity of floor sequences">T-gap-pattern-rigidity-of-floor-sequences</a> — steps 3–5 are the technique.</li>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-beatty-sequence.html" title="Beatty sequence">O-beatty-sequence</a> — the sequences <span class="math inline">S_\alpha</span>.</li>
+<li><code>generalizes</code> ← <a class="wl wl-R" href="../zk/R-eventual-covering-families-with-an-irrational-modulus.html" title="Eventual covering families with an irrational modulus">R-eventual-covering-families-with-an-irrational-modulus</a> — <a class="ref wl-P" href="../papers/P-1973_03_covering.html" title="Covering the positive integers by disjoint sets of the form {[nα + β] : n = 1, 2, …}">1973_03</a>: with offsets <span class="math inline">\beta_i</span> and “eventually”, more than two sets are possible, but only as subdivisions of a two-set pair along exact covering congruences; with an irrational modulus and <span class="math inline">r\ge3</span> two moduli coincide. (batch 07)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">4</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1963_01_uspensky.html">On a Theorem of Uspensky</a></li><li><a class="wl wl-P" href="../papers/P-1973_03_covering.html">Covering the positive integers by disjoint sets of the form {[nα + β] : n = 1, 2, …}</a></li><li><a class="wl wl-P" href="../papers/P-1978_01_spectra.html">Spectra of Numbers</a></li><li><a class="wl wl-P" href="../papers/P-2010_09_beatty.html">Can You Hear the Shape of a Beatty Sequence?</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">2</span></h3><ul><li><a class="wl wl-H" href="../zk/H-covering-the-integers.html">Covering the integers by structured sequences</a></li><li><a class="wl wl-H" href="../zk/H-elementary-reproofs.html">Elementary / combinatorial re-proofs of known theorems</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-eventual-covering-families-with-an-irrational-modulus.html">R-eventual-covering-families-with-an-irrational-modulus</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-herzog-schonheim-exact-covering-of-a-group-by-cosets-of-different-sizes.html">Q-herzog-schonheim-exact-covering-of-a-group-by-cosets-of-different-sizes</a></li><li><a class="wl wl-Q" href="../zk/Q-when-do-sums-or-iterated-floors-of-beatty-sequences-coincide.html">Q-when-do-sums-or-iterated-floors-of-beatty-sequences-coincide</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-eventual-covering-family.html">O-eventual-covering-family</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-01.html">Batch 01</a> · <a href="../method/batch-11.html">Batch 11</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

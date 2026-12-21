@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is f of k plus one k at most k squared for all k at least three · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-is-f-of-k-plus-one-k-at-most-k-squared-for-all-k-at-least-three</span></p><h1>Is f of k plus one k at most k squared for all k at least three</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1983_02_edge_colored.html">P-1983_02_edge_colored</a></dd><dt>status</dt><dd>open</dd></dl><p><strong>Statement.</strong> (Chung–Graham 1983, p.324 [pdf 10].) “Conceivably, <span class="math inline">f(k+1,k)\le k^2</span> could hold for all <span class="math inline">k\ge3</span>!” — i.e. if <span class="math inline">E(K_m)</span> is <span class="math inline">k</span>-coloured so that every <span class="math inline">K_{k+1}</span> contains all <span class="math inline">k</span> colours, then <span class="math inline">m\le k^2</span>. Known (stated there): <span class="math inline">f(k+1,k)\le k^2+k</span>, <span class="math inline">f(k+1,k)\ge(1+o(1))k^2</span>, <span class="math inline">f(4,3)=9</span>.</p>
+<p>Equivalent form [reader’s inference]: <span class="math inline">K_{k^2+1}</span> is not the union of <span class="math inline">k</span> graphs each of independence number at most <span class="math inline">k</span> (<span class="math inline">k\ge3</span>).</p>
+<p><strong>Also open here</strong> (promises of the paper, not seen fulfilled in the corpus so far): the proof of the upper bound <span class="math inline">k^2+k</span>; the proof of <span class="math inline">f(s;k)=k+1</span> for <span class="math inline">5\le s\le k</span> — which cannot exist as stated: the reader found <span class="math inline">f(5;5)\ge7</span> (<a class="wl wl-Q" href="../zk/Q-for-which-s-and-k-does-f-of-s-k-equal-k-plus-one.html" title="For which s and k does f of s k equal k plus one">Q-for-which-s-and-k-does-f-of-s-k-equal-k-plus-one</a>).</p>
+<p><strong>Reader’s notes.</strong></p>
+<ul>
+<li><span class="math inline">k=2</span> fails (<span class="math inline">f(3,2)=5</span>); <span class="math inline">k=3</span> holds — confirmed by exhaustive search. [reader-computation <code>check_83_02</code>]</li>
+<li>Counting alone gives nothing: a graph on <span class="math inline">m</span> vertices with independence number <span class="math inline">\le k</span> needs only about <span class="math inline">m^2/2k-m/2</span> edges (Turán), and <span class="math inline">k</span> such graphs fit into <span class="math inline">\binom m2</span> for every <span class="math inline">m</span>. The content is that <span class="math inline">k</span> near-Turán graphs cannot be packed edge-disjointly beyond the affine plane. [reader’s inference]</li>
+<li>For <span class="math inline">k</span> a prime power, equality <span class="math inline">f=k^2</span> would say that the affine plane is extremal; for other <span class="math inline">k</span> even <span class="math inline">f(k+1,k)\ge k^2</span> is unclear (an example with all classes equal to <span class="math inline">k</span> disjoint <span class="math inline">K_k</span>’s is a set of <span class="math inline">k-2</span> mutually orthogonal Latin squares of order <span class="math inline">k</span>, hence a plane).</li>
+</ul>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1983_02_edge_colored.html" title="Edge-Colored Complete Graphs with Precisely Colored Subgraphs">P-1983_02_edge_colored</a> p.324 [pdf 10] — posed (“Conceivably … !”)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li>watch: <code><a class="ref wl-P" href="../papers/P-1989_04_maximal_antiramsey.html" title="Maximal Antiramsey Graphs and the Strong Chromatic Number">1989_04_maximal_antiramsey</a></code>, <code><a class="ref wl-P" href="../papers/P-1991_02_anti_ramsey.html" title="Further Results on Maximal Anti-Ramsey Graphs">1991_02_anti_ramsey</a></code> (catalog; later Graham papers on colourings with many colours on small subgraphs) for the promised upper-bound proof.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1983_02_edge_colored.html" title="Edge-Colored Complete Graphs with Precisely Colored Subgraphs">P-1983_02_edge_colored</a></li>
+<li><code>poses</code> ← <a class="wl wl-R" href="../zk/R-f-of-k-plus-one-k-lies-between-k-squared-and-k-squared-plus-k.html" title="F of k plus one k lies between k squared and k squared plus k">R-f-of-k-plus-one-k-lies-between-k-squared-and-k-squared-plus-k</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1983_02_edge_colored.html">Edge-Colored Complete Graphs with Precisely Colored Subgraphs</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-ramsey-theory.html">Ramsey theory</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-f-of-k-plus-one-k-lies-between-k-squared-and-k-squared-plus-k.html">R-f-of-k-plus-one-k-lies-between-k-squared-and-k-squared-plus-k</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-for-which-s-and-k-does-f-of-s-k-equal-k-plus-one.html">Q-for-which-s-and-k-does-f-of-s-k-equal-k-plus-one</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-17.html">Batch 17</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

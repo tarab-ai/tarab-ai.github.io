@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smallest n system values and bounds · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-smallest-n-system-values-and-bounds</span></p><h1>Smallest n system values and bounds</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1972_11_groupoids.html">P-1972_11_groupoids</a></dd></dl><p><strong>Statement.</strong> (Folkman–Graham 1972, Theorem, p.3 [pdf 3].) For the least size <span class="math inline">S(n)</span> of an <span class="math inline">[n]</span>-system (<a class="wl wl-O" href="../zk/O-n-system-highly-non-associative-groupoid.html" title="N system highly non associative groupoid">O-n-system-highly-non-associative-groupoid</a>): <span class="math display">S(2)=1,\quad S(3)=2,\quad S(4)=6,\qquad 1+\frac1{2n-1}\binom{2n-1}n\ \le\ S(n)\ \le\ n^{2^{n-2}}\quad(n\ge5).</span> Remarks in the text: <span class="math inline">S(n)\le n\prod_{k=0}^{n-3}(n-k-1)^{2^k}</span> ((9), p.7, “stronger (but less neat)”, no proof); “the best upper bound currently known for <span class="math inline">S(5)</span> is 96” (p.10, no construction given).</p>
+<p><strong>Proof structure.</strong> Upper bound: <a class="wl wl-T" href="../zk/T-depth-counters-indexed-by-tree-paths.html" title="Depth counters indexed by tree paths">T-depth-counters-indexed-by-tree-paths</a> (Lemma 1). Lower bound: <a class="wl wl-R" href="../zk/R-no-exact-n-system-for-n-at-least-four.html" title="No exact n system for n at least four">R-no-exact-n-system-for-n-at-least-four</a> (Lemma 3). <span class="math inline">S(4)\le6</span> by Example 2; <span class="math inline">S(4)\ge6</span> “first proved by M. C. Gray (unpublished)”.</p>
+<p><strong>Reader’s checks</strong> [reader-computation, <code><a class="ref" href="../code/batch-06-checks.html">_log/batch-06-checks.py</a></code> section <a class="ref wl-P" href="../papers/P-1972_11_groupoids.html" title="On Highly Non-Associative Groupoids">1972_11</a>].</p>
+<ul>
+<li>Examples 1, 2 verified; Lemma 1’s groupoid verified for <span class="math inline">n=3</span> (exhaustive), <span class="math inline">n=4,5</span> (random arguments), and the “Fact” (5) for all trees with <span class="math inline">n\le6</span>.</li>
+<li>Exhaustive backtracking: no <span class="math inline">[4]</span>-system with 3, 4 or 5 elements. So <span class="math inline">S(4)=6</span> without Lemma 3.</li>
+<li>(9) read literally fails for <span class="math inline">n=4</span> (see the paper note’s errata).</li>
+<li>A 96-element <span class="math inline">[5]</span>-system: <span class="math inline">\mathbb Z_4\times\mathbb Z_2^3\times\mathbb Z_3</span>, <span class="math inline">F(x,y)=(x_0+1,\ y_0\bmod2,\ x_1,\ x_2,\ y_4+1)</span>. For <span class="math inline">n=5</span> the bounds are <span class="math inline">15\le S(5)\le96</span>.</li>
+</ul>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1972_11_groupoids.html" title="On Highly Non-Associative Groupoids">P-1972_11_groupoids</a> p.3 [pdf 3] — stated; proved pp.4–9</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-T" href="../zk/T-depth-counters-indexed-by-tree-paths.html" title="Depth counters indexed by tree paths">T-depth-counters-indexed-by-tree-paths</a> · <a class="wl wl-R" href="../zk/R-no-exact-n-system-for-n-at-least-four.html" title="No exact n system for n at least four">R-no-exact-n-system-for-n-at-least-four</a></li>
+<li><code>motivates</code> → <a class="wl wl-Q" href="../zk/Q-growth-of-the-smallest-n-system.html" title="Growth of the smallest n system">Q-growth-of-the-smallest-n-system</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1972_11_groupoids.html">On Highly Non-Associative Groupoids</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-logic-and-finite-algebras.html">Many-valued logic and finite algebras</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-no-exact-n-system-for-n-at-least-four.html">R-no-exact-n-system-for-n-at-least-four</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-growth-of-the-smallest-n-system.html">Q-growth-of-the-smallest-n-system</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-n-system-highly-non-associative-groupoid.html">O-n-system-highly-non-associative-groupoid</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-folkman.html">Jon Folkman</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

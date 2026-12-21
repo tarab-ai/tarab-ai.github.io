@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is the first fit ratio below seventeen tenths for large optimum · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-is-the-first-fit-ratio-below-seventeen-tenths-for-large-optimum</span></p><h1>Is the first fit ratio below seventeen tenths for large optimum</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1972_05_packing_bounds.html">P-1972_05_packing_bounds</a></dd><dt>status</dt><dd>solved-externally</dd></dl><p><strong>Statement.</strong> The ratio <span class="math inline">\frac{17}{10}</span> is attained exactly by first fit (and best fit) for <span class="math inline">L^*=10</span> and <span class="math inline">L^*=20</span>. Is <span class="math inline">R_{FF}(k)=\max\{FF(L)/L^*:L^*=k\}</span> strictly less than <span class="math inline">\frac{17}{10}</span> for all large <span class="math inline">k</span>? The remark recurs in four papers:</p>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-1972_05_packing_bounds.html" title="Bounds on multiprocessing anomalies and related packing algorithms">1972_05</a> p.213: “It appears, however, that for <span class="math inline">N_0</span> sufficiently large, <span class="math inline">N_{FF}/N_0</span> is strictly less than 17/10.”</li>
+<li><a class="ref wl-P" href="../papers/P-1972_14_allocation.html" title="Worst-Case Analysis of Memory Allocation Algorithms">1972_14</a> p.147: “Perhaps <span class="math inline">R^{FF}(k)&lt;17/10</span> for <span class="math inline">k\ge30</span>.”</li>
+<li><a class="ref wl-P" href="../papers/P-1973_08_packing.html" title="An analysis of some packing algorithms">1973_08</a> p.42 [pdf 4]: “It appears, however, for <span class="math inline">N_0</span> sufficiently large, that <span class="math inline">N_{FF}/N_0</span> is strictly less than 17/10.”</li>
+<li><a class="ref wl-P" href="../papers/P-1974_04_one_dimensional_packing.html" title="Worst-case performance bounds for simple one-dimensional packing algorithms">1974_04</a> p.306 [pdf 8]: “there is a list <span class="math inline">L</span> with <span class="math inline">L^*=10</span> and <span class="math inline">FF(L)=BF(L)=17</span> … also a list <span class="math inline">L</span> having <span class="math inline">L^*=20</span> and <span class="math inline">FF(L)=BF(L)=34</span>. It may be true, however, that <span class="math inline">R_{FF}(k)&lt;1.7</span> and <span class="math inline">R_{BF}(k)&lt;1.7</span> for <span class="math inline">k&gt;20</span>.”</li>
+</ul>
+<p><strong>Known in the corpus.</strong> <span class="math inline">1.7L^*-8&lt;\max FF(L)\le1.7L^*+2</span>.</p>
+<p><strong>Resolution</strong> [external — verify]. No: Dósa and Sgall (2013–14) proved <span class="math inline">FF(L)\le\lfloor1.7L^*\rfloor</span> and <span class="math inline">BF(L)\le\lfloor1.7L^*\rfloor</span> and gave lists attaining <span class="math inline">\lfloor1.7L^*\rfloor</span> for every <span class="math inline">L^*</span>; so <span class="math inline">R_{FF}(k)=\lfloor1.7k\rfloor/k</span>, which equals <span class="math inline">1.7</span> for every <span class="math inline">k</span> divisible by 10. The authors’ expectation was wrong, though for <span class="math inline">k\not\equiv0\pmod{10}</span> the ratio is indeed below <span class="math inline">1.7</span>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1972_05_packing_bounds.html" title="Bounds on multiprocessing anomalies and related packing algorithms">P-1972_05_packing_bounds</a> p.213 [pdf 9] — “it appears”</li>
+<li><a class="wl wl-P" href="../papers/P-1972_14_allocation.html" title="Worst-Case Analysis of Memory Allocation Algorithms">P-1972_14_allocation</a> p.147 [pdf 5] — “perhaps … for <span class="math inline">k\ge30</span>”</li>
+<li><a class="wl wl-P" href="../papers/P-1973_08_packing.html" title="An analysis of some packing algorithms">P-1973_08_packing</a> p.42 [pdf 4] — repeated</li>
+<li><a class="wl wl-P" href="../papers/P-1974_04_one_dimensional_packing.html" title="Worst-case performance bounds for simple one-dimensional packing algorithms">P-1974_04_one_dimensional_packing</a> p.306 [pdf 8] — “it may be true … for <span class="math inline">k&gt;20</span>”</li>
+<li><a class="wl wl-P" href="../papers/P-1978_15_combinatorial_scheduling.html" title="Combinatorial scheduling theory">P-1978_15_combinatorial_scheduling</a> p.205 [pdf 23] — a fifth appearance, with the emphasis reversed: “It is suspected that, in fact, Ullman’s inequality always holds with the term <span class="math inline">+2</span> removed. However, it is not known if in this case equality can ever hold when OPT(L) becomes very large.” Both halves agree with the external resolution above (no additive term; equality for all multiples of 10). <a class="wl wl-P" href="../papers/P-1979_03_scheduling_survey.html" title="Optimization and approximation in deterministic sequencing and scheduling: a survey">P-1979_03_scheduling_survey</a> p.298 [pdf 12] states the bound as <span class="math inline">\lceil\frac{17}{10}C^*\rceil</span>. (batch 12)</li>
+<li><a class="wl wl-P" href="../papers/P-1978_07_scheduling.html" title="The combinatorial mathematics of scheduling">P-1978_07_scheduling</a> p.132 [pdf 9] — “If <span class="math inline">OPT(L)</span> is a multiple of 10, however, the constant 2 can be dropped from the inequality: <span class="math inline">FF(L)\le(17/10)OPT(L)</span>. It is conjectured that this simpler bound applies in all cases.” (batch 14)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-first-fit-seventeen-tenths-bound.html" title="First fit seventeen tenths bound">R-first-fit-seventeen-tenths-bound</a></li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1972_05_packing_bounds.html" title="Bounds on multiprocessing anomalies and related packing algorithms">P-1972_05_packing_bounds</a>, <a class="wl wl-P" href="../papers/P-1974_04_one_dimensional_packing.html" title="Worst-case performance bounds for simple one-dimensional packing algorithms">P-1974_04_one_dimensional_packing</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">3</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1974_04_one_dimensional_packing.html">Worst-case performance bounds for simple one-dimensional packing algorithms</a></li><li><a class="wl wl-P" href="../papers/P-1978_07_scheduling.html">The combinatorial mathematics of scheduling</a></li><li><a class="wl wl-P" href="../papers/P-1978_15_combinatorial_scheduling.html">Combinatorial scheduling theory</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-scheduling-and-worst-case-analysis.html">Scheduling and worst-case analysis of heuristics</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-12.html">Batch 12</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

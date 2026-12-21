@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fair pursuit game has penalty equal to the perron root of the distance matrix · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-fair-pursuit-game-has-penalty-equal-to-the-perron-root-of-the-distance-matrix</span></p><h1>Fair pursuit game has penalty equal to the perron root of the distance matrix</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1988_02_pursuit_evasion.html">P-1988_02_pursuit_evasion</a></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1988_02_pursuit_evasion.html" title="Pursuit–Evasion Games on Graphs">1988_02</a> §5, pp.165–166 [pdf 7–8].) Modify the pursuit–evasion game on a connected graph so that Blue pays Red a penalty <span class="math inline">\lambda</span> whenever both choose the same vertex: payoff matrix <span class="math inline">D-\lambda I</span>. The game is fair (value 0) iff <span class="math inline">\lambda=\rho(D(G))</span>, the Perron–Frobenius root of the distance matrix. The fair game is completely mixed, and the unique optimal strategy of each player is the positive eigenvector of <span class="math inline">D</span> normalised to sum 1 (the same for both players, <span class="math inline">D</span> being symmetric). For a strongly connected digraph, “Fair Seek” and “Fair Fetch” (<span class="math inline">D^T-\lambda I</span>, <span class="math inline">D-\lambda I</span>) are fair at the same <span class="math inline">\lambda=\rho(D)</span>, with the left and right Perron vectors as the two (different) strategies.</p>
+<p><strong>Proof idea.</strong> Blackwell’s theorem (1961): for an irreducible nonnegative matrix <span class="math inline">A</span>, the game <span class="math inline">A-\lambda I</span> has value 0 exactly at <span class="math inline">\lambda=\rho(A)</span>. If <span class="math inline">Dx=\rho x</span> with <span class="math inline">x&gt;0</span> then <span class="math inline">x^T(D-\rho I)=0</span>: Blue’s payoff is 0 against every column.</p>
+<p><strong>Context.</strong> “This game-theoretic point of view provides an interpretation of the Perron–Frobenius root and eigenvectors of the distance matrix of a connected graph.” [reader’s inference] It is the first appearance in the corpus of the <em>largest</em> distance eigenvalue as an object in its own right; the earlier papers used only the inertia <span class="math inline">(n_+,n_-)</span> (Witsenhausen’s bound) and the determinant.</p>
+<p><strong>Reader’s check</strong> [reader-computation <code>check_88_02</code>, numerical]. For <span class="math inline">P_4</span>, the pentagon with a chord and <span class="math inline">G_{11}</span> the normalised Perron vector makes all column payoffs of <span class="math inline">D-\rho I</span> vanish to <span class="math inline">10^{-9}</span>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1988_02_pursuit_evasion.html" title="Pursuit–Evasion Games on Graphs">P-1988_02_pursuit_evasion</a> pp.165–166 [pdf 7–8] — stated (from Blackwell)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-pursuit-evasion-game-on-a-graph-and-its-value.html" title="Pursuit evasion game on a graph and its value">O-pursuit-evasion-game-on-a-graph-and-its-value</a></li>
+<li><code>could-apply-to</code> → <a class="wl wl-Q" href="../zk/Q-subgraph-expansion-of-the-distance-polynomial-of-a-general-graph.html" title="Subgraph expansion of the distance polynomial of a general graph">Q-subgraph-expansion-of-the-distance-polynomial-of-a-general-graph</a> — weak hypothesis: the game value is a root-type functional of <span class="math inline">D</span> (<span class="math inline">\rho</span> = the penalty making the game fair; <span class="math inline">v</span> = the value at penalty 0); the family <span class="math inline">\lambda\mapsto v(D-\lambda I)</span> is a piecewise-rational function whose zero is the top root of the distance polynomial, which might give combinatorial bounds on <span class="math inline">\rho(D)</span> (e.g. <span class="math inline">v(G)\le</span> min column sum <span class="math inline">\le\rho</span>) but says nothing about the other coefficients.</li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-witsenhausen-inertia-lower-bound-for-addressing.html" title="Witsenhausen inertia lower bound for addressing">R-witsenhausen-inertia-lower-bound-for-addressing</a> — another use of the spectrum of <span class="math inline">D(G)</span>, there the signs, here the top eigenvalue.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1988_02_pursuit_evasion.html">Pursuit–Evasion Games on Graphs</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-graph-distance-matrices-and-addressing.html">Graph distance matrices and addressing</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-subgraph-expansion-of-the-distance-polynomial-of-a-general-graph.html">Q-subgraph-expansion-of-the-distance-polynomial-of-a-general-graph</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-20.html">Batch 20</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

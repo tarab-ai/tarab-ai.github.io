@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free relations need five elements and ten pairs · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-free-relations-need-five-elements-and-ten-pairs</span></p><h1>Free relations need five elements and ten pairs</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1972_08_complements.html">P-1972_08_complements</a></dd></dl><p><strong>Statement.</strong> Call <span class="math inline">R</span> <strong>free</strong> if the 10 relations <span class="math inline">R,R^+,R^{+-},R^{+-+},R^{+-+-},R^-,R^{-+},R^{-+-},R^{-+-+},R^{-+-+-}</span> are distinct. Say a weak component <span class="math inline">W</span> <em>contains an arc</em> if <span class="math inline">aRb</span> for some <span class="math inline">a,b\in W</span>. Conditions:</p>
+<ul>
+<li><ol type="I">
+<li><span class="math inline">R</span> has a nonsimple weak component containing an arc. (II) <span class="math inline">R^-</span> has a nonsimple weak component containing an arc.</li>
+</ol></li>
+<li>(III) Some simple nontrivial weak <span class="math inline">R</span>-component intersects some simple nontrivial weak <span class="math inline">R^-</span>-component. (III′) The weak <span class="math inline">R</span>-components are not the same as the weak <span class="math inline">R^-</span>-components.</li>
+</ul>
+<p><strong>Theorem 3</strong> (p.22 [pdf 6]). <span class="math inline">R</span> is free iff (I), (II) and (III), or (I), (II) and (III′). [The proof shows <span class="math inline">R^{+-}\ne R^{+-+}\iff</span>(I), <span class="math inline">R^{-+-}\ne R^{-+-+}\iff</span>(II), <span class="math inline">R^{+-+-}\ne R^{-+-+}\iff</span>(III) or (III′); the other 42 of the 45 inequalities follow, Table 1.]</p>
+<p><strong>Theorem 4</strong> (p.25 [pdf 9]). A relation on fewer than 5 elements always generates fewer than 10 relations.</p>
+<p><strong>Remark, no proof</strong> (p.25). “It can be shown, in fact, that all free relations on 5 elements must have at least 10 ordered pairs. Thus (4) is minimal in a strong sense.”</p>
+<p><strong>Reader’s check</strong> [reader-computation, <code><a class="ref" href="../code/batch-06-checks.html">_log/batch-06-checks.py</a></code> section <a class="ref wl-P" href="../papers/P-1972_08_complements.html" title="Complements and Transitive Closures">1972_08</a>].</p>
+<ul>
+<li>Theorem 4: on 1, 2, 3, 4 points the orbit sizes are at most 2, 4, 6, 8.</li>
+<li>The remark is true, and sharper: on 5 points there are no free relations with <span class="math inline">\le9</span> pairs and exactly 240 with 10 pairs, forming two isomorphism classes — the example (4a) and its transpose — each with trivial automorphism group. So (4a) is the unique smallest free relation up to relabelling and transposition.</li>
+<li>There are 9720 free relations on 5 points in all (240, 1440, 3180 with 10, 11, 12 pairs, mirrored by complementation for 13–15 pairs).</li>
+<li>Theorem 3 agrees with the definition on 120000 random relations on 5–7 points and on all 2626 relations within Hamming distance 3 of (4a) (85 free). In every free relation met, (III) and (III′) held together.</li>
+</ul>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1972_08_complements.html" title="Complements and Transitive Closures">P-1972_08_complements</a> pp.22–25 [pdf 6–9] — introduced</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-weak-components-of-a-relation-and-the-structure-of-r-plus-minus-plus.html" title="Weak components of a relation and the structure of r plus minus plus">R-weak-components-of-a-relation-and-the-structure-of-r-plus-minus-plus</a> — Theorem 2 and Lemma 3 are the whole proof.</li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-k8-minus-c5-arrows-triangle-without-k6.html" title="K8 minus c5 arrows triangle without k6">R-k8-minus-c5-arrows-triangle-without-k6</a> — same style of result as Graham’s 1968 note: an extremal example, proved smallest possible, with a uniqueness-flavoured remark left to the reader (there “smallest possible” graph, here “simplest” relation).</li>
+<li><code>analogous-to</code> ← <a class="wl wl-P" href="../papers/P-1972_11_groupoids.html" title="On Highly Non-Associative Groupoids">P-1972_11_groupoids</a> — smallest structure separating all formal expressions of a family: <span class="math inline">S(4)=6</span> for the five bracketings of four factors. (batch 06)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">3</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1972_08_complements.html">Complements and Transitive Closures</a></li><li><a class="wl wl-P" href="../papers/P-1972_11_groupoids.html">On Highly Non-Associative Groupoids</a></li><li><a class="wl wl-P" href="../papers/P-1972_13_reconstruction.html">Simpler Counterexample to the Reconstruction Conjecture for Denumerable Graphs</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-logic-and-finite-algebras.html">Many-valued logic and finite algebras</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

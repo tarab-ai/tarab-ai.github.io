@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Property p m n of acyclic digraphs · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-O">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="objects.html">Objects</a> · <span class="mono">O-property-p-m-n-of-acyclic-digraphs</span></p><h1>Property p m n of acyclic digraphs</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1975_07_dense_paths.html">P-1975_07_dense_paths</a></dd></dl><p><strong>Definition.</strong> An acyclic directed graph <span class="math inline">G</span> has <em>property <span class="math inline">P(m,n)</span></em> if for every set <span class="math inline">X</span> of <span class="math inline">m</span> vertices, <span class="math inline">G-X</span> contains a directed path of length <span class="math inline">n</span>. <span class="math inline">f(m,n)</span> = the minimum number of edges of a graph with <span class="math inline">P(m,n)</span> (<a class="ref wl-P" href="../papers/P-1975_07_dense_paths.html" title="On sparse graphs with dense long paths">1975_07</a> p.365 [pdf 1]). Undirected analogues (pp.368–369 [pdf 4–5]): <span class="math inline">F_v(n,n)</span>, <span class="math inline">F_e(n,n)</span> = least number of edges of an undirected graph that keeps a connected component with <span class="math inline">n</span> vertices (resp. <span class="math inline">n</span> edges) after deletion of any <span class="math inline">n</span> vertices; <span class="math inline">g(n,n)</span> = the same with “a path of length <span class="math inline">n</span>” in place of the component; <span class="math inline">F_v(t;n,n)</span> = the first with the number <span class="math inline">t</span> of vertices prescribed.</p>
+<p><strong>Origin.</strong> A problem of H.-J. Stoss, communicated by D. E. Knuth, “in connection with the complexity of Boolean functions”.</p>
+<p><strong>Later name</strong> [external — verify]. A DAG with <span class="math inline">P(m,n)</span> is called <span class="math inline">(m,n)</span>-<em>depth-robust</em>; the Erdős–Graham–Szemerédi graphs are the classical depth-robust graphs with <span class="math inline">N</span> vertices, <span class="math inline">O(N\log N)</span> edges and <span class="math inline">m,n=\Omega(N)</span>, used in pebbling lower bounds and, since the 2010s, in memory-hard functions and proofs of space.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1975_07_dense_paths.html" title="On sparse graphs with dense long paths">P-1975_07_dense_paths</a> — introduced</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-O" href="../zk/O-schutte-property-of-tournaments.html" title="Schutte property of tournaments">O-schutte-property-of-tournaments</a> — another “property that survives every choice of a small set” for digraphs studied by Graham with explicit and probabilistic constructions (<a class="ref wl-P" href="../papers/P-1971_02_tournament.html" title="A Constructive Solution to a Tournament Problem">1971_02</a>).</li>
+<li><code>analogous-to</code> → <a class="wl wl-O" href="../zk/O-separating-system.html" title="Separating system">O-separating-system</a> — both ask for the sparsest structure in which <em>every</em> small/large subset is hit.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1975_07_dense_paths.html">On sparse graphs with dense long paths</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">2</span></h3><ul><li><a class="wl wl-H" href="../zk/H-combinatorial-algorithms.html">Combinatorial algorithms and generation</a></li><li><a class="wl wl-H" href="../zk/H-extremal-and-structural-graph-theory.html">Extremal and structural graph theory</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-sparse-acyclic-digraphs-robust-against-vertex-deletion-need-about-n-log-n-edges.html">R-sparse-acyclic-digraphs-robust-against-vertex-deletion-need-about-n-log-n-edges</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-exact-order-of-the-edge-number-forcing-long-paths-after-vertex-deletion.html">Q-exact-order-of-the-edge-number-forcing-long-paths-after-vertex-deletion</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-knuth.html">Donald E. Knuth</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

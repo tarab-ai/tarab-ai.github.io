@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Covering radius two codes from two hamming codes saving two coordinates · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-covering-radius-two-codes-from-two-hamming-codes-saving-two-coordinates</span></p><h1>Covering radius two codes from two hamming codes saving two coordinates</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1985_01_covering_radius.html">P-1985_01_covering_radius</a></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1985_01_covering_radius.html" title="On the Covering Radius of Codes">1985_01</a> §IV, pp.30–36 [pdf 30–36].) Two Hamming codes <span class="math inline">[2^{m_i}-1,2^{m_i}-1-m_i]1</span> can be combined into an <span class="math inline">[n_1+n_2-2,\ k_1+k_2-2]\,R=2</span> code (two coordinates better than the direct sum): Lemma 27 gives conditions (62)–(65) on a splitting of the nonzero, non-all-ones <span class="math inline">m_i</span>-tuples into <span class="math inline">\mathcal A_i,\mathcal A_i^c</span> under which the parity check matrix of Figure 2 has covering radius 2 (every column of length <span class="math inline">m_1+m_2</span> is a sum of at most two columns); Theorem 28 gives an explicit choice for <span class="math inline">m_1\ge3</span>, <span class="math inline">m_2\ge4</span>, and the codes are normal. The smallest is <span class="math inline">[20,13]2</span>.</p>
+<p>Lemma 29: a second construction with <span class="math inline">2m</span> checks and length <span class="math inline">n=2^{m+1}-2^a-1</span> (Figure 3), valid when a condition (68) on a field element <span class="math inline">\beta</span> holds; with <span class="math inline">GF(32)</span> it gives <span class="math inline">[59,49]2</span>. “Although we do not have a general proof, it appears that this choice of <span class="math inline">\beta</span> satisfies (68) for all <span class="math inline">m\ge5</span>”; “We plan to treat this construction in more detail in a later paper” (p.34).</p>
+<p>Theorem 30: <span class="math inline">k^*(n)</span>, the least dimension of a code of length <span class="math inline">n</span> and covering radius 2, is determined to within 2 for every <span class="math inline">n</span> (sphere bound against these constructions). Footnote: “A similar but slightly weaker result has been obtained by Gérard Cohen”.</p>
+<p><strong>Context.</strong> “Covering radius 1 is easily handled using Hamming codes and the sphere bound”; radius 2 is the first case with no perfect codes to lean on.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1985_01_covering_radius.html" title="On the Covering Radius of Codes">P-1985_01_covering_radius</a> pp.30–36 [pdf 30–36] — proved</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>generalizes</code> → <a class="wl wl-T" href="../zk/T-amalgamated-direct-sum-of-normal-codes.html" title="Amalgamated direct sum of normal codes">T-amalgamated-direct-sum-of-normal-codes</a> — saves two coordinates instead of one, for Hamming codes only.</li>
+<li><code>analogous-to</code> → <a class="wl wl-O" href="../zk/O-s-t-set.html" title="S t set">O-s-t-set</a> — covering radius 2 asks for a column set <span class="math inline">S</span> with <span class="math inline">S\cup(S+S)</span> = everything (an additive 2-basis of <span class="math inline">\mathbb F_2^r</span>), the covering counterpart of the packing condition (all sums distinct) behind the constant-weight codes of <a class="ref wl-P" href="../papers/P-1980_05_constant_weight.html" title="Lower bounds for constant weight codes">1980_05</a>. [reader’s inference]</li>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-thickened-hamming-balls-as-sinks-for-degree-constrained-orientations.html" title="Thickened hamming balls as sinks for degree constrained orientations">T-thickened-hamming-balls-as-sinks-for-degree-constrained-orientations</a> — Hamming code in <span class="math inline">Q_{2^k-1}</span> glued to a few spare coordinates, used for orientations in <a class="ref wl-P" href="../papers/P-2011_03_hypercube.html" title="Hypercube orientations with only two in-degrees">2011_03</a> [reader’s inference] (batch 35)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">3</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1985_01_covering_radius.html">On the Covering Radius of Codes</a></li><li><a class="wl wl-P" href="../papers/P-2002_02_hypercube_coloring.html">New Bounds on a Hypercube Coloring Problem</a></li><li><a class="wl wl-P" href="../papers/P-2011_03_hypercube.html">Hypercube orientations with only two in-degrees</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-hypercube-orientations-with-two-in-degrees-exist-iff-the-counting-conditions-hold.html">R-hypercube-orientations-with-two-in-degrees-exist-iff-the-counting-conditions-hold</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-thickened-hamming-balls-as-sinks-for-degree-constrained-orientations.html">T-thickened-hamming-balls-as-sinks-for-degree-constrained-orientations</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-s-t-set.html">O-s-t-set</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-18.html">Batch 18</a> · <a href="../method/batch-35.html">Batch 35</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

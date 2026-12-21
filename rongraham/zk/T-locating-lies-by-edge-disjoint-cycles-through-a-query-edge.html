@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locating lies by edge disjoint cycles through a query edge · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-T">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="techniques.html">Techniques</a> · <span class="mono">T-locating-lies-by-edge-disjoint-cycles-through-a-query-edge</span></p><h1>Locating lies by edge disjoint cycles through a query edge</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2010_04_liar.html">P-2010_04_liar</a></dd></dl><p><strong>Statement.</strong> (Butler–Mao–Graham, Observation 3, p.12 [pdf 12].) Record same/different answers on the edges of the query multigraph. A cycle with an odd number of “different” answers is <em>invalid</em>, so it contains a lie. “If an edge <span class="math inline">e</span> is part of <span class="math inline">2t</span> cycles that pairwise edge-intersect only at <span class="math inline">e</span> …, then a lie is located at <span class="math inline">e</span> if and only if at least <span class="math inline">(t+1)</span> of these cycles are invalid.”</p>
+<p><strong>Use.</strong></p>
+<ul>
+<li>Oblivious majority with <span class="math inline">t</span> lies: build a multigraph in which every edge has such a family. For even <span class="math inline">n</span>, a <span class="math inline">t</span>-fold cycle plus all <span class="math inline">n/2</span> spokes, <span class="math inline">(t+\frac12)n</span> edges. Then correct every lie and read off the labels.</li>
+<li>Adaptive play (Theorem 4) uses the same parity test on the first-round cycle to find where to re-ask.</li>
+</ul>
+<p>[reader’s inference] In coding terms: answer vectors without lies are the <strong>cut vectors</strong> of the multigraph over <span class="math inline">GF(2)</span>. The cycle space is the parity-check space, and <span class="math inline">2t</span> edge-disjoint cycles through <span class="math inline">e</span> (with <span class="math inline">e</span> itself, <span class="math inline">2t+1</span> edge-disjoint <span class="math inline">u</span>–<span class="math inline">v</span> paths) give majority-logic decoding of <span class="math inline">e</span>. The minimum distance of the cut code is the edge connectivity, so <span class="math inline">t</span>-error correction needs <span class="math inline">\lambda(G)\ge2t+1</span>, and hence <span class="math inline">\ge(t+\frac12)n</span> edges. [reader-computation <code>check_10_04</code>] The paper’s multigraphs have <span class="math inline">\lambda\ge2t+1</span> for <span class="math inline">n\le11</span>, <span class="math inline">t\le3</span>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2010_04_liar.html" title="How to play the majority game with a liar">P-2010_04_liar</a> p.12 — introduced (Observation 3, Theorem 6); pp.7–9 — used adaptively (Theorem 4)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-P" href="../papers/P-2004_02_guessing.html" title="Guessing Secrets with Inner Product Questions">P-2004_02_guessing</a> — decoding an adversary’s answers with explicit structures.</li>
+<li><code>could-apply-to</code> → <a class="wl wl-Q" href="../zk/Q-exact-query-complexity-of-the-majority-game-with-liars.html" title="Exact query complexity of the majority game with liars">Q-exact-query-complexity-of-the-majority-game-with-liars</a> — for odd <span class="math inline">n</span>, the right object is a code that decodes only the <em>majority</em> bit, not every label; hypothesis: the optimal oblivious count for odd <span class="math inline">n</span> is the least number of edges such that every cut where the majority could flip has weight <span class="math inline">\ge2t+1</span>.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2010_04_liar.html">How to play the majority game with a liar</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-combinatorial-algorithms.html">Combinatorial algorithms and generation</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-majority-game-with-t-liars-adaptive-and-oblivious-bounds.html">R-majority-game-with-t-liars-adaptive-and-oblivious-bounds</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-exact-query-complexity-of-the-majority-game-with-liars.html">Q-exact-query-complexity-of-the-majority-game-with-liars</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-34.html">Batch 34</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

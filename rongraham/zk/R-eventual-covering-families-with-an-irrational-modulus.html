@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eventual covering families with an irrational modulus · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-eventual-covering-families-with-an-irrational-modulus</span></p><h1>Eventual covering families with an irrational modulus</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1973_03_covering.html">P-1973_03_covering</a></dd></dl><p><strong>Statement.</strong> (Graham 1973, Theorem, p.355 [pdf 2].) Let <span class="math inline">\{S(\alpha_i,\beta_i)\}_{i\le r}</span> be an <a class="wl wl-O" href="../zk/O-eventual-covering-family.html" title="Eventual covering family">O-eventual-covering-family</a> in which some <span class="math inline">\alpha_i</span> is irrational. Then there are an ECF <span class="math inline">\{S(\alpha&#39;_1,\beta&#39;_1),S(\alpha&#39;_2,\beta&#39;_2)\}</span> of two sets (so <span class="math inline">1/\alpha&#39;_1+1/\alpha&#39;_2=1</span>, <span class="math inline">\beta&#39;_1/\alpha&#39;_1+\beta&#39;_2/\alpha&#39;_2\equiv0\pmod1</span>) and two systems of exact covering congruences <span class="math inline">\{a_in+b_i\}_{i\le s}</span>, <span class="math inline">\{a&#39;_in+b&#39;_i\}_{i\le s&#39;}</span>, <span class="math inline">s+s&#39;=r</span>, such that the family is <span class="math display">\{S(\alpha&#39;_1a_i,\ \alpha&#39;_1b_i+\beta&#39;_1)\}_{i\le s}\ \cup\ \{S(\alpha&#39;_2a&#39;_i,\ \alpha&#39;_2b&#39;_i+\beta&#39;_2)\}_{i\le s&#39;}.</span> Conversely every such family is an ECF.</p>
+<p><strong>Corollary</strong> (p.358 [pdf 5]). If moreover <span class="math inline">r\ge3</span>, then <span class="math inline">\alpha_i=\alpha_j</span> for some <span class="math inline">i\ne j</span> (Mirsky–Newman: in an exact covering system with more than one congruence the largest modulus is repeated).</p>
+<p><strong>Proof idea.</strong> <a class="wl wl-T" href="../zk/T-commensurability-classes-of-moduli.html" title="Commensurability classes of moduli">T-commensurability-classes-of-moduli</a>: at most two classes of pairwise commensurable moduli can occur; exactly two must; each class is a single Beatty set subdivided along a covering system of its index.</p>
+<p>[reader-computation] Construction verified numerically with <span class="math inline">\sqrt2</span>, <span class="math inline">2+\sqrt2</span> and two covering systems (seven sets); see the paper note.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1973_03_covering.html" title="Covering the positive integers by disjoint sets of the form {[nα + β] : n = 1, 2, …}">P-1973_03_covering</a> pp.355–358 [pdf 2–5] — proved</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>generalizes</code> → <a class="wl wl-R" href="../zk/R-uspensky-at-most-two-beatty-sequences-partition.html" title="Uspensky at most two beatty sequences partition">R-uspensky-at-most-two-beatty-sequences-partition</a> — which is the case <span class="math inline">\beta_i=0</span> (then the covering systems must be trivial).</li>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-skolem-bang-criterion-for-disjoint-and-complementary-beatty-sets.html" title="Skolem bang criterion for disjoint and complementary beatty sets">R-skolem-bang-criterion-for-disjoint-and-complementary-beatty-sets</a></li>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-covering-system.html" title="Covering system">O-covering-system</a> — reduces the irrational problem to exact covering congruences and inherits Mirsky–Newman.</li>
+<li><code>partially-answers</code> → <a class="wl wl-Q" href="../zk/Q-characterize-all-eventual-covering-families.html" title="Characterize all eventual covering families">Q-characterize-all-eventual-covering-families</a> — the irrational half.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>generalizes</code> ← <a class="wl wl-Q" href="../zk/Q-irrational-perfect-multiple-coverings-by-beatty-sequences-repeat-a-modulus.html" title="Irrational perfect multiple coverings by beatty sequences repeat a modulus">Q-irrational-perfect-multiple-coverings-by-beatty-sequences-repeat-a-modulus</a> — the <span class="math inline">c</span>-fold analogue suspected in <a class="ref wl-P" href="../papers/P-2005_02_fraenkel_tiling.html" title="A discrete Fourier kernel and Fraenkel&#x27;s tiling conjecture">2005_02</a> (batch 30)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">3</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1963_01_uspensky.html">On a Theorem of Uspensky</a></li><li><a class="wl wl-P" href="../papers/P-1973_03_covering.html">Covering the positive integers by disjoint sets of the form {[nα + β] : n = 1, 2, …}</a></li><li><a class="wl wl-P" href="../papers/P-2005_02_fraenkel_tiling.html">A discrete Fourier kernel and Fraenkel's tiling conjecture</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-covering-the-integers.html">Covering the integers by structured sequences</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-skolem-bang-criterion-for-disjoint-and-complementary-beatty-sets.html">R-skolem-bang-criterion-for-disjoint-and-complementary-beatty-sets</a></li><li><a class="wl wl-R" href="../zk/R-uspensky-at-most-two-beatty-sequences-partition.html">R-uspensky-at-most-two-beatty-sequences-partition</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-covering-congruences.html">T-covering-congruences</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">3</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-characterize-all-eventual-covering-families.html">Q-characterize-all-eventual-covering-families</a></li><li><a class="wl wl-Q" href="../zk/Q-fraenkel-conjecture-on-partitions-into-spectra-with-distinct-moduli.html">Q-fraenkel-conjecture-on-partitions-into-spectra-with-distinct-moduli</a></li><li><a class="wl wl-Q" href="../zk/Q-irrational-perfect-multiple-coverings-by-beatty-sequences-repeat-a-modulus.html">Q-irrational-perfect-multiple-coverings-by-beatty-sequences-repeat-a-modulus</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">2</span></h3><ul><li><a class="wl wl-O" href="../zk/O-beatty-sequence.html">O-beatty-sequence</a></li><li><a class="wl wl-O" href="../zk/O-eventual-covering-family.html">O-eventual-covering-family</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-30.html">Batch 30</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

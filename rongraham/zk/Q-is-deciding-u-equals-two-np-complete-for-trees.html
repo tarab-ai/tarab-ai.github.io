@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is deciding u equals two np complete for trees · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-is-deciding-u-equals-two-np-complete-for-trees</span></p><h1>Is deciding u equals two np complete for trees</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1979_08_graph_decomposition.html">P-1979_08_graph_decomposition</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1979_08_graph_decomposition.html" title="Minimal decompositions of two graphs into pairwise isomorphic subgraphs">1979_08</a> p.16 [pdf 14].) “Is <span class="math inline">U(G,G&#39;)=1</span>?” is the graph isomorphism problem (not known to be polynomial or NP-complete); determining <span class="math inline">U(G,S_{e(G)})</span> is NP-complete; F. Yao has shown that “Is <span class="math inline">U(G,G&#39;)=2</span>?” is NP-complete. Does the last question remain NP-complete “if <span class="math inline">G</span> and <span class="math inline">G&#39;</span> were restricted to be trees (for example)”? More generally: the complexity of computing <span class="math inline">U(G,G&#39;)</span> on restricted classes; the same questions for directed graphs and hypergraphs.</p>
+<p><strong>Context.</strong> For trees, <span class="math inline">U=1</span> is polynomial (tree isomorphism), so <span class="math inline">U=2</span> is the first interesting case. The paper also remarks that the complexity of the edge-chromatic number (<span class="math inline">U</span> against a matching) was open [external — verify: NP-complete, Holyer 1981].</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1979_08_graph_decomposition.html" title="Minimal decompositions of two graphs into pairwise isomorphic subgraphs">P-1979_08_graph_decomposition</a> p.16 [pdf 14]</li>
+<li><a class="wl wl-P" href="../papers/P-1981_06_graph_decompositions.html" title="Recent Results in Graph Decompositions">P-1981_06_graph_decompositions</a> p.117 [pdf 15] — restated: F. Yao’s NP-completeness of “<span class="math inline">U=2</span>”; for trees “<span class="math inline">U=1</span>” is polynomial and “<span class="math inline">U=k</span>”, <span class="math inline">k&gt;1</span>, undecided. Related announcement on p.108 [pdf 6]: Graham–Robinson, deciding whether a tree splits into two isomorphic subgraphs is NP-complete (to appear). (batch 15)</li>
+<li><a class="wl wl-P" href="../papers/P-2018_08_Ulam.html" title="Reflections on a theme of Ulam">P-2018_08_Ulam</a> pp.3–4 — Yao’s NP-hardness for general graphs is recalled. Trees are not mentioned; the question stays open. (batch 40)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-u-decomposition-of-two-graphs-into-pairwise-isomorphic-parts.html" title="U decomposition of two graphs into pairwise isomorphic parts">O-u-decomposition-of-two-graphs-into-pairwise-isomorphic-parts</a></li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1979_08_graph_decomposition.html" title="Minimal decompositions of two graphs into pairwise isomorphic subgraphs">P-1979_08_graph_decomposition</a>, <a class="wl wl-R" href="../zk/R-u-of-n-is-two-thirds-n.html" title="U of n is two thirds n">R-u-of-n-is-two-thirds-n</a></li>
+<li><code>analogous-to</code> ← <a class="wl wl-Q" href="../zk/Q-is-there-a-polynomial-algorithm-for-recognizing-harmonious-graphs.html" title="Is there a polynomial algorithm for recognizing harmonious graphs">Q-is-there-a-polynomial-algorithm-for-recognizing-harmonious-graphs</a> — the other complexity question of the 1979 graph papers.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">3</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1979_08_graph_decomposition.html">Minimal decompositions of two graphs into pairwise isomorphic subgraphs</a></li><li><a class="wl wl-P" href="../papers/P-1981_06_graph_decompositions.html">Recent Results in Graph Decompositions</a></li><li><a class="wl wl-P" href="../papers/P-2018_08_Ulam.html">Reflections on a theme of Ulam</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">2</span></h3><ul><li><a class="wl wl-H" href="../zk/H-combinatorial-algorithms.html">Combinatorial algorithms and generation</a></li><li><a class="wl wl-H" href="../zk/H-extremal-and-structural-graph-theory.html">Extremal and structural graph theory</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-u-of-n-is-two-thirds-n.html">R-u-of-n-is-two-thirds-n</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-is-there-a-polynomial-algorithm-for-recognizing-harmonious-graphs.html">Q-is-there-a-polynomial-algorithm-for-recognizing-harmonious-graphs</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-yao-ff.html">F. Frances Yao</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-15.html">Batch 15</a> · <a href="../method/batch-40.html">Batch 40</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solutions of a squared minus one times b squared minus one equals a square are chebyshev pairs · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-solutions-of-a-squared-minus-one-times-b-squared-minus-one-equals-a-square-are-chebyshev-pairs</span></p><h1>Solutions of a squared minus one times b squared minus one equals a square are chebyshev pairs</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_09_diophantine.html">P-1980_09_diophantine</a></dd></dl><p><strong>Statement.</strong> (Graham 1980, Theorem, p.110 [pdf 4].) The integer solutions of <span class="math display">(A^2-1)(B^2-1)=C^2,\qquad A,B&gt;0,</span> are exactly <span class="math display">A=T_m(x),\quad B=T_n(x),\quad C=\pm\tfrac12\bigl(T_{m+n}(x)-T_{|m-n|}(x)\bigr),\qquad x\ge1,\ m,n\ge0,</span> where <span class="math inline">T_n</span> is the Chebyshev polynomial of the first kind (<span class="math inline">T_0=1</span>, <span class="math inline">T_1=x</span>, <span class="math inline">T_{n+1}=2xT_n-T_{n-1}</span>).</p>
+<p><strong>Proof.</strong> That these are solutions: <span class="math inline">T_m^2-1=(x^2-1)U_{m-1}^2</span> and <span class="math inline">T_{m+n}-T_{m-n}=2(x^2-1)U_{m-1}U_{n-1}</span>. That there are no others: <a class="wl wl-T" href="../zk/T-descent-by-replacing-one-root-of-a-quadratic.html" title="Descent by replacing one root of a quadratic">T-descent-by-replacing-one-root-of-a-quadratic</a> — for <span class="math inline">1&lt;A\le B</span> the map <span class="math inline">\sigma:(A,B,C)\mapsto(A,AB-C,AC-(A^2-1)B)</span> is a solution with smaller second entry; with the swap <span class="math inline">\rho</span> it descends to a primitive solution <span class="math inline">(1,x,0)</span>, and the inverse <span class="math inline">\tau:(A,B&#39;,C&#39;)\mapsto(A,AB&#39;+C&#39;,AC&#39;+(A^2-1)B&#39;)</span> is the Chebyshev recurrence.</p>
+<p><strong>Context.</strong> Equivalently: <span class="math inline">A^2-1</span> and <span class="math inline">B^2-1</span> have the same squarefree part iff <span class="math inline">A</span> and <span class="math inline">B</span> are both values <span class="math inline">T_m(x),T_n(x)</span> at a common <span class="math inline">x</span> — both come from the Pell equation <span class="math inline">X^2-(x^2-1)Y^2=1</span> [reader’s inference]. [reader-computation <code>check_80_09</code>] verified for <span class="math inline">2\le A\le B\le1500</span>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_09_diophantine.html" title="On a Diophantine equation arising in graph theory">P-1980_09_diophantine</a> pp.107–110 [pdf 1–4]</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-T" href="../zk/T-descent-by-replacing-one-root-of-a-quadratic.html" title="Descent by replacing one root of a quadratic">T-descent-by-replacing-one-root-of-a-quadratic</a></li>
+<li><code>uses</code> ← <a class="wl wl-R" href="../zk/R-parametrization-of-integral-double-stars.html" title="Parametrization of integral double stars">R-parametrization-of-integral-double-stars</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-product-of-disjoint-blocks-of-at-least-three-integers-is-a-square-only-finitely-often.html" title="Product of disjoint blocks of at least three integers is a square only finitely often">Q-product-of-disjoint-blocks-of-at-least-three-integers-is-a-square-only-finitely-often</a> — <a class="ref wl-P" href="../papers/P-1976_12_factorial_products.html" title="On products of factorials">1976_12</a>’s Pell families for products of two blocks.</li>
+<li><code>generalizes</code> ← <a class="wl wl-R" href="../zk/R-congruence-obstructions-and-exceptions-for-the-form-x2-y2-z2-minus-2xyz.html" title="Congruence obstructions and exceptions for the form x2 y2 z2 minus 2xyz">R-congruence-obstructions-and-exceptions-for-the-form-x2-y2-z2-minus-2xyz</a> — the equation with a constant term.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_09_diophantine.html">On a Diophantine equation arising in graph theory</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">2</span></h3><ul><li><a class="wl wl-H" href="../zk/H-fibonacci-and-linear-recurrences.html">Fibonacci numbers and linear recurrences</a></li><li><a class="wl wl-H" href="../zk/H-polynomials-over-the-integers.html">Integer polynomials through their value sequences</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-parametrization-of-integral-double-stars.html">R-parametrization-of-integral-double-stars</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-descent-by-replacing-one-root-of-a-quadratic.html">T-descent-by-replacing-one-root-of-a-quadratic</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-consecutive-powerful-numbers.html">Q-consecutive-powerful-numbers</a></li><li><a class="wl wl-Q" href="../zk/Q-product-of-disjoint-blocks-of-at-least-three-integers-is-a-square-only-finitely-often.html">Q-product-of-disjoint-blocks-of-at-least-three-integers-is-a-square-only-finitely-often</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

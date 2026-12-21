@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every four clique exactly three colours forces at most k plus two vertices · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-every-four-clique-exactly-three-colours-forces-at-most-k-plus-two-vertices</span></p><h1>Every four clique exactly three colours forces at most k plus two vertices</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1983_02_edge_colored.html">P-1983_02_edge_colored</a></dd></dl><p><strong>Statement.</strong> (Chung–Graham 1983, Theorem 2, p.320 [pdf 6]; eq. (8), p.323 [pdf 9]; Theorem 3, p.324 [pdf 10].) For colourings of <span class="math inline">E(K_m)</span> <em>onto</em> <span class="math inline">[k]</span>:</p>
+<ol type="1">
+<li><span class="math inline">f(4;k)=k+2</span> for <span class="math inline">k\ge4</span>: if every <span class="math inline">K_4</span> spans exactly three colours then <span class="math inline">m\le k+2</span>, and the following colouring of <span class="math inline">K_{k+2}</span> on <span class="math inline">[k+2]</span> is the only one attaining it (up to isomorphism): <span class="math inline">\chi(1,2)=\chi(3,4)=1</span>, <span class="math inline">\chi(1,3)=\chi(2,4)=2</span>, <span class="math inline">\chi(1,4)=\chi(2,3)=3</span>; <span class="math inline">\chi(1,i)=\chi(2,i)=2</span> and <span class="math inline">\chi(3,i)=\chi(4,i)=3</span> for <span class="math inline">i\ge5</span>; <span class="math inline">\chi(i,j)=\min\{i,j\}-1</span> for <span class="math inline">5\le i,j</span>.</li>
+<li><span class="math inline">f(4;3)=9</span> (“by using arguments similar to those above”).</li>
+<li>(Stated without proof.) <span class="math inline">f(s;k)=k+1</span> for <span class="math inline">5\le s\le k</span>. <strong>False for <span class="math inline">s=k=5</span></strong> [reader-computation]: <span class="math inline">f(5;5)\ge7</span>; see <a class="wl wl-Q" href="../zk/Q-for-which-s-and-k-does-f-of-s-k-equal-k-plus-one.html" title="For which s and k does f of s k equal k plus one">Q-for-which-s-and-k-does-f-of-s-k-equal-k-plus-one</a>.</li>
+</ol>
+<p><strong>Proof of 1</strong> (pp.320–323 [pdf 6–9]). <em>Case 1: no rainbow triangle.</em> Then <span class="math inline">m\le k+1</span> by induction on <span class="math inline">k</span>: with <span class="math inline">N_i</span> the colour-<span class="math inline">i</span> neighbourhood of a vertex <span class="math inline">x_0</span> and <span class="math inline">C_i</span> the colours inside <span class="math inline">N_i</span>, one shows <span class="math inline">i\notin C_j</span> for all <span class="math inline">i,j</span>, the <span class="math inline">C_i</span> are disjoint, and <span class="math inline">|N_i|\le1+|C_i|</span>; so <span class="math inline">m\le1+\sum_{n_i&gt;0}(1+c_i)\le1+k</span> (6). <em>Case 2: a rainbow triangle <span class="math inline">\alpha\beta\gamma</span> with colours 1, 2, 3.</em> Every edge meeting it has colour 1, 2 or 3 (else a 4-coloured <span class="math inline">K_4</span>). Let <span class="math inline">S</span> be the set of vertices all of whose edges have colours in <span class="math inline">\{1,2,3\}</span> and <span class="math inline">S&#39;=V\setminus S</span>; then <span class="math inline">S&#39;</span> spans no edge of colour 1, 2, 3, every triangle in <span class="math inline">S&#39;</span> has two colours, so <span class="math inline">|S&#39;|\le k-2</span> by (6); every <span class="math inline">v\in S</span> sends one colour to all of <span class="math inline">S&#39;</span> (if <span class="math inline">|S&#39;|\ge3</span>); the three classes <span class="math inline">M_1,M_2,M_3</span> of <span class="math inline">S</span> have <span class="math inline">\sum|M_i|\le4</span>; so <span class="math inline">m\le4+(k-2)</span>. The case <span class="math inline">|S&#39;|=2</span> is separate.</p>
+<p><strong>Reader’s notes.</strong> [reader-computation <code>check_83_02</code>]</p>
+<ul>
+<li>The printed colouring has every <span class="math inline">K_4</span> 3-coloured for <span class="math inline">k=4,\dots,8</span>.</li>
+<li><span class="math inline">f(4;4)=6</span>: exhaustive search finds no colouring of <span class="math inline">K_7</span> using all 4 colours (slow mode). With at most 4 colours <span class="math inline">K_7</span>, <span class="math inline">K_8</span>, <span class="math inline">K_9</span> are possible — the function is not monotone in <span class="math inline">k</span> and the definition must mean onto; see <a class="wl wl-P" href="../papers/P-1983_02_edge_colored.html" title="Edge-Colored Complete Graphs with Precisely Colored Subgraphs">P-1983_02_edge_colored</a>.</li>
+<li><span class="math inline">f(4;3)=9</span>: every <span class="math inline">K_4</span> sees all three colours iff each colour class has independence number <span class="math inline">\le3</span>; <span class="math inline">K_9</span> works (three parallel classes of the affine plane of order 3), <span class="math inline">K_{10}</span> is impossible (exhaustive search with propagation, about 700,000 nodes; slow mode).</li>
+<li>The lower bound in item 3 is the lexicographic colouring <span class="math inline">\chi(i,j)=\min\{i,j\}</span> of <span class="math inline">K_{k+1}</span>.</li>
+<li>The base of the induction in Case 1 (“if <span class="math inline">K_n</span> is 3-coloured so that every <span class="math inline">K_4</span> spans three colours and no <span class="math inline">K_3</span> spans three colours then <span class="math inline">n\le4</span>”) is asserted, not proved; checked by search.</li>
+</ul>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1983_02_edge_colored.html" title="Edge-Colored Complete Graphs with Precisely Colored Subgraphs">P-1983_02_edge_colored</a> pp.320–324 [pdf 6–10] — item 1 proved; items 2, 3 stated</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>instance-of</code> → <a class="wl wl-O" href="../zk/O-f-of-s-t-k-largest-complete-graph-with-every-s-clique-spanning-exactly-t-colours.html" title="F of s t k largest complete graph with every s clique spanning exactly t colours">O-f-of-s-t-k-largest-complete-graph-with-every-s-clique-spanning-exactly-t-colours</a>.</li>
+<li><code>contrasts-with</code> → <a class="wl wl-R" href="../zk/R-brown-problem-every-triangle-exactly-two-colours-has-at-most-five-to-the-k-over-two-vertices.html" title="Brown problem every triangle exactly two colours has at most five to the k over two vertices">R-brown-problem-every-triangle-exactly-two-colours-has-at-most-five-to-the-k-over-two-vertices</a> — exponential in <span class="math inline">k</span> for <span class="math inline">s=3</span>, linear for <span class="math inline">4\le s\le k</span>, quadratic at <span class="math inline">s=k+1</span>.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1983_02_edge_colored.html">Edge-Colored Complete Graphs with Precisely Colored Subgraphs</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-extremal-and-structural-graph-theory.html">Extremal and structural graph theory</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-for-which-s-and-k-does-f-of-s-k-equal-k-plus-one.html">Q-for-which-s-and-k-does-f-of-s-k-equal-k-plus-one</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-17.html">Batch 17</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

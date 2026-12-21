@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exact query complexity of the majority game with liars · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-exact-query-complexity-of-the-majority-game-with-liars</span></p><h1>Exact query complexity of the majority game with liars</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2010_04_liar.html">P-2010_04_liar</a></dd><dt>status</dt><dd>open</dd></dl><p><strong>Statement.</strong> (Butler–Mao–Graham, table p.3 [pdf 3] and §4 p.14.) Determine <span class="math inline">q^*</span> for the Majority game with at most <span class="math inline">t</span> lies: adaptive <span class="math inline">t=1</span> (<span class="math inline">n\le q^*\le n+1</span> odd, <span class="math inline">n+1\le q^*\le n+2</span> even); adaptive <span class="math inline">t&gt;1</span> (between <span class="math inline">\lceil\frac{t+3}4n-\frac{t+1}4\rceil</span> or <span class="math inline">\frac{t+1}2n</span> and <span class="math inline">(\frac{t+1}2+o(1))n</span>, the upper bound only for <span class="math inline">t=o(n^{1/2})</span>). §4 also suggests the Plurality game with lies: “the same reasoning of Theorem 1 applies to existing bounds for all variants … The new upper bounds will only be at most worse by a multiplicative term <span class="math inline">(t+1)</span> and an additive term <span class="math inline">t</span>.”</p>
+<p><strong>Context.</strong> The paper considers the oblivious case settled (<span class="math inline">\lceil(t+\frac12)n\rceil</span>). The reader finds that this holds only for even <span class="math inline">n</span> (see <a class="wl wl-P" href="../papers/P-2010_04_liar.html" title="How to play the majority game with a liar">P-2010_04_liar</a> errata), so the odd oblivious case is open too.</p>
+<p>[reader-computation <code>check_10_04</code>]</p>
+<ul>
+<li>Adaptive, <span class="math inline">t=1</span>: <span class="math inline">q^*=3,3,5,5,7,7</span> for <span class="math inline">n=2..7</span>, the lower bounds.</li>
+<li>Adaptive, <span class="math inline">t=2</span>: <span class="math inline">q^*=5,5,8,8</span> (<span class="math inline">n=2..5</span>).</li>
+<li>Oblivious, odd <span class="math inline">n</span>: <span class="math inline">q^*(3)=2t+1</span>; <span class="math inline">q^*(5)=6</span> (<span class="math inline">t=1</span>); <span class="math inline">q^*(5)\le9</span> (<span class="math inline">t=2</span>); in general <span class="math inline">q^*\le(t+\frac12)(n-1)</span>.</li>
+</ul>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2010_04_liar.html" title="How to play the majority game with a liar">P-2010_04_liar</a> p.3, p.14 — posed (implicitly, by the table’s gaps)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-is-the-adaptive-finding-favorites-number-n-minus-binary-weight.html" title="Is the adaptive finding favorites number n minus binary weight">Q-is-the-adaptive-finding-favorites-number-n-minus-binary-weight</a> — the lie-free adaptive value <span class="math inline">n-\mu_2(n)</span> (Saks–Werman) is what Theorem 1 inflates.</li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-finding-favorites-when-the-good-value-is-only-a-plurality.html" title="Finding favorites when the good value is only a plurality">Q-finding-favorites-when-the-good-value-is-only-a-plurality</a> — plurality with lies is suggested in §4.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-2010_04_liar.html" title="How to play the majority game with a liar">P-2010_04_liar</a></li>
+<li><code>could-apply-to</code> ← <a class="wl wl-T" href="../zk/T-locating-lies-by-edge-disjoint-cycles-through-a-query-edge.html" title="Locating lies by edge disjoint cycles through a query edge">T-locating-lies-by-edge-disjoint-cycles-through-a-query-edge</a> — the cut-code view; for odd <span class="math inline">n</span> only the majority bit must be decoded.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2010_04_liar.html">How to play the majority game with a liar</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-locating-lies-by-edge-disjoint-cycles-through-a-query-edge.html">T-locating-lies-by-edge-disjoint-cycles-through-a-query-edge</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-is-the-adaptive-finding-favorites-number-n-minus-binary-weight.html">Q-is-the-adaptive-finding-favorites-number-n-minus-binary-weight</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-34.html">Batch 34</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

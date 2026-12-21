@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reflections on a theme of Ulam · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="paper">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a class="here" href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#commentary">Commentary</a></li><li class="l3"><a href="#precis">Précis</a></li><li class="l3"><a href="#contributes">Contributes</a></li><li class="l3"><a href="#uses">Uses</a></li><li class="l3"><a href="#cites-own-earlier-work">Cites own earlier work</a></li><li class="l3"><a href="#links-typed-with-why">Links (typed, with why)</a></li><li class="l3"><a href="#fingerprints">Fingerprints</a></li><li class="l3"><a href="#readers-notes">Reader’s notes</a></li><li class="l3"><a href="#errata-found-by-reading">Errata found by reading</a></li><li class="l2"><a href="#connections">Connections</a></li><li class="l2"><a href="#backlinks">Linked from</a></li></ol></details></nav><article class="prose"><header class="bib"><p class="kicker"><a href="index.html">Papers</a> · <span class="mono">P-2018_08_Ulam</span> · survey</p><h1><span class="tex-auto">Reflections on a theme of Ulam</span></h1><p class="authors">R. L. Graham</p><p class="venue">survey chapter written for the Southeastern International Conference on Combinatorics, Graph Theory and Computing (mentions the 48th meeting, March 2017); preprint, 9 pp. · 2018</p><p class="hubs"><a class="hub" href="../zk/H-extremal-and-structural-graph-theory.html">Extremal and structural graph theory</a></p><p class="pdf"><a class="pdf-link" href="https://mathweb.ucsd.edu/~ronspubs/18_08_Ulam.pdf" rel="noopener">Original paper (PDF, UCSD)</a> <span class="muted small">on Graham’s publication page at UC San Diego</span></p></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><section class="commentary" aria-labelledby="commentary"><h2 id="commentary">Commentary</h2><p class="small muted">The project’s reading note on this paper, as written by the reader and extended by later batches.</p><dl class="meta"><dt>received</dt><dd>not printed (written after March 2017)</dd><dt>promises</dt><dd><span class="muted">—</span></dd><dt>kind</dt><dd>survey</dd><dt>source</dt><dd>2018_08_Ulam.pdf</dd><dt>text quality</dt><dd>text</dd></dl><h3 id="precis">Précis</h3>
+<p>A short memoir and survey of <strong>Ulam decompositions</strong>. <span class="math inline">U(X,Y)</span> is the least <span class="math inline">r</span> such that <span class="math inline">X=\bigcup X_i</span>, <span class="math inline">Y=\bigcup Y_i</span> (edge-disjoint) with <span class="math inline">X_i\cong Y_i</span>.</p>
+<p><strong>History (pp.1–3).</strong> The idea is placed at “the 10th Southeastern Conference, actually, in 1979”, in Boca Raton, where “Paul, Stan and some of us were sitting around ‘proving and conjecturing’”. There is a 1979 photo at the University of Florida.</p>
+<ul>
+<li>This <strong>contradicts</strong> Graham’s own 1987 account (<a class="wl wl-P" href="../papers/P-1987_08_similarity_measure.html" title="A Similarity Measure for Graphs — Reflections on a Theme of Ulam">P-1987_08_similarity_measure</a>, cited here as [8]). That account dates the idea to “one morning in late July of 1977”, after tennis in Santa Fe. The 1979 Boca Raton meeting is where the first paper appeared ([2] = Congressus Numerantium 23).</li>
+<li>Frances Yao’s NP-completeness of deciding <span class="math inline">U(X,Y)=2</span> [11] is recalled. Babai’s quasi-polynomial graph isomorphism is cited [1] for the case <span class="math inline">U=1</span>.</li>
+</ul>
+<p><strong>Results recalled (pp.3–6), with no proofs:</strong></p>
+<ul>
+<li><span class="math inline">U_2(n)=\frac23n+o(n)</span>.</li>
+<li><span class="math inline">U_k(n)=\frac34n+o(n)</span> for <span class="math inline">k\ge3</span>. Lower bound: star, <span class="math inline">\frac n3K_3</span>, and <span class="math inline">\frac{n+\sqrt n}2K_2\cup K_{\sqrt n}</span>.</li>
+<li><span class="math inline">U_\infty(n)=\frac34n+O(1)</span> for all graphs with <span class="math inline">n</span> vertices and <span class="math inline">e</span> edges.</li>
+<li>Hypergraph bounds (1)–(5): <span class="math inline">r</span> even gives <span class="math inline">\Theta(n^{r/2})</span>, plus odd-<span class="math inline">r</span> bounds.</li>
+<li>Chung–Erdős unavoidable graphs and hypergraphs, (6)–(14).</li>
+</ul>
+<p><strong>Questions (§3, p.7):</strong></p>
+<ul>
+<li><ol type="i">
+<li>Bipartite analogue, answered in the text: <span class="math inline">U&#39;_2(n)=\frac12n+o(n)</span> and <span class="math inline">U&#39;_k(n)=\frac34n+o(n)</span>.</li>
+</ol></li>
+<li>(ii) “How does <span class="math inline">U_k(n,e)</span> change as <span class="math inline">e</span> goes from 0 to <span class="math inline">\binom n2</span>?”</li>
+<li>(iii) “Does <span class="math inline">U_k(n,3)</span> differ substantially from <span class="math inline">U_k(n,4)</span>?” (3- against 4-uniform hypergraphs).</li>
+<li>(iv) Ulam decompositions of digraphs, posets, topological spaces, proteins, and so on.</li>
+</ul>
+<h3 id="contributes">Contributes</h3>
+<ul>
+<li>Restates <a class="wl wl-R" href="../zk/R-u-of-n-is-two-thirds-n.html" title="U of n is two thirds n">R-u-of-n-is-two-thirds-n</a>, <a class="wl wl-R" href="../zk/R-u-k-of-n-is-three-quarters-n-for-three-or-more-graphs.html" title="U k of n is three quarters n for three or more graphs">R-u-k-of-n-is-three-quarters-n-for-three-or-more-graphs</a>, <a class="wl wl-R" href="../zk/R-u-of-all-graphs-with-n-vertices-is-three-quarters-n-plus-a-constant.html" title="U of all graphs with n vertices is three quarters n plus a constant">R-u-of-all-graphs-with-n-vertices-is-three-quarters-n-plus-a-constant</a>, <a class="wl wl-R" href="../zk/R-bounds-for-u-decompositions-of-uniform-hypergraphs.html" title="Bounds for u decompositions of uniform hypergraphs">R-bounds-for-u-decompositions-of-uniform-hypergraphs</a>.</li>
+<li>Poses (iii) as a fresh question. It is a special case of <a class="wl wl-Q" href="../zk/Q-u-decompositions-of-uniform-hypergraphs.html" title="U decompositions of uniform hypergraphs">Q-u-decompositions-of-uniform-hypergraphs</a>, and an Appearances line is added there.</li>
+</ul>
+<h3 id="uses">Uses</h3>
+<ul>
+<li>Chung–Erdős–Graham–Ulam–Yao 1979; Chung–Erdős–Graham 1981 (Combinatorica, Eger), 1982 (JCT A); Chung–Erdős 1983, 1987 (unavoidable graphs and hypergraphs); Yao (2-isomorphism NP-complete); Babai; Knuth TAOCP 4 Fascicle 6; Turán.</li>
+</ul>
+<h3 id="cites-own-earlier-work">Cites own earlier work</h3>
+<ul>
+<li>1979 Congressus paper, <a class="ref wl-P" href="../papers/P-1981_13_isomorphic_subgraphs.html" title="Minimal decompositions of graphs into mutually isomorphic subgraphs">1981_13</a> (Combinatorica), the Eger 1981 paper, <a class="ref wl-P" href="../papers/P-1982_05_hypergraph_decomposition.html" title="Minimal Decompositions of Hypergraphs into Mutually Isomorphic Subhypergraphs">1982_05</a> (hypergraphs), <a class="ref wl-P" href="../papers/P-1987_08_similarity_measure.html" title="A Similarity Measure for Graphs — Reflections on a Theme of Ulam">1987_08</a> (Los Alamos Science). The last carries the conflicting origin story.</li>
+</ul>
+<h3 id="links-typed-with-why">Links (typed, with why)</h3>
+<ul>
+<li><code>same-object</code> → <a class="wl wl-P" href="../papers/P-1987_08_similarity_measure.html" title="A Similarity Measure for Graphs — Reflections on a Theme of Ulam">P-1987_08_similarity_measure</a>: the same Ulam-decomposition memoir with the same subtitle. The two <strong>disagree on the origin</strong>: 1987 says “late July 1977, Santa Fe”, 2018 says “the 10th Southeastern Conference … in 1979”. [reader’s inference: 1977 Santa Fe is the conception and 1979 Boca Raton the first group discussion and paper; 2018 compresses the two.]</li>
+<li><code>answers</code> → question (iii), from the paper’s own bounds (4)–(5), as corrected from <a class="ref wl-P" href="../papers/P-1982_05_hypergraph_decomposition.html" title="Minimal Decompositions of Hypergraphs into Mutually Isomorphic Subhypergraphs">1982_05</a> [reader-computation <code>check_18_08</code>].
+<ul>
+<li><span class="math inline">k=2</span>: <span class="math inline">U_2(n;3)\ll n^{4/3}</span> against <span class="math inline">U_2(n;4)\gg n^{2}</span>.</li>
+<li><span class="math inline">k\ge4</span>: the 4-uniform lower bound <span class="math inline">n^{3-4/k}</span> exceeds the 3-uniform upper bound <span class="math inline">n^{2-1/k}</span>.</li>
+<li><span class="math inline">k=3</span>: the printed bounds tie; batch 16’s improved lower bound <span class="math inline">n^{2-\epsilon}</span> for <span class="math inline">r=4</span> separates them.</li>
+<li>So “yes, substantially” is already a consequence of <a class="ref wl-P" href="../papers/P-1982_05_hypergraph_decomposition.html" title="Minimal Decompositions of Hypergraphs into Mutually Isomorphic Subhypergraphs">1982_05</a>.</li>
+</ul></li>
+<li><code>could-apply-to</code> → question (ii): <a class="wl wl-R" href="../zk/R-u-of-all-graphs-with-n-vertices-and-e-edges-is-little-o-of-n-when-e-over-n-grows.html" title="U of all graphs with n vertices and e edges is little o of n when e over n grows">R-u-of-all-graphs-with-n-vertices-and-e-edges-is-little-o-of-n-when-e-over-n-grows</a> answers the dense end (<span class="math inline">U(n,e)=o(n)</span> when <span class="math inline">e/n\to\infty</span>). The full profile remains open.</li>
+<li><code>same-object?</code> → <a class="wl wl-Q" href="../zk/Q-is-deciding-u-equals-two-np-complete-for-trees.html" title="Is deciding u equals two np complete for trees">Q-is-deciding-u-equals-two-np-complete-for-trees</a>: Yao’s NP-completeness is for general graphs. The tree case stays open, and this paper does not mention it.</li>
+</ul>
+<h3 id="fingerprints">Fingerprints</h3>
+<ul>
+<li><span class="math inline">\frac23n</span>, <span class="math inline">\frac34n</span>, <span class="math inline">\frac12n</span> (bipartite <span class="math inline">k=2</span>), <span class="math inline">n^{r/2}</span>, “10th Southeastern Conference … 1979”, “proving and conjecturing”.</li>
+</ul>
+<h3 id="readers-notes">Reader’s notes</h3>
+<ul>
+<li>The <span class="math inline">k=3</span> lower-bound triple:
+<ul>
+<li>Here: star <span class="math inline">S_n</span>, <span class="math inline">\frac n3K_3</span>, <span class="math inline">\frac{n+\sqrt n}2K_2\cup K_{\sqrt n}</span>, which have exactly equal edge counts (<span class="math inline">n</span>) but use <span class="math inline">n+2\sqrt n</span> vertices.</li>
+<li>In the R-note (from <a class="ref wl-P" href="../papers/P-1981_13_isomorphic_subgraphs.html" title="Minimal decompositions of graphs into mutually isomorphic subgraphs">1981_13</a>): <span class="math inline">\frac{n-\sqrt n}2</span>, which fits <span class="math inline">n</span> vertices but has <span class="math inline">n-\sqrt n</span> edges.</li>
+<li>These are lower-order bookkeeping differences, not an error.</li>
+</ul></li>
+<li>No link to Ulam sequences (<code><a class="ref wl-Q" href="../zk/Q-dickson-sum-free-extensions-eventually-periodic-and-the-ulam-sequence.html" title="Dickson sum free extensions eventually periodic and the ulam sequence">Q-dickson-sum-free-extensions-eventually-periodic-and-the-ulam-sequence</a></code>); the paper does not mention them.</li>
+</ul>
+<h3 id="errata-found-by-reading">Errata found by reading</h3>
+<ul>
+<li>Eq. (4): the exponent <span class="math inline">\frac{(r-1)^2}{2r-1}</span> should be <span class="math inline">\frac{(r-1)^2}{2r-3}</span> (<a class="ref wl-P" href="../papers/P-1982_05_hypergraph_decomposition.html" title="Minimal Decompositions of Hypergraphs into Mutually Isomorphic Subhypergraphs">1982_05</a> Theorem 4), and the log factor is dropped [reader-computation <code>check_18_08</code>].</li>
+<li>“the case of <span class="math inline">n=2</span>” should read <span class="math inline">k=2</span>; “<span class="math inline">f(3(n,e)</span>” is a typo.</li>
+<li>The notation <span class="math inline">U_k(n,3)</span> in question (iii) clashes with <span class="math inline">U_k(n,e)</span> two lines earlier: there the 3 is the uniformity <span class="math inline">r</span>, not <span class="math inline">e</span>.</li>
+<li><strong>Origin date</strong>: conflicts with <a class="ref wl-P" href="../papers/P-1987_08_similarity_measure.html" title="A Similarity Measure for Graphs — Reflections on a Theme of Ulam">1987_08</a> (see Links).</li>
+</ul>
+<p>No published erratum is filed.</p></section><section class="connections" aria-labelledby="connections"><h2 id="connections">Connections</h2><figure class="minitl"><svg viewBox="0 0 640 90" role="img" aria-label="Connected papers by year"><line class="axis" x1="20" x2="620" y1="44" y2="44"/><line class="tick" x1="96.7" x2="96.7" y1="40" y2="48"/><text x="96.7" y="62">1970</text><line class="tick" x1="200.6" x2="200.6" y1="40" y2="48"/><text x="200.6" y="62">1980</text><line class="tick" x1="304.4" x2="304.4" y1="40" y2="48"/><text x="304.4" y="62">1990</text><line class="tick" x1="408.3" x2="408.3" y1="40" y2="48"/><text x="408.3" y="62">2000</text><line class="tick" x1="512.1" x2="512.1" y1="40" y2="48"/><text x="512.1" y="62">2010</text><line class="tick" x1="616.0" x2="616.0" y1="40" y2="48"/><text x="616.0" y="62">2020</text><a href="P-1987_08_similarity_measure.html"><circle class="dot-f" cx="273.3" cy="54" r="3.2"><title>1987 · A Similarity Measure for Graphs — Reflections on a Theme of Ulam</title></circle></a><line class="self" x1="595.2" x2="595.2" y1="26" y2="62"/></svg><figcaption><span class="k k-m"></span>cited (Graham’s own references) <span class="k k-f"></span>found by the readers <span class="k k-ab"></span>strict uncited precedent (A/B)</figcaption></figure><div class="conn-group conn-fout"><h3>Found links to earlier papers <span class="muted">1</span></h3><ul><li><span class="lt lt-same">same-object</span> <a class="plink" href="P-1987_08_similarity_measure.html"><span class="py">1987</span> <span class="tex-auto">A Similarity Measure for Graphs — Reflections on a Theme of Ulam</span></a> — <span class="why tex-auto">the same Ulam-decomposition memoir with the same subtitle. The two **disagree on the origin**: 1987 says "late July 1977, Santa Fe", 2018 says "the 10th Southeastern Conference … in 1979". [reader's inference: 1977 Santa Fe is the conception and 1979 Boca Raton the first group discussion and paper; </span></li></ul></div></section><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1987_08_similarity_measure.html">A Similarity Measure for Graphs — Reflections on a Theme of Ulam</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-extremal-and-structural-graph-theory.html">Extremal and structural graph theory</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">5</span></h3><ul><li><a class="wl wl-R" href="../zk/R-bounds-for-u-decompositions-of-uniform-hypergraphs.html">R-bounds-for-u-decompositions-of-uniform-hypergraphs</a></li><li><a class="wl wl-R" href="../zk/R-u-k-of-n-is-three-quarters-n-for-three-or-more-graphs.html">R-u-k-of-n-is-three-quarters-n-for-three-or-more-graphs</a></li><li><a class="wl wl-R" href="../zk/R-u-of-all-graphs-with-n-vertices-and-e-edges-is-little-o-of-n-when-e-over-n-grows.html">R-u-of-all-graphs-with-n-vertices-and-e-edges-is-little-o-of-n-when-e-over-n-grows</a></li><li><a class="wl wl-R" href="../zk/R-u-of-all-graphs-with-n-vertices-is-three-quarters-n-plus-a-constant.html">R-u-of-all-graphs-with-n-vertices-is-three-quarters-n-plus-a-constant</a></li><li><a class="wl wl-R" href="../zk/R-u-of-n-is-two-thirds-n.html">R-u-of-n-is-two-thirds-n</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-is-deciding-u-equals-two-np-complete-for-trees.html">Q-is-deciding-u-equals-two-np-complete-for-trees</a></li><li><a class="wl wl-Q" href="../zk/Q-u-decompositions-of-uniform-hypergraphs.html">Q-u-decompositions-of-uniform-hypergraphs</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">2</span></h3><ul><li><a class="wl wl-O" href="../zk/O-u-decomposition-of-two-graphs-into-pairwise-isomorphic-parts.html">O-u-decomposition-of-two-graphs-into-pairwise-isomorphic-parts</a></li><li><a class="wl wl-O" href="../zk/O-unavoidable-graphs-contained-in-every-graph-with-n-vertices-and-e-edges.html">O-unavoidable-graphs-contained-in-every-graph-with-n-vertices-and-e-edges</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-ulam.html">Stanisław M. Ulam</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/L-03.html">L-03</a> · <a href="../method/V-09.html">V-09</a> · <a href="../method/batch-40.html">Batch 40</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

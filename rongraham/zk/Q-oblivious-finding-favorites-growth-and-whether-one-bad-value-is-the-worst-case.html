@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oblivious finding favorites growth and whether one bad value is the worst case · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-oblivious-finding-favorites-growth-and-whether-one-bad-value-is-the-worst-case</span></p><h1>Oblivious finding favorites growth and whether one bad value is the worst case</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2003_05_favorites.html">P-2003_05_favorites</a></dd><dt>status</dt><dd>partially:P-2007_09_oblivious <span class="meta-c">constant 27 -&gt; 21 (19.5 random)</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-2003_05_favorites.html" title="Finding Favorites">2003_05</a> p.13, questions (ii)–(iii).)</p>
+<ul>
+<li>(ii) “Is it true that <span class="math inline">g_1(n)=g(n)</span> for all <span class="math inline">n</span>? We currently have no example showing that allowing an arbitrary number of bad values gives the Adversary any advantage over just allowing one bad value.”</li>
+<li>(iii) “What is the true order of growth of <span class="math inline">g(n)</span>? For example, is it true that <span class="math inline">g(n)=(1+o(1))n</span>?”</li>
+</ul>
+<p><strong>Context.</strong> Known: <span class="math inline">g_1(n)=n-2</span> or <span class="math inline">n-3</span>, and <span class="math inline">n-3\le g(n)\le(1+o(1))27n</span> via degree-54 Ramanujan graphs (<a class="wl wl-R" href="../zk/R-oblivious-finding-favorites-one-bad-value-exactly-and-ramanujan-graphs-in-general.html" title="Oblivious finding favorites one bad value exactly and ramanujan graphs in general">R-oblivious-finding-favorites-one-bad-value-exactly-and-ramanujan-graphs-in-general</a>).</p>
+<ul>
+<li>A sparser explicit or random expander (smaller degree <span class="math inline">d</span>, with the same giant-component argument) lowers the constant 27 towards <span class="math inline">d/2</span>. The question is whether bounded average degree <span class="math inline">2+o(1)</span> can work at all.</li>
+<li>With many bad values, a tree of <span class="math inline">n-1</span> edges fails: the adversary can 2-colour it consistently with a “good” class that is not forced. So <span class="math inline">g(n)&gt;g_1(n)</span> would need a construction showing the adversary gains. [reader’s inference]</li>
+</ul>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2003_05_favorites.html" title="Finding Favorites">P-2003_05_favorites</a> p.13 — posed</li>
+<li><a class="wl wl-P" href="../papers/P-2007_09_oblivious.html" title="Oblivious and Adaptive Strategies for the Majority and Plurality Problems">P-2007_09_oblivious</a> Thm 1 — (iii) improved: <span class="math inline">(1+o(1))21n</span> with <span class="math inline">X^{41,q}</span>; random degree-39 graphs give <span class="math inline">19.5n</span>; (ii) and <span class="math inline">g(n)=(1+o(1))n</span> still open (batch 32)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-oblivious-finding-favorites-one-bad-value-exactly-and-ramanujan-graphs-in-general.html" title="Oblivious finding favorites one bad value exactly and ramanujan graphs in general">R-oblivious-finding-favorites-one-bad-value-exactly-and-ramanujan-graphs-in-general</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-optimal-constants-for-guessing-two-or-more-secrets.html" title="Optimal constants for guessing two or more secrets">Q-optimal-constants-for-guessing-two-or-more-secrets</a> — the same gap between an explicit pseudo-random oblivious construction and the trivial lower bound.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-2003_05_favorites.html" title="Finding Favorites">P-2003_05_favorites</a></li>
+<li><code>partially-answers</code> ← <a class="wl wl-P" href="../papers/P-2007_09_oblivious.html" title="Oblivious and Adaptive Strategies for the Majority and Plurality Problems">P-2007_09_oblivious</a> (batch 32)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2003_05_favorites.html">Finding Favorites</a></li><li><a class="wl wl-P" href="../papers/P-2007_09_oblivious.html">Oblivious and Adaptive Strategies for the Majority and Plurality Problems</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-majority-and-plurality-by-equality-queries-21n-oblivious-quadratic-plurality-and-adaptive-plurality.html">R-majority-and-plurality-by-equality-queries-21n-oblivious-quadratic-plurality-and-adaptive-plurality</a></li><li><a class="wl wl-R" href="../zk/R-oblivious-finding-favorites-one-bad-value-exactly-and-ramanujan-graphs-in-general.html">R-oblivious-finding-favorites-one-bad-value-exactly-and-ramanujan-graphs-in-general</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-30.html">Batch 30</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

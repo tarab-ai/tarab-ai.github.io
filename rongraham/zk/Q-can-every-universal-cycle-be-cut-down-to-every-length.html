@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can every universal cycle be cut down to every length · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-can-every-universal-cycle-be-cut-down-to-every-length</span></p><h1>Can every universal cycle be cut down to every length</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2008_05_products.html">P-2008_05_products</a></dd><dt>status</dt><dd>solved-by:reader (negative, for permutation universal cycles)</dd></dl><p><strong>Statement.</strong> (Diaconis–Graham 2008, “Research Problem”, p.15 [pdf 15].) “Let <span class="math inline">x_1,x_2,\dots,x_R</span> be a universal cycle with window width <span class="math inline">k</span>. For <span class="math inline">k\le j\le R</span>, is it always possible to find a subsequence of length <span class="math inline">j</span> which is also a universal cycle with window width <span class="math inline">k</span>?” (I.e. a cyclic subsequence whose <span class="math inline">j</span> windows are distinct patterns of the family.) The motivation is products when neither factor has a constant block and the lengths share a factor.</p>
+<p><strong>Answer for permutation U-cycles: no.</strong> [reader-computation <code>check_08_05</code>, reader’s sketch] The U-cycle 132134 for <span class="math inline">S_3</span> (Chung–Diaconis–Graham, used in the paper) has no cut-down of length 5: any 5-term cyclic subsequence still contains two equal values, at cyclic distance <span class="math inline">\le2</span>, so some window of width 3 is not a permutation pattern. Lengths 3, 4, 6 do occur. The lifted cycle 143256 (distinct symbols) cuts down to every length, as do the binary de Bruijn cycle 10111000 and the ties cycle 1112122134132.</p>
+<p><strong>What remains.</strong> The question is natural for U-cycles on alphabets where windows can always be “pattern-valid” (de Bruijn: yes, by <a class="wl wl-T" href="../zk/T-cutting-down-a-de-bruijn-cycle-by-a-finite-field-logarithm.html" title="Cutting down a de bruijn cycle by a finite field logarithm">T-cutting-down-a-de-bruijn-cycle-by-a-finite-field-logarithm</a>; <span class="math inline">k</span>-subsets, partitions: open in the corpus), or for permutation cycles with distinct symbols (lifted cycles).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2008_05_products.html" title="Products of Universal Cycles">P-2008_05_products</a> p.15 — posed</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-universal-cycle.html" title="Universal cycle">O-universal-cycle</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-product-of-universal-cycles-without-a-constant-block.html" title="Product of universal cycles without a constant block">Q-product-of-universal-cycles-without-a-constant-block</a> — the problem was posed as a route to it.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-2008_05_products.html" title="Products of Universal Cycles">P-2008_05_products</a></li>
+<li><code>partially-answers</code> ← <a class="wl wl-T" href="../zk/T-cutting-down-a-de-bruijn-cycle-by-a-finite-field-logarithm.html" title="Cutting down a de bruijn cycle by a finite field logarithm">T-cutting-down-a-de-bruijn-cycle-by-a-finite-field-logarithm</a> (de Bruijn case)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2008_05_products.html">Products of Universal Cycles</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-cutting-down-a-de-bruijn-cycle-by-a-finite-field-logarithm.html">T-cutting-down-a-de-bruijn-cycle-by-a-finite-field-logarithm</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-product-of-universal-cycles-without-a-constant-block.html">Q-product-of-universal-cycles-without-a-constant-block</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-33.html">Batch 33</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

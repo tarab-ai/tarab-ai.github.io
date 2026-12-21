@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unseparated pairs and fixed points in random permutations · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="paper">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a class="here" href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#commentary">Commentary</a></li><li class="l3"><a href="#precis">Précis</a></li><li class="l3"><a href="#contributes">Contributes</a></li><li class="l3"><a href="#uses">Uses</a></li><li class="l3"><a href="#cites-own-earlier-work">Cites own earlier work</a></li><li class="l3"><a href="#links-typed-with-why">Links (typed, with why)</a></li><li class="l3"><a href="#fingerprints">Fingerprints</a></li><li class="l3"><a href="#readers-notes">Reader’s notes</a></li><li class="l3"><a href="#errata-found-by-reading">Errata found by reading</a></li><li class="l2"><a href="#connections">Connections</a></li><li class="l2"><a href="#backlinks">Linked from</a></li></ol></details></nav><article class="prose"><header class="bib"><p class="kicker"><a href="index.html">Papers</a> · <span class="mono">P-2014_05_pairs</span> · research</p><h1><span class="tex-auto">Unseparated pairs and fixed points in random permutations</span></h1><p class="authors">P. Diaconis, S. N. Evans, R. L. Graham</p><p class="venue">Advances in Applied Mathematics 61 (2014) 102–124 · 2014</p><p class="hubs"><a class="hub" href="../zk/H-combinatorial-probability.html">Combinatorial identities behind probability theorems</a><a class="hub" href="../zk/H-enumeration-and-binomial-identities.html">Enumeration and binomial identities</a></p><p class="pdf"><a class="pdf-link" href="https://mathweb.ucsd.edu/~ronspubs/14_05_pairs.pdf" rel="noopener">Original paper (PDF, UCSD)</a> <span class="muted small">on Graham’s publication page at UC San Diego</span></p></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><section class="commentary" aria-labelledby="commentary"><h2 id="commentary">Commentary</h2><p class="small muted">The project’s reading note on this paper, as written by the reader and extended by later batches.</p><dl class="meta"><dt>kind</dt><dd>research</dd><dt>source</dt><dd>2014_05_pairs.pdf</dd><dt>text quality</dt><dd>text</dd><dt>received</dt><dd>25 August 2013</dd><dt>promises</dt><dd><span class="muted">—</span></dd></dl><h3 id="precis">Précis</h3>
+<p>In a uniform random permutation <span class="math inline">\pi</span> of <span class="math inline">[n]</span>, call <span class="math inline">k</span> a <em>succession</em> (unseparated pair) if <span class="math inline">\pi(k+1)=\pi(k)+1</span>. Theorem 1.1, due to Jim Pitman, says that the set <span class="math inline">S_n</span> of successions has the same distribution as the set <span class="math inline">T_n</span> of fixed points in <span class="math inline">[n-1]</span>. Both are exchangeable random subsets, so the number of successions is asymptotically Poisson(1). The question arose from the “smoosh” shuffle, where it measures how many pairs of a new deck stay together.</p>
+<p>The paper gives three proofs:</p>
+<ul>
+<li>inclusion–exclusion (§2);</li>
+<li>two Markov chains (insertion of the largest element vs. the Chinese restaurant process, §3);</li>
+<li>an explicit bijection (Theorem 4.1, §4): Foata’s <em>transformation fondamentale</em> applied to <span class="math inline">\rho\pi</span>, with <span class="math inline">\rho</span> the cyclic shift by <span class="math inline">h</span>. It gives the general “<span class="math inline">k</span> and <span class="math inline">k+h</span> adjacent” law (Remark 4.3).</li>
+</ul>
+<p>§5 treats the circular case <span class="math inline">U_n</span> (Proposition 5.1), with a sequence whose two-term sums are derangement numbers (Remark 5.5, Baril). §6 shows by Stein’s method of exchangeable pairs that the number of fixed points of a random commutator <span class="math inline">[\eta,\Pi]</span> is approximately Poisson(1), with total variation <span class="math inline">\le K/n</span> when <span class="math inline">\eta</span> has few fixed points and 2-cycles. If <span class="math inline">\eta</span> is a fixed-point-free involution, half the count is approximately Poisson(1/2).</p>
+<h3 id="contributes">Contributes</h3>
+<ul>
+<li><a class="wl wl-R" href="../zk/R-successions-of-a-random-permutation-are-distributed-as-its-fixed-points.html" title="Successions of a random permutation are distributed as its fixed points">R-successions-of-a-random-permutation-are-distributed-as-its-fixed-points</a> — Theorem 1.1, Theorem 4.1, Remark 4.3, Proposition 5.1</li>
+<li><a class="wl wl-R" href="../zk/R-fixed-points-of-a-random-commutator-are-asymptotically-poisson.html" title="Fixed points of a random commutator are asymptotically poisson">R-fixed-points-of-a-random-commutator-are-asymptotically-poisson</a> — §6</li>
+</ul>
+<h3 id="uses">Uses</h3>
+<ul>
+<li><a class="wl wl-T" href="../zk/T-generating-tree-by-inserting-the-largest-element.html" title="Generating tree by inserting the largest element">T-generating-tree-by-inserting-the-largest-element</a> — the insertion chain of §3</li>
+<li><a class="wl wl-R" href="../zk/R-drops-and-descents-of-permutations-are-equidistributed.html" title="Drops and descents of permutations are equidistributed">R-drops-and-descents-of-permutations-are-equidistributed</a> — the same Foata cycle-erasing map (see Links)</li>
+</ul>
+<h3 id="cites-own-earlier-work">Cites own earlier work</h3>
+<ul>
+<li>None by Graham. Diaconis’s shuffling papers are cited; Diaconis–Graham <em>Magical Mathematics</em> is not.</li>
+</ul>
+<h3 id="links-typed-with-why">Links (typed, with why)</h3>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-drops-and-descents-of-permutations-are-equidistributed.html" title="Drops and descents of permutations are equidistributed">R-drops-and-descents-of-permutations-are-equidistributed</a> — <a class="ref wl-P" href="../papers/P-1994_01_juggling.html" title="Juggling Drops and Descents">1994_01</a>/1994_02/2004_05 used the same parenthesis-erasing transformation to turn drops into descents. Here it turns fixed points into successions. It is the same device in Graham’s work, not cross-referenced.</li>
+<li><code>analogous-to</code> → <a class="wl wl-P" href="../papers/P-2010_08_shuffling.html" title="Shuffling with ordered cards">P-2010_08_shuffling</a> — the smoosh shuffle and the shuffling hub; this paper measures how “clumpy” a shuffle leaves a deck.</li>
+<li><code>analogous-to</code> → <a class="wl wl-P" href="../papers/P-2008_02_split_pairs.html" title="Enumerating split-pair arrangements">P-2008_02_split_pairs</a> — no mathematical overlap: “pairs” means adjacent values there and here, but split pairs are a scheduling/partition object. (The orchestrator asked about this; the answer is negative.)</li>
+</ul>
+<h3 id="fingerprints">Fingerprints</h3>
+<ul>
+<li><span class="math inline">P\{|S_n|=m\}=\frac1{m!}\sum_{k=0}^{n-m}\frac{(-1)^k}{k!}\cdot\frac{n-m}n+\frac1{(m+1)!}\sum_{k=0}^{n-m-1}\frac{(-1)^k}{k!}\cdot\frac{m+1}n</span>.</li>
+<li>Circular: <span class="math inline">0,0,1,1,8,36,229,1625,13208,120288</span> (<span class="math inline">n</span>-cycles with no <span class="math inline">\tilde\sigma(j)=j+1</span>); <span class="math inline">D(n)=a(n)+a(n+1)</span>.</li>
+<li><span class="math inline">E\chi([\eta,\Pi])=n\big[\big(\tfrac{n-f}n\big)^2\tfrac1{n-1}+\big(\tfrac fn\big)^2\big]</span>, <span class="math inline">f</span> the number of fixed points of <span class="math inline">\eta</span>.</li>
+</ul>
+<h3 id="readers-notes">Reader’s notes</h3>
+<p>[reader-computation <code>check_14_05</code>] The following are checked:</p>
+<ul>
+<li>Theorem 1.1 as equality of set-valued distributions (<span class="math inline">n\le8</span>), and the formula;</li>
+<li>Theorem 4.1 for every <span class="math inline">h</span> (<span class="math inline">n\le7</span>), and the Remark 4.2 example <span class="math inline">(7,2,6,4,1,3,5)\mapsto(2,3,7,6,4,5,1)</span>;</li>
+<li>Remark 4.3 for all <span class="math inline">h</span>;</li>
+<li>Proposition 5.1 (<span class="math inline">n\le8</span>);</li>
+<li>the Remark 5.5 values, and (5.3) and (5.4) (<span class="math inline">n\le8</span>);</li>
+<li><span class="math inline">E\chi</span> for four choices of <span class="math inline">\eta</span> (<span class="math inline">n\le6</span>);</li>
+<li>the falling moments <span class="math inline">\frac{m(m-1)\cdots}{(2m-1)(2m-3)\cdots}</span> for the all-2-cycles <span class="math inline">\eta</span> (<span class="math inline">m=3,4</span>).</li>
+</ul>
+<h3 id="errata-found-by-reading">Errata found by reading</h3>
+<ul>
+<li>Example 5.3 (p.114 [pdf 13]): the third step prints <span class="math inline">(3,4,1,9,8,10,3,5,6)</span>. Adding one to the entries <span class="math inline">&gt;6</span> of <span class="math inline">(3,4,1,8,7,9,2,5,6)</span> gives <span class="math inline">(3,4,1,9,8,10,\mathbf 2,5,6)</span>. As printed, it is not a permutation. [reader-computation]</li>
+<li>Remark 5.2 (p.111 [pdf 10]): “<span class="math inline">P\{U_n=m\}</span>” should be <span class="math inline">P\{\#U_n=m\}</span>.</li>
+</ul></section><section class="connections" aria-labelledby="connections"><h2 id="connections">Connections</h2><figure class="minitl"><svg viewBox="0 0 640 90" role="img" aria-label="Connected papers by year"><line class="axis" x1="20" x2="620" y1="44" y2="44"/><line class="tick" x1="96.7" x2="96.7" y1="40" y2="48"/><text x="96.7" y="62">1970</text><line class="tick" x1="200.6" x2="200.6" y1="40" y2="48"/><text x="200.6" y="62">1980</text><line class="tick" x1="304.4" x2="304.4" y1="40" y2="48"/><text x="304.4" y="62">1990</text><line class="tick" x1="408.3" x2="408.3" y1="40" y2="48"/><text x="408.3" y="62">2000</text><line class="tick" x1="512.1" x2="512.1" y1="40" y2="48"/><text x="512.1" y="62">2010</text><line class="tick" x1="616.0" x2="616.0" y1="40" y2="48"/><text x="616.0" y="62">2020</text><a href="P-2010_08_shuffling.html"><circle class="dot-f" cx="512.1" cy="54" r="3.2"><title>2010 · Shuffling with ordered cards</title></circle></a><a href="P-2008_02_split_pairs.html"><circle class="dot-f" cx="491.4" cy="54" r="3.2"><title>2008 · Enumerating split-pair arrangements</title></circle></a><line class="self" x1="553.7" x2="553.7" y1="26" y2="62"/></svg><figcaption><span class="k k-m"></span>cited (Graham’s own references) <span class="k k-f"></span>found by the readers <span class="k k-ab"></span>strict uncited precedent (A/B)</figcaption></figure><div class="conn-group conn-fout"><h3>Found links to earlier papers <span class="muted">2</span></h3><ul><li><span class="lt lt-analogy">analogous-to</span> <a class="plink" href="P-2008_02_split_pairs.html"><span class="py">2008</span> <span class="tex-auto">Enumerating split-pair arrangements</span></a> — <span class="why tex-auto">no mathematical overlap: "pairs" means adjacent values there and here, but split pairs are a scheduling/partition object. (The orchestrator asked about this; the answer is negative.)</span></li><li><span class="lt lt-analogy">analogous-to</span> <a class="plink" href="P-2010_08_shuffling.html"><span class="py">2010</span> <span class="tex-auto">Shuffling with ordered cards</span></a> — <span class="why tex-auto">the smoosh shuffle and the shuffling hub; this paper measures how "clumpy" a shuffle leaves a deck.</span></li></ul></div></section><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Hubs <span class="muted">2</span></h3><ul><li><a class="wl wl-H" href="../zk/H-combinatorial-probability.html">Combinatorial identities behind probability theorems</a></li><li><a class="wl wl-H" href="../zk/H-enumeration-and-binomial-identities.html">Enumeration and binomial identities</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-fixed-points-of-a-random-commutator-are-asymptotically-poisson.html">R-fixed-points-of-a-random-commutator-are-asymptotically-poisson</a></li><li><a class="wl wl-R" href="../zk/R-successions-of-a-random-permutation-are-distributed-as-its-fixed-points.html">R-successions-of-a-random-permutation-are-distributed-as-its-fixed-points</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-generating-tree-by-inserting-the-largest-element.html">T-generating-tree-by-inserting-the-largest-element</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">3</span></h3><ul><li><a class="wl wl-A" href="../zk/A-diaconis.html">Persi Diaconis</a></li><li><a class="wl wl-A" href="../zk/A-evans-sn.html">Steven N. Evans</a></li><li><a class="wl wl-A" href="../zk/A-pitman.html">Jim Pitman</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-37.html">Batch 37</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is the largest comparable compatible array polynomial in its length · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-is-the-largest-comparable-compatible-array-polynomial-in-its-length</span></p><h1>Is the largest comparable compatible array polynomial in its length</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1987_07_comma_free_codes.html">P-1987_07_comma_free_codes</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1987_07_comma_free_codes.html" title="A New Result on Comma-Free Codes of Even Word-Length">1987_07</a> p.523 [pdf 11].) With <span class="math inline">t(l)</span> the largest number of pairwise comparable and compatible words in <span class="math inline">\{0,1,*\}^l</span>: “we suspect that compatibility is so strong a constraint that the bound on <span class="math inline">n</span> could be dramatically reduced, probably to a polynomial in <span class="math inline">k</span>” — i.e. is <span class="math inline">t(l)\le l^{C}</span>? Known: <span class="math inline">n(n^2+n+1)+2\le t(n^2+n+1)</span> and <span class="math inline">t(l)\le l^{\log l/0.71}</span>.</p>
+<p><strong>Why it matters.</strong> <span class="math inline">W_k(n)&lt;B_k(n)</span> (no maximal comma-free dictionary of even word length <span class="math inline">k</span>) holds as soon as <span class="math inline">n&gt;t(k/2)+k/2</span>.</p>
+<p><strong>Reader’s notes.</strong></p>
+<ul>
+<li>[reader-computation <code>check_87_07</code>] <span class="math inline">t(1..6)=2,3,5,6,8,11</span>; <span class="math inline">t(7)\ge16</span>.</li>
+<li>[reader’s inference] Equivalent formulation: what is the least addressing length <span class="math inline">f(t)</span> (Chung–Graham–Winkler) of a tournament on <span class="math inline">t</span> vertices with positive integer multiplicities, i.e. the least <span class="math inline">l</span> such that some nonnegative integer matrix <span class="math inline">M</span> with <span class="math inline">m_{ij}m_{ji}=0&lt;m_{ij}+m_{ji}</span> (<span class="math inline">i\ne j</span>) factors as <span class="math inline">M=BC</span> with 0/1 matrices <span class="math inline">B</span> (<span class="math inline">t\times l</span>), <span class="math inline">C</span> (<span class="math inline">l\times t</span>)? The conjecture says <span class="math inline">f(t)\ge t^{c}</span>; the constructions give <span class="math inline">f(t)\lesssim t^{2/3}</span>.</li>
+<li>[external — verify] For tournament matrices with all multiplicities 1 the real rank is at least <span class="math inline">(t-1)/2</span> (de Caen; Shader), which would give <span class="math inline">f\ge(t-1)/2</span> in that case; with multiplicities the rank can be as small as about <span class="math inline">t^{2/3}</span>: [reader-computation] the 86-row cyclic array (<span class="math inline">n=4</span>, <span class="math inline">l=21</span>) has an addressed matrix of rank exactly 21.</li>
+</ul>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1987_07_comma_free_codes.html" title="A New Result on Comma-Free Codes of Even Word-Length">P-1987_07_comma_free_codes</a> p.523 [pdf 11] — posed as a suspicion</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-comparable-and-compatible-arrays-over-zero-one-star.html" title="Comparable and compatible arrays over zero one star">O-comparable-and-compatible-arrays-over-zero-one-star</a></li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1987_07_comma_free_codes.html" title="A New Result on Comma-Free Codes of Even Word-Length">P-1987_07_comma_free_codes</a></li>
+<li><code>partially-answers</code> ← <a class="wl wl-R" href="../zk/R-quasi-polynomial-upper-bound-for-comparable-compatible-arrays-and-comma-free-codes.html" title="Quasi polynomial upper bound for comparable compatible arrays and comma free codes">R-quasi-polynomial-upper-bound-for-comparable-compatible-arrays-and-comma-free-codes</a>, <a class="wl wl-R" href="../zk/R-collins-shor-stembridge-cyclic-arrays-with-n-cubed-rows.html" title="Collins shor stembridge cyclic arrays with n cubed rows">R-collins-shor-stembridge-cyclic-arrays-with-n-cubed-rows</a></li>
+<li><code>could-apply-to</code> ← <a class="wl wl-O" href="../zk/O-addressing-of-a-digraph-by-zero-one-star-words.html" title="Addressing of a digraph by zero one star words">O-addressing-of-a-digraph-by-zero-one-star-words</a> (batch 20) — <strong>priority: high</strong>: Theorem 4 of <a class="ref wl-P" href="../papers/P-1985_03_addressing_problem.html" title="On the Addressing Problem for Directed Graphs">1985_03</a> (addressing = 0/1 factorisation) turns the question into a rank problem for weighted tournament matrices; see <a class="wl wl-P" href="../papers/P-1987_07_comma_free_codes.html" title="A New Result on Comma-Free Codes of Even Word-Length">P-1987_07_comma_free_codes</a>.</li>
+<li><code>could-apply-to</code> ← <a class="wl wl-T" href="../zk/T-largest-biclique-splits-a-covered-tournament-into-two-independent-subproblems.html" title="Largest biclique splits a covered tournament into two independent subproblems">T-largest-biclique-splits-a-covered-tournament-into-two-independent-subproblems</a> (batch 20)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1987_07_comma_free_codes.html">A New Result on Comma-Free Codes of Even Word-Length</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-coding-theory.html">Coding theory and finite geometry</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-collins-shor-stembridge-cyclic-arrays-with-n-cubed-rows.html">R-collins-shor-stembridge-cyclic-arrays-with-n-cubed-rows</a></li><li><a class="wl wl-R" href="../zk/R-quasi-polynomial-upper-bound-for-comparable-compatible-arrays-and-comma-free-codes.html">R-quasi-polynomial-upper-bound-for-comparable-compatible-arrays-and-comma-free-codes</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-largest-biclique-splits-a-covered-tournament-into-two-independent-subproblems.html">T-largest-biclique-splits-a-covered-tournament-into-two-independent-subproblems</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-20.html">Batch 20</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

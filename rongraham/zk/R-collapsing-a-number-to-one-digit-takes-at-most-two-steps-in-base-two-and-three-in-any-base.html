@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collapsing a number to one digit takes at most two steps in base two and three in any base · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-collapsing-a-number-to-one-digit-takes-at-most-two-steps-in-base-two-and-three-in-any-base</span></p><h1>Collapsing a number to one digit takes at most two steps in base two and three in any base</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2012-mis_17_bases.html">P-2012-mis_17_bases</a></dd></dl><p><strong>Statement.</strong> (Butler–Graham–Stong, G4G10.) A <em>step</em> writes <span class="math inline">n</span> in base <span class="math inline">b</span>, inserts plus signs between some digits, and adds the pieces. In the worst case, reaching a single digit takes:</p>
+<ul>
+<li><strong><span class="math inline">b=2</span></strong>: at most 2 steps. Theorem 5 (p.5): if <span class="math inline">n</span> has <span class="math inline">m</span> ones, one step reaches the least power of 2 that is <span class="math inline">\ge m</span>, except for <span class="math inline">n=31</span>. Galperin’s problem.</li>
+<li><strong><span class="math inline">b=3</span></strong>: at most 2 steps, except 11 numbers that need 3 (1781, 3239, 3887, 11177, 14821, 33047, 41065, 43981, 98657, 131461, 393901).</li>
+<li><strong><span class="math inline">b\ge4</span></strong>: at most 3 steps (Lemmas 1–2, §5), and infinitely many <span class="math inline">n</span> need 3: <span class="math inline">2\,0^z(b-2)(b-1)</span> in base <span class="math inline">b</span>. The least is <span class="math inline">3b^2-b-1</span>.</li>
+</ul>
+<p><strong>Proof idea.</strong> Choose the split so that the sum lands exactly on a power of <span class="math inline">b</span> (one digit 1), or on a number whose digit sum is a single digit. Digit-sum counting plus explicit inequalities.</p>
+<p><strong>Context.</strong> [reader-computation <code>check_bases</code>] Exhaustive verification: base 2 for <span class="math inline">n&lt;2^{14}</span>, base 3 for <span class="math inline">n&lt;3^{12}</span>, base 4 for <span class="math inline">n&lt;4^6</span>; the minimal 3-step numbers for <span class="math inline">b=4,\dots,7,10</span>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2012-mis_17_bases.html" title="Collapsing numbers in bases 2, 3, and beyond">P-2012-mis_17_bases</a> pp.2–10 — proved</li>
+<li><a class="wl wl-P" href="../papers/P-2016_02_insert_and_add.html" title="Inserting Plus Signs and Adding">P-2016_02_insert_and_add</a> (Amer. Math. Monthly 123, 2016) — journal version: Theorem 1. The base-2 proof is recast as the “triples” strategy plus Proposition 1 (five 1’s; cf. the exception 31 here). The G4G10 slips are corrected. New open problems: <a class="wl wl-Q" href="../zk/Q-insert-and-add-base-three-without-computer-several-numbers-and-least-number-of-plus-signs.html" title="Insert and add base three without computer several numbers and least number of plus signs">Q-insert-and-add-base-three-without-computer-several-numbers-and-least-number-of-plus-signs</a>. [reader-computation <code>check_16_02</code>] (batch 37)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-elmsley-binary-rule-for-bringing-the-top-card-to-any-position.html" title="Elmsley binary rule for bringing the top card to any position">R-elmsley-binary-rule-for-bringing-the-top-card-to-any-position</a> — binary-digit recreation (thread check: analogy only).</li>
+<li><code>poses</code> → <a class="wl wl-Q" href="../zk/Q-insert-and-add-base-three-without-computer-several-numbers-and-least-number-of-plus-signs.html" title="Insert and add base three without computer several numbers and least number of plus signs">Q-insert-and-add-base-three-without-computer-several-numbers-and-least-number-of-plus-signs</a> — the open problems of the 2016 version. (batch 37)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2012-mis_17_bases.html">Collapsing numbers in bases 2, 3, and beyond</a></li><li><a class="wl wl-P" href="../papers/P-2016_02_insert_and_add.html">Inserting Plus Signs and Adding</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-elmsley-binary-rule-for-bringing-the-top-card-to-any-position.html">R-elmsley-binary-rule-for-bringing-the-top-card-to-any-position</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-insert-and-add-base-three-without-computer-several-numbers-and-least-number-of-plus-signs.html">Q-insert-and-add-base-three-without-computer-several-numbers-and-least-number-of-plus-signs</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-36.html">Batch 36</a> · <a href="../method/batch-37.html">Batch 37</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

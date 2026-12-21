@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>batch-01-checks.py · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+
+</head>
+<body class="code">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a class="here" href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="code-page"><header class="doc-head"><p class="kicker"><a href="index.html">Code</a> · <span class="mono">brain/zk/_log/batch-01-checks.py</span> · 308 lines</p><h1 class="mono-title">batch-01-checks.py</h1></header><pre class="docstring">Reader computations behind the [reader-computation] tags in batch 01.
+
+Pure standard library; runs in about a minute.  Each section prints what the
+notes claim.  Nothing here is a proof of anything except the finite statements.</pre><div class="run"><p><strong>Run</strong> from the repository root (Python 3, standard library only):</p><pre class="cmd">python3 brain/zk/_log/batch-01-checks.py</pre><p><a class="button" href="files/batch-01-checks.py" download>Download batch-01-checks.py</a></p></div><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource python numberLines"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-label="1"></a><span class="co">#!/usr/bin/env python3</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-label="2"></a><span class="co">&quot;&quot;&quot;Reader computations behind the [reader-computation] tags in batch 01.</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-label="3"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-label="4"></a><span class="co">Pure standard library; runs in about a minute.  Each section prints what the</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-label="5"></a><span class="co">notes claim.  Nothing here is a proof of anything except the finite statements.</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-label="6"></a><span class="co">&quot;&quot;&quot;</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-label="7"></a><span class="im">import</span> itertools, math, random</span>
+<span id="cb7-8"><a href="#cb7-8" aria-label="8"></a><span class="im">from</span> decimal <span class="im">import</span> Decimal <span class="im">as</span> D, getcontext</span>
+<span id="cb7-9"><a href="#cb7-9" aria-label="9"></a><span class="im">from</span> fractions <span class="im">import</span> Fraction <span class="im">as</span> Fr</span>
+<span id="cb7-10"><a href="#cb7-10" aria-label="10"></a><span class="im">from</span> math <span class="im">import</span> gcd, lcm</span>
+<span id="cb7-11"><a href="#cb7-11" aria-label="11"></a></span>
+<span id="cb7-12"><a href="#cb7-12" aria-label="12"></a></span>
+<span id="cb7-13"><a href="#cb7-13" aria-label="13"></a><span class="kw">def</span> subset_sum_string(terms, limit<span class="op">=</span><span class="va">None</span>):</span>
+<span id="cb7-14"><a href="#cb7-14" aria-label="14"></a>    <span class="co">&quot;&quot;&quot;b[i] == &#39;1&#39; iff i is a sum of distinct terms (0 &lt;= i &lt;= limit).&quot;&quot;&quot;</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-label="15"></a>    bits <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb7-16"><a href="#cb7-16" aria-label="16"></a>    <span class="cf">for</span> s <span class="kw">in</span> terms:</span>
+<span id="cb7-17"><a href="#cb7-17" aria-label="17"></a>        <span class="cf">if</span> limit <span class="kw">is</span> <span class="va">None</span> <span class="kw">or</span> s <span class="op">&lt;=</span> limit:</span>
+<span id="cb7-18"><a href="#cb7-18" aria-label="18"></a>            bits <span class="op">|=</span> bits <span class="op">&lt;&lt;</span> s</span>
+<span id="cb7-19"><a href="#cb7-19" aria-label="19"></a>    b <span class="op">=</span> <span class="bu">bin</span>(bits)[<span class="dv">2</span>:][::<span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb7-20"><a href="#cb7-20" aria-label="20"></a>    <span class="cf">return</span> b <span class="cf">if</span> limit <span class="kw">is</span> <span class="va">None</span> <span class="cf">else</span> b[:limit <span class="op">+</span> <span class="dv">1</span>]</span>
+<span id="cb7-21"><a href="#cb7-21" aria-label="21"></a></span>
+<span id="cb7-22"><a href="#cb7-22" aria-label="22"></a></span>
+<span id="cb7-23"><a href="#cb7-23" aria-label="23"></a><span class="co"># ---------------------------------------------------------------- 1963_02</span></span>
+<span id="cb7-24"><a href="#cb7-24" aria-label="24"></a><span class="bu">print</span>(<span class="st">&quot;== 1963_02 partitions with reciprocal sum 1&quot;</span>)</span>
+<span id="cb7-25"><a href="#cb7-25" aria-label="25"></a>ERRATA <span class="op">=</span> {</span>
+<span id="cb7-26"><a href="#cb7-26" aria-label="26"></a>    <span class="dv">183</span>: ([<span class="dv">3</span>, <span class="dv">6</span>, <span class="dv">8</span>, <span class="dv">11</span>, <span class="dv">12</span>, <span class="dv">16</span>, <span class="dv">22</span>, <span class="dv">24</span>, <span class="dv">48</span>], [<span class="dv">3</span>, <span class="dv">6</span>, <span class="dv">8</span>, <span class="dv">11</span>, <span class="dv">12</span>, <span class="dv">16</span>, <span class="dv">22</span>, <span class="dv">24</span>, <span class="dv">33</span>, <span class="dv">48</span>]),</span>
+<span id="cb7-27"><a href="#cb7-27" aria-label="27"></a>    <span class="dv">231</span>: ([<span class="dv">3</span>, <span class="dv">6</span>, <span class="dv">8</span>, <span class="dv">11</span>, <span class="dv">20</span>, <span class="dv">22</span>, <span class="dv">30</span>, <span class="dv">33</span>, <span class="dv">40</span>, <span class="dv">60</span>], [<span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">11</span>, <span class="dv">20</span>, <span class="dv">22</span>, <span class="dv">30</span>, <span class="dv">33</span>, <span class="dv">40</span>, <span class="dv">60</span>]),</span>
+<span id="cb7-28"><a href="#cb7-28" aria-label="28"></a>    <span class="dv">237</span>: ([<span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">11</span>, <span class="dv">12</span>, <span class="dv">14</span>, <span class="dv">18</span>, <span class="dv">22</span>, <span class="dv">33</span>, <span class="dv">36</span>, <span class="dv">72</span>], [<span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">11</span>, <span class="dv">12</span>, <span class="dv">14</span>, <span class="dv">18</span>, <span class="dv">22</span>, <span class="dv">33</span>, <span class="dv">36</span>, <span class="dv">84</span>]),</span>
+<span id="cb7-29"><a href="#cb7-29" aria-label="29"></a>}</span>
+<span id="cb7-30"><a href="#cb7-30" aria-label="30"></a><span class="cf">for</span> n, (printed, fixed) <span class="kw">in</span> ERRATA.items():</span>
+<span id="cb7-31"><a href="#cb7-31" aria-label="31"></a>    f <span class="op">=</span> <span class="kw">lambda</span> row: (<span class="bu">sum</span>(row), <span class="bu">sum</span>(Fr(<span class="dv">1</span>, a) <span class="cf">for</span> a <span class="kw">in</span> row))</span>
+<span id="cb7-32"><a href="#cb7-32" aria-label="32"></a>    <span class="bu">print</span>(<span class="st">&quot;  row </span><span class="sc">%d</span><span class="st">: printed -&gt; </span><span class="sc">%s</span><span class="st">, corrected -&gt; </span><span class="sc">%s</span><span class="st">&quot;</span> <span class="op">%</span> (n, f(printed), f(fixed)))</span>
+<span id="cb7-33"><a href="#cb7-33" aria-label="33"></a><span class="bu">print</span>(<span class="st">&quot;  1/3+1/7+1/78+1/91 =&quot;</span>, Fr(<span class="dv">1</span>, <span class="dv">3</span>) <span class="op">+</span> Fr(<span class="dv">1</span>, <span class="dv">7</span>) <span class="op">+</span> Fr(<span class="dv">1</span>, <span class="dv">78</span>) <span class="op">+</span> Fr(<span class="dv">1</span>, <span class="dv">91</span>), <span class="st">&quot; 3+7+78+91 =&quot;</span>, <span class="dv">3</span> <span class="op">+</span> <span class="dv">7</span> <span class="op">+</span> <span class="dv">78</span> <span class="op">+</span> <span class="dv">91</span>)</span>
+<span id="cb7-34"><a href="#cb7-34" aria-label="34"></a></span>
+<span id="cb7-35"><a href="#cb7-35" aria-label="35"></a></span>
+<span id="cb7-36"><a href="#cb7-36" aria-label="36"></a><span class="kw">def</span> representable(n):</span>
+<span id="cb7-37"><a href="#cb7-37" aria-label="37"></a>    <span class="co">&quot;&quot;&quot;n = sum of distinct integers &gt;= 2 (or n = 1) with reciprocal sum 1; exhaustive, sound pruning only.&quot;&quot;&quot;</span></span>
+<span id="cb7-38"><a href="#cb7-38" aria-label="38"></a>    <span class="cf">if</span> n <span class="op">==</span> <span class="dv">1</span>:</span>
+<span id="cb7-39"><a href="#cb7-39" aria-label="39"></a>        <span class="cf">return</span> <span class="va">True</span></span>
+<span id="cb7-40"><a href="#cb7-40" aria-label="40"></a></span>
+<span id="cb7-41"><a href="#cb7-41" aria-label="41"></a>    <span class="kw">def</span> rec(rem, minp, rs):</span>
+<span id="cb7-42"><a href="#cb7-42" aria-label="42"></a>        <span class="cf">if</span> rem <span class="op">==</span> <span class="dv">0</span>:</span>
+<span id="cb7-43"><a href="#cb7-43" aria-label="43"></a>            <span class="cf">return</span> rs <span class="op">==</span> <span class="dv">1</span></span>
+<span id="cb7-44"><a href="#cb7-44" aria-label="44"></a>        p <span class="op">=</span> minp</span>
+<span id="cb7-45"><a href="#cb7-45" aria-label="45"></a>        <span class="cf">while</span> p <span class="op">&lt;=</span> rem:</span>
+<span id="cb7-46"><a href="#cb7-46" aria-label="46"></a>            nrs <span class="op">=</span> rs <span class="op">+</span> Fr(<span class="dv">1</span>, p)</span>
+<span id="cb7-47"><a href="#cb7-47" aria-label="47"></a>            <span class="cf">if</span> nrs <span class="op">&lt;=</span> <span class="dv">1</span> <span class="kw">and</span> (rem <span class="op">==</span> p <span class="kw">or</span> rem <span class="op">-</span> p <span class="op">&gt;=</span> p <span class="op">+</span> <span class="dv">1</span>) <span class="kw">and</span> rec(rem <span class="op">-</span> p, p <span class="op">+</span> <span class="dv">1</span>, nrs):</span>
+<span id="cb7-48"><a href="#cb7-48" aria-label="48"></a>                <span class="cf">return</span> <span class="va">True</span></span>
+<span id="cb7-49"><a href="#cb7-49" aria-label="49"></a>            p <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb7-50"><a href="#cb7-50" aria-label="50"></a>        <span class="cf">return</span> <span class="va">False</span></span>
+<span id="cb7-51"><a href="#cb7-51" aria-label="51"></a></span>
+<span id="cb7-52"><a href="#cb7-52" aria-label="52"></a>    <span class="cf">return</span> rec(n, <span class="dv">2</span>, Fr(<span class="dv">0</span>))</span>
+<span id="cb7-53"><a href="#cb7-53" aria-label="53"></a></span>
+<span id="cb7-54"><a href="#cb7-54" aria-label="54"></a></span>
+<span id="cb7-55"><a href="#cb7-55" aria-label="55"></a>rep <span class="op">=</span> [n <span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">91</span>) <span class="cf">if</span> representable(n)]</span>
+<span id="cb7-56"><a href="#cb7-56" aria-label="56"></a><span class="bu">print</span>(<span class="st">&quot;  representable n &lt;= 90:&quot;</span>, rep)</span>
+<span id="cb7-57"><a href="#cb7-57" aria-label="57"></a><span class="bu">print</span>(<span class="st">&quot;  77 representable?&quot;</span>, <span class="dv">77</span> <span class="kw">in</span> rep)</span>
+<span id="cb7-58"><a href="#cb7-58" aria-label="58"></a></span>
+<span id="cb7-59"><a href="#cb7-59" aria-label="59"></a><span class="co"># ---------------------------------------------------------------- 1963_03</span></span>
+<span id="cb7-60"><a href="#cb7-60" aria-label="60"></a><span class="bu">print</span>(<span class="st">&quot;== 1963_03 cyclic sums of r-th largest partial sums&quot;</span>)</span>
+<span id="cb7-61"><a href="#cb7-61" aria-label="61"></a>rth <span class="op">=</span> <span class="kw">lambda</span> X, r: <span class="bu">sorted</span>(X, reverse<span class="op">=</span><span class="va">True</span>)[r <span class="op">-</span> <span class="dv">1</span>] <span class="cf">if</span> r <span class="op">&lt;=</span> <span class="bu">len</span>(X) <span class="cf">else</span> <span class="dv">0</span></span>
+<span id="cb7-62"><a href="#cb7-62" aria-label="62"></a>pos <span class="op">=</span> <span class="kw">lambda</span> v: <span class="bu">max</span>(v, <span class="dv">0</span>)</span>
+<span id="cb7-63"><a href="#cb7-63" aria-label="63"></a></span>
+<span id="cb7-64"><a href="#cb7-64" aria-label="64"></a></span>
+<span id="cb7-65"><a href="#cb7-65" aria-label="65"></a><span class="kw">def</span> partial(x):</span>
+<span id="cb7-66"><a href="#cb7-66" aria-label="66"></a>    out, s <span class="op">=</span> [], <span class="dv">0</span></span>
+<span id="cb7-67"><a href="#cb7-67" aria-label="67"></a>    <span class="cf">for</span> v <span class="kw">in</span> x:</span>
+<span id="cb7-68"><a href="#cb7-68" aria-label="68"></a>        s <span class="op">+=</span> v</span>
+<span id="cb7-69"><a href="#cb7-69" aria-label="69"></a>        out.append(s)</span>
+<span id="cb7-70"><a href="#cb7-70" aria-label="70"></a>    <span class="cf">return</span> out</span>
+<span id="cb7-71"><a href="#cb7-71" aria-label="71"></a></span>
+<span id="cb7-72"><a href="#cb7-72" aria-label="72"></a></span>
+<span id="cb7-73"><a href="#cb7-73" aria-label="73"></a><span class="kw">def</span> cyc_lhs(x, r, p, q):</span>
+<span id="cb7-74"><a href="#cb7-74" aria-label="74"></a>    tot <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb7-75"><a href="#cb7-75" aria-label="75"></a>    <span class="cf">for</span> c <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(x)):</span>
+<span id="cb7-76"><a href="#cb7-76" aria-label="76"></a>        s <span class="op">=</span> partial(x[c:] <span class="op">+</span> x[:c])</span>
+<span id="cb7-77"><a href="#cb7-77" aria-label="77"></a>        tot <span class="op">+=</span> pos(rth(s[:p], r)) <span class="op">-</span> (pos(rth(s[:q], r)) <span class="cf">if</span> q <span class="op">&gt;</span> <span class="dv">0</span> <span class="cf">else</span> <span class="dv">0</span>)</span>
+<span id="cb7-78"><a href="#cb7-78" aria-label="78"></a>    <span class="cf">return</span> tot</span>
+<span id="cb7-79"><a href="#cb7-79" aria-label="79"></a></span>
+<span id="cb7-80"><a href="#cb7-80" aria-label="80"></a></span>
+<span id="cb7-81"><a href="#cb7-81" aria-label="81"></a>random.seed(<span class="dv">3</span>)</span>
+<span id="cb7-82"><a href="#cb7-82" aria-label="82"></a>ok1 <span class="op">=</span> ok2 <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb7-83"><a href="#cb7-83" aria-label="83"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">3000</span>):</span>
+<span id="cb7-84"><a href="#cb7-84" aria-label="84"></a>    n <span class="op">=</span> random.randint(<span class="dv">1</span>, <span class="dv">7</span>)</span>
+<span id="cb7-85"><a href="#cb7-85" aria-label="85"></a>    x <span class="op">=</span> [random.randint(<span class="op">-</span><span class="dv">6</span>, <span class="dv">6</span>) <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(n)]</span>
+<span id="cb7-86"><a href="#cb7-86" aria-label="86"></a>    <span class="cf">for</span> r <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, n <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb7-87"><a href="#cb7-87" aria-label="87"></a>        ok1 <span class="op">&amp;=</span> cyc_lhs(x, r, n, n <span class="op">-</span> <span class="dv">1</span>) <span class="op">==</span> pos(<span class="bu">sum</span>(x))</span>
+<span id="cb7-88"><a href="#cb7-88" aria-label="88"></a>    <span class="co"># Theorem 2 with the erratum (m_u, m_{u-1})</span></span>
+<span id="cb7-89"><a href="#cb7-89" aria-label="89"></a>    t, u <span class="op">=</span> random.randint(<span class="dv">1</span>, <span class="dv">5</span>), random.randint(<span class="dv">1</span>, <span class="dv">5</span>)</span>
+<span id="cb7-90"><a href="#cb7-90" aria-label="90"></a>    y <span class="op">=</span> [random.randint(<span class="op">-</span><span class="dv">3</span>, <span class="dv">6</span>) <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(t <span class="op">+</span> u)]</span>
+<span id="cb7-91"><a href="#cb7-91" aria-label="91"></a>    <span class="cf">if</span> <span class="bu">all</span>(<span class="bu">sum</span>(y[k:k <span class="op">+</span> u]) <span class="op">&gt;=</span> <span class="dv">0</span> <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, t <span class="op">+</span> <span class="dv">1</span>)):</span>
+<span id="cb7-92"><a href="#cb7-92" aria-label="92"></a>        <span class="cf">for</span> r <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, u <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb7-93"><a href="#cb7-93" aria-label="93"></a>            m <span class="op">=</span> <span class="kw">lambda</span> j, k: rth(partial(y[k:k <span class="op">+</span> j]), r) <span class="cf">if</span> j <span class="op">&gt;</span> <span class="dv">0</span> <span class="cf">else</span> <span class="dv">0</span></span>
+<span id="cb7-94"><a href="#cb7-94" aria-label="94"></a>            lhs <span class="op">=</span> <span class="bu">sum</span>(pos(m(u, k)) <span class="op">-</span> pos(m(u <span class="op">-</span> <span class="dv">1</span>, k)) <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, t <span class="op">+</span> <span class="dv">1</span>))</span>
+<span id="cb7-95"><a href="#cb7-95" aria-label="95"></a>            ok2 <span class="op">&amp;=</span> lhs <span class="op">==</span> m(u, t) <span class="op">-</span> m(u, <span class="dv">0</span>) <span class="op">+</span> <span class="bu">sum</span>(y[:t])</span>
+<span id="cb7-96"><a href="#cb7-96" aria-label="96"></a><span class="bu">print</span>(<span class="st">&quot;  Theorem 1 holds on random tests:&quot;</span>, ok1, <span class="st">&quot;| Theorem 2 (corrected) holds:&quot;</span>, ok2)</span>
+<span id="cb7-97"><a href="#cb7-97" aria-label="97"></a><span class="cf">for</span> x, m_, r, q, p <span class="kw">in</span> [([<span class="dv">3</span>, <span class="op">-</span><span class="dv">3</span>, <span class="dv">3</span>, <span class="op">-</span><span class="dv">3</span>], <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">3</span>), ([<span class="dv">0</span>, <span class="dv">1</span>], <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">0</span>, <span class="dv">1</span>)]:</span>
+<span id="cb7-98"><a href="#cb7-98" aria-label="98"></a>    <span class="bu">print</span>(<span class="st">&quot;  Theorem 3 as printed, x=</span><span class="sc">%s</span><span class="st"> m=</span><span class="sc">%d</span><span class="st"> r=</span><span class="sc">%d</span><span class="st"> q=</span><span class="sc">%d</span><span class="st"> p=</span><span class="sc">%d</span><span class="st">: lhs=</span><span class="sc">%d</span><span class="st"> rhs=</span><span class="sc">%d</span><span class="st">&quot;</span></span>
+<span id="cb7-99"><a href="#cb7-99" aria-label="99"></a>          <span class="op">%</span> (x, m_, r, q, p, cyc_lhs(x, r, p, q), (p <span class="op">-</span> q) <span class="op">*</span> pos(<span class="bu">sum</span>(x))))</span>
+<span id="cb7-100"><a href="#cb7-100" aria-label="100"></a>bad_r1 <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb7-101"><a href="#cb7-101" aria-label="101"></a><span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">6</span>):</span>
+<span id="cb7-102"><a href="#cb7-102" aria-label="102"></a>    <span class="cf">for</span> x <span class="kw">in</span> itertools.product(<span class="bu">range</span>(<span class="op">-</span><span class="dv">3</span>, <span class="dv">4</span>), repeat<span class="op">=</span>n):</span>
+<span id="cb7-103"><a href="#cb7-103" aria-label="103"></a>        x <span class="op">=</span> <span class="bu">list</span>(x)</span>
+<span id="cb7-104"><a href="#cb7-104" aria-label="104"></a>        xx <span class="op">=</span> x <span class="op">+</span> x</span>
+<span id="cb7-105"><a href="#cb7-105" aria-label="105"></a>        <span class="cf">for</span> m_ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, n <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb7-106"><a href="#cb7-106" aria-label="106"></a>            <span class="cf">if</span> <span class="bu">all</span>(<span class="bu">sum</span>(xx[i:i <span class="op">+</span> m_]) <span class="op">&gt;=</span> <span class="dv">0</span> <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n)):</span>
+<span id="cb7-107"><a href="#cb7-107" aria-label="107"></a>                <span class="cf">for</span> q <span class="kw">in</span> <span class="bu">range</span>(m_ <span class="op">-</span> <span class="dv">1</span>, n <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb7-108"><a href="#cb7-108" aria-label="108"></a>                    <span class="cf">for</span> p <span class="kw">in</span> <span class="bu">range</span>(q, n <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb7-109"><a href="#cb7-109" aria-label="109"></a>                        bad_r1 <span class="op">+=</span> cyc_lhs(x, <span class="dv">1</span>, p, q) <span class="op">!=</span> (p <span class="op">-</span> q) <span class="op">*</span> pos(<span class="bu">sum</span>(x))</span>
+<span id="cb7-110"><a href="#cb7-110" aria-label="110"></a><span class="bu">print</span>(<span class="st">&quot;  Theorem 3 with r=1: failures in exhaustive small cases:&quot;</span>, bad_r1)</span>
+<span id="cb7-111"><a href="#cb7-111" aria-label="111"></a></span>
+<span id="cb7-112"><a href="#cb7-112" aria-label="112"></a><span class="co"># ---------------------------------------------------------------- 1964_02</span></span>
+<span id="cb7-113"><a href="#cb7-113" aria-label="113"></a><span class="bu">print</span>(<span class="st">&quot;== 1964_02 floor(t*alpha^n) in the unit square&quot;</span>)</span>
+<span id="cb7-114"><a href="#cb7-114" aria-label="114"></a></span>
+<span id="cb7-115"><a href="#cb7-115" aria-label="115"></a></span>
+<span id="cb7-116"><a href="#cb7-116" aria-label="116"></a><span class="kw">def</span> brown_complete(t, a, K<span class="op">=</span><span class="dv">60</span>):</span>
+<span id="cb7-117"><a href="#cb7-117" aria-label="117"></a>    tot <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb7-118"><a href="#cb7-118" aria-label="118"></a>    <span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, K <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb7-119"><a href="#cb7-119" aria-label="119"></a>        x <span class="op">=</span> math.floor(t <span class="op">*</span> a <span class="op">**</span> n)</span>
+<span id="cb7-120"><a href="#cb7-120" aria-label="120"></a>        <span class="cf">if</span> x <span class="op">==</span> <span class="dv">0</span>:</span>
+<span id="cb7-121"><a href="#cb7-121" aria-label="121"></a>            <span class="cf">continue</span></span>
+<span id="cb7-122"><a href="#cb7-122" aria-label="122"></a>        <span class="cf">if</span> x <span class="op">&gt;</span> tot <span class="op">+</span> <span class="dv">1</span>:</span>
+<span id="cb7-123"><a href="#cb7-123" aria-label="123"></a>            <span class="cf">return</span> <span class="va">False</span></span>
+<span id="cb7-124"><a href="#cb7-124" aria-label="124"></a>        tot <span class="op">+=</span> x</span>
+<span id="cb7-125"><a href="#cb7-125" aria-label="125"></a>        <span class="cf">if</span> tot <span class="op">&gt;</span> <span class="fl">1e12</span>:</span>
+<span id="cb7-126"><a href="#cb7-126" aria-label="126"></a>            <span class="cf">break</span></span>
+<span id="cb7-127"><a href="#cb7-127" aria-label="127"></a>    <span class="cf">return</span> <span class="va">True</span></span>
+<span id="cb7-128"><a href="#cb7-128" aria-label="128"></a></span>
+<span id="cb7-129"><a href="#cb7-129" aria-label="129"></a></span>
+<span id="cb7-130"><a href="#cb7-130" aria-label="130"></a><span class="kw">def</span> in_ABC(t, a):</span>
+<span id="cb7-131"><a href="#cb7-131" aria-label="131"></a>    <span class="cf">while</span> t <span class="op">&lt;</span> <span class="dv">1</span> <span class="op">/</span> a:</span>
+<span id="cb7-132"><a href="#cb7-132" aria-label="132"></a>        t <span class="op">*=</span> a</span>
+<span id="cb7-133"><a href="#cb7-133" aria-label="133"></a>    <span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">60</span>):</span>
+<span id="cb7-134"><a href="#cb7-134" aria-label="134"></a>        A <span class="op">=</span> t <span class="op">*</span> a <span class="op">**</span> n <span class="op">&lt;</span> <span class="dv">2</span> <span class="op">**</span> (n <span class="op">-</span> <span class="dv">1</span>) <span class="op">+</span> <span class="dv">1</span> <span class="kw">and</span> t <span class="op">*</span> a <span class="op">**</span> (n <span class="op">+</span> <span class="dv">1</span>) <span class="op">&gt;=</span> <span class="dv">2</span> <span class="op">**</span> n <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb7-135"><a href="#cb7-135" aria-label="135"></a>        B <span class="op">=</span> t <span class="op">*</span> a <span class="op">**</span> (n <span class="op">+</span> <span class="dv">1</span>) <span class="op">&lt;</span> <span class="dv">2</span> <span class="op">**</span> n <span class="kw">and</span> t <span class="op">*</span> a <span class="op">**</span> n <span class="op">&gt;=</span> <span class="dv">2</span> <span class="op">**</span> (n <span class="op">-</span> <span class="dv">1</span>) <span class="kw">and</span> t <span class="op">*</span> a <span class="op">**</span> (n <span class="op">+</span> <span class="dv">3</span>) <span class="op">&gt;=</span> <span class="dv">2</span> <span class="op">**</span> (n <span class="op">+</span> <span class="dv">2</span>) <span class="op">-</span> <span class="dv">1</span></span>
+<span id="cb7-136"><a href="#cb7-136" aria-label="136"></a>        C <span class="op">=</span> (t <span class="op">*</span> a <span class="op">**</span> (n <span class="op">+</span> <span class="dv">1</span>) <span class="op">&lt;</span> <span class="dv">2</span> <span class="op">**</span> n <span class="kw">and</span> t <span class="op">*</span> a <span class="op">**</span> (n <span class="op">+</span> <span class="dv">3</span>) <span class="op">&lt;</span> <span class="dv">2</span> <span class="op">**</span> (n <span class="op">+</span> <span class="dv">2</span>) <span class="op">-</span> <span class="dv">1</span></span>
+<span id="cb7-137"><a href="#cb7-137" aria-label="137"></a>             <span class="kw">and</span> t <span class="op">*</span> a <span class="op">**</span> (n <span class="op">+</span> <span class="dv">4</span>) <span class="op">&gt;=</span> <span class="dv">2</span> <span class="op">**</span> (n <span class="op">+</span> <span class="dv">3</span>) <span class="op">-</span> <span class="dv">3</span> <span class="kw">and</span> t <span class="op">*</span> a <span class="op">**</span> n <span class="op">&gt;=</span> <span class="dv">2</span> <span class="op">**</span> (n <span class="op">-</span> <span class="dv">1</span>))</span>
+<span id="cb7-138"><a href="#cb7-138" aria-label="138"></a>        <span class="cf">if</span> A <span class="kw">or</span> B <span class="kw">or</span> C:</span>
+<span id="cb7-139"><a href="#cb7-139" aria-label="139"></a>            <span class="cf">return</span> <span class="va">True</span></span>
+<span id="cb7-140"><a href="#cb7-140" aria-label="140"></a>    <span class="cf">return</span> <span class="va">False</span></span>
+<span id="cb7-141"><a href="#cb7-141" aria-label="141"></a></span>
+<span id="cb7-142"><a href="#cb7-142" aria-label="142"></a></span>
+<span id="cb7-143"><a href="#cb7-143" aria-label="143"></a>random.seed(<span class="dv">1</span>)</span>
+<span id="cb7-144"><a href="#cb7-144" aria-label="144"></a>NS, comp, mism, amin <span class="op">=</span> <span class="dv">100000</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="fl">2.0</span></span>
+<span id="cb7-145"><a href="#cb7-145" aria-label="145"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(NS):</span>
+<span id="cb7-146"><a href="#cb7-146" aria-label="146"></a>    t, a <span class="op">=</span> random.random() <span class="kw">or</span> <span class="fl">0.5</span>, <span class="dv">1</span> <span class="op">+</span> random.random()</span>
+<span id="cb7-147"><a href="#cb7-147" aria-label="147"></a>    c <span class="op">=</span> brown_complete(t, a)</span>
+<span id="cb7-148"><a href="#cb7-148" aria-label="148"></a>    comp <span class="op">+=</span> c</span>
+<span id="cb7-149"><a href="#cb7-149" aria-label="149"></a>    mism <span class="op">+=</span> c <span class="op">==</span> in_ABC(t, a)</span>
+<span id="cb7-150"><a href="#cb7-150" aria-label="150"></a>    <span class="cf">if</span> <span class="kw">not</span> c:</span>
+<span id="cb7-151"><a href="#cb7-151" aria-label="151"></a>        amin <span class="op">=</span> <span class="bu">min</span>(amin, a)</span>
+<span id="cb7-152"><a href="#cb7-152" aria-label="152"></a><span class="bu">print</span>(<span class="st">&quot;  area of T ~ </span><span class="sc">%.3f</span><span class="st"> (</span><span class="sc">%d</span><span class="st"> points); disagreements Brown vs Theorem 5 regions: </span><span class="sc">%d</span><span class="st">&quot;</span> <span class="op">%</span> (comp <span class="op">/</span> NS, NS, mism))</span>
+<span id="cb7-153"><a href="#cb7-153" aria-label="153"></a><span class="bu">print</span>(<span class="st">&quot;  smallest alpha seen with an incomplete S_t(alpha): </span><span class="sc">%.4f</span><span class="st"> ; 5^(1/3) = </span><span class="sc">%.4f</span><span class="st">&quot;</span> <span class="op">%</span> (amin, <span class="dv">5</span> <span class="op">**</span> (<span class="dv">1</span> <span class="op">/</span> <span class="dv">3</span>)))</span>
+<span id="cb7-154"><a href="#cb7-154" aria-label="154"></a><span class="bu">print</span>(<span class="st">&quot;  floor((3/2)^n), n=1..15:&quot;</span>, [(<span class="dv">3</span> <span class="op">**</span> n) <span class="op">//</span> (<span class="dv">2</span> <span class="op">**</span> n) <span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">16</span>)])</span>
+<span id="cb7-155"><a href="#cb7-155" aria-label="155"></a></span>
+<span id="cb7-156"><a href="#cb7-156" aria-label="156"></a><span class="co"># ---------------------------------------------------------------- 1964_04</span></span>
+<span id="cb7-157"><a href="#cb7-157" aria-label="157"></a><span class="bu">print</span>(<span class="st">&quot;== 1964_04 thresholds lambda(f)&quot;</span>)</span>
+<span id="cb7-158"><a href="#cb7-158" aria-label="158"></a></span>
+<span id="cb7-159"><a href="#cb7-159" aria-label="159"></a></span>
+<span id="cb7-160"><a href="#cb7-160" aria-label="160"></a><span class="kw">def</span> lam(terms, limit):</span>
+<span id="cb7-161"><a href="#cb7-161" aria-label="161"></a>    <span class="cf">return</span> subset_sum_string(terms, limit).rfind(<span class="st">&quot;0&quot;</span>)</span>
+<span id="cb7-162"><a href="#cb7-162" aria-label="162"></a></span>
+<span id="cb7-163"><a href="#cb7-163" aria-label="163"></a></span>
+<span id="cb7-164"><a href="#cb7-164" aria-label="164"></a><span class="bu">print</span>(<span class="st">&quot;  lambda((x^2+x)/2) =&quot;</span>, lam([k <span class="op">*</span> (k <span class="op">+</span> <span class="dv">1</span>) <span class="op">//</span> <span class="dv">2</span> <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">400</span>)], <span class="dv">20000</span>))</span>
+<span id="cb7-165"><a href="#cb7-165" aria-label="165"></a><span class="bu">print</span>(<span class="st">&quot;  lambda(x^2) =&quot;</span>, lam([k <span class="op">*</span> k <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">400</span>)], <span class="dv">20000</span>))</span>
+<span id="cb7-166"><a href="#cb7-166" aria-label="166"></a><span class="bu">print</span>(<span class="st">&quot;  lambda(x^3) =&quot;</span>, lam([k <span class="op">**</span> <span class="dv">3</span> <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">200</span>)], <span class="dv">400000</span>))</span>
+<span id="cb7-167"><a href="#cb7-167" aria-label="167"></a><span class="bu">print</span>(<span class="st">&quot;  lambda(ax-a+1), a=2..8:&quot;</span>, [(lam([a <span class="op">*</span> k <span class="op">-</span> a <span class="op">+</span> <span class="dv">1</span> <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">3000</span>)], <span class="dv">5000</span>), a <span class="op">*</span> a <span class="op">*</span> (a <span class="op">-</span> <span class="dv">1</span>) <span class="op">//</span> <span class="dv">2</span>) <span class="cf">for</span> a <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, <span class="dv">9</span>)])</span>
+<span id="cb7-168"><a href="#cb7-168" aria-label="168"></a><span class="cf">for</span> e <span class="kw">in</span> (<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>):</span>
+<span id="cb7-169"><a href="#cb7-169" aria-label="169"></a>    <span class="cf">for</span> h <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, <span class="dv">80</span>):</span>
+<span id="cb7-170"><a href="#cb7-170" aria-label="170"></a>        <span class="cf">if</span> <span class="bu">any</span>((n <span class="op">+</span> <span class="dv">1</span>) <span class="op">**</span> e <span class="op">&gt;</span> <span class="dv">2</span> <span class="op">*</span> n <span class="op">**</span> e <span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(h, h <span class="op">+</span> <span class="dv">50</span>)):</span>
+<span id="cb7-171"><a href="#cb7-171" aria-label="171"></a>            <span class="cf">continue</span></span>
+<span id="cb7-172"><a href="#cb7-172" aria-label="172"></a>        k <span class="op">=</span> h <span class="op">**</span> e <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb7-173"><a href="#cb7-173" aria-label="173"></a>        start <span class="op">=</span> subset_sum_string([i <span class="op">**</span> e <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, h)]).find(<span class="st">&quot;1&quot;</span> <span class="op">*</span> k)</span>
+<span id="cb7-174"><a href="#cb7-174" aria-label="174"></a>        <span class="cf">if</span> start <span class="op">&gt;=</span> <span class="dv">0</span>:</span>
+<span id="cb7-175"><a href="#cb7-175" aria-label="175"></a>            <span class="bu">print</span>(<span class="st">&quot;  x^</span><span class="sc">%d</span><span class="st">: sums of i^</span><span class="sc">%d</span><span class="st"> (i&lt;</span><span class="sc">%d</span><span class="st">) contain </span><span class="sc">%d</span><span class="st"> consecutive integers from </span><span class="sc">%d</span><span class="st"> on (Lemma 1+2 certificate)&quot;</span> <span class="op">%</span> (e, e, h, k, start))</span>
+<span id="cb7-176"><a href="#cb7-176" aria-label="176"></a>            <span class="cf">break</span></span>
+<span id="cb7-177"><a href="#cb7-177" aria-label="177"></a><span class="bu">print</span>(<span class="st">&quot;  lambda(x^4) by direct table to 1.2e7 =&quot;</span>, lam([k <span class="op">**</span> <span class="dv">4</span> <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">80</span>)], <span class="dv">12_000_000</span>))</span>
+<span id="cb7-178"><a href="#cb7-178" aria-label="178"></a></span>
+<span id="cb7-179"><a href="#cb7-179" aria-label="179"></a><span class="co"># ---------------------------------------------------------------- 1964_05</span></span>
+<span id="cb7-180"><a href="#cb7-180" aria-label="180"></a><span class="bu">print</span>(<span class="st">&quot;== 1964_05 perturbed Fibonacci sequence and deletions&quot;</span>)</span>
+<span id="cb7-181"><a href="#cb7-181" aria-label="181"></a>F <span class="op">=</span> [<span class="dv">0</span>, <span class="dv">1</span>]</span>
+<span id="cb7-182"><a href="#cb7-182" aria-label="182"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">40</span>):</span>
+<span id="cb7-183"><a href="#cb7-183" aria-label="183"></a>    F.append(F[<span class="op">-</span><span class="dv">1</span>] <span class="op">+</span> F[<span class="op">-</span><span class="dv">2</span>])</span>
+<span id="cb7-184"><a href="#cb7-184" aria-label="184"></a>S <span class="op">=</span> [F[n] <span class="op">-</span> (<span class="op">-</span><span class="dv">1</span>) <span class="op">**</span> n <span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">16</span>)]</span>
+<span id="cb7-185"><a href="#cb7-185" aria-label="185"></a><span class="bu">print</span>(<span class="st">&quot;  S =&quot;</span>, S)</span>
+<span id="cb7-186"><a href="#cb7-186" aria-label="186"></a><span class="bu">print</span>(<span class="st">&quot;  sum_{j&lt;=n} s_j = s_{n+2} - eps_n:&quot;</span>, <span class="bu">all</span>(<span class="bu">sum</span>(S[:n]) <span class="op">==</span> S[n <span class="op">+</span> <span class="dv">1</span>] <span class="op">-</span> (n <span class="op">%</span> <span class="dv">2</span>) <span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">13</span>)))</span>
+<span id="cb7-187"><a href="#cb7-187" aria-label="187"></a></span>
+<span id="cb7-188"><a href="#cb7-188" aria-label="188"></a></span>
+<span id="cb7-189"><a href="#cb7-189" aria-label="189"></a><span class="kw">def</span> gaps_after_deletion(alpha, t, K, deleted):</span>
+<span id="cb7-190"><a href="#cb7-190" aria-label="190"></a>    getcontext().prec <span class="op">=</span> <span class="dv">60</span></span>
+<span id="cb7-191"><a href="#cb7-191" aria-label="191"></a>    seq <span class="op">=</span> [<span class="bu">int</span>((D(t) <span class="op">*</span> alpha <span class="op">**</span> n).to_integral_value(rounding<span class="op">=</span><span class="st">&quot;ROUND_FLOOR&quot;</span>)) <span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, K <span class="op">+</span> <span class="dv">1</span>)]</span>
+<span id="cb7-192"><a href="#cb7-192" aria-label="192"></a>    kept <span class="op">=</span> [s <span class="cf">for</span> i, s <span class="kw">in</span> <span class="bu">enumerate</span>(seq, <span class="dv">1</span>) <span class="cf">if</span> i <span class="kw">not</span> <span class="kw">in</span> deleted <span class="kw">and</span> s <span class="op">&gt;</span> <span class="dv">0</span>]</span>
+<span id="cb7-193"><a href="#cb7-193" aria-label="193"></a>    limit <span class="op">=</span> <span class="bu">sum</span>(kept) <span class="op">//</span> <span class="dv">3</span>            <span class="co"># every term &lt;= limit is present, so the table below limit is exact</span></span>
+<span id="cb7-194"><a href="#cb7-194" aria-label="194"></a>    <span class="cf">return</span> subset_sum_string(kept, limit).count(<span class="st">&quot;0&quot;</span>)</span>
+<span id="cb7-195"><a href="#cb7-195" aria-label="195"></a></span>
+<span id="cb7-196"><a href="#cb7-196" aria-label="196"></a></span>
+<span id="cb7-197"><a href="#cb7-197" aria-label="197"></a>getcontext().prec <span class="op">=</span> <span class="dv">60</span></span>
+<span id="cb7-198"><a href="#cb7-198" aria-label="198"></a>phi <span class="op">=</span> (<span class="dv">1</span> <span class="op">+</span> D(<span class="dv">5</span>).sqrt()) <span class="op">/</span> <span class="dv">2</span></span>
+<span id="cb7-199"><a href="#cb7-199" aria-label="199"></a><span class="cf">for</span> a <span class="kw">in</span> (<span class="st">&quot;1.3&quot;</span>, <span class="st">&quot;1.45&quot;</span>, <span class="st">&quot;1.55&quot;</span>, <span class="st">&quot;1.6&quot;</span>):</span>
+<span id="cb7-200"><a href="#cb7-200" aria-label="200"></a>    K <span class="op">=</span> <span class="dv">60</span> <span class="cf">if</span> a <span class="op">==</span> <span class="st">&quot;1.3&quot;</span> <span class="cf">else</span> <span class="dv">40</span></span>
+<span id="cb7-201"><a href="#cb7-201" aria-label="201"></a>    <span class="bu">print</span>(<span class="st">&quot;  alpha=</span><span class="sc">%s</span><span class="st">: gaps after deleting terms </span><span class="sc">%s</span><span class="st">: </span><span class="sc">%d</span><span class="st">&quot;</span> <span class="op">%</span> (a, [K <span class="op">//</span> <span class="dv">3</span>, <span class="dv">2</span> <span class="op">*</span> K <span class="op">//</span> <span class="dv">3</span>, K <span class="op">-</span> <span class="dv">3</span>], gaps_after_deletion(D(a), <span class="st">&quot;1&quot;</span>, K, {K <span class="op">//</span> <span class="dv">3</span>, <span class="dv">2</span> <span class="op">*</span> K <span class="op">//</span> <span class="dv">3</span>, K <span class="op">-</span> <span class="dv">3</span>})))</span>
+<span id="cb7-202"><a href="#cb7-202" aria-label="202"></a><span class="cf">for</span> a, name <span class="kw">in</span> ((phi, <span class="st">&quot;phi&quot;</span>), (D(<span class="st">&quot;1.63&quot;</span>), <span class="st">&quot;1.63&quot;</span>), (D(<span class="st">&quot;1.7&quot;</span>), <span class="st">&quot;1.7&quot;</span>)):</span>
+<span id="cb7-203"><a href="#cb7-203" aria-label="203"></a>    <span class="bu">print</span>(<span class="st">&quot;  alpha=</span><span class="sc">%s</span><span class="st">, t=0.99: gaps with nothing deleted: </span><span class="sc">%d</span><span class="st">; after deleting term 20: </span><span class="sc">%d</span><span class="st">&quot;</span></span>
+<span id="cb7-204"><a href="#cb7-204" aria-label="204"></a>          <span class="op">%</span> (name, gaps_after_deletion(a, <span class="st">&quot;0.99&quot;</span>, <span class="dv">34</span>, <span class="bu">set</span>()), gaps_after_deletion(a, <span class="st">&quot;0.99&quot;</span>, <span class="dv">34</span>, {<span class="dv">20</span>})))</span>
+<span id="cb7-205"><a href="#cb7-205" aria-label="205"></a></span>
+<span id="cb7-206"><a href="#cb7-206" aria-label="206"></a><span class="co"># ---------------------------------------------------------------- 1964_06</span></span>
+<span id="cb7-207"><a href="#cb7-207" aria-label="207"></a><span class="bu">print</span>(<span class="st">&quot;== 1964_06 Fibonacci-like sequence of composites&quot;</span>)</span>
+<span id="cb7-208"><a href="#cb7-208" aria-label="208"></a>TAB <span class="op">=</span> [(<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">2</span>), (<span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">1</span>), (<span class="dv">5</span>, <span class="dv">5</span>, <span class="dv">1</span>), (<span class="dv">7</span>, <span class="dv">8</span>, <span class="dv">3</span>), (<span class="dv">17</span>, <span class="dv">9</span>, <span class="dv">4</span>), (<span class="dv">11</span>, <span class="dv">10</span>, <span class="dv">2</span>), (<span class="dv">61</span>, <span class="dv">15</span>, <span class="dv">3</span>), (<span class="dv">47</span>, <span class="dv">16</span>, <span class="dv">7</span>), (<span class="dv">19</span>, <span class="dv">18</span>, <span class="dv">10</span>),</span>
+<span id="cb7-209"><a href="#cb7-209" aria-label="209"></a>       (<span class="dv">41</span>, <span class="dv">20</span>, <span class="dv">10</span>), (<span class="dv">53</span>, <span class="dv">27</span>, <span class="dv">16</span>), (<span class="dv">109</span>, <span class="dv">27</span>, <span class="dv">7</span>), (<span class="dv">31</span>, <span class="dv">30</span>, <span class="dv">24</span>), (<span class="dv">2207</span>, <span class="dv">32</span>, <span class="dv">15</span>), (<span class="dv">5779</span>, <span class="dv">54</span>, <span class="dv">52</span>), (<span class="dv">2521</span>, <span class="dv">60</span>, <span class="dv">60</span>),</span>
+<span id="cb7-210"><a href="#cb7-210" aria-label="210"></a>       (<span class="dv">1087</span>, <span class="dv">64</span>, <span class="dv">31</span>), (<span class="dv">4481</span>, <span class="dv">64</span>, <span class="dv">63</span>)]</span>
+<span id="cb7-211"><a href="#cb7-211" aria-label="211"></a></span>
+<span id="cb7-212"><a href="#cb7-212" aria-label="212"></a></span>
+<span id="cb7-213"><a href="#cb7-213" aria-label="213"></a><span class="kw">def</span> rank(p):</span>
+<span id="cb7-214"><a href="#cb7-214" aria-label="214"></a>    a, b, r <span class="op">=</span> <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span></span>
+<span id="cb7-215"><a href="#cb7-215" aria-label="215"></a>    <span class="cf">while</span> <span class="va">True</span>:</span>
+<span id="cb7-216"><a href="#cb7-216" aria-label="216"></a>        a, b <span class="op">=</span> b, (a <span class="op">+</span> b) <span class="op">%</span> p</span>
+<span id="cb7-217"><a href="#cb7-217" aria-label="217"></a>        r <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb7-218"><a href="#cb7-218" aria-label="218"></a>        <span class="cf">if</span> a <span class="op">==</span> <span class="dv">0</span>:</span>
+<span id="cb7-219"><a href="#cb7-219" aria-label="219"></a>            <span class="cf">return</span> r</span>
+<span id="cb7-220"><a href="#cb7-220" aria-label="220"></a></span>
+<span id="cb7-221"><a href="#cb7-221" aria-label="221"></a></span>
+<span id="cb7-222"><a href="#cb7-222" aria-label="222"></a>isprime <span class="op">=</span> <span class="kw">lambda</span> n: n <span class="op">&gt;</span> <span class="dv">1</span> <span class="kw">and</span> <span class="bu">all</span>(n <span class="op">%</span> i <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, <span class="bu">int</span>(n <span class="op">**</span> <span class="fl">.5</span>) <span class="op">+</span> <span class="dv">1</span>))</span>
+<span id="cb7-223"><a href="#cb7-223" aria-label="223"></a>L <span class="op">=</span> lcm(<span class="op">*</span>[r <span class="cf">for</span> _, r, _ <span class="kw">in</span> TAB])</span>
+<span id="cb7-224"><a href="#cb7-224" aria-label="224"></a><span class="bu">print</span>(<span class="st">&quot;  all a_n prime:&quot;</span>, <span class="bu">all</span>(isprime(a) <span class="cf">for</span> a, _, _ <span class="kw">in</span> TAB), <span class="st">&quot;| ranks correct:&quot;</span>, <span class="bu">all</span>(rank(a) <span class="op">==</span> r <span class="cf">for</span> a, r, _ <span class="kw">in</span> TAB),</span>
+<span id="cb7-225"><a href="#cb7-225" aria-label="225"></a>      <span class="st">&quot;| lcm of moduli:&quot;</span>, L, <span class="st">&quot;| uncovered residues:&quot;</span>, <span class="bu">sum</span>(<span class="kw">not</span> <span class="bu">any</span>((x <span class="op">-</span> b) <span class="op">%</span> r <span class="op">==</span> <span class="dv">0</span> <span class="cf">for</span> _, r, b <span class="kw">in</span> TAB) <span class="cf">for</span> x <span class="kw">in</span> <span class="bu">range</span>(L)))</span>
+<span id="cb7-226"><a href="#cb7-226" aria-label="226"></a>M <span class="op">=</span> <span class="dv">1786772701928802632268715130455793</span></span>
+<span id="cb7-227"><a href="#cb7-227" aria-label="227"></a>N <span class="op">=</span> <span class="dv">1059683225053915111058165141686995</span></span>
+<span id="cb7-228"><a href="#cb7-228" aria-label="228"></a></span>
+<span id="cb7-229"><a href="#cb7-229" aria-label="229"></a></span>
+<span id="cb7-230"><a href="#cb7-230" aria-label="230"></a><span class="kw">def</span> fib_mod(n, m):</span>
+<span id="cb7-231"><a href="#cb7-231" aria-label="231"></a>    a, b <span class="op">=</span> <span class="dv">0</span>, <span class="dv">1</span></span>
+<span id="cb7-232"><a href="#cb7-232" aria-label="232"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(n):</span>
+<span id="cb7-233"><a href="#cb7-233" aria-label="233"></a>        a, b <span class="op">=</span> b, (a <span class="op">+</span> b) <span class="op">%</span> m</span>
+<span id="cb7-234"><a href="#cb7-234" aria-label="234"></a>    <span class="cf">return</span> a</span>
+<span id="cb7-235"><a href="#cb7-235" aria-label="235"></a></span>
+<span id="cb7-236"><a href="#cb7-236" aria-label="236"></a></span>
+<span id="cb7-237"><a href="#cb7-237" aria-label="237"></a>fails <span class="op">=</span> [(a, (M <span class="op">%</span> a, N <span class="op">%</span> a), (fib_mod(r <span class="op">-</span> b, a), fib_mod(r <span class="op">-</span> b <span class="op">+</span> <span class="dv">1</span>, a))) <span class="cf">for</span> a, r, b <span class="kw">in</span> TAB</span>
+<span id="cb7-238"><a href="#cb7-238" aria-label="238"></a>         <span class="cf">if</span> M <span class="op">%</span> a <span class="op">!=</span> fib_mod(r <span class="op">-</span> b, a) <span class="kw">or</span> N <span class="op">%</span> a <span class="op">!=</span> fib_mod(r <span class="op">-</span> b <span class="op">+</span> <span class="dv">1</span>, a)]</span>
+<span id="cb7-239"><a href="#cb7-239" aria-label="239"></a><span class="bu">print</span>(<span class="st">&quot;  printed M, N: digits </span><span class="sc">%d</span><span class="st">, </span><span class="sc">%d</span><span class="st">; gcd </span><span class="sc">%d</span><span class="st">; congruences (2) violated at:&quot;</span> <span class="op">%</span> (<span class="bu">len</span>(<span class="bu">str</span>(M)), <span class="bu">len</span>(<span class="bu">str</span>(N)), gcd(M, N)), fails)</span>
+<span id="cb7-240"><a href="#cb7-240" aria-label="240"></a></span>
+<span id="cb7-241"><a href="#cb7-241" aria-label="241"></a></span>
+<span id="cb7-242"><a href="#cb7-242" aria-label="242"></a><span class="kw">def</span> uncovered(x0, x1, count):</span>
+<span id="cb7-243"><a href="#cb7-243" aria-label="243"></a>    out <span class="op">=</span> []</span>
+<span id="cb7-244"><a href="#cb7-244" aria-label="244"></a>    <span class="cf">for</span> x <span class="kw">in</span> <span class="bu">range</span>(count):</span>
+<span id="cb7-245"><a href="#cb7-245" aria-label="245"></a>        <span class="cf">if</span> <span class="kw">not</span> <span class="bu">any</span>(x0 <span class="op">%</span> a <span class="op">==</span> <span class="dv">0</span> <span class="cf">for</span> a, _, _ <span class="kw">in</span> TAB):</span>
+<span id="cb7-246"><a href="#cb7-246" aria-label="246"></a>            out.append(x)</span>
+<span id="cb7-247"><a href="#cb7-247" aria-label="247"></a>        x0, x1 <span class="op">=</span> x1, x0 <span class="op">+</span> x1</span>
+<span id="cb7-248"><a href="#cb7-248" aria-label="248"></a>    <span class="cf">return</span> out</span>
+<span id="cb7-249"><a href="#cb7-249" aria-label="249"></a></span>
+<span id="cb7-250"><a href="#cb7-250" aria-label="250"></a></span>
+<span id="cb7-251"><a href="#cb7-251" aria-label="251"></a>u <span class="op">=</span> uncovered(M, N, L)</span>
+<span id="cb7-252"><a href="#cb7-252" aria-label="252"></a><span class="bu">print</span>(<span class="st">&quot;  printed M, N: indices in one period with no divisor a_n: </span><span class="sc">%d</span><span class="st"> (first </span><span class="sc">%s</span><span class="st">; all = 31 mod 64: </span><span class="sc">%s</span><span class="st">)&quot;</span> <span class="op">%</span> (<span class="bu">len</span>(u), u[:<span class="dv">3</span>], <span class="bu">all</span>(i <span class="op">%</span> <span class="dv">64</span> <span class="op">==</span> <span class="dv">31</span> <span class="cf">for</span> i <span class="kw">in</span> u)))</span>
+<span id="cb7-253"><a href="#cb7-253" aria-label="253"></a>x, m <span class="op">=</span> <span class="dv">0</span>, <span class="dv">1</span></span>
+<span id="cb7-254"><a href="#cb7-254" aria-label="254"></a>y <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb7-255"><a href="#cb7-255" aria-label="255"></a><span class="cf">for</span> a, r, b <span class="kw">in</span> TAB:</span>
+<span id="cb7-256"><a href="#cb7-256" aria-label="256"></a>    x <span class="op">+=</span> m <span class="op">*</span> (((fib_mod(r <span class="op">-</span> b, a) <span class="op">-</span> x) <span class="op">*</span> <span class="bu">pow</span>(m, <span class="op">-</span><span class="dv">1</span>, a)) <span class="op">%</span> a)</span>
+<span id="cb7-257"><a href="#cb7-257" aria-label="257"></a>    y <span class="op">+=</span> m <span class="op">*</span> (((fib_mod(r <span class="op">-</span> b <span class="op">+</span> <span class="dv">1</span>, a) <span class="op">-</span> y) <span class="op">*</span> <span class="bu">pow</span>(m, <span class="op">-</span><span class="dv">1</span>, a)) <span class="op">%</span> a)</span>
+<span id="cb7-258"><a href="#cb7-258" aria-label="258"></a>    m <span class="op">*=</span> a</span>
+<span id="cb7-259"><a href="#cb7-259" aria-label="259"></a><span class="bu">print</span>(<span class="st">&quot;  least positive solution of (2): L0 = </span><span class="sc">%d</span><span class="st">, L1 = </span><span class="sc">%d</span><span class="st">, gcd </span><span class="sc">%d</span><span class="st">, uncovered in one period: </span><span class="sc">%d</span><span class="st">&quot;</span> <span class="op">%</span> (x, y, gcd(x, y), <span class="bu">len</span>(uncovered(x, y, L))))</span>
+<span id="cb7-260"><a href="#cb7-260" aria-label="260"></a></span>
+<span id="cb7-261"><a href="#cb7-261" aria-label="261"></a><span class="co"># ---------------------------------------------------------------- 1964_07</span></span>
+<span id="cb7-262"><a href="#cb7-262" aria-label="262"></a><span class="bu">print</span>(<span class="st">&quot;== 1964_07 reciprocals of n-th powers&quot;</span>)</span>
+<span id="cb7-263"><a href="#cb7-263" aria-label="263"></a>getcontext().prec <span class="op">=</span> <span class="dv">60</span></span>
+<span id="cb7-264"><a href="#cb7-264" aria-label="264"></a><span class="bu">print</span>(<span class="st">&quot;  1/2 as squares:&quot;</span>, <span class="bu">sum</span>(Fr(<span class="dv">1</span>, k <span class="op">*</span> k) <span class="cf">for</span> k <span class="kw">in</span> (<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">15</span>, <span class="dv">18</span>, <span class="dv">36</span>, <span class="dv">60</span>, <span class="dv">180</span>)),</span>
+<span id="cb7-265"><a href="#cb7-265" aria-label="265"></a>      <span class="st">&quot;| 1/3 as squares:&quot;</span>, <span class="bu">sum</span>(Fr(<span class="dv">1</span>, k <span class="op">*</span> k) <span class="cf">for</span> k <span class="kw">in</span> (<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">10</span>, <span class="dv">12</span>, <span class="dv">20</span>, <span class="dv">30</span>, <span class="dv">60</span>)))</span>
+<span id="cb7-266"><a href="#cb7-266" aria-label="266"></a>cube <span class="op">=</span> <span class="bu">sum</span>(Fr(<span class="dv">1</span>, k <span class="op">**</span> <span class="dv">3</span>) <span class="cf">for</span> k <span class="kw">in</span> (<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">15</span>, <span class="dv">16</span>, <span class="dv">74</span>, <span class="dv">111</span>, <span class="dv">185</span>, <span class="dv">240</span>, <span class="dv">296</span>, <span class="dv">444</span>, <span class="dv">1480</span>))  <span class="co"># denominators as printed on p.92</span></span>
+<span id="cb7-267"><a href="#cb7-267" aria-label="267"></a><span class="bu">print</span>(<span class="st">&quot;  5/37 example as printed:&quot;</span>, cube, <span class="st">&quot;=&quot;</span>, <span class="bu">float</span>(cube), <span class="st">&quot;vs 5/37 =&quot;</span>, <span class="bu">float</span>(Fr(<span class="dv">5</span>, <span class="dv">37</span>)))</span>
+<span id="cb7-268"><a href="#cb7-268" aria-label="268"></a></span>
+<span id="cb7-269"><a href="#cb7-269" aria-label="269"></a></span>
+<span id="cb7-270"><a href="#cb7-270" aria-label="270"></a><span class="kw">def</span> tail_ratio(n, k):</span>
+<span id="cb7-271"><a href="#cb7-271" aria-label="271"></a>    <span class="co">&quot;&quot;&quot;sum_{j&gt;=1} (k/(k+j))^n, with an integral bound on the tail (upper bound).&quot;&quot;&quot;</span></span>
+<span id="cb7-272"><a href="#cb7-272" aria-label="272"></a>    s, j <span class="op">=</span> D(<span class="dv">0</span>), <span class="dv">1</span></span>
+<span id="cb7-273"><a href="#cb7-273" aria-label="273"></a>    <span class="cf">while</span> <span class="va">True</span>:</span>
+<span id="cb7-274"><a href="#cb7-274" aria-label="274"></a>        term <span class="op">=</span> (D(k) <span class="op">/</span> D(k <span class="op">+</span> j)) <span class="op">**</span> n</span>
+<span id="cb7-275"><a href="#cb7-275" aria-label="275"></a>        s <span class="op">+=</span> term</span>
+<span id="cb7-276"><a href="#cb7-276" aria-label="276"></a>        <span class="cf">if</span> term <span class="op">&lt;</span> D(<span class="dv">10</span>) <span class="op">**</span> <span class="op">-</span><span class="dv">40</span> <span class="kw">or</span> j <span class="op">&gt;</span> <span class="dv">200000</span>:</span>
+<span id="cb7-277"><a href="#cb7-277" aria-label="277"></a>            <span class="cf">break</span></span>
+<span id="cb7-278"><a href="#cb7-278" aria-label="278"></a>        j <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb7-279"><a href="#cb7-279" aria-label="279"></a>    <span class="cf">if</span> n <span class="op">&gt;</span> <span class="dv">1</span>:</span>
+<span id="cb7-280"><a href="#cb7-280" aria-label="280"></a>        s <span class="op">+=</span> D(k) <span class="op">**</span> n <span class="op">*</span> D(k <span class="op">+</span> j) <span class="op">**</span> (<span class="dv">1</span> <span class="op">-</span> n) <span class="op">/</span> (n <span class="op">-</span> <span class="dv">1</span>)</span>
+<span id="cb7-281"><a href="#cb7-281" aria-label="281"></a>    <span class="cf">return</span> s</span>
+<span id="cb7-282"><a href="#cb7-282" aria-label="282"></a></span>
+<span id="cb7-283"><a href="#cb7-283" aria-label="283"></a></span>
+<span id="cb7-284"><a href="#cb7-284" aria-label="284"></a><span class="kw">def</span> t_n(n):</span>
+<span id="cb7-285"><a href="#cb7-285" aria-label="285"></a>    <span class="cf">if</span> n <span class="op">==</span> <span class="dv">1</span>:</span>
+<span id="cb7-286"><a href="#cb7-286" aria-label="286"></a>        <span class="cf">return</span> <span class="dv">0</span></span>
+<span id="cb7-287"><a href="#cb7-287" aria-label="287"></a>    k <span class="op">=</span> <span class="bu">int</span>(n <span class="op">/</span> math.log(<span class="dv">2</span>)) <span class="op">+</span> <span class="dv">3</span></span>
+<span id="cb7-288"><a href="#cb7-288" aria-label="288"></a>    <span class="cf">while</span> tail_ratio(n, k) <span class="op">&gt;=</span> <span class="dv">1</span>:   <span class="co"># k^-n smoothly replaceable</span></span>
+<span id="cb7-289"><a href="#cb7-289" aria-label="289"></a>        k <span class="op">-=</span> <span class="dv">1</span></span>
+<span id="cb7-290"><a href="#cb7-290" aria-label="290"></a>    <span class="cf">return</span> k</span>
+<span id="cb7-291"><a href="#cb7-291" aria-label="291"></a></span>
+<span id="cb7-292"><a href="#cb7-292" aria-label="292"></a></span>
+<span id="cb7-293"><a href="#cb7-293" aria-label="293"></a><span class="cf">for</span> n <span class="kw">in</span> (<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">100</span>, <span class="dv">1000</span>):</span>
+<span id="cb7-294"><a href="#cb7-294" aria-label="294"></a>    <span class="bu">print</span>(<span class="st">&quot;  n=</span><span class="sc">%d</span><span class="st">: t_n=</span><span class="sc">%d</span><span class="st">, floor((2^(1/n)-1)^-1)=</span><span class="sc">%d</span><span class="st">&quot;</span> <span class="op">%</span> (n, t_n(n), math.floor(<span class="dv">1</span> <span class="op">/</span> (<span class="dv">2</span> <span class="op">**</span> (<span class="dv">1</span> <span class="op">/</span> n) <span class="op">-</span> <span class="dv">1</span>))))</span>
+<span id="cb7-295"><a href="#cb7-295" aria-label="295"></a></span>
+<span id="cb7-296"><a href="#cb7-296" aria-label="296"></a></span>
+<span id="cb7-297"><a href="#cb7-297" aria-label="297"></a><span class="kw">def</span> x_n(n):</span>
+<span id="cb7-298"><a href="#cb7-298" aria-label="298"></a>    f <span class="op">=</span> <span class="kw">lambda</span> x: <span class="bu">sum</span>((D(<span class="dv">1</span>) <span class="op">+</span> D(j) <span class="op">/</span> x) <span class="op">**</span> (<span class="op">-</span>n) <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">40</span> <span class="op">*</span> n <span class="op">+</span> <span class="dv">2000</span>)) <span class="op">-</span> <span class="dv">1</span></span>
+<span id="cb7-299"><a href="#cb7-299" aria-label="299"></a>    lo, hi <span class="op">=</span> D(n) <span class="op">/</span> D(<span class="dv">2</span>).ln() <span class="op">-</span> <span class="dv">5</span>, D(n) <span class="op">/</span> D(<span class="dv">2</span>).ln() <span class="op">+</span> <span class="dv">5</span></span>
+<span id="cb7-300"><a href="#cb7-300" aria-label="300"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">60</span>):</span>
+<span id="cb7-301"><a href="#cb7-301" aria-label="301"></a>        mid <span class="op">=</span> (lo <span class="op">+</span> hi) <span class="op">/</span> <span class="dv">2</span></span>
+<span id="cb7-302"><a href="#cb7-302" aria-label="302"></a>        lo, hi <span class="op">=</span> (lo, mid) <span class="cf">if</span> f(mid) <span class="op">&gt;</span> <span class="dv">0</span> <span class="cf">else</span> (mid, hi)</span>
+<span id="cb7-303"><a href="#cb7-303" aria-label="303"></a>    <span class="cf">return</span> lo</span>
+<span id="cb7-304"><a href="#cb7-304" aria-label="304"></a></span>
+<span id="cb7-305"><a href="#cb7-305" aria-label="305"></a></span>
+<span id="cb7-306"><a href="#cb7-306" aria-label="306"></a><span class="cf">for</span> n <span class="kw">in</span> (<span class="dv">10</span>, <span class="dv">100</span>):</span>
+<span id="cb7-307"><a href="#cb7-307" aria-label="307"></a>    <span class="bu">print</span>(<span class="st">&quot;  n=</span><span class="sc">%d</span><span class="st">: x_n - n/ln2 = </span><span class="sc">%.5f</span><span class="st"> (footnote 2 says -1/2 + c1/n)&quot;</span> <span class="op">%</span> (n, x_n(n) <span class="op">-</span> D(n) <span class="op">/</span> D(<span class="dv">2</span>).ln()))</span></code></pre></div></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+
+<script src="../js/site.js" defer></script>
+</body>
+</html>

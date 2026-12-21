@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Hierarchical Three-Way Interconnect Architecture for Hexagonal Processors · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="paper">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a class="here" href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#commentary">Commentary</a></li><li class="l3"><a href="#precis">Precis</a></li><li class="l3"><a href="#contributes">Contributes</a></li><li class="l3"><a href="#uses">Uses</a></li><li class="l3"><a href="#cites-own-earlier-work">Cites own earlier work</a></li><li class="l3"><a href="#links-typed-with-why">Links (typed, with why)</a></li><li class="l3"><a href="#fingerprints">Fingerprints</a></li><li class="l3"><a href="#readers-notes">Reader’s notes</a></li><li class="l3"><a href="#errata-found-by-reading">Errata found by reading</a></li><li class="l2"><a href="#connections">Connections</a></li><li class="l2"><a href="#backlinks">Linked from</a></li></ol></details></nav><article class="prose"><header class="bib"><p class="kicker"><a href="index.html">Papers</a> · <span class="mono">P-2003_04_hexagonal</span> · research</p><h1><span class="tex-auto">A Hierarchical Three-Way Interconnect Architecture for Hexagonal Processors</span></h1><p class="authors">F. Zhou, E. Cheng, B. Yao, C.-K. Cheng, R. Graham</p><p class="venue">Proc. 2003 Int. Workshop on System-Level Interconnect Prediction (SLIP'03), pp.133–139 · 2003</p><p class="hubs"><a class="hub" href="../zk/H-combinatorial-algorithms.html">Combinatorial algorithms and generation</a><a class="hub" href="../zk/H-graph-distance-matrices-and-addressing.html">Graph distance matrices and addressing</a><a class="hub" href="../zk/H-discrete-geometry.html">Discrete and extremal geometry</a></p><p class="pdf"><a class="pdf-link" href="https://mathweb.ucsd.edu/~ronspubs/03_04_hexagonal.pdf" rel="noopener">Original paper (PDF, UCSD)</a> <span class="muted small">on Graham’s publication page at UC San Diego</span></p></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><section class="commentary" aria-labelledby="commentary"><h2 id="commentary">Commentary</h2><p class="small muted">The project’s reading note on this paper, as written by the reader and extended by later batches.</p><dl class="meta"><dt>received</dt><dd>not printed</dd><dt>promises</dt><dd><span class="muted">—</span></dd><dt>kind</dt><dd>research</dd><dt>source</dt><dd>2003_04_hexagonal.pdf</dd><dt>text quality</dt><dd>text <span class="meta-c">two-column; the PDF text layer interleaves columns; pages = pdf pages (p.133 = pdf 1)</span></dd></dl><h3 id="precis">Precis</h3>
+<p>This continues <a class="wl wl-P" href="../papers/P-2002_06_interconnect_topology.html" title="Balancing the Interconnect Topology for Arrays of Processors between Cost and Power">P-2002_06_interconnect_topology</a>. Processors sit on a hexagonal array. They are wired by a hierarchical <strong>Y-tree</strong>: at each level three subtrees are joined by a “Y”. The Y is vertical (“up”/“down”) at odd levels and horizontal (“left”/“right”) at even levels. The cost objective is again <span class="math inline">M=L\cdot D</span> (total wire length times total pairwise path length).</p>
+<ul>
+<li><strong>§3–4, Tables 1–2</strong> (pp.134–135 [pdf 2–3]): recursions and closed forms for the X-tree on <span class="math inline">4^n</span> square cells and the Y-tree on <span class="math inline">3^n</span> hexagonal cells:
+<ul>
+<li><span class="math inline">L_X=\sqrt2(2^{3n-1}-2^{2n-1})</span>, <span class="math inline">D_X=\frac{\sqrt2}{14}4^n(6\cdot2^{3n}-7\cdot2^{2n}+1)</span>;</li>
+<li><span class="math inline">L_Y=3^n\frac{\sqrt3^n-1}{3-\sqrt3}a</span>, <span class="math inline">D_Y=\frac{3+\sqrt3}{78}3^n\big[(9+\sqrt3)((3\sqrt3)^n-1)-13(3^n-1)\big]a</span>.</li>
+<li>Normalised by area, <span class="math inline">M_X\to\frac37\approx0.43</span> and <span class="math inline">M_Y\to\approx0.59</span>.</li>
+</ul></li>
+<li><strong>Theorem 1</strong> (p.135 [pdf 3]): there are <span class="math inline">2^n</span> orientation patterns for an <span class="math inline">n</span>-level Y-tree.</li>
+<li><strong>Setup_Y_tree</strong> (p.136 [pdf 4]): an explicit coordinate recursion (shift vectors <span class="math inline">x,y,z</span> multiplied by 3 at alternate levels) that places the <span class="math inline">3^n</span> leaves.</li>
+<li><strong>Theorems 2–4</strong>: the cells do not overlap; they cover exactly <span class="math inline">3^n</span> cells with no holes; the trunk length at level <span class="math inline">n</span>.</li>
+<li><strong>§6</strong> (pp.137–139 [pdf 5–7]): a boundary code for merged hexagons. A <strong>hex-sequence</strong> records the turns along the boundary: 1 = turn left 60°, 0 = turn right.
+<ul>
+<li>Lemma 1: barrel shifts. Lemma 2: a legal sequence has <span class="math inline">\#1-\#0=6</span>. Lemmas 3–5: shape, flips, oriented sequences.</li>
+<li>An algorithm merges the boundary codes of adjacent polygons by locating a common subsequence (Figs. 7–10).</li>
+</ul></li>
+</ul>
+<h3 id="contributes">Contributes</h3>
+<ul>
+<li><a class="wl wl-R" href="../zk/R-hierarchical-y-tree-on-hexagonal-cells.html" title="Hierarchical y tree on hexagonal cells">R-hierarchical-y-tree-on-hexagonal-cells</a> — Tables 1–2, Theorems 1–3, with the reader’s checks</li>
+</ul>
+<h3 id="uses">Uses</h3>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2002_06_interconnect_topology.html" title="Balancing the Interconnect Topology for Arrays of Processors between Cost and Power">P-2002_06_interconnect_topology</a> (same authors; the Y model was introduced there), H-tree and X-tree layouts, the literature on hexagonal array processors.</li>
+</ul>
+<h3 id="cites-own-earlier-work">Cites own earlier work</h3>
+<ul>
+<li>[ICCD’02] = <a class="wl wl-P" href="../papers/P-2002_06_interconnect_topology.html" title="Balancing the Interconnect Topology for Arrays of Processors between Cost and Power">P-2002_06_interconnect_topology</a>.</li>
+</ul>
+<h3 id="links-typed-with-why">Links (typed, with why)</h3>
+<ul>
+<li><code>refines</code> → <a class="wl wl-P" href="../papers/P-2002_06_interconnect_topology.html" title="Balancing the Interconnect Topology for Arrays of Processors between Cost and Power">P-2002_06_interconnect_topology</a> — the hexagonal Y model gets closed forms and a placement algorithm.</li>
+<li><code>analogous-to</code> → <a class="wl wl-H" href="../zk/H-discrete-geometry.html" title="Discrete and extremal geometry">H-discrete-geometry</a>: the disk-packing thread named in the batch brief is <strong>weak</strong>. The paper uses the hexagonal lattice only as a substrate. It has no packing or density question, and none of the circle- or disk-packing notes (<a class="ref wl-P" href="../papers/P-1969_08_packing.html" title="A Packing Inequality for Compact Convex Subsets of the Plane">1969_08</a>, <a class="ref wl-P" href="../papers/P-2003_01_circles_in_rectangles.html" title="Dense Packings of Congruent Circles in Rectangles with a Variable Aspect Ratio">2003_01</a>, the Apollonian papers) bears on it. [reader’s inference — negative result]</li>
+<li><code>uses</code> → <a class="wl wl-A" href="../zk/A-zhou-f.html" title="Feng Zhou">A-zhou-f</a>, <a class="wl wl-A" href="../zk/A-cheng-ey.html" title="Esther Y. Cheng">A-cheng-ey</a>, <a class="wl wl-A" href="../zk/A-yao-b.html" title="Bo Yao">A-yao-b</a>, <a class="wl wl-A" href="../zk/A-cheng-ck.html" title="Chung-Kuan Cheng">A-cheng-ck</a></li>
+</ul>
+<h3 id="fingerprints">Fingerprints</h3>
+<ul>
+<li><span class="math inline">M_X/A^4\to3/7</span>; <span class="math inline">M_Y/A^4\to(11+7\sqrt3)/39=0.593</span>; hex side <span class="math inline">a=\sqrt2/\sqrt[4]3</span> for unit-area cells</li>
+<li>hex-sequences 110111011101 (3 cells), 11011011101101 (4 cells), 11001101110101101101 (7 cells)</li>
+<li>Fig. 6 leaves: (5,2),(4,1),(6,1),(2,3),… (27 leaves, <span class="math inline">n=3</span>)</li>
+</ul>
+<h3 id="readers-notes">Reader’s notes</h3>
+<ul>
+<li>[reader-computation <code>check_03_04</code>]
+<ul>
+<li><ol type="a">
+<li>The four Table recursions match the closed forms for <span class="math inline">n\le8</span>.</li>
+</ol></li>
+<li>(b) Setup_Y_tree, run literally, reproduces the 27-leaf list of Fig. 6 in order. For all 63 orientation patterns with <span class="math inline">n\le6</span> the <span class="math inline">3^n</span> cells are distinct, connected and hole-free, which confirms Theorems 2–3.</li>
+<li>(c) Every printed hex-sequence closes up into a simple polyhex boundary (cell counts 3, 4, 4, 7, 4, 3, 7).</li>
+</ul></li>
+<li>Graham’s role is presumably the counting and the closed forms. The text is engineering prose.</li>
+</ul>
+<h3 id="errata-found-by-reading">Errata found by reading</h3>
+<ul>
+<li>p.134 [pdf 2]: “the Y architecture has the same values of objective function as the X architecture”. With unit-area cells the limits are <span class="math inline">3/7=0.429</span> and <span class="math inline">(11+7\sqrt3)/39=0.593</span>, so the Y-tree is about 38% worse in <span class="math inline">M</span> (the paper’s own Table 2 says <span class="math inline">\approx0.59</span>). [reader-computation <code>check_03_04</code> (a)]</li>
+<li>Theorem 1: with <span class="math inline">C[1]</span> fixed (“down”) the count of distinct configurations is <span class="math inline">2^{n-1}</span>, not <span class="math inline">2^n</span>. Alternatively it is <span class="math inline">2^n</span> if level 1 may also be “up”. [reader’s inference]</li>
+<li>Theorem 4: the trunk length should grow like <span class="math inline">(\sqrt3)^n</span> (each level multiplies the shift by <span class="math inline">\sqrt3</span>). The printed fraction reads as <span class="math inline">(1/\sqrt3)^n</span>, which shrinks. [reader’s inference]</li>
+<li>Lemma 2, second clause (“for any subsequence, the difference between the number of 1’s and 0’s should not exceed 5”) is false under Lemma 1’s barrel shifts.
+<ul>
+<li>Fig. 7’s own sequence 110111011101, shifted by two to 011101110111, contains the window 11101110111 with <span class="math inline">\#1-\#0=7</span>.</li>
+<li>For the <span class="math inline">n\le6</span> Y-tree boundaries the maximum over proper cyclic windows is 12. [reader-computation <code>check_03_04</code> (b),(c)]</li>
+<li>Presumably runs of 1’s are meant (at most five consecutive left turns).</li>
+</ul></li>
+</ul></section><section class="connections" aria-labelledby="connections"><h2 id="connections">Connections</h2><figure class="minitl"><svg viewBox="0 0 640 90" role="img" aria-label="Connected papers by year"><line class="axis" x1="20" x2="620" y1="44" y2="44"/><line class="tick" x1="96.7" x2="96.7" y1="40" y2="48"/><text x="96.7" y="62">1970</text><line class="tick" x1="200.6" x2="200.6" y1="40" y2="48"/><text x="200.6" y="62">1980</text><line class="tick" x1="304.4" x2="304.4" y1="40" y2="48"/><text x="304.4" y="62">1990</text><line class="tick" x1="408.3" x2="408.3" y1="40" y2="48"/><text x="408.3" y="62">2000</text><line class="tick" x1="512.1" x2="512.1" y1="40" y2="48"/><text x="512.1" y="62">2010</text><line class="tick" x1="616.0" x2="616.0" y1="40" y2="48"/><text x="616.0" y="62">2020</text><a href="P-2002_06_interconnect_topology.html"><circle class="dot-f" cx="429.1" cy="54" r="3.2"><title>2002 · Balancing the Interconnect Topology for Arrays of Processors between Cost and Power</title></circle></a><a href="P-2002_06_interconnect_topology.html"><circle class="dot-m" cx="429.1" cy="34" r="3.2"><title>2002 · Balancing the Interconnect Topology for Arrays of Processors between Cost and Power</title></circle></a><line class="self" x1="439.4" x2="439.4" y1="26" y2="62"/></svg><figcaption><span class="k k-m"></span>cited (Graham’s own references) <span class="k k-f"></span>found by the readers <span class="k k-ab"></span>strict uncited precedent (A/B)</figcaption></figure><div class="conn-group conn-cites"><h3>Cites (earlier papers it mentions) <span class="muted">1</span></h3><ul><li><a class="plink" href="P-2002_06_interconnect_topology.html"><span class="py">2002</span> <span class="tex-auto">Balancing the Interconnect Topology for Arrays of Processors between Cost and Power</span></a> — <span class="why tex-auto">.</span></li></ul></div><div class="conn-group conn-fout"><h3>Found links to earlier papers <span class="muted">1</span></h3><ul><li><span class="lt lt-general">refines</span> <a class="plink" href="P-2002_06_interconnect_topology.html"><span class="py">2002</span> <span class="tex-auto">Balancing the Interconnect Topology for Arrays of Processors between Cost and Power</span></a> — <span class="why tex-auto">the Y (hexagonal) architecture continued: closed forms for $L$, $D$, a placement recursion and hex-sequence boundary codes (batch 30)</span></li></ul></div></section><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2002_06_interconnect_topology.html">Balancing the Interconnect Topology for Arrays of Processors between Cost and Power</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">4</span></h3><ul><li><a class="wl wl-H" href="../zk/H-bell-labs-applied-origins.html">Problems that walked in: Bell Labs origins</a></li><li><a class="wl wl-H" href="../zk/H-combinatorial-algorithms.html">Combinatorial algorithms and generation</a></li><li><a class="wl wl-H" href="../zk/H-discrete-geometry.html">Discrete and extremal geometry</a></li><li><a class="wl wl-H" href="../zk/H-graph-distance-matrices-and-addressing.html">Graph distance matrices and addressing</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-hierarchical-y-tree-on-hexagonal-cells.html">R-hierarchical-y-tree-on-hexagonal-cells</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">4</span></h3><ul><li><a class="wl wl-A" href="../zk/A-cheng-ck.html">Chung-Kuan Cheng</a></li><li><a class="wl wl-A" href="../zk/A-cheng-ey.html">Esther Y. Cheng</a></li><li><a class="wl wl-A" href="../zk/A-yao-b.html">Bo Yao</a></li><li><a class="wl wl-A" href="../zk/A-zhou-f.html">Feng Zhou</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-30.html">Batch 30</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

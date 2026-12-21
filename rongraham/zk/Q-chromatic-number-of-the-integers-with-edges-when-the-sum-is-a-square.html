@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chromatic number of the integers with edges when the sum is a square · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-chromatic-number-of-the-integers-with-edges-when-the-sum-is-a-square</span></p><h1>Chromatic number of the integers with edges when the sum is a square</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">P-1980_11_number_theory</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus (as of 1980_11)</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> p.87 [pdf 83], §9.) “If we form a graph <span class="math inline">G</span> with positive integers as its vertices and edges <span class="math inline">\{i,j\}</span> if <span class="math inline">i+j</span> is a square then Erdős and D. Silverman asked: Is the chromatic number of <span class="math inline">G</span> equal to <span class="math inline">\aleph_0</span>? What if <span class="math inline">i+j</span> is required to be a <span class="math inline">k</span>-th power?”</p>
+<p><strong>Context.</strong> Equivalently: in every finite colouring of the positive integers, are there two distinct integers of the same colour whose sum is a square — the partition regularity of <span class="math inline">x+y=z^2</span> with <span class="math inline">z</span> free. Since the independent sets have density at most about <span class="math inline">11/32</span> (<a class="wl wl-Q" href="../zk/Q-largest-subset-of-one-to-n-with-no-two-elements-summing-to-a-square.html" title="Largest subset of one to n with no two elements summing to a square">Q-largest-subset-of-one-to-n-with-no-two-elements-summing-to-a-square</a>) at least three colours are needed on density grounds alone.</p>
+<p>[reader-computation <code>check_80_11_square_sums</code>] Two colours suffice for <span class="math inline">\{1,\dots,14\}</span> and not for <span class="math inline">\{1,\dots,15\}</span>; three colours suffice for <span class="math inline">\{1,\dots,85\}</span> (colouring in the checks file) and not for <span class="math inline">\{1,\dots,86\}</span> (exhaustive DSATUR search). So <span class="math inline">\chi(G)\ge4</span>, the thresholds being 15 and 86.</p>
+<p><strong>Later history.</strong> [external — verify] Khalfalah and Szemerédi (2006, “On the number of monochromatic solutions of <span class="math inline">x+y=z^2</span>”): every finite colouring of the integers has a monochromatic pair <span class="math inline">x\ne y</span> with <span class="math inline">x+y</span> a square; hence <span class="math inline">\chi(G)=\aleph_0</span>. Extended to polynomial values by the same method.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> p.87 [pdf 83] — stated (§9)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-rado-theorem-on-ramsey-systems-of-linear-equations.html" title="Rado theorem on ramsey systems of linear equations">R-rado-theorem-on-ramsey-systems-of-linear-equations</a> — Rado’s theorem decides partition regularity for linear systems; <span class="math inline">x+y=z^2</span> is the simplest non-linear case, with one variable left uncoloured.</li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-finite-sets-with-all-pair-sums-and-pair-products-in-one-class.html" title="Finite sets with all pair sums and pair products in one class">Q-finite-sets-with-all-pair-sums-and-pair-products-in-one-class</a> — non-linear Ramsey questions about sums (§2).</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-ramsey-theory.html">Ramsey theory</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-largest-subset-of-one-to-n-with-no-two-elements-summing-to-a-square.html">Q-largest-subset-of-one-to-n-with-no-two-elements-summing-to-a-square</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

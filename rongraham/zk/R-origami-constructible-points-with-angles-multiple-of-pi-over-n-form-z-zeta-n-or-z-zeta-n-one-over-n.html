@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Origami constructible points with angles multiple of pi over n form z zeta n or z zeta n one over n · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-origami-constructible-points-with-angles-multiple-of-pi-over-n-form-z-zeta-n-or-z-zeta-n-one-over-n</span></p><h1>Origami constructible points with angles multiple of pi over n form z zeta n or z zeta n one over n</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2012_04_origami.html">P-2012_04_origami</a></dd></dl><p><strong>Statement.</strong> (Buhler–Butler–de Launey–Graham, <a class="ref wl-P" href="../papers/P-2012_04_origami.html" title="Origami rings">2012_04</a>.) For a group <span class="math inline">U</span> of unit directions, let <span class="math inline">R(U)</span> be the closure of <span class="math inline">\{0,1\}</span> under intersecting lines <span class="math inline">L_u(p)\cap L_v(q)</span>, where <span class="math inline">p,q</span> are known points and <span class="math inline">u\ne\pm v\in U</span>.</p>
+<ul>
+<li><strong>Theorem 1.1</strong> (p.3): if <span class="math inline">U/\{\pm1\}</span> has at least 3 elements, <span class="math inline">R(U)</span> is a subring of <span class="math inline">\mathbb C</span>. It is the set of integer combinations of finite products of the numbers <span class="math inline">(1-u^2)/(1-v^2)</span>, <span class="math inline">u,v\in U</span>.</li>
+<li><strong>Theorem 1.2</strong> (p.3): for <span class="math inline">U_n</span> (directions multiple of <span class="math inline">\pi/n</span>), <span class="math inline">n\ge3</span>: <span class="math inline">R(U_n)=\mathbb Z[\zeta_n]</span> if <span class="math inline">n</span> is prime and <span class="math inline">\mathbb Z[\zeta_n,1/n]</span> otherwise. It is dense in <span class="math inline">\mathbb C</span> for <span class="math inline">n&gt;3</span>; <span class="math inline">n=3</span> gives the hexagonal lattice.</li>
+</ul>
+<p><strong>Proof idea.</strong> Intersection formula (2.1); law of parallelograms (addition) and projections (multiplication by generators); cyclotomic units. For prime <span class="math inline">n</span> the generators are units. For composite <span class="math inline">n</span> they generate exactly the units away from the primes over <span class="math inline">n</span>, e.g. <span class="math inline">\prod(1-\zeta^k)/(1-\zeta^{pk})=p^{1-p}</span> at <span class="math inline">n=p^2</span>.</p>
+<p><strong>Context.</strong> This answers Erik Demaine’s question for all <span class="math inline">n</span> (earlier: <span class="math inline">n=8</span> by Tachi–Demaine; <span class="math inline">n=3,4,5,6,8,10,12,24</span> by Butler–Demaine–Graham–Tachi, in preparation). [reader-computation <code>check_12_04</code>] Small cases were checked by exact construction.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2012_04_origami.html" title="Origami rings">P-2012_04_origami</a> p.3 — proved (§2–4)</li>
+<li><a class="wl wl-P" href="../papers/P-2013_08_folding.html" title="Constructing points through folding and intersection">P-2013_08_folding</a> — the promised Butler–Demaine–Graham–Tachi paper: explicit sets for <span class="math inline">n=3,4,5,6,8,10,12,24</span>, consistent with this ring theorem; cites <a class="ref wl-P" href="../papers/P-2012_04_origami.html" title="Origami rings">2012_04</a> as [1] (batch 36)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>poses</code> → <a class="wl wl-Q" href="../zk/Q-which-subrings-of-the-complex-plane-are-origami-rings.html" title="Which subrings of the complex plane are origami rings">Q-which-subrings-of-the-complex-plane-are-origami-rings</a></li>
+<li><code>special-case</code> ← <a class="wl wl-R" href="../zk/R-folding-at-multiples-of-pi-over-n-constructs-explicit-point-sets-for-n-up-to-24.html" title="Folding at multiples of pi over n constructs explicit point sets for n up to 24">R-folding-at-multiples-of-pi-over-n-constructs-explicit-point-sets-for-n-up-to-24</a> (batch 36)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">3</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2012_04_origami.html">Origami rings</a></li><li><a class="wl wl-P" href="../papers/P-2013_08_folding.html">Constructing points through folding and intersection</a></li><li><a class="wl wl-P" href="../papers/P-2015-pre_paperclip.html">Paperclip Graphs</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-discrete-geometry.html">Discrete and extremal geometry</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-folding-at-multiples-of-pi-over-n-constructs-explicit-point-sets-for-n-up-to-24.html">R-folding-at-multiples-of-pi-over-n-constructs-explicit-point-sets-for-n-up-to-24</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-which-subrings-of-the-complex-plane-are-origami-rings.html">Q-which-subrings-of-the-complex-plane-are-origami-rings</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-35.html">Batch 35</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

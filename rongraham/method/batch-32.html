@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch 32 log — 2006–2008: timing-model reduction, Fibonacci prefix circuits, Elmsley’s problem, minimal colourings, universal juggling cycles, favorite Ramsey problems, key trees, multitaper, majority/plurality, quasi-random graphs with given degrees · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a class="here" href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#papers-read">Papers read</a></li><li class="l2"><a href="#notes-created-40">Notes created (40)</a></li><li class="l2"><a href="#notes-extended-append-only-lines-tagged-batch-32-about-60-no">Notes extended (append-only; lines tagged “(batch 32)”; about 60 notes)</a></li><li class="l2"><a href="#candidate-links">Candidate links</a></li><li class="l3"><a href="#priority-high-three-could-apply-to"><code>priority: high</code> (three <code>could-apply-to</code>)</a></li><li class="l3"><a href="#other-candidate-links">Other candidate links</a></li><li class="l2"><a href="#confirmations-of-earlier-readers-findings-tracked-explicitly">Confirmations of earlier readers’ findings (tracked explicitly)</a></li><li class="l2"><a href="#errata-found-by-reading">Errata found by reading</a></li><li class="l2"><a href="#threads-watched">Threads watched</a></li><li class="l2"><a href="#problems-hit">Problems hit</a></li><li class="l2"><a href="#most-interesting-thing-in-this-batch">Most interesting thing in this batch</a></li></ol></details></nav><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Method</a> · <span class="mono">zk/_log/batch-32.md</span></p><h1>Batch 32 log — 2006–2008: timing-model reduction, Fibonacci prefix circuits, Elmsley’s problem, minimal colourings, universal juggling cycles, favorite Ramsey problems, key trees, multitaper, majority/plurality, quasi-random graphs with given degrees</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p>
+<p>reader_model: opus-5.5</p>
+<p><strong>Checks file.</strong> Computations are in <code><a class="ref" href="../code/batch-32-checks.html">_log/batch-32-checks.py</a></code>. It needs only plain <code>python3</code> and the standard library, and runs clean in about 3 s.</p>
+<ul>
+<li>Blocks: <code>06_09</code>, <code>06_10</code>, <code>07_01</code>, <code>07_02</code>, <code>07_03</code>, <code>07_04</code>, <code>07_07</code>, <code>07_09</code>, <code>08_01</code>.</li>
+<li>To run one block: <code>python3 <a class="ref" href="../code/batch-32-checks.html">batch-32-checks.py</a> 07_01</code>.</li>
+</ul>
+<p><strong>Scratch scripts.</strong> <code>b32_append.py</code> (append-only section editor) and <code>b32_fullrun.txt</code> are in the session scratchpad, outside the repo.</p>
+<h2 id="papers-read">Papers read</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>id</th>
+<th>depth</th>
+<th>notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2006_09_reduction.html" title="Timing Model Reduction for Hierarchical Timing Analysis">2006_09_reduction</a></td>
+<td>deep</td>
+<td>ICCAD’06; biclique→Steiner star; unit-delay case = Chung–Erdős–Spencer <span class="math inline">\alpha(G)</span> (uncited)</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2006_10_parallel.html" title="On the Construction of Zero-Deficiency Parallel Prefix Circuits with Minimum Depth">2006_10_parallel</a></td>
+<td>deep</td>
+<td>TODAES; zero-deficiency prefix circuits of width <span class="math inline">F(d+3)-1</span>; boundary erratum</td>
+</tr>
+<tr>
+<td>2005_01_prefix_circuits</td>
+<td>skim (<code>duplicate_of</code> <a class="ref wl-P" href="../papers/P-2006_10_parallel.html" title="On the Construction of Zero-Deficiency Parallel Prefix Circuits with Minimum Depth">2006_10</a>)</td>
+<td>ASP-DAC version with adder experiments; differences in P-2006_10</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2007_01_elmsley.html" title="The Solutions to Elmsley&#x27;s Problem">2007_01_elmsley</a></td>
+<td>deep (ocr)</td>
+<td>Diaconis–Graham, Math Horizons; plus the authors’ published correction (<code><a class="ref wl-P" href="../papers/P-2007_01_elmsley.html" title="The Solutions to Elmsley&#x27;s Problem">2007_01_errata</a></code>, sources/other/)</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2007_02_minimal_colorings.html" title="On minimal colorings without monochromatic solutions to a linear equation">2007_02_minimal_colorings</a></td>
+<td>deep</td>
+<td>Alexeev–Fox–Graham; <span class="math inline">c_{2,n}</span>, <span class="math inline">E(\frac32,3)</span>, <span class="math inline">C_5</span>, ZFC/LM</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2007_03_ujc.html" title="Universal Juggling Cycles">2007_03_ujc</a></td>
+<td>deep</td>
+<td>Chung–Graham universal juggling cycles</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2007_04_favorite_problems.html" title="Some of My Favorite Problems in Ramsey Theory">2007_04_favorite_problems</a></td>
+<td>deep</td>
+<td>prize list; full problem map in P-2007_04</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2007_07_key_trees.html" title="Optimal Tree Structures for Group Key Management with Batch Updates">2007_07_key_trees</a></td>
+<td>deep</td>
+<td>Graham–Li–Yao, SIAM DM</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2007_08_multitaper.html" title="Reducing the bias of multitaper spectrum estimates">2007_08_multitaper</a></td>
+<td>medium</td>
+<td>geophysics; Graham’s role unstated</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2007_09_oblivious.html" title="Oblivious and Adaptive Strategies for the Majority and Plurality Problems">2007_09_oblivious</a></td>
+<td>deep</td>
+<td>Algorithmica; journal version of <code>2005_04_majority_plurality</code> (skimmed, differences recorded)</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2008_01_quasi_degrees.html" title="Quasi-random graphs with given degree sequences">2008_01_quasi_degrees</a></td>
+<td>deep</td>
+<td>RSA; given-degree quasi-randomness</td>
+</tr>
+</tbody>
+</table>
+<h2 id="notes-created-40">Notes created (40)</h2>
+<ul>
+<li><strong>papers (10):</strong> <a class="ref wl-P" href="../papers/P-2006_09_reduction.html" title="Timing Model Reduction for Hierarchical Timing Analysis">P-2006_09_reduction</a>, <a class="ref wl-P" href="../papers/P-2006_10_parallel.html" title="On the Construction of Zero-Deficiency Parallel Prefix Circuits with Minimum Depth">P-2006_10_parallel</a>, <a class="ref wl-P" href="../papers/P-2007_01_elmsley.html" title="The Solutions to Elmsley&#x27;s Problem">P-2007_01_elmsley</a>, <a class="ref wl-P" href="../papers/P-2007_02_minimal_colorings.html" title="On minimal colorings without monochromatic solutions to a linear equation">P-2007_02_minimal_colorings</a>, <a class="ref wl-P" href="../papers/P-2007_03_ujc.html" title="Universal Juggling Cycles">P-2007_03_ujc</a>, <a class="ref wl-P" href="../papers/P-2007_04_favorite_problems.html" title="Some of My Favorite Problems in Ramsey Theory">P-2007_04_favorite_problems</a>, <a class="ref wl-P" href="../papers/P-2007_07_key_trees.html" title="Optimal Tree Structures for Group Key Management with Batch Updates">P-2007_07_key_trees</a>, <a class="ref wl-P" href="../papers/P-2007_08_multitaper.html" title="Reducing the bias of multitaper spectrum estimates">P-2007_08_multitaper</a>, <a class="ref wl-P" href="../papers/P-2007_09_oblivious.html" title="Oblivious and Adaptive Strategies for the Majority and Plurality Problems">P-2007_09_oblivious</a>, <a class="ref wl-P" href="../papers/P-2008_01_quasi_degrees.html" title="Quasi-random graphs with given degree sequences">P-2008_01_quasi_degrees</a></li>
+<li><strong>results (7):</strong>
+<ul>
+<li><a class="ref wl-R" href="../zk/R-optimal-in-out-shuffle-word-bringing-card-p-to-position-q.html" title="Optimal in out shuffle word bringing card p to position q">R-optimal-in-out-shuffle-word-bringing-card-p-to-position-q</a></li>
+<li><a class="ref wl-R" href="../zk/R-widest-zero-deficiency-prefix-circuit-of-depth-d-has-width-fibonacci-d-plus-3-minus-1.html" title="Widest zero deficiency prefix circuit of depth d has width fibonacci d plus 3 minus 1">R-widest-zero-deficiency-prefix-circuit-of-depth-d-has-width-fibonacci-d-plus-3-minus-1</a></li>
+<li><a class="ref wl-R" href="../zk/R-minimal-colourings-of-the-rationals-for-e-q-n-and-for-x1-x2-x3-4x4.html" title="Minimal colourings of the rationals for e q n and for x1 x2 x3 4x4">R-minimal-colourings-of-the-rationals-for-e-q-n-and-for-x1-x2-x3-4x4</a></li>
+<li><a class="ref wl-R" href="../zk/R-universal-juggling-cycles-number-and-lengths.html" title="Universal juggling cycles number and lengths">R-universal-juggling-cycles-number-and-lengths</a></li>
+<li><a class="ref wl-R" href="../zk/R-optimal-batch-rekeying-key-trees-star-threshold-degree-bound-and-ternary-limit.html" title="Optimal batch rekeying key trees star threshold degree bound and ternary limit">R-optimal-batch-rekeying-key-trees-star-threshold-degree-bound-and-ternary-limit</a></li>
+<li><a class="ref wl-R" href="../zk/R-majority-and-plurality-by-equality-queries-21n-oblivious-quadratic-plurality-and-adaptive-plurality.html" title="Majority and plurality by equality queries 21n oblivious quadratic plurality and adaptive plurality">R-majority-and-plurality-by-equality-queries-21n-oblivious-quadratic-plurality-and-adaptive-plurality</a></li>
+<li><a class="ref wl-R" href="../zk/R-quasi-random-properties-for-given-degree-sequences-with-explicit-epsilon-implications.html" title="Quasi random properties for given degree sequences with explicit epsilon implications">R-quasi-random-properties-for-given-degree-sequences-with-explicit-epsilon-implications</a></li>
+</ul></li>
+<li><strong>techniques (2):</strong> <a class="ref wl-T" href="../zk/T-replacing-a-biclique-by-a-star-through-a-steiner-vertex.html" title="Replacing a biclique by a star through a steiner vertex">T-replacing-a-biclique-by-a-star-through-a-steiner-vertex</a>, <a class="ref wl-T" href="../zk/T-quadratic-multitaper-correction-by-fitting-chebyshev-curvature-to-eigencoefficient-covariances.html" title="Quadratic multitaper correction by fitting chebyshev curvature to eigencoefficient covariances">T-quadratic-multitaper-correction-by-fitting-chebyshev-curvature-to-eigencoefficient-covariances</a></li>
+<li><strong>questions (9):</strong> before creating each one, the <a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> monograph index and <code>questions/</code> were searched; none of these was there.
+<ul>
+<li><a class="ref wl-Q" href="../zk/Q-diameter-of-the-perfect-shuffle-group-and-two-card-placement.html" title="Diameter of the perfect shuffle group and two card placement">Q-diameter-of-the-perfect-shuffle-group-and-two-card-placement</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-minimum-size-of-prefix-circuits-below-the-zero-deficiency-depth.html" title="Minimum size of prefix circuits below the zero deficiency depth">Q-minimum-size-of-prefix-circuits-below-the-zero-deficiency-depth</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-c-2-n-is-the-only-minimal-colouring-for-e-2-n.html" title="C 2 n is the only minimal colouring for e 2 n">Q-c-2-n-is-the-only-minimal-colouring-for-e-2-n</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-rado-conjectures-boundedness-and-every-degree-of-regularity.html" title="Rado conjectures boundedness and every degree of regularity">Q-rado-conjectures-boundedness-and-every-degree-of-regularity</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-counting-minimal-colourings-delta-is-additive-and-finite-or-continuum.html" title="Counting minimal colourings delta is additive and finite or continuum">Q-counting-minimal-colourings-delta-is-additive-and-finite-or-continuum</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-is-the-pythagorean-equation-partition-regular.html" title="Is the pythagorean equation partition regular">Q-is-the-pythagorean-equation-partition-regular</a> — first appearance in the corpus</li>
+<li><a class="ref wl-Q" href="../zk/Q-quantitative-bounds-for-density-hales-jewett.html" title="Quantitative bounds for density hales jewett">Q-quantitative-bounds-for-density-hales-jewett</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-universal-juggling-cycles-with-small-ball-changes-multiplex-and-space-versions.html" title="Universal juggling cycles with small ball changes multiplex and space versions">Q-universal-juggling-cycles-with-small-ball-changes-multiplex-and-space-versions</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-weaker-condition-than-walk-regularity-for-disc-implies-circuit.html" title="Weaker condition than walk regularity for disc implies circuit">Q-weaker-condition-than-walk-regularity-for-disc-implies-circuit</a></li>
+</ul></li>
+<li><strong>people (12):</strong> <a class="ref wl-A" href="../zk/A-zhou-s.html" title="Shuo Zhou">A-zhou-s</a>, <a class="ref wl-A" href="../zk/A-hutton-m.html" title="Mike Hutton">A-hutton-m</a>, <a class="ref wl-A" href="../zk/A-zhu-h.html" title="Haikun Zhu">A-zhu-h</a>, <a class="ref wl-A" href="../zk/A-alexeev-b.html" title="Boris Alexeev">A-alexeev-b</a>, <a class="ref wl-A" href="../zk/A-fox-j.html" title="Jacob Fox">A-fox-j</a>, <a class="ref wl-A" href="../zk/A-radoicic.html" title="Radoš Radoičić">A-radoicic</a>, <a class="ref wl-A" href="../zk/A-li-m.html" title="Minming Li">A-li-m</a>, <a class="ref wl-A" href="../zk/A-prieto-ga.html" title="G. A. Prieto">A-prieto-ga</a>, <a class="ref wl-A" href="../zk/A-parker-rl.html" title="R. L. Parker">A-parker-rl</a>, <a class="ref wl-A" href="../zk/A-thomson-dj.html" title="D. J. Thomson">A-thomson-dj</a>, <a class="ref wl-A" href="../zk/A-vernon-fl.html" title="F. L. Vernon">A-vernon-fl</a>, <a class="ref wl-A" href="../zk/A-costello-k.html" title="Kevin Costello">A-costello-k</a></li>
+</ul>
+<h2 id="notes-extended-append-only-lines-tagged-batch-32-about-60-no">Notes extended (append-only; lines tagged “(batch 32)”; about 60 notes)</h2>
+<ul>
+<li><strong>Shuffles:</strong>
+<ul>
+<li>R-elmsley-binary-rule… (“precursor-of <a class="ref wl-P" href="../papers/P-2007_01_elmsley.html" title="The Solutions to Elmsley&#x27;s Problem">2007_01</a>” confirmed)</li>
+<li><a class="ref wl-R" href="../zk/R-the-group-generated-by-in-and-out-shuffles-of-2n-cards.html" title="The group generated by in and out shuffles of 2n cards">R-the-group-generated-by-in-and-out-shuffles-of-2n-cards</a></li>
+<li>O-perfect-shuffles…</li>
+<li>Q-shortest-sequence…reversing-a-deck</li>
+<li><a class="ref wl-Q" href="../zk/Q-what-groups-do-generalized-in-and-out-shuffles-generate.html" title="What groups do generalized in and out shuffles generate">Q-what-groups-do-generalized-in-and-out-shuffles-generate</a></li>
+<li><a class="ref wl-A" href="../zk/A-diaconis.html" title="Persi Diaconis">A-diaconis</a>, <a class="ref wl-A" href="../zk/A-kantor.html" title="William M. Kantor">A-kantor</a></li>
+</ul></li>
+<li><strong>Bicliques and distance:</strong>
+<ul>
+<li>R-chung-erdos-spencer… (uncited precedent)</li>
+<li><a class="ref wl-O" href="../zk/O-distance-realization-problem.html" title="Distance realization problem">O-distance-realization-problem</a></li>
+<li><a class="ref wl-P" href="../papers/P-2001_03_internet_tomography.html" title="Distance Realization Problems with Applications to Internet Tomography">P-2001_03_internet_tomography</a></li>
+<li><a class="ref wl-A" href="../zk/A-zhu-y.html" title="Yi Zhu">A-zhu-y</a>, <a class="ref wl-A" href="../zk/A-hu-y.html" title="Yuanfang Hu">A-hu-y</a>, <a class="ref wl-A" href="../zk/A-cheng-ck.html" title="Chung-Kuan Cheng">A-cheng-ck</a></li>
+</ul></li>
+<li><strong>Fibonacci:</strong> <a class="ref wl-O" href="../zk/O-fibonacci-numbers.html" title="Fibonacci numbers">O-fibonacci-numbers</a>, <a class="ref wl-H" href="../zk/H-fibonacci-and-linear-recurrences.html" title="Fibonacci numbers and linear recurrences">H-fibonacci-and-linear-recurrences</a>.</li>
+<li><strong>Rado:</strong>
+<ul>
+<li>R-rado-theorem…</li>
+<li>R-inhomogeneous-linear-equations… (uncited precedent)</li>
+<li>T-colouring-the-sphere-by-a-rado-colouring…</li>
+<li><a class="ref wl-A" href="../zk/A-rado.html" title="Richard Rado">A-rado</a>, <a class="ref wl-A" href="../zk/A-kleitman.html" title="Daniel J. Kleitman">A-kleitman</a>, <a class="ref wl-A" href="../zk/A-stanley.html" title="Richard P. Stanley">A-stanley</a>, <a class="ref wl-A" href="../zk/A-butler-s.html" title="Steve Butler">A-butler-s</a></li>
+</ul></li>
+<li><strong>Juggling and universal cycles:</strong>
+<ul>
+<li><a class="ref wl-O" href="../zk/O-universal-cycle.html" title="Universal cycle">O-universal-cycle</a>, <a class="ref wl-O" href="../zk/O-site-swap-juggling-pattern.html" title="Site swap juggling pattern">O-site-swap-juggling-pattern</a></li>
+<li>R-number-of-period-n-juggling-patterns…</li>
+<li>R-universal-cycles-for-permutations…</li>
+<li><a class="ref wl-Q" href="../zk/Q-counting-and-inverting-universal-cycles.html" title="Counting and inverting universal cycles">Q-counting-and-inverting-universal-cycles</a></li>
+<li><a class="ref wl-P" href="../papers/P-1994_01_juggling.html" title="Juggling Drops and Descents">P-1994_01_juggling</a>, <a class="ref wl-P" href="../papers/P-1992_06_universal_cycles.html" title="Universal cycles for combinatorial structures">P-1992_06_universal_cycles</a></li>
+<li><a class="ref wl-A" href="../zk/A-chung.html" title="Fan R. K. Chung">A-chung</a></li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2007_04_favorite_problems.html" title="Some of My Favorite Problems in Ramsey Theory">2007_04</a> map</strong> (Appearances lines):
+<ul>
+<li>Q-classical-ramsey-numbers…, Q-erdos-szekeres-happy-end…, <a class="ref wl-Q" href="../zk/Q-erdos-szekeres-number-is-at-most-four-minus-c-to-the-n.html" title="Erdos szekeres number is at most four minus c to the n">Q-erdos-szekeres-number-is-at-most-four-minus-c-to-the-n</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-chromatic-number-of-euclidean-n-space.html" title="Chromatic number of euclidean n space">Q-chromatic-number-of-euclidean-n-space</a>, <a class="ref wl-Q" href="../zk/Q-is-every-spherical-set-ramsey.html" title="Is every spherical set ramsey">Q-is-every-spherical-set-ramsey</a>, <a class="ref wl-Q" href="../zk/Q-is-every-four-point-subset-of-a-circle-ramsey.html" title="Is every four point subset of a circle ramsey">Q-is-every-four-point-subset-of-a-circle-ramsey</a></li>
+<li>Q-is-any-three-point-set-avoidable…, Q-every-non-equilateral-triangle…, Q-can-four-and-sixteen-colours… (plus the reader’s partial answer)</li>
+<li>Q-van-der-waerden-number-w-of-m…, Q-van-der-waerden-number-w-of-k…tower</li>
+<li><a class="ref wl-Q" href="../zk/Q-density-version-of-the-hales-jewett-theorem.html" title="Density version of the hales jewett theorem">Q-density-version-of-the-hales-jewett-theorem</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-partition-regularity-of-equations-in-unit-fractions.html" title="Partition regularity of equations in unit fractions">Q-partition-regularity-of-equations-in-unit-fractions</a>, Q-does-every-colouring-or-dense-set…summing-to-one</li>
+<li><a class="ref wl-H" href="../zk/H-ramsey-theory.html" title="Ramsey theory">H-ramsey-theory</a></li>
+</ul></li>
+<li><strong>Favorites:</strong>
+<ul>
+<li>Q-is-the-adaptive-finding-favorites-number…, Q-oblivious-finding-favorites-growth…, Q-finding-favorites…plurality</li>
+<li>R-oblivious-finding-favorites-one-bad-value…</li>
+<li><a class="ref wl-P" href="../papers/P-2003_05_favorites.html" title="Finding Favorites">P-2003_05_favorites</a></li>
+<li><a class="ref wl-A" href="../zk/A-mao-j.html" title="Jia Mao">A-mao-j</a>, <a class="ref wl-A" href="../zk/A-yao.html" title="Andrew C.-C. Yao">A-yao</a>, <a class="ref wl-A" href="../zk/A-yao-ff.html" title="F. Frances Yao">A-yao-ff</a></li>
+</ul></li>
+<li><strong>Quasi-random:</strong>
+<ul>
+<li><a class="ref wl-Q" href="../zk/Q-does-discrepancy-imply-the-eigenvalue-property-for-sparse-graphs.html" title="Does discrepancy imply the eigenvalue property for sparse graphs">Q-does-discrepancy-imply-the-eigenvalue-property-for-sparse-graphs</a></li>
+<li><a class="ref wl-P" href="../papers/P-2002_03_quasi_sparse.html" title="Sparse Quasi-Random Graphs">P-2002_03_quasi_sparse</a> (promise partially fulfilled)</li>
+<li>R-equivalence-of-sparse-quasi-random-properties…</li>
+<li><a class="ref wl-O" href="../zk/O-quasi-random-graph-properties.html" title="Quasi random graph properties">O-quasi-random-graph-properties</a></li>
+</ul></li>
+<li><strong>Hubs:</strong> <a class="ref wl-H" href="../zk/H-combinatorial-algorithms.html" title="Combinatorial algorithms and generation">H-combinatorial-algorithms</a>, <a class="ref wl-H" href="../zk/H-bell-labs-applied-origins.html" title="Problems that walked in: Bell Labs origins">H-bell-labs-applied-origins</a> (new “Batch 32 additions” sections).</li>
+</ul>
+<p><strong>Status changes</strong></p>
+<ul>
+<li><a class="ref wl-Q" href="../zk/Q-is-the-adaptive-finding-favorites-number-n-minus-binary-weight.html" title="Is the adaptive finding favorites number n minus binary weight">Q-is-the-adaptive-finding-favorites-number-n-minus-binary-weight</a>: open → <strong>solved:<a class="ref wl-P" href="../papers/P-2007_09_oblivious.html" title="Oblivious and Adaptive Strategies for the Majority and Plurality Problems">P-2007_09_oblivious</a></strong>, for odd <span class="math inline">n</span>, by the cited theorem (see confirmations).</li>
+<li>Q-oblivious-finding-favorites-growth… → partially:<a class="ref wl-P" href="../papers/P-2007_09_oblivious.html" title="Oblivious and Adaptive Strategies for the Majority and Plurality Problems">P-2007_09_oblivious</a>.</li>
+<li>Q-finding-favorites…plurality → partially:<a class="ref wl-P" href="../papers/P-2007_09_oblivious.html" title="Oblivious and Adaptive Strategies for the Majority and Plurality Problems">P-2007_09_oblivious</a>.</li>
+<li><a class="ref wl-Q" href="../zk/Q-partition-regularity-of-equations-in-unit-fractions.html" title="Partition regularity of equations in unit fractions">Q-partition-regularity-of-equations-in-unit-fractions</a> → partially:<a class="ref wl-P" href="../papers/P-2007_04_favorite_problems.html" title="Some of My Favorite Problems in Ramsey Theory">P-2007_04_favorite_problems</a>.</li>
+<li>Q-does-every-colouring-or-dense-set…summing-to-one → partially:<a class="ref wl-P" href="../papers/P-2007_04_favorite_problems.html" title="Some of My Favorite Problems in Ramsey Theory">P-2007_04_favorite_problems</a>.</li>
+</ul>
+<h2 id="candidate-links">Candidate links</h2>
+<h3 id="priority-high-three-could-apply-to"><code>priority: high</code> (three <code>could-apply-to</code>)</h3>
+<ol type="1">
+<li><strong><a class="ref wl-R" href="../zk/R-the-group-generated-by-in-and-out-shuffles-of-2n-cards.html" title="The group generated by in and out shuffles of 2n cards">R-the-group-generated-by-in-and-out-shuffles-of-2n-cards</a> (<a class="ref wl-P" href="../papers/P-1983_05_shuffles.html" title="The Mathematics of Perfect Shuffles">1983_05</a>) → <a class="ref wl-Q" href="../zk/Q-diameter-of-the-perfect-shuffle-group-and-two-card-placement.html" title="Diameter of the perfect shuffle group and two card placement">Q-diameter-of-the-perfect-shuffle-group-and-two-card-placement</a> (b), the 2007 “belief” in double transitivity on pairs.</strong>
+<ul>
+<li>Link: <code>could-apply-to</code> / <code>partially-answers</code>, <code>priority: high</code>.</li>
+<li>Why plausibly decisive: the 1983 theorem identifies the image on pairs as <span class="math inline">S_n</span>, <span class="math inline">A_n</span>, <span class="math inline">PGL(2,5)</span> or <span class="math inline">M_{12}</span>, all 2-transitive. So the belief is the authors’ own theorem for every <span class="math inline">2n\ne2^k</span>. Orbit computation for <span class="math inline">2n\le64</span> confirms it, and shows it false at 16, 32 and 64.</li>
+<li>Uncited self-precedent: Diaconis and Graham wrote both papers.</li>
+</ul></li>
+<li><strong>Reader’s shell colouring <span class="math inline">\lfloor\|x\|^2/h\rfloor\bmod2(p+r)</span> → <a class="ref wl-Q" href="../zk/Q-can-four-and-sixteen-colours-for-degenerate-triangles-be-reduced.html" title="Can four and sixteen colours for degenerate triangles be reduced">Q-can-four-and-sixteen-colours-for-degenerate-triangles-be-reduced</a> (<a class="ref wl-P" href="../papers/P-2007_04_favorite_problems.html" title="Some of My Favorite Problems in Ramsey Theory">2007_04</a> “Is 16 best possible? perhaps 4 (or even 3!)”).</strong>
+<ul>
+<li>Link: <code>could-apply-to</code>, <code>priority: high</code>; reader’s construction plus computation.</li>
+<li>Why plausibly decisive: for every collinear triple with rational ratio <span class="math inline">p:r</span>, the three-term relation <span class="math inline">r\|v_0\|^2+p\|v_2\|^2-(p+r)\|v_1\|^2=</span> const makes <span class="math inline">2(p+r)</span> colours suffice in every <span class="math inline">E^n</span>. That beats 16 whenever <span class="math inline">p+r\le7</span> and recovers 4 for <span class="math inline">(1,1,2)</span>.</li>
+<li>Irrational ratios and the “3?” remain open. It may be folklore.</li>
+</ul></li>
+<li><strong><a class="ref wl-R" href="../zk/R-chung-erdos-spencer-every-graph-splits-into-complete-bipartite-graphs-with-n-squared-over-log-n-vertices.html" title="Chung erdos spencer every graph splits into complete bipartite graphs with n squared over log n vertices">R-chung-erdos-spencer-every-graph-splits-into-complete-bipartite-graphs-with-n-squared-over-log-n-vertices</a> → <a class="ref wl-P" href="../papers/P-2006_09_reduction.html" title="Timing Model Reduction for Hierarchical Timing Analysis">P-2006_09_reduction</a> / <a class="ref wl-T" href="../zk/T-replacing-a-biclique-by-a-star-through-a-steiner-vertex.html" title="Replacing a biclique by a star through a steiner vertex">T-replacing-a-biclique-by-a-star-through-a-steiner-vertex</a>.</strong>
+<ul>
+<li>Link: <code>could-apply-to</code>, <code>priority: high</code>, uncited precedent.</li>
+<li>Why plausibly decisive: with unit or rank-one delays, the edge count after star replacement is exactly <span class="math inline">\sum(r_i+s_i)</span> over a biclique decomposition, which is <span class="math inline">\alpha(G)</span>. The Chung–Erdős–Spencer bound <span class="math inline">\Theta(n^2/\log n)</span> is therefore the exact worst-case limit of the paper’s reduction, a bound the paper only explores experimentally.</li>
+</ul></li>
+</ol>
+<h3 id="other-candidate-links">Other candidate links</h3>
+<ul>
+<li><strong><a class="ref wl-P" href="../papers/P-2007_09_oblivious.html" title="Oblivious and Adaptive Strategies for the Majority and Plurality Problems">P-2007_09_oblivious</a> → <a class="ref wl-Q" href="../zk/Q-is-the-adaptive-finding-favorites-number-n-minus-binary-weight.html" title="Is the adaptive finding favorites number n minus binary weight">Q-is-the-adaptive-finding-favorites-number-n-minus-binary-weight</a>.</strong> <code>answers</code> (by citation, reader’s inference). For odd <span class="math inline">n</span>, two-colour majority is <span class="math inline">f_1</span>, so <span class="math inline">f=f_1=n-w_2(n)</span>. Recorded as a confirmation, not a <code>could-apply-to</code>.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2008_01_quasi_degrees.html" title="Quasi-random graphs with given degree sequences">2008_01</a> reader’s sketch → <a class="ref wl-Q" href="../zk/Q-does-discrepancy-imply-the-eigenvalue-property-for-sparse-graphs.html" title="Does discrepancy imply the eigenvalue property for sparse graphs">Q-does-discrepancy-imply-the-eigenvalue-property-for-sparse-graphs</a>.</strong> <code>answers</code> negatively for the additive normalised DISC. The counterexample is <span class="math inline">d</span>-regular (<span class="math inline">H\sqcup K_{d+1}</span>), so regularity alone does not help. This strengthens the batch 28/29 remark, which used a non-regular clique.</li>
+<li><strong><a class="ref wl-Q" href="../zk/Q-weaker-condition-than-walk-regularity-for-disc-implies-circuit.html" title="Weaker condition than walk regularity for disc implies circuit">Q-weaker-condition-than-walk-regularity-for-disc-implies-circuit</a>.</strong> The same example shows some local condition is necessary (<span class="math inline">U_1</span> fails on the clique).</li>
+<li><strong>P-2007_03 reader search → Q-universal-juggling-cycles-with-small-ball-changes… (1).</strong> <code>partially-answers</code> (negative): with the minimal number of cycles, the ≤1-ball-change arrangement is impossible already for <span class="math inline">(n,b)=(2,2)</span> and <span class="math inline">(3,2)</span>.</li>
+<li><strong>P-2007_02 → <a class="ref wl-Q" href="../zk/Q-partition-regularity-of-equations-in-unit-fractions.html" title="Partition regularity of equations in unit fractions">Q-partition-regularity-of-equations-in-unit-fractions</a>.</strong> <code>analogous-to</code>: inversion on <span class="math inline">\mathbb Q^*</span> transports minimal colourings between <span class="math inline">\sum a_iu_i=0</span> and <span class="math inline">\sum a_i/x_i=0</span>.</li>
+<li><strong>P-2007_02 Prop. 37 → R-inhomogeneous-linear-equations-have-no-colour-matched-solutions… (<a class="ref wl-P" href="../papers/P-1973_02_euclidean_ramsey_i.html" title="Euclidean Ramsey Theorems. I">1973_02</a>).</strong> <code>uncited-precedent</code>: colour by a Hamel coordinate.</li>
+<li><strong>P-2007_02 “strongly free” → <a class="ref wl-T" href="../zk/T-colouring-the-sphere-by-a-rado-colouring-of-the-inner-product-with-a-pole.html" title="Colouring the sphere by a rado colouring of the inner product with a pole">T-colouring-the-sphere-by-a-rado-colouring-of-the-inner-product-with-a-pole</a> (<a class="ref wl-P" href="../papers/P-1983_04_n_sphere_ramsey.html" title="Euclidean Ramsey Theorems on the n-Sphere">1983_04</a>).</strong> <code>analogous-to</code>.</li>
+<li><strong>P-2006_09 → R-graham-pollak… / <a class="ref wl-O" href="../zk/O-addressing-number-of-a-graph.html" title="Addressing number of a graph">O-addressing-number-of-a-graph</a>.</strong> <code>uncited-precedent</code>: the minimum biclique cover is credited to Orlin 1977, not to Graham–Pollak 1971.</li>
+<li><strong>P-2007_09 → <a class="ref wl-Q" href="../zk/Q-optimal-constants-for-guessing-two-or-more-secrets.html" title="Optimal constants for guessing two or more secrets">Q-optimal-constants-for-guessing-two-or-more-secrets</a>.</strong> <code>analogous-to</code>: explicit pseudo-random query structures, constants far from the lower bounds. This is the guessing/favorites thread.</li>
+<li><strong>P-2007_07 → T-digit-counting-in-base-three… / R-log-base-three….</strong> Weak <code>analogous-to</code>: ternary optimality.</li>
+<li><strong>P-2007_08 → <a class="ref wl-H" href="../zk/H-bell-labs-applied-origins.html" title="Problems that walked in: Bell Labs origins">H-bell-labs-applied-origins</a>.</strong> Thomson’s and Slepian’s Bell Labs methods.</li>
+</ul>
+<h2 id="confirmations-of-earlier-readers-findings-tracked-explicitly">Confirmations of earlier readers’ findings (tracked explicitly)</h2>
+<ol type="1">
+<li><strong>Batch 30, priority-2 hypothesis (Saks–Werman / Alonso–Reingold–Schott settle finding favorites (i)): confirmed in the corpus.</strong>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2007_09_oblivious.html" title="Oblivious and Adaptive Strategies for the Majority and Plurality Problems">2007_09</a> (p.147), by the same four authors as <a class="ref wl-P" href="../papers/P-2003_05_favorites.html" title="Finding Favorites">2003_05</a>, quotes “<span class="math inline">n-w_2(n)</span> color comparisons are necessary and sufficient” for <span class="math inline">k=2</span>.</li>
+<li>For odd <span class="math inline">n</span> this is <span class="math inline">f_1(n)</span>, so <span class="math inline">f=f_1=n-w_2(n)</span>.</li>
+<li>The authors do not remark that it closes their own 2003 question.</li>
+<li>Batch 30’s game-tree data (<span class="math inline">n\le23</span>) and <a class="ref wl-P" href="../papers/P-2003_05_favorites.html" title="Finding Favorites">2003_05</a>’s “<span class="math inline">n\le45</span>” agree.</li>
+</ul></li>
+<li><strong>Batch 14, priority-high reduction (<span class="math inline">u\mapsto L/u</span> makes <span class="math inline">1/x+1/y=1/z</span> partition regular): confirmed in the corpus.</strong> <a class="ref wl-P" href="../papers/P-2007_04_favorite_problems.html" title="Some of My Favorite Problems in Ramsey Theory">2007_04</a> p.4 reports Rödl’s theorem. Croot’s theorem (also p.4) answers the colouring half of the <a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> unit-fractions-summing-to-one question.</li>
+<li><strong>Batch 17’s <code>precursor-of</code> link (Elmsley’s rule → <a class="ref wl-P" href="../papers/P-2007_01_elmsley.html" title="The Solutions to Elmsley&#x27;s Problem">2007_01</a>): confirmed.</strong> <a class="ref wl-P" href="../papers/P-2007_01_elmsley.html" title="The Solutions to Elmsley&#x27;s Problem">2007_01</a> solves the converse that <a class="ref wl-P" href="../papers/P-1983_05_shuffles.html" title="The Mathematics of Perfect Shuffles">1983_05</a> left untreated.</li>
+<li><strong>Batch 28/29 external remark (Bilu–Linial):</strong> now quoted inside the corpus (<a class="ref wl-P" href="../papers/P-2008_01_quasi_degrees.html" title="Quasi-random graphs with given degree sequences">2008_01</a> p.11).</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2002_03_quasi_sparse.html" title="Sparse Quasi-Random Graphs">2002_03</a>’s promise</strong> of a quantitative sparse sequel: partially fulfilled by <a class="ref wl-P" href="../papers/P-2008_01_quasi_degrees.html" title="Quasi-random graphs with given degree sequences">2008_01</a>, which gives explicit <span class="math inline">\epsilon</span>-functions.</li>
+</ol>
+<h2 id="errata-found-by-reading">Errata found by reading</h2>
+<ul>
+<li><strong><a class="ref wl-P" href="../papers/P-2007_01_elmsley.html" title="The Solutions to Elmsley&#x27;s Problem">2007_01</a>, published correction</strong> (sources/other/2007_01_errata.pdf, catalog <code><a class="ref wl-P" href="../papers/P-2007_01_elmsley.html" title="The Solutions to Elmsley&#x27;s Problem">2007_01_errata</a></code>). Recorded separately in P-2007_01 under “Published errata”:
+<ul>
+<li>p.22 “<span class="math inline">t=2r-1</span>” should be “<span class="math inline">t=2^r-1</span>”;</li>
+<li>the p.25 passage is replaced by <span class="math inline">t=\lceil p2^r/2n\rceil</span>.</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2007_01_elmsley.html" title="The Solutions to Elmsley&#x27;s Problem">2007_01</a>, found by the reader:</strong>
+<ul>
+<li>the floor formula <span class="math inline">t=\lfloor(p+1)2^r/2n\rfloor</span> fails whenever <span class="math inline">(p+1)2^r/2n</span> is an integer (441 cases for <span class="math inline">2n&lt;130</span>, e.g. <span class="math inline">2n=4</span>, <span class="math inline">p=1</span>), and the introduction’s algorithm box keeps this formula after the correction;</li>
+<li>“<span class="math inline">n=52</span>” should be <span class="math inline">2n=52</span>;</li>
+<li>the catalog venue should be <em>Math Horizons</em>, not <em>Math Intelligencer</em>. [reader-computation]</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2007_07_key_trees.html" title="Optimal Tree Structures for Group Key Management with Batch Updates">2007_07</a>:</strong> table p.539 gives <span class="math inline">\lambda^*(8)=44</span>; formula (6.2) and the DP give 46. [reader-computation]</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2006_10_parallel.html" title="On the Construction of Zero-Deficiency Parallel Prefix Circuits with Minimum Depth">2006_10</a>:</strong> boundary (10) “<span class="math inline">N(1,t)=t</span>” should be <span class="math inline">t+1</span>; Algorithm 4 “<span class="math inline">d-d_0</span>” should be <span class="math inline">d-t_0</span>. [reader-computation]</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2007_03_ujc.html" title="Universal Juggling Cycles">2007_03</a>:</strong>
+<ul>
+<li>Theorems 1–2 say “at least <span class="math inline">b</span> balls”; it should be “at most”;</li>
+<li>the identity used for Theorem 3 needs its sum to start at <span class="math inline">s=0</span>.</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2007_02_minimal_colorings.html" title="On minimal colorings without monochromatic solutions to a linear equation">2007_02</a>:</strong>
+<ul>
+<li>“<span class="math inline">4x_3</span>” should be <span class="math inline">4x_4</span> (p.6);</li>
+<li>the reference “Lemma 15” should be Lemma 16.</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2006_09_reduction.html" title="Timing Model Reduction for Hierarchical Timing Analysis">2006_09</a>:</strong> block 2 “7728 edges in the bipartite model” conflicts with Table I’s 465,190.</li>
+<li><strong>2005_04 (conference version of <a class="ref wl-P" href="../papers/P-2007_09_oblivious.html" title="Oblivious and Adaptive Strategies for the Majority and Plurality Problems">2007_09</a>):</strong> the claimed random-graph constant 1.386295 <span class="math inline">=2\ln2</span> means about <span class="math inline">0.69n</span> edges, below the trivial <span class="math inline">n-3</span>. The journal version silently replaces it with 19.5. [reader-computation]</li>
+</ul>
+<h2 id="threads-watched">Threads watched</h2>
+<ul>
+<li><strong><a class="ref wl-P" href="../papers/P-2007_04_favorite_problems.html" title="Some of My Favorite Problems in Ramsey Theory">2007_04</a> versus the ZK:</strong>
+<ul>
+<li>every problem is mapped in P-2007_04’s table;</li>
+<li>new problems: Pythagorean partition regularity, quantitative DHJ;</li>
+<li>Conjecture 1 ($25) is reinstated after its absence from <a class="ref wl-P" href="../papers/P-2004_04_openproblems.html" title="Open problems in Euclidean Ramsey Theory">2004_04</a>;</li>
+<li>the 16-colour question’s guess moves from “2?” (<a class="ref wl-P" href="../papers/P-2004_04_openproblems.html" title="Open problems in Euclidean Ramsey Theory">2004_04</a>) to “4, or even 3!”;</li>
+<li>the Ramsey prizes drop to $100/$250;</li>
+<li>Problem 5 is a weaker, cheaper form of the <a class="ref wl-P" href="../papers/P-1998_02_forced_convex.html" title="Forced Convex n-Gons in the Plane">1998_02</a> Erdős–Szekeres question.</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2007_01_elmsley.html" title="The Solutions to Elmsley&#x27;s Problem">2007_01</a> versus Egyptian fractions:</strong> no connection. It is about perfect shuffles (the catalog title is misleading only by name).</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2007_09_oblivious.html" title="Oblivious and Adaptive Strategies for the Majority and Plurality Problems">2007_09</a> versus guessing/favorites:</strong> see confirmations 1 and the plurality link.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2008_01_quasi_degrees.html" title="Quasi-random graphs with given degree sequences">2008_01</a> versus the quasi-random series:</strong>
+<ul>
+<li>fulfils the <a class="ref wl-P" href="../papers/P-2002_03_quasi_sparse.html" title="Sparse Quasi-Random Graphs">2002_03</a> promise;</li>
+<li>DISC⇒EIG is asked again and the reader answers it negatively (additive form, regular example);</li>
+<li>the sharp-exponent question is untouched.</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2007_02_minimal_colorings.html" title="On minimal colorings without monochromatic solutions to a linear equation">2007_02</a> versus Rado/Ramsey:</strong> Rado’s degree conjectures enter the corpus. The uncited precedents are <a class="ref wl-P" href="../papers/P-1973_02_euclidean_ramsey_i.html" title="Euclidean Ramsey Theorems. I">1973_02</a> (Hamel colouring) and <a class="ref wl-P" href="../papers/P-1983_04_n_sphere_ramsey.html" title="Euclidean Ramsey Theorems on the n-Sphere">1983_04</a> (“strongly free”).</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2007_03_ujc.html" title="Universal Juggling Cycles">2007_03</a> versus juggling and universal cycles:</strong> the same Euler-digraph method as <a class="ref wl-P" href="../papers/P-1992_06_universal_cycles.html" title="Universal cycles for combinatorial structures">1992_06</a> and the same Worpitzky step as <a class="ref wl-P" href="../papers/P-1994_01_juggling.html" title="Juggling Drops and Descents">1994_01</a>. The concluding remark 1 is refuted for minimal cycle sets.</li>
+<li><strong>Applied papers, uncited own results:</strong>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2006_09_reduction.html" title="Timing Model Reduction for Hierarchical Timing Analysis">2006_09</a>: Chung–Erdős–Spencer <span class="math inline">\alpha(G)</span>; Graham–Pollak.</li>
+<li><a class="ref wl-P" href="../papers/P-2006_10_parallel.html" title="On the Construction of Zero-Deficiency Parallel Prefix Circuits with Minimum Depth">2006_10</a>: no Graham precedent found.</li>
+<li><a class="ref wl-P" href="../papers/P-2007_07_key_trees.html" title="Optimal Tree Structures for Group Key Management with Batch Updates">2007_07</a>: only a weak ternary analogy.</li>
+<li><a class="ref wl-P" href="../papers/P-2007_08_multitaper.html" title="Reducing the bias of multitaper spectrum estimates">2007_08</a>: none; Bell Labs lineage only.</li>
+</ul></li>
+</ul>
+<h2 id="problems-hit">Problems hit</h2>
+<ul>
+<li>The first draft of <code>check_06_10</code> ran an exhaustive prefix-circuit search to depth 3. It was too slow and is cut to depth ≤2.</li>
+<li>The configuration model in <code>check_08_01</code> never produced a simple graph. It was replaced by a union of random permutations, which gives a regular multigraph.</li>
+<li><a class="ref wl-P" href="../papers/P-2007_01_elmsley.html" title="The Solutions to Elmsley&#x27;s Problem">2007_01</a> is OCR and its figures are unreadable. All formulas were rebuilt and checked by simulation.</li>
+<li>The coordinator’s paraphrase of the correction (“<span class="math inline">\lceil p\cdot2^{2n}\dots\rceil</span>”) was checked against the PDF, which reads <span class="math inline">\lceil p2^r/2n\rceil</span>.</li>
+<li>External statuses (Suk; Heule–Kullmann–Marek; de Grey; Polymath; Alexeev–Tsimerman) are marked [external — verify].</li>
+</ul>
+<h2 id="most-interesting-thing-in-this-batch">Most interesting thing in this batch</h2>
+<p>Two Graham papers from 2007 each contain the answer to a question their authors had posed earlier, and neither says so.</p>
+<ul>
+<li><strong>Finding favorites.</strong> The 2007 majority paper quotes the classical theorem that <span class="math inline">n-w_2(n)</span> comparisons are necessary and sufficient for two colours. For odd <span class="math inline">n</span> that is exactly the “finding favorites” number <span class="math inline">f_1(n)</span>. The same four authors had posed this as open in 2003, backed only by computation to <span class="math inline">n\le45</span>.</li>
+<li><strong>Elmsley’s shuffles.</strong> The Elmsley paper “believes” the perfect-shuffle group is doubly transitive on the card pairs. That follows from Diaconis–Graham–Kantor 1983 for every deck size except powers of 2. At those sizes it is false: computation shows failure at 16, 32 and 64.</li>
+<li><strong>The published correction does not fix the algorithm.</strong> It repairs the formula for <span class="math inline">t</span> only on p.25. The floor formula, which fails for hundreds of <span class="math inline">(2n,p)</span>, remains in the algorithm box readers actually use.</li>
+</ul></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

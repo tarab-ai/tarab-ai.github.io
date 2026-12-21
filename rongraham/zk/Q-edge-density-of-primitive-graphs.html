@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edge density of primitive graphs · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-edge-density-of-primitive-graphs</span></p><h1>Edge density of primitive graphs</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1970_04_primitive_graphs.html">P-1970_04_primitive_graphs</a></dd><dt>status</dt><dd>open</dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1970_04_primitive_graphs.html" title="On Primitive Graphs and Optimal Vertex Assignments">1970_04</a> §VII, question 2, p.185 [pdf 16].) “Suppose <span class="math inline">G</span> is a primitive graph. Can <span class="math inline">|E(G)|/|V(G)|</span> be arbitrarily large? The bound in Corollary 1 only shows for <span class="math inline">\varepsilon&gt;0</span>, <span class="math inline">|E(G)|/|V(G)|&lt;(\frac12+\varepsilon)\frac{\log n}{\log2}</span> for <span class="math inline">n</span> sufficiently large. We can also ask what reasonable lower bounds may be placed on <span class="math inline">|E(G)|/|V(G)|</span>. For example, it is not difficult to show that except for <span class="math inline">G=K_3</span>, a primitive graph <span class="math inline">G</span> must satisfy <span class="math inline">|E(G)|/|V(G)|\ge6/5</span>.”</p>
+<p><strong>Reader’s evidence.</strong> [reader-computation] Largest <span class="math inline">|E|/|V|</span> among primitive graphs on <span class="math inline">n</span> vertices: <span class="math inline">6/5</span> (<span class="math inline">n=5</span>), <span class="math inline">9/7</span> (<span class="math inline">n=7</span>), <span class="math inline">13/9</span> (<span class="math inline">n=9</span>), <span class="math inline">16/10</span> (<span class="math inline">n=10</span>), <span class="math inline">18/11</span> (<span class="math inline">n=11</span>), <span class="math inline">19/12</span> (<span class="math inline">n=12</span>). The smallest number of edges is <span class="math inline">3(n-1)/2</span> for odd <span class="math inline">n\le11</span> (the gluing family) and 15, 18 for <span class="math inline">n=10,12</span>. So the ratio creeps up slowly and nothing in the data decides between “bounded” and “<span class="math inline">\sim c\log n</span>”. [external — verify] Later literature: matching-immune graphs have at least <span class="math inline">\lceil3(n-1)/2\rceil</span> edges (Farley–Proskurowski).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1970_04_primitive_graphs.html" title="On Primitive Graphs and Optimal Vertex Assignments">P-1970_04_primitive_graphs</a> p.185 [pdf 16] — posed</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-completely-decomposable-graph-has-at-most-W-n-minus-1-edges.html" title="Completely decomposable graph has at most W n minus 1 edges">R-completely-decomposable-graph-has-at-most-W-n-minus-1-edges</a> — Corollary 1 is the only upper bound.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1970_04_primitive_graphs.html" title="On Primitive Graphs and Optimal Vertex Assignments">P-1970_04_primitive_graphs</a></li>
+<li><code>partially-answers</code> ← <a class="wl wl-R" href="../zk/R-completely-decomposable-graph-has-at-most-W-n-minus-1-edges.html" title="Completely decomposable graph has at most W n minus 1 edges">R-completely-decomposable-graph-has-at-most-W-n-minus-1-edges</a></li>
+<li><code>analogous-to</code> ← <a class="wl wl-Q" href="../zk/Q-can-the-edge-to-vertex-ratio-of-critical-graphs-exceed-four-thirds.html" title="Can the edge to vertex ratio of critical graphs exceed four thirds">Q-can-the-edge-to-vertex-ratio-of-critical-graphs-exceed-four-thirds</a> (batch 08) — <a class="ref wl-P" href="../papers/P-1975_01_cubical.html" title="On cubical graphs">1975_01</a> asks the same for critical (minimal non-cubical) graphs, with the same upper bound <span class="math inline">(\frac12+\epsilon)\log_2n</span> (Theorem 2 there, by the same delete-a-vertex argument); a reader-computation shows the ratio exceeds <span class="math inline">4/3</span> there. <code>could-apply-to</code> ← <a class="wl wl-P" href="../papers/P-1975_01_cubical.html" title="On cubical graphs">P-1975_01_cubical</a>.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1970_04_primitive_graphs.html">On Primitive Graphs and Optimal Vertex Assignments</a></li><li><a class="wl wl-P" href="../papers/P-1975_01_cubical.html">On cubical graphs</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-extremal-and-structural-graph-theory.html">Extremal and structural graph theory</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-completely-decomposable-graph-has-at-most-W-n-minus-1-edges.html">R-completely-decomposable-graph-has-at-most-W-n-minus-1-edges</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-can-the-edge-to-vertex-ratio-of-critical-graphs-exceed-four-thirds.html">Q-can-the-edge-to-vertex-ratio-of-critical-graphs-exceed-four-thirds</a></li><li><a class="wl wl-Q" href="../zk/Q-classify-primitive-graphs.html">Q-classify-primitive-graphs</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-04.html">Batch 04</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

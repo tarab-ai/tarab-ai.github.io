@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erdos conjecture sum of squares of gaps between integers prime to n · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-erdos-conjecture-sum-of-squares-of-gaps-between-integers-prime-to-n</span></p><h1>Erdos conjecture sum of squares of gaps between integers prime to n</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">P-1980_11_number_theory</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus (as of 1980_11)</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> pp.89–90 [pdf 85–86], §9.) “Let <span class="math inline">1=a_1&lt;a_2&lt;\dots&lt;a_{\phi(n)}=n-1</span> be the integers relatively prime to <span class="math inline">n</span> and let <span class="math inline">F(n)</span> denote <span class="math inline">\max_k(a_{k+1}-a_k)</span>. Erdős [Er (62) b] has shown that almost all <span class="math inline">n</span> satisfy <span class="math inline">F(n)=(1+o(1))\frac{n\log\log n}{\phi(n)}</span>. Of course, <span class="math inline">F(n)</span> can be much larger than this for some <span class="math inline">n</span>. It is true that if <span class="math inline">G(n)/F(n)\to\infty</span> then for almost all <span class="math inline">n</span> every interval of length <span class="math inline">G(n)</span> contains <span class="math inline">(1+o(1))G(n)\frac{\phi(n)}n</span> <span class="math inline">a_i</span>’s. An old conjecture of Erdős asserts: <span class="math display">\sum_{k=1}^{\phi(n)-1}(a_{k+1}-a_k)^2&lt;c\,\frac{n^2}{\phi(n)}</span> for an absolute constant <span class="math inline">c</span>. It is surprising this is still open. Hooley [Hoo (62)], [Hoo (65) a], [Hoo (65) b] has proved somewhat weaker results. It shouldn’t be difficult to prove <span class="math display">\sum_{n=1}^x\Big(\sum_{k=1}^{\phi(n)-1}(a_{k+1}-a_k)^2\Big)&lt;cx^2.&quot;</span></p>
+<p><strong>Context.</strong> [reader-computation <code>check_80_11_coprime_gaps</code>] <span class="math inline">\frac{\phi(n)}{n^2}\sum(a_{k+1}-a_k)^2</span> is at most <span class="math inline">1.2723</span> for <span class="math inline">n\le3000</span> (attained at <span class="math inline">n=2310</span>); along the primorials <span class="math inline">6,30,210,2310,30030,510510</span> it is <span class="math inline">0.889,1.138,1.228,1.272,1.307,1.334</span> — increasing slowly, consistent with a finite <span class="math inline">c</span> (the Poisson heuristic gives the limit 2).</p>
+<p><strong>Later history.</strong> [external — verify] Proved by Montgomery and Vaughan (1986, “On the distribution of reduced residues”), for all moments.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> pp.89–90 [pdf 85–86] — stated (§9)</li>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> p.104 [pdf 100] — restated as Problem 52 of [Er (63)*], the sum now running over a full period: “it was asked if for some constant <span class="math inline">c</span>, <span class="math inline">\sum_{k=0}^{\phi(n)}(a_{k+1}-a_k)^2&lt;c\frac{n^2}{\phi(n)}</span> where <span class="math inline">1=a_1&lt;a_2&lt;\dots&lt;a_{\phi(n)}=n-1</span> are the integers less than <span class="math inline">n</span> which are relatively prime to <span class="math inline">n</span> (and <span class="math inline">a_0=-1</span>). This is still unsettled although Hooley [Hoo (62)], [Hoo (65) a], [Hoo (65) b] has some partial results.” (<span class="math inline">a_{\phi(n)+1}</span> is not defined there; presumably <span class="math inline">n+1</span>.) [reader-computation <code>check_80_11_p52_reduced_residues</code>] With the gaps taken cyclically (one period, the gap from <span class="math inline">n-1</span> to <span class="math inline">n+1</span> included) <span class="math inline">\frac{\phi(n)}{n^2}\sum(\text{gap})^2</span> has maximum <span class="math inline">1.2727</span> over <span class="math inline">3\le n\le3000</span>, at <span class="math inline">n=1155</span>, and equals <span class="math inline">1.1111,\,1.1733,\,1.2321,\,1.2727,\,1.307</span> at <span class="math inline">n=6,30,210,2310,30030</span> — the same picture as the values given above for the sum without the wrap-around gap (batch 14)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>special-case-of</code> → <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> — one of the problems of the monograph (§9).</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

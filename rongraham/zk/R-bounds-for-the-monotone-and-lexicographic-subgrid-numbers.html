@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bounds for the monotone and lexicographic subgrid numbers · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-bounds-for-the-monotone-and-lexicographic-subgrid-numbers</span></p><h1>Bounds for the monotone and lexicographic subgrid numbers</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1993_01_lexicographic.html">P-1993_01_lexicographic</a></dd></dl><p><strong>Statement.</strong> (Fishburn–Graham 1993, §5, pp.294–298 [pdf 15–19].) Let <span class="math inline">N_1(d,n)</span>, <span class="math inline">N_2(d,n)</span>, <span class="math inline">N_3(d,n)</span> be the least <span class="math inline">N</span> such that every injection on <span class="math inline">[N]^d</span> (resp. every <em>increasing</em> injection, resp. every injection) has an <span class="math inline">n^d</span> subgrid on which it is monotone (resp. lexicographic, resp. both). Then</p>
+<ul>
+<li><span class="math inline">N_1(1,n)=(n-1)^2+1</span> (Erdős–Szekeres); <span class="math inline">N_1(2,n)\le(2n)^{2^{2T}}</span>, <span class="math inline">T=n2^{2n}</span> [ocr-reconstructed];</li>
+<li><span class="math inline">N_2(2,n)\le(2n-3)(n-1)+1</span>; <span class="math inline">N_2(3,n)\le48n(n-1)^3\binom{2(n-1)}{n-1}+1</span>;</li>
+<li><strong>Theorem 2.</strong> <span class="math inline">N_3(d,n)&gt;n^{(1-1/d)n^{d-1}}</span> for <span class="math inline">d\ge2</span>, <span class="math inline">n\ge3</span> (a random linear order of <span class="math inline">[N]^d</span> is product-lexicographic on a given subgrid with probability <span class="math inline">2^dd!/(n^d)!</span>; union bound plus Stirling);</li>
+<li><strong>Theorem 3.</strong> even monotonicity in <em>one</em> coordinate needs <span class="math inline">N_1&#39;(d,n)\ge(n/e)^{1+(d-1)/d\cdot n^{d-1}/…}</span> — for <span class="math inline">d=2</span>: <span class="math inline">N_1&#39;(2,n)&gt;(n/e)^{1+n/2}</span>, so <span class="math inline">N_1(2,n)</span> is not polynomial in <span class="math inline">n</span> [exponent for general <span class="math inline">d</span> partly lost in the text layer; the <span class="math inline">d=2</span> form is printed on p.297];</li>
+<li><strong>Theorem 4.</strong> <span class="math inline">(n-1)^2+\lceil n/2\rceil\le N_2(2,n)\le(2n-3)(n-1)+1</span>; <span class="math inline">N_2(2,3)=6</span> (“we have checked”); <span class="math inline">N_2(d,n)&gt;(n-1)^d</span> by balancing <span class="math inline">f\approx x_1+\dots+x_d</span>.</li>
+</ul>
+<p><strong>Context.</strong> The lower bound for <span class="math inline">N_2</span> is polynomial while those for <span class="math inline">N_1,N_3</span> are superpolynomial; the authors conjecture that monotonicity bears “the lion’s share” of <span class="math inline">N_3</span> (p.297).</p>
+<p>[reader-computation <code>check_93_01</code>] The Theorem 4 construction (<span class="math inline">f(i,j)=i+j+e_{ij}</span>, <span class="math inline">e</span> decreasing down the first <span class="math inline">n-1</span> anti-diagonals, increasing down the next <span class="math inline">n-1</span>, …) has no lexicographic <span class="math inline">n\times n</span> subgrid on <span class="math inline">[(n-1)^2+\lceil n/2\rceil-1]^2</span> for <span class="math inline">n=3,\dots,7</span>, with either coordinate dominant.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1993_01_lexicographic.html" title="Lexicographic Ramsey Theory">P-1993_01_lexicographic</a> pp.294–298 [pdf 15–19] — introduced</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-T" href="../zk/T-random-array-union-bound.html" title="Random array union bound">T-random-array-union-bound</a> — Theorems 2 and 3 are the union bound over a random linear order.</li>
+<li><code>poses</code> → <a class="wl wl-Q" href="../zk/Q-true-size-of-the-monotone-and-lexicographic-subgrid-numbers.html" title="True size of the monotone and lexicographic subgrid numbers">Q-true-size-of-the-monotone-and-lexicographic-subgrid-numbers</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1993_01_lexicographic.html">Lexicographic Ramsey Theory</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-ramsey-theory.html">Ramsey theory</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-every-linear-order-of-a-large-grid-is-monotone-and-lexicographic-on-an-n-subgrid.html">R-every-linear-order-of-a-large-grid-is-monotone-and-lexicographic-on-an-n-subgrid</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-true-size-of-the-monotone-and-lexicographic-subgrid-numbers.html">Q-true-size-of-the-monotone-and-lexicographic-subgrid-numbers</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-25.html">Batch 25</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

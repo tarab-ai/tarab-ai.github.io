@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exchange argument cut and cycle rules for minimum spanning trees · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-T">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="techniques.html">Techniques</a> · <span class="mono">T-exchange-argument-cut-and-cycle-rules-for-minimum-spanning-trees</span></p><h1>Exchange argument cut and cycle rules for minimum spanning trees</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1985_07_minimum_spanning_tree.html">P-1985_07_minimum_spanning_tree</a></dd></dl><p><strong>Statement.</strong> (As recorded in <a class="ref wl-P" href="../papers/P-1985_07_minimum_spanning_tree.html" title="On the History of the Minimum Spanning Tree Problem">1985_07</a> pp.52–53 [pdf 10–11].) Every greedy algorithm for the minimum spanning tree is justified by one exchange step, in one of two forms.</p>
+<ul>
+<li><em>Cut rule</em> (Borůvka’s Theorem III, 1926; Jarník’s Lemma 2, 1930). If <span class="math inline">S</span> is a connected piece of a minimum spanning tree <span class="math inline">K&#39;</span> and <span class="math inline">ab</span> is the shortest edge leaving <span class="math inline">S</span> (weights distinct), then <span class="math inline">ab\in K&#39;</span>: otherwise insert <span class="math inline">ab</span> into <span class="math inline">K&#39;</span> and delete the other edge of the resulting cycle that leaves <span class="math inline">S</span>, “to obtain a tree of lower cost”. Iteration by “shrinking the fragments” (Borůvka’s Theorem IV).</li>
+<li><em>Cycle rule</em> (Kotzig 1961; Dijkstra 1960; cf. the paper’s citation of a theorem 4.1 of [CuDoFi67]). “A spanning tree is minimal if and only if any outside edge is at least as long as any edge on the cycle it creates”; unique iff strictly longer.</li>
+</ul>
+<p>“In [Bor26], Borůvka also gave a justification of the greedy method. Similar arguments have been used since to justify any of the greedy algorithms discussed here.”</p>
+<p><strong>Scope.</strong> Algorithms 1, 2, 3 are the cut rule applied to one cut, one growing fragment, or all fragments at once; Algorithms 4, 5 are the cycle rule. The general setting is the greedy algorithm on a matroid (Edmonds, Welsh, Gale, Lawler, Korte–Lovász are cited). The cycle rule gives Tarjan’s near-linear verification.</p>
+<p>[reader-computation <code>check_85_07</code>] Consequence checked on <span class="math inline">K_6</span>: the sorted weight vector of the minimum spanning tree is coordinatewise least among all spanning trees (Prim’s “any increasing symmetric function”).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1985_07_minimum_spanning_tree.html" title="On the History of the Minimum Spanning Tree Problem">P-1985_07_minimum_spanning_tree</a> p.52 [pdf 10] (Borůvka’s and Jarník’s proofs), p.53 [pdf 11] (the cycle proposition)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> ← <a class="wl wl-R" href="../zk/R-boruvka-1926-first-formulation-and-solution-of-the-minimum-spanning-tree-problem.html" title="Boruvka 1926 first formulation and solution of the minimum spanning tree problem">R-boruvka-1926-first-formulation-and-solution-of-the-minimum-spanning-tree-problem</a>, <a class="wl wl-R" href="../zk/R-jarnik-1930-nearest-neighbour-algorithm-before-prim-and-dijkstra.html" title="Jarnik 1930 nearest neighbour algorithm before prim and dijkstra">R-jarnik-1930-nearest-neighbour-algorithm-before-prim-and-dijkstra</a>, <a class="wl wl-R" href="../zk/R-dual-and-cycle-elimination-algorithms-for-minimum-spanning-trees.html" title="Dual and cycle elimination algorithms for minimum spanning trees">R-dual-and-cycle-elimination-algorithms-for-minimum-spanning-trees</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-spanning-tree-normalization-of-edge-labels.html" title="Spanning tree normalization of edge labels">T-spanning-tree-normalization-of-edge-labels</a> — the corpus’s other use of a spanning tree as a canonical skeleton of a graph.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1985_07_minimum_spanning_tree.html">On the History of the Minimum Spanning Tree Problem</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-combinatorial-algorithms.html">Combinatorial algorithms and generation</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">3</span></h3><ul><li><a class="wl wl-R" href="../zk/R-boruvka-1926-first-formulation-and-solution-of-the-minimum-spanning-tree-problem.html">R-boruvka-1926-first-formulation-and-solution-of-the-minimum-spanning-tree-problem</a></li><li><a class="wl wl-R" href="../zk/R-dual-and-cycle-elimination-algorithms-for-minimum-spanning-trees.html">R-dual-and-cycle-elimination-algorithms-for-minimum-spanning-trees</a></li><li><a class="wl wl-R" href="../zk/R-jarnik-1930-nearest-neighbour-algorithm-before-prim-and-dijkstra.html">R-jarnik-1930-nearest-neighbour-algorithm-before-prim-and-dijkstra</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">2</span></h3><ul><li><a class="wl wl-T" href="../zk/T-shifting-of-set-families.html">T-shifting-of-set-families</a></li><li><a class="wl wl-T" href="../zk/T-spanning-tree-normalization-of-edge-labels.html">T-spanning-tree-normalization-of-edge-labels</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-18.html">Batch 18</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

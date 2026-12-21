@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Least size of k maximally nontransitive dice · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-least-size-of-k-maximally-nontransitive-dice</span></p><h1>Least size of k maximally nontransitive dice</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2018_01_nontransitive.html">P-2018_01_nontransitive</a></dd><dt>status</dt><dd>open <span class="meta-c">k=3,4 answered (paper's computer search, confirmed by the reader); general k open</span></dd></dl><p><strong>Statement.</strong> (Implicit in <a class="ref wl-P" href="../papers/P-2018_01_nontransitive.html" title="Maximally Nontransitive Dice">2018_01</a> Remark 2, p.394 [pdf 9]: “Not surprisingly, our construction is not optimal”.) Let <span class="math inline">N(k)</span> be the least <span class="math inline">\operatorname{lcm}</span> of the spans of <span class="math inline">k</span> maximally nontransitive dice. Then <span class="math inline">N(3)=10</span> and <span class="math inline">N(4)=68</span>, while the construction gives <span class="math inline">2^{\binom{k+1}2-1}</span>. What is the growth of <span class="math inline">N(k)</span>? The paper’s heuristic: “nontransitive sets of dice exist almost as soon as there is room enough for them”.</p>
+<p><strong>Context.</strong> The counting lower bound is <span class="math inline">N(k)&gt;2^{\binom k2}</span>, since the <span class="math inline">2^{\binom k2}</span> sign vectors need distinct nonzero residues of <span class="math inline">n</span> mod <span class="math inline">N</span>. For <span class="math inline">k=3,4</span> this gives <span class="math inline">N&gt;8</span> and <span class="math inline">N&gt;64</span>, and the truth is 10 and 68 — “almost as soon as there is room”. [reader-computation <code>check_18_01_minimal_spans</code>] (confirmed in the model <span class="math inline">\mu_1=\mu_3=0</span>.)</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2018_01_nontransitive.html" title="Maximally Nontransitive Dice">P-2018_01_nontransitive</a> p.394</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>generalizes</code> → <a class="wl wl-R" href="../zk/R-maximally-nontransitive-dice-exist-for-every-k.html" title="Maximally nontransitive dice exist for every k">R-maximally-nontransitive-dice-exist-for-every-k</a></li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> (implicitly) ← <a class="wl wl-P" href="../papers/P-2018_01_nontransitive.html" title="Maximally Nontransitive Dice">P-2018_01_nontransitive</a></li>
+<li><code>could-apply-to</code> ← <a class="wl wl-T" href="../zk/T-dyadic-denominators-force-every-sign-pattern-of-integer-multiples.html" title="Dyadic denominators force every sign pattern of integer multiples">T-dyadic-denominators-force-every-sign-pattern-of-integer-multiples</a> — hypothesis: a coprime-moduli version could give <span class="math inline">N(k)=2^{O(k^2)}</span> with a much smaller constant, or close to the counting bound <span class="math inline">2^{\binom k2}</span>.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2018_01_nontransitive.html">Maximally Nontransitive Dice</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-dyadic-denominators-force-every-sign-pattern-of-integer-multiples.html">T-dyadic-denominators-force-every-sign-pattern-of-integer-multiples</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-39.html">Batch 39</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

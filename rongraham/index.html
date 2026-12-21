@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timeline · Inside the brain of Ron Graham</title>
+<meta name="description" content="Ron Graham's papers from 1963 to 2020 on one vertical timeline, with his own citations and the connections found by the project.">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="timeline/timeline.css">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body class="page-timeline">
+<header class="site-header"><a class="brand" href="index.html">Inside the brain of Ron Graham</a>
+<nav><a href="index.html" class="here">Timeline</a><a href="writings/index.html">Writings</a><a href="papers/index.html">Papers</a><a href="zk/index.html">Zettelkasten</a><a href="method/index.html">Method</a><a href="code/index.html">Code</a><a href="about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+
+<main class="tl" id="main">
+  <section class="tl-intro">
+    <p class="tl-eyebrow">Timeline <span aria-hidden="true">·</span> 1963–2020</p>
+    <h1 class="tl-title">Fifty-seven years of papers, <em>read in one sweep</em></h1>
+    <p class="tl-lede">Ron Graham published for fifty-seven years: Ramsey theory and scheduling, Egyptian fractions and juggling, much of it with Paul Erdős and Fan Chung. Read the work downward through time. Each dot is a paper, pure mathematics to the left of the spine and applied work to the right. Grey threads are the citations Graham made to his own earlier papers. Coloured arcs are connections the project found: a method carried to a new problem, a question answered years later, the same object met twice, a result he came back to. Arcs that cross the spine show a problem moving between applied and pure work, more often from applied to pure. Hover a dot to trace its links; click it to open the paper.</p>
+    <p class="tl-honesty"><a href="method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p>
+    <p class="tl-source">The corpus is Graham’s own publication list, with the papers as PDFs, at <a href="https://mathweb.ucsd.edu/~ronspubs/">mathweb.ucsd.edu/~ronspubs/</a>. This site holds only our notes about them.</p>
+  </section>
+
+  <div class="tl-layout">
+    <nav class="tl-ruler" aria-label="Decades"></nav>
+
+    <div class="tl-stage" id="tl-stage">
+      <div class="tl-sides"><span class="tl-side-l" aria-hidden="true">Pure</span>
+        <div class="tl-seg" role="radiogroup" aria-label="Sides" id="tl-sides"><button type="button" data-v="domain" role="radio">Pure | applied</button><button type="button" data-v="alt" role="radio">Alternating</button></div>
+        <span class="tl-side-r" aria-hidden="true">Applied</span></div>
+      <div class="tl-canvas">
+        <svg id="tl-svg" role="img" aria-label="Timeline of papers, 1963 to 2020"></svg>
+        <div class="tl-tip" id="tl-tip" hidden></div>
+      </div>
+      <p class="tl-loading" id="tl-loading">Loading the papers…</p>
+    </div>
+
+    <aside class="tl-desk" id="tl-desk" aria-label="Filters and details">
+      <details class="tl-controls" id="tl-controls" open>
+        <summary>Filters &amp; legend <button type="button" class="tl-mini" id="tl-reset">reset</button></summary>
+        <div class="tl-ctl-body">
+          <label class="tl-search"><span class="sr-only">Search titles and coauthors</span>
+            <input type="search" id="tl-q" placeholder="Search titles, coauthors…" autocomplete="off" spellcheck="false">
+            <output id="tl-qcount" aria-live="polite"></output>
+          </label>
+
+          <fieldset class="tl-group tl-row">
+            <legend>Graham’s own citations</legend>
+            <div class="tl-seg" role="radiogroup" aria-label="Graham’s own citations" id="tl-ment">
+              <button type="button" data-v="off" role="radio">Hide</button><button type="button" data-v="veil" role="radio">Veil</button><button type="button" data-v="full" role="radio">Show</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="tl-group">
+            <legend>Found by the project <button type="button" class="tl-mini" id="tl-fam-all">all</button><button type="button" class="tl-mini" id="tl-fam-none">none</button></legend>
+            <ul class="tl-fams" id="tl-fams"></ul>
+          </fieldset>
+
+          <fieldset class="tl-group tl-papers">
+            <legend>Papers</legend>
+            <label class="tl-one"><span class="sr-only">Theme</span><select id="tl-hub"><option value="">All 23 themes</option></select></label>
+            <div class="tl-two"><label><span class="sr-only">Decade</span><select id="tl-dec"><option value="">All decades</option></select></label>
+            <label><span class="sr-only">Commentary</span><select id="tl-com">
+              <option value="">All papers</option>
+              <option value="any">With commentary</option>
+              <option value="ledger">In the findings ledger</option>
+            </select></label></div>
+            <ul class="tl-marks">
+              <li><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="3.6" class="mk-dot"/></svg> research paper</li>
+              <li><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" class="mk-dot mk-survey"/></svg> survey or popular</li>
+              <li><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="3.6" class="mk-dot"/><circle cx="8" cy="8" r="6.4" class="mk-ring"/></svg> in the findings ledger</li>
+              <li><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="3.6" class="mk-dot"/><circle cx="8" cy="8" r="6.4" class="mk-ring mk-errata"/></svg> errata found by reading</li>
+            </ul>
+          </fieldset>
+
+        </div>
+      </details>
+
+      <section class="tl-detail" id="tl-detail" aria-label="Details"></section>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="about.html">About</a></footer>
+
+<noscript><p class="tl-noscript">The timeline needs JavaScript. The full list of papers is on the <a href="papers/index.html">Papers</a> page.</p></noscript>
+<script src="vendor/katex/katex.min.js" defer></script>
+<script src="data/graph.js"></script>
+<script src="timeline/timeline.js" defer></script>
+</body>
+</html>

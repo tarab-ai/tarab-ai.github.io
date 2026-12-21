@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modified greedy decomposition into unit fractions · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-T">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="techniques.html">Techniques</a> · <span class="mono">T-modified-greedy-decomposition-into-unit-fractions</span></p><h1>Modified greedy decomposition into unit fractions</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1976_11_bin_packing.html">P-1976_11_bin_packing</a></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1976_11_bin_packing.html" title="On a number-theoretic bin packing conjecture">1976_11</a> p.381 [pdf 5].) For <span class="math inline">\alpha&gt;0</span> define <span class="math inline">D^*(\alpha)=(\frac1{p_1^*},\frac1{p_2^*},\dots)</span> inductively. Given <span class="math inline">p_1^*,\dots,p_{k-1}^*</span>, let <span class="math inline">\delta=\alpha-\sum_{i&lt;k}\frac1{p_i^*}</span>. If <span class="math inline">\delta=0</span> stop. Otherwise let <span class="math inline">p^*=\min\{p\ge2:\delta\ge\frac1p\}</span>.</p>
+<ul>
+<li>If <span class="math inline">\delta=\frac1{p^*}</span> and either <span class="math inline">k=1</span> or <span class="math inline">p_{k-1}^*=2</span>: set <span class="math inline">p_k^*=p^*+1</span>, <span class="math inline">p_{k+1}^*=p^*(p^*+1)</span>, and stop.</li>
+<li>Otherwise set <span class="math inline">p_k^*=p^*</span>.</li>
+</ul>
+<p>So: take halves while at least <span class="math inline">\frac12</span> remains, then run the greedy (Fibonacci–Sylvester) algorithm, except that if the remainder after the halves is exactly a unit fraction <span class="math inline">\frac1p</span> it is split as <span class="math inline">\frac1{p+1}+\frac1{p(p+1)}</span>. <span class="math inline">D^*(\alpha)</span> is finite iff <span class="math inline">\alpha</span> is rational, and is always feasible in the sense of <a class="wl wl-O" href="../zk/O-first-fit-against-an-optimum-with-bins-of-capacity-alpha.html" title="First fit against an optimum with bins of capacity alpha">O-first-fit-against-an-optimum-with-bins-of-capacity-alpha</a>.</p>
+<p>Examples: <span class="math inline">D^*(1)=(\frac12,\frac13,\frac16)</span>; <span class="math inline">D^*(\pi)=(\frac12,\frac12,\frac12,\frac12,\frac12,\frac12,\frac18,\frac1{61},\frac1{5020},\dots)</span>; <span class="math inline">D^*(\frac K2)=(\frac12,\dots,\frac12,\frac13,\frac16)</span> with <span class="math inline">K-1</span> halves.</p>
+<p><strong>Why greedy is optimal for the augmented sum</strong> (the idea of Theorem 2). <span class="math inline">\frac1{p-1}-\frac1p=\frac1{p(p-1)}</span> is decreasing in <span class="math inline">p</span>: a unit of “mass” spent on a small denominator earns more augmentation than the same mass spent on larger ones, since by (2.1) any tail <span class="math inline">\sum_{i\ge k}\frac1{p_i}</span> with <span class="math inline">p_i\ge p_k</span> has augmented sum at most <span class="math inline">\frac{p_k}{p_k-1}</span> times itself.</p>
+<p>[reader-computation <code>check_76_11</code>] The printed examples; finiteness and feasibility for 3000 random rationals; <span class="math inline">D^*(\alpha+\frac12)=(\frac12)\cup D^*(\alpha)</span> for all of them.</p>
+<p><strong>Context.</strong> The greedy algorithm is credited to Fibonacci (“L. Pisano”, reference [8]). The modification step is the classical splitting identity.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1976_11_bin_packing.html" title="On a number-theoretic bin packing conjecture">P-1976_11_bin_packing</a> p.381 [pdf 5] — defined; used in Theorems 2, 4, 5</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-T" href="../zk/T-unit-fraction-splitting-identity.html" title="Unit fraction splitting identity">T-unit-fraction-splitting-identity</a> — the split <span class="math inline">\frac1p=\frac1{p+1}+\frac1{p(p+1)}</span>, applied once.</li>
+<li><code>same-object</code> → <a class="wl wl-O" href="../zk/O-sylvester-type-sequence-and-the-constant-1-691.html" title="Sylvester type sequence and the constant 1 691">O-sylvester-type-sequence-and-the-constant-1-691</a> — for <span class="math inline">\alpha=1-\epsilon</span> the algorithm produces <span class="math inline">\frac12,\frac13,\frac17,\frac1{43},\frac1{1807},\dots</span> (until <span class="math inline">\epsilon</span> interferes).</li>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-renormalizing-the-jump-sequence-of-multiples.html" title="Renormalizing the jump sequence of multiples">T-renormalizing-the-jump-sequence-of-multiples</a> — the other place in the corpus where the greedy step <span class="math inline">x\mapsto x-1/\lceil1/x\rceil</span> drives a construction.</li>
+<li><code>proves</code> → <a class="wl wl-R" href="../zk/R-w-alpha-equals-the-augmented-sum-of-the-modified-greedy-decomposition.html" title="W alpha equals the augmented sum of the modified greedy decomposition">R-w-alpha-equals-the-augmented-sum-of-the-modified-greedy-decomposition</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1976_11_bin_packing.html">On a number-theoretic bin packing conjecture</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">2</span></h3><ul><li><a class="wl wl-H" href="../zk/H-egyptian-fractions.html">Egyptian fractions (finite sums of distinct unit fractions)</a></li><li><a class="wl wl-H" href="../zk/H-scheduling-and-worst-case-analysis.html">Scheduling and worst-case analysis of heuristics</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-first-fit-ratio-with-capacity-alpha-lower-bound-and-proved-cases.html">R-first-fit-ratio-with-capacity-alpha-lower-bound-and-proved-cases</a></li><li><a class="wl wl-R" href="../zk/R-w-alpha-equals-the-augmented-sum-of-the-modified-greedy-decomposition.html">R-w-alpha-equals-the-augmented-sum-of-the-modified-greedy-decomposition</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-unit-fraction-splitting-identity.html">T-unit-fraction-splitting-identity</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-does-the-greedy-algorithm-terminate-for-restricted-denominators.html">Q-does-the-greedy-algorithm-terminate-for-restricted-denominators</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-sylvester-type-sequence-and-the-constant-1-691.html">O-sylvester-type-sequence-and-the-constant-1-691</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../writings/portrait.html">Portrait</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

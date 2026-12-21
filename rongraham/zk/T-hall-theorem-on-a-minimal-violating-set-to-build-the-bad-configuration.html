@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hall theorem on a minimal violating set to build the bad configuration · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-T">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="techniques.html">Techniques</a> · <span class="mono">T-hall-theorem-on-a-minimal-violating-set-to-build-the-bad-configuration</span></p><h1>Hall theorem on a minimal violating set to build the bad configuration</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1982-TM_deadlock.html">P-1982-TM_deadlock</a></dd></dl><p><strong>Statement.</strong> To show that a counting inequality “<span class="math inline">\text{supply}(T)\ge\text{demand}(T)</span> for some <span class="math inline">T</span>” suffices for a bad configuration to exist:</p>
+<ol type="1">
+<li>take <span class="math inline">T</span> <em>minimal</em> with the inequality; every proper nonempty subset then satisfies the reverse strict inequality;</li>
+<li>these reverse inequalities on the subsets, together with the inequality on <span class="math inline">T</span> itself, are exactly Hall’s condition for a family indexed by the demand side (pass to complements: for <span class="math inline">V&#39;\subseteq P(T)</span> put <span class="math inline">G=T\setminus R(V&#39;)</span>, use minimality on <span class="math inline">G</span>);</li>
+<li>the resulting system of distinct representatives assigns to every member of the demand side its own unit of supply — here, to every process in <span class="math inline">P(T)</span> its own unit of shortage <span class="math inline">e_{rk}</span> of a type it requests — and the configuration is written down from the assignment; leftover units are distributed arbitrarily.</li>
+</ol>
+<p><strong>In <a class="ref wl-P" href="../papers/P-1982-TM_deadlock.html" title="A Characterization of Deadlock Free Resource Contentions">TM_deadlock</a></strong> (pp.7–8 [pdf 9–10]). <span class="math inline">E_p=\{e_{rk}:\rho_p(r)&gt;0,\ r\in T\}</span>; an SDR makes each <span class="math inline">p\in P(T)</span> deficient by one unit of its representative’s type: <span class="math inline">\mu&#39;_p(r)=\rho_p(r)-1</span> there, <span class="math inline">=\rho_p(r)</span> elsewhere; the remaining <span class="math inline">\delta(r)-|F_r|</span> units of shortage of type <span class="math inline">r</span> are taken from any requesters.</p>
+<p><strong>Remarks.</strong> [reader’s inference] Minimality is what converts one inequality into the full family of Hall inequalities; the same move (“a minimal violator is tight, and inside a tight set Hall holds”) is the standard proof that deficiency versions of Hall’s theorem follow from the plain one.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1982-TM_deadlock.html" title="A Characterization of Deadlock Free Resource Contentions">P-1982-TM_deadlock</a> pp.7–8 [pdf 9–10]</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-quotient-graph-reduction-of-hall-condition.html" title="Quotient graph reduction of hall condition">T-quotient-graph-reduction-of-hall-condition</a> — the other general device for Hall-type conditions in the corpus (how to verify them; here, how to use their failure).</li>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-hall-violator-from-a-thin-class-estimated-by-local-limit-theorems.html" title="Hall violator from a thin class estimated by local limit theorems">T-hall-violator-from-a-thin-class-estimated-by-local-limit-theorems</a> — also argues from a violating set.</li>
+<li><code>uses</code> ← <a class="wl wl-R" href="../zk/R-deadlock-free-iff-every-set-of-resource-types-has-more-requesters-than-discrepancy.html" title="Deadlock free iff every set of resource types has more requesters than discrepancy">R-deadlock-free-iff-every-set-of-resource-types-has-more-requesters-than-discrepancy</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1982-TM_deadlock.html">A Characterization of Deadlock Free Resource Contentions</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-deadlock-free-iff-every-set-of-resource-types-has-more-requesters-than-discrepancy.html">R-deadlock-free-iff-every-set-of-resource-types-has-more-requesters-than-discrepancy</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-16.html">Batch 16</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strong chromatic number of the path p4 and of bipartite graphs · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-strong-chromatic-number-of-the-path-p4-and-of-bipartite-graphs</span></p><h1>Strong chromatic number of the path p4 and of bipartite graphs</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1989_04_maximal_antiramsey.html">P-1989_04_maximal_antiramsey</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus; see external notes on individual parts</span></dd></dl><p><strong>Statement.</strong> (Burr–Erdős–Graham–Sós 1989, §8, pp.277–278 [pdf 15–16].)</p>
+<ul>
+<li><ol type="i">
+<li>Is <span class="math inline">\chi_S(n,c\,n\,r_3(n),P_4)&gt;c&#39;n</span> with <span class="math inline">c&#39;\to\infty</span> as <span class="math inline">c\to\infty</span>?</li>
+</ol></li>
+<li>(ii) Is <span class="math inline">\chi_S(n,un,P_4)&lt;cu</span> for some absolute <span class="math inline">c</span> (in a suitable range of <span class="math inline">u</span>)?</li>
+<li>(iii) Is <span class="math inline">\chi_S(n,\binom n2-n^{2-\varepsilon},P_4)&gt;c(\varepsilon)n^2</span>?</li>
+<li>(iv) How fast can <span class="math inline">t=t(n)</span> grow with <span class="math inline">\chi_S(n,tn,P_4)/t</span> bounded? Known: <span class="math inline">t=(\log n)^d</span> is possible (Alon–Kahn); Behrend’s construction gives <span class="math inline">\chi_S(n,tn,P_4)&lt;t\,e^{c\sqrt{\log t}}</span>.</li>
+<li>For connected bipartite <span class="math inline">L</span> that is not a star, does <span class="math inline">\chi_S(n,\varepsilon n^2,L)/n\to\infty</span>?</li>
+<li>Which “patterns” of growth are possible as <span class="math inline">e</span> runs from <span class="math inline">\mathrm{ex}(n,L)</span> to <span class="math inline">\binom n2</span>; for instance can an entry of order <span class="math inline">n^{4/3}</span> occur in Table 1?</li>
+</ul>
+<p><strong>Context.</strong> <span class="math inline">\chi_S(G,P_4)</span> is the strong chromatic index, so (i)–(iv) ask how many edges a graph can have when it is the union of few induced matchings (<a class="wl wl-R" href="../zk/R-strong-chromatic-number-for-paths-is-the-ruzsa-szemeredi-induced-matching-problem.html" title="Strong chromatic number for paths is the ruzsa szemeredi induced matching problem">R-strong-chromatic-number-for-paths-is-the-ruzsa-szemeredi-induced-matching-problem</a>). All four are quantitative forms of the Ruzsa–Szemerédi <span class="math inline">(6,3)</span> problem, hence of the gap between Behrend’s construction and the upper bounds for <span class="math inline">r_3(n)</span>.</p>
+<p>[external — verify] (iii) asks whether nearly complete graphs need <span class="math inline">\asymp n^2</span> induced matchings. Alon, Moitra and Sudakov (“Nearly complete graphs decomposable into large induced matchings”, 2012) construct graphs with <span class="math inline">\binom n2-o(n^2)</span> edges that split into <span class="math inline">n^{1+o(1)}</span> induced matchings; whether their <span class="math inline">o(n^2)</span> is as small as <span class="math inline">n^{2-\varepsilon}</span> should be checked before calling (iii) answered in the negative. For (iv), the same paper and Fox–Huang–Sudakov bear on the range of <span class="math inline">t</span>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1989_04_maximal_antiramsey.html" title="Maximal Antiramsey Graphs and the Strong Chromatic Number">P-1989_04_maximal_antiramsey</a> pp.277–278 [pdf 15–16] — posed</li>
+<li><a class="wl wl-P" href="../papers/P-1991_02_anti_ramsey.html" title="Further Results on Maximal Anti-Ramsey Graphs">P-1991_02_anti_ramsey</a> p.205 [pdf 13] — restated: <span class="math inline">\chi_S(n,\epsilon n^2,P_4)&gt;c&#39;_nn</span> and <span class="math inline">\chi_S(n,n^2/e^{c\sqrt{\log n}},P_4)\le n</span>, “only slightly better” than for <span class="math inline">C_5</span>; Theorem 3 there adds <span class="math inline">\chi_S(n,\binom n2-\epsilon n^2,P_4)=O(n^2/\log n)</span> (<span class="math inline">P_4</span> has no two strongly independent edges), which bears on (iii) (batch 23)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-strong-chromatic-number-chi-s-of-n-e-l.html" title="Strong chromatic number chi s of n e l">O-strong-chromatic-number-chi-s-of-n-e-l</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-is-r-k-of-n-little-o-of-n-over-every-power-of-log-n.html" title="Is r k of n little o of n over every power of log n">Q-is-r-k-of-n-little-o-of-n-over-every-power-of-log-n</a> — the same unknown (how dense can a set without 3-term progressions be) controls both.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1989_04_maximal_antiramsey.html" title="Maximal Antiramsey Graphs and the Strong Chromatic Number">P-1989_04_maximal_antiramsey</a>, <a class="wl wl-R" href="../zk/R-strong-chromatic-number-for-paths-is-the-ruzsa-szemeredi-induced-matching-problem.html" title="Strong chromatic number for paths is the ruzsa szemeredi induced matching problem">R-strong-chromatic-number-for-paths-is-the-ruzsa-szemeredi-induced-matching-problem</a></li>
+<li><code>could-apply-to</code> ← <a class="wl wl-R" href="../zk/R-n-squared-over-log-n-colours-suffice-when-l-has-no-two-strongly-independent-edges.html" title="N squared over log n colours suffice when l has no two strongly independent edges">R-n-squared-over-log-n-colours-suffice-when-l-has-no-two-strongly-independent-edges</a> (batch 23) — the <span class="math inline">C_5</span> and <span class="math inline">P_4</span> problems share the upper bound <span class="math inline">sq(n,e)</span> (least strong chromatic index); for bipartite <span class="math inline">L</span> without an induced <span class="math inline">2K_2</span> the same bound applies.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1989_04_maximal_antiramsey.html">Maximal Antiramsey Graphs and the Strong Chromatic Number</a></li><li><a class="wl wl-P" href="../papers/P-1991_02_anti_ramsey.html">Further Results on Maximal Anti-Ramsey Graphs</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-erdos-conjectures.html">Conjectures and questions of Erdős taken up by Graham</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-n-squared-over-log-n-colours-suffice-when-l-has-no-two-strongly-independent-edges.html">R-n-squared-over-log-n-colours-suffice-when-l-has-no-two-strongly-independent-edges</a></li><li><a class="wl wl-R" href="../zk/R-strong-chromatic-number-for-paths-is-the-ruzsa-szemeredi-induced-matching-problem.html">R-strong-chromatic-number-for-paths-is-the-ruzsa-szemeredi-induced-matching-problem</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-21.html">Batch 21</a> · <a href="../method/batch-23.html">Batch 23</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

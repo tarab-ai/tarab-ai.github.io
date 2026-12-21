@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integers divisible by the square of their largest prime factor counts and runs · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-integers-divisible-by-the-square-of-their-largest-prime-factor-counts-and-runs</span></p><h1>Integers divisible by the square of their largest prime factor counts and runs</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1976_12_factorial_products.html">P-1976_12_factorial_products</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus; k = 3 settled by batch-10 reader-computation (1294298, 1294299, 1294300); see external note</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1976_12_factorial_products.html" title="On products of factorials">1976_12</a> pp.345, 353 [pdf 9, 17].) Call <span class="math inline">n</span> <em>bad<span class="math inline">&#39;</span></em> if its greatest prime factor <span class="math inline">P(n)</span> occurs with an exponent <span class="math inline">&gt;1</span>.</p>
+<ol type="1">
+<li>“An old result of one of the authors states that the number of bad<span class="math inline">&#39;</span> <span class="math inline">n&lt;x</span> is <span class="math inline">x\,e^{-(1+o(1))(\log x\log\log x)^{1/2}}</span>. No doubt almost all bad<span class="math inline">&#39;</span> numbers <span class="math inline">n</span> are bad<span class="math inline">&#39;</span> because they have <span class="math inline">P(n)^2\,\|\,n</span>.”</li>
+<li>“Call <span class="math inline">n</span> <em>bad<span class="math inline">&#39;&#39;</span></em> if it occurs in some interval <span class="math inline">[a-k,a]</span> such that all prime factors <span class="math inline">&gt;k</span> of <span class="math inline">\prod_{i=0}^k(a-i)</span> occur with an exponent <span class="math inline">&gt;1</span>. It seems likely that the number <span class="math inline">B(x)</span> of bad<span class="math inline">&#39;&#39;</span> integers <span class="math inline">\le x</span> not only satisfies <span class="math inline">B(x)/\sqrt x\to c</span>, but in fact is asymptotic to the number of ‘powerful’ numbers <span class="math inline">\le x</span>.” [ocr-reconstructed in part]</li>
+<li>(p.353.) “Also we might ask whether it is true that for every <span class="math inline">k</span> there exist <span class="math inline">k</span> consecutive integers each having its greatest prime factor occurring to a power greater than 1.”</li>
+</ol>
+<p><strong>Context.</strong> These are the integers through which a factorial product can change parity pattern cheaply: Theorem 2’s proof counts them (Facts 4, 5).</p>
+<p><strong>Reader’s results</strong> [reader-computation <code>check_76_12</code>].</p>
+<ul>
+<li>Counts of bad<span class="math inline">&#39;</span> <span class="math inline">n\le10^j</span>, <span class="math inline">j=1,\dots,7</span>: <span class="math inline">3,18,87,402,1893,9107,44947</span>.</li>
+<li>Pairs <span class="math inline">n,n+1</span> both bad<span class="math inline">&#39;</span>: <span class="math inline">n=8,49,242,288,675,1444,1681,2400,2645,6727,6859,9408,\dots</span>; 202 pairs below <span class="math inline">10^7</span>.</li>
+<li><strong>Three consecutive</strong> (question 3 for <span class="math inline">k=3</span>): <span class="math inline">1294298=2\cdot61\cdot103^2</span>, <span class="math inline">1294299=3^4\cdot19\cdot29^2</span>, <span class="math inline">1294300=2^2\cdot5^2\cdot7\cdot43^2</span>; the only other triple below <span class="math inline">10^7</span> starts at <span class="math inline">9841094</span>. No run of four below <span class="math inline">10^7</span>.</li>
+<li>[reader’s sketch] On statement 1: the count is <span class="math inline">\sum_p\Psi(x/p^2,p)</span>, and optimising <span class="math inline">p=e^L</span> in <span class="math inline">\exp(-L-u\log u)</span>, <span class="math inline">u=\log x/L</span>, gives <span class="math inline">x\exp\{-(1+o(1))\sqrt{2\log x\log\log x}\}</span> — the printed exponent lacks the factor <span class="math inline">\sqrt2</span> (see the paper note’s errata).</li>
+</ul>
+<p>[external — verify] Ivić and Pomerance (1984) give the count of <span class="math inline">n\le x</span> with <span class="math inline">P(n)^2\mid n</span> as <span class="math inline">x\exp\{-(1+o(1))\sqrt{2\log x\log\log x}\}</span>; De Koninck, Doyon and Luca studied runs of consecutive integers divisible by the square of their largest prime factor and report <span class="math inline">1294298</span> as the first triple; whether arbitrarily long runs exist is, as far as the reader knows, open.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1976_12_factorial_products.html" title="On products of factorials">P-1976_12_factorial_products</a> pp.345, 353 [pdf 9, 17] — defined; posed</li>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> p.73 [pdf 69] — restated with the definitions reorganised (“bad”: the greatest prime factor of some <span class="math inline">\pi(u,v)\ni n</span> is repeated; “very bad”: some <span class="math inline">\pi(u,v)\ni n</span> is powerful): “Is it true that <span class="math inline">B(x)</span> is asymptotic to <span class="math inline">B&#39;(x)</span>, the number of integers <span class="math inline">n\le x</span> for which <span class="math inline">P(n)^2\mid n</span>? It can be shown that <span class="math inline">B&#39;(x)=x/\exp((c+o(1))(\log x\log\log x)^{1/2})</span>” — now with an unspecified <span class="math inline">c</span> where <a class="ref wl-P" href="../papers/P-1976_12_factorial_products.html" title="On products of factorials">1976_12</a> printed 1 (the <a class="ref" href="../method/batch-10.html">batch-10</a> reader’s sketch gives <span class="math inline">\sqrt2</span>). Question 3 (runs of <span class="math inline">k</span> consecutive bad<span class="math inline">&#39;</span> integers) is not repeated. Full quotation and the new questions in <a class="wl wl-Q" href="../zk/Q-intervals-whose-product-has-a-repeated-largest-prime-factor-or-is-powerful.html" title="Intervals whose product has a repeated largest prime factor or is powerful">Q-intervals-whose-product-has-a-repeated-largest-prime-factor-or-is-powerful</a> (batch 14)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-three-factorials-with-square-product-form-a-set-of-density-zero.html" title="Three factorials with square product form a set of density zero">R-three-factorials-with-square-product-form-a-set-of-density-zero</a> (where bad integers enter)</li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-two-variable-sieve-modulo-squares-of-primes.html" title="Two variable sieve modulo squares of primes">Q-two-variable-sieve-modulo-squares-of-primes</a></li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1976_12_factorial_products.html" title="On products of factorials">P-1976_12_factorial_products</a></li>
+<li><code>partially-answers</code> ← <a class="ref" href="../method/batch-10.html">batch-10</a> reader-computation (<span class="math inline">k=3</span>)</li>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> — restated in the Erdős–Graham problem book, p.73 [pdf 69] (batch 14)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1976_12_factorial_products.html">On products of factorials</a></li><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-erdos-conjectures.html">Conjectures and questions of Erdős taken up by Graham</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">4</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-consecutive-powerful-numbers.html">Q-consecutive-powerful-numbers</a></li><li><a class="wl wl-Q" href="../zk/Q-density-of-n-with-largest-prime-factor-of-n-plus-one-exceeding-that-of-n.html">Q-density-of-n-with-largest-prime-factor-of-n-plus-one-exceeding-that-of-n</a></li><li><a class="wl wl-Q" href="../zk/Q-intervals-whose-product-has-a-repeated-largest-prime-factor-or-is-powerful.html">Q-intervals-whose-product-has-a-repeated-largest-prime-factor-or-is-powerful</a></li><li><a class="wl wl-Q" href="../zk/Q-two-variable-sieve-modulo-squares-of-primes.html">Q-two-variable-sieve-modulo-squares-of-primes</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-erdos.html">Paul Erdős</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

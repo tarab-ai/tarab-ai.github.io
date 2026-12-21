@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Borderline open problems of the 1979 scheduling classification · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-borderline-open-problems-of-the-1979-scheduling-classification</span></p><h1>Borderline open problems of the 1979 scheduling classification</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1979_03_scheduling_survey.html">P-1979_03_scheduling_survey</a></dd><dt>status</dt><dd>partially:external <span class="meta-c">most items settled later [external — verify]; see list</span></dd></dl><p><strong>Statement.</strong> The remaining problems that <a class="ref wl-P" href="../papers/P-1979_03_scheduling_survey.html" title="Optimization and approximation in deterministic sequencing and scheduling: a survey">1979_03</a> flags as open, by page (printed = pdf + 286). [external — verify] for every later status.</p>
+<ol type="1">
+<li>p.310 [pdf 24] — <span class="math inline">R\,|\,pmtn\,|\,C_{\max}</span> is solved by linear programming with about <span class="math inline">3m^2</span>… “It remains an open question as to whether <span class="math inline">O(m^2)</span> preemptions are necessary.”</li>
+<li>p.311 [pdf 25] — <span class="math inline">Q\,|\,pmtn,tree\,|\,C_{\max}</span>: “It appears not unlikely that the Gonzalez–Johnson algorithm” extends.</li>
+<li>p.311 [pdf 25] — <span class="math inline">O2\,\|\,\sum C_j</span> (two-machine open shop, total completion time). <em>Later:</em> NP-hard (Achugbue–Chin 1982).</li>
+<li>p.314 [pdf 28] — “It is an open question whether <span class="math inline">F2\,|\,prec&#39;\,|\,C_{\max}</span> is NP-hard.” <em>Later:</em> NP-hard (Monma).</li>
+<li>p.316 [pdf 30] — lower bounds for flow/job shops from single-machine relaxations (<span class="math inline">1\,|\,r_j\,|\,L_{\max}</span>-type): “a possibly fruitful research area”.</li>
+<li>p.317 [pdf 31] — despite “challenging prizes awarded for their solution [Lenstra et al. 1977], <span class="math inline">F3\,|\,no\ wait\,|\,C_{\max}</span> and <span class="math inline">F2\,|\,no\ wait\,|\,\sum C_j</span> are still open”. <em>Later:</em> both strongly NP-hard (Röck 1984).</li>
+<li>p.305 [pdf 19] — Ibarra–Kim’s six algorithms for <span class="math inline">R\,\|\,C_{\max}</span> are within <span class="math inline">m</span>, “with equality possible for four of the six. For the other two, they conjecture” a bound of 2. See also the separate notes <a class="wl wl-Q" href="../zk/Q-is-unit-time-precedence-scheduling-on-three-processors-np-hard.html" title="Is unit time precedence scheduling on three processors np hard">Q-is-unit-time-precedence-scheduling-on-three-processors-np-hard</a>, <a class="wl wl-Q" href="../zk/Q-complexity-of-minimizing-total-tardiness-on-one-machine.html" title="Complexity of minimizing total tardiness on one machine">Q-complexity-of-minimizing-total-tardiness-on-one-machine</a>, <a class="wl wl-Q" href="../zk/Q-complexity-of-preemptive-scheduling-to-minimize-the-number-of-late-jobs.html" title="Complexity of preemptive scheduling to minimize the number of late jobs">Q-complexity-of-preemptive-scheduling-to-minimize-the-number-of-late-jobs</a>, <a class="wl wl-Q" href="../zk/Q-is-preemptive-total-completion-time-on-unrelated-machines-np-hard.html" title="Is preemptive total completion time on unrelated machines np hard">Q-is-preemptive-total-completion-time-on-unrelated-machines-np-hard</a>, <a class="wl wl-Q" href="../zk/Q-muth-thompson-ten-by-ten-job-shop-instance.html" title="Muth thompson ten by ten job shop instance">Q-muth-thompson-ten-by-ten-job-shop-instance</a>, and for trees <a class="wl wl-Q" href="../zk/Q-critical-path-rule-on-trees-asymptotic-worst-case.html" title="Critical path rule on trees asymptotic worst case">Q-critical-path-rule-on-trees-asymptotic-worst-case</a>.</li>
+</ol>
+<p><strong>Context.</strong> These are borderline open types of the reducibility order [reader’s inference] (<a class="wl wl-T" href="../zk/T-reducibility-order-on-problem-classes-with-computed-borderline.html" title="Reducibility order on problem classes with computed borderline">T-reducibility-order-on-problem-classes-with-computed-borderline</a>). None is Graham’s problem; they are recorded because the survey is the place where his approximation programme and the complexity programme were merged, and because their later fates (nearly all NP-hard) bear on the survey’s implicit bet that the open cases were “under heavy attack” and would fall either way.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1979_03_scheduling_survey.html" title="Optimization and approximation in deterministic sequencing and scheduling: a survey">P-1979_03_scheduling_survey</a> pp.305–317 [pdf 19–31]</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-three-field-classification-of-scheduling-problems.html" title="Three field classification of scheduling problems">O-three-field-classification-of-scheduling-problems</a></li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1979_03_scheduling_survey.html" title="Optimization and approximation in deterministic sequencing and scheduling: a survey">P-1979_03_scheduling_survey</a></li>
+<li><code>could-apply-to</code> ← <a class="wl wl-T" href="../zk/T-reducibility-order-on-problem-classes-with-computed-borderline.html" title="Reducibility order on problem classes with computed borderline">T-reducibility-order-on-problem-classes-with-computed-borderline</a></li>
+<li><code>could-apply-to</code> ← <a class="wl wl-P" href="../papers/P-2006_06_localitymaximizing.html" title="Maximizing data locality in distributed systems">P-2006_06_localitymaximizing</a> — (batch 31) min–max fragmentation for <span class="math inline">P|pmtn|C_{\max}</span>-type wrap-around packings: NP-hard, additive-2 approximation</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1979_03_scheduling_survey.html">Optimization and approximation in deterministic sequencing and scheduling: a survey</a></li><li><a class="wl wl-P" href="../papers/P-2006_06_localitymaximizing.html">Maximizing data locality in distributed systems</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-scheduling-and-worst-case-analysis.html">Scheduling and worst-case analysis of heuristics</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-reducibility-order-on-problem-classes-with-computed-borderline.html">T-reducibility-order-on-problem-classes-with-computed-borderline</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">5</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-complexity-of-minimizing-total-tardiness-on-one-machine.html">Q-complexity-of-minimizing-total-tardiness-on-one-machine</a></li><li><a class="wl wl-Q" href="../zk/Q-complexity-of-preemptive-scheduling-to-minimize-the-number-of-late-jobs.html">Q-complexity-of-preemptive-scheduling-to-minimize-the-number-of-late-jobs</a></li><li><a class="wl wl-Q" href="../zk/Q-is-preemptive-total-completion-time-on-unrelated-machines-np-hard.html">Q-is-preemptive-total-completion-time-on-unrelated-machines-np-hard</a></li><li><a class="wl wl-Q" href="../zk/Q-is-unit-time-precedence-scheduling-on-three-processors-np-hard.html">Q-is-unit-time-precedence-scheduling-on-three-processors-np-hard</a></li><li><a class="wl wl-Q" href="../zk/Q-muth-thompson-ten-by-ten-job-shop-instance.html">Q-muth-thompson-ten-by-ten-job-shop-instance</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-31.html">Batch 31</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

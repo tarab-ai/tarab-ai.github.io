@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universal juggling cycles with small ball changes multiplex and space versions · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-universal-juggling-cycles-with-small-ball-changes-multiplex-and-space-versions</span></p><h1>Universal juggling cycles with small ball changes multiplex and space versions</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2007_03_ujc.html">P-2007_03_ujc</a></dd><dt>status</dt><dd>open</dd></dl><p><strong>Statement.</strong> (Chung–Graham 2007, §5 “Concluding remarks”, pp.9–11 [pdf 9–11].)</p>
+<ol type="1">
+<li>Treat a UJC as something to juggle, adding or absorbing balls when the count changes between windows. “It may be possible to arrange the cycles so that we never have to add or subtract more than one ball during <span class="math inline">n</span> consecutive throws.”</li>
+<li>“We haven’t looked at the analogous questions for multiplex juggling.”</li>
+<li><em>Space representation</em>: a periodic <span class="math inline">S=(s_1,\dots,s_n)</span> with <span class="math inline">0\le s_i\le b</span>, where the lowest ball goes to track <span class="math inline">s_i</span> (<span class="math inline">(b+1)^n</span> valid sequences). Universal cycles are easy to form, “however … it is hard to know just what juggling patterns will occur … this looks like an interesting avenue to explore”.</li>
+</ol>
+<p><strong>Reader’s data on (1).</strong> [reader-computation <code>check_07_03</code>] Reading (1) as <span class="math inline">|s_{i+n}-s_i|\le n</span> for all <span class="math inline">i</span>, i.e. consecutive windows differ by at most one ball, and keeping the components of <a class="wl wl-R" href="../zk/R-universal-juggling-cycles-number-and-lengths.html" title="Universal juggling cycles number and lengths">R-universal-juggling-cycles-number-and-lengths</a>: an Euler circuit with this property exists in every component for <span class="math inline">(n,b)=(3,1)</span>. It does <strong>not</strong> exist for <span class="math inline">(2,2)</span>, nor for the 10-window component of <span class="math inline">(3,2)</span> containing 006. There the window 060 forces 300, 006, 060, 600, 003 in order, and the remaining windows cannot be closed up. So (1) is false as stated if the minimal number of cycles is required. It remains possible with more, shorter cycles.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2007_03_ujc.html" title="Universal Juggling Cycles">P-2007_03_ujc</a> pp.9–11 — posed</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-universal-juggling-cycles-number-and-lengths.html" title="Universal juggling cycles number and lengths">R-universal-juggling-cycles-number-and-lengths</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-how-to-name-juggling-patterns-with-infinitely-many-balls.html" title="How to name juggling patterns with infinitely many balls">Q-how-to-name-juggling-patterns-with-infinitely-many-balls</a> — another representation question from the juggling series.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-2007_03_ujc.html" title="Universal Juggling Cycles">P-2007_03_ujc</a></li>
+<li><code>analogous-to</code> ← <a class="wl wl-Q" href="../zk/Q-enumerating-prime-height-bounded-and-multiplex-juggling-sequences-by-state.html" title="Enumerating prime height bounded and multiplex juggling sequences by state">Q-enumerating-prime-height-bounded-and-multiplex-juggling-sequences-by-state</a> — the companion paper’s list also ends with multiplex juggling. (batch 33)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2007_03_ujc.html">Universal Juggling Cycles</a></li><li><a class="wl wl-P" href="../papers/P-2010_03_multiplex.html">Enumerating (multiplex) juggling sequences</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-universal-juggling-cycles-number-and-lengths.html">R-universal-juggling-cycles-number-and-lengths</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-enumerating-prime-height-bounded-and-multiplex-juggling-sequences-by-state.html">Q-enumerating-prime-height-bounded-and-multiplex-juggling-sequences-by-state</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-32.html">Batch 32</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

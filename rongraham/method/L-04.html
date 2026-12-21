@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L-04: literature check of FINDINGS #80 and #81 (errata note 03 §3.2 and §4) · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a class="here" href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#80-a-lemma-16-and-corollary-17-of-grahamsloane-1985-fail-for">#80(a): Lemma 16 and Corollary 17 of Graham–Sloane 1985 fail for non-linear C₀</a></li><li class="l2"><a href="#80-b-index-2-subcode-radius-2r-1-sharp-and-norm-3r-1-for-lin">#80(b): index-2 subcode radius ≤ 2R+1 (sharp) and norm ≤ 3R+1 for linear codes (open problem (ii))</a></li><li class="l2"><a href="#81-priority-grahamwinkler-1985-p-532-prints-cof-d-k2-2-the-c">#81 (priority): Graham–Winkler 1985 p. 532 prints cof(D(K₂)) = 2; the correct value is −2</a></li><li class="l2"><a href="#81-secondary-the-grahamwinkler-determinant-theorem-is-the-ca">#81 (secondary): the Graham–Winkler determinant theorem is the Cayley–Menger circumradius formula</a></li><li class="l2"><a href="#bibliography-sources-relied-on">Bibliography (sources relied on)</a></li><li class="l2"><a href="#summary-of-verdicts">Summary of verdicts</a></li></ol></details></nav><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Method</a> · <span class="mono">zk/_lit/L-04.md</span></p><h1>L-04: literature check of FINDINGS #80 and #81 (errata note 03 §3.2 and §4)</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p>
+<p>Checker L-04, 2026-12-21. Claims are taken as corrected in <a class="ref" href="../method/V-02.html">V-02</a> (<a class="ref" href="../method/findings.html#f-80">#80</a>, <a class="ref" href="../method/findings.html#f-81">#81</a>) and as they appear in <code><a class="ref" href="../writings/errata.html">writing/03-errata.md</a></code> §3.2 (Proposition 3.2) and §4. The originals were re-read in <code>corpus/text/1985_01_covering_radius.txt</code> (Lemma 16, Corollaries 17–18, open problem (ii)) and <code>corpus/text/1985_06_isometric.txt</code> (p. 532, line “cof(K₂) = 2”).</p>
+<p>Tools used: web search; OpenAlex (work records, abstracts, <code>cites:</code> citing-work lists); the Semantic Scholar Graph API (citation lists with citing-sentence contexts); the arXiv API and arXiv full texts (pdftotext); the MaRDI portal (zbMATH-derived “cites” and “cited in” lists); free full texts on author or institutional sites. These were Cohen–Lobstein–Sloane 1986 from neilsloane.com, the van Wee and Struik theses from TU/e, and Bapat–Kirkland–Neumann from a UC Davis page. A disputed line in the van Wee thesis was checked against the page image.</p>
+<p><strong>Access limits.</strong></p>
+<ul>
+<li>ScienceDirect returned 403, and the auto-mode classifier refused a direct PDF download. So I could not read the full texts of Brualdi–Pless (Discrete Math. 1990) or Calderbank (JCTA 1990). Their statements come from abstracts and the Duke Scholars record.</li>
+<li>IEEE Xplore full texts were not available. For Adams 1986, Hou 1990 and Hou 1991 I had only the abstracts, so the exact constant in Adams’s norm bound is unconfirmed.</li>
+<li>These were also unreachable: the Syracuse tech-report version of the survey “Covering radius 1985–1994” (403; curl refused by the classifier); the CORE record (403); Lobstein’s homepage (403, redirect); zbmath.org (403); and the zbMATH Open API (502 on two attempts). MathSciNet was not tried (subscription). web.archive.org was blocked. The Europe PMC full text of the 1984 PNAS note gave HTTP 500, but the note is in the local corpus (1984_01).</li>
+<li>The Cohen–Honkala–Litsyn–Lobstein book <em>Covering Codes</em> (1997) and Bapat’s <em>Graphs and Matrices</em> were not available in full text.</li>
+</ul>
+<hr />
+<h2 id="80-a-lemma-16-and-corollary-17-of-grahamsloane-1985-fail-for">#80(a): Lemma 16 and Corollary 17 of Graham–Sloane 1985 fail for non-linear C₀</h2>
+<p><strong>Exact claim (03 §3.2, Proposition 3.2; <a class="ref" href="../method/V-02.html">V-02</a>).</strong> Lemma 16 (“Let C₀ be any code, a ∉ C₀, C = C₀ ∪ (a+C₀). If dist(x,C₀) = r, the covering radius of C is at least [r/3]”) holds for linear C₀ but fails for non-linear C₀.</p>
+<ul>
+<li>The family: n = 2k+1, C₀ = {wt ≤ k}, a = 1ⁿ, C = F₂ⁿ. Then R(C) = 0 &lt; ⌊(k+1)/3⌋ for k ≥ 2.</li>
+<li>The same holds for Corollary 17 (“If C is any code…”, index-2 subcode radius ≤ 3R+2). For C = F₂⁷, C₀ = {wt ≤ 3} has radius 4 &gt; 3R+2 = 2.</li>
+<li>The question: has this scope remark, the counterexample, or a correction been published?</li>
+</ul>
+<p><strong>Searches.</strong></p>
+<ol type="1">
+<li><code>Graham Sloane covering radius "Lemma 16" OR "Corollary 17" index 2 subcode nonlinear code counterexample "3R+2"</code></li>
+<li><code>nonlinear binary code union of two translates "C_0 ∪ (a + C_0)" covering radius of C_0 not bounded in terms of covering radius of C, linearity needed</code></li>
+<li><code>covering radius of a subcode of index 2 at most twice the covering radius plus one linear binary code Adams 1986 Graham Sloane question</code> (extended)</li>
+<li><code>"Covering Codes" Cohen Honkala Litsyn Lobstein normal codes "Adams" subcode norm bound linear code "2R + 1"</code></li>
+<li><code>Kilby Sloane "On the covering radius problem for codes II" normal abnormal codes pdf neilsloane.com</code></li>
+<li>Citing-papers check:
+<ul>
+<li>OpenAlex <code>filter=cites:W2136319083</code> (Graham–Sloane 1985; 192 citing works, 188 listed and titles scanned, with subcode, norm and abnormal titles pulled out);</li>
+<li>OpenAlex and Semantic Scholar citers of Adams 1986 (10–12 works), with citation contexts;</li>
+<li>full-text grep of Cohen–Lobstein–Sloane 1986 (neilsloane.com/doc/Me127.pdf), van Wee’s thesis (pure.tue.nl/ws/files/1995874/353803.pdf), Struik’s thesis (pure.tue.nl/ws/files/2274131/425174.pdf) and Ellis arXiv:math/0409171 for “subcode”, “Lemma 16”, “index 2”, “Adams”, “3R”.</li>
+</ul></li>
+</ol>
+<p><strong>Findings.</strong></p>
+<ul>
+<li>No published source states that Graham–Sloane’s Lemma 16 or Corollary 17 is false for non-linear C₀. No source gives the {wt ≤ k} ∪ {wt ≥ k+1} = F₂ⁿ example or anything equivalent.</li>
+<li><strong>Every successor result restricts itself to linear codes in its statement</strong>, which is the scope correction made implicitly:
+<ul>
+<li>Adams 1986, abstract: “These results hold for all linear codes over GF(2)”.</li>
+<li>Calderbank 1990: “Let C be a binary linear code…”.</li>
+<li>Hou 1991: “Let C be a binary linear code…”.</li>
+<li>Cohen–Lobstein–Sloane 1986, Lemma 17, which is a different lemma about the coordinate subcodes C₀⁽ⁱ⁾, C₁⁽ⁱ⁾: its lead-in says “Note that since C is linear, CR(C₀⁽ⁱ⁾) = CR(C₁⁽ⁱ⁾)”. This is the very translation step that Lemma 16’s proof needs.</li>
+</ul></li>
+<li>Nearby but different non-linear phenomena are published:
+<ul>
+<li>Kilby–Sloane 1987 (abstract: “Examples of abnormal nonlinear codes are given”).</li>
+<li>G. J. M. van Wee, “More binary covering codes are normal”, IEEE Trans. Inform. Theory 36 (1990) 1466–1470, reprinted in his 1991 thesis, Ch. 4 §IV, Theorem 4. It generalises Frankl’s construction to non-linear codes with N⁽ⁱ⁾(C) ≥ 3R+1 for every i.</li>
+<li>These concern the norm with respect to coordinate subcodes. They do not concern Lemma 16’s arbitrary index-2 split, and they do not contradict Corollary 18 (N ≤ 4R+2).</li>
+</ul></li>
+<li>Side note: the same van Wee page (thesis p. 80) records a <em>different</em> published slip. Hou found a mistake in the proof of Kilby–Sloane II, Th. 16 (normality of codes with d ≤ 5).</li>
+</ul>
+<p><strong>Verdict: NOT-FOUND</strong> for an explicit statement, counterexample or erratum. Confidence that the explicit remark is unpublished: <strong>medium</strong>. The book <em>Covering Codes</em> (1997, Ch. 4) and the 1985–1994 survey could not be read, and they might mention it in passing. The restriction to linear codes is, however, implicit in all of the follow-up literature.</p>
+<hr />
+<h2 id="80-b-index-2-subcode-radius-2r-1-sharp-and-norm-3r-1-for-lin">#80(b): index-2 subcode radius ≤ 2R+1 (sharp) and norm ≤ 3R+1 for linear codes (open problem (ii))</h2>
+<p><strong>Exact claim (<a class="ref" href="../method/V-02.html">V-02</a>; ledger row 80).</strong> For a binary linear code C with covering radius R and a subcode C₀ of index 2:</p>
+<ul>
+<li>R(C₀) ≤ 2R+1, and this is sharp;</li>
+<li>hence N ≤ 3R+1;</li>
+<li>this answers Graham–Sloane open problem (ii) (p. 48: “Lemma 16 and Corollaries 17, 18 seem quite weak…”).</li>
+</ul>
+<p><a class="ref" href="../method/V-02.html">V-02</a> guessed that it is “likely known (Cohen–Lobstein–Sloane 1986)”.</p>
+<p><strong>Searches.</strong></p>
+<ol type="1">
+<li><code>Cohen Lobstein Sloane "Further results on the covering radius of codes" subcode codimension one 2R+1</code> (extended)</li>
+<li><code>Adams "Subcodes and covering radius" IEEE Transactions on Information Theory 1986</code></li>
+<li><code>"covering radius" linear code subcode of codimension one "2R+1" Adams norm "3R+1"</code></li>
+<li><code>Calderbank "Covering radius and the chromatic number of Kneser graphs" subcode index 2 covering radius bound</code></li>
+<li><code>Brualdi Pless "On the covering radius of a code and its subcodes" abstract "2ρ(C)+1" OR "2R+1" codimension i</code></li>
+<li><code>Huffman Pless "Fundamentals of Error-Correcting Codes" covering radius of subcodes "codimension" "2ρ(C) + 1" OR "2\rho(C)+1" Adams Calderbank</code> (extended)</li>
+<li><code>"norm" binary linear code "at most 3R+1" OR "≤ 3R + 1" OR "N ≤ 3R+1" covering radius Adams</code></li>
+<li><code>"Covering radius 1985-1994" Cohen Litsyn Lobstein Mattson pdf</code></li>
+<li>Full text of Cohen–Lobstein–Sloane 1986 (pdftotext), grepped for subcode, 2R+1, 3R, [10] (= Graham–Sloane), Lemma/Theorem 15–24.</li>
+<li>OpenAlex <code>search=covering radius of subcodes of a code</code>. Also the citing works of Adams 1986: OpenAlex <code>cites:W2140637545</code>, 10 works, and Semantic Scholar, 10 works with contexts.</li>
+<li>Duke Scholars record of Calderbank 1990 (scholars.duke.edu/publication/763272); MaRDI record Publication:805622 (zbMATH 0729.05017).</li>
+<li>Van Wee’s thesis, Ch. 4 (= IEEE IT 36 (1990) 1466–1470), p. 80, checked on the page image.</li>
+</ol>
+<p><strong>Findings.</strong></p>
+<ul>
+<li><strong>Cohen–Lobstein–Sloane 1986 does <em>not</em> contain the bound.</strong>
+<ul>
+<li>I read the full text. Section IV (“Normal linear codes”) has Lemma 17: if CR(C₀⁽ⁱ⁾) ≤ R+2 then C is normal. It also has Lemma 18: for a good coordinate, CR(C₀⁽ⁱ⁾) ≤ R+d.</li>
+<li>There is no general index-2 bound R(C₀) ≤ 2R+1, and no norm bound 3R+1.</li>
+<li><strong><a class="ref" href="../method/V-02.html">V-02</a>’s attribution is wrong.</strong></li>
+</ul></li>
+<li><strong>The bound is due to M. J. Adams (1986), published in the same IEEE issue as CLS 1986 (IT-32 no. 5, pp. 700–701).</strong>
+<ul>
+<li>Abstract, verbatim (OpenAlex/IEEE): “A sharp lower bound on the covering radius of a linear, binary code is given in terms of the covering radius of any subcode of index two. An upper bound on the norm of a code is then derived. These results hold for all linear codes over GF(2).”</li>
+<li>The “sharp lower bound on R(C) in terms of R(C₀)” is R(C) ≥ (R(C₀)−1)/2, i.e. R(C₀) ≤ 2R+1, as the generalisations below confirm.</li>
+<li>Adams is a direct answer to Graham–Sloane’s open problem (ii): it cites Graham–Sloane 1985 (OpenAlex) and improves both Corollary 17 (3R+2 → 2R+1) and Corollary 18’s norm bound.</li>
+<li>The exact constant of Adams’s norm bound is <strong>not confirmed</strong> (paywall). The natural consequence of the subcode bound is N ≤ R + (2R+1) = 3R+1, as in the ledger.</li>
+</ul></li>
+<li><strong>Generalisations to codimension i:</strong>
+<ul>
+<li>Brualdi–Pless, Discrete Math. 83 (1990) 189–199: ρ(C₀) ≤ (i+1)ρ(C) + i, which is 2ρ+1 at i = 1. This is from the publisher’s abstract snippet; the full text was not read.</li>
+<li>Calderbank, JCTA 54 (1990) 129–131: R₀ ≤ 2R + 2i − 1, which is 2R+1 at i = 1. This is the verbatim abstract via Duke Scholars, and the proof uses Kneser-graph chromatic numbers. MaRDI lists Adams 1986 and Brualdi–Pless 1990 among its cited works.</li>
+<li>Hou, IEEE IT 37 (1991) 1706–1707, “On the covering radius of subcodes of a code”: a further bound in R and i that reduces to the sphere-covering bound when C₀ = {0}.</li>
+</ul></li>
+<li><strong>The norm bound 3R+1 has been superseded.</strong>
+<ul>
+<li>Van Wee 1990 (thesis p. 80, page image checked) reports that X. Hou “proved the general bound N(C) ≤ 3R − 2, for any binary linear code C with covering radius R, (R ≥ 3)”. The reference is X. Hou, “Some results on the norm of codes”, IEEE IT 36 (1990) 683–685.</li>
+<li>The abstract of that paper says it gives “two upper bounds for the norm N(C) of a binary linear code C with minimal weight d and covering radius R”, the second implying normality for R = 3.</li>
+<li>So for R ≥ 3, N ≤ 3R−2 is known and is better than 3R+1. Whether every binary linear code is normal (N ≤ 2R+1) was still open in the sources I saw. Baicheva 2011 proved normality for lengths ≤ 18 or redundancy ≤ 10 (Adv. Math. Commun. 5 (2011) 681, title only).</li>
+</ul></li>
+<li>The sharpness example ({0ⁿ,1ⁿ}, n = 2R+1, C₀ = {0}) is the obvious one. Adams’s abstract already says “sharp”.</li>
+</ul>
+<p><strong>Verdict: KNOWN.</strong></p>
+<ul>
+<li>R(C₀) ≤ 2R+1 for index-2 subcodes of binary linear codes, sharp: Adams 1986. It is generalised by Brualdi–Pless 1990, Calderbank 1990 and Hou 1991.</li>
+<li>The norm bound: Adams 1986 derived one (constant unconfirmed, presumably 3R+1). Hou 1990 has N ≤ 3R−2 for R ≥ 3.</li>
+<li><strong>EXTERNAL-WRONG</strong> for <a class="ref" href="../method/V-02.html">V-02</a>’s attribution to Cohen–Lobstein–Sloane 1986.</li>
+<li>Novelty: none. The errata note should cite Adams (and Calderbank or Brualdi–Pless) as the published answer to open problem (ii).</li>
+</ul>
+<hr />
+<h2 id="81-priority-grahamwinkler-1985-p-532-prints-cof-d-k2-2-the-c">#81 (priority): Graham–Winkler 1985 p. 532 prints cof(D(K₂)) = 2; the correct value is −2</h2>
+<p><strong>Exact claim (03 §4; <a class="ref" href="../method/V-02.html">V-02</a>).</strong> Trans. AMS 288 (1985) p. 532: “…each being a single edge K₂ having det(D(K₂)) = −1, cof(K₂) = 2.”</p>
+<ul>
+<li>D(K₂) = [[0,1],[1,0]] has cofactor sum −2. This is the value used in Graham–Hoffman–Hosoya 1977, p. 88.</li>
+<li>With +2, the block formula would give det D(T_n) = −n2ⁿ⁻¹, which has the wrong sign for even n.</li>
+<li>The 1986 corrigendum (Trans. AMS 294, p. 379) adds V² to Theorems 4–6 and does not touch this line.</li>
+<li>The question: is the misprint noted anywhere?</li>
+</ul>
+<p><strong>Searches.</strong></p>
+<ol type="1">
+<li><code>"Graham" "Winkler" "cof" distance matrix blocks "K_2" cofactor sum misprint OR erratum OR "should be -2"</code> (extended)</li>
+<li><code>"cof(K2)" OR "cof(K_2)" OR "cof D(K_2)" distance matrix tree blocks determinant</code></li>
+<li><code>Graham Hoffman Hosoya distance matrix directed graph cofactor sum block "cof D" tree "(-2)^{n-1}" OR "(−2)^n" Bapat "Graphs and Matrices"</code></li>
+<li><code>"On isometric embeddings of graphs" Graham Winkler zbMATH OR MaRDI review Zbl 1985 Trans. Amer. Math. Soc. 288</code></li>
+<li><code>Bapat Kirkland Neumann "On distance matrices and Laplacians" weighted tree cofactor sum distance matrix Graham Winkler blocks</code></li>
+<li>Citing-papers check:
+<ul>
+<li>OpenAlex <code>filter=cites:W2065017308</code> (Graham–Winkler 1985; 163 works listed, titles scanned for distance-matrix, cofactor, determinant and Cayley–Menger topics);</li>
+<li>OpenAlex citers of the 1984 PNAS announcement W2004435782 (17);</li>
+<li>Semantic Scholar citations of 10.1090/S0002-9947-1985-0776391-5 with citing-sentence contexts (195 records), filtered for cof, determinant, block, K₂, sign, error;</li>
+<li>the MaRDI “cited in” list (zbMATH 0576.05017; 88 titled entries).</li>
+</ul></li>
+<li>Full-text greps (for cof, Winkler, misprint, typo, erratum, corrig):
+<ul>
+<li>Doust–Robertson–Stoneham–Weston arXiv:2005.09205; Doust–Wolf arXiv:2109.07052; Doust–Weston arXiv:2404.06684;</li>
+<li>Choudhury–Khare arXiv:1903.11566; arXiv:2309.08691; Cheng–Lin arXiv:1805.10269; Zhou–Ding–Jia arXiv:1701.04162; Hao Chen arXiv:1203.2131; arXiv:1512.04160; 2112.06994; 1808.10509;</li>
+<li>Bapat–Kirkland–Neumann (LAA 401, 2005).</li>
+</ul></li>
+<li>Local check: the 1984 PNAS announcement (corpus 1984_01) has no cofactor statement, so the misprint is only in the Trans. AMS paper.</li>
+</ol>
+<p><strong>Findings.</strong></p>
+<ul>
+<li><strong>Nobody has noted the misprint.</strong>
+<ul>
+<li>The zbMATH entry 0576.05017 has no review text on MaRDI, and the zbMATH page itself was unreachable.</li>
+<li>No Semantic Scholar citation context mentions the cofactor line.</li>
+<li>The distance-matrix papers citing Graham–Winkler whose full text I read (DRSW 2021, Doust–Wolf 2022, Doust–Weston 2025, Hao Chen 2015) neither repeat nor correct “cof(K₂) = 2”. The Aouchiche–Hansen survey “Distance spectra of graphs: a survey” (LAA 2014) cites Graham–Winkler per MaRDI but was not read.</li>
+<li>The tree-cofactor papers I read (Choudhury–Khare arXiv:1903.11566, arXiv:2309.08691, Bapat–Kirkland–Neumann 2005) do not cite Graham–Winkler. Sivasubramanian’s q-analogue papers were seen only as search snippets.</li>
+</ul></li>
+<li><strong>The correct value −2 is in print in other sources:</strong>
+<ul>
+<li>Graham–Hoffman–Hosoya 1977, p. 88.</li>
+<li>Doust–Weston (Aequationes Math. 2025, arXiv:2404.06684), intro (ii): “Graham, Hoffman and Hosoya showed that the cofactor sum cof(D_T) equals (−2)ⁿ”.</li>
+<li>Doust–Weston Corollary 5.6: cof(D_X) = (−1)ⁿ 2ⁿ Π w_k det(B̂)². At n = 1 (K₂ ⊂ H₁) this gives −2.</li>
+<li>Several sources give det D(T) = (−1)ⁿ n 2ⁿ⁻¹, which forces cof(K₂) = −2 through the block formula.</li>
+</ul></li>
+</ul>
+<p><strong>Verdict: NOT-FOUND.</strong> Confidence that the misprint has not been noted in print: <strong>medium-high</strong>. MathSciNet review MR0776391 (86f:05055b) was not read. It is a review of the embedding paper and unlikely to check this aside.</p>
+<hr />
+<h2 id="81-secondary-the-grahamwinkler-determinant-theorem-is-the-ca">#81 (secondary): the Graham–Winkler determinant theorem is the Cayley–Menger circumradius formula</h2>
+<p><strong>Exact claim (<a class="ref" href="../method/V-02.html">V-02</a>).</strong> Put the weighted points p_i = (√μ_k [k ∈ S_i])_k. They lie on a sphere with ρ² = Σμ/4, and:</p>
+<ul>
+<li>det D = (−1)ⁿ 2ⁿ⁻¹ (Σμ)(Πμ) V² (weighted Theorem 6 with the corrigendum’s V²);</li>
+<li>det D = −2ρ² det CM, and 1/(1ᵀD⁻¹1) = 2ρ².</li>
+</ul>
+<p>This gives a short proof of Theorem 6, which Graham–Winkler stated without proof.</p>
+<p><strong>Searches.</strong></p>
+<ol type="1">
+<li><code>Graham Winkler determinant distance matrix Hamming cube "circumradius" OR "Cayley-Menger" simplex squared Euclidean distance</code> (extended)</li>
+<li>arXiv API <code>ti:Hamming AND ti:cube AND ti:distance</code>, which led to the full texts of arXiv:2005.09205 and arXiv:2109.07052.</li>
+<li>Full text of arXiv:2404.06684 (Doust–Weston, weighted Hamming cubes).</li>
+<li>Full text of Hao Chen, arXiv:1203.2131 (cites [GW85] beside Menger and Gower on Cayley–Menger matrices).</li>
+<li>OpenAlex venue lookups for the three Doust et al. papers.</li>
+<li>The citing-papers check above (OpenAlex, Semantic Scholar contexts, MaRDI).</li>
+</ol>
+<p><strong>Findings.</strong></p>
+<ul>
+<li><strong>Doust–Wolf 2022, Theorem 1.1 and §4.</strong> For an affinely independent X ⊆ Hₙ: ⟨D⁻¹1,1⟩⁻¹ = n/2 − 2 d₂(h, Z_X)², with h = (½,…,½). They interpret this through the sphere through X in its affine hull, of radius r with r² = n/4 − d₂(h,Z_X)². Via Nickolas–Wolf’s M(X) = 2r² this is exactly 1/(1ᵀD⁻¹1) = 2ρ² for the unweighted case.</li>
+<li><strong>Doust–Weston 2025 (weighted Hamming cubes H_W).</strong>
+<ul>
+<li>They use the S-embedding x ↦ W^{1/2} x̂, i.e. the same √w_k coordinates as <a class="ref" href="../method/V-02.html">V-02</a>. The image lies on the sphere with centre h = ½(√w₁,…,√wₙ) and r² = ¼ Σ w_k. Hence M(X) = ½ Σ w_k for affinely independent (n+1)-point X.</li>
+<li>Theorem 3.5: det(D_X) = (−1)ⁿ 2ⁿ⁻¹ (Σ w_k)(Π w_k) det(B̂)². This is Graham–Winkler’s weighted Theorem 6 with the corrigendum’s V², and it comes with a proof (Gram matrices).</li>
+<li>Corollary 5.6 gives the cofactor sum.</li>
+<li>Doust–Weston present Theorem 3.5 as “an extension of [Bapat–Kirkland–Neumann] from trees”. They cite Graham–Winkler 1985 only for graph embeddings. They do not cite its Theorem 6, which stated the same formula without proof, or the corrigendum.</li>
+</ul></li>
+<li><strong>DRSW 2021</strong> re-derives the unweighted Graham–Winkler formula (with V²) via Gram matrices for arbitrary m+1 points (det D = (−1)^m 2^{m−1} det G ⟨G⁻¹u,u⟩).</li>
+<li>The phrase “Cayley–Menger” and the explicit identity det D = −2ρ² det CM do not appear in these papers in connection with Graham–Winkler. The circumradius formula itself is classical. The sphere/M-constant route (Nickolas–Wolf) is the published counterpart.</li>
+</ul>
+<p><strong>Verdict: PARTLY-KNOWN, close to KNOWN.</strong></p>
+<ul>
+<li>A published proof of the weighted Theorem 6 with V² exists (Doust–Weston 2025, Thm 3.5).</li>
+<li>The sphere-radius interpretation 1/(1ᵀD⁻¹1) = 2r² is published (Doust–Wolf 2022 for Hₙ; Doust–Weston 2025 for H_W, with r² = Σw/4).</li>
+<li>What appears new is only the packaging: naming it as the Cayley–Menger circumradius identity, and observing that Theorem 6 was stated, unproved, in 1985. Novelty confidence for that packaging: <strong>low</strong>.</li>
+</ul>
+<hr />
+<h2 id="bibliography-sources-relied-on">Bibliography (sources relied on)</h2>
+<ul>
+<li>M. J. Adams, “Subcodes and covering radius (Corresp.)”, <em>IEEE Trans. Inform. Theory</em> <strong>32</strong> (1986), no. 5, 700–701. DOI 10.1109/TIT.1986.1057229.</li>
+<li>G. D. Cohen, A. C. Lobstein, N. J. A. Sloane, “Further results on the covering radius of codes”, <em>IEEE Trans. Inform. Theory</em> <strong>32</strong> (1986), no. 5, 680–694. DOI 10.1109/TIT.1986.1057227. (Full text: neilsloane.com/doc/Me127.pdf.)</li>
+<li>A. R. Calderbank, “Covering radius and the chromatic number of Kneser graphs”, <em>J. Combin. Theory Ser. A</em> <strong>54</strong> (1990), no. 1, 129–131. DOI 10.1016/0097-3165(90)90011-K. zbMATH 0729.05017.</li>
+<li>R. A. Brualdi, V. S. Pless, “On the covering radius of a code and its subcodes”, <em>Discrete Math.</em> <strong>83</strong> (1990), no. 2–3, 189–199. DOI 10.1016/0012-365X(90)90004-2.</li>
+<li>X.-D. Hou, “Some results on the norm of codes”, <em>IEEE Trans. Inform. Theory</em> <strong>36</strong> (1990), no. 3, 683–685. DOI 10.1109/18.54891.</li>
+<li>X.-D. Hou, “On the covering radius of subcodes of a code”, <em>IEEE Trans. Inform. Theory</em> <strong>37</strong> (1991), no. 6, 1706–1707. DOI 10.1109/18.104338.</li>
+<li>G. J. M. van Wee, “More binary covering codes are normal”, <em>IEEE Trans. Inform. Theory</em> <strong>36</strong> (1990), no. 6, 1466–1470. DOI 10.1109/18.59947. (Reprinted in G. J. M. van Wee, <em>Covering codes, perfect codes, and codes from algebraic curves</em>, PhD thesis, TU Eindhoven, 1991, DOI 10.6100/IR353803, Ch. 4; the Hou bound is quoted on p. 80.)</li>
+<li>K. E. Kilby, N. J. A. Sloane, “On the covering radius problem for codes II. Codes of low dimension; normal and abnormal codes”, <em>SIAM J. Algebraic Discrete Methods</em> <strong>8</strong> (1987), no. 4, 619–627. DOI 10.1137/0608050.</li>
+<li>R. L. Graham, A. J. Hoffman, H. Hosoya, “On the distance matrix of a directed graph”, <em>J. Graph Theory</em> <strong>1</strong> (1977), 85–88. DOI 10.1002/jgt.3190010116.</li>
+<li>I. Doust, G. Robertson, A. Stoneham, A. Weston, “Distance matrices of subsets of the Hamming cube”, <em>Indag. Math.</em> <strong>32</strong> (2021), no. 3, 646–657. DOI 10.1016/j.indag.2021.01.004. arXiv:2005.09205.</li>
+<li>I. Doust, R. Wolf, “A problem on distance matrices of subsets of the Hamming cube”, <em>Proc. Amer. Math. Soc. Ser. B</em> <strong>9</strong> (2022), 125–134. DOI 10.1090/bproc/122. arXiv:2109.07052.</li>
+<li>I. Doust, A. Weston, “Beyond trees: the metric geometry of subsets of weighted Hamming cubes”, <em>Aequationes Math.</em> <strong>100</strong> (2026), no. 1, art. 11 (online 2025-12-29). DOI 10.1007/s00010-025-01254-6. arXiv:2404.06684.</li>
+<li>P. Nickolas, R. Wolf, “Distance geometry in quasihypermetric spaces. III”, <em>Math. Nachr.</em> <strong>284</strong> (2011). (Cited by Doust–Wolf and Doust–Weston for M(X) = 2r²; not read.)</li>
+</ul>
+<hr />
+<h2 id="summary-of-verdicts">Summary of verdicts</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Verdict</th>
+<th>Key source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>80(a)</td>
+<td>NOT-FOUND (medium)</td>
+<td>No explicit non-linear counterexample or erratum for Lemma 16 / Cor. 17; all successors (Adams 1986, Calderbank 1990, Hou 1991) state “binary linear”</td>
+</tr>
+<tr>
+<td>80(b)</td>
+<td><strong>KNOWN</strong></td>
+<td>Adams, IEEE IT 32 (1986) 700–701: R(C₀) ≤ 2R+1, sharp, plus a norm bound. Generalised by Brualdi–Pless 1990 and Calderbank 1990 (2R+2i−1). Norm improved to N ≤ 3R−2 for R ≥ 3 by Hou 1990</td>
+</tr>
+<tr>
+<td>80(b) attribution</td>
+<td>EXTERNAL-WRONG</td>
+<td>Cohen–Lobstein–Sloane 1986 does not contain the bound (full text read)</td>
+</tr>
+<tr>
+<td>81 misprint</td>
+<td>NOT-FOUND (medium-high)</td>
+<td>No erratum or later remark. Correct −2 in GHH 1977 and implied by Doust–Weston 2025 Cor. 5.6</td>
+</tr>
+<tr>
+<td>81 connection</td>
+<td>PARTLY-KNOWN (close to KNOWN)</td>
+<td>Doust–Weston 2025 Thm 3.5 proves weighted Thm 6 with V²; Doust–Wolf 2022: 1/⟨D⁻¹1,1⟩ = 2r² (sphere radius)</td>
+</tr>
+</tbody>
+</table></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

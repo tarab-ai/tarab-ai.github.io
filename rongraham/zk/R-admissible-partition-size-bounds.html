@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admissible partition size bounds · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-admissible-partition-size-bounds</span></p><h1>Admissible partition size bounds</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1966_01_finite_set.html">P-1966_01_finite_set</a></dd></dl><p><strong>Statement.</strong> Let <span class="math inline">P:P_1,\dots,P_k</span> (with <span class="math inline">|P_1|\le\dots\le|P_k|</span>) be an <em>admissible</em> partition of <span class="math inline">I_n=\{1,\dots,n\}</span>, i.e. one having a conjugate <span class="math inline">P&#39;</span>, and let <span class="math inline">m=|P_k|</span>, <span class="math inline">n_j=\#\{i:|P_i|=j\}</span>. Then</p>
+<ol type="1">
+<li>(Lemma 1) <span class="math inline">|P_k|=|P&#39;_{k&#39;}|</span>: the largest blocks of <span class="math inline">P</span> and <span class="math inline">P&#39;</span> have the same size;</li>
+<li>(Lemma 2) the set of block sizes is <span class="math inline">C(P)=\{1,2,\dots,m\}</span>;</li>
+<li>(Lemma 3) <span class="math inline">n_j\le\lfloor m/j\rfloor</span> for every <span class="math inline">j</span>;</li>
+<li>(Theorem 1) <span class="math inline">\dfrac{m(m+1)}2\le n\le\sum_{j=1}^mj\Bigl\lfloor\dfrac mj\Bigr\rfloor</span>, i.e. <span class="math inline">A(m)\le n\le J(m)</span>.</li>
+</ol>
+<p>All by one counting principle: the elements of blocks of size <span class="math inline">j</span> in <span class="math inline">P</span> (<span class="math inline">j\,n_j</span> of them) must lie in blocks of pairwise different sizes in <span class="math inline">P&#39;</span>, and <span class="math inline">P&#39;</span> has only <span class="math inline">m</span> different sizes (p.218 [pdf 4]).</p>
+<p>The upper bound is attained: “by extending the construction used in Theorem 3, it is possible to form an admissible partition <span class="math inline">P</span> of <span class="math inline">I_n</span> with <span class="math inline">|P_k|=m</span> and <span class="math inline">n=J(m)</span>” (p.222; no details).</p>
+<p>The converse of 1–3 is false: <span class="math inline">n=28</span> with <span class="math inline">(n_1,\dots,n_6)=(1,3,2,1,1,1)</span> is not admissible (pp.222–223 [pdf 8–9]).</p>
+<p>Also (p.223): <span class="math inline">J(m)=\sum_{j=1}^m\sigma(j)\sim\frac{\pi^2}{12}m^2+O(m\log m)</span> [ocr-reconstructed], cf. LeVeque.</p>
+<p><strong>Context.</strong> The necessity half of <a class="wl wl-R" href="../zk/R-conjugate-partitions-exist-iff-n-not-2-5-9.html" title="Conjugate partitions exist iff n not 2 5 9">R-conjugate-partitions-exist-iff-n-not-2-5-9</a>.</p>
+<p>[reader-computation] In matrix terms (<a class="wl wl-T" href="../zk/T-zero-one-matrix-with-prescribed-line-sums.html" title="Zero one matrix with prescribed line sums">T-zero-one-matrix-with-prescribed-line-sums</a>) the <span class="math inline">n=28</span> vector fails because no column-sum vector <span class="math inline">(j\,n&#39;_j)</span> satisfies Gale–Ryser against the row sums <span class="math inline">(1,6,6,4,5,6)</span>. It is the only failure for <span class="math inline">m\le11</span>; further failures at <span class="math inline">m=12</span> (5) and <span class="math inline">m=18</span> (3).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1966_01_finite_set.html" title="On Partitions of a Finite Set">P-1966_01_finite_set</a> pp.218–219 [pdf 4–5]; pp.222–223 — introduced</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>poses</code> → <a class="wl wl-Q" href="../zk/Q-admissible-partition-for-every-n-between-A-m-and-J-m.html" title="Admissible partition for every n between A m and J m">Q-admissible-partition-for-every-n-between-A-m-and-J-m</a> — whether the interval <span class="math inline">[A(m),J(m)]</span> is filled.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1966_01_finite_set.html">On Partitions of a Finite Set</a></li><li><a class="wl wl-P" href="../papers/P-1968_02_semigroups.html">Maximal Subsemigroups of Finite Semigroups</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-partitions.html">Partitions of integers (with side conditions)</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-conjugate-partitions-exist-iff-n-not-2-5-9.html">R-conjugate-partitions-exist-iff-n-not-2-5-9</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-admissible-partition-for-every-n-between-A-m-and-J-m.html">Q-admissible-partition-for-every-n-between-A-m-and-J-m</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-conjugate-partitions.html">O-conjugate-partitions</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-02.html">Batch 02</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

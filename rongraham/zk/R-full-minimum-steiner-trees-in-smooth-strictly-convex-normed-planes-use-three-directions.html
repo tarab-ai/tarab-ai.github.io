@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full minimum steiner trees in smooth strictly convex normed planes use three directions · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-full-minimum-steiner-trees-in-smooth-strictly-convex-normed-planes-use-three-directions</span></p><h1>Full minimum steiner trees in smooth strictly convex normed planes use three directions</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1993_05_steiner.html">P-1993_05_steiner</a></dd></dl><p><strong>Statement.</strong> (Du–Gao–Graham–Liu–Wan 1993, Theorem 1, p.353 [pdf 3].) If the unit disk <span class="math inline">D</span> of a normed plane has differentiable and strictly convex boundary, then every full minimum Steiner tree has all its edges in three fixed directions <span class="math inline">OA,OB,OC</span> forming a “consistent triple” (each Steiner point is the Fermat point of its neighbours with respect to <span class="math inline">\|\cdot\|_D</span>).</p>
+<p><strong>Proof idea.</strong> Lemma 1: under differentiability every Steiner point has degree 3, and the three unit vectors of its edges are determined (via the dual triangle <span class="math inline">A^*B^*C^*</span>, whose centroid is <span class="math inline">O</span>). Lemma 2 (the dual of “one side determines an equilateral triangle”): for strictly convex <span class="math inline">D</span>, one direction determines the other two. So adjacent Steiner points share the same triple.</p>
+<p><strong>Context.</strong> The Euclidean case (120° angles, three directions in a full tree) is the model; the theorem fails for polygonal norms (e.g. rectilinear trees use two directions). The dual norm enters through <span class="math inline">\|\cdot\|_{D^{**}}=\|\cdot\|_D</span> (p.354), which motivates <a class="wl wl-Q" href="../zk/Q-steiner-ratio-of-a-norm-equals-that-of-its-dual.html" title="Steiner ratio of a norm equals that of its dual">Q-steiner-ratio-of-a-norm-equals-that-of-its-dual</a>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1993_05_steiner.html" title="Minimum Steiner Trees in Normed Planes">P-1993_05_steiner</a> pp.353–354 [pdf 3–4] — proved</li>
+<li><a class="wl wl-P" href="../papers/P-1997_01_steiner_ratio.html" title="The Steiner Ratio for the Dual Normed Plane">P-1997_01_steiner_ratio</a> p.264 [pdf 4] — used (Lemma 2.4; Lemma 2.3 = consistent triples and the dual hexagon of six unit equilateral triangles) for the dual-norm theorem (batch 27)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>generalizes</code> → <a class="wl wl-T" href="../zk/T-equilateral-point-replacement-for-full-steiner-trees.html" title="Equilateral point replacement for full steiner trees">T-equilateral-point-replacement-for-full-steiner-trees</a> — the Euclidean three-direction structure of full trees.</li>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-steiner-minimal-tree.html" title="Steiner minimal tree">O-steiner-minimal-tree</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">3</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1993_05_steiner.html">Minimum Steiner Trees in Normed Planes</a></li><li><a class="wl wl-P" href="../papers/P-1995_05_steiner_minkowski.html">A Tight Lower Bound for the Steiner Ratio in Minkowski Planes</a></li><li><a class="wl wl-P" href="../papers/P-1997_01_steiner_ratio.html">The Steiner Ratio for the Dual Normed Plane</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-steiner-ratio-of-a-normed-plane-and-its-dual-agree-for-at-most-five-points.html">R-steiner-ratio-of-a-normed-plane-and-its-dual-agree-for-at-most-five-points</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-equilateral-point-replacement-for-full-steiner-trees.html">T-equilateral-point-replacement-for-full-steiner-trees</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-steiner-ratio-of-a-norm-equals-that-of-its-dual.html">Q-steiner-ratio-of-a-norm-equals-that-of-its-dual</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-25.html">Batch 25</a> · <a href="../method/batch-27.html">Batch 27</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

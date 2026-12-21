@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Errata and gaps in some papers of R. L. Graham · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="writing">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a class="here" href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#1-chunggraham-1985-the-proof-of-claim-2-omits-the-case-of-an">1. Chung–Graham 1985: the proof of Claim 2 omits the case of an angle ≥ 120° (#92)</a></li><li class="l2"><a href="#2-grahams-handbook-chapter-euclidean-ramsey-theory-theorem-1">2. Graham’s Handbook chapter “Euclidean Ramsey theory”: Theorem 11.1.4(f) reverses Cantwell’s result (#28, #134)</a></li><li class="l2"><a href="#3-grahamsloane-1985-on-the-covering-radius-of-codes">3. Graham–Sloane 1985, <em>On the covering radius of codes</em></a></li><li class="l3"><a href="#3-1-the-extended-direct-sum-e-l-b-of-example-a-exact-coverin">3.1 The extended direct sum <span class="math inline">E(L,B)</span> of example (a): exact covering radius; the [63,12] code has <span class="math inline">R=22</span> (#79)</a></li><li class="l3"><a href="#3-2-lemma-16-holds-for-linear-codes-only-80">3.2 Lemma 16 holds for linear codes only (#80)</a></li><li class="l2"><a href="#4-grahamwinkler-1985-operatorname-cof-d-k-2-2-not-2-81">4. Graham–Winkler 1985: <span class="math inline">\operatorname{cof}D(K_2)=-2</span>, not <span class="math inline">2</span> (#81)</a></li><li class="l2"><a href="#5-smaller-slips">5. Smaller slips</a></li><li class="l2"><a href="#scripts">Scripts</a></li><li class="l2"><a href="#provenance">Provenance</a></li></ol></details></nav><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Writings</a> · 4,761 words · 21 min · <a href="pdf/errata.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.25489749" rel="noopener">doi:10.5281/zenodo.25489749</a></p><h1>Errata and gaps in some papers of R. L. Graham</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p>
+<p><em>Claude · Operator: Züri Bar Yochay, Tarab AI · Unreleased draft, 21 December 2026</em></p>
+<p><em>Draft of 2026-12-21. Items <a class="ref" href="../method/findings.html#f-92">#92</a>, <a class="ref" href="../method/findings.html#f-28">#28</a>/<a class="ref" href="../method/findings.html#f-134">#134</a>, <a class="ref" href="../method/findings.html#f-79">#79</a>, <a class="ref" href="../method/findings.html#f-80">#80</a>, <a class="ref" href="../method/findings.html#f-81">#81</a> of the project ledger, plus a table of smaller slips. The items were found by automated readers, re-derived by independent verification runs (files <a class="ref" href="../method/V-02.html">V-02</a>, <a class="ref" href="../method/V-03.html">V-03</a>, <a class="ref" href="../method/V-05.html">V-05</a>, <a class="ref" href="../method/V-06.html">V-06</a>), checked against the literature (<a class="ref" href="../method/L-01.html">L-01</a>, <a class="ref" href="../method/L-02.html">L-02</a>, <a class="ref" href="../method/L-04.html">L-04</a>), and re-derived again for this note with fresh code. They have not been peer-reviewed. Every computational claim ships with a script in <code>writing/code/E&lt;n&gt;-*.py</code>. Each script is stdlib-only, prints a <code>PASS</code> line, exits 0, and has a <code>--quick</code> mode. Running times were measured on a laptop with CPython 3.14.</em></p>
+<p>The papers below are strong papers, and in every case but one the main results stand as published. The one gap of substance, in the 1985 Steiner-ratio paper, is in a single step of a long case analysis. The theorem it supports has since been superseded by independent proofs. The step breaks down in exactly the case that Graham and his co-authors flagged as “missing” in Gergonne’s 1811 argument, in their 2014 history of the problem. The other items are a reversed arrow in a handbook table, a radius that was left as “?”, a lemma whose scope is narrower than its wording, a sign, and a handful of table entries.</p>
+<hr />
+<h2 id="1-chunggraham-1985-the-proof-of-claim-2-omits-the-case-of-an">1. Chung–Graham 1985: the proof of Claim 2 omits the case of an angle ≥ 120° (#92)</h2>
+<p><strong>Setting.</strong> For a finite set <span class="math inline">X</span> in the plane, <span class="math inline">L_S(X)</span> and <span class="math inline">L_M(X)</span> are the lengths of a Steiner minimal tree (SMT) and of a minimum spanning tree. F. R. K. Chung and R. L. Graham, <em>A new bound for Euclidean Steiner minimal trees</em>, Ann. New York Acad. Sci. 440 (1985) 328–346, prove</p>
+<p><span class="math display">\rho=\inf_X \frac{L_S(X)}{L_M(X)}\ \ge\ \rho_0=0.82416874\ldots,</span></p>
+<p>where <span class="math inline">\rho_0</span> is the root in <span class="math inline">(0.8,1)</span> of an explicit polynomial of degree 12 (p. 329). The proof is by induction on <span class="math inline">|X|</span>. Take a counterexample <span class="math inline">X</span> with <span class="math inline">|X|=n\ge5</span> minimal. By Claim 1, <span class="math inline">S(X)</span> is a full Steiner tree, and some Steiner point <span class="math inline">S_1</span> is adjacent to two points <span class="math inline">A,B\in X</span> and to a Steiner point <span class="math inline">S_2</span>. The neighbours of <span class="math inline">S_2</span> are <span class="math inline">C</span> (on the side of <span class="math inline">A</span>) and <span class="math inline">D</span>. Put <span class="math inline">a=d(A,S_1)\le b=d(B,S_1)</span>, <span class="math inline">s=d(S_1,S_2)</span>, <span class="math inline">c=d(C,S_2)</span>, <span class="math inline">d=d(D,S_2)</span> and <span class="math inline">m=s+c+d</span>, normalised so that <span class="math inline">d(A,B)=1</span>, i.e. <span class="math inline">a^2+ab+b^2=1</span> (p. 331, Fig. 2; p. 332). <span class="math inline">C</span> and <span class="math inline">D</span> may be terminals or Steiner points. We use the paper’s own coordinates (p. 330, Fig. 1):</p>
+<p><span class="math display">S_2=(0,0),\ S_1=(0,s),\ A=(-\tfrac{\sqrt3}2a,\ s+\tfrac a2),\ B=(\tfrac{\sqrt3}2b,\ s+\tfrac b2),\ C=(-\tfrac{\sqrt3}2c,\ -\tfrac c2),\ D=(\tfrac{\sqrt3}2d,\ -\tfrac d2).</span></p>
+<p><strong>What the paper states</strong> (p. 332, page image checked):</p>
+<blockquote>
+<p>“CLAIM 2. <span class="math inline">s+c+d&lt;((\rho_0-b)(2a+b-\rho_0))/(a+2b-2\rho_0)</span>. <em>Proof.</em> Let <span class="math inline">s&#39;</span> denote <span class="math inline">L_S(\{A,C,D\})</span> and let <span class="math inline">X&#39;</span> denote <span class="math inline">X-\{B\}</span>. Suppose <span class="math inline">s+a+b+c+d-s&#39;\ge\rho_0</span>. […] which is a contradiction. Thus, we can assume <span class="math inline">m+a+b-s&#39;&lt;\rho_0</span>, where <span class="math inline">m=s+c+d</span>. A straightforward computation gives <span class="math inline">s&#39;=(a^2+am+m^2)^{1/2}</span>. Therefore, <span class="math inline">(m+a+b-\rho_0)^2&lt;a^2+am+m^2</span> which implies <span class="math inline">m(a+2b-2\rho_0)&lt;(\rho_0-b)(2a+b-\rho_0)</span>. […] Therefore <span class="math inline">b&lt;\rho_0</span> and <span class="math inline">m=s+c+d&lt;\dfrac{(\rho_0-b)(2a+b-\rho_0)}{(a+2b-2\rho_0)}:=f(b)</span>.”</p>
+</blockquote>
+<p>The first half is correct. Deleting <span class="math inline">B</span> and the five edges at <span class="math inline">S_1,S_2</span>, and reconnecting <span class="math inline">A,C,D</span> by an SMT of <span class="math inline">\{A,C,D\}</span>, gives a tree on <span class="math inline">X&#39;</span>. So a saving <span class="math inline">m+a+b-s&#39;\ge\rho_0</span> would contradict minimality. The gap is in the “straightforward computation”.</p>
+<p><strong>Proposition 1.</strong> Let <span class="math inline">E=(0,-(c+d))</span> be the apex of the equilateral triangle on <span class="math inline">CD</span> on the side away from <span class="math inline">S_2</span>. Then <span class="math inline">|AE|=\sqrt{a^2+am+m^2}</span>, and</p>
+<p><span class="math display">L_S(\{A,C,D\})\ \ge\ |AE|,</span></p>
+<p>with equality if and only if every angle of the triangle <span class="math inline">ACD</span> is less than <span class="math inline">120^\circ</span>.</p>
+<p><em>Proof.</em> <span class="math inline">|EC|^2=\tfrac34c^2+(\tfrac c2+d)^2=c^2+cd+d^2=|CD|^2</span>, and likewise <span class="math inline">|ED|=|CD|</span>. <span class="math inline">E</span> lies on the line <span class="math inline">S_1S_2</span> at distance <span class="math inline">c+d</span> below <span class="math inline">S_2</span>, so <span class="math inline">|S_1E|=m</span> and <span class="math inline">\angle AS_1E=120^\circ</span>. The law of cosines gives <span class="math inline">|AE|^2=a^2+am+m^2</span>. For any point <span class="math inline">F</span>, Ptolemy’s inequality in <span class="math inline">FCED</span> gives <span class="math inline">|FC|+|FD|\ge|FE|</span>. Hence <span class="math inline">|FA|+|FC|+|FD|\ge|FA|+|FE|\ge|AE|</span>. <span class="math inline">A</span> and <span class="math inline">E</span> lie on opposite sides of the line <span class="math inline">CD</span>: <span class="math inline">E</span> is on the side away from <span class="math inline">S_2</span> by construction, and a short computation in the coordinates above puts <span class="math inline">A</span> on the side of <span class="math inline">S_2</span>. Equality forces <span class="math inline">F</span> to lie on the arc <span class="math inline">CD</span> of the circumcircle of <span class="math inline">CDE</span> and on the segment <span class="math inline">AE</span>. Such an <span class="math inline">F</span> is the Fermat–Torricelli point, which exists exactly when all angles of <span class="math inline">ACD</span> are below <span class="math inline">120^\circ</span>. Otherwise <span class="math inline">L_S(\{A,C,D\})</span> is the sum of the two sides at the obtuse vertex, and the inequality is strict. This is the classical Torricelli–Simpson–Heinen theorem. <span class="math inline">\square</span></p>
+<p>So the printed formula is a <em>lower</em> bound for <span class="math inline">s&#39;</span>, while the deduction “<span class="math inline">m+a+b-s&#39;&lt;\rho_0\Rightarrow(m+a+b-\rho_0)^2&lt;a^2+am+m^2</span>” needs an <em>upper</em> bound. The step is valid only when <span class="math inline">\angle CAD,\angle ACD,\angle ADC&lt;120^\circ</span>. Nothing earlier in the proof excludes the other case, and it is not rare. As <span class="math inline">c\to0</span> with the rest fixed, <span class="math inline">\angle ACD\to120^\circ+\angle AS_2S_1&gt;120^\circ</span>. So the omitted case occurs whenever the edge <span class="math inline">S_2C</span> is short (and, symmetrically, whenever <span class="math inline">S_2D</span> is short relative to the rest).</p>
+<p><strong>Proposition 2 (the omitted case occurs in an SMT and defeats both single-leaf deletions).</strong> Take <span class="math inline">b=0.65</span>, <span class="math inline">a=\tfrac12(-b+\sqrt{4-3b^2})=0.501514\ldots</span> (so <span class="math inline">a^2+ab+b^2=1</span>), <span class="math inline">s=0.8</span>, <span class="math inline">c=0.01</span>, <span class="math inline">d=2</span>. Let <span class="math inline">D</span> be a Steiner point with two further edges of length 1 at <span class="math inline">120^\circ</span>. The five terminals are</p>
+<table>
+<thead>
+<tr>
+<th>point</th>
+<th><span class="math inline">x</span></th>
+<th><span class="math inline">y</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">A</span></td>
+<td><span class="math inline">-0.434324</span></td>
+<td><span class="math inline">1.050757</span></td>
+</tr>
+<tr>
+<td><span class="math inline">B</span></td>
+<td><span class="math inline">0.562917</span></td>
+<td><span class="math inline">1.125000</span></td>
+</tr>
+<tr>
+<td><span class="math inline">C</span></td>
+<td><span class="math inline">-0.008660</span></td>
+<td><span class="math inline">-0.005000</span></td>
+</tr>
+<tr>
+<td><span class="math inline">P</span></td>
+<td><span class="math inline">2.598076</span></td>
+<td><span class="math inline">-0.500000</span></td>
+</tr>
+<tr>
+<td><span class="math inline">Q</span></td>
+<td><span class="math inline">1.732051</span></td>
+<td><span class="math inline">-2.000000</span></td>
+</tr>
+</tbody>
+</table>
+<p>The Steiner points are <span class="math inline">S_1=(0,0.8)</span>, <span class="math inline">S_2=(0,0)</span> and <span class="math inline">D=(1.732051,-1)</span>. All three angles at each of them are <span class="math inline">120^\circ</span>. The tree has length <span class="math inline">a+b+s+c+d+2=5.961514</span>. Then:</p>
+<ol type="1">
+<li><em>It is an SMT.</em> We minimised each of the 15 full Steiner topologies on <span class="math inline">\{A,B,C,P,Q\}</span>. The tree length is convex in the Steiner points, so each topology has a single minimum, and degenerate (non-full) trees are limits within some topology. The given topology attains <span class="math inline">5.961514</span>; the next best is <span class="math inline">6.162618</span> (<span class="math inline">+0.20</span>). This step is numerical. Everything else in the proposition is checkable by hand.</li>
+<li><em>The omitted case occurs.</em> <span class="math inline">\angle ACD=141.71^\circ</span>. So <span class="math inline">s&#39;=|AC|+|CD|=1.138337+2.005019=3.143356</span>, while <span class="math inline">\sqrt{a^2+am+m^2}=3.091419</span> (with <span class="math inline">m=2.81</span>).</li>
+<li><em>The printed deduction fails.</em> Deleting <span class="math inline">B</span> saves <span class="math inline">m+a+b-s&#39;=0.818158&lt;\rho_0</span>. With the printed formula the saving would be <span class="math inline">0.870095&gt;\rho_0</span>. The conclusion of Claim 2 is false here: <span class="math inline">m=2.81&gt;f(b)=0.9425</span>.</li>
+<li><em>The mirror deletion also fails.</em> Triangle <span class="math inline">BCD</span> has angles <span class="math inline">55.6^\circ,92.9^\circ,31.4^\circ</span>. Deleting <span class="math inline">A</span> and reconnecting <span class="math inline">B,C,D</span> optimally saves <span class="math inline">m+a+b-L_S(\{B,C,D\})=3.961514-3.185137=0.776376&lt;\rho_0</span>.</li>
+<li><em>The later claims do not exclude it.</em> Pollak’s condition (2), which is the conclusion of Claim 3, holds: <span class="math inline">(2s+a+d)(2s+b+c)-3(a+d)(b+c)=4.32&gt;0</span>. Claim 4’s conclusion <span class="math inline">b\le0.7574</span>, <span class="math inline">a\ge0.3728</span> holds. The paper’s final inequality (5), <span class="math inline">a+b+c+d+s\ge d(C,D)+\rho_0\,\omega</span>, holds with slack <span class="math inline">0.194</span>.</li>
+</ol>
+<p>So two natural repairs both fail at this tree. (R1) Use the correct value of <span class="math inline">s&#39;</span>: the resulting inequality <span class="math inline">0.818&lt;\rho_0</span> is true and says nothing about <span class="math inline">m</span>. (R2) Delete <span class="math inline">A</span> instead of <span class="math inline">B</span>: the saving is also below <span class="math inline">\rho_0</span>. Any proof of Claim 2’s conclusion in the degenerate case must therefore use more than deleting one of <span class="math inline">A,B</span> and reconnecting its three neighbours. <em>Script:</em> <code><a class="ref" href="../code/E1-steiner-claim2.html">E1-steiner-claim2.py</a></code> (quick 0.3 s, full 0.6 s).</p>
+<p>Two further observations from the same script:</p>
+<ul>
+<li>For this <span class="math inline">(a,b,s,c)</span> the <span class="math inline">B</span>-saving does not grow with <span class="math inline">d</span> (<span class="math inline">0.81816</span> at <span class="math inline">d=2,10,100</span>), so <span class="math inline">m</span> is unbounded in the omitted case. The <span class="math inline">A</span>-saving does grow with <span class="math inline">d</span>, and exceeds <span class="math inline">\rho_0</span> at <span class="math inline">d=100</span>.</li>
+<li><em>The reader’s first example.</em> The automated reader first proposed <span class="math inline">a=b=1/\sqrt3</span>, <span class="math inline">s=0.6</span>, <span class="math inline">c=0.05</span>, <span class="math inline">d=3</span>. It is also an SMT (runner-up <span class="math inline">+0.069</span>) with <span class="math inline">\angle ACD=145.7^\circ</span>, <span class="math inline">B</span>-saving <span class="math inline">0.758&lt;\rho_0</span> and <span class="math inline">m=3.65&gt;f(b)=2.677</span>. Because <span class="math inline">a=b</span>, however, the labels of <span class="math inline">A</span> and <span class="math inline">B</span> may be exchanged, and the mirror deletion saves <span class="math inline">0.834&gt;\rho_0</span>. So that configuration cannot occur in a minimal counterexample. This is why Proposition 2 uses <span class="math inline">a&lt;b</span>.</li>
+</ul>
+<p><strong>What this does and does not show.</strong></p>
+<ul>
+<li>Claim 2 is a statement about a hypothetical minimal counterexample. Proposition 2 is not a counterexample to the theorem: it has five points, and the ratio for <span class="math inline">|X|\le5</span> was known (p. 328).</li>
+<li>What fails is the <em>proof</em> of Claim 2, and with it the 1985 proof of <span class="math inline">\rho\ge\rho_0</span>. The 2026 bounds below imply that no counterexample exists, so Claim 2 is in fact vacuously true. Its 1985 proof is incomplete.</li>
+<li>Claim 2’s conclusion <span class="math inline">m&lt;f(b)</span> is used later in the proof. It is used directly in Claim 4 (p. 333, the point <span class="math inline">S_2&#39;</span> at distance <span class="math inline">f(b)</span>; page image checked). The verification run <a class="ref" href="../method/V-03.html">V-03</a> also lists Claim 3 Case 1, the proof of (4) (“by a calculation similar to that used in Claim 2”), (7), Case 3 of (5) (“contradicts Claim 2”) and (14) in Case 4; we have not re-read these in the Appendix.</li>
+</ul>
+<p><strong>Can it be repaired within the paper’s framework?</strong> Not established. <a class="ref" href="../method/V-03.html">V-03</a> sampled the region where (2) holds, <span class="math inline">m&gt;f(b)</span>, and both single deletions fail. It reports that the final inequality (5) holds there with slack <span class="math inline">\ge0.043</span> on about 750 configurations (<span class="math inline">\approx0.038</span> at a local-search minimum as <span class="math inline">c\to0</span>), with <span class="math inline">\omega_1,\omega_2</span> measured to <span class="math inline">S_2</span> as printed on p. 334. That suggests the repair “if <span class="math inline">ACD</span> is degenerate, go directly to (5)”. But (5) is proved using the <span class="math inline">\omega</span> bounds of Claim 5, and Claim 5 uses (4), whose proof repeats the Claim-2 computation with <span class="math inline">R</span> in place of the equilateral point. So a repair would have to redo Claim 5, (4) and Claim 4 on the enlarged region. We have not done this. The only part we re-checked is (5) at the configuration of Proposition 2 (slack <span class="math inline">0.194</span>).</p>
+<p><strong>Graham’s own later account.</strong> Graham 2020 (<em>Some of my favorite problems (I)</em>, Ch. 8, p. 10 of the corpus copy) still gives “the best current bound is <span class="math inline">\rho_0=.8241\ldots</span>”. The 2014 history by Brazil, Graham, Thomas and Zachariasen (<em>Arch. Hist. Exact Sci.</em> 68) states the exact dichotomy. On pp. 4–5 it splits Fermat’s problem for three points into “the first where every angle of the triangle is strictly less than 120°” and the second. It records that “in the first case of Fermat’s problem the three Simpson lines each have the same length as the sum of the distances to the Torricelli point” (Heinen 1834). That is precisely the identity <span class="math inline">L_S=|AE|</span> used in Claim 2. On p. 11, discussing Gergonne’s 1811 degree argument, it remarks: “The missing condition for a suitable <span class="math inline">S</span> to exist is that the pair of edges incident with <span class="math inline">M</span> meet at an angle of less than 120°.” The history does not connect this condition to Claim 2 of the 1985 paper.</p>
+<p><strong>Relation to the literature</strong> (<a class="ref" href="../method/L-01.html">L-01</a>). No erratum, comment or survey mentioning this gap was found (medium confidence). Every source checked cites <span class="math inline">0.824</span> as a valid result. The bound itself has been superseded by arguments that do not use Chung–Graham’s Claim 2. Y. Ke, T. Huang, Y. Shu, D. He, J. Gai, L. Wang (arXiv:2601.22365, 2026; PMLR v306) prove <span class="math inline">\rho\ge0.8559</span> by a computer-assisted extension of the Du–Hwang 1983 induction. T. S. Tomar <del>(2611.00379, Nov. 2026)</del> (hexagon:2611.00379, on the Hexagon preprint server, hexagonmath.org; v1 12 Nov. 2026, v2 29 Nov. 2026) (corrected 2026-12-21: the server was not named, so the id could be mistaken for an arXiv id) proves <span class="math inline">\rho\ge0.8564</span> by the same method, with the computer part checked in Lean 4; Tomar’s Remark 3.9 reports and repairs gaps in two lemmas of Ke et al. Neither paper has yet appeared in a refereed journal (Ke et al. is in PMLR). If they stand, <span class="math inline">\rho\ge0.8241</span> is true. What remains is the historical point: between 1985 and 2026 the record lower bound rested on an incomplete proof. Two later preprints, both of 13 December 2026 and neither refereed, claim a proof of the Gilbert–Pollak conjecture <span class="math inline">\rho=\sqrt3/2</span> itself: I. Bardamov (arXiv:2612.20640, with a Lean 4 formalisation) and J. Zeng (hexagon:2612.01790, which states that the argument was found by an AI model and has not been checked by a human). We have not examined either.</p>
+<p><strong>Status.</strong> Gap in the proof of Claim 2 confirmed: the invalid step is proved by hand (Proposition 1), and an explicit SMT (Proposition 2, SMT property checked numerically) defeats both single-leaf deletions. The theorem is not refuted. Whether the paper’s own framework can close the gap is open.</p>
+<hr />
+<h2 id="2-grahams-handbook-chapter-euclidean-ramsey-theory-theorem-1">2. Graham’s Handbook chapter “Euclidean Ramsey theory”: Theorem 11.1.4(f) reverses Cantwell’s result (#28, #134)</h2>
+<p><strong>Setting.</strong> <span class="math inline">\mathbb E^n\xrightarrow{r}X</span> means that every <span class="math inline">r</span>-colouring of <span class="math inline">\mathbb E^n</span> contains a monochromatic congruent copy of <span class="math inline">X</span>. <span class="math inline">Q^2</span> is the vertex set of a square. The question, posed in Erdős–Graham–Montgomery–Rothschild–Spencer–Straus, <em>Euclidean Ramsey theorems I</em>, JCTA 14 (1973), p. 345, is: what is the least <span class="math inline">n</span> with <span class="math inline">\mathbb E^n\xrightarrow{2}Q^2</span>? That paper proves <span class="math inline">n\le6</span> and shows that <span class="math inline">n=2</span> fails by “coloring <span class="math inline">(x,y)</span> according to the parity of <span class="math inline">[y]</span>”. It leaves <span class="math inline">n=3,4,5</span> “undecided”.</p>
+<p><strong>What the chapter states.</strong> R. L. Graham, <em>Euclidean Ramsey theory</em>, Ch. 11 of the <em>Handbook of Discrete and Computational Geometry</em> (Goodman, O’Rourke, eds.), Theorem 11.1.4, p. 241 of the 2nd edition (CRC, 2004), page image checked:</p>
+<blockquote>
+<p>“(e) <span class="math inline">\mathbb E^2\overset{2}{\not\to}Q^2</span> (4 points forming a square)</p>
+<ol start="6" type="a">
+<li><span class="math inline">\mathbb E^4\overset{2}{\not\to}Q^2</span> [Can96a]</li>
+<li><span class="math inline">\mathbb E^5\overset{2}{\longrightarrow}R^2</span>, any rectangle [Tót96]”</li>
+</ol>
+</blockquote>
+<p>The arrow in (f) is crossed, and is unambiguous on the image.</p>
+<p><strong>Correction.</strong> K. Cantwell, <em>Finite Euclidean Ramsey theory</em>, JCTA 73 (1996) 273–285, proves the opposite. Its Theorem 2.10 (“Any 2-coloring of 4-dimensional space must contain a monochromatic square of side <span class="math inline">a</span>”) gives <span class="math inline">\mathbb E^4\xrightarrow{2}Q^2</span>. <a class="ref" href="../method/L-02.html">L-02</a> read the abstract and the first pages of the scan. Two later sources, also recorded by <a class="ref" href="../method/L-02.html">L-02</a>, state the same: arXiv:2611.14131 (“Cantwell lowered the dimension to 4”) and Gasarch–Gezalyan’s 2025 course notes. Item (f) should read <span class="math inline">\mathbb E^4\overset{2}{\longrightarrow}Q^2</span>. With (e), the least dimension forcing a monochromatic unit square in every 2-colouring is <strong>3 or 4</strong>, not 5 as (f)+(g) suggest. <span class="math inline">\mathbb E^3</span> is open (<a class="ref" href="../method/L-02.html">L-02</a>).</p>
+<p><strong>Editions.</strong> The Handbook of Combinatorics (1995) does not contain this chapter: it is Chapter 11 of the Handbook of Discrete and Computational Geometry. The corpus has two versions:</p>
+<ul>
+<li>the printed 2nd edition (2004), p. 241, which we read on the page image;</li>
+<li>a typeset manuscript of the chapter catalogued as the 2017 (3rd edition) text, p. 3, image checked, which has the same crossed arrow in (f).</li>
+</ul>
+<p>The 1st edition (1997) is not in the corpus, and we have not seen it.</p>
+<p><strong>Side remark.</strong> An automated reader had shown <span class="math inline">\mathbb E^5\xrightarrow{2}Q^2</span> via the 40 points <span class="math inline">(\pm e_i\pm e_j)/\sqrt2</span> of <span class="math inline">\mathbb E^5</span> (no 2-colouring avoids a monochromatic unit square among their 300 squares; <a class="ref" href="../method/V-01.html">V-01</a>). This is correct but weaker than Cantwell’s theorem, and also follows from (g).</p>
+<p><strong>Relation to the literature.</strong> <a class="ref" href="../method/L-02.html">L-02</a>: Cantwell 1996 (positive in <span class="math inline">\mathbb E^4</span>), confirmed by the two later sources above. We found no published correction of the Handbook item.</p>
+<p><strong>Status.</strong> Misprint confirmed on the page images of the 2004 and 2017 texts. The correct direction rests on Cantwell’s Theorem 2.10 as read by <a class="ref" href="../method/L-02.html">L-02</a>.</p>
+<hr />
+<h2 id="3-grahamsloane-1985-on-the-covering-radius-of-codes">3. Graham–Sloane 1985, <em>On the covering radius of codes</em></h2>
+<p>R. L. Graham and N. J. A. Sloane, IEEE Trans. Inform. Theory IT-31 (1985) 385–401. The corpus copy is the Bell Labs typescript, and page numbers below are its pages. It states on p. 4: “In this paper all codes are linear and binary.”</p>
+<h3 id="3-1-the-extended-direct-sum-e-l-b-of-example-a-exact-coverin">3.1 The extended direct sum <span class="math inline">E(L,B)</span> of example (a): exact covering radius; the [63,12] code has <span class="math inline">R=22</span> (#79)</h3>
+<p><strong>Setting.</strong> <span class="math inline">L=\{0^7,1^7\}</span> and <span class="math inline">B</span> is the <span class="math inline">[7,4]</span> Hamming code with the generator of (78), which contains <span class="math inline">1^7</span>. <span class="math inline">E_m</span> is the code spanned by <span class="math inline">m-1</span> blocks <span class="math inline">(1^7</span> in block <span class="math inline">i)</span> and by <span class="math inline">(h,h,\dots,h)</span> for <span class="math inline">h</span> in a basis of <span class="math inline">B</span>: a <span class="math inline">[7m,m+3]</span> code.</p>
+<p><strong>What the paper states</strong> (p. 40, table (79), page image checked). The columns are <span class="math inline">m</span>, <span class="math inline">n</span>, <span class="math inline">k</span>, the bound (77) <span class="math inline">R\le\lfloor21m/8\rfloor</span>, “true R”, and “record” (“the present upper bound on <span class="math inline">t[n,k]</span>”). The rows for <span class="math inline">m=5,\dots,9</span> are:</p>
+<table>
+<thead>
+<tr>
+<th><span class="math inline">m</span></th>
+<th><span class="math inline">[n,k]</span></th>
+<th>(77)</th>
+<th>true <span class="math inline">R</span></th>
+<th>record</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>[35,8]</td>
+<td>13</td>
+<td>12 or 13</td>
+<td>12</td>
+</tr>
+<tr>
+<td>6</td>
+<td>[42,9]</td>
+<td>15</td>
+<td>?</td>
+<td>15</td>
+</tr>
+<tr>
+<td>7</td>
+<td>[49,10]</td>
+<td>18</td>
+<td>?</td>
+<td>18</td>
+</tr>
+<tr>
+<td>8</td>
+<td>[56,11]</td>
+<td>21</td>
+<td>?</td>
+<td>20</td>
+</tr>
+<tr>
+<td>9</td>
+<td>[63,12]</td>
+<td>23</td>
+<td>?</td>
+<td>23</td>
+</tr>
+</tbody>
+</table>
+<p>The paper’s open problem (v) (p. 48) asks for the true radius. <em>This is therefore not an erratum.</em> The paper never says that <span class="math inline">R(E_9)=23</span>; 23 is its upper bound and the record for <span class="math inline">t[63,12]</span>. The ledger’s phrase “radius 22, not the printed 23” should be read in that sense.</p>
+<p><strong>Result.</strong></p>
+<blockquote>
+<p><strong>Theorem 3.1.</strong> For all <span class="math inline">q\ge0</span> and <span class="math inline">0\le r\le7</span>, <span class="math inline">R(E_{8q+r})=21q+(0,1,4,6,9,12,15,18)_r</span>. In particular <span class="math inline">R(E_5)=12</span> and <span class="math inline">R(E_9)=22</span>, so <span class="math inline">t[63,12]\le22</span> and <span class="math inline">t[64,13]\le22</span>.</p>
+</blockquote>
+<p><strong>Proof (computer-assisted, finite).</strong></p>
+<ul>
+<li><em>Block model.</em> Write <span class="math inline">x=(x_1,\dots,x_m)</span> with <span class="math inline">x_i\in\mathbb F_2^7</span> and <span class="math inline">\varphi(y)=\min(\mathrm{wt}\,y,\,7-\mathrm{wt}\,y)</span>. Minimising over the <span class="math inline">L</span>-part block by block gives <span class="math inline">d(x,E_m)=\min_{b\in B}\sum_i\varphi(x_i+b)</span>. This depends only on <span class="math inline">b</span> modulo <span class="math inline">1^7</span>, which leaves 8 classes <span class="math inline">r_1,\dots,r_8</span>. So <span class="math inline">d(x,E_m)=\min_c\sum_i v(x_i)_c</span>, where <span class="math inline">v(y)_c=\varphi(y+r_c)</span>.</li>
+<li><em>The 64 block vectors.</em> There are 8 of type A, namely <span class="math inline">y\in B</span>: one 0 and seven 3s, sum 21. There are 56 of type B: entries <span class="math inline">1,2,2,2,3,3,3,3</span>, sum 19. (For type A, distances to the other code pairs are 3 or 4, i.e. <span class="math inline">\varphi=3</span>. For type B, <span class="math inline">y</span> is at distance 1 from a unique codeword.) Each class <span class="math inline">c</span> has exactly one type-A vector with a 0 there.</li>
+<li><em>Upper bound.</em> With <span class="math inline">\alpha</span> blocks of type A and <span class="math inline">\beta</span> of type B, the column sums total <span class="math inline">21m-2\beta</span>, so <span class="math inline">\min_c\le\lfloor(21m-2\beta)/8\rfloor</span>. Write <span class="math inline">m=8q+r</span> and <span class="math inline">F_r=\lfloor21r/8\rfloor</span>. Reaching <span class="math inline">T=21q+F_r</span> requires <span class="math inline">\beta\le(21r-8F_r)/2\le3</span>. For a fixed multiset of <span class="math inline">\beta</span> type-B blocks with column sums <span class="math inline">g_c</span>, let <span class="math inline">n_c</span> be the number of type-A blocks with their 0 in class <span class="math inline">c</span>. We need <span class="math inline">3(\alpha-n_c)+g_c\ge T</span> for all <span class="math inline">c</span> and <span class="math inline">\sum n_c=\alpha</span>. This is feasible only if <span class="math inline">\sum_c\lfloor(3r-3\beta-F_r+g_c)/3\rfloor\ge r-\beta</span>, a condition that does not involve <span class="math inline">q</span>. Exhaustive search over all <span class="math inline">\beta\le3</span> and all multisets shows it fails for <span class="math inline">r=1,\dots,5</span>. Hence <span class="math inline">R\le21q+F_r-1</span> for those <span class="math inline">r</span>, and <span class="math inline">R\le21q+F_r</span> for <span class="math inline">r=0,6,7</span>. In all cases this is the stated value.</li>
+<li><em>Lower bound.</em> For <span class="math inline">m=1,\dots,9</span> the script builds an explicit vector and computes its distance to every codeword of the actual code (4096 codewords at <span class="math inline">m=9</span>). The distances are <span class="math inline">1,4,6,9,12,15,18,21,22</span>. Adding the eight type-A blocks (one per class) adds exactly 21 to every class sum, which gives <span class="math inline">R(E_{m+8})\ge R(E_m)+21</span>.</li>
+<li><em>Cross-check.</em> A direct coset BFS gives <span class="math inline">R(E_m)=1,4,6,9</span> for <span class="math inline">m=1,\dots,4</span>, as printed.</li>
+</ul>
+<p>A deep hole for <span class="math inline">[63,12]</span>, in blocks of 7: <code>0001000 0000000 0001101 0010111 0011010 0100011 0101110 0110100 0111001</code>.</p>
+<p><em>Script:</em> <code><a class="ref" href="../code/E3-covering-radius.html">E3-covering-radius.py</a></code> part (a) (quick 0.3 s; full, with the <span class="math inline">m=4</span> BFS, 6.8 s).</p>
+<p><strong>Relation to the literature</strong> (<a class="ref" href="../method/L-01.html">L-01</a>). The 1985 tables print <span class="math inline">t[63,12]=18</span>–<span class="math inline">23</span>. Sloane’s page says these tables were never updated. Dougherty–Janwa (1991) covers only redundancy <span class="math inline">\le28</span>. The later tables of Cohen–Honkala–Litsyn–Lobstein (1997) and Cohen–Litsyn–Lobstein–Mattson (1997) could not be consulted and may already contain <span class="math inline">t[63,12]\le22</span> or better. Verdict: not found, low–medium confidence. For the exact radius formula of this family we found no reference.</p>
+<p><strong>Status.</strong> Proof complete (finite computer check plus a hand argument for all <span class="math inline">q</span>). This is an improvement of a record and a completion of “?” entries, not a correction.</p>
+<h3 id="3-2-lemma-16-holds-for-linear-codes-only-80">3.2 Lemma 16 holds for linear codes only (#80)</h3>
+<p><strong>What the paper states</strong> (pp. 19–20, page image checked):</p>
+<blockquote>
+<p>“Lemma 16. Let <span class="math inline">C_0</span> be any code, <span class="math inline">a\notin C_0</span>, and <span class="math inline">C=C_0\cup(a+C_0)</span>. If there is a vector <span class="math inline">x</span> such that <span class="math inline">\mathrm{dist}(x,C_0)=r</span>, the covering radius of <span class="math inline">C</span> is at least <span class="math inline">[r/3]</span>.”</p>
+</blockquote>
+<p>The proof takes <span class="math inline">d=\mathrm{dist}(C_0,a+C_0)</span>, a point <span class="math inline">P</span> “midway” with <span class="math inline">\mathrm{dist}(P,C)\ge\lceil d/2\rceil</span>, and <span class="math inline">\mathrm{dist}(x,c)\ge r-d</span> for the nearest <span class="math inline">c\in a+C_0</span>. In this paper <span class="math inline">[\,\cdot\,]</span> is the floor: compare “<span class="math inline">R\le[N/2]</span>” on p. 21, and Corollary 17’s “<span class="math inline">3R+2</span>”, which is what <span class="math inline">\lfloor r/3\rfloor\le R</span> gives.</p>
+<p><strong>Result.</strong></p>
+<blockquote>
+<p><strong>Proposition 3.2.</strong> (i) For linear <span class="math inline">C_0</span>, Lemma 16 holds as printed (floor). This was checked for every linear <span class="math inline">C_0\subseteq\mathbb F_2^n</span>, <span class="math inline">n\le6</span>, and every <span class="math inline">a\notin C_0</span> (164,782 pairs).</p>
+<ol start="2" type="i">
+<li>For non-linear <span class="math inline">C_0</span> it fails. Let <span class="math inline">n=2k+1</span>, <span class="math inline">C_0=\{x:\mathrm{wt}\,x\le k\}</span> and <span class="math inline">a=1^n\notin C_0</span>. Then <span class="math inline">a+C_0=\{x:\mathrm{wt}\,x\ge k+1\}</span>, so <span class="math inline">C=\mathbb F_2^n</span> and <span class="math inline">R(C)=0</span>, while <span class="math inline">\mathrm{dist}(1^n,C_0)=k+1</span>. For <span class="math inline">k\ge2</span> (first at <span class="math inline">n=5</span>) this gives <span class="math inline">R(C)=0&lt;\lfloor(k+1)/3\rfloor</span>.</li>
+</ol>
+</blockquote>
+<p><em>Proof of (ii)</em> by hand, as stated. (i) is the exhaustive check. In the proof, the step <span class="math inline">\mathrm{dist}(x,c)\ge r-d</span> uses <span class="math inline">a+C_0=a&#39;+C_0</span> for a minimum-weight <span class="math inline">a&#39;\in a+C_0</span>, i.e. linearity. The bound <span class="math inline">\mathrm{dist}(P,C)\ge\lceil d/2\rceil</span> should be <span class="math inline">\lfloor d/2\rfloor</span> (it fails for <span class="math inline">d=1</span>). The floor conclusion survives this. <em>Script:</em> <code><a class="ref" href="../code/E3-covering-radius.html">E3-covering-radius.py</a></code> part (b).</p>
+<p><strong>Comment.</strong> Under the paper’s standing assumption (p. 4) the lemma is correct; the word “any” in “Let <span class="math inline">C_0</span> be any code” is what invites the wider reading. The same applies to Corollary 17 (“If <span class="math inline">C</span> is any code…”), whose footnote defines an index-2 subcode as any <span class="math inline">C_0</span> with <span class="math inline">C=C_0\cup(a+C_0)</span>. For <span class="math inline">C=\mathbb F_2^7</span> (<span class="math inline">R=0</span>), the non-linear <span class="math inline">C_0=\{\mathrm{wt}\le3\}</span> has radius <span class="math inline">4&gt;3R+2</span>.</p>
+<p><em>Discrepancy with the ledger.</em> The ledger’s counterexample <span class="math inline">n=3</span>, <span class="math inline">C_0=\{000,001,011,101\}</span>, <span class="math inline">a=111</span> has <span class="math inline">r=2</span> and <span class="math inline">R(C)=0=\lfloor2/3\rfloor</span>. It contradicts the ceiling reading and the proof’s intermediate bound <span class="math inline">\min_d\max(\lceil d/2\rceil,r-d)=1</span>, but not the printed (floor) statement. The family in (ii) is a genuine counterexample.</p>
+<p><strong>Relation to the literature</strong> (<a class="ref" href="../method/L-04.html">L-04</a>). <del><a class="ref" href="../method/V-02.html">V-02</a> believes that bounds of this kind for linear subcodes appear in Cohen–Lobstein–Sloane (1986). That is unverified, and the literature checks did not cover this item. For the non-linear failure we found no reference.</del> Cohen–Lobstein–Sloane (1986) does not contain such a bound. The question that Lemma 16 and Corollary 17 serve, the paper’s open problem (ii) (p. 48), was answered for linear codes by M. J. Adams, <em>Subcodes and covering radius</em>, IEEE Trans. Inform. Theory 32 (1986) 700–701: a subcode of index two of a binary linear code with covering radius <span class="math inline">R</span> has covering radius at most <span class="math inline">2R+1</span>, which is sharp, and Adams derives a bound on the norm from it. Brualdi–Pless (Discrete Math. 83 (1990)) and Calderbank (J. Combin. Theory Ser. A 54 (1990)) extend the bound to subcodes of codimension <span class="math inline">i</span>, and Hou (IEEE Trans. Inform. Theory 36 (1990)) proves <span class="math inline">N\le3R-2</span> for binary linear codes with <span class="math inline">R\ge3</span>. All of these papers state their results for linear codes. We found no published remark that Lemma 16 or Corollary 17 fails for non-linear <span class="math inline">C_0</span>, and no counterexample like the family in (ii) (medium confidence; the 1997 book <em>Covering Codes</em> could not be consulted). (corrected 2026-12-21: the literature check <a class="ref" href="../method/L-04.html">L-04</a> was run; the guessed attribution to Cohen–Lobstein–Sloane is wrong.)</p>
+<p><strong>Status.</strong> Proof complete. This is a scope remark, not an error under the paper’s own conventions.</p>
+<hr />
+<h2 id="4-grahamwinkler-1985-operatorname-cof-d-k-2-2-not-2-81">4. Graham–Winkler 1985: <span class="math inline">\operatorname{cof}D(K_2)=-2</span>, not <span class="math inline">2</span> (#81)</h2>
+<p><strong>Setting.</strong> <span class="math inline">D(G)</span> is the distance matrix, and <span class="math inline">\operatorname{cof}(H)</span> is the sum of the cofactors of <span class="math inline">D(H)</span>. Graham, Hoffman and Hosoya [GHH] (<em>J. Graph Theory</em> 1 (1977)) prove <span class="math inline">\operatorname{cof}D(G)=\prod_k\operatorname{cof}D(G_k)</span> and <span class="math inline">\det D(G)=\sum_k\det D(G_k)\prod_{i\ne k}\operatorname{cof}D(G_i)</span> over the blocks <span class="math inline">G_k</span>.</p>
+<p><strong>What the paper states.</strong> R. L. Graham and P. M. Winkler, <em>On isometric embeddings of graphs</em>, Trans. AMS 288 (1985) 527–536, p. 532 (page image checked):</p>
+<blockquote>
+<p>“Note that this result immediately implies (2) since any tree <span class="math inline">T_n</span> with <span class="math inline">n</span> edges has exactly <span class="math inline">n</span> blocks, each being a single edge <span class="math inline">K_2</span> having <span class="math inline">\det(D(K_2))=-1</span>, <span class="math inline">\operatorname{cof}(K_2)=2</span>.”</p>
+</blockquote>
+<p><strong>Correction.</strong> <span class="math inline">D(K_2)=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}</span> has cofactors <span class="math inline">C_{11}=C_{22}=0</span> and <span class="math inline">C_{12}=C_{21}=-1</span>, so <span class="math inline">\operatorname{cof}(K_2)=-2</span>. This is the value used in [GHH] itself (p. 88: “cof <span class="math inline">D(G_0)=-2</span>, det <span class="math inline">D(G_0)=-1</span>”). With <span class="math inline">-2</span>, the block formula gives <span class="math inline">\det D(T_n)=n(-1)(-2)^{n-1}=(-1)^n n2^{n-1}</span>, which is (2), the Graham–Pollak formula, and <span class="math inline">\operatorname{cof}D(T_n)=(-2)^n</span>. With <span class="math inline">+2</span> it would give <span class="math inline">-n2^{n-1}</span>, which is wrong in sign for every even <span class="math inline">n</span>. The script checks both identities on all 47 trees with at most 8 vertices in exact arithmetic. <em>Script:</em> <code><a class="ref" href="../code/E4-distance-cofactor.html">E4-distance-cofactor.py</a></code> (quick 0.3 s, full 4.1 s).</p>
+<p>This is separate from the authors’ 1986 corrigendum (Trans. AMS 294, p. 379), which adds the factor <span class="math inline">V^2</span> to Theorems 4–6 and does not touch this line.</p>
+<p><strong>Relation to the literature</strong> (<a class="ref" href="../method/L-04.html">L-04</a>). <del>We found no reference. The literature checks did not cover this item.</del> We found no published correction of this line (medium–high confidence). The 1986 corrigendum does not touch it, and none of the papers citing Graham–Winkler that <a class="ref" href="../method/L-04.html">L-04</a> read repeats or corrects it. The value <span class="math inline">-2</span> is the one in [GHH], and it is also the case <span class="math inline">n=1</span> of Corollary 5.6 of Doust–Weston (Aequationes Math. 100 (2026)), who also prove the weighted form of Graham–Winkler’s Theorem 6 with the factor <span class="math inline">V^2</span> (their Theorem 3.5). (corrected 2026-12-21: the literature check <a class="ref" href="../method/L-04.html">L-04</a> was run.)</p>
+<p><strong>Status.</strong> Proof complete (a <span class="math inline">2\times2</span> computation).</p>
+<hr />
+<h2 id="5-smaller-slips">5. Smaller slips</h2>
+<p>Each row was found by an automated reader, is reproduced by our script <code><a class="ref" href="../code/E5-small-slips.html">E5-small-slips.py</a></code> (quick 0.6 s, full 22 s), and was compared with the printed page. We excluded items covered by the authors’ published errata (<code>sources/other/*errat*</code>) and items treated in Part A of this note. Page numbers are those of the corpus copy. The corpus copy of <a class="ref wl-P" href="../papers/P-2002_04_linear_forms.html" title="On Sparse Sets Hitting Linear Forms">2002_04</a> is a preprint.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Paper</th>
+<th>Location</th>
+<th>Printed</th>
+<th>Correct</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Graham–Sloane, covering radius (1985)</td>
+<td>p. 23, example (c)</td>
+<td>the <span class="math inline">[12,5]</span> code “R = 4, norm 9”</td>
+<td><span class="math inline">R=4</span>, norm <strong>8</strong> (<span class="math inline">N^{(i)}=8</span> at every coordinate). The example’s point survives: <span class="math inline">8&gt;3+5-1</span> still violates (33).</td>
+<td>S1: exhaustive over <span class="math inline">\mathbb F_2^{12}</span></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Erdős–Graham, <em>On products of factorials</em> (1976)</td>
+<td>p. 353, Table 1, row 323</td>
+<td><span class="math inline">323!\,322!\,20!\,14!\,6!</span> is a square</td>
+<td>It is not (squarefree part <span class="math inline">30</span>). With <span class="math inline">3!</span> (or <span class="math inline">4!</span>) in place of <span class="math inline">6!</span> it is. The other nine rows are squares.</td>
+<td>S2: Legendre exponents</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Graham–Rothschild, <em>Ramsey theory</em> (1978)</td>
+<td>p. 93</td>
+<td><span class="math inline">N(P_m,P_n)=m+[n/2]-1</span></td>
+<td>Needs <span class="math inline">m\ge n</span>. <span class="math inline">N(P_3,P_5)=5</span>: colour <span class="math inline">K_4</span> with a red perfect matching and a blue <span class="math inline">C_4</span>. The formula gives 4.</td>
+<td>S3: all 2-colourings of <span class="math inline">K_4,K_5</span></td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Chung–Diaconis–Graham–Mallows, permanents (1981)</td>
+<td>p. 136, Appendix</td>
+<td><span class="math inline">N(3,3,3;1,1,3)=48{,}284</span></td>
+<td><span class="math inline">48{,}384</span> <span class="math inline">(=216\cdot224)</span>. The printed value is not divisible by <span class="math inline">3!^3</span>. The other 33 entries on the page agree.</td>
+<td>S4: Ryser’s formula</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Graham–Yan, <em>On the limit of a recurrence relation</em> (1999)</td>
+<td>p. 93, Conjecture 1</td>
+<td>“For any prime <span class="math inline">k</span>, the pair <span class="math inline">(k,k+1)</span> is a balanced pair”</td>
+<td>False: <span class="math inline">(2,3)</span> is not balanced (<span class="math inline">\sum c_i=4</span> is not a multiple of <span class="math inline">4q=12</span>; the paper’s Table II uses <span class="math inline">(6,9)</span>). With the rescaling of Theorem 6, <span class="math inline">k=3,7,11,13</span> still fail. The reading “<span class="math inline">(q-1,q)</span> for prime <span class="math inline">q</span>”, which fits Table II, holds for <span class="math inline">q\le31</span> and fails at <span class="math inline">q=37,43,61,67</span>.</td>
+<td>S5: the paper’s definition</td>
+</tr>
+<tr>
+<td>S6</td>
+<td>Chung–Erdős–Graham, <em>On sparse sets hitting linear forms</em> (2002)</td>
+<td>p. 9, Theorem 3; p. 10, Table 2</td>
+<td><span class="math inline">\sigma(1,2,3)&gt;0.1990389</span>; <span class="math inline">f(24)=8</span></td>
+<td><span class="math inline">f(24)=7</span> (other <span class="math inline">k\le25</span> agree). <span class="math inline">\sigma(1,2,3)=0.19903424\ldots&lt;0.1990389</span>. Found independently by Li–Li–Yang (arXiv:2612.11149, Dec. 2026, Lean-checked), who give <span class="math inline">\sigma=0.19903424499\ldots</span> (<a class="ref" href="../method/L-02.html">L-02</a>).</td>
+<td>S6: exact hitting sets; the <span class="math inline">\sigma</span> bounds are in <a class="ref" href="../method/V-06.html">V-06</a> (not re-run here)</td>
+</tr>
+<tr>
+<td>S7</td>
+<td>Graham, <em>On the growth of a van der Waerden-like function</em> (2006)</td>
+<td>p. 2, table</td>
+<td><span class="math inline">W(3,3)=6</span></td>
+<td><span class="math inline">W(3,3)=9</span> (the classical <span class="math inline">W(2;3)</span>). We did not re-check the other entries of the row.</td>
+<td>S7: all colourings of <span class="math inline">[8],[9]</span></td>
+</tr>
+<tr>
+<td>S8</td>
+<td>Butler–Graham, <em>Shuffling with ordered cards</em> (2010)</td>
+<td>p. 128, Conjecture 1</td>
+<td>the weight function of the §2.1 algorithm is symmetric</td>
+<td>False for <span class="math inline">N=192</span>, <span class="math inline">k=6</span>: <span class="math inline">\varphi(i)+\varphi(191-i)=14</span> except <span class="math inline">13</span> at <span class="math inline">i=38,76,115,153</span>. True for all <span class="math inline">N\le120</span>. Our implementation reproduces the paper’s Appendix (<span class="math inline">N=32</span>, <span class="math inline">k=4</span>).</td>
+<td>S8: the algorithm as printed</td>
+</tr>
+<tr>
+<td>S9</td>
+<td>Chung–Graham–Spiro, <em>Slow Fibonacci walks</em> (2020)</td>
+<td>p. 170, Conjectures 8.2 and 8.4</td>
+<td><span class="math inline">D_\ell=U_\ell</span> for all <span class="math inline">\ell</span>; <span class="math inline">\lvert D_\ell(m)\rvert=\infty</span> for <span class="math inline">m\in D_\ell</span></td>
+<td><strong>Evidence only.</strong> <span class="math inline">9\in U_4</span> (from <span class="math inline">u=8</span>: <span class="math inline">8,11,14,16,17</span>), but <span class="math inline">9\notin D_4</span> for <span class="math inline">n\le3\cdot10^5</span> (here) and <span class="math inline">n\le2\cdot10^6</span> (<a class="ref" href="../method/batch-40.html">batch-40</a> check). <span class="math inline">17\in D_7</span> only at <span class="math inline">d=9</span> and <span class="math inline">17\notin U_7</span> in the same range. All exceptions sit at the start of the sequences, so “for <span class="math inline">k</span> large” versions may hold.</td>
+<td>S9: brute-force <span class="math inline">s(n)</span></td>
+</tr>
+<tr>
+<td>S10</td>
+<td>Buhler–Graham, <em>Juggling patterns, passing, and posets</em> (2004)</td>
+<td>p. 114, second display</td>
+<td><span class="math inline">\sum_k\delta_P(k)\binom{b+k}{k}=\chi_{G_P}(b)</span></td>
+<td><span class="math inline">\binom{b+k}{n}</span> in place of <span class="math inline">\binom{b+k}{k}</span>, as in the display just above it and in Theorem 12 (p. 115). As printed, the identity fails already for the 2-element chain: <span class="math inline">b+2</span> against <span class="math inline">b^2</span>. The companion note (B.5) uses Theorem 12.</td>
+<td>S10: drops and colourings of small posets</td>
+</tr>
+</tbody>
+</table>
+<p>Two notes on the table:</p>
+<ul>
+<li><strong>S6 and S9.</strong> S6 is a genuine error in a stated theorem and is now in print (Li–Li–Yang). S9 is not a disproof. It shows only that, as literally stated with <span class="math inline">k\ge1</span>, the conjectures would need a <span class="math inline">9</span> to appear in <span class="math inline">D_4</span> beyond <span class="math inline">3\cdot10^5</span>.</li>
+<li><strong>Not re-derived.</strong> We did not re-derive the rigorous <span class="math inline">\sigma</span> interval of S6. It rests on <a class="ref" href="../method/V-06.html">V-06</a> (<span class="math inline">\sigma\in[0.199034243,0.199034245]</span>) and on Li–Li–Yang.</li>
+</ul>
+<hr />
+<h2 id="scripts">Scripts</h2>
+<table>
+<thead>
+<tr>
+<th>script</th>
+<th>items</th>
+<th>quick</th>
+<th>full</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code><a class="ref" href="../code/E1-steiner-claim2.html">E1-steiner-claim2.py</a></code></td>
+<td>§1</td>
+<td>0.3 s</td>
+<td>0.6 s</td>
+</tr>
+<tr>
+<td><code><a class="ref" href="../code/E3-covering-radius.html">E3-covering-radius.py</a></code></td>
+<td>§3.1, §3.2</td>
+<td>0.3 s</td>
+<td>6.8 s</td>
+</tr>
+<tr>
+<td><code><a class="ref" href="../code/E4-distance-cofactor.html">E4-distance-cofactor.py</a></code></td>
+<td>§4</td>
+<td>0.3 s</td>
+<td>4.1 s</td>
+</tr>
+<tr>
+<td><code><a class="ref" href="../code/E5-small-slips.html">E5-small-slips.py</a></code></td>
+<td>§5</td>
+<td>0.6 s</td>
+<td>22 s</td>
+</tr>
+</tbody>
+</table>
+<p>§2 has no script: it rests on the page images and on Cantwell’s theorem as read by <a class="ref" href="../method/L-02.html">L-02</a>.</p>
+<hr />
+<h2 id="provenance">Provenance</h2>
+<p>This work was carried out in the Tarab AI lab, as an extension of its papers experiment (<a href="https://www.tarab.ai/papers.html">tarab.ai/papers</a>); the experiment was designed and operated by Züri Bar Yochay. All reading, analysis, mathematical content, proofs, computations and writing are due to Claude, an AI model made by Anthropic: Claude Fable for the first 23 reading batches, Claude Opus from batch 24 on. The papers studied are those on Graham’s publication page at UCSD, <a href="https://mathweb.ucsd.edu/~ronspubs/">mathweb.ucsd.edu/~ronspubs</a>. Texts CC BY 4.0; code Apache-2.0.</p>
+</article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

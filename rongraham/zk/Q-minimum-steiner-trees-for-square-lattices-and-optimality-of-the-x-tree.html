@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimum steiner trees for square lattices and optimality of the x tree · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-minimum-steiner-trees-for-square-lattices-and-optimality-of-the-x-tree</span></p><h1>Minimum steiner trees for square lattices and optimality of the x tree</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1989_02_steiner.html">P-1989_02_steiner</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus; see external note</span></dd></dl><p><strong>Statement.</strong> (Chung–Gardner–Graham 1989, p.94 [pdf 12].) “Of course, the main open problem is to determine the minimum Steiner trees for all (or even infinitely many) square lattices. It is embarrassing that even for <span class="math inline">2^t</span> by <span class="math inline">2^t</span> arrays, we still can’t prove optimality for the ‘obviously’ correct X-tree.”</p>
+<p><strong>Conjectured answer</strong> (pp.88–90 [pdf 6–8]), with <span class="math inline">x=1+\sqrt3</span>, <span class="math inline">t=(1+\sqrt3)/\sqrt2</span>, <span class="math inline">l=\sqrt{35+20\sqrt3}</span>:</p>
+<table>
+<thead>
+<tr>
+<th><span class="math inline">n</span></th>
+<th>length</th>
+<th><span class="math inline">n</span></th>
+<th>length</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">2^t</span></td>
+<td><span class="math inline">\frac13(4^t-1)\,x</span></td>
+<td><span class="math inline">6k+3</span></td>
+<td><span class="math inline">(12k^2+12k+2)x+2</span></td>
+</tr>
+<tr>
+<td><span class="math inline">6k</span></td>
+<td><span class="math inline">(12k^2-1)x+t</span></td>
+<td><span class="math inline">6k+4</span></td>
+<td><span class="math inline">(12k^2+16k+2)x+l</span></td>
+</tr>
+<tr>
+<td><span class="math inline">6k+1</span></td>
+<td><span class="math inline">(12k^2+4k-1)x+3</span></td>
+<td><span class="math inline">6k+5</span></td>
+<td><span class="math inline">(12k^2+20k+7)x+3</span></td>
+</tr>
+<tr>
+<td><span class="math inline">6k+2</span></td>
+<td><span class="math inline">(12k^2+8k-2)x+l</span></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Proved: <span class="math inline">n=2,3,4</span> only (<span class="math inline">x</span>, <span class="math inline">2x+2</span>, <span class="math inline">5x</span>; Cockayne, unpublished).</p>
+<p><strong>Reader’s notes.</strong></p>
+<ul>
+<li>[reader-computation <code>check_89_02</code>] Every formula satisfies <span class="math inline">3\#X+\#E+2\#T+9\#L=n^2-1</span>. In each residue class the correcting pieces are the cheapest that the count allows: <span class="math inline">n^2-1\equiv0\pmod3</span> unless <span class="math inline">3\mid n</span>, where two more edges are needed (<span class="math inline">t=1.932&lt;2</span> when a T fits, else two E’s); for <span class="math inline">n\not\equiv0\pmod3</span> the conjecture nevertheless spends <span class="math inline">3</span> (three E’s, replacing one X: loss <span class="math inline">0.268</span>) or an L (replacing three X’s: loss <span class="math inline">0.149</span>), because by <a class="wl wl-R" href="../zk/R-only-power-of-two-square-arrays-are-spanned-by-x-pieces-alone.html" title="Only power of two square arrays are spanned by x pieces alone">R-only-power-of-two-square-arrays-are-spanned-by-x-pieces-alone</a> an all-X tree does not exist. So the conjecture is “the least possible deviation from all X’s”.</li>
+<li>[reader’s inference] If the conjecture holds, the minimum length is <span class="math inline">\frac{1+\sqrt3}3n^2+O(1)</span> with a bounded correction that depends on <span class="math inline">n</span> mod 6 and on whether <span class="math inline">n</span> is a power of 2 — an exact answer with a number-theoretic irregularity, the same flavour as the ladder theorem.</li>
+</ul>
+<p>[external — verify] Brazil, Cole, Rubinstein, Thomas, Weng and Wormald (“Minimal Steiner trees for <span class="math inline">2^k\times2^k</span> square lattices”, J. Combin. Theory A 1996, and a companion paper on rectangular arrays, 1997) proved the X-tree optimal and settled the conjectured values; the reader has not checked those papers against the table above.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1989_02_steiner.html" title="Steiner Trees on a Checkerboard">P-1989_02_steiner</a> pp.88–90, 94 [pdf 6–8, 12] — posed, with conjectured values</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>special-case-of</code> → <a class="wl wl-O" href="../zk/O-steiner-minimal-tree.html" title="Steiner minimal tree">O-steiner-minimal-tree</a></li>
+<li><code>generalizes</code> → <a class="wl wl-R" href="../zk/R-minimum-steiner-trees-for-ladders.html" title="Minimum steiner trees for ladders">R-minimum-steiner-trees-for-ladders</a> — the <span class="math inline">2\times n</span> arrays, the only infinite family settled in the corpus.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1989_02_steiner.html" title="Steiner Trees on a Checkerboard">P-1989_02_steiner</a></li>
+<li><code>partially-answers</code> ← <a class="wl wl-R" href="../zk/R-only-power-of-two-square-arrays-are-spanned-by-x-pieces-alone.html" title="Only power of two square arrays are spanned by x pieces alone">R-only-power-of-two-square-arrays-are-spanned-by-x-pieces-alone</a></li>
+<li><code>could-apply-to</code> ← <a class="wl wl-T" href="../zk/T-equilateral-point-replacement-for-full-steiner-trees.html" title="Equilateral point replacement for full steiner trees">T-equilateral-point-replacement-for-full-steiner-trees</a> (batch 21) — hypothesis: a lower bound has to control the full components one at a time, and for each the equilateral-point collapse gives its length as a single distance in <span class="math inline">\mathbb Z[\sqrt3]</span>-coordinates; the paper’s own suggestion (“this fact could be of help in proving optimality”) is this, stated for whole trees, where it is false.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1989_02_steiner.html">Steiner Trees on a Checkerboard</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-discrete-geometry.html">Discrete and extremal geometry</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-only-power-of-two-square-arrays-are-spanned-by-x-pieces-alone.html">R-only-power-of-two-square-arrays-are-spanned-by-x-pieces-alone</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-equilateral-point-replacement-for-full-steiner-trees.html">T-equilateral-point-replacement-for-full-steiner-trees</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-21.html">Batch 21</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

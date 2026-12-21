@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Covering system · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-O">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="objects.html">Objects</a> · <span class="mono">O-covering-system</span></p><h1>Covering system</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1964_06_fibonacci.html">P-1964_06_fibonacci</a></dd></dl><p><strong>Statement.</strong> A finite family of arithmetic progressions <span class="math inline">A_n=\{r_nk+b_n:k\in\mathbb{Z}\}</span> whose union is <span class="math inline">\mathbb{Z}</span> (“the <span class="math inline">A_n</span> form a covering set for the integers”, <a class="ref wl-P" href="../papers/P-1964_06_fibonacci.html" title="A Fibonacci-like Sequence of Composite Numbers">1964_06</a> p.323). Graham’s instance has 18 classes <span class="math inline">b_n\pmod{r_n}</span>:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 5%" />
+<col style="width: 5%" />
+<col style="width: 5%" />
+<col style="width: 5%" />
+<col style="width: 5%" />
+<col style="width: 5%" />
+<col style="width: 5%" />
+<col style="width: 5%" />
+<col style="width: 5%" />
+<col style="width: 5%" />
+<col style="width: 5%" />
+<col style="width: 5%" />
+<col style="width: 5%" />
+<col style="width: 5%" />
+<col style="width: 5%" />
+<col style="width: 5%" />
+<col style="width: 5%" />
+<col style="width: 5%" />
+<col style="width: 5%" />
+</colgroup>
+<thead>
+<tr>
+<th><span class="math inline">n</span></th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+<th>11</th>
+<th>12</th>
+<th>13</th>
+<th>14</th>
+<th>15</th>
+<th>16</th>
+<th>17</th>
+<th>18</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>prime <span class="math inline">a_n</span></td>
+<td>2</td>
+<td>3</td>
+<td>5</td>
+<td>7</td>
+<td>17</td>
+<td>11</td>
+<td>61</td>
+<td>47</td>
+<td>19</td>
+<td>41</td>
+<td>53</td>
+<td>109</td>
+<td>31</td>
+<td>2207</td>
+<td>5779</td>
+<td>2521</td>
+<td>1087</td>
+<td>4481</td>
+</tr>
+<tr>
+<td>modulus <span class="math inline">r(a_n)</span></td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>8</td>
+<td>9</td>
+<td>10</td>
+<td>15</td>
+<td>16</td>
+<td>18</td>
+<td>20</td>
+<td>27</td>
+<td>27</td>
+<td>30</td>
+<td>32</td>
+<td>54</td>
+<td>60</td>
+<td>64</td>
+<td>64</td>
+</tr>
+<tr>
+<td>residue <span class="math inline">b_n</span></td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td>3</td>
+<td>4</td>
+<td>2</td>
+<td>3</td>
+<td>7</td>
+<td>10</td>
+<td>10</td>
+<td>16</td>
+<td>7</td>
+<td>24</td>
+<td>15</td>
+<td>52</td>
+<td>60</td>
+<td>31</td>
+<td>63</td>
+</tr>
+</tbody>
+</table>
+<p>Here <span class="math inline">r(a_n)</span> is the rank of apparition of the prime <span class="math inline">a_n</span> in the Fibonacci numbers; a modulus may be repeated once per prime having that rank (27 and 64 are used twice).</p>
+<p><strong>Context.</strong> Covering systems with <em>distinct</em> moduli are an Erdős theme [external]; here distinctness of moduli is not needed — what is needed is a distinct prime for each class. [reader-computation] The table is correct: all <span class="math inline">a_n</span> are prime with the stated ranks, and the 18 classes cover every residue mod <span class="math inline">\operatorname{lcm}=8640</span>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1964_06_fibonacci.html" title="A Fibonacci-like Sequence of Composite Numbers">P-1964_06_fibonacci</a> p.323 [pdf 2] — introduced and used</li>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> pp.24–29 [pdf 20–25] — §3 “Covering congruences”: the origin story (Romanoff’s 1934 question on <span class="math inline">p+2^k</span>; Erdős’s system <span class="math inline">0\ (2),0\ (3),1\ (4),3\ (8),7\ (12),23\ (24)</span>, with the footnote that no class mod 6 can be used “since 6 is the only integer <span class="math inline">n</span> such that <span class="math inline">2^n-1</span> has no primitive prime divisor”), followed by some thirty problems — see the <code>Q-covering-…</code> notes created in batch 14. (batch 14)</li>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> p.102 [pdf 98] — §10: “Problem 42 dealt with covering congruences. For a discussion of many new problems and results in this subject, see section 3 of this paper.” (batch 14)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-O" href="../zk/O-beatty-sequence.html" title="Beatty sequence">O-beatty-sequence</a> — covering <span class="math inline">\mathbb{Z}</span> by arithmetic progressions vs. by floor sequences; in both papers the question is which finite families of “linear” sequences can cover.</li>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-fibonacci-numbers.html" title="Fibonacci numbers">O-fibonacci-numbers</a> — moduli are ranks of apparition.</li>
+<li><code>analogous-to</code> ← <a class="wl wl-O" href="../zk/O-separating-system.html" title="Separating system">O-separating-system</a>, <a class="wl wl-R" href="../zk/R-partition-of-nonzero-residues-into-cosets-of-plus-minus-one-beta.html" title="Partition of nonzero residues into cosets of plus minus one beta">R-partition-of-nonzero-residues-into-cosets-of-plus-minus-one-beta</a> — (batch 03) other finite families required to cover (or exactly tile) all configurations of a class: dichotomies by columns; <span class="math inline">\mathbb Z_{p-1}</span> by translates of a four-point pattern.</li>
+<li><a class="wl wl-P" href="../papers/P-1973_03_covering.html" title="Covering the positive integers by disjoint sets of the form {[nα + β] : n = 1, 2, …}">P-1973_03_covering</a> p.354 [pdf 1], p.358 [pdf 5] — <em>exact</em> covering congruences are the integer case of <a class="wl wl-O" href="../zk/O-eventual-covering-family.html" title="Eventual covering family">O-eventual-covering-family</a>; every irrational family is built from a two-set Beatty pair and two exact covering systems, and the Mirsky–Newman theorem (largest modulus repeated) is used for the Corollary. First corpus paper joining covering congruences and Beatty sets. (batch 07)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">3</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1964_06_fibonacci.html">A Fibonacci-like Sequence of Composite Numbers</a></li><li><a class="wl wl-P" href="../papers/P-1973_03_covering.html">Covering the positive integers by disjoint sets of the form {[nα + β] : n = 1, 2, …}</a></li><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-covering-the-integers.html">Covering the integers by structured sequences</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">4</span></h3><ul><li><a class="wl wl-R" href="../zk/R-discrete-fourier-transform-of-a-rational-beatty-set.html">R-discrete-fourier-transform-of-a-rational-beatty-set</a></li><li><a class="wl wl-R" href="../zk/R-eventual-covering-families-with-an-irrational-modulus.html">R-eventual-covering-families-with-an-irrational-modulus</a></li><li><a class="wl wl-R" href="../zk/R-fibonacci-like-sequence-of-composites.html">R-fibonacci-like-sequence-of-composites</a></li><li><a class="wl wl-R" href="../zk/R-partition-of-nonzero-residues-into-cosets-of-plus-minus-one-beta.html">R-partition-of-nonzero-residues-into-cosets-of-plus-minus-one-beta</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-covering-congruences.html">T-covering-congruences</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">10</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-affine-splitting-transformation-with-reciprocal-sum-above-one-cannot-yield-large-distinct-integers.html">Q-affine-splitting-transformation-with-reciprocal-sum-above-one-cannot-yield-large-distinct-integers</a></li><li><a class="wl wl-Q" href="../zk/Q-characterize-all-eventual-covering-families.html">Q-characterize-all-eventual-covering-families</a></li><li><a class="wl wl-Q" href="../zk/Q-covering-system-with-arbitrarily-large-least-modulus.html">Q-covering-system-with-arbitrarily-large-least-modulus</a></li><li><a class="wl wl-Q" href="../zk/Q-covering-systems-on-the-divisors-of-n-and-primitive-covering-numbers.html">Q-covering-systems-on-the-divisors-of-n-and-primitive-covering-numbers</a></li><li><a class="wl wl-Q" href="../zk/Q-covering-systems-with-odd-moduli-or-moduli-of-the-form-p-minus-one.html">Q-covering-systems-with-odd-moduli-or-moduli-of-the-form-p-minus-one</a></li><li><a class="wl wl-Q" href="../zk/Q-disjoint-covering-systems-and-multiple-coverings-with-moduli-up-to-n.html">Q-disjoint-covering-systems-and-multiple-coverings-with-moduli-up-to-n</a></li><li><a class="wl wl-Q" href="../zk/Q-fraenkel-conjecture-on-partitions-into-spectra-with-distinct-moduli.html">Q-fraenkel-conjecture-on-partitions-into-spectra-with-distinct-moduli</a></li><li><a class="wl wl-Q" href="../zk/Q-infinite-covering-systems-definitions-and-the-primes-as-moduli.html">Q-infinite-covering-systems-definitions-and-the-primes-as-moduli</a></li><li><a class="wl wl-Q" href="../zk/Q-klarner-rado-sets-closed-under-affine-maps-with-reciprocal-sum-one.html">Q-klarner-rado-sets-closed-under-affine-maps-with-reciprocal-sum-one</a></li><li><a class="wl wl-Q" href="../zk/Q-maximum-number-of-pairwise-disjoint-congruence-classes-with-distinct-moduli-up-to-x.html">Q-maximum-number-of-pairwise-disjoint-congruence-classes-with-distinct-moduli-up-to-x</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">5</span></h3><ul><li><a class="wl wl-O" href="../zk/O-beatty-sequence.html">O-beatty-sequence</a></li><li><a class="wl wl-O" href="../zk/O-eventual-covering-family.html">O-eventual-covering-family</a></li><li><a class="wl wl-O" href="../zk/O-fibonacci-numbers.html">O-fibonacci-numbers</a></li><li><a class="wl wl-O" href="../zk/O-separating-system.html">O-separating-system</a></li><li><a class="wl wl-O" href="../zk/O-universal-caterpillars-and-coverings-of-the-cyclic-group-by-translates.html">O-universal-caterpillars-and-coverings-of-the-cyclic-group-by-translates</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-01.html">Batch 01</a> · <a href="../method/batch-03.html">Batch 03</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

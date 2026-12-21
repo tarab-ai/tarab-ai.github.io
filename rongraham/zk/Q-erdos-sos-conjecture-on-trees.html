@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erdos sos conjecture on trees · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-erdos-sos-conjecture-on-trees</span></p><h1>Erdos sos conjecture on trees</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1973_05_partition_graphs.html">P-1973_05_partition_graphs</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus</span></dd></dl><p><strong>Statement.</strong> (Erdős–Sós; as stated in <a class="ref wl-P" href="../papers/P-1978_04_small_trees.html" title="On graphs which contain all small trees">1978_04</a> p.15 [pdf 2].) “An interesting old (and apparently difficult) conjecture of Erdős and Sós asserts that for <span class="math inline">\mathcal T_m</span>, the class of all trees with <span class="math inline">m</span> edges: <span class="math inline">t(\mathcal T_m;n)=\lfloor(m-1)n/2\rfloor</span>” — where <span class="math inline">t(\mathcal H;n)</span> is the maximum number of edges of a graph on <span class="math inline">n</span> vertices <em>not containing some</em> <span class="math inline">H\in\mathcal H</span> … i.e. every graph on <span class="math inline">n</span> vertices with more than <span class="math inline">\frac12(m-1)n</span> edges contains every tree with <span class="math inline">m</span> edges.</p>
+<p><strong>Context.</strong> In <a class="ref wl-P" href="../papers/P-1973_05_partition_graphs.html" title="On partition theorems for finite graphs">1973_05</a> it appears in the form <span class="math inline">T_n\subseteq G(m,[\frac12(n-1)m]+1)</span>, as the statement that would give <span class="math inline">r(T_n;k)=kn+O(1)</span> (<a class="wl wl-Q" href="../zk/Q-multicolour-ramsey-number-of-trees-is-kn-plus-constant.html" title="Multicolour ramsey number of trees is kn plus constant">Q-multicolour-ramsey-number-of-trees-is-kn-plus-constant</a>); it had no note of its own until now. <a class="ref wl-P" href="../papers/P-1978_04_small_trees.html" title="On graphs which contain all small trees">1978_04</a> uses it as the “avoiding” counterpart of its own “containing all” problem. [reader’s note] As printed, <span class="math inline">t(\mathcal H;n)</span> for a class is defined by “does not contain some given graph <span class="math inline">H</span> (or class of graphs <span class="math inline">\mathcal H</span>)”, which must be read as “fails to contain at least one member” for the conjecture to make sense. [external — verify] Proof for large <span class="math inline">m</span> announced by Ajtai–Komlós–Simonovits–Szemerédi; open in general.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1973_05_partition_graphs.html" title="On partition theorems for finite graphs">P-1973_05_partition_graphs</a> p.525 [pdf 11] — used conditionally</li>
+<li><a class="wl wl-P" href="../papers/P-1978_04_small_trees.html" title="On graphs which contain all small trees">P-1978_04_small_trees</a> p.15 [pdf 2] — stated as a conjecture</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-O" href="../zk/O-universal-graphs-and-trees-for-all-trees-with-n-edges.html" title="Universal graphs and trees for all trees with n edges">O-universal-graphs-and-trees-for-all-trees-with-n-edges</a> — the two extremal problems about “all trees with <span class="math inline">n</span> edges”: dense graphs contain them all (conjecturally at density <span class="math inline">\frac{n-1}2</span>), one sparse graph with <span class="math inline">\Theta(n\log n)</span> edges contains them all.</li>
+<li><code>uses</code> ← <a class="wl wl-Q" href="../zk/Q-multicolour-ramsey-number-of-trees-is-kn-plus-constant.html" title="Multicolour ramsey number of trees is kn plus constant">Q-multicolour-ramsey-number-of-trees-is-kn-plus-constant</a></li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1978_04_small_trees.html" title="On graphs which contain all small trees">P-1978_04_small_trees</a> (restated), <a class="wl wl-P" href="../papers/P-1973_05_partition_graphs.html" title="On partition theorems for finite graphs">P-1973_05_partition_graphs</a></li>
+<li><code>could-apply-to</code> ← <a class="wl wl-R" href="../zk/R-universal-graphs-for-trees-between-half-n-log-n-and-n-to-the-one-plus-o-of-one.html" title="Universal graphs for trees between half n log n and n to the one plus o of one">R-universal-graphs-for-trees-between-half-n-log-n-and-n-to-the-one-plus-o-of-one</a> — hypothesis (weak): the Lemma on <span class="math inline">v</span>-subtrees (cut a tree at one vertex into parts of size between <span class="math inline">k+1</span> and <span class="math inline">2k</span>) is the kind of decomposition used to embed trees greedily in graphs of large average degree; an induction for Erdős–Sós that embeds <span class="math inline">C(v)</span> in one dense piece and the rest in another needs exactly such a controlled split. [reader’s inference]</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1978_04_small_trees.html">On graphs which contain all small trees</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-extremal-and-structural-graph-theory.html">Extremal and structural graph theory</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-multicolour-ramsey-number-of-trees-is-kn-plus-constant.html">Q-multicolour-ramsey-number-of-trees-is-kn-plus-constant</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

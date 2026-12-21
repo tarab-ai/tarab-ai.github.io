@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The minimum universal caterpillar has order n squared over log n · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-the-minimum-universal-caterpillar-has-order-n-squared-over-log-n</span></p><h1>The minimum universal caterpillar has order n squared over log n</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1981_15_caterpillars.html">P-1981_15_caterpillars</a></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1981_15_caterpillars.html" title="Universal Caterpillars">1981_15</a> (4′) and Theorem (6), pp.349–350 [pdf 2–3].) <span class="math inline">c_n&lt;c\,n^2/\log n</span>, improving Kimble–Schwenk’s <span class="math inline">3n^2\log\log n/\log n</span>; with their lower bound <span class="math inline">n^2/(4e\log n)</span>, <span class="math inline">c_n\asymp n^2/\log n</span>. In the cyclic model: <span class="math inline">c_1n^2/\log n&lt;\lambda(n)&lt;c_2n^2/\log n</span>.</p>
+<p><strong>Lower bound</strong> (p.351 [pdf 4]). For a <span class="math inline">t</span>-set <span class="math inline">T\subseteq\mathbb Z_n</span> let <span class="math inline">g_T=\lfloor n/t\rfloor</span> on <span class="math inline">T</span> and 0 elsewhere. A covering <span class="math inline">f</span> must have <span class="math inline">S=\{x:f(x)\ge\lfloor n/t\rfloor\}</span> containing a translate of every <span class="math inline">T</span>; counting, <span class="math inline">|S|\ge n^{1-1/t}</span> (the paper writes <span class="math inline">n(t/n)^{1/t}</span>), so <span class="math inline">w(f)\ge|S|\lfloor n/t\rfloor</span>, and <span class="math inline">t\approx\log n</span> gives <span class="math inline">(1+o(1))e^{-1}n^2/\log n</span>. [reader’s sketch] Summing over all <span class="math inline">t</span> instead (layer cake) gives <span class="math inline">(1-o(1))n^2/\log n</span>.</p>
+<p><strong>Upper bound</strong> (pp.351–355 [pdf 4–8]). <a class="wl wl-T" href="../zk/T-multi-scale-random-covering-with-iterated-logarithm-layers.html" title="Multi scale random covering with iterated logarithm layers">T-multi-scale-random-covering-with-iterated-logarithm-layers</a>.</p>
+<p>[reader-computation <code>check_81_15</code>] <span class="math inline">\lambda(n)</span> for <span class="math inline">n\le7</span>; the layer-cake sum numerically.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1981_15_caterpillars.html" title="Universal Caterpillars">P-1981_15_caterpillars</a> pp.349–355 [pdf 2–8]</li>
+<li><a class="wl wl-P" href="../papers/P-1981_04_small_trees.html" title="On Trees Containing All Small Trees">P-1981_04_small_trees</a> pp.271–272 [pdf 7–8] — announced (“we now know”), <span class="math inline">c(n)</span> counted in vertices; the <span class="math inline">\log n</span> of the upper bound is missing in print. (batch 14)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-universal-caterpillars-and-coverings-of-the-cyclic-group-by-translates.html" title="Universal caterpillars and coverings of the cyclic group by translates">O-universal-caterpillars-and-coverings-of-the-cyclic-group-by-translates</a>, <a class="wl wl-T" href="../zk/T-multi-scale-random-covering-with-iterated-logarithm-layers.html" title="Multi scale random covering with iterated logarithm layers">T-multi-scale-random-covering-with-iterated-logarithm-layers</a></li>
+<li><code>poses</code> → <a class="wl wl-Q" href="../zk/Q-the-constant-in-the-size-of-the-minimum-universal-caterpillar.html" title="The constant in the size of the minimum universal caterpillar">Q-the-constant-in-the-size-of-the-minimum-universal-caterpillar</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-universal-graphs-for-trees-between-half-n-log-n-and-n-to-the-one-plus-o-of-one.html" title="Universal graphs for trees between half n log n and n to the one plus o of one">R-universal-graphs-for-trees-between-half-n-log-n-and-n-to-the-one-plus-o-of-one</a> — same programme, different class.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">3</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1981_04_small_trees.html">On Trees Containing All Small Trees</a></li><li><a class="wl wl-P" href="../papers/P-1981_15_caterpillars.html">Universal Caterpillars</a></li><li><a class="wl wl-P" href="../papers/P-1982_02_all_sparse_graphs.html">On Graphs which Contain All Sparse Graphs</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-extremal-and-structural-graph-theory.html">Extremal and structural graph theory</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-multi-scale-random-covering-with-iterated-logarithm-layers.html">T-multi-scale-random-covering-with-iterated-logarithm-layers</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-the-constant-in-the-size-of-the-minimum-universal-caterpillar.html">Q-the-constant-in-the-size-of-the-minimum-universal-caterpillar</a></li><li><a class="wl wl-Q" href="../zk/Q-universal-graphs-for-other-classes-of-graphs.html">Q-universal-graphs-for-other-classes-of-graphs</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-universal-caterpillars-and-coverings-of-the-cyclic-group-by-translates.html">O-universal-caterpillars-and-coverings-of-the-cyclic-group-by-translates</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-15.html">Batch 15</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

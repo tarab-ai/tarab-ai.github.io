@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parking distributions on trees · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="paper has-findings">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a class="here" href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#commentary">Commentary</a></li><li class="l3"><a href="#precis">Précis</a></li><li class="l3"><a href="#contributes">Contributes</a></li><li class="l3"><a href="#uses">Uses</a></li><li class="l3"><a href="#cites-own-earlier-work">Cites own earlier work</a></li><li class="l3"><a href="#links-typed-with-why">Links (typed, with why)</a></li><li class="l3"><a href="#fingerprints">Fingerprints</a></li><li class="l3"><a href="#readers-notes">Reader’s notes</a></li><li class="l3"><a href="#errata-found-by-reading">Errata found by reading</a></li><li class="l2"><a href="#findings">Findings</a></li><li class="l2"><a href="#connections">Connections</a></li><li class="l2"><a href="#backlinks">Linked from</a></li></ol></details></nav><article class="prose"><header class="bib"><p class="kicker"><a href="index.html">Papers</a> · <span class="mono">P-2017_03_parking</span> · research</p><h1><span class="tex-auto">Parking distributions on trees</span></h1><p class="authors">S. Butler, R. L. Graham, C. H. Yan</p><p class="venue">European Journal of Combinatorics 65 (2017) 168–185 · 2017</p><p class="hubs"><a class="hub" href="../zk/H-enumeration-and-binomial-identities.html">Enumeration and binomial identities</a></p><p class="pdf"><a class="pdf-link" href="https://mathweb.ucsd.edu/~ronspubs/17_03_parking.pdf" rel="noopener">Original paper (PDF, UCSD)</a> <span class="muted small">on Graham’s publication page at UC San Diego</span></p></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><section class="commentary" aria-labelledby="commentary"><h2 id="commentary">Commentary</h2><p class="small muted">The project’s reading note on this paper, as written by the reader and extended by later batches.</p><dl class="meta"><dt>kind</dt><dd>research</dd><dt>source</dt><dd>2017_03_parking.pdf</dd><dt>text quality</dt><dd>text</dd><dt>received</dt><dd>13 October 2016 (project begun summer 2013, footnote p.169)</dd><dt>promises</dt><dd><span class="muted">—</span></dd></dl><h3 id="precis">Précis</h3>
+<p><strong>Model</strong> (<a class="wl wl-O" href="../zk/O-parking-distribution-on-a-rooted-tree.html" title="Parking distribution on a rooted tree">O-parking-distribution-on-a-rooted-tree</a>). Cars park on a rooted tree <span class="math inline">T</span> with edges directed toward the root. A car takes its preferred vertex if that vertex is free; otherwise it drives toward the root and takes the first free vertex. It exits if none is free.</p>
+<ul>
+<li>A <em><span class="math inline">T</span>-parking function</em> (Lackner–Panholzer) is a preference sequence that fills every vertex.</li>
+<li>A <em>parking distribution</em> forgets the order of the cars: <span class="math inline">f:V\to\mathbb N</span>, with <span class="math inline">f(u)</span> cars preferring <span class="math inline">u</span>.</li>
+<li><span class="math inline">p_i(T)</span> counts distributions with <span class="math inline">n+i</span> cars that fill <span class="math inline">T</span> and let <span class="math inline">i</span> cars exit. <span class="math inline">P_T(x)=\sum p_ix^i</span>.</li>
+<li><span class="math inline">Q_T(q,x)</span> refines this by <em>bumps</em>, the total number of edges driven.</li>
+</ul>
+<p><strong>Results</strong> (<a class="wl wl-R" href="../zk/R-parking-distributions-on-rooted-trees-characterisation-generating-functions-and-log-concavity.html" title="Parking distributions on rooted trees characterisation generating functions and log concavity">R-parking-distributions-on-rooted-trees-characterisation-generating-functions-and-log-concavity</a>):</p>
+<ul>
+<li>Theorem 1 (p.170): <span class="math inline">f</span> parks iff <span class="math inline">\sum_{w\in T_u}f(w)\ge|T_u|</span> for every <span class="math inline">u</span> (a Hall-type condition), and <span class="math inline">\mathrm{bump}(f)=\sum_v(\sum_{T_v}f-|T_v|)</span>.</li>
+<li>Theorem 2 (p.172): for <span class="math inline">T=T_1\oplus\cdots\oplus T_k</span>, <span class="math inline">P_T=\frac1x\big(\frac{\prod P_{T_i}(x)}{1-x}-\prod P_{T_i}(0)\big)</span>. There is a <span class="math inline">q</span>-version with <span class="math inline">Q_{T_i}(qx)</span> and <span class="math inline">\frac1{qx}</span>.</li>
+<li>Observation 2 and Corollary 3: <span class="math inline">M_T=(1-x)^nP_T</span> is a polynomial of degree <span class="math inline">n-1</span> with <span class="math inline">M_T(1)=1</span>. Tables 1–2 list <span class="math inline">M_T</span> up to 5 vertices. “For trees up through 18 vertices … all rooted trees have distinct polynomials.” Remark 1 reconstructs a tree from <span class="math inline">M_T</span>.</li>
+<li>Example 2: for the path, <span class="math inline">M_{P_n}</span> has the coefficients of Borel’s triangle (A234950), built from Catalan’s triangle (A009766).</li>
+<li>Theorem 5 (p.177), open and closed vertices: <span class="math inline">P_T=\sum_k d_k/(1-x)^k</span>. This gives a combinatorial reason for the rational form.</li>
+<li>Lemma 6 (Stong) and Theorem 7 (p.179): the coefficients of <span class="math inline">M_T(-x)</span> are positive and log-concave.</li>
+<li>Theorem 8 (p.180): <span class="math inline">p_0(T)=(1+\sum_i p_1(T_i)/p_0(T_i))\prod p_0(T_i)</span>.</li>
+<li>Formulas: <span class="math inline">p_i(P_n)=\frac{i+2}{2n+i}\binom{2n+i}{n-1}</span>; superstars (Corollary 9); depth <span class="math inline">\le2</span> (Corollary 10).</li>
+<li>§4, caterpillars: parking distributions are lattice paths under a staircase boundary (Theorem 11). Mohanty’s determinant (Theorem 12) gives Corollary 13. <span class="math inline">t</span>-regular caterpillars give the Fuss–Catalan numbers (11), and there is a closing binomial identity (p.184).</li>
+<li>Closing remark (p.185): ordered parking, with <span class="math inline">R_T=\frac1x(e^x\prod R_{T_i}-\prod R_{T_i}(0))</span>.</li>
+</ul>
+<p><strong>Open questions (§5, pp.184–185):</strong></p>
+<ul>
+<li>distinct trees with the same count, or the same <span class="math inline">P_T</span>/<span class="math inline">Q_T</span>;</li>
+<li>a closed form for the caterpillar bump <span class="math inline">q</span>-analogue;</li>
+<li>other families and combinatorial interpretations.</li>
+</ul>
+<h3 id="contributes">Contributes</h3>
+<ul>
+<li><a class="wl wl-R" href="../zk/R-parking-distributions-on-rooted-trees-characterisation-generating-functions-and-log-concavity.html" title="Parking distributions on rooted trees characterisation generating functions and log concavity">R-parking-distributions-on-rooted-trees-characterisation-generating-functions-and-log-concavity</a></li>
+<li><a class="wl wl-O" href="../zk/O-parking-distribution-on-a-rooted-tree.html" title="Parking distribution on a rooted tree">O-parking-distribution-on-a-rooted-tree</a></li>
+<li><a class="wl wl-Q" href="../zk/Q-distinct-rooted-trees-with-equal-parking-distribution-counts-or-generating-functions.html" title="Distinct rooted trees with equal parking distribution counts or generating functions">Q-distinct-rooted-trees-with-equal-parking-distribution-counts-or-generating-functions</a></li>
+<li><a class="wl wl-Q" href="../zk/Q-closed-form-for-the-bump-q-analogue-of-caterpillar-parking-distributions.html" title="Closed form for the bump q analogue of caterpillar parking distributions">Q-closed-form-for-the-bump-q-analogue-of-caterpillar-parking-distributions</a></li>
+<li><a class="wl wl-Q" href="../zk/Q-other-tree-families-with-explicit-parking-distribution-counts.html" title="Other tree families with explicit parking distribution counts">Q-other-tree-families-with-explicit-parking-distribution-counts</a></li>
+</ul>
+<h3 id="uses">Uses</h3>
+<ul>
+<li>Lackner–Panholzer 2016 (tree parking functions; Lemma 2.1, permutation invariance)</li>
+<li>Mohanty, <em>Lattice path counting</em> (determinant)</li>
+<li>Lemma 6 is due to R. Stong</li>
+</ul>
+<h3 id="cites-own-earlier-work">Cites own earlier work</h3>
+<ul>
+<li>None. Uncited relatives are below.</li>
+</ul>
+<h3 id="links-typed-with-why">Links (typed, with why)</h3>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-log-concavity-of-counts-of-bounded-nonincreasing-sequences.html" title="Log concavity of counts of bounded nonincreasing sequences">R-log-concavity-of-counts-of-bounded-nonincreasing-sequences</a> (Chung–Fishburn–Graham <a class="ref wl-P" href="../papers/P-1980_08_unimodality.html" title="On unimodality for linear extensions of partial orders">1980_08</a>).
+<ul>
+<li>Theorem 11 turns caterpillar parking into lattice paths under a staircase boundary <span class="math inline">(a_1,a_1+a_2,\dots)</span>, i.e. bounded non-decreasing sequences. <a class="ref wl-P" href="../papers/P-1980_08_unimodality.html" title="On unimodality for linear extensions of partial orders">1980_08</a> proved log-concavity for exactly such counts (in the number of steps), while Theorem 7 here proves log-concavity of the <span class="math inline">M_T(-x)</span> coefficients.</li>
+<li>Different statements about the same objects; neither paper cites the other. [reader’s inference]</li>
+</ul></li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-juggling-card-sequences-stirling-counts-narayana-crossings-and-one-over-b-cycles.html" title="Juggling card sequences stirling counts narayana crossings and one over b cycles">R-juggling-card-sequences-stirling-counts-narayana-crossings-and-one-over-b-cycles</a> — on the path, distributions with <span class="math inline">b</span> occupied vertices are Narayana-counted (as are <a class="ref wl-P" href="../papers/P-2017_01_cards.html" title="Juggling card sequences">2017_01</a>’s minimal-crossing card sequences). [reader-computation <code>check_17_03</code>]</li>
+<li><code>same-object?</code> → <a class="wl wl-O" href="../zk/O-runyon-numbers.html" title="Runyon numbers">O-runyon-numbers</a> — Narayana (Runyon) numbers again; the Catalan triangle <span class="math inline">C_{n,k}</span> refines <span class="math inline">C_n</span>.</li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-cycle-lemma-ballot-theorem.html" title="Cycle lemma ballot theorem">R-cycle-lemma-ballot-theorem</a> — the anchor note predicted cycle-lemma arguments in parking papers. This paper does not use one; Theorem 1 is a Hall/marriage condition instead (the paper says so, p.171).</li>
+</ul>
+<h3 id="fingerprints">Fingerprints</h3>
+<ul>
+<li>Fig. 2 tree (root 5; 1, 2 → 3): 12 distributions, <span class="math inline">1+4q+4q^2+3q^3</span>.</li>
+<li><span class="math inline">M_{P_4}=14-28x+20x^2-5x^3</span>, <span class="math inline">M_{P_5}=42-120x+135x^2-70x^3+14x^4</span>.</li>
+<li><span class="math inline">p_1(P_n)=\frac{3n}{n+2}C_n</span>; <span class="math inline">p_1(\mathrm{Star}_n)=\binom{n+1}2</span>; A009766, A234950.</li>
+</ul>
+<h3 id="readers-notes">Reader’s notes</h3>
+<p>[reader-computation <code>check_17_03</code>] Verified:</p>
+<ul>
+<li>Example 1 (the 12 listed distributions and their bumps);</li>
+<li>Theorem 1 against simulation (trees <span class="math inline">\le4</span>, all <span class="math inline">f</span>);</li>
+<li>Theorem 2 for <span class="math inline">P_T</span> and <span class="math inline">Q_T</span> (trees <span class="math inline">\le5</span>, <span class="math inline">i\le3</span>);</li>
+<li>Tables 1–2;</li>
+<li>distinctness of <span class="math inline">M_T</span> for all 7813 rooted trees with <span class="math inline">\le12</span> vertices;</li>
+<li>Theorem 7 for <span class="math inline">\le11</span> vertices;</li>
+<li>Example 2 (both forms), <span class="math inline">p_i(P_n)</span>, Theorem 8 (trees <span class="math inline">\le8</span>), Corollaries 9–10;</li>
+<li>Theorems 11–12 / Corollary 13 on seven caterpillars; (11), (13), the closing identities;</li>
+<li>Theorem 5 (trees <span class="math inline">\le5</span>); the ordered-parking remark (trees <span class="math inline">\le4</span>).</li>
+</ul>
+<p>Among the 20 rooted trees on 6 vertices there are 2 coincidences of <span class="math inline">p_0</span>. That partly answers the “same count” question: distinct trees with the same count exist even at equal size. The examples in Table 2 are across sizes: 9 (a 4-vertex and a 5-vertex tree) and 14 (<span class="math inline">P_4</span> and a 5-vertex tree).</p>
+<h3 id="errata-found-by-reading">Errata found by reading</h3>
+<ul>
+<li>p.175, Corollary 4: the recursion must use <span class="math inline">N_{T_i}(q,qx)</span> in the first product (as Theorem 2 uses <span class="math inline">Q_{T_i}(qx)</span>). As printed with <span class="math inline">N_{T_i}(q,x)</span> it fails, e.g. for the 4-vertex tree root + leaf + 2-path. [reader-computation]</li>
+<li>p.183, Corollary 13 special case <span class="math inline">k=2</span>: “<span class="math inline">p_0(T)=a_1\big(a_2+\frac{a_1-1}2\big)</span>” should be <span class="math inline">a_1\big(a_2+\frac{a_1+1}2\big)</span>. The determinant is <span class="math inline">a_1(a_1+a_2)-\binom{a_1}2</span>. Corollary 10 (which the paper says it “agrees with”) gives the same corrected value. E.g. <span class="math inline">\mathrm{Cat}(2,1)</span> has 5 distributions, not 3. [reader-computation]</li>
+<li>The text cites “Bruner and Panholzer [1]”, but reference [1] is “M.-L. Lackner, A. Panholzer”. This is the same first author under a changed surname [external — verify].</li>
+</ul>
+<p>No published erratum is filed.</p></section><section class="findings" aria-labelledby="findings"><h2 id="findings">Findings <span class="muted">1</span></h2><p class="small muted">Rows of the <a href="../method/findings.html">findings ledger</a> that concern this paper, with their verification (V-NN) and literature (L-NN) verdicts.</p><ol class="findings-list"><li><a class="fnum" href="../method/findings.html#f-207">#207</a><div class="fbody"><p class="claim"><a class="ref wl-P" href="../papers/P-2017_01_cards.html" title="Juggling card sequences">2017_01</a> "confirmed" P4 formula actually counts Q4; two Table 1 misprints; uncited 2017_03 vs <a class="ref wl-P" href="../papers/P-1980_08_unimodality.html" title="On unimodality for linear extensions of partial orders">1980_08</a> lattice paths, <a class="ref wl-P" href="../papers/P-2017_01_cards.html" title="Juggling card sequences">2017_01</a> vs <a class="ref wl-P" href="../papers/P-2012_01_flipping.html" title="Edge flipping in graphs">2012_01</a>; <a class="ref wl-P" href="../papers/P-2017_04_Euclidean.html" title="Euclidean Ramsey Theory (Handbook chapter 11, LaTeX manuscript)">2017_04</a> = pre-2004 manuscript of Handbook chapter, still lists refuted strip conjecture <span class="fkind">errata/connection</span></p><p class="fstatus"><span class="sl">reported</span></p></div></li></ol></section><section class="connections" aria-labelledby="connections"><h2 id="connections">Connections</h2><p class="muted">No recorded links to other papers in the corpus.</p></section><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-enumeration-and-binomial-identities.html">Enumeration and binomial identities</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">3</span></h3><ul><li><a class="wl wl-R" href="../zk/R-cycle-lemma-ballot-theorem.html">R-cycle-lemma-ballot-theorem</a></li><li><a class="wl wl-R" href="../zk/R-log-concavity-of-counts-of-bounded-nonincreasing-sequences.html">R-log-concavity-of-counts-of-bounded-nonincreasing-sequences</a></li><li><a class="wl wl-R" href="../zk/R-parking-distributions-on-rooted-trees-characterisation-generating-functions-and-log-concavity.html">R-parking-distributions-on-rooted-trees-characterisation-generating-functions-and-log-concavity</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">3</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-closed-form-for-the-bump-q-analogue-of-caterpillar-parking-distributions.html">Q-closed-form-for-the-bump-q-analogue-of-caterpillar-parking-distributions</a></li><li><a class="wl wl-Q" href="../zk/Q-distinct-rooted-trees-with-equal-parking-distribution-counts-or-generating-functions.html">Q-distinct-rooted-trees-with-equal-parking-distribution-counts-or-generating-functions</a></li><li><a class="wl wl-Q" href="../zk/Q-other-tree-families-with-explicit-parking-distribution-counts.html">Q-other-tree-families-with-explicit-parking-distribution-counts</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">2</span></h3><ul><li><a class="wl wl-O" href="../zk/O-parking-distribution-on-a-rooted-tree.html">O-parking-distribution-on-a-rooted-tree</a></li><li><a class="wl wl-O" href="../zk/O-runyon-numbers.html">O-runyon-numbers</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">3</span></h3><ul><li><a class="wl wl-A" href="../zk/A-butler-s.html">Steve Butler</a></li><li><a class="wl wl-A" href="../zk/A-stong.html">Richard Stong</a></li><li><a class="wl wl-A" href="../zk/A-yan-ch.html">Catherine H. Yan</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-38.html">Batch 38</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit counting for permutation statistics modulo primes · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-T">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="techniques.html">Techniques</a> · <span class="mono">T-orbit-counting-for-permutation-statistics-modulo-primes</span></p><h1>Orbit counting for permutation statistics modulo primes</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1976_07_schurs_matrix.html">P-1976_07_schurs_matrix</a></dd></dl><p><strong>Statement.</strong> To prove a congruence for the number of permutations with a given value of a statistic, find a group <span class="math inline">\Gamma</span> of prime-power order acting on <span class="math inline">S_n</span> and preserving the statistic; then the count is congruent modulo <span class="math inline">|\Gamma|</span>-related prime powers to the contribution of the small orbits, which can be listed.</p>
+<p><strong>In the paper</strong> (statistic: the spread <span class="math inline">\sigma(\pi)=\sum k\pi(k)\bmod n</span>).</p>
+<ul>
+<li><span class="math inline">\alpha\colon\pi\mapsto\pi+1</span> and <span class="math inline">\beta\colon\pi(k)\mapsto\pi(k+1)</span> generate a group of order <span class="math inline">p^2</span> (<span class="math inline">n=p</span> prime) preserving <span class="math inline">\sigma</span>. Orbits of size <span class="math inline">&lt;p^2</span> are exactly the affine maps <span class="math inline">\pi(k)=\pi(0)+kt</span>; hence <span class="math inline">u_p(r)\equiv</span> (affine count) modulo <span class="math inline">p^2</span> and <span class="math inline">P_p\equiv p!\pmod{p^3}</span> (Theorem 2).</li>
+<li><span class="math inline">\gamma\colon\pi\mapsto r\pi</span> and <span class="math inline">\delta\colon\pi(k)\mapsto\pi(rk)</span> (<span class="math inline">r</span> a primitive root) generate a group of order <span class="math inline">(p-1)^2=4q^{2a}</span> when <span class="math inline">p=2q^a+1</span>, giving <span class="math inline">q\mid P_p</span> (Theorem 3).</li>
+<li>The general “Fact 1”: an affine change of variables changes <span class="math inline">\sigma</span> affinely, so <span class="math inline">u_n(r)</span> depends only on <span class="math inline">\gcd(n,r)</span>, and for <span class="math inline">n</span> odd <span class="math inline">n\mid u_n(r)</span>.</li>
+</ul>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1976_07_schurs_matrix.html" title="On the permanent of Schur&#x27;s matrix">P-1976_07_schurs_matrix</a> pp.488–492 — used (Facts 1–3, Theorems 2, 3)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>gives</code> → <a class="wl wl-R" href="../zk/R-permanent-of-schur-matrix-vanishing-congruences-and-divisibility.html" title="Permanent of schur matrix vanishing congruences and divisibility">R-permanent-of-schur-matrix-vanishing-congruences-and-divisibility</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-summing-over-cyclic-shifts.html" title="Summing over cyclic shifts">T-summing-over-cyclic-shifts</a> — both exploit the cyclic group acting on positions; there to average, here to count orbits.</li>
+<li><code>could-apply-to</code> → <a class="wl wl-Q" href="../zk/Q-sign-growth-and-small-factors-of-the-permanent-of-schur-matrix.html" title="Sign growth and small factors of the permanent of schur matrix">Q-sign-growth-and-small-factors-of-the-permanent-of-schur-matrix</a> — the unexplained small factors of <span class="math inline">P_n</span> ask for further groups; the full normaliser of the affine action (including <span class="math inline">\pi\mapsto\pi^{-1}</span>, which preserves <span class="math inline">\sigma</span>) has not been used in the paper as far as I can see. [reader’s inference]</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1976_07_schurs_matrix.html">On the permanent of Schur's matrix</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-power-residues-and-characters.html">Power residues and characters</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-permanent-of-schur-matrix-vanishing-congruences-and-divisibility.html">R-permanent-of-schur-matrix-vanishing-congruences-and-divisibility</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-summing-over-cyclic-shifts.html">T-summing-over-cyclic-shifts</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-sign-growth-and-small-factors-of-the-permanent-of-schur-matrix.html">Q-sign-growth-and-small-factors-of-the-permanent-of-schur-matrix</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-permanent-of-schur-matrix-and-the-spread-of-a-permutation.html">O-permanent-of-schur-matrix-and-the-spread-of-a-permutation</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

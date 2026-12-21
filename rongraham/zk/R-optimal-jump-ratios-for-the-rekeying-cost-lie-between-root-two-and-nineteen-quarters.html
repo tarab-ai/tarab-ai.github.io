@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimal jump ratios for the rekeying cost lie between root two and nineteen quarters · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-optimal-jump-ratios-for-the-rekeying-cost-lie-between-root-two-and-nineteen-quarters</span></p><h1>Optimal jump ratios for the rekeying cost lie between root two and nineteen quarters</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2009_04_opt_jump.html">P-2009_04_opt_jump</a></dd></dl><p><strong>Statement.</strong> (Butler–Graham–Zang, <em>Optimal jumping patterns</em>.) For <span class="math inline">0&lt;q&lt;1</span> and real <span class="math inline">1=a_0&lt;a_1&lt;\dots&lt;a_k&lt;a_{k+1}=N</span>, let <span class="math inline">F(q,N;a)=\sum_{i=0}^k(1-q^{a_{i+1}})/a_i</span>, and let <span class="math inline">F(q,N)</span> be its infimum (p.3 [pdf 3]).</p>
+<ol type="1">
+<li><strong>Theorem 1</strong> (p.3). In an optimal pattern, <span class="math inline">\sqrt2\le a_{i+1}/a_i&lt;\frac{19}4</span> for <span class="math inline">i=0,\dots,k-1</span> (every jump but the last). If <span class="math inline">N\le2</span> or <span class="math inline">q&lt;e^{-1/e}</span>, the optimum is the single jump <span class="math inline">1\to N</span>. If <span class="math inline">N\ge5</span> and <span class="math inline">q\ge0.9</span>, there is at least one intermediate jump.</li>
+<li><strong>Corollary 2</strong> (p.4): <span class="math inline">F(q,N)\ge1-q^{\sqrt2}</span> when <span class="math inline">N\ge\sqrt2</span>.</li>
+<li><strong>Proposition 3</strong> (p.4): the tail of an optimal pattern is optimal for the rescaled problem.</li>
+<li><strong>Corollary 4</strong> (p.4): a recursion for <span class="math inline">F(q,\infty)</span>.</li>
+<li><strong>Corollary 5</strong> (p.5): <span class="math inline">\min(0.64\ln N-1.04,\,-0.65\ln\ln\frac1q-1.46)\le k\le\min(2.89\ln N-1,\,-2.88\ln\ln\frac1q-1.88)</span>.</li>
+<li><strong>Limit cost <span class="math inline">b/a</span></strong> (§4, p.10–13).
+<ul>
+<li>Proposition 6: over the reals, <span class="math inline">G(N)=e\ln N+O(1/\ln N)</span>.</li>
+<li>Over the integers, with <span class="math inline">a(n)=\lfloor e\,a(n-1)+\frac12\rfloor</span> = 1, 3, 8, 22, 60, 163, 443, … (A024581), <span class="math inline">a(n)\sim\gamma e^n</span> with <span class="math inline">\gamma=1.0980020993668328\ldots</span>, and <span class="math inline">\alpha=\lim(\sum_{i\le n}a(i)/a(i-1)-e\ln a(n))=0.0143575374471982\ldots</span> (Lemma 7).</li>
+<li><strong>Theorem 8</strong>: <span class="math inline">G_{\mathbb Z}(N)\le e\ln N+\alpha+O(1/\ln N)</span>.</li>
+<li><strong>Proposition 9</strong>: except for about the first 211 terms of <span class="math inline">a(i)</span>, <span class="math inline">G_{\mathbb Z}(N)&gt;e\ln N+\alpha-10^{-180}</span>.</li>
+</ul></li>
+</ol>
+<p><strong>Proof idea.</strong> For Theorem 1, local exchanges: insert a jump to 2 (Claim 6: a first jump beyond 4.75 is beaten by <span class="math inline">1\to2\to b</span>), or delete a jump, and compare with explicit inequalities in <span class="math inline">q</span>. Prop. 3 then propagates the bound along the pattern. For §4, use AM–GM on <span class="math inline">\sum a_{i+1}/a_i</span> and round <span class="math inline">e</span> adaptively.</p>
+<p><strong>Context.</strong> The cost is exactly the per-user batch-rekeying cost of a path in a key tree (<a class="wl wl-P" href="../papers/P-2009_01_group_key.html" title="Approximately optimal trees for group key management with batch updates">P-2009_01_group_key</a>). The <span class="math inline">b/a</span> cost is its <span class="math inline">q\to1</span> slope, the weight <span class="math inline">j/i</span> of <a class="wl wl-P" href="../papers/P-2008_07_jumping.html" title="Jumping Sequences">P-2008_07_jumping</a>.</p>
+<p>[reader-computation <code>check_09_04</code>] Checked:</p>
+<ul>
+<li>the constants, A024581, <span class="math inline">\gamma</span> and <span class="math inline">\alpha</span>;</li>
+<li>the exceptional indices <span class="math inline">j=212,230</span> below 260;</li>
+<li>a DP showing the true ratio window is about <span class="math inline">[2,3.6]</span> (finite <span class="math inline">N</span>), or <span class="math inline">[2.51,3.59]</span> for <span class="math inline">N=\infty</span>.</li>
+</ul>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2009_04_opt_jump.html" title="Optimal jumping patterns">P-2009_04_opt_jump</a> pp.3–13 — introduced and proved</li>
+<li><a class="wl wl-P" href="../papers/P-2008_07_jumping.html" title="Jumping Sequences">P-2008_07_jumping</a> p.9 [pdf 9] — Theorem 8 quoted as Theorem 6 (“proved in [1]”), with Corollary 7’s <span class="math inline">d(212)+1</span> (batch 34 cross-reference)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>same-object</code> → <a class="wl wl-R" href="../zk/R-optimal-jumping-limit-sets-pell-fibonacci-and-e-rounding.html" title="Optimal jumping limit sets pell fibonacci and e rounding">R-optimal-jumping-limit-sets-pell-fibonacci-and-e-rounding</a> — §4 here is that note’s <span class="math inline">w=j/i</span> case.</li>
+<li><code>partially-answers</code> → <a class="wl wl-Q" href="../zk/Q-structure-of-optimal-n-progressions-for-batch-rekeying.html" title="Structure of optimal n progressions for batch rekeying">Q-structure-of-optimal-n-progressions-for-batch-rekeying</a> — structure of optimal progressions over the reals.</li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-optimal-batch-rekeying-key-trees-star-threshold-degree-bound-and-ternary-limit.html" title="Optimal batch rekeying key trees star threshold degree bound and ternary limit">R-optimal-batch-rekeying-key-trees-star-threshold-degree-bound-and-ternary-limit</a> — degree 2–4 in integer trees against the ratio window here.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2009_04_opt_jump.html">Optimal jumping patterns</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">3</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-best-constants-for-optimal-jump-ratios-and-other-cost-functions.html">Q-best-constants-for-optimal-jump-ratios-and-other-cost-functions</a></li><li><a class="wl wl-Q" href="../zk/Q-do-optimal-jump-patterns-with-m-and-m-plus-one-intermediate-jumps-interlace.html">Q-do-optimal-jump-patterns-with-m-and-m-plus-one-intermediate-jumps-interlace</a></li><li><a class="wl wl-Q" href="../zk/Q-structure-of-optimal-n-progressions-for-batch-rekeying.html">Q-structure-of-optimal-n-progressions-for-batch-rekeying</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-34.html">Batch 34</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

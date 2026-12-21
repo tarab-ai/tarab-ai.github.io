@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bandwidth of a graph plus its complement is at least n minus two · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-bandwidth-of-a-graph-plus-its-complement-is-at-least-n-minus-two</span></p><h1>Bandwidth of a graph plus its complement is at least n minus two</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1981_05_bandwidths.html">P-1981_05_bandwidths</a></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1981_05_bandwidths.html" title="On the Bandwidths of a Graph and its Complement">1981_05</a> Theorem 1, p.245 [pdf 3]; Lemma (4); Corollary p.251 [pdf 9].) For every graph <span class="math inline">G</span> on <span class="math inline">n</span> vertices, <span class="math display">b(G)+b(\bar G)\ge n-2,</span> and equality occurs. Underlying computation: <span class="math inline">b(\overline{P_{2m}^{\,m-1}})=m-1</span>, and in general <span class="math inline">b(\overline{P_n^{\,r}})=n-r-2</span>, where <span class="math inline">P_n^r</span> is the <span class="math inline">r</span>-th power of the path on <span class="math inline">n</span> vertices.</p>
+<p><strong>Proof shape.</strong> If <span class="math inline">b(G)=b</span> then <span class="math inline">G\subseteq P_n^b</span> (<a class="wl wl-T" href="../zk/T-bandwidth-as-containment-in-a-power-of-a-path.html" title="Bandwidth as containment in a power of a path">T-bandwidth-as-containment-in-a-power-of-a-path</a>), so <span class="math inline">\bar G\supseteq\overline{P_n^{\,b}}</span> and <span class="math inline">b(\bar G)\ge b(\overline{P_n^{\,b}})</span>. The Lemma is proved by taking an embedding of <span class="math inline">\overline{P_{2m}^{\,m-1}}</span> into <span class="math inline">P_{2m}^{y}</span> and counting, level by level, how many of the far-apart pairs can be kept within distance <span class="math inline">y</span> (pp.246–251); only one of two cases is written out.</p>
+<p><strong>Corrections</strong> [reader-computation <code>check_81_05</code>]. Equality needs <span class="math inline">n\ge4</span> (for <span class="math inline">n=3</span> the minimum is 2). The formula <span class="math inline">n-r-2</span> holds exactly for <span class="math inline">1\le r\le n-3</span>; at <span class="math inline">r=n-2</span> the complement is one edge (bandwidth 1) and at <span class="math inline">r=0</span> it is <span class="math inline">K_n</span> (bandwidth <span class="math inline">n-1</span>). Table of <span class="math inline">b(\overline{P_n^{\,r}})</span>, <span class="math inline">r=0,\dots,n-1</span>: <span class="math inline">n=6</span>: <span class="math inline">5,3,2,1,1,0</span>; <span class="math inline">n=9</span>: <span class="math inline">8,6,5,4,3,2,1,1,0</span>.</p>
+<p><strong>Context.</strong> Found independently by Milner–Sauer and Kahn–Kleitman (Remark, p.251). A Nordhaus–Gaddum-type inequality for bandwidth; the extremal graphs are path powers and their complements.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1981_05_bandwidths.html" title="On the Bandwidths of a Graph and its Complement">P-1981_05_bandwidths</a> pp.245–251 [pdf 3–9]</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-T" href="../zk/T-bandwidth-as-containment-in-a-power-of-a-path.html" title="Bandwidth as containment in a power of a path">T-bandwidth-as-containment-in-a-power-of-a-path</a>, <a class="wl wl-O" href="../zk/O-bandwidth-of-a-graph.html" title="Bandwidth of a graph">O-bandwidth-of-a-graph</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-bandwidth-of-a-graph-plus-its-complement-is-two-n-minus-order-log-n-at-most.html" title="Bandwidth of a graph plus its complement is two n minus order log n at most">R-bandwidth-of-a-graph-plus-its-complement-is-two-n-minus-order-log-n-at-most</a> — the other end of the same range.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1981_05_bandwidths.html">On the Bandwidths of a Graph and its Complement</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-extremal-and-structural-graph-theory.html">Extremal and structural graph theory</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-bandwidth-as-containment-in-a-power-of-a-path.html">T-bandwidth-as-containment-in-a-power-of-a-path</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-15.html">Batch 15</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

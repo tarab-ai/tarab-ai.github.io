@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V-05: verification of FINDINGS #118, #119, #125, #128, #129, #130, #133, #134/#28 · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a class="here" href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#118-1992-04-binomial-coefficient-codes-reedmuller-type-duali">#118: 1992_04 binomial coefficient codes: Reed–Muller type, duality, MacWilliams, “weight 3”</a></li><li class="l2"><a href="#119-1992-07-ker-a-im-a-iff-n-2k-a">#119: 1992_07: ker δ^(a) = im δ^(a) iff n ≥ 2k+a</a></li><li class="l2"><a href="#125-1967-01-triangle-partitions-vs-1995-01-disk-packings-d-n">#125: 1967_01 triangle partitions vs 1995_01 disk packings: d_n ≥ d(n+1), factor 2/√3</a></li><li class="l2"><a href="#128-1995-04-chromatic-polynomials-that-are-not-drop-polynomi">#128: 1995_04: chromatic polynomials that are not drop polynomials (n ≤ 6)</a></li><li class="l2"><a href="#129-burrerdosgrahamli-conjecture-when-1-a1-gt-1-completeness">#129: Burr–Erdős–Graham–Li conjecture: when Σ1/(a−1) &gt; 1, completeness is a finite computation</a></li><li class="l2"><a href="#130-could-the-1996-02-graver-basis-remove-t-gt-2amax-a-i-in-">#130†: could the 1996_02 Graver basis remove T &gt; 2A·max a_i in the 1996_06 knapsack walk? (feasibility)</a></li><li class="l2"><a href="#133-errata-1996-05-largest-missing-integers">#133 (errata): 1996_05 largest missing integers</a></li><li class="l2"><a href="#134-28-least-dimension-5-for-a-forced-monochromatic-unit-squ">#134 / #28: least dimension 5 for a forced monochromatic unit square (2 colours)</a></li></ol></details></nav><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Method</a> · <span class="mono">zk/_verify/V-05.md</span></p><h1>V-05: verification of FINDINGS #118, #119, #125, #128, #129, #130, #133, #134/#28</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p>
+<p>Verifier V-05. The checks are in <code><a class="ref" href="../code/V-05-checks.html">_verify/V-05-checks.py</a></code> (stdlib only). The default run takes about 70 s; <code>--slow</code> widens the <a class="ref" href="../method/findings.html#f-119">#119</a> range to k ≤ 160 and the <a class="ref" href="../method/findings.html#f-133">#133</a> search to 10⁶. Scratch files are in the session scratchpad with prefix <code>v05_</code>: page images and exploratory scripts. Everything decisive is reproduced in the checks file.</p>
+<p>Page images checked: <a class="ref wl-P" href="../papers/P-1992_04_binomial_codes.html" title="Binomial coefficient codes over GF(2)">1992_04</a> pp.182, 188; <a class="ref wl-P" href="../papers/P-1992_07_cohomological.html" title="Cohomological Aspects of Hypergraphs">1992_07</a> pp.369, 384; <a class="ref wl-P" href="../papers/P-1967_01_triangle.html" title="On Partitions of an Equilateral Triangle">1967_01</a> pp.404, 405, 407, 408; <a class="ref wl-P" href="../papers/P-1995_01_equilateral.html" title="Dense Packings of Equal Disks in an Equilateral Triangle: From 22 to 34 and Beyond">1995_01</a> (text layer, born-digital); <a class="ref wl-P" href="../papers/P-1995_04_cover_polynomial.html" title="On the Cover Polynomial of a Digraph">1995_04</a> (OCR, definitions only); <a class="ref wl-P" href="../papers/P-1996_05_integer_powers.html" title="Complete Sequences of Sets of Integer Powers">1996_05</a> pp.133, 137; <a class="ref wl-P" href="../papers/P-1997_04_euclidean_ramsey.html" title="Euclidean Ramsey Theory (Handbook of Discrete and Computational Geometry, Chapter 11)">1997_04</a> p.241 at 300 dpi.</p>
+<hr />
+<h2 id="118-1992-04-binomial-coefficient-codes-reedmuller-type-duali">#118: 1992_04 binomial coefficient codes: Reed–Muller type, duality, MacWilliams, “weight 3”</h2>
+<p><strong>Restatement.</strong> <a class="ref wl-P" href="../papers/P-1992_04_binomial_codes.html" title="Binomial coefficient codes over GF(2)">1992_04</a> defines 𝒞_d by the rows W_i = (C(j,i) mod 2)_{j&lt;2^r}, 0 ≤ i &lt; d, with 2^{r−1} &lt; d ≤ 2^r. Theorem 1 (p.182, image checked) gives recurrences for the weight enumerators D_d. Concluding remarks, p.188 (image checked): “We have not investigated the structure of words of 𝒞_d of weight 3 (or more). We also have not looked at the behavior of 𝒞_d as a code.”</p>
+<p>The reader’s claims:</p>
+<ul>
+<li>the codes are Reed–Muller-type monomial codes;</li>
+<li>𝒞_d^⊥ = 𝒞_{2^r−d}, by the <a class="ref wl-P" href="../papers/P-1981_02_monochromatic_lines.html" title="Monochromatic Lines in Partitions of Z^n">1981_02</a> orthogonality (Fact 6), which <a class="ref wl-P" href="../papers/P-1992_04_binomial_codes.html" title="Binomial coefficient codes over GF(2)">1992_04</a> does not cite;</li>
+<li>MacWilliams links D_d and D_{2^r−d} (checked for d ≤ 18);</li>
+<li>there are no weight-3 words, since all weights are even.</li>
+</ul>
+<p><strong>Premise.</strong> Correct. <a class="ref wl-P" href="../papers/P-1992_04_binomial_codes.html" title="Binomial coefficient codes over GF(2)">1992_04</a> has no duality statement and does not cite <a class="ref wl-P" href="../papers/P-1981_02_monochromatic_lines.html" title="Monochromatic Lines in Partitions of Z^n">1981_02</a> (references: [1] Diaconis–Graham, [2] Knuth, [3] van Lint).</p>
+<p><strong>Independent derivation.</strong></p>
+<ul>
+<li>By Lucas, W_i is the evaluation of the monomial x^{bits(i)} on F₂^r (checked for r ≤ 7). The index set {0,…,d−1} is closed under bit-subsets, so 𝒞_d is a <em>decreasing monomial code</em>.</li>
+<li>Proof of the duality without <a class="ref wl-P" href="../papers/P-1981_02_monochromatic_lines.html" title="Monochromatic Lines in Partitions of Z^n">1981_02</a>: ⟨x^S, x^T⟩ = 2^{r−|S∪T|} mod 2, which is 1 iff S∪T = [r]. For i &lt; d and j &lt; 2^r−d we have i+j ≤ 2^r−2, so i OR j ≠ 2^r−1. Dimensions add to 2^r.</li>
+<li>Checked by GF(2) linear algebra for every r ≤ 6 and every 0 ≤ d ≤ 2^r.</li>
+<li>MacWilliams holds automatically. As a cross-check, MacWilliams applied to 𝒞_{2^r−d} reproduces the Theorem 1 enumerator D_d in all 31 cases with r ≤ 5 and d &gt; 2^{r−1}.</li>
+<li>The Theorem 1 recurrences (read from the image: (4) is D_{2^s+1} = (1+t²)<sup>{2</sup>s} + (2t)<sup>{2</sup>s}) reproduce direct enumerations for d ≤ 16.</li>
+<li>Theorem 2, |S_d| = C(2<sup>s,2)·2</sup>{r−s}, is confirmed for r ≤ 5.</li>
+</ul>
+<p><strong>Attacks.</strong></p>
+<ol type="1">
+<li><em>“Reed–Muller.”</em> 𝒞_d equals an RM code only for d ∈ {1, 2^r−1, 2^r}. In general it is the code spanned by the first d rows of the Sierpiński matrix [[1,0],[1,1]]^{⊗r}, i.e. a decreasing monomial code. “RM-type” is acceptable only in that sense.</li>
+<li><em>Weight 3.</em> For d &lt; 2^r the all-ones row W₀ lies in the dual, so every weight is even. But this already follows from the paper’s own Theorem 1: D_d is a polynomial in t² whenever d is not a power of 2 (asserted for d ≤ 64). So the “weight 3” part of the question is trivially empty. The “(or more)” part, weight 4 and up, is not touched by this. For d = 2^r all C(2^r,3) triples occur.</li>
+<li><em>Corpus search.</em> <code>grep dual|Reed|Muller</code> finds nothing in <a class="ref wl-P" href="../papers/P-1992_01_hypercube_walk.html" title="An Affine Walk on the Hypercube">1992_01</a> or <a class="ref wl-P" href="../papers/P-1992_04_binomial_codes.html" title="Binomial coefficient codes over GF(2)">1992_04</a>.</li>
+</ol>
+<p><strong>Verdict: CONFIRMED-WITH-CORRECTION.</strong></p>
+<ul>
+<li>The duality 𝒞_d^⊥ = 𝒞_{2^r−d} is true for all r and d.</li>
+<li>“Reed–Muller-type” should read “decreasing monomial (Sierpiński/polar-kernel row) codes”; these are RM codes only for d ∈ {1, 2^r−1, 2^r}.</li>
+<li>MacWilliams is automatic, not an empirical fact for d ≤ 18.</li>
+<li>The weight-3 emptiness can already be read off Theorem 1.</li>
+</ul>
+<p><strong>Novelty hint:</strong> likely-known. Duals of decreasing monomial codes and of row-subsets of the Arıkan kernel are standard in the polar-code literature [external — verify]. Linking it to <a class="ref wl-P" href="../papers/P-1981_02_monochromatic_lines.html" title="Monochromatic Lines in Partitions of Z^n">1981_02</a> Fact 6 is a nice uncited-precedent observation.</p>
+<p><strong>Evidence.</strong> checks <code>check_118</code>.</p>
+<hr />
+<h2 id="119-1992-07-ker-a-im-a-iff-n-2k-a">#119: 1992_07: ker δ^(a) = im δ^(a) iff n ≥ 2k+a</h2>
+<p><strong>Restatement.</strong></p>
+<ul>
+<li>Theorem 1, p.369 [pdf 5] (image checked): for a = 2^t, n ≥ (k+1)a and δ^(a)G = 0, we have G = δ^(a)K.</li>
+<li>p.383 asks to “characterize those G satisfying δ^(a)G = 0 but with G ≠ Σ…”.</li>
+<li>Reader: exactness holds iff n ≥ 2k+a, so (k+1)a is sharp only for a = 2.</li>
+</ul>
+<p><strong>Premise.</strong> The paper prints Wilson’s rank theorem as Theorem 4, p.384 [pdf 20] (image checked), “For 0 ≤ s ≤ r ≤ n−s”. It never applies it to p = q = a with the natural hypothesis. Theorem 5 instead demands n ≥ ¼(k+q+1)².</p>
+<p><strong>Independent derivation.</strong></p>
+<ul>
+<li>dim ker δ^(a)|<em>k = C(n,k) − rank W</em>{k,k+a} and dim im = rank W_{k−a,k}.</li>
+<li>For n ≥ 2k+a, Theorem 4 applies to both matrices. Writing Δ_i = C(n,i) − C(n,i−1), we get:
+<ul>
+<li>dim ker = Σ_{i≤k, C(k+a−i,a) even} Δ_i,</li>
+<li>dim im = Σ_{i≤k−a, C(k−i,a) odd} Δ_i.</li>
+</ul></li>
+<li>The two index sets are identical: both are the i with bit t of k−i equal to 1, and such i automatically satisfy k−i ≥ a. So <strong>exactness for n ≥ 2k+a follows in two lines from the paper’s own Theorem 4.</strong></li>
+<li>The same computation with complementation (X ↦ V∖X turns W_{s,r} into W_{n−r,n−s}ᵀ) gives exactness for n ≤ 2k−a as well.</li>
+<li>I extended the rank formula to all n by complementation and validated it against brute-force GF(2) ranks in 363 cases (n ≤ 11). Directly brute-forced kernel/image dimensions agree with it.</li>
+</ul>
+<p><strong>Attack: the “iff” is false.</strong> Exactness also holds below the threshold, for example (n,k,a) = (8,5,2), (10,6,2), (8,6,4), all brute-forced. The correct statement, verified with the exact formula for a = 2,4,…,64, k ≤ 70 (k ≤ 160 with <code>--slow</code>) and all n ≥ k, is</p>
+<blockquote>
+<p>for a = 2^t ≥ 2: ker δ^(a) = im δ^(a) on k-graphs ⇔ n ≤ 2k−a or n ≥ 2k+a.</p>
+<p>The failure window is 2k−a &lt; n &lt; 2k+a. For a = 2 the defect at n = 2k+1 is exactly 2^k. For a = 1, exactness holds for every n (the simplex is acyclic).</p>
+</blockquote>
+<p>The reader’s test range starts at n = k+a+1, which already lies in the exact lower region for k ≥ 5 when a = 2. Sharpness: since (k+1)a = 2k+a iff a = 2 (or k = 0), “Theorem 1 is sharp only for a = 2” is correct.</p>
+<p><strong>What is missing.</strong> A general proof that the defect is positive inside the window. It is verified only in the stated finite range; the formula is exact there, so that range is a rigorous computation.</p>
+<p><strong>Verdict: CONFIRMED-WITH-CORRECTION.</strong></p>
+<ul>
+<li>Sufficiency of n ≥ 2k+a is proved, from the paper’s Theorem 4.</li>
+<li>The “iff” must be replaced by the window characterisation above. Necessity inside the window is computer-verified, not proved.</li>
+<li>The claim fails for a = 1.</li>
+</ul>
+<p><strong>Novelty hint:</strong> can’t-tell. It is a direct consequence of Wilson (1990), which the paper itself prints. Experts on inclusion-matrix ranks mod 2 may well know it [external — verify]. The window form and the 2^k defect are possibly-new as stated.</p>
+<p><strong>Evidence.</strong> checks <code>check_119</code>; scratch <code>v05_cob.py</code>, <code>v05_cobbf.py</code>, <code>v05_win.py</code>.</p>
+<hr />
+<h2 id="125-1967-01-triangle-partitions-vs-1995-01-disk-packings-d-n">#125: 1967_01 triangle partitions vs 1995_01 disk packings: d_n ≥ d(n+1), factor 2/√3</h2>
+<p><strong>Definitions (exact).</strong></p>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-1967_01_triangle.html" title="On Partitions of an Equilateral Triangle">1967_01</a> p.394: T is the closed unit equilateral triangle. d_n is the infimum of x such that T can be partitioned into n subsets, each of diameter ≤ x.</li>
+<li><a class="ref wl-P" href="../papers/P-1995_01_equilateral.html" title="Dense Packings of Equal Disks in an Equilateral Triangle: From 22 to 34 and Beyond">1995_01</a> p.5: d(n) is the disk diameter “measured in units equal to the side of the smallest equilateral triangle that contains the centers”. That is the largest possible minimum distance of n points in a closed triangle of side 1.</li>
+</ul>
+<p>So both problems use the same triangle (side 1, closed), points vs. sets. No normalisation mismatch.</p>
+<p><strong>Derivation.</strong> If n+1 points have mutual distances ≥ δ, any n-partition puts two of them in one set, so d_n ≥ d(n+1). This is exactly 1967’s own “box-principle technique” (pp.394–396, Figs. 1, 3); 1967 says the method is “exhausted” after d₃. Checked against every pair where both values are available (Table I; 1995 printed values; d(Δ(k)) = 1/(k−1)):</p>
+<ul>
+<li>equality at n = 1, 2, 3, 5, 6, 9;</li>
+<li>strict at n = 7, 10, 11, 12;</li>
+<li>n = 4 is also equality given d(5) = 1/2 [Melissen; not printed in 1995].</li>
+</ul>
+<p><strong>Attacks.</strong></p>
+<ol type="1">
+<li><strong>Asymptotic factor 2/√3 is conditional.</strong>
+<ul>
+<li>Rigorous: d(n) ~ 1/√(2n) (Oler plus the triangular packings).</li>
+<li>Not rigorous: d_n ~ 2/√(6n). 1967 p.407 (image checked) raises it (“It might be natural to conjecture …”) and calls it <strong>“unwarranted”</strong> because there is a continuum of non-hexagonal partitions of the plane with the same average area (Fig. 22). It proves only d_n ≤ 4/(√(24n+3) − 3√3) and quotes Lenz, d_n &gt; √(√3/(nπ)).</li>
+<li>So what is proved is 1.0501 ≤ liminf d_n/d(n+1) ≤ limsup ≤ 2/√3. The limit equals 2/√3 iff the hexagon conjecture holds.</li>
+</ul></li>
+<li><strong>“First non-Oler bounds for n = 11, 12, 13, 16.”</strong>
+<ul>
+<li>d(11) and d(12) were already proved optimal (Melissen, cited in 1995), so the bound adds nothing there.</li>
+<li>For n = 13 the bound d_12 = 0.2679 is loose against 0.2518.</li>
+<li>1995 prints no d(16); d_15 = 0.22401 against Oler’s 0.2393.</li>
+<li>The genuinely sharp by-product is <strong>d(14) ≤ d_13 = 0.25242 vs Oler 0.26212</strong> (with d(14) ≥ 1/4), relevant to the Erdős–Oler n = 14 case.</li>
+</ul></li>
+<li><strong>Erratum found.</strong> Table I, p.408 prints d₁₁ = 1/{3√3 + √(24+6√3)} = 0.0904. The text, p.404–405, has 3/{…} = 0.2712. The printed table value would even violate d₁₁ ≥ d(12) = 0.2679, so Table I is the misprint.</li>
+<li>Uncited: confirmed. <a class="ref wl-P" href="../papers/P-1995_01_equilateral.html" title="Dense Packings of Equal Disks in an Equilateral Triangle: From 22 to 34 and Beyond">1995_01</a> cites Folkman–Graham for Oler, not <a class="ref wl-P" href="../papers/P-1967_01_triangle.html" title="On Partitions of an Equilateral Triangle">1967_01</a>.</li>
+</ol>
+<p><strong>Verdict: CONFIRMED-WITH-CORRECTION.</strong></p>
+<ul>
+<li>The inequality d_n ≥ d(n+1) and the matching definitions hold.</li>
+<li>The inequality is 1967’s own lower-bound method, so the “connection” is elementary.</li>
+<li>“Asymptotic factor 2/√3” holds only under the 1967 hexagon conjecture, which the paper explicitly declines to assert. Rigorously the ratio lies in [1.050, 1.155].</li>
+</ul>
+<p><strong>Novelty hint:</strong> likely-known for the inequality (the pigeonhole duality between partitions and packings is folklore) [external — verify]. The Table I misprint d₁₁ is possibly-new.</p>
+<p><strong>Evidence.</strong> checks <code>check_125</code>; images <code>v05_1967-11.png</code>, <code>v05_1967-12.png</code>, <code>v05_1967-14.png</code>, <code>v05_1967-15.png</code>.</p>
+<hr />
+<h2 id="128-1995-04-chromatic-polynomials-that-are-not-drop-polynomi">#128: 1995_04: chromatic polynomials that are not drop polynomials (n ≤ 6)</h2>
+<p><strong>Restatement.</strong> <a class="ref wl-P" href="../papers/P-1995_04_cover_polynomial.html" title="On the Cover Polynomial of a Digraph">1995_04</a> §8(b), p.288 [pdf 16]: “The only example known of such a graph is C₆ (see [GJW78]). Presumably, most graphs are like this.” Here Δ(D;x) = C(D;x,1) = Σ_i r_B(n−i)·x^{(i)} (falling factorial), by Fact 1 and (7). B is the full n×n board of D. Loops are allowed: the paper deletes and contracts loops, and the dual digraph is V×V∖E. The reader says: none for n ≤ 5; at n = 6 exactly 3 of the 73 chromatic polynomials fail.</p>
+<p><strong>Independent derivation (different method).</strong></p>
+<ul>
+<li>χ(G;x) = Σ_i a_i x^{(i)}, where a_i counts partitions into i independent sets. I computed a_i by a subset DP over all 2^15 labelled graphs, giving 1, 2, 4, 9, 23, 73 distinct polynomials for n = 1..6.</li>
+<li>Requirement: r_B(k) = a_{n−k}. Sanity check: the staircase board gives Stirling numbers, χ = x^n.</li>
+<li>Board search: only <em>doubly lexical</em> boards (rows and columns lexicographically non-increasing; every 0-1 matrix can be so ordered, Lubiw 1987), with incremental rook counts and pruning r_k(partial) ≤ target. The restriction was validated: for n ≤ 4 it finds all 6, 24 and 142 rook vectors of all boards.</li>
+</ul>
+<p><strong>Result.</strong> n ≤ 5: none. n = 6: exactly three, each the chromatic polynomial of a unique graph up to isomorphism:</p>
+<ul>
+<li>C₆, needing rook vector (1,9,20,10,1,0,0);</li>
+<li>the 8-edge graph {03,04,05,12,15,23,24,34}, (1,7,11,2,0,0,0), <del>the complement of C₅ plus a vertex joined to two vertices at distance 2</del> K₄−e on {0,2,3,4} (missing 02) whose two non-adjacent vertices 0, 2 are joined by the path 0-5-1-2 (corrected 2026-12-21: the old description has 7 edges, not 8; the edge set was right and is unchanged);</li>
+<li>the 9-edge graph {02,04,05,12,13,15,23,24,34}, (1,6,8,1,0,0,0), <del>the complement of C₅ with a pendant edge</del> K₄−e on {1,2,3,4} (missing 14) with 1, 4 joined by the path 1-5-0-4, plus the edge 02 from the path vertex next to 4 to the K₄−e vertex 2; that is, the 8-edge graph plus one edge (corrected 2026-12-21: the old description has 6 edges, not 9; the edge set was right and is unchanged; both descriptions now agree, up to isomorphism, with 02b-note Proposition B.6).</li>
+</ul>
+<p>These are identical to the reader’s edge sets.</p>
+<p><strong>Attacks.</strong> If loops were excluded, more graphs would fail, but the paper’s definitions include loops. No later corpus paper (<a class="ref wl-P" href="../papers/P-1994_02_poset.html" title="A Note on the Binomial Drop Polynomial of a Poset">1994_02</a>, <a class="ref wl-P" href="../papers/P-2017_02_drop_poly.html" title="The drop polynomial of a weighted digraph">2017_02</a>) revisits the C₆ remark.</p>
+<p><strong>Verdict: CONFIRMED.</strong></p>
+<p><strong>Novelty hint:</strong> possibly-new. GJW78 or the later factorial-rook-polynomial literature might list these [external — verify].</p>
+<p><strong>Evidence.</strong> checks <code>check_128</code>; scratch <code>v05_drop.py</code>, <code>v05_drop_id.py</code>.</p>
+<hr />
+<h2 id="129-burrerdosgrahamli-conjecture-when-1-a1-gt-1-completeness">#129: Burr–Erdős–Graham–Li conjecture: when Σ1/(a−1) &gt; 1, completeness is a finite computation</h2>
+<p><strong>Statement check.</strong> <a class="ref wl-P" href="../papers/P-1996_05_integer_powers.html" title="Complete Sequences of Sets of Integer Powers">1996_05</a> p.133 (image checked): Pow(A;s) = (a^k : a ∈ A, k ≥ s ≥ 1); Σ means finite subset sums; complete means all sufficiently large integers are representable. Conjecture: “For any s, Pow(A;s) is complete iff (i) Σ1/(a−1) ≥ 1, (ii) gcd = 1.” The reader’s instances ({3,4,5}, s = 1, 2; {2,3,5}, s = 2) have Σ = 13/12 and 7/4 and gcd 1. They are instances of the “if” direction for fixed A and s, so the statement matches what was proved, with the right exponent convention k ≥ s.</p>
+<p><strong>Independent derivation (different certificate).</strong></p>
+<ul>
+<li>Invariant: the subset sums of the first j terms contain [L, S_j − L], by symmetry of subset sums. Adding t ≤ S_j − 2L + 1 preserves it.</li>
+<li>Since Σ_{a^k&lt;t, k≥s} a^k ≥ Σ_a (t − a^s)/(a−1) = (1+δ)t − C, the step holds automatically once t ≥ (C + 2L − 1)/δ.</li>
+<li>Results: Pow({3,4,5};1) is complete with largest missing 79 (T₀ ≈ 1957); Pow({3,4,5};2): 77613 (T₀ ≈ 1.86·10⁶); Pow({2,3,5};2): 30. All match the reader.</li>
+</ul>
+<p><strong>Attacks / corrections.</strong></p>
+<ol type="1">
+<li>“Finite computation” is a semi-decision. A certificate exists iff A is complete: if complete, the sums of terms &lt; T contain [N₀, S − N₀] and S ≥ (1+δ)T − C. But an incomplete A with δ &gt; 0 (a counterexample) would never be certified incomplete by this method. So the conjecture’s content for δ &gt; 0 is “the sweep always closes”, which is not reduced to a finite check.</li>
+<li>The method says nothing at δ = 0, and the paper’s examples {3,4,7}, {3,5,7,13} and {3,6,7,13,21} are all δ = 0.</li>
+<li>{3,4,5}, s = 1 is already the paper’s own example (printed with “78”, see <a class="ref" href="../method/findings.html#f-133">#133</a>).</li>
+</ol>
+<p><strong>Verdict: CONFIRMED-WITH-CORRECTION.</strong> The certificate and the three instances are right. Rephrase: “for δ &gt; 0 completeness of a given A is finitely <em>verifiable</em>, with an explicit cutoff, whenever it holds”. It is not a decision procedure, and it gives no progress on the universal conjecture.</p>
+<p><strong>Novelty hint:</strong> likely-known. It is the standard Brown/Graham 1964 sweep, and the instances are routine.</p>
+<p><strong>Evidence.</strong> checks <code>check_129_133</code>.</p>
+<hr />
+<h2 id="130-could-the-1996-02-graver-basis-remove-t-gt-2amax-a-i-in-">#130†: could the 1996_02 Graver basis remove T &gt; 2A·max a_i in the 1996_06 knapsack walk? (feasibility)</h2>
+<p><strong>Facts from the corpus.</strong></p>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-1996_06_markov.html" title="On Sampling with Markov Chains">1996_06</a> §8 (pdf 18–19): the generators are g_ij = a_j e_i − a_i e_j, connected for T &gt; 2A max a_i. The eigenvalue bound (31) separately needs T &gt; c n<sup>{3/2}(Σa_i²)</sup>{1/2} (a ball of radius T/A inside M). The constant c₀ depends on the generator geometry (Appendix: |K|, ℓ, C₁, C₂).</li>
+<li><strong><a class="ref wl-P" href="../papers/P-1996_06_markov.html" title="On Sampling with Markov Chains">1996_06</a> itself cites [DGS] = <a class="ref wl-P" href="../papers/P-1996_02_primitive_partition.html" title="Primitive Partition Identities">1996_02</a></strong> in the knapsack paragraph. <a class="ref wl-P" href="../papers/P-1996_02_primitive_partition.html" title="Primitive Partition Identities">1996_02</a> §5.B, p.190 states that the primitive identities give random-walk steps connected on every fibre (via Diaconis–Sturmfels), and §5.C treats knapsack test sets.</li>
+</ul>
+<p>So the link is acknowledged in both papers, and “connectivity for all T” is already in the corpus.</p>
+<p><strong>Check (a = (3,4,5)).</strong> 14 primitive kernel vectors (box |x_i| ≤ 5, max 1-norm 9) connect every fibre with T ≤ 120. The g_ij moves leave 20 fibres disconnected, the largest at T = 27, far below the paper’s 120.</p>
+<p><strong>Assessment.</strong></p>
+<ul>
+<li>Replacing K by the Graver set removes the <em>connectivity</em> hypothesis.</li>
+<li>It does not give a size-free mixing theorem. (31) still needs T &gt; c n^{3/2}|a| for the heat-kernel argument.</li>
+<li>The constants change with the Graver basis: its size can be exponential, and the move lengths are bounded only by the <a class="ref wl-P" href="../papers/P-1996_02_primitive_partition.html" title="Primitive Partition Identities">1996_02</a> Theorem 1 quantity.</li>
+</ul>
+<p><strong>Verdict: WEAKER.</strong> Only the connectivity condition can go, and that part is known in the corpus (<a class="ref wl-P" href="../papers/P-1996_02_primitive_partition.html" title="Primitive Partition Identities">1996_02</a> p.190). Removing T-size conditions from the mixing bound would need new work.</p>
+<p><strong>Novelty hint:</strong> likely-known (Diaconis–Sturmfels 1998) [external — verify].</p>
+<p><strong>Evidence.</strong> checks <code>check_130</code>.</p>
+<hr />
+<h2 id="133-errata-1996-05-largest-missing-integers">#133 (errata): 1996_05 largest missing integers</h2>
+<p><strong>Restatement.</strong> p.137 [pdf 5] (image checked) prints the largest integers not in Σ(Pow(A;1)):</p>
+<table>
+<thead>
+<tr>
+<th>A</th>
+<th>printed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>{3,4,7}</td>
+<td>581</td>
+</tr>
+<tr>
+<td>{3,5,7,13}</td>
+<td>111</td>
+</tr>
+<tr>
+<td>{3,6,7,13,21}</td>
+<td>16</td>
+</tr>
+<tr>
+<td>{3,4,5}</td>
+<td>78</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Derivation.</strong> Bitset subset sums, exponents k ≥ 1 (the paper’s convention). The largest missing values up to 2·10⁵ (10⁶ with <code>--slow</code>) are 581, <strong>112, 17, 79</strong>.</p>
+<p>The printed 111 = 81+27+3, 16 = 13+3 and 78 = 64+9+5 are themselves representable, so they cannot be the largest missing integer under any reading. I tested alternative conventions (adding 1 once; adding a⁰ for each a) and none reproduces the printed numbers.</p>
+<p>79 is proved by the sweep (<a class="ref" href="../method/findings.html#f-129">#129</a>). 112 and 17 (Σ = 1 sets) and 581 are certified only up to the search bound; the paper’s own 581 rests on Mignotte–Waldschmidt.</p>
+<p><strong>Verdict: CONFIRMED.</strong> The three printed values 111, 16 and 78 are wrong. The correct values are 112, 17 and 79, the latter two up to completeness beyond 10⁶, which only the δ = 0 diophantine argument can give.</p>
+<p><strong>Novelty hint:</strong> possibly-new (erratum).</p>
+<p><strong>Evidence.</strong> checks <code>check_129_133</code>; image <code>v05_1996_05-5.png</code>.</p>
+<hr />
+<h2 id="134-28-least-dimension-5-for-a-forced-monochromatic-unit-squ">#134 / #28: least dimension 5 for a forced monochromatic unit square (2 colours)</h2>
+<p><strong>What the corpus prints.</strong></p>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-1997_04_euclidean_ramsey.html" title="Euclidean Ramsey Theory (Handbook of Discrete and Computational Geometry, Chapter 11)">1997_04</a> is the 2004 Handbook text (catalog note). Thm 11.1.4, p.241 [pdf 3], re-rendered at 300 dpi:
+<ul>
+<li>(e) E² ↛₂ Q² (“4 points forming a square”);</li>
+<li><strong>(f) E⁴ ↛₂ Q² [Can96a]</strong>, crossed arrow, unambiguous;</li>
+<li>(g) E⁵ →₂ R², any rectangle [Tót96].</li>
+</ul></li>
+<li><a class="ref wl-P" href="../papers/P-2017_04_Euclidean.html" title="Euclidean Ramsey Theory (Handbook chapter 11, LaTeX manuscript)">2017_04</a> has the same (<a class="ref" href="../method/V-01.html">V-01</a>).</li>
+<li><a class="ref wl-P" href="../papers/P-2004_04_openproblems.html" title="Open problems in Euclidean Ramsey Theory">2004_04</a> (open problems, p.2) says only that 2-colourings of E⁵ force a unit square, and that how the minimum n depends on r “is still not known”. It does not state the least n for r = 2.</li>
+</ul>
+<p><strong>Assessment.</strong></p>
+<ul>
+<li>Monotonicity in the dimension gives E³ ↛ from (f), so <a class="ref wl-P" href="../papers/P-1973_02_euclidean_ramsey_i.html" title="Euclidean Ramsey Theorems. I">1973_02</a>’s open cases resolve as follows: n = 3, 4 false; n = 5 true.</li>
+<li>The positive E⁵ case has an in-corpus certificate (the reader’s 40-point D₅ set, re-verified by <a class="ref" href="../method/V-01.html">V-01</a>) as well as Tóth.</li>
+<li>The negative E⁴ case appears in the corpus <strong>only as a citation of Cantwell 1996a</strong> (JCTA 73). No corpus paper gives the colouring, and the D₄-type finite sets being 2-colourable (<a class="ref" href="../method/V-01.html">V-01</a>) is consistent with it but proves nothing about all of E⁴.</li>
+</ul>
+<p><strong>Verdict: CONFIRMED</strong> as to the text: the Handbook claims E⁴ does not force a monochromatic square. “Least dimension 5” is <strong>established in the corpus only by report</strong>: it depends on the external Cantwell result, and nothing in the corpus proves the E⁴ direction.</p>
+<p><strong>Novelty hint:</strong> likely-known (Cantwell 1996; Tóth 1996).</p>
+<p><strong>Evidence.</strong> image <code>v05_hb97_top.png</code> (scratchpad); <a class="ref" href="../method/V-01.html">V-01</a> §<a class="ref" href="../method/findings.html#f-28">#28</a>.</p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

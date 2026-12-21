@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two point difference inequality as induction hypothesis · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-T">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="techniques.html">Techniques</a> · <span class="mono">T-two-point-difference-inequality-as-induction-hypothesis</span></p><h1>Two point difference inequality as induction hypothesis</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1978_11_addition_chains.html">P-1978_11_addition_chains</a></dd></dl><p><strong>Statement.</strong> To prove that an optimal-cost function <span class="math inline">f</span> defined by minimising over all strategies equals an explicit recursive function <span class="math inline">g</span>: do not induct on <span class="math inline">f(n)\ge g(n)</span>. Find instead a lower bound on <em>differences</em>, <span class="math inline">f(n)-f(x)\ge D(n,x)</span> for <span class="math inline">x</span> in a window below <span class="math inline">n</span>, such that (a) <span class="math inline">g</span> satisfies it, with equality exactly at the pairs <span class="math inline">(n,x)</span> that occur in <span class="math inline">g</span>’s recursion; (b) it is closed under the one-step decomposition of the problem (the last step of a strategy reduces <span class="math inline">n</span> to some <span class="math inline">b</span> in the window, at a known cost). Then induct on the difference inequality. (<a class="ref wl-P" href="../papers/P-1978_11_addition_chains.html" title="Addition chains with multiplicative cost">1978_11</a> pp.116–118 [pdf 2–4].)</p>
+<p><strong>Context.</strong> In <a class="ref wl-P" href="../papers/P-1978_11_addition_chains.html" title="Addition chains with multiplicative cost">1978_11</a>, <span class="math inline">D(n,x)=(n-x)^2+2x-n</span> on <span class="math inline">x+2\le n\le2x+1</span>. With <span class="math inline">x=\lfloor n/2\rfloor</span> it reads <span class="math inline">f(2x)-f(x)\ge x^2</span>, <span class="math inline">f(2x+1)-f(x)\ge x^2+2x</span>, which is the recursion of <span class="math inline">g</span>. The inductive step examines only the last pair <span class="math inline">(a,b)</span> of a chain: cost <span class="math inline">\ge f(b)+ab</span>, and <span class="math inline">f(b)-f(X)\ge D(b,X)</span> gives <span class="math inline">f(b)+b(2X-b)\ge f(X)+X^2+(2X-b)</span>, and <span class="math inline">f(b)+b(2X+1-b)\ge f(X)+X^2+2X</span> with equality for every <span class="math inline">b</span> — the quadratic <span class="math inline">D</span> is exactly what makes the last-step cost <span class="math inline">b(N-b)</span> telescope. The plain hypothesis <span class="math inline">f\ge g</span> would not do, because the last step may land on any <span class="math inline">b</span>, not only <span class="math inline">\lfloor N/2\rfloor</span>, and one needs to compare <span class="math inline">g(b)</span> with <span class="math inline">g(X)</span>.</p>
+<p>The inequality for <span class="math inline">g</span> itself (Fact 2) is proved by a separate induction on the parity cases.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1978_11_addition_chains.html" title="Addition chains with multiplicative cost">P-1978_11_addition_chains</a> — the proof of the Theorem</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>proves</code> → <a class="wl wl-R" href="../zk/R-binary-addition-chains-minimize-multiplicative-cost.html" title="Binary addition chains minimize multiplicative cost">R-binary-addition-chains-minimize-multiplicative-cost</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-guessing-a-product-formula-from-the-absence-of-large-prime-factors.html" title="Guessing a product formula from the absence of large prime factors">T-guessing-a-product-formula-from-the-absence-of-large-prime-factors</a> — in both 1978 papers the statement wanted is one slice of a stronger statement that is the only one an induction can carry (<span class="math inline">D_{n,k,i,j}</span> there, differences here).</li>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-merging-with-partial-information-table-recurrence.html" title="Merging with partial information table recurrence">T-merging-with-partial-information-table-recurrence</a> — minimax recurrences in the merging papers are also solved by proving a monotonicity/difference property of the table rather than the values directly.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1978_11_addition_chains.html">Addition chains with multiplicative cost</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-ahlswede-daykin-four-function-theorem.html">R-ahlswede-daykin-four-function-theorem</a></li><li><a class="wl wl-R" href="../zk/R-binary-addition-chains-minimize-multiplicative-cost.html">R-binary-addition-chains-minimize-multiplicative-cost</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-merging-with-partial-information-table-recurrence.html">T-merging-with-partial-information-table-recurrence</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-for-which-step-costs-is-the-binary-chain-optimal.html">Q-for-which-step-costs-is-the-binary-chain-optimal</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

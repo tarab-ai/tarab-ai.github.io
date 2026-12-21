@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Labeled tree and dual sequences encode every compact 3d placement · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-labeled-tree-and-dual-sequences-encode-every-compact-3d-placement</span></p><h1>Labeled tree and dual sequences encode every compact 3d placement</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2008_08_floorplanning.html">P-2008_08_floorplanning</a></dd></dl><p><strong>Statement.</strong> (Wang–Young–Zhu–Chung–Graham–Cheng 2008, Thms 1–2, pp.56–57 [pdf 3–4].) Every compact placement of <span class="math inline">n</span> boxes (no box can slide toward <span class="math inline">-x</span>, <span class="math inline">-y</span> or <span class="math inline">-z</span>) is encoded by a triple <span class="math inline">(L,P,X)</span>. Here <span class="math inline">L</span> is a labeled tree on the <span class="math inline">n</span> blocks plus the boundary (each block’s parent is a block it touches below in <span class="math inline">z</span>), <span class="math inline">P</span> is a permutation (the <span class="math inline">-y</span> push order), and <span class="math inline">X</span> is a sequence fixing each <span class="math inline">x</span>-coordinate against a previously placed block. There are <span class="math inline">(n+1)^{n-1}(n!)^2</span> codes, and decoding recovers a compact placement. If all blocks in the top-view map have aspect ratio <span class="math inline">\le k</span>, the map has at most <span class="math inline">(k+5)n</span> rectangles, giving <span class="math inline">O(n^{4/3}\log n)</span> average decoding time.</p>
+<p><strong>Proof idea.</strong> The tree comes from the “rests on” relation (acyclic because <span class="math inline">z</span> increases). <span class="math inline">P</span> is read off by reversing the pushing process: repeatedly take the visible block with the largest <span class="math inline">x</span>. “Cover” is acyclic, so this always succeeds.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2008_08_floorplanning.html" title="3-D Floorplanning Using Labeled Tree and Dual Sequences">P-2008_08_floorplanning</a> pp.55–57 — proved</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>generalizes</code> → <a class="wl wl-R" href="../zk/R-mosaic-floorplans-are-counted-by-baxter-numbers.html" title="Mosaic floorplans are counted by baxter numbers">R-mosaic-floorplans-are-counted-by-baxter-numbers</a> — 3-D analogue of counting a representation’s configurations.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2008_08_floorplanning.html">3-D Floorplanning Using Labeled Tree and Dual Sequences</a></li><li><a class="wl wl-P" href="../papers/P-2018_07_floorplan.html">Three-dimensional Floorplan Representations by Using Corner Links and Partial Order</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-corner-links-and-four-trees-represent-three-dimensional-mosaic-floorplans.html">R-corner-links-and-four-trees-represent-three-dimensional-mosaic-floorplans</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-wang-r.html">Renshen Wang</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-33.html">Batch 33</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

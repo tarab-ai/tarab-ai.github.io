@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dominating pair number of a graph · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-O">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="objects.html">Objects</a> · <span class="mono">O-dominating-pair-number-of-a-graph</span></p><h1>Dominating pair number of a graph</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1982_08_dominating_pair.html">P-1982_08_dominating_pair</a></dd></dl><p><strong>Definition.</strong> (<a class="ref wl-P" href="../papers/P-1982_08_dominating_pair.html" title="On the Minimum Dominating Pair Number of a Class of Graphs">1982_08</a> p.73 [pdf 1].) The closed neighbourhood of a set <span class="math inline">X</span> of vertices of <span class="math inline">G</span> is <span class="math inline">N_GX=X\cup\{y\mid(x,y)\in E(G)\text{ for some }x\in X\}</span>. The <strong>dominating pair number</strong> <span class="math inline">DP(G)</span> is the maximum over pairs <span class="math inline">u,v</span> of <span class="math inline">|N_G\{u,v\}|</span>. “The study of this parameter was first suggested by Bollobás.” <span class="math inline">f(\ell)</span> is the minimum of <span class="math inline">DP(G)</span> over graphs with <span class="math inline">2\ell</span> vertices and <span class="math inline">\binom\ell2</span> edges.</p>
+<p><strong>Basic facts.</strong></p>
+<ul>
+<li><span class="math inline">f(\ell)\le\ell+1</span> (<span class="math inline">K_\ell\cup\overline K_\ell</span>).</li>
+<li>For a <span class="math inline">d</span>-regular graph, two non-adjacent vertices with <span class="math inline">c</span> common neighbours dominate <span class="math inline">2d+2-c</span> vertices, two adjacent ones <span class="math inline">2d-c</span>. [reader’s inference] So for density <span class="math inline">\frac14</span> and “independent” neighbourhoods, <span class="math inline">DP\approx(1-(\frac34)^2)\cdot2\ell=\frac78\ell</span>.</li>
+<li>[reader’s proof] <span class="math inline">DP(G)\ge(\Delta+1)+\dfrac{2e+n-(\Delta+1)^2}n</span> for every graph with <span class="math inline">n</span> vertices, <span class="math inline">e</span> edges and maximum degree <span class="math inline">\Delta</span> (average <span class="math inline">|N[v]\setminus N[u]|</span> over <span class="math inline">v</span>, for <span class="math inline">u</span> of maximum degree).</li>
+</ul>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1982_08_dominating_pair.html" title="On the Minimum Dominating Pair Number of a Class of Graphs">P-1982_08_dominating_pair</a></li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> ← <a class="wl wl-R" href="../zk/R-graphs-with-2l-vertices-and-l-choose-2-edges-and-dominating-pair-number-below-l.html" title="Graphs with 2l vertices and l choose 2 edges and dominating pair number below l">R-graphs-with-2l-vertices-and-l-choose-2-edges-and-dominating-pair-number-below-l</a>, <a class="wl wl-Q" href="../zk/Q-exact-determination-of-the-minimum-dominating-pair-number.html" title="Exact determination of the minimum dominating pair number">Q-exact-determination-of-the-minimum-dominating-pair-number</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1982_08_dominating_pair.html">On the Minimum Dominating Pair Number of a Class of Graphs</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-extremal-and-structural-graph-theory.html">Extremal and structural graph theory</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-graphs-with-2l-vertices-and-l-choose-2-edges-and-dominating-pair-number-below-l.html">R-graphs-with-2l-vertices-and-l-choose-2-edges-and-dominating-pair-number-below-l</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-exact-determination-of-the-minimum-dominating-pair-number.html">Q-exact-determination-of-the-minimum-dominating-pair-number</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-16.html">Batch 16</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

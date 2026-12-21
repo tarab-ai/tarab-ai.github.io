@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inscribed polygon lemma · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-inscribed-polygon-lemma</span></p><h1>Inscribed polygon lemma</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1967_01_triangle.html">P-1967_01_triangle</a></dd></dl><p><strong>Statement.</strong> For <span class="math inline">d&lt;\frac12</span> let <span class="math inline">T(d)</span> be the unit equilateral triangle with the circular sectors of radius <span class="math inline">d</span> about its three vertices removed (boundary: three segments and three arcs).</p>
+<p><em>Lemma</em> (p.403 [pdf 10]). From a point <span class="math inline">P</span> on the upper arc mark off consecutive chords of length <span class="math inline">d</span> down both sides until the base is reached, at <span class="math inline">S</span> and <span class="math inline">S&#39;</span>; let <span class="math inline">\alpha,\alpha&#39;</span> (<span class="math inline">\alpha+\alpha&#39;=\pi/3</span>) be the angles of the first chords and <span class="math inline">n,n&#39;</span> the numbers of chords lying along the two sides. If <span class="math inline">n=n&#39;</span>, then <span class="math inline">F(\alpha)=\rho(S,S&#39;)</span> has a unique minimum on its interval of definition, at <span class="math inline">\alpha=\pi/6</span> (i.e. when <span class="math inline">P</span> bisects the arc). Proof: <span class="math inline">F&#39;(\alpha)=d\{\sin\alpha(\sqrt3\cot\beta-1)-\sin\alpha&#39;(\sqrt3\cot\beta&#39;-1)\}</span>, which has the sign of <span class="math inline">\alpha-\pi/6</span>.</p>
+<p><em>Inscribed Polygon Lemma</em> (p.404 [pdf 11]). “Suppose that for an integer <span class="math inline">m</span> there is an <span class="math inline">m</span>-gon <span class="math inline">M</span> with sides of length <span class="math inline">d</span> inscribed in <span class="math inline">T(d)</span> such that some vertex of <span class="math inline">M</span> bisects an arc of <span class="math inline">T(d)</span>. Then any <span class="math inline">m</span>-gon with sides of length <span class="math inline">d</span> inscribed in <span class="math inline">T(d)</span> has a vertex which bisects some arc of <span class="math inline">T(d)</span>.”</p>
+<p><em>How it is applied.</em> Let <span class="math inline">d</span> be the value for which the chain from an arc bisector closes after <span class="math inline">m</span> steps. If <span class="math inline">T</span> is partitioned into sets of diameter <span class="math inline">&lt;d</span>, the boundary of <span class="math inline">T(d)</span> meets at least <span class="math inline">m+1</span> of the sets, and the three vertices of <span class="math inline">T</span> lie in three further sets (they are at distance <span class="math inline">d</span> from <span class="math inline">T(d)</span>). For <span class="math inline">n=11</span>, <span class="math inline">m=7</span>: all 11 sets are used up, yet the centroid is at distance <span class="math inline">1/(2\sqrt3)&gt;d</span> from the boundary of <span class="math inline">T(d)</span> — contradiction. For <span class="math inline">n=15</span>, <span class="math inline">m=9</span>: 13 sets are used, leaving at most two for three interior points <span class="math inline">A,B,C</span> at mutual distance <span class="math inline">d</span> and distance <span class="math inline">d</span> from the boundary.</p>
+<p><strong>Context.</strong> The third and strongest of the paper’s three methods; it converts a metric statement into a count of sets that must touch the boundary.</p>
+<p>[reader-computation] At <span class="math inline">d=d_{11}</span> a chain of 7 chords started at distance <span class="math inline">x</span> from the arc midpoint leaves a positive gap for every <span class="math inline">x\ne0</span> tried.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1967_01_triangle.html" title="On Partitions of an Equilateral Triangle">P-1967_01_triangle</a> pp.402–406 [pdf 9–13] — introduced</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-gap-pattern-rigidity-of-floor-sequences.html" title="Gap pattern rigidity of floor sequences">T-gap-pattern-rigidity-of-floor-sequences</a> — both are rigidity statements about a sequence of equal steps (chords of length <span class="math inline">d</span>; gaps <span class="math inline">m</span>, <span class="math inline">m+1</span>): the configuration is forced once one extremal position is known.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1967_01_triangle.html">On Partitions of an Equilateral Triangle</a></li><li><a class="wl wl-P" href="../papers/P-1972_10_convex_hull.html">An Efficient Algorith[m] for Determining the Convex Hull of a Finite Planar Set</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-discrete-geometry.html">Discrete and extremal geometry</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-values-of-d-n-for-the-equilateral-triangle.html">R-values-of-d-n-for-the-equilateral-triangle</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-02.html">Batch 02</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

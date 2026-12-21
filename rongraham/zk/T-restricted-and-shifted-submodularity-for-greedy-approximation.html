@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restricted and shifted submodularity for greedy approximation · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-T">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="techniques.html">Techniques</a> · <span class="mono">T-restricted-and-shifted-submodularity-for-greedy-approximation</span></p><h1>Restricted and shifted submodularity for greedy approximation</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2008_04_greedy.html">P-2008_04_greedy</a></dd></dl><p><strong>Statement.</strong> (Du–Graham–Pardalos–Wan–Wu–Zhao 2008.) Two substitutes for submodularity in the analysis of greedy covering, where a potential <span class="math inline">f</span> reaches its maximum exactly on feasible solutions.</p>
+<ul>
+<li><strong>Restricted submodularity.</strong> It suffices that <span class="math inline">\Delta_Xf(A)\ge\Delta_Xf(B)</span> for <span class="math inline">A\subseteq B</span> when <span class="math inline">X</span> ranges over the pieces actually used by greedy and by a reference (e.g. 3-restricted) optimum, possibly losing a constant factor (<span class="math inline">2\Delta_Tf\ge\Delta_Sf</span>). Used for Chang’s Steiner heuristic.</li>
+<li><strong>Shifted submodularity.</strong> Write <span class="math inline">f=f_1-f_2</span> with <span class="math inline">f_1</span> submodular and <span class="math inline">f_2</span> (number of components) changing by a bounded amount. Then a greedy that looks <span class="math inline">2k-1</span> elements ahead pays only a factor <span class="math inline">1+\frac1k</span> over the submodular bound. Used for connected dominating sets.</li>
+</ul>
+<p><strong>Context.</strong> The paper’s point is that classical greedy analyses (Wolsey) need submodularity, while many practical potentials (connectivity, Steiner gains) lack it.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2008_04_greedy.html" title="Analysis of Greedy Approximations with Nonsubmodular Potential Functions">P-2008_04_greedy</a> [pdf 3–9] — introduced</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>could-apply-to</code> → <a class="wl wl-Q" href="../zk/Q-performance-ratio-of-changs-euclidean-steiner-heuristic.html" title="Performance ratio of changs euclidean steiner heuristic">Q-performance-ratio-of-changs-euclidean-steiner-heuristic</a> — the network proof needs only <span class="math inline">2\Delta_Tf\ge\Delta_Sf</span> for the greedy piece <span class="math inline">T</span> against each 3-restricted full component <span class="math inline">S</span>. In the plane the same telescoping would give Chang’s heuristic a ratio <span class="math inline">\frac12\big(\frac2{\sqrt3}+r_3\big)</span>, where <span class="math inline">r_3=\sup\mathrm{smt}_3/\mathrm{smt}</span> is the planar 3-restricted Steiner ratio, <em>provided</em> the restricted inequality holds with Fermat points in place of graph centres. That is below <span class="math inline">\frac2{\sqrt3}</span> whenever <span class="math inline">r_3&lt;\frac2{\sqrt3}</span>. [reader’s inference]</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2008_04_greedy.html">Analysis of Greedy Approximations with Nonsubmodular Potential Functions</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-chang-greedy-network-steiner-tree-is-eleven-sixths-approximate.html">R-chang-greedy-network-steiner-tree-is-eleven-sixths-approximate</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-performance-ratio-of-changs-euclidean-steiner-heuristic.html">Q-performance-ratio-of-changs-euclidean-steiner-heuristic</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-pardalos.html">Panos M. Pardalos</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-33.html">Batch 33</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

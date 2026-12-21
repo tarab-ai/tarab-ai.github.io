@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which rationals are limits of the cubic floor recurrence · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-which-rationals-are-limits-of-the-cubic-floor-recurrence</span></p><h1>Which rationals are limits of the cubic floor recurrence</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1999_03_recurrence.html">P-1999_03_recurrence</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus; Conjecture 1 refuted by the reader (both readings)</span></dd></dl><p><strong>Statement.</strong> (Graham–Yan 1999, p.87 [pdf 17] and p.93 [pdf 23].) For <span class="math inline">H(b,c)=\lim g(n)/\binom n3</span> with <span class="math inline">g(n+1)=\lfloor\frac{n+1}{n-2}g(n)\rfloor</span>, <span class="math inline">g(b)=c</span>:</p>
+<ul>
+<li><strong>Conjecture (p.87).</strong> If <span class="math inline">\sum_{i=0}^{2q-1}(2\beta-c_i)/q</span> is an integer lying between <span class="math inline">0</span> and <span class="math inline">\#\{i&lt;2q:c_i=0\}</span>, then <span class="math inline">p/q=H(b,c)</span> for some <span class="math inline">b,c</span>.</li>
+<li><strong>Conjecture 1.</strong> “For any prime <span class="math inline">k</span>, the pair <span class="math inline">(k,k+1)</span> is a balanced pair.”</li>
+<li><strong>Conjecture 2.</strong> For <span class="math inline">p/2^t\ne\frac12</span> with <span class="math inline">p</span> odd, there are no <span class="math inline">b,c</span> with <span class="math inline">H(b,c)=p/2^t</span>.</li>
+<li><strong>Questions.</strong> Can <span class="math inline">H(b,c)</span> be rational without a balanced or almost balanced pair? Which <span class="math inline">p/q</span> never occur? Must every forbidden value have <span class="math inline">q=2^t</span>? What happens for <span class="math inline">\alpha=4,5,\dots</span>, and for <span class="math inline">g(n+1)=\lfloor\frac{p(n+1)}{p(n)}g(n)\rfloor</span> with general <span class="math inline">p(n)\to\infty</span>?</li>
+</ul>
+<p><strong>Reader’s evidence.</strong> [reader-computation <code>check_99_03</code> in <code><a class="ref" href="../code/batch-28-checks.html">_log/batch-28-checks.py</a></code>]</p>
+<ul>
+<li><strong>Conjecture 1 is false as printed.</strong> <span class="math inline">(2,3)</span> is not balanced; the paper’s own Table II uses <span class="math inline">(6,9)</span>. Among <span class="math inline">k\le13</span>, only <span class="math inline">k=2</span> and <span class="math inline">k=5</span> give a balanced multiple.</li>
+<li><strong>The reading that fits Table II also fails.</strong> “<span class="math inline">(q-1,q)</span> is balanced for prime <span class="math inline">q</span>” holds for <span class="math inline">q\le31</span> and fails at <span class="math inline">q=37,43,61,67,79,89,97,101,\dots</span>. For prime <span class="math inline">q</span>, Theorem 6 allows no rescaling. <span class="math inline">(36,37)</span> is not almost balanced either, so whether <span class="math inline">36/37</span> is a limit is open.</li>
+<li><strong>Conjecture 2</strong> is consistent with balance: for <span class="math inline">t\le5</span> only <span class="math inline">1/2</span> has a balanced pair, after scaling.</li>
+</ul>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1999_03_recurrence.html" title="On the Limit of a Recurrence Relation">P-1999_03_recurrence</a> p.87 [pdf 17], p.93 [pdf 23] — posed</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-balanced-pairs-give-rational-limits-of-the-cubic-floor-recurrence.html" title="Balanced pairs give rational limits of the cubic floor recurrence">R-balanced-pairs-give-rational-limits-of-the-cubic-floor-recurrence</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-limits-of-the-quadratic-floor-recurrence-are-exactly-the-fractions-below-the-starting-index.html" title="Limits of the quadratic floor recurrence are exactly the fractions below the starting index">R-limits-of-the-quadratic-floor-recurrence-are-exactly-the-fractions-below-the-starting-index</a> — for <span class="math inline">\alpha=2</span> the answer is “every rational, in a fixed order”. For <span class="math inline">\alpha=3</span>, <span class="math inline">\frac12</span> and <span class="math inline">\frac34</span> are excluded.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1999_03_recurrence.html" title="On the Limit of a Recurrence Relation">P-1999_03_recurrence</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1999_03_recurrence.html">On the Limit of a Recurrence Relation</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-fibonacci-and-linear-recurrences.html">Fibonacci numbers and linear recurrences</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-balanced-pairs-give-rational-limits-of-the-cubic-floor-recurrence.html">R-balanced-pairs-give-rational-limits-of-the-cubic-floor-recurrence</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-yan-ch.html">Catherine H. Yan</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-28.html">Batch 28</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

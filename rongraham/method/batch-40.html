@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch 40 log (covers batches 40 + 41, plus the added 2014_04): Ulam decompositions, Hu’s trees, inflated Eulerian polynomials, x^{3/5} square packing, Peirce’s magic, sequential importance sampling, slow Fibonacci walks, “favorite problems”, Albers on online scheduling, Braun–Chung–Graham 2014 · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a class="here" href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#papers-read">Papers read</a></li><li class="l2"><a href="#notes-created-29">Notes created (29)</a></li><li class="l2"><a href="#notes-extended-append-only-80-appends-9-hubs">Notes extended (append-only, 80 appends + 9 hubs)</a></li><li class="l2"><a href="#candidate-links-one-line-each">Candidate links (one line each)</a></li><li class="l2"><a href="#answers-partial-answers-found">Answers / partial answers found</a></li><li class="l2"><a href="#thread-checks-requested">Thread checks requested</a></li><li class="l2"><a href="#problems-hit">Problems hit</a></li><li class="l2"><a href="#errata-found-by-reading-not-published">Errata found by reading (not published)</a></li><li class="l2"><a href="#most-interesting">Most interesting</a></li></ol></details></nav><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Method</a> · <span class="mono">zk/_log/batch-40.md</span></p><h1>Batch 40 log (covers batches 40 + 41, plus the added 2014_04): Ulam decompositions, Hu’s trees, inflated Eulerian polynomials, <span class="math inline">x^{3/5}</span> square packing, Peirce’s magic, sequential importance sampling, slow Fibonacci walks, “favorite problems”, Albers on online scheduling, Braun–Chung–Graham 2014</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p>
+<p>reader_model: opus-5.5</p>
+<p><strong>Scope.</strong> This log covers the nine papers of batches 40 and 41, plus <code><a class="ref wl-P" href="../papers/P-2014_04_bradley.html" title="Single processor scheduling with time restrictions">2014_04_bradley</a></code>, which the coordinator added mid-task. Batch 38 (2016–17) ran at the same time, so shared notes were only appended to.</p>
+<p><strong>Checks file.</strong> Computations are in <code><a class="ref" href="../code/batch-40-checks.html">_log/batch-40-checks.py</a></code>. It needs only plain <code>python3</code> and the standard library.</p>
+<ul>
+<li>A run takes about 26 s, exits 0, and ends with <code>ALL BATCH-40 CHECKS PASSED</code>.</li>
+<li>The functions are <code>check_18_08</code>, <code>check_18_09</code>, <code>check_pre_inflated</code>, <code>check_pre_inflated_lc</code>, <code>check_pre_square_packing</code>, <code>check_19_01</code>, <code>check_pre_sequential</code>, <code>check_20_01</code>, <code>check_20_02</code>, <code>check_albers</code>, <code>check_14_04</code>.</li>
+<li>One computation is not in the default run: the <span class="math inline">2\cdot10^7</span> gap-set extension for <a class="ref wl-P" href="../papers/P-2020_01_fibonacci.html" title="Slow Fibonacci walks">2020_01</a>. It is the same classification code with <code>BIG=20000000</code> and takes about 1 minute. The default run goes to <span class="math inline">2\cdot10^6</span>.</li>
+</ul>
+<p><strong>Scratch.</strong> The session scratchpad holds <code>b40_append.py</code> (the append script) and <code>b40_notes/</code> (drafts). The prefix <code>b40_</code> is used throughout.</p>
+<p><strong>Published errata.</strong> The only file in <code>sources/other/</code> that touches these papers is <code>magic_errata.txt</code>. It covers the <strong>book</strong> <em>Magical Mathematics</em>, not <a class="ref wl-P" href="../papers/P-2019_01_magic.html" title="The magic of Charles Sanders Peirce">2019_01</a>. Its p.233 item (“<span class="math inline">p=2r-1</span>” should be “<span class="math inline">p=2^r-1</span>”, Ch. 6) is not applicable here (published errata, book). No published errata exist for the other nine papers. Everything under “Errata” below is the reader’s own.</p>
+<h2 id="papers-read">Papers read</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>id</th>
+<th>depth</th>
+<th>notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2018_08_Ulam.html" title="Reflections on a theme of Ulam">2018_08_Ulam</a></td>
+<td>deep</td>
+<td>Graham’s memoir of Ulam decompositions; its origin date conflicts with <a class="ref wl-P" href="../papers/P-1987_08_similarity_measure.html" title="A Similarity Measure for Graphs — Reflections on a Theme of Ulam">1987_08</a></td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2018_09_tree_structures.html" title="Tree structures and algorithms for physical design">2018_09_tree_structures</a></td>
+<td>deep</td>
+<td>Cheng–Graham–Kang–Park–Wang, ISPD’18 tribute to T. C. Hu</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2018-pre_inflated.html" title="Coefficients of the inflated Eulerian polynomial">pre_inflated</a> → <a class="ref wl-P" href="../papers/P-2018-pre_inflated.html" title="Coefficients of the inflated Eulerian polynomial">P-2018-pre_inflated</a></td>
+<td>deep</td>
+<td>Auli–Graham–Savage: inflated Eulerian polynomials; unimodality; contractible <span class="math inline">s</span></td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2018-pre_square_packing.html" title="Efficient packings of unit squares in a large square">pre_square_packing</a> → <a class="ref wl-P" href="../papers/P-2018-pre_square_packing.html" title="Efficient packings of unit squares in a large square">P-2018-pre_square_packing</a></td>
+<td>deep</td>
+<td>Chung–Graham: <span class="math inline">W(x)=O(x^{3/5})</span></td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2019_01_magic.html" title="The magic of Charles Sanders Peirce">2019_01_magic</a></td>
+<td>deep</td>
+<td>Diaconis–Graham: the magic of C. S. Peirce</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2019-pre_sequential.html" title="Permanental generating functions and sequential importance sampling">pre_sequential</a> → <a class="ref wl-P" href="../papers/P-2019-pre_sequential.html" title="Permanental generating functions and sequential importance sampling">P-2019-pre_sequential</a></td>
+<td>deep</td>
+<td>Chung–Diaconis–Graham: permanental generating functions and sequential importance sampling (SIS)</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2020_01_fibonacci.html" title="Slow Fibonacci walks">2020_01_fibonacci</a></td>
+<td>deep</td>
+<td>Chung–Graham–Spiro: slow Fibonacci walks (JNT 210)</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2020_02_favorite.html" title="Some of my favorite problems (I)">2020_02_favorite</a></td>
+<td>deep (core)</td>
+<td>Graham: “Some of my favorite problems (I)”, every open problem traced</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2020-pro_16_albers.html" title="Ronald Graham: laying the foundations of online optimization">pro_16_albers</a> → <a class="ref wl-P" href="../papers/P-2020-pro_16_albers.html" title="Ronald Graham: laying the foundations of online optimization">P-2020-pro_16_albers</a></td>
+<td>deep</td>
+<td>Albers 2012 (Documenta Math. ISMP), not 2020</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2014_04_bradley.html" title="Single processor scheduling with time restrictions">2014_04_bradley</a></td>
+<td>deep (added)</td>
+<td>Braun–Chung–Graham, J. Sched. 2014: the predecessor of <a class="ref wl-P" href="../papers/P-2016_05_worst_case.html" title="Worst-case analysis of the LPT algorithm for single processor scheduling with time restrictions">2016_05</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="notes-created-29">Notes created (29)</h2>
+<ul>
+<li><strong>Papers (10):</strong> <a class="ref wl-P" href="../papers/P-2018_08_Ulam.html" title="Reflections on a theme of Ulam">P-2018_08_Ulam</a>, <a class="ref wl-P" href="../papers/P-2018_09_tree_structures.html" title="Tree structures and algorithms for physical design">P-2018_09_tree_structures</a>, <a class="ref wl-P" href="../papers/P-2018-pre_inflated.html" title="Coefficients of the inflated Eulerian polynomial">P-2018-pre_inflated</a>, <a class="ref wl-P" href="../papers/P-2018-pre_square_packing.html" title="Efficient packings of unit squares in a large square">P-2018-pre_square_packing</a>, <a class="ref wl-P" href="../papers/P-2019_01_magic.html" title="The magic of Charles Sanders Peirce">P-2019_01_magic</a>, <a class="ref wl-P" href="../papers/P-2019-pre_sequential.html" title="Permanental generating functions and sequential importance sampling">P-2019-pre_sequential</a>, <a class="ref wl-P" href="../papers/P-2020_01_fibonacci.html" title="Slow Fibonacci walks">P-2020_01_fibonacci</a>, <a class="ref wl-P" href="../papers/P-2020_02_favorite.html" title="Some of my favorite problems (I)">P-2020_02_favorite</a>, <a class="ref wl-P" href="../papers/P-2020-pro_16_albers.html" title="Ronald Graham: laying the foundations of online optimization">P-2020-pro_16_albers</a>, <a class="ref wl-P" href="../papers/P-2014_04_bradley.html" title="Single processor scheduling with time restrictions">P-2014_04_bradley</a>.</li>
+<li><strong>Results (6):</strong>
+<ul>
+<li><a class="ref wl-R" href="../zk/R-inflated-eulerian-polynomials-are-unimodal-and-contractible-sequences-are-characterised.html" title="Inflated eulerian polynomials are unimodal and contractible sequences are characterised">R-inflated-eulerian-polynomials-are-unimodal-and-contractible-sequences-are-characterised</a></li>
+<li><a class="ref wl-R" href="../zk/R-unit-squares-pack-a-large-square-with-waste-x-to-the-three-fifths.html" title="Unit squares pack a large square with waste x to the three fifths">R-unit-squares-pack-a-large-square-with-waste-x-to-the-three-fifths</a></li>
+<li><a class="ref wl-R" href="../zk/R-slow-fibonacci-walks-characterisation-and-gap-sets.html" title="Slow fibonacci walks characterisation and gap sets">R-slow-fibonacci-walks-characterisation-and-gap-sets</a></li>
+<li><a class="ref wl-R" href="../zk/R-peirce-pickup-dealing-into-p-piles-multiplies-positions-by-minus-one-over-p.html" title="Peirce pickup dealing into p piles multiplies positions by minus one over p">R-peirce-pickup-dealing-into-p-piles-multiplies-positions-by-minus-one-over-p</a></li>
+<li><a class="ref wl-R" href="../zk/R-peirce-dyslexic-principle-switching-cards-along-an-n-cycle-yields-inverse-permutations.html" title="Peirce dyslexic principle switching cards along an n cycle yields inverse permutations">R-peirce-dyslexic-principle-switching-cards-along-an-n-cycle-yields-inverse-permutations</a></li>
+<li><a class="ref wl-R" href="../zk/R-cycle-structure-and-sequential-importance-sampling-for-banded-permutations.html" title="Cycle structure and sequential importance sampling for banded permutations">R-cycle-structure-and-sequential-importance-sampling-for-banded-permutations</a></li>
+</ul></li>
+<li><strong>Questions (6):</strong>
+<ul>
+<li><a class="ref wl-Q" href="../zk/Q-which-inflated-eulerian-polynomials-are-log-concave.html" title="Which inflated eulerian polynomials are log concave">Q-which-inflated-eulerian-polynomials-are-log-concave</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-gap-sets-of-down-and-up-integers-for-slow-fibonacci-walks.html" title="Gap sets of down and up integers for slow fibonacci walks">Q-gap-sets-of-down-and-up-integers-for-slow-fibonacci-walks</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-concentration-for-sequential-importance-sampling-of-restricted-permutations.html" title="Concentration for sequential importance sampling of restricted permutations">Q-concentration-for-sequential-importance-sampling-of-restricted-permutations</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-smith-smith-conjecture-steiner-ratio-in-three-space.html" title="Smith smith conjecture steiner ratio in three space">Q-smith-smith-conjecture-steiner-ratio-in-three-space</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-lagarias-divisor-sum-inequality-equivalent-to-the-riemann-hypothesis.html" title="Lagarias divisor sum inequality equivalent to the riemann hypothesis">Q-lagarias-divisor-sum-inequality-equivalent-to-the-riemann-hypothesis</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-heuristic-exponent-conjecture-for-central-binomials-coprime-to-a-set-of-primes.html" title="Heuristic exponent conjecture for central binomials coprime to a set of primes">Q-heuristic-exponent-conjecture-for-central-binomials-coprime-to-a-set-of-primes</a></li>
+<li>Before creating each one, the monograph index (P-1980_11 pp.71–72, RH only in the Hilbert anecdote) and all Q- notes were searched. Each problem that already had a note received an Appearances line instead.</li>
+</ul></li>
+<li><strong>People (7):</strong> <a class="ref wl-A" href="../zk/A-wang-x.html" title="Xinyuan Wang">A-wang-x</a> (Xinyuan; not <a class="ref wl-A" href="../zk/A-wang-r.html" title="Renshen Wang">A-wang-r</a>), <a class="ref wl-A" href="../zk/A-savage-cd.html" title="Carla D. Savage">A-savage-cd</a> (Carla; <strong><a class="ref wl-A" href="../zk/A-savage-s.html" title="Stefan Savage">A-savage-s</a> is Stefan Savage</strong>), <a class="ref wl-A" href="../zk/A-auli-js.html" title="Juan S. Auli">A-auli-js</a>, <a class="ref wl-A" href="../zk/A-spiro-s.html" title="Sam Spiro">A-spiro-s</a>, <a class="ref wl-A" href="../zk/A-albers-s.html" title="Susanne Albers">A-albers-s</a>, <a class="ref wl-A" href="../zk/A-hu-tc.html" title="T. C. (Te Chiang) Hu">A-hu-tc</a>, <a class="ref wl-A" href="../zk/A-peirce-cs.html" title="Charles Sanders Peirce (1839–1914)">A-peirce-cs</a>.</li>
+</ul>
+<h2 id="notes-extended-append-only-80-appends-9-hubs">Notes extended (append-only, 80 appends + 9 hubs)</h2>
+<ul>
+<li><strong>Questions:</strong> <a class="ref wl-Q" href="../zk/Q-universal-cycles-for-k-subsets-whenever-k-divides-binomial.html" title="Universal cycles for k subsets whenever k divides binomial">Q-universal-cycles-for-k-subsets-whenever-k-divides-binomial</a>, <a class="ref wl-Q" href="../zk/Q-counting-and-inverting-universal-cycles.html" title="Counting and inverting universal cycles">Q-counting-and-inverting-universal-cycles</a>, <a class="ref wl-Q" href="../zk/Q-which-index-sets-admit-generalized-de-bruijn-cycles.html" title="Which index sets admit generalized de bruijn cycles">Q-which-index-sets-admit-generalized-de-bruijn-cycles</a>, <a class="ref wl-Q" href="../zk/Q-are-almost-all-combs-invalid-and-is-the-comb-index-unbounded.html" title="Are almost all combs invalid and is the comb index unbounded">Q-are-almost-all-combs-invalid-and-is-the-comb-index-unbounded</a>, <a class="ref wl-Q" href="../zk/Q-is-the-smallest-odd-prime-factor-of-the-central-binomial-bounded.html" title="Is the smallest odd prime factor of the central binomial bounded">Q-is-the-smallest-odd-prime-factor-of-the-central-binomial-bounded</a>, <a class="ref wl-Q" href="../zk/Q-integers-with-small-digits-in-three-or-more-bases.html" title="Integers with small digits in three or more bases">Q-integers-with-small-digits-in-three-or-more-bases</a>, <a class="ref wl-Q" href="../zk/Q-pairs-of-central-binomials-with-the-same-prime-divisors.html" title="Pairs of central binomials with the same prime divisors">Q-pairs-of-central-binomials-with-the-same-prime-divisors</a>, <a class="ref wl-Q" href="../zk/Q-gilbert-pollak-conjecture-steiner-ratio-root-three-over-two.html" title="Gilbert pollak conjecture steiner ratio root three over two">Q-gilbert-pollak-conjecture-steiner-ratio-root-three-over-two</a>, <a class="ref wl-Q" href="../zk/Q-are-euclidean-steiner-tree-and-travelling-salesman-in-np.html" title="Are euclidean steiner tree and travelling salesman in np">Q-are-euclidean-steiner-tree-and-travelling-salesman-in-np</a>, <a class="ref wl-Q" href="../zk/Q-u-decompositions-of-uniform-hypergraphs.html" title="U decompositions of uniform hypergraphs">Q-u-decompositions-of-uniform-hypergraphs</a>, <a class="ref wl-Q" href="../zk/Q-true-order-of-the-waste-in-packing-unit-squares.html" title="True order of the waste in packing unit squares">Q-true-order-of-the-waste-in-packing-unit-squares</a>, <a class="ref wl-Q" href="../zk/Q-waste-of-packing-unit-squares-into-trapezoids-and-covering-versus-packing.html" title="Waste of packing unit squares into trapezoids and covering versus packing">Q-waste-of-packing-unit-squares-into-trapezoids-and-covering-versus-packing</a>, <a class="ref wl-Q" href="../zk/Q-is-deciding-u-equals-two-np-complete-for-trees.html" title="Is deciding u equals two np complete for trees">Q-is-deciding-u-equals-two-np-complete-for-trees</a>, <a class="ref wl-Q" href="../zk/Q-why-do-k-bubble-sortable-permutations-define-ground-state-juggling-sequences.html" title="Why do k bubble sortable permutations define ground state juggling sequences">Q-why-do-k-bubble-sortable-permutations-define-ground-state-juggling-sequences</a>, <a class="ref wl-Q" href="../zk/Q-bijections-for-restricted-eulerian-coefficient-symmetries-and-other-max-statistics.html" title="Bijections for restricted eulerian coefficient symmetries and other max statistics">Q-bijections-for-restricted-eulerian-coefficient-symmetries-and-other-max-statistics</a>, <a class="ref wl-Q" href="../zk/Q-cycle-lengths-weight-gaps-and-magic-tricks-for-ordered-card-shuffling.html" title="Cycle lengths weight gaps and magic tricks for ordered card shuffling">Q-cycle-lengths-weight-gaps-and-magic-tricks-for-ordered-card-shuffling</a>, <a class="ref wl-Q" href="../zk/Q-is-single-processor-scheduling-with-time-restrictions-np-hard-for-fixed-b.html" title="Is single processor scheduling with time restrictions np hard for fixed b">Q-is-single-processor-scheduling-with-time-restrictions-np-hard-for-fixed-b</a>, <a class="ref wl-Q" href="../zk/Q-multiprocessor-and-resource-variants-of-time-restricted-scheduling.html" title="Multiprocessor and resource variants of time restricted scheduling">Q-multiprocessor-and-resource-variants-of-time-restricted-scheduling</a>, <a class="ref wl-Q" href="../zk/Q-heuristics-beating-lpt-for-time-restricted-scheduling.html" title="Heuristics beating lpt for time restricted scheduling">Q-heuristics-beating-lpt-for-time-restricted-scheduling</a>.</li>
+<li><strong>Results, objects, techniques:</strong> R-unit-squares-…-three-plus-root-two-over-seven, R-erdos-graham-montgomery-…, O-wasted-area-…, <a class="ref wl-T" href="../zk/T-tilted-strips-of-unit-squares.html" title="Tilted strips of unit squares">T-tilted-strips-of-unit-squares</a>, O-u-decomposition-…, <a class="ref wl-R" href="../zk/R-u-of-n-is-two-thirds-n.html" title="U of n is two thirds n">R-u-of-n-is-two-thirds-n</a>, R-u-k-of-n-is-three-quarters-n-…, R-u-of-all-graphs-…-plus-a-constant, <a class="ref wl-R" href="../zk/R-bounds-for-u-decompositions-of-uniform-hypergraphs.html" title="Bounds for u decompositions of uniform hypergraphs">R-bounds-for-u-decompositions-of-uniform-hypergraphs</a>, O-unavoidable-graphs-…, R-u-of-all-graphs-…-little-o-…, R-inversion-descent-generating-function-…, R-descent-polynomials-…-bounded-maxdrop, R-milk-monge-and-down-and-under-…, R-fibonacci-permutations-…, <a class="ref wl-R" href="../zk/R-primitive-juggling-sequences-counted-by-ferrers-permanents.html" title="Primitive juggling sequences counted by ferrers permanents">R-primitive-juggling-sequences-counted-by-ferrers-permanents</a>, R-unit-window-capacity-scheduling-…, <a class="ref wl-T" href="../zk/T-weighting-function-and-conservation-of-payments.html" title="Weighting function and conservation of payments">T-weighting-function-and-conservation-of-payments</a>, <a class="ref wl-O" href="../zk/O-scheduling-with-limited-resources.html" title="Scheduling with limited resources">O-scheduling-with-limited-resources</a>, <a class="ref wl-R" href="../zk/R-list-scheduling-anomaly-bound.html" title="List scheduling anomaly bound">R-list-scheduling-anomaly-bound</a>, <a class="ref wl-R" href="../zk/R-lpt-bound-four-thirds.html" title="Lpt bound four thirds">R-lpt-bound-four-thirds</a>, R-interchange-stable-schedules-….</li>
+<li><strong>Papers:</strong> P-2009_03, P-1975_06, P-1987_08, P-2013_01, P-2012_03, P-2006_10, P-2003_03, P-1983_05, P-2007_01, P-2001_07, P-1964_06, P-2016_05, P-1993_05, P-1976_10, P-2014_03.</li>
+<li><strong>People:</strong> <a class="ref wl-A" href="../zk/A-ulam.html" title="Stanisław M. Ulam">A-ulam</a>, <a class="ref wl-A" href="../zk/A-cheng-ck.html" title="Chung-Kuan Cheng">A-cheng-ck</a>, <a class="ref wl-A" href="../zk/A-kang-i.html" title="Ilgweon Kang">A-kang-i</a>, <a class="ref wl-A" href="../zk/A-park-d.html" title="Dongwon Park">A-park-d</a>, <a class="ref wl-A" href="../zk/A-zhu-h.html" title="Haikun Zhu">A-zhu-h</a>, <a class="ref wl-A" href="../zk/A-diaconis.html" title="Persi Diaconis">A-diaconis</a>, <a class="ref wl-A" href="../zk/A-stanley.html" title="Richard P. Stanley">A-stanley</a>, <a class="ref wl-A" href="../zk/A-chung.html" title="Fan R. K. Chung">A-chung</a>, <a class="ref wl-A" href="../zk/A-braun-o.html" title="Oliver Braun">A-braun-o</a>, <a class="ref wl-A" href="../zk/A-lagarias.html" title="Jeffrey C. Lagarias">A-lagarias</a>, <a class="ref wl-A" href="../zk/A-butler-s.html" title="Steve Butler">A-butler-s</a>, <a class="ref wl-A" href="../zk/A-hurlbert.html" title="Glenn Hurlbert">A-hurlbert</a>, <a class="ref wl-A" href="../zk/A-hwang.html" title="Frank K. Hwang">A-hwang</a>.</li>
+<li><strong>Hubs (“Batch 40 additions”):</strong> fibonacci-and-linear-recurrences, scheduling-and-worst-case-analysis, discrete-geometry, enumeration-and-binomial-identities, combinatorial-probability, extremal-and-structural-graph-theory, combinatorial-algorithms, erdos-conjectures, power-residues-and-characters.</li>
+</ul>
+<h2 id="candidate-links-one-line-each">Candidate links (one line each)</h2>
+<p><strong>priority: high (3)</strong></p>
+<ul>
+<li><code>could-apply-to</code> <a class="wl wl-P" href="../papers/P-2020_02_favorite.html" title="Some of my favorite problems (I)">P-2020_02_favorite</a> Example 1 → <a class="wl wl-Q" href="../zk/Q-are-euclidean-steiner-tree-and-travelling-salesman-in-np.html" title="Are euclidean steiner tree and travelling salesman in np">Q-are-euclidean-steiner-tree-and-travelling-salesman-in-np</a> — <strong>priority: high.</strong> <span class="math inline">A,B</span> form an ideal Prouhet–Tarry–Escott pair of degree 11, and the binomial expansion predicts the gap <span class="math inline">5.66\times10^{-48}</span> to 1%. <em>Why decisive:</em> PTE is the mechanism behind all known near-equal sums of square roots and gives only linear agreement, so Challenge 8.18 is exactly whether anything can beat PTE.</li>
+<li><code>could-apply-to</code> <a class="wl wl-P" href="../papers/P-2018-pre_inflated.html" title="Coefficients of the inflated Eulerian polynomial">P-2018-pre_inflated</a> (<span class="math inline">T_n=Q_n^{(1..n)}</span>) → <a class="wl wl-Q" href="../zk/Q-why-do-k-bubble-sortable-permutations-define-ground-state-juggling-sequences.html" title="Why do k bubble sortable permutations define ground state juggling sequences">Q-why-do-k-bubble-sortable-permutations-define-ground-state-juggling-sequences</a> (FINDINGS <a class="ref" href="../method/findings.html#f-188">#188</a>) — <strong>priority: high.</strong> <em>Why decisive:</em> it turns the restricted Eulerian coefficients into counts of inversion sequences with fixed (ascents, last entry), which is the bubble-sort/throw encoding itself, so a bijective “why” may reduce to a lecture-hall statement.</li>
+<li><code>could-apply-to</code> <a class="wl wl-P" href="../papers/P-2001_07_permutations.html" title="Statistical Problems Involving Permutations with Restricted Positions">P-2001_07_permutations</a> Lemma 3.2 / Cor. 3.1 + corrected Theorem 1 of <a class="wl wl-P" href="../papers/P-2019-pre_sequential.html" title="Permanental generating functions and sequential importance sampling">P-2019-pre_sequential</a> → <a class="wl wl-Q" href="../zk/Q-concentration-for-sequential-importance-sampling-of-restricted-permutations.html" title="Concentration for sequential importance sampling of restricted permutations">Q-concentration-for-sequential-importance-sampling-of-restricted-permutations</a> (item 3, “what does a uniform restricted <span class="math inline">\sigma</span> look like?”) — <strong>priority: high.</strong> <em>Why decisive:</em> every <span class="math inline">\sigma\in F_{t,1}(n)</span> is a product of cycles on consecutive blocks, one per composition into parts <span class="math inline">\le t+1</span>. So the full cycle law, e.g. <span class="math inline">1+\mathrm{Bin}(n-1,\frac12)</span> cycles at <span class="math inline">t=\infty</span>, is exact and makes the cited Ozel CLT immediate.</li>
+</ul>
+<p><strong>uncited-precedent</strong></p>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2006_10_parallel.html" title="On the Construction of Zero-Deficiency Parallel Prefix Circuits with Minimum Depth">P-2006_10_parallel</a> → <a class="wl wl-P" href="../papers/P-2018_09_tree_structures.html" title="Tree structures and algorithms for physical design">P-2018_09_tree_structures</a>: Zhu–Cheng–Graham’s alphabetic fan-in trees for prefix circuits; the survey cites only [33].</li>
+<li><a class="wl wl-R" href="../zk/R-erdos-graham-montgomery-waste-exponent-three-minus-root-three-over-two.html" title="Erdos graham montgomery waste exponent three minus root three over two">R-erdos-graham-montgomery-waste-exponent-three-minus-root-three-over-two</a> (<a class="ref wl-P" href="../papers/P-1978_15_combinatorial_scheduling.html" title="Combinatorial scheduling theory">1978_15</a>) → <a class="wl wl-P" href="../papers/P-2018-pre_square_packing.html" title="Efficient packings of unit squares in a large square">P-2018-pre_square_packing</a>: Montgomery again credited alone (repeats FINDINGS <a class="ref" href="../method/findings.html#f-173">#173</a>).</li>
+<li><a class="wl wl-P" href="../papers/P-1983_05_shuffles.html" title="The Mathematics of Perfect Shuffles">P-1983_05_shuffles</a> / <a class="wl wl-R" href="../zk/R-milk-monge-and-down-and-under-shuffles-and-levy-cycle-types.html" title="Milk monge and down and under shuffles and levy cycle types">R-milk-monge-and-down-and-under-shuffles-and-levy-cycle-types</a> → <a class="wl wl-P" href="../papers/P-2019_01_magic.html" title="The magic of Charles Sanders Peirce">P-2019_01_magic</a>: in-shuffle orders, milk/Monge, down-and-under, Lévy.</li>
+<li><a class="wl wl-P" href="../papers/P-2007_01_elmsley.html" title="The Solutions to Elmsley&#x27;s Problem">P-2007_01_elmsley</a> → <a class="wl wl-P" href="../papers/P-2019_01_magic.html" title="The magic of Charles Sanders Peirce">P-2019_01_magic</a>: Elmsley appears only via his <em>Collected Works</em>.</li>
+<li><a class="wl wl-P" href="../papers/P-2001_07_permutations.html" title="Statistical Problems Involving Permutations with Restricted Positions">P-2001_07_permutations</a> (Lemma 3.2, Cor. 3.1) → <a class="wl wl-P" href="../papers/P-2019-pre_sequential.html" title="Permanental generating functions and sequential importance sampling">P-2019-pre_sequential</a>: Fact 2 and the <span class="math inline">F_{\infty,1}</span> cycle law (the paper is cited, but not for this).</li>
+<li><a class="wl wl-T" href="../zk/T-weighting-function-and-conservation-of-payments.html" title="Weighting function and conservation of payments">T-weighting-function-and-conservation-of-payments</a> → <a class="wl wl-P" href="../papers/P-2014_04_bradley.html" title="Single processor scheduling with time restrictions">P-2014_04_bradley</a>: the §3 proof is a weighting-function argument.</li>
+<li><a class="wl wl-O" href="../zk/O-scheduling-with-limited-resources.html" title="Scheduling with limited resources">O-scheduling-with-limited-resources</a> (Garey–Graham 1973/75) → <a class="wl wl-P" href="../papers/P-2014_04_bradley.html" title="Single processor scheduling with time restrictions">P-2014_04_bradley</a>: the §5 “resource (such as power)” variant. With batch 38’s finding, <strong>both</strong> <a class="ref wl-P" href="../papers/P-2014_04_bradley.html" title="Single processor scheduling with time restrictions">2014_04</a> and <a class="ref wl-P" href="../papers/P-2016_05_worst_case.html" title="Worst-case analysis of the LPT algorithm for single processor scheduling with time restrictions">2016_05</a> omit both precedents.</li>
+<li><a class="wl wl-R" href="../zk/R-interchange-stable-schedules-within-two-minus-two-over-n-plus-one.html" title="Interchange stable schedules within two minus two over n plus one">R-interchange-stable-schedules-within-two-minus-two-over-n-plus-one</a> (1972, pure PoA) → <a class="wl wl-P" href="../papers/P-2020-pro_16_albers.html" title="Ronald Graham: laying the foundations of online optimization">P-2020-pro_16_albers</a>: omitted from a “foundations of online optimization” essay.</li>
+<li>Graham’s online bin-packing bounds (First Fit <span class="math inline">\frac{17}{10}</span>, <a class="ref wl-P" href="../papers/P-1972_05_packing_bounds.html" title="Bounds on multiprocessing anomalies and related packing algorithms">1972_05</a> line) → <a class="wl wl-P" href="../papers/P-2020-pro_16_albers.html" title="Ronald Graham: laying the foundations of online optimization">P-2020-pro_16_albers</a>: omitted.</li>
+</ul>
+<p><strong>could-apply-to (other)</strong></p>
+<ul>
+<li><a class="wl wl-R" href="../zk/R-u-of-all-graphs-with-n-vertices-and-e-edges-is-little-o-of-n-when-e-over-n-grows.html" title="U of all graphs with n vertices and e edges is little o of n when e over n grows">R-u-of-all-graphs-with-n-vertices-and-e-edges-is-little-o-of-n-when-e-over-n-grows</a> → <a class="ref wl-P" href="../papers/P-2018_08_Ulam.html" title="Reflections on a theme of Ulam">2018_08</a>’s question “how does <span class="math inline">U_k(n,e)</span> vary with <span class="math inline">e</span>?” (the dense end).</li>
+<li><a class="wl wl-R" href="../zk/R-peirce-pickup-dealing-into-p-piles-multiplies-positions-by-minus-one-over-p.html" title="Peirce pickup dealing into p piles multiplies positions by minus one over p">R-peirce-pickup-dealing-into-p-piles-multiplies-positions-by-minus-one-over-p</a> → <a class="wl wl-Q" href="../zk/Q-cycle-lengths-weight-gaps-and-magic-tricks-for-ordered-card-shuffling.html" title="Cycle lengths weight gaps and magic tricks for ordered card shuffling">Q-cycle-lengths-weight-gaps-and-magic-tricks-for-ordered-card-shuffling</a>.</li>
+<li><a class="wl wl-P" href="../papers/P-2019-pre_sequential.html" title="Permanental generating functions and sequential importance sampling">P-2019-pre_sequential</a> (exact SIS on Ferrers boards) → <a class="wl wl-R" href="../zk/R-primitive-juggling-sequences-counted-by-ferrers-permanents.html" title="Primitive juggling sequences counted by ferrers permanents">R-primitive-juggling-sequences-counted-by-ferrers-permanents</a>: an exact uniform sampler for juggling sequences through a state.</li>
+<li><a class="wl wl-P" href="../papers/P-2018-pre_inflated.html" title="Coefficients of the inflated Eulerian polynomial">P-2018-pre_inflated</a> Thm 30 → <a class="wl wl-Q" href="../zk/Q-bijections-for-restricted-eulerian-coefficient-symmetries-and-other-max-statistics.html" title="Bijections for restricted eulerian coefficient symmetries and other max statistics">Q-bijections-for-restricted-eulerian-coefficient-symmetries-and-other-max-statistics</a>: a Gorenstein, non-bijective, reason for <span class="math inline">C_k(i,j)=C_k(k-i,k-j)</span>.</li>
+<li><a class="wl wl-P" href="../papers/P-2014_04_bradley.html" title="Single processor scheduling with time restrictions">P-2014_04_bradley</a> → <a class="wl wl-R" href="../zk/R-interchange-stable-schedules-within-two-minus-two-over-n-plus-one.html" title="Interchange stable schedules within two minus two over n plus one">R-interchange-stable-schedules-within-two-minus-two-over-n-plus-one</a> (weak; no swap-stability analysis is attempted).</li>
+</ul>
+<p><strong>same-object / same-object?</strong></p>
+<ul>
+<li><code>same-object</code> <a class="wl wl-P" href="../papers/P-2018_08_Ulam.html" title="Reflections on a theme of Ulam">P-2018_08_Ulam</a> ↔︎ <a class="wl wl-P" href="../papers/P-1987_08_similarity_measure.html" title="A Similarity Measure for Graphs — Reflections on a Theme of Ulam">P-1987_08_similarity_measure</a>: the same memoir subject, with <strong>conflicting origin dates</strong> (Boca Raton 1979 against Santa Fe, late July 1977).</li>
+<li><code>same-object</code> <a class="wl wl-P" href="../papers/P-2018-pre_inflated.html" title="Coefficients of the inflated Eulerian polynomial">P-2018-pre_inflated</a> <span class="math inline">T_n</span> coefficients ↔︎ <a class="ref wl-P" href="../papers/P-2013_01_descent.html" title="Inversion-descent polynomials for restricted permutations">2013_01</a>’s <span class="math inline">\langle{n\atop i}\rangle^{j}</span> (last value). This resolves FINDINGS <a class="ref" href="../method/findings.html#f-191">#191</a>: the later literature uses the <strong><a class="ref wl-P" href="../papers/P-2013_01_descent.html" title="Inversion-descent polynomials for restricted permutations">2013_01</a></strong> definition.</li>
+<li><code>same-object?</code> <a class="ref wl-P" href="../papers/P-2019_01_magic.html" title="The magic of Charles Sanders Peirce">2019_01</a>’s down-and-under (dealt onto a pile: 5 cards give <span class="math inline">2,4,5,3,1</span>, a 5-cycle) ↔︎ <a class="ref wl-P" href="../papers/P-1983_05_shuffles.html" title="The Mathematics of Perfect Shuffles">1983_05</a>/Lévy down-and-under (<a class="ref" href="../method/batch-17.html">batch-17</a> convention, cycle type <span class="math inline">(3,1,1)</span> on 5 cards). The name is the same but the permutations differ. The pile version is an <span class="math inline">n</span>-cycle for <span class="math inline">n=2,3,5,6,12,15,17,18,20,21,26,27,33,35,41,42,45,48,50,53,57</span>.</li>
+<li><code>same-object</code> <a class="wl wl-P" href="../papers/P-2020-pro_16_albers.html" title="Ronald Graham: laying the foundations of online optimization">P-2020-pro_16_albers</a> ↔︎ <a class="wl wl-R" href="../zk/R-list-scheduling-anomaly-bound.html" title="List scheduling anomaly bound">R-list-scheduling-anomaly-bound</a>, <a class="wl wl-R" href="../zk/R-lpt-bound-four-thirds.html" title="Lpt bound four thirds">R-lpt-bound-four-thirds</a>: consistent. The List proof given is the later averaging one, not the 1966 chain argument.</li>
+</ul>
+<h2 id="answers-partial-answers-found">Answers / partial answers found</h2>
+<ul>
+<li><strong><a class="ref wl-P" href="../papers/P-2020_02_favorite.html" title="Some of my favorite problems (I)">2020_02</a>, status changes inside the corpus:</strong>
+<ul>
+<li><a class="wl wl-Q" href="../zk/Q-universal-cycles-for-k-subsets-whenever-k-divides-binomial.html" title="Universal cycles for k subsets whenever k divides binomial">Q-universal-cycles-for-k-subsets-whenever-k-divides-binomial</a> is reported <strong>fully proved</strong> (Glock–Joos–Kühn–Osthus). <em>Coordinator:</em> the frontmatter status should become <code>solved-externally (reported in corpus by <a class="ref wl-P" href="../papers/P-2020_02_favorite.html" title="Some of my favorite problems (I)">P-2020_02_favorite</a>)</code>. It was left unedited under the append-only rule, and the change is recorded in Incoming links.</li>
+<li><a class="wl wl-Q" href="../zk/Q-gilbert-pollak-conjecture-steiner-ratio-root-three-over-two.html" title="Gilbert pollak conjecture steiner ratio root three over two">Q-gilbert-pollak-conjecture-steiner-ratio-root-three-over-two</a>: Graham <strong>reverses</strong> <a class="ref wl-P" href="../papers/P-1993_05_steiner.html" title="Minimum Steiner Trees in Normed Planes">1993_05</a>’s “proved”. The Du–Hwang proof is called incomplete, and the prize rises to $1000. The note’s “open” status is vindicated.</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2020_02_favorite.html" title="Some of my favorite problems (I)">2020_02</a> Example 1</strong> (“which sum is larger?”): <span class="math inline">\sum\sqrt{10^6+b_k}</span> is larger, by <span class="math inline">5.66\times10^{-48}</span>. The printed 58-decimal value is <span class="math inline">A</span>’s for both; they agree to only 46 decimals.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2018_08_Ulam.html" title="Reflections on a theme of Ulam">2018_08</a></strong>’s question “does <span class="math inline">U_k(n,3)</span> differ substantially from <span class="math inline">U_k(n,4)</span>?” is answered <strong>yes</strong> by <a class="ref wl-P" href="../papers/P-1982_05_hypergraph_decomposition.html" title="Minimal Decompositions of Hypergraphs into Mutually Isomorphic Subhypergraphs">1982_05</a>’s bounds for <span class="math inline">k=2</span> and <span class="math inline">k\ge4</span>, and with batch 16’s bound for <span class="math inline">k=3</span>.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2018-pre_square_packing.html" title="Efficient packings of unit squares in a large square">pre_square_packing</a></strong> meets <a class="ref wl-P" href="../papers/P-2009_03_square_packing.html" title="Packing equal squares into a large square">2009_03</a>’s own $100 challenge (improve <span class="math inline">\frac{3+\sqrt2}7</span>) with <span class="math inline">\frac35</span>.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2020_01_fibonacci.html" title="Slow Fibonacci walks">2020_01</a> answers Stanley’s 1981 conjecture</strong> (negatively): <span class="math inline">N(\varphi n)</span> is the successor for a positive fraction of <span class="math inline">n</span>, not most <span class="math inline">n</span>.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2020_01_fibonacci.html" title="Slow Fibonacci walks">2020_01</a> Conjectures 8.2 and 8.4 fail as literally stated</strong> [reader-computation to <span class="math inline">2\cdot10^7</span>]:
+<ul>
+<li><span class="math inline">D_4\ne U_4</span> (gap 9 only in <span class="math inline">U_4</span>, from <span class="math inline">u=8</span>);</li>
+<li><span class="math inline">D_7\ne U_7</span>; <span class="math inline">D_8\ne U_8</span>;</li>
+<li><span class="math inline">D_7(17)=\{9\}</span> and <span class="math inline">D_8(27)=\{96\}</span> are singletons.</li>
+<li>All exceptions occur at the start of the sequences, so the likely repair is “for all sufficiently large <span class="math inline">k</span>”.</li>
+<li><span class="math inline">D_3=U_3</span> (the paper’s guess), <span class="math inline">D_5=U_5</span> and <span class="math inline">D_6=U_6</span> are confirmed.</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2018-pre_inflated.html" title="Coefficients of the inflated Eulerian polynomial">pre_inflated</a>’s log-concavity question</strong> (partial, negative): its own <span class="math inline">T_n</span> (<span class="math inline">s=(1,\dots,n)</span>) is never log-concave for <span class="math inline">3\le n\le8</span>, and 136 nondecreasing <span class="math inline">s</span> fail. For <span class="math inline">n=2</span>, log-concave iff <span class="math inline">s_1=1</span> or <span class="math inline">s_1\ge s_2</span> for <span class="math inline">s_i\le6</span>; the first exception is <span class="math inline">(7,5)</span>.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2014_04_bradley.html" title="Single processor scheduling with time restrictions">2014_04</a></strong>: its conjecture (constant <span class="math inline">\frac B{B-1}</span>) was already known to be proved by <a class="ref wl-P" href="../papers/P-2016_05_worst_case.html" title="Worst-case analysis of the LPT algorithm for single processor scheduling with time restrictions">2016_05</a>. The §4 reduction is verified on small PARTITION instances.</li>
+</ul>
+<h2 id="thread-checks-requested">Thread checks requested</h2>
+<ul>
+<li><strong><a class="ref wl-P" href="../papers/P-2020_02_favorite.html" title="Some of my favorite problems (I)">2020_02</a> (core).</strong> Every open problem was traced to its first corpus appearance; the details are in <a class="ref wl-P" href="../papers/P-2020_02_favorite.html" title="Some of my favorite problems (I)">P-2020_02_favorite</a> “Links”.
+<ul>
+<li><a class="ref wl-P" href="../papers/P-1992_06_universal_cycles.html" title="Universal cycles for combinatorial structures">1992_06</a>: Conj 8.2, Ch 8.3.</li>
+<li><a class="ref wl-P" href="../papers/P-2004_01_de_bruijn.html" title="Generalized de Bruijn Cycles">2004_01</a> / <a class="ref wl-P" href="../papers/P-2014_03_combs.html" title="De Bruijn sequences with varying combs">2014_03</a>: Ch 8.4–8.5.</li>
+<li><a class="ref wl-P" href="../papers/P-1975_03_prime_factors.html" title="On the prime factors of $\binom{2n}{n}$">1975_03</a> p.83 / monograph pp.71–72: 8.8, 8.9, 8.11.</li>
+<li><a class="ref wl-P" href="../papers/P-1975_03_prime_factors.html" title="On the prime factors of $\binom{2n}{n}$">1975_03</a> p.91: Ch 8.15.</li>
+<li><a class="ref wl-P" href="../papers/P-1976_10_steiner_trees.html" title="A remark on Steiner minimal trees">1976_10</a>: Ch 8.16.</li>
+<li><a class="ref wl-P" href="../papers/P-1976_01_np_geometry.html" title="Some NP-complete geometric problems">1976_01</a>: Ch 8.18.</li>
+<li><strong>First appearances in <a class="ref wl-P" href="../papers/P-2020_02_favorite.html" title="Some of my favorite problems (I)">2020_02</a> itself:</strong> the de Bruijn card trick, Ch 8.6–8.7 (comb <span class="math inline">k</span>-subsets), Conj 8.13, Conj 8.17 (Smith–Smith), Sun’s series, Conj 8.20 (Lagarias).</li>
+<li>FINDINGS.md has no prior answer to any of them.</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2018-pre_inflated.html" title="Coefficients of the inflated Eulerian polynomial">pre_inflated</a> vs the Eulerian cluster.</strong> It cites <a class="ref wl-P" href="../papers/P-2013_01_descent.html" title="Inversion-descent polynomials for restricted permutations">2013_01</a> only (not <a class="ref wl-P" href="../papers/P-2010_06_bubble.html" title="Descent polynomials for permutations with bounded drop size">2010_06</a>, <a class="ref wl-P" href="../papers/P-2010_05_euler.html" title="A symmetrical Eulerian identity">2010_05</a> or <a class="ref wl-P" href="../papers/P-2012_03_euler_sum.html" title="Generalized Eulerian sums">2012_03</a>), and uses <a class="ref wl-P" href="../papers/P-2013_01_descent.html" title="Inversion-descent polynomials for restricted permutations">2013_01</a>’s last-value restricted Eulerian numbers. That settles which definition from the <a class="ref" href="../method/batch-36.html">batch-36</a> split carries forward.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2018-pre_square_packing.html" title="Efficient packings of unit squares in a large square">pre_square_packing</a> vs <a class="ref wl-P" href="../papers/P-2009_03_square_packing.html" title="Packing equal squares into a large square">2009_03</a> and EG 1975.</strong>
+<ul>
+<li>The <span class="math inline">x^{7/11}</span> to <span class="math inline">x^{3/5}</span> chain is recorded.</li>
+<li>The 1978 survey is again uncited.</li>
+<li><a class="ref wl-P" href="../papers/P-2009_03_square_packing.html" title="Packing equal squares into a large square">2009_03</a>’s $1000 conjecture becomes a $500 challenge for <span class="math inline">x=N+\frac12</span>.</li>
+<li>The δ_n errata of <a class="ref wl-P" href="../papers/P-2009_03_square_packing.html" title="Packing equal squares into a large square">2009_03</a> play no role here: the new paper never uses <span class="math inline">\delta_n</span>.</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2018_08_Ulam.html" title="Reflections on a theme of Ulam">2018_08</a> vs the Ulam notes.</strong> All recalled results are consistent apart from the eq.(4) exponent misprint and the origin-date conflict. Ulam sequences are not mentioned.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2020_01_fibonacci.html" title="Slow Fibonacci walks">2020_01</a> and <a class="ref wl-P" href="../papers/P-2019-pre_sequential.html" title="Permanental generating functions and sequential importance sampling">pre_sequential</a> vs FINDINGS <a class="ref" href="../method/findings.html#f-171">#171</a> / drop polynomials.</strong>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2019-pre_sequential.html" title="Permanental generating functions and sequential importance sampling">pre_sequential</a>’s <span class="math inline">t=\infty</span> board is a Ferrers board (<span class="math inline">\sigma^{-1}(j)\ge j-1</span>), so FINDINGS <a class="ref" href="../method/findings.html#f-171">#171</a>’s Ferrers-permanent juggling counts admit exact SIS sampling.</li>
+<li><span class="math inline">F_{\infty,1}</span> is the inverse of maxdrop <span class="math inline">\le1</span> (<a class="ref wl-P" href="../papers/P-2010_06_bubble.html" title="Descent polynomials for permutations with bounded drop size">2010_06</a>).</li>
+<li><a class="ref wl-P" href="../papers/P-2020_01_fibonacci.html" title="Slow Fibonacci walks">2020_01</a> has no drop/juggling content; its link is to <a class="ref wl-P" href="../papers/P-1964_06_fibonacci.html" title="A Fibonacci-like Sequence of Composite Numbers">1964_06</a> (starting pairs).</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2019_01_magic.html" title="The magic of Charles Sanders Peirce">2019_01</a> vs card-trick notes.</strong> Uncited <a class="ref wl-P" href="../papers/P-1983_05_shuffles.html" title="The Mathematics of Perfect Shuffles">1983_05</a> and <a class="ref wl-P" href="../papers/P-2007_01_elmsley.html" title="The Solutions to Elmsley&#x27;s Problem">2007_01</a>; down-and-under convention clash (above); <a class="ref wl-P" href="../papers/P-2017_01_cards.html" title="Juggling card sequences">2017_01</a> (batch 38) is only analogous, and neither cites the other.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2020-pro_16_albers.html" title="Ronald Graham: laying the foundations of online optimization">pro_16_albers</a>.</strong>
+<ul>
+<li>Its credits to Graham match <a class="ref wl-R" href="../zk/R-list-scheduling-anomaly-bound.html" title="List scheduling anomaly bound">R-list-scheduling-anomaly-bound</a> and <a class="ref wl-R" href="../zk/R-lpt-bound-four-thirds.html" title="Lpt bound four thirds">R-lpt-bound-four-thirds</a>.</li>
+<li>It omits the 1972 interchange-stable bound (the pure PoA), the anomalies and bin packing.</li>
+<li>“Almost 30 articles” with Erdős fits the catalog’s 29.</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2014_04_bradley.html" title="Single processor scheduling with time restrictions">2014_04_bradley</a> (added).</strong>
+<ul>
+<li>Read in full; P-note created, with a difference table against <a class="ref wl-P" href="../papers/P-2016_05_worst_case.html" title="Worst-case analysis of the LPT algorithm for single processor scheduling with time restrictions">2016_05</a>.</li>
+<li>It cites only Garey–Johnson, Graham 1966, Graham 1969 and Leung’s Handbook. So, like <a class="ref wl-P" href="../papers/P-2016_05_worst_case.html" title="Worst-case analysis of the LPT algorithm for single processor scheduling with time restrictions">2016_05</a>, it cites <strong>neither</strong> the weighting-function proofs nor the Garey–Graham resource model.</li>
+<li>The weighting-function omission is the more striking, since the 2014 proof <em>is</em> such an argument (and <a class="ref wl-P" href="../papers/P-2016_05_worst_case.html" title="Worst-case analysis of the LPT algorithm for single processor scheduling with time restrictions">2016_05</a> reuses it).</li>
+</ul></li>
+</ul>
+<h2 id="problems-hit">Problems hit</h2>
+<ul>
+<li><code><a class="ref wl-P" href="../papers/P-2018-pre_square_packing.html" title="Efficient packings of unit squares in a large square">pre_square_packing</a></code>: the text layer reads the Roth–Vaughan hypothesis as “<span class="math inline">&gt;16</span>”. The PDF has <span class="math inline">&gt;\frac16</span>, so no erratum.</li>
+<li>The A- note namespace has collisions: <a class="ref wl-A" href="../zk/A-savage-s.html" title="Stefan Savage">A-savage-s</a> is Stefan Savage, and <a class="ref wl-A" href="../zk/A-wang-r.html" title="Renshen Wang">A-wang-r</a> is Renshen Wang. New <a class="ref wl-A" href="../zk/A-savage-cd.html" title="Carla D. Savage">A-savage-cd</a> and <a class="ref wl-A" href="../zk/A-wang-x.html" title="Xinyuan Wang">A-wang-x</a> were created.</li>
+<li>Three catalog fixes are needed:
+<ul>
+<li><code><a class="ref wl-P" href="../papers/P-2020-pro_16_albers.html" title="Ronald Graham: laying the foundations of online optimization">pro_16_albers</a></code> year 2020 should be 2012;</li>
+<li><code><a class="ref wl-P" href="../papers/P-2018-pre_inflated.html" title="Coefficients of the inflated Eulerian polynomial">pre_inflated</a></code> author “Aull” should be Auli;</li>
+<li><code><a class="ref wl-P" href="../papers/P-2014_04_bradley.html" title="Single processor scheduling with time restrictions">2014_04_bradley</a></code> is a filename with no author “Bradley” (the catalog note is already corrected).</li>
+</ul></li>
+<li>An exploratory guess at the down-and-under convention failed (Peirce’s pile deal differs from Lévy’s). This is recorded as <code>same-object?</code>, not as an error.</li>
+<li>First attempts at the Peirce black-pile order and the P/Q radical in Example 8.19 were mis-transcribed by the reader. They were fixed from the PDF before any erratum was recorded.</li>
+</ul>
+<h2 id="errata-found-by-reading-not-published">Errata found by reading (not published)</h2>
+<ul>
+<li><strong><a class="ref wl-P" href="../papers/P-2018_08_Ulam.html" title="Reflections on a theme of Ulam">2018_08</a>:</strong>
+<ul>
+<li>eq.(4) exponent <span class="math inline">(r-1)^2/(2r-1)</span> should be <span class="math inline">(r-1)^2/(2r-3)</span>, with the log dropped;</li>
+<li>“<span class="math inline">n=2</span>” should be <span class="math inline">k=2</span>; “<span class="math inline">f(3(n,e)</span>”;</li>
+<li><span class="math inline">U_k(n,3)</span> notation clash;</li>
+<li>origin date conflicts with <a class="ref wl-P" href="../papers/P-1987_08_similarity_measure.html" title="A Similarity Measure for Graphs — Reflections on a Theme of Ulam">1987_08</a>.</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2018_09_tree_structures.html" title="Tree structures and algorithms for physical design">2018_09</a>:</strong> Fig. 8’s Hu–Tucker merge should be 12+15, not 12+19. The tree shown costs 136; the optimum is 132.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2018-pre_inflated.html" title="Coefficients of the inflated Eulerian polynomial">pre_inflated</a>:</strong> Theorem 5 “<span class="math inline">(s_i)_{i\ge3}</span>” should be <span class="math inline">i\ge2</span> (253 brute-force mismatches; e.g. <span class="math inline">(1,3,1)</span>); p.32 grammar; the catalog author name.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2018-pre_square_packing.html" title="Efficient packings of unit squares in a large square">pre_square_packing</a>:</strong> “In we naively”, “as was done on [2]”.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2019_01_magic.html" title="The magic of Charles Sanders Peirce">2019_01</a>:</strong>
+<ul>
+<li>“primitive root (mod 12)” should be mod 13;</li>
+<li><strong>Theorem 1</strong>: <span class="math inline">s=n\bmod p</span> should be <span class="math inline">s=p-(n\bmod p)</span> (it fails in 234 of 248 cases as worded), with a matching p.9 slip;</li>
+<li><span class="math inline">\varphi(10)=5</span> should be 4; <span class="math inline">0.87</span> should be <span class="math inline">0.893</span>;</li>
+<li>“six descents” should be five, and the mean-descent formula is wrong;</li>
+<li><span class="math inline">(2n-1)!!</span> trees have <span class="math inline">n+1</span> leaves;</li>
+<li><span class="math inline">n/2\pm n/12</span> should be <span class="math inline">\pm\sqrt{n/12}</span>;</li>
+<li>“<span class="math inline">2^{p^{1/3}}</span> steps”;</li>
+<li>[38] is empty, “[?]” is unresolved, and [31]/[46] are duplicates.</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2019-pre_sequential.html" title="Permanental generating functions and sequential importance sampling">pre_sequential</a>:</strong>
+<ul>
+<li><strong>Theorem 1</strong> should run to <span class="math inline">x_{t+1}z^{t+1}</span>;</li>
+<li><span class="math inline">1-2z-2z^2+z^5</span> should be <span class="math inline">1-2z-2z^3+z^5</span>;</li>
+<li>the <span class="math inline">c_1</span> formula should be <span class="math inline">\frac{1-\rho}{\rho(2+6\rho^2-5\rho^4)}</span>;</li>
+<li><span class="math inline">M_{200}=1.8249\times10^{73}</span> (printed <span class="math inline">1.851</span>, from rounding <span class="math inline">\rho</span>);</li>
+<li><span class="math inline">F_{71}=308061521170129</span> (printed <span class="math inline">302061521170409</span>);</li>
+<li><span class="math inline">N_{Breg}</span> exponent <span class="math inline">3.301</span> is inconsistent with its value at <span class="math inline">n=200</span>;</li>
+<li>OEIS citation for the order-494 recurrence looks misplaced;</li>
+<li>small typos.</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2020_01_fibonacci.html" title="Slow Fibonacci walks">2020_01</a>:</strong> the wimpy trick formulas (<span class="math inline">N=5a-8b</span>, <span class="math inline">13b-8a</span>) belong to the subtractive walk; they should be <span class="math inline">N=5a+8b</span> and <span class="math inline">8a+13b</span>. Conjectures 8.2 and 8.4 fail as stated.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2020_02_favorite.html" title="Some of my favorite problems (I)">2020_02</a>:</strong>
+<ul>
+<li>the trick decoding (after 4♦ come 8♠ and 8♦, not A♠ and 3♦);</li>
+<li>“Jackson (<span class="math inline">n=3</span>), Hurlbert (<span class="math inline">n=4,5</span>)” should be <span class="math inline">k</span>;</li>
+<li>Table 8.1 omits comb <span class="math inline">(1,2,4,9)</span>, and its counts are up to rotation and complement;</li>
+<li>Example 8.12 prints digits least-significant first;</li>
+<li><span class="math inline">.5771</span> should be <span class="math inline">.5773</span>;</li>
+<li>[20] mis-cited for Graham–Hwang; Chung–Hwang 1976 against [8] 1978;</li>
+<li>“<span class="math inline">\frac45=\rho_0</span>”; “<span class="math inline">116z^6</span>”; arXiv 1808 dated 2017;</li>
+<li>“Euclidean Steiner problem is NP-complete” should be NP-hard;</li>
+<li>Example 1 prints <span class="math inline">A</span>’s decimals for both sums;</li>
+<li>Example 8.19’s printed decimal is wrong after 13 places;</li>
+<li>“a single violation … infinitely many zeros” is unjustified;</li>
+<li><em>Magical Mathematics</em> dated 2011 here (2012 in <a class="ref wl-P" href="../papers/P-2019_01_magic.html" title="The magic of Charles Sanders Peirce">2019_01</a>).</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2020-pro_16_albers.html" title="Ronald Graham: laying the foundations of online optimization">pro_16_albers</a>:</strong> “late 1060s”; ref [2] URL is Wikipedia; catalog year.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2014_04_bradley.html" title="Single processor scheduling with time restrictions">2014_04</a>:</strong>
+<ul>
+<li>Case 2 “at least <span class="math inline">\frac{n-1}2</span> jumps” is used for an upper bound; the bound (5) is true;</li>
+<li>the §4 window length silently changes from 1 to <span class="math inline">L</span>;</li>
+<li>“ressource”.</li>
+</ul></li>
+</ul>
+<h2 id="most-interesting">Most interesting</h2>
+<p>Graham’s last problem paper turned out to be a useful audit of his own corpus. It reports one $100 conjecture (universal cycles for <span class="math inline">k</span>-subsets) solved, takes back the “proved” status of Gilbert–Pollak that <a class="ref wl-P" href="../papers/P-1993_05_steiner.html" title="Minimum Steiner Trees in Normed Planes">1993_05</a> had reported, and adds new questions: Smith–Smith in 3-space, the <span class="math inline">F(P)</span> sign conjecture, and Lagarias’s RH inequality. Its “which sum is larger?” example has a clean explanation. The two 12-element sets form an ideal Prouhet–Tarry–Escott pair of degree 11, and that predicts the <span class="math inline">5.7\times10^{-48}</span> gap to 1%; the same mechanism is what Challenge 8.18 would have to beat. The most consequential computational outcome is in <a class="ref wl-P" href="../papers/P-2020_01_fibonacci.html" title="Slow Fibonacci walks">2020_01</a>: Conjectures 8.2 (<span class="math inline">D_\ell=U_\ell</span>) and 8.4 fail as stated already at <span class="math inline">\ell=4</span>, because of start-of-sequence effects. Pre_inflated quietly settles batch 36’s definitional split: the restricted Eulerian numbers that survive are <a class="ref wl-P" href="../papers/P-2013_01_descent.html" title="Inversion-descent polynomials for restricted permutations">2013_01</a>’s.</p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

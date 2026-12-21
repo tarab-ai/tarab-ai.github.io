@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integers with small digits in two bases simultaneously · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-integers-with-small-digits-in-two-bases-simultaneously</span></p><h1>Integers with small digits in two bases simultaneously</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1975_03_prime_factors.html">P-1975_03_prime_factors</a></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1975_03_prime_factors.html" title="On the prime factors of $\binom{2n}{n}$">1975_03</a> Theorem 1, p.84 [pdf 2].) Let <span class="math inline">p,q&gt;1</span> be integers and <span class="math inline">A,B</span> integers with <span class="math inline">0\le A\le p-1</span>, <span class="math inline">0\le B\le q-1</span> and <span class="math display">\frac A{p-1}+\frac B{q-1}\ge1 .</span> Then there are infinitely many positive integers all of whose base-<span class="math inline">p</span> digits are <span class="math inline">\le A</span> and all of whose base-<span class="math inline">q</span> digits are <span class="math inline">\le B</span>. Corollary: for any two odd primes <span class="math inline">p,q</span> there are infinitely many <span class="math inline">n</span> with <span class="math inline">(\binom{2n}n,pq)=1</span> (take <span class="math inline">A=\frac{p-1}2</span>, <span class="math inline">B=\frac{q-1}2</span>: the sum is exactly 1).</p>
+<p><strong>Proof idea.</strong> <a class="wl wl-T" href="../zk/T-alternating-digit-correction-in-two-bases.html" title="Alternating digit correction in two bases">T-alternating-digit-correction-in-two-bases</a>. The integers with base-<span class="math inline">p</span> digits <span class="math inline">\le A</span> are “dense at every scale” in a precise sense — every interval <span class="math inline">[x,\frac{p-1}Ax)</span> contains one — and the hypothesis makes the two scale ratios <span class="math inline">\frac{p-1}A</span> and <span class="math inline">\frac{q-1}B</span> compatible, so a number can be corrected alternately in the two bases with corrections that shrink geometrically.</p>
+<p><strong>Limits.</strong> The hypothesis is sharp for the method. For three bases no analogue is known: <a class="wl wl-Q" href="../zk/Q-integers-with-small-digits-in-three-or-more-bases.html" title="Integers with small digits in three or more bases">Q-integers-with-small-digits-in-three-or-more-bases</a>.</p>
+<p>[reader-computation] The corollary is visible numerically: e.g. <span class="math inline">n</span> with <span class="math inline">(\binom{2n}n,15)=1</span> or <span class="math inline">(\binom{2n}n,21)=1</span> are plentiful (heuristic exponents <span class="math inline">N^{0.31}</span>, <span class="math inline">N^{0.34}</span>), while for <span class="math inline">\{3,5,7\}</span> the exponent is <span class="math inline">0.026</span>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1975_03_prime_factors.html" title="On the prime factors of $\binom{2n}{n}$">P-1975_03_prime_factors</a> pp.84–86 [pdf 2–4] — proved</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-T" href="../zk/T-carry-free-addition-criterion-for-binomials-mod-p.html" title="Carry free addition criterion for binomials mod p">T-carry-free-addition-criterion-for-binomials-mod-p</a> (to pass to binomial coefficients)</li>
+<li><code>partially-answers</code> → <a class="wl wl-Q" href="../zk/Q-is-the-smallest-odd-prime-factor-of-the-central-binomial-bounded.html" title="Is the smallest odd prime factor of the central binomial bounded">Q-is-the-smallest-odd-prime-factor-of-the-central-binomial-bounded</a> (two primes can always be avoided together; three is the open case)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1975_03_prime_factors.html">On the prime factors of $\binom{2n}{n}$</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-enumeration-and-binomial-identities.html">Enumeration and binomial identities</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">3</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-heuristic-exponent-conjecture-for-central-binomials-coprime-to-a-set-of-primes.html">Q-heuristic-exponent-conjecture-for-central-binomials-coprime-to-a-set-of-primes</a></li><li><a class="wl wl-Q" href="../zk/Q-is-the-smallest-odd-prime-factor-of-the-central-binomial-bounded.html">Q-is-the-smallest-odd-prime-factor-of-the-central-binomial-bounded</a></li><li><a class="wl wl-Q" href="../zk/Q-powers-of-two-with-restricted-ternary-digits.html">Q-powers-of-two-with-restricted-ternary-digits</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-ruzsa.html">Imre Z. Ruzsa</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

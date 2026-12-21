@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vertex potential gaining two per edge · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-T">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="techniques.html">Techniques</a> · <span class="mono">T-vertex-potential-gaining-two-per-edge</span></p><h1>Vertex potential gaining two per edge</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1973_01_increasing_paths.html">P-1973_01_increasing_paths</a></dd></dl><p><strong>Statement.</strong> Process the edges in increasing order of label, keeping for each vertex <span class="math inline">v</span> the length <span class="math inline">p(v)</span> of the longest increasing path ending at <span class="math inline">v</span>. Adding the edge <span class="math inline">\{a,b\}</span> gives <span class="math inline">p&#39;(a)\ge p(b)+1</span>, <span class="math inline">p&#39;(b)\ge p(a)+1</span>, hence <span class="math inline">p&#39;(a)+p&#39;(b)\ge p(a)+p(b)+2</span>: the total potential <span class="math inline">\sum_vp(v)</span> rises by at least 2 per edge, so after <span class="math inline">q</span> edges it is <span class="math inline">\ge2q</span> and some vertex has <span class="math inline">p(v)\ge2q/n</span> (p.142 [pdf 2]).</p>
+<p><strong>Variant for simple paths</strong> (Theorem 2, pp.143–144 [pdf 3–4]): with <span class="math inline">s(v)</span> = longest <em>simple</em> increasing path ending at <span class="math inline">v</span>, an edge may fail to extend because its other end lies on all longest paths; count such failures in a second potential <span class="math inline">t(v)</span>. Then <span class="math inline">\sum_v(s+t)</span> rises by <span class="math inline">\ge1</span> per edge while <span class="math inline">t(v)\le\frac12s(v)(s(v)-1)</span>, giving <span class="math inline">\max s\ge\frac12(\sqrt{4n-3}-1)</span>.</p>
+<p><strong>Context.</strong> The extremal orderings are those with equality at every step and equal potentials — the proof dictates the construction. [external — verify] The <span class="math inline">2q/n</span> argument is now often told as “pedestrians walking along the edges in label order”.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1973_01_increasing_paths.html" title="Increasing Paths in Edge Ordered Graphs">P-1973_01_increasing_paths</a> — Theorems 1, 2</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-angular-sort-then-backtracking-scan.html" title="Angular sort then backtracking scan">T-angular-sort-then-backtracking-scan</a> — an online pass in a fixed order with a counter argument (there: steps <span class="math inline">\le</span> deletions + advances; here: potential <span class="math inline">\ge2\times</span> edges). [reader’s inference]</li>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-weighting-function-and-conservation-of-payments.html" title="Weighting function and conservation of payments">T-weighting-function-and-conservation-of-payments</a> — a conserved/monotone total distributed over vertices or bins, then an averaging step.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1973_01_increasing_paths.html">Increasing Paths in Edge Ordered Graphs</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-extremal-and-structural-graph-theory.html">Extremal and structural graph theory</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-increasing-path-of-length-2q-over-n-and-the-value-of-f.html">R-increasing-path-of-length-2q-over-n-and-the-value-of-f</a></li><li><a class="wl wl-R" href="../zk/R-simple-increasing-path-bounds-in-ordered-complete-graphs.html">R-simple-increasing-path-bounds-in-ordered-complete-graphs</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Density of n with largest prime factor of n plus one exceeding that of n · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-density-of-n-with-largest-prime-factor-of-n-plus-one-exceeding-that-of-n</span></p><h1>Density of n with largest prime factor of n plus one exceeding that of n</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">P-1980_11_number_theory</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus (as of 1980_11)</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> p.92 [pdf 88], §9.) “The sets of integers <span class="math inline">n</span> for which <span class="math inline">\phi(n+1)&gt;\phi(n)</span>, <span class="math inline">\sigma(n+1)&gt;\sigma(n)</span> and <span class="math inline">d(n+1)&gt;d(n)</span> all have density <span class="math inline">1/2</span>. However, the problem of whether the density of <span class="math inline">\{n:P(n+1)&gt;P(n)\}</span> is <span class="math inline">1/2</span> (where <span class="math inline">P(n)</span> is the largest prime factor of <span class="math inline">n</span>) seems very hard (see [Er-Pom (78)]).”</p>
+<p><strong>Context.</strong> [reader-computation <code>check_80_11_largest_prime_factor</code>] The proportion of <span class="math inline">n&lt;x</span> with <span class="math inline">P(n+1)&gt;P(n)</span> is <span class="math inline">0.50080,0.50079,0.50015,0.49999</span> for <span class="math inline">x=10^4,10^5,10^6,10^7</span>.</p>
+<p><strong>Later history.</strong> [external — verify] Erdős–Pomerance (1978) proved that both <span class="math inline">P(n)&lt;P(n+1)</span> and <span class="math inline">P(n)&gt;P(n+1)</span> hold on sets of positive lower density; the density <span class="math inline">1/2</span> is still open (lower bounds improved by several authors; a logarithmic-density version follows from Tao’s work on the two-point Chowla problem, as observed by Teräväinen).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> p.92 [pdf 88] — stated (§9)</li>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> p.70 [pdf 66] — the same conjecture stated earlier in the book (§8): “They conjecture that the set of <span class="math inline">n</span> with <span class="math inline">P(n)&gt;P(n+1)</span> has density <span class="math inline">\frac12</span> but can only prove that it and its complement each have positive upper density”; with the order-pattern results, see <a class="wl wl-Q" href="../zk/Q-order-patterns-of-the-largest-prime-factors-of-consecutive-integers.html" title="Order patterns of the largest prime factors of consecutive integers">Q-order-patterns-of-the-largest-prime-factors-of-consecutive-integers</a> (batch 14)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-integers-divisible-by-the-square-of-their-largest-prime-factor-counts-and-runs.html" title="Integers divisible by the square of their largest prime factor counts and runs">Q-integers-divisible-by-the-square-of-their-largest-prime-factor-counts-and-runs</a> — statistics of the largest prime factor of consecutive integers.</li>
+<li><code>same-object</code> → <a class="wl wl-Q" href="../zk/Q-order-patterns-of-the-largest-prime-factors-of-consecutive-integers.html" title="Order patterns of the largest prime factors of consecutive integers">Q-order-patterns-of-the-largest-prime-factors-of-consecutive-integers</a> — the Erdős–Pomerance conjecture (density <span class="math inline">\frac12</span> for <span class="math inline">P(n)&gt;P(n+1)</span>) is already stated in §8, p.70; §9 repeats it as a contrast to <span class="math inline">\phi,\sigma,d</span>. The two notes record the same open question.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a></li>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> — restated in the Erdős–Graham problem book, p.70 [pdf 66] (batch 14)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-order-patterns-of-consecutive-prime-gaps.html">Q-order-patterns-of-consecutive-prime-gaps</a></li><li><a class="wl wl-Q" href="../zk/Q-order-patterns-of-the-largest-prime-factors-of-consecutive-integers.html">Q-order-patterns-of-the-largest-prime-factors-of-consecutive-integers</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

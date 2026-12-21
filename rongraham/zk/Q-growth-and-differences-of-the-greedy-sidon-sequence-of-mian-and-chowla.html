@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Growth and differences of the greedy sidon sequence of mian and chowla · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-growth-and-differences-of-the-greedy-sidon-sequence-of-mian-and-chowla</span></p><h1>Growth and differences of the greedy sidon sequence of mian and chowla</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">P-1980_11_number_theory</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus (as of 1980_11)</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> pp.52–53 [pdf 48–49], §5.) “Let <span class="math inline">a_1,a_2,\dots</span> be the sequence defined by: (i) <span class="math inline">a_1=1</span>; (ii) For <span class="math inline">n\ge1</span>, <span class="math inline">a_{n+1}</span> is the least integer exceeding <span class="math inline">a_n</span> so that all the sums <span class="math inline">a_{n+1}+a_k</span>, <span class="math inline">1\le k\le n</span>, are distinct from all preceding sums <span class="math inline">a_j+a_i</span>, <span class="math inline">1\le i\le j\le n</span>. Thus, the sequence begins <span class="math inline">1,2,4,8,13,21,31,45,66,81,97,\dots</span> What is the order of growth of <span class="math inline">a_n</span>? In particular is <span class="math inline">a_n=O(n^{2+\epsilon})</span>? Which integers occur as differences <span class="math inline">a_j-a_i</span>? For example, does 22 occur as a difference? Do the differences have positive density? One could also investigate the corresponding question where all triple sums <span class="math inline">a_i+a_j+a_k</span> are distinct. As far as we know, even the preceding greedy construction yields a sequence with <span class="math inline">a_n=O(n^3)</span>.”</p>
+<p><strong>Context.</strong> [reader-computation <code>check_80_11_mian_chowla</code>] The printed terms are right, and <strong>22 does occur</strong>: the sequence continues <span class="math inline">123,148,182,204,\dots</span> and <span class="math inline">204-182=22</span> (<span class="math inline">a_{15}-a_{14}</span>) — the example question is settled four terms after the printed ones. Among the first 408 terms (<span class="math inline">a_{408}&lt;1.2\cdot10^6</span>) the differences below 200 that do not occur are <span class="math inline">33,88,98,99,105,106,112,126,130,132,134,150,\dots</span>; so the natural example is 33. The 83028 differences are distinct and cover 695 of the integers up to 1000, 2482 up to 5000, 6987 up to 20000 — a thinning proportion. Growth: <span class="math inline">a_{50}=4851</span>, <span class="math inline">a_{100}=27219</span>, <span class="math inline">a_{200}=172922</span>, <span class="math inline">a_{400}=1144080</span>; the local exponent <span class="math inline">\log_2(a_{2n}/a_n)</span> is <span class="math inline">2.49,2.67,2.73</span> — rising towards 3 rather than settling near 2, so the data speak against <span class="math inline">a_n=O(n^{2+\epsilon})</span> at this size.</p>
+<p><strong>Later history.</strong> [external — verify] The sequence is A005282 in the OEIS; whether a given integer such as 33 is ever a difference, and the true growth, are open.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> pp.52–53 [pdf 48–49] — stated (§5)</li>
+<li><a class="wl wl-P" href="../papers/P-1996_01_ramsey_and_erdos.html" title="Ramsey Theory in the Work of Paul Erdős">P-1996_01_ramsey_and_erdos</a> p.199 [pdf 7] — Erdős’s greedy argument gives an infinite Sidon sequence with <span class="math inline">f_S(n)&gt;n^{1/3}</span> (the greedy sequence is this one); [reader-computation <code>check_96_01</code>] <span class="math inline">a_{60}=7547</span>. (batch 26)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-stanley-sequences-greedy-progression-free-sequences-from-0-and-a.html" title="Stanley sequences greedy progression free sequences from 0 and a">Q-stanley-sequences-greedy-progression-free-sequences-from-0-and-a</a> — greedy constructions whose growth is unknown: progression-free there, Sidon here.</li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-thin-sidon-sequences-triple-sums-and-embedding-in-perfect-difference-sets.html" title="Thin sidon sequences triple sums and embedding in perfect difference sets">Q-thin-sidon-sequences-triple-sums-and-embedding-in-perfect-difference-sets</a> — the greedy sequence is the trivial infinite Sidon sequence with <span class="math inline">a_n=O(n^3)</span> that items 5–6 try to beat.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-erdos-conjectures.html">Conjectures and questions of Erdős taken up by Graham</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">3</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-dickson-sum-free-extensions-eventually-periodic-and-the-ulam-sequence.html">Q-dickson-sum-free-extensions-eventually-periodic-and-the-ulam-sequence</a></li><li><a class="wl wl-Q" href="../zk/Q-polynomial-with-all-sums-of-two-values-distinct-and-equal-sums-of-fifth-powers.html">Q-polynomial-with-all-sums-of-two-values-distinct-and-equal-sums-of-fifth-powers</a></li><li><a class="wl wl-Q" href="../zk/Q-thin-sidon-sequences-triple-sums-and-embedding-in-perfect-difference-sets.html">Q-thin-sidon-sequences-triple-sums-and-embedding-in-perfect-difference-sets</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-26.html">Batch 26</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alternating companion of the symmetrical eulerian identity and its higher analogues · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-alternating-companion-of-the-symmetrical-eulerian-identity-and-its-higher-analogues</span></p><h1>Alternating companion of the symmetrical eulerian identity and its higher analogues</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2012_03_euler_sum.html">P-2012_03_euler_sum</a></dd></dl><p><strong>Statement.</strong> (Chung–Graham, <a class="ref wl-P" href="../papers/P-2012_03_euler_sum.html" title="Generalized Eulerian sums">2012_03</a> Theorem 1, p.301 [pdf 3]; (8)–(12) p.302–303 [pdf 4–5].) For <span class="math inline">a,b&gt;0</span>, <span class="math display">\sum_k(-1)^k\binom{a+b}k\left\langle{k\atop a}\right\rangle=\sum_k(-1)^k\binom{a+b}k\left\langle{k\atop b}\right\rangle\qquad(7),</span> the companion of the Chung–Graham–Knuth identity <span class="math inline">\sum_k\binom{a+b}k\langle{k\atop a-1}\rangle=\sum_k\binom{a+b}k\langle{k\atop b-1}\rangle</span> (4). Writing (4) as <span class="math inline">\sum_k\binom nk\langle{n-k\atop i-k}\rangle=\sum_k\binom nk\langle{n-k\atop i-1}\rangle</span> (8) starts the infinite sequence that CGK already gave ([1]: “As pointed out in [1], this is the first in an infinite sequence”; these are the <span class="math inline">r</span>-fold identities of <a class="wl wl-R" href="../zk/R-symmetrical-eulerian-identity-and-its-r-fold-generalisations.html" title="Symmetrical eulerian identity and its r fold generalisations">R-symmetrical-eulerian-identity-and-its-r-fold-generalisations</a>, restated here for <span class="math inline">r=2,3</span>):</p>
+<ul>
+<li>(9) with <span class="math inline">2^k</span>: difference <span class="math inline">\binom ni-\binom n{i-1}</span>, for <span class="math inline">1&lt;i&lt;n</span>;</li>
+<li>(10) with <span class="math inline">3^k</span>: <span class="math inline">2^i\binom ni+2^{n-i+1}\binom n{i-1}-2^{i-1}\binom n{i-1}-2^{n-i+2}\binom n{i-2}</span>, for <span class="math inline">2&lt;i&lt;n</span>.</li>
+</ul>
+<p><strong>New here:</strong> (7), which heads the sequence (11) (<span class="math inline">2^{n-k}</span>: difference <span class="math inline">\binom ni-\binom n{i-1}</span>, <span class="math inline">1\le i\le n</span>) and (12) (<span class="math inline">3^{n-k}</span>).</p>
+<p><strong>Context.</strong> [reader-computation <code>check_12_03</code>] All hold for <span class="math inline">n\le12</span> (and (4), (7) for <span class="math inline">a,b\le8</span>) <strong>with the convention <span class="math inline">\langle{0\atop0}\rangle=0</span></strong>. With <span class="math inline">\langle{0\atop0}\rangle=1</span>, (8)–(10) fail.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2012_03_euler_sum.html" title="Generalized Eulerian sums">P-2012_03_euler_sum</a> pp.301–303 — proved ((9)–(12): “proofs … follow the same lines … omitted”)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>generalizes</code> → <a class="wl wl-R" href="../zk/R-symmetrical-eulerian-identity-and-its-r-fold-generalisations.html" title="Symmetrical eulerian identity and its r fold generalisations">R-symmetrical-eulerian-identity-and-its-r-fold-generalisations</a> — (8)–(10) are its <span class="math inline">r=1,2,3</span> cases; (7), (11), (12) are the alternating companions.</li>
+<li><code>generalizes</code> → <a class="wl wl-P" href="../papers/P-2010_05_euler.html" title="A symmetrical Eulerian identity">P-2010_05_euler</a> — identity (4).</li>
+<li><code>poses</code> → <a class="wl wl-Q" href="../zk/Q-bijective-proof-of-the-alternating-eulerian-identity-and-inv-des-symmetrical-sums.html" title="Bijective proof of the alternating eulerian identity and inv des symmetrical sums">Q-bijective-proof-of-the-alternating-eulerian-identity-and-inv-des-symmetrical-sums</a></li>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-eulerian-numbers.html" title="Eulerian numbers">O-eulerian-numbers</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2012_03_euler_sum.html">Generalized Eulerian sums</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-enumeration-and-binomial-identities.html">Enumeration and binomial identities</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-restricted-eulerian-numbers-and-shareshian-wachs-q-eulerian-polynomials-satisfy-symmetrical-sums.html">R-restricted-eulerian-numbers-and-shareshian-wachs-q-eulerian-polynomials-satisfy-symmetrical-sums</a></li><li><a class="wl wl-R" href="../zk/R-symmetrical-eulerian-identity-and-its-r-fold-generalisations.html">R-symmetrical-eulerian-identity-and-its-r-fold-generalisations</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-bijective-proof-of-the-alternating-eulerian-identity-and-inv-des-symmetrical-sums.html">Q-bijective-proof-of-the-alternating-eulerian-identity-and-inv-des-symmetrical-sums</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-35.html">Batch 35</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packing number of regular simplex · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#appearances">Appearances</a></li><li class="l2"><a href="#links">Links</a></li><li class="l2"><a href="#incoming-links">Incoming links</a></li><li class="l2"><a href="#verification-v-01">Verification (V-01)</a></li><li class="l2"><a href="#backlinks">Linked from</a></li></ol></details></nav><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-packing-number-of-regular-simplex</span></p><h1>Packing number of regular simplex</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1969_08_packing.html">P-1969_08_packing</a></dd><dt>status</dt><dd>open</dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1969_08_packing.html" title="A Packing Inequality for Compact Convex Subsets of the Plane">1969_08</a> §4, pp.751–752 [pdf 7–8].) Let <span class="math inline">T^{(m)}_n</span> be the regular <span class="math inline">m</span>-simplex of side <span class="math inline">n</span>. “Indeed, … it is not known that <span class="math inline">\rho(T^{(m)}_n)=\binom{m+n}m</span>” for <span class="math inline">m\ge3</span>. (For <span class="math inline">m=2</span> it is Oler’s consequence <span class="math inline">\rho(T_n)=\binom{n+2}2</span>, “suggested by P. Erdős”.)</p>
+<p><strong>Context.</strong> <span class="math inline">\binom{m+n}m</span> is the number of points of the simplex grid (lattice <span class="math inline">A_m</span>) in <span class="math inline">T^{(m)}_n</span>. <code>status: open</code> = not seen solved in the corpus so far.</p>
+<p>[reader-computation] <strong>False for <span class="math inline">m=4</span> and large <span class="math inline">n</span>.</strong> <span class="math inline">D_4</span> scaled to minimum distance 1 has <span class="math inline">\sqrt5/2</span> times the density of <span class="math inline">A_4</span>; the number of its points in a regular 4-simplex of edge <span class="math inline">n</span> (one generic translate; points required to lie strictly inside; floating-point count with an inward tolerance, checked against brute force for small <span class="math inline">n</span>) is <span class="math inline">3031797&lt;\binom{94}4=3049501</span> for <span class="math inline">n=90</span> but <span class="math inline">3926061&gt;\binom{100}4=3921225</span> for <span class="math inline">n=96</span> and <span class="math inline">4624573&gt;\binom{104}4=4598126</span> for <span class="math inline">n=100</span>. Since the main terms are <span class="math inline">\frac{\sqrt5}{48}n^4</span> against <span class="math inline">\frac1{24}n^4</span>, <span class="math inline">\rho(T^{(4)}_n)&gt;\binom{n+4}4</span> for all sufficiently large <span class="math inline">n</span> (a separate run showed the excess still growing at <span class="math inline">n=110,120</span>). The same reasoning applies whenever <span class="math inline">A_m</span> is not the densest packing, i.e. presumably for all <span class="math inline">m\ge4</span> [external — verify]; for <span class="math inline">m=3</span> the question is untouched. The smallest <span class="math inline">n</span> for which equality fails in dimension 4 is not determined here (the boundary term favours the grid for small <span class="math inline">n</span>).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1969_08_packing.html" title="A Packing Inequality for Compact Convex Subsets of the Plane">P-1969_08_packing</a> pp.751–752 [pdf 7–8] — posed (as “not known”)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-packing-number.html" title="Packing number">O-packing-number</a> — definition.</li>
+<li><code>generalizes</code> → <a class="wl wl-R" href="../zk/R-oler-packing-inequality.html" title="Oler packing inequality">R-oler-packing-inequality</a> — the case <span class="math inline">m=2</span> is the solved one.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>partially-answers</code> ← reader’s computation in <code><a class="ref" href="../code/batch-03-checks.html">_log/batch-03-checks.py</a></code> (negative for <span class="math inline">m=4</span>, <span class="math inline">n\ge96</span>) — needs independent verification and a literature check.</li>
+<li><code>analogous-to</code> ← <a class="wl wl-Q" href="../zk/Q-erdos-oler-newman-conjecture-removing-one-disk-from-a-triangular-packing.html" title="Erdos oler newman conjecture removing one disk from a triangular packing">Q-erdos-oler-newman-conjecture-removing-one-disk-from-a-triangular-packing</a> — (batch 25) the planar triangular-number packing problem one disk short.</li>
+</ul>
+<h2 id="verification-v-01">Verification (V-01)</h2>
+<p>CONFIRMED-WITH-CORRECTION: exact count with axis-aligned D4: 4,044,522 &gt; C(100,4) at n=96, 4,757,182 &gt; C(104,4) at n=100, and already 1,029,335 &gt; 1,028,790 at n=68 (all n from 68 to 130 fail). See <code>_verify/<a class="ref" href="../method/V-01.html">V-01</a>.md</code>.</p><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1969_08_packing.html">A Packing Inequality for Compact Convex Subsets of the Plane</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">2</span></h3><ul><li><a class="wl wl-H" href="../zk/H-discrete-geometry.html">Discrete and extremal geometry</a></li><li><a class="wl wl-H" href="../zk/H-erdos-conjectures.html">Conjectures and questions of Erdős taken up by Graham</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-erdos-oler-newman-conjecture-removing-one-disk-from-a-triangular-packing.html">Q-erdos-oler-newman-conjecture-removing-one-disk-from-a-triangular-packing</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-erdos.html">Paul Erdős</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-03.html">Batch 03</a> · <a href="../method/batch-25.html">Batch 25</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

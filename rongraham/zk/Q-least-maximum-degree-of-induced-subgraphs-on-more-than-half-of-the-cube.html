@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Least maximum degree of induced subgraphs on more than half of the cube · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-least-maximum-degree-of-induced-subgraphs-on-more-than-half-of-the-cube</span></p><h1>Least maximum degree of induced subgraphs on more than half of the cube</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1988_06_induced_cube.html">P-1988_06_induced_cube</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus. [external — verify] solved: Huang 2019, the minimum is at least sqrt(n)</span></dd></dl><p><strong>Statement.</strong> (Chung–Füredi–Graham–Seymour 1988.) Let <span class="math inline">\Delta(n)=\min\{\Delta(G):G</span> an induced subgraph of <span class="math inline">Q^n</span> on <span class="math inline">2^{n-1}+1</span> vertices<span class="math inline">\}</span>. The paper proves <span class="math inline">\frac12\log n-\frac12\log\log n+\frac12&lt;\Delta(n)&lt;\sqrt n+1</span> and leaves the gap. Its only comment (p.184 [pdf 5]): “it may be possible that using a more complicated <span class="math inline">\mathcal F</span> with large <span class="math inline">f(\mathcal F)</span> and deleting some members of <span class="math inline">X(\mathcal F)</span> (but fewer than <span class="math inline">f(\mathcal F)</span>) one can obtain a <span class="math inline">G\in Q^n(2^{n-1}+1)</span> with <span class="math inline">\Delta(G)\ll\sqrt n</span>.”</p>
+<p>Related quantities quoted in §2 (p.182 [pdf 3]):</p>
+<ul>
+<li><span class="math inline">b(n)=\min\Delta(G(U,V))</span> over partitions <span class="math inline">U\cup V</span> of the cube whose bipartite graph <span class="math inline">G(U,V)</span> uses all <span class="math inline">n</span> directions (the least critical complexity/sensitivity of a non-degenerate Boolean function). Simon: <span class="math inline">b(n)\ge a(n)</span>; Reischuk’s example gives <span class="math inline">\lfloor\log n\rfloor+2</span>, “and it is very likely that this is the right value”.</li>
+<li>Ben-Or–Linial: for every partition <span class="math inline">U\cup V</span> some direction carries at least <span class="math inline">\min\{|U|,|V|\}/n</span> edges between <span class="math inline">U</span> and <span class="math inline">V</span>; “They have an upper bound of <span class="math inline">\log n\min\{|U|,|V|\}/n</span> and also this seems to be the right order of magnitude.”</li>
+</ul>
+<p><strong>Reader’s notes.</strong></p>
+<ul>
+<li>[reader-computation <code>check_88_06</code>] <span class="math inline">\Delta(2)=\Delta(3)=\Delta(4)=2=\lceil\sqrt n\rceil</span>.</li>
+<li>[external — verify] <span class="math inline">\Delta(n)=\lceil\sqrt n\rceil</span>: Huang (2019). The Ben-Or–Linial remark was confirmed by Kahn–Kalai–Linial (1988): some variable has influence <span class="math inline">\ge c\log n/n</span>. The value of <span class="math inline">b(n)</span>: [external — verify] Wegener (1985) determined the least sensitivity of non-degenerate functions as <span class="math inline">\frac12\log n-\frac12\log\log n+O(1)</span>, i.e. Simon’s bound, not Reischuk’s example, is the truth — the opposite of “very likely”.</li>
+</ul>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1988_06_induced_cube.html" title="On Induced Subgraphs of the Cube">P-1988_06_induced_cube</a> pp.181–184 [pdf 2–5] — bounds proved, gap left open</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-induced-subgraphs-of-the-cube-on-more-than-half-the-vertices-have-large-degree.html" title="Induced subgraphs of the cube on more than half the vertices have large degree">R-induced-subgraphs-of-the-cube-on-more-than-half-the-vertices-have-large-degree</a></li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1988_06_induced_cube.html" title="On Induced Subgraphs of the Cube">P-1988_06_induced_cube</a></li>
+<li><code>could-apply-to</code> ← <a class="wl wl-R" href="../zk/R-witsenhausen-inertia-lower-bound-for-addressing.html" title="Witsenhausen inertia lower bound for addressing">R-witsenhausen-inertia-lower-bound-for-addressing</a> (batch 20) — hypothesis in hindsight: the corpus’s own habit of bounding a combinatorial parameter of a cube-like graph by the inertia/eigenvalues of an associated matrix (Graham–Pollak, Witsenhausen) is the type of argument that settles this question; [external — verify] Huang’s matrix is a signing of the adjacency matrix of <span class="math inline">Q^n</span> with spectrum <span class="math inline">\pm\sqrt n</span>, and interlacing on a principal submatrix of order <span class="math inline">2^{n-1}+1</span> gives <span class="math inline">\Delta\ge\sqrt n</span>.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1988_06_induced_cube.html">On Induced Subgraphs of the Cube</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-extremal-and-structural-graph-theory.html">Extremal and structural graph theory</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-induced-subgraphs-of-the-cube-on-more-than-half-the-vertices-have-large-degree.html">R-induced-subgraphs-of-the-cube-on-more-than-half-the-vertices-have-large-degree</a></li><li><a class="wl wl-R" href="../zk/R-witsenhausen-inertia-lower-bound-for-addressing.html">R-witsenhausen-inertia-lower-bound-for-addressing</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-20.html">Batch 20</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

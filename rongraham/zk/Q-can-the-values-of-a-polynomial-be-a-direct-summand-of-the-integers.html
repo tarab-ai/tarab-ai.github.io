@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can the values of a polynomial be a direct summand of the integers · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-can-the-values-of-a-polynomial-be-a-direct-summand-of-the-integers</span></p><h1>Can the values of a polynomial be a direct summand of the integers</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">P-1980_11_number_theory</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus (as of 1980_11)</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> pp.95–96 [pdf 91–92], §9.) “Suppose <span class="math inline">f:\mathbb Z\to\mathbb Z</span> is a polynomial of degree at least 2 and let <span class="math inline">S=\{f(1),f(2),\dots\}</span>. Is it true that there can never exist a direct sum decomposition <span class="math inline">\mathbb Z=S+T</span>, i.e., for no set <span class="math inline">T</span> can every <span class="math inline">z\in\mathbb Z</span> have a unique representation as <span class="math inline">s+t</span>, <span class="math inline">s\in S</span>, <span class="math inline">t\in T</span> (see [Sek (59)])?”</p>
+<p><strong>Context.</strong> Uniqueness says that <span class="math inline">T-T</span> meets <span class="math inline">S-S</span> only in 0; covering says that the translates <span class="math inline">S+t</span> fill <span class="math inline">\mathbb Z</span>.</p>
+<p>[reader’s sketch] For <span class="math inline">f(x)=x^2</span> the answer is immediate: the differences of two positive squares are all odd numbers <span class="math inline">\ge3</span> and all multiples of 4 that are <span class="math inline">\ge8</span>, so the differences in <span class="math inline">T</span> can only be <span class="math inline">1</span>, <span class="math inline">4</span> or <span class="math inline">\equiv2\pmod4</span>; two elements at distance <span class="math inline">\equiv2\pmod4</span> from a third are at distance <span class="math inline">\equiv0\pmod4</span>, hence exactly 4, from each other, and <span class="math inline">|T|\le4</span>. The same happens for the triangular numbers (every <span class="math inline">n\ge2</span> is a difference, <span class="math inline">|T|\le2</span>). [reader-computation <code>check_80_11_polynomial_summand</code>] Largest <span class="math inline">T\subseteq[0,80]</span> for the squares: 4 elements (<span class="math inline">\{0,2,4,6\}</span>); for the triangular numbers, 2. So the difficulty begins in degree 3, where <span class="math inline">S-S</span> is thin (the differences of two positive cubes below 100 are only <span class="math inline">7,19,26,37,56,61,63,91,98</span>) and uniqueness alone no longer bounds <span class="math inline">T</span>; there the covering condition has to be used.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> pp.95–96 [pdf 91–92] — stated (§9)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-thin-set-a-with-every-integer-below-x-of-the-form-a-plus-a-power-of-two.html" title="Thin set a with every integer below x of the form a plus a power of two">Q-thin-set-a-with-every-integer-below-x-of-the-form-a-plus-a-power-of-two</a> — additive complements of a sparse arithmetic set (p.84): there a complement of the powers of 2 with few elements, here an exact complement of polynomial values.</li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-ostmann-are-the-primes-eventually-a-sumset-and-straus-variant.html" title="Ostmann are the primes eventually a sumset and straus variant">Q-ostmann-are-the-primes-eventually-a-sumset-and-straus-variant</a> — whether a classical set is (essentially) a sumset <span class="math inline">A+B</span>.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

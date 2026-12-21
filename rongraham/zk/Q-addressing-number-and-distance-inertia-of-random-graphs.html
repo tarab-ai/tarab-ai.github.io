@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Addressing number and distance inertia of random graphs · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-addressing-number-and-distance-inertia-of-random-graphs</span></p><h1>Addressing number and distance inertia of random graphs</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1988_03_isometric_embeddings.html">P-1988_03_isometric_embeddings</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus</span></dd></dl><p><strong>Statement.</strong> (Graham 1988, pp.148–149 [pdf 16–17].)</p>
+<ol type="1">
+<li>“It is not known how <span class="math inline">r(G)</span> behaves for random graphs, but it is natural to guess that <span class="math inline">r(G)=|G|-1</span> for almost all large graphs <span class="math inline">G</span>.” (<span class="math inline">r(G)</span> = the addressing number, least length of a <span class="math inline">\{0,1,*\}</span>-labelling.)</li>
+<li>“It has been shown by L. Babai and C. Godsil (personal communication) that almost all large graphs <span class="math inline">G</span> have <span class="math inline">n_+(G)=(\frac12+o(1))|G|</span>, and <span class="math inline">n_-(G)=(\frac12+o(1))|G|</span>, so that presumably Theorem 3.3 almost never holds [with equality].”</li>
+<li>(p.149) “It would be highly desirable to have analogues of Djoković’s theorem for characterizing those <span class="math inline">G\xrightarrow{I}H^r</span>, for general <span class="math inline">H</span>. For example, Winkler (personal communication) has shown that <span class="math inline">G\xrightarrow{I}K_3^r</span> for some <span class="math inline">r</span> if and only if <span class="math inline">\theta</span> is transitive. At present, however, almost nothing is known in this direction.”</li>
+</ol>
+<p><strong>Reader’s notes.</strong></p>
+<ul>
+<li>[reader’s inference] Almost all graphs have diameter 2, so <span class="math inline">D=2(J-I)-A</span> and an addressing of <span class="math inline">G</span> is a partition of the multigraph “<span class="math inline">G</span> plus two copies of its complement” into complete bipartite graphs. The guess is thus a statement about biclique partitions of a random multigraph.</li>
+<li>[reader-computation <code>check_88_03</code>] On six seeded random graphs the inertia of <span class="math inline">D</span> is <span class="math inline">(8,16)</span> or <span class="math inline">(7,17)</span> for 24 vertices and <span class="math inline">(11,21)</span> or <span class="math inline">(12,20)</span> for 32: <span class="math inline">n_+=1+\#\{\text{adjacency eigenvalues}&lt;-2\}</span>, and that count approaches <span class="math inline">n/2</span> only slowly (the semicircle has radius about <span class="math inline">\sqrt n</span>).</li>
+<li>[external — verify] The analogous guess for biclique partitions of the random graph itself, <span class="math inline">\mathrm{bp}(G)=n-\alpha(G)</span> for almost all <span class="math inline">G</span> (Erdős), was disproved by Alon (2015) and Alon–Bohman–Huang (2017). Whether <span class="math inline">r(G)=n-1</span> almost surely is known is not checked here.</li>
+<li>On 3: [reader’s inference] a sanity check of Winkler’s criterion: in <span class="math inline">K_3</span> all three edges are pairwise <span class="math inline">\theta</span>-related (one class, <span class="math inline">\theta</span> transitive); in <span class="math inline">K_4</span> adjacent edges are <span class="math inline">\theta</span>-related but disjoint ones are not (<span class="math inline">d(1,3)+d(2,4)=d(1,4)+d(2,3)</span>), so <span class="math inline">\theta</span> is not transitive — and indeed <span class="math inline">K_4</span> does not embed isometrically in a power of <span class="math inline">K_3</span> (four points pairwise at Hamming distance 1 over a ternary alphabet would have to differ pairwise in one common coordinate).</li>
+</ul>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1988_03_isometric_embeddings.html" title="Isometric Embeddings of Graphs">P-1988_03_isometric_embeddings</a> pp.148–149 [pdf 16–17] — posed</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-witsenhausen-inertia-lower-bound-for-addressing.html" title="Witsenhausen inertia lower bound for addressing">R-witsenhausen-inertia-lower-bound-for-addressing</a>, <a class="wl wl-R" href="../zk/R-almost-all-graphs-are-irreducible-for-isometric-embeddings.html" title="Almost all graphs are irreducible for isometric embeddings">R-almost-all-graphs-are-irreducible-for-isometric-embeddings</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-is-there-a-graph-with-more-positive-than-negative-distance-eigenvalues.html" title="Is there a graph with more positive than negative distance eigenvalues">Q-is-there-a-graph-with-more-positive-than-negative-distance-eigenvalues</a></li>
+<li><code>generalizes</code> → <a class="wl wl-Q" href="../zk/Q-djokovic-type-characterisation-of-cubical-graphs.html" title="Djokovic type characterisation of cubical graphs">Q-djokovic-type-characterisation-of-cubical-graphs</a> — part 3 asks for Djoković-type theorems for arbitrary hosts.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1988_03_isometric_embeddings.html" title="Isometric Embeddings of Graphs">P-1988_03_isometric_embeddings</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1988_03_isometric_embeddings.html">Isometric Embeddings of Graphs</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-graph-distance-matrices-and-addressing.html">Graph distance matrices and addressing</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-witsenhausen-inertia-lower-bound-for-addressing.html">R-witsenhausen-inertia-lower-bound-for-addressing</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-djokovic-type-characterisation-of-cubical-graphs.html">Q-djokovic-type-characterisation-of-cubical-graphs</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-addressing-number-of-a-graph.html">O-addressing-number-of-a-graph</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-20.html">Batch 20</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

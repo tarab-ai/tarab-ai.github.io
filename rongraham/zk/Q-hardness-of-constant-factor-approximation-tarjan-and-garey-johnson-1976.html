@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardness of constant factor approximation tarjan and garey johnson 1976 · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-hardness-of-constant-factor-approximation-tarjan-and-garey-johnson-1976</span></p><h1>Hardness of constant factor approximation tarjan and garey johnson 1976</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1976_10_steiner_trees.html">P-1976_10_steiner_trees</a></dd><dt>status</dt><dd>partially: the travelling-salesman half was refuted in the paper's own note added in proof (Christofides, factor 3/2); the colouring half open in the corpus</dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1976_10_steiner_trees.html" title="A remark on Steiner minimal trees">1976_10</a> p.181 [pdf 5].) Two conjectures reported, both saying that a guaranteed constant factor is as hard as the exact problem:</p>
+<ol type="1">
+<li>(Tarjan, personal communication.) For the travelling salesman problem on <span class="math inline">X\subset E^2</span>, where an <span class="math inline">O(m\log m)</span> algorithm comes within a factor 2 (Rosenkrantz–Stearns–Lewis): “no efficient (= polynomial-time bounded) algorithm can always come to within a factor of <span class="math inline">2-\epsilon</span> of the optimal solution, for a fixed <span class="math inline">\epsilon&gt;0</span>.”</li>
+<li>(Garey and Johnson.) They proved that a polynomial algorithm determining the chromatic number within a factor <span class="math inline">2-\epsilon</span> would give the exact chromatic number in polynomial time; “they conjecture that a similar result holds when <span class="math inline">2-\epsilon</span> is replaced by any fixed factor.”</li>
+</ol>
+<p><strong>Added in proof.</strong> “Tarjan’s conjecture has recently been disproved by N. Cristofides, who has constructed a polynomial bounded algorithm for the travelling salesperson problem which always comes to within a factor of 3/2 of the optimal solution.”</p>
+<p><strong>Context.</strong> The paper’s theorem is of the positive kind (minimal spanning tree within <span class="math inline">\sqrt3</span> of the Steiner optimum); these remarks ask where such guarantees must stop. [external — verify] For Euclidean TSP there is a polynomial-time approximation scheme (Arora 1996; Mitchell); the Garey–Johnson conjecture is true in a strong form (chromatic number is NP-hard to approximate within <span class="math inline">n^{1-\epsilon}</span>: Feige–Kilian, Zuckerman).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1976_10_steiner_trees.html" title="A remark on Steiner minimal trees">P-1976_10_steiner_trees</a> p.181 [pdf 5] — reported; half refuted in proof</li>
+<li><a class="wl wl-P" href="../papers/P-1977_03_limits_of_computation.html" title="The limits to computation">P-1977_03_limits_of_computation</a> p.185 [pdf 15] — the same theme for a general audience (“guaranteed” approximation algorithms as the way forward)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-performance-guarantee-and-worst-case-performance-ratio.html" title="Performance guarantee and worst case performance ratio">O-performance-guarantee-and-worst-case-performance-ratio</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-approximation-scheme-for-independent-tasks-when-the-number-of-processors-is-part-of-the-input.html" title="Approximation scheme for independent tasks when the number of processors is part of the input">Q-approximation-scheme-for-independent-tasks-when-the-number-of-processors-is-part-of-the-input</a> — the scheduling version of “how close can a polynomial algorithm be guaranteed to come”.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1976_10_steiner_trees.html" title="A remark on Steiner minimal trees">P-1976_10_steiner_trees</a> (reported)</li>
+<li><code>special-case-of</code> ← <a class="wl wl-R" href="../zk/R-four-thirds-is-the-limit-of-polynomial-approximation-for-unit-time-precedence-scheduling.html" title="Four thirds is the limit of polynomial approximation for unit time precedence scheduling">R-four-thirds-is-the-limit-of-polynomial-approximation-for-unit-time-precedence-scheduling</a> — <a class="ref wl-P" href="../papers/P-1979_03_scheduling_survey.html" title="Optimization and approximation in deterministic sequencing and scheduling: a survey">1979_03</a> p.296: for <span class="math inline">P\,|\,prec,p_j=1\,|\,C_{\max}</span> no polynomial algorithm can guarantee better than <span class="math inline">\frac43</span> unless P=NP — a hardness-of-approximation statement of exactly the kind asked for, for a problem of Graham’s own. (batch 12)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">3</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1976_10_steiner_trees.html">A remark on Steiner minimal trees</a></li><li><a class="wl wl-P" href="../papers/P-1977_03_limits_of_computation.html">The limits to computation</a></li><li><a class="wl wl-P" href="../papers/P-1979_03_scheduling_survey.html">Optimization and approximation in deterministic sequencing and scheduling: a survey</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">2</span></h3><ul><li><a class="wl wl-H" href="../zk/H-combinatorial-algorithms.html">Combinatorial algorithms and generation</a></li><li><a class="wl wl-H" href="../zk/H-scheduling-and-worst-case-analysis.html">Scheduling and worst-case analysis of heuristics</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-four-thirds-is-the-limit-of-polynomial-approximation-for-unit-time-precedence-scheduling.html">R-four-thirds-is-the-limit-of-polynomial-approximation-for-unit-time-precedence-scheduling</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-performance-guarantee-and-worst-case-performance-ratio.html">O-performance-guarantee-and-worst-case-performance-ratio</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">2</span></h3><ul><li><a class="wl wl-A" href="../zk/A-garey.html">Michael R. Garey</a></li><li><a class="wl wl-A" href="../zk/A-tarjan.html">Robert E. Tarjan</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-12.html">Batch 12</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

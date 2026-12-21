@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pointed strip lemma · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-T">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="techniques.html">Techniques</a> · <span class="mono">T-pointed-strip-lemma</span></p><h1>Pointed strip lemma</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1978_05_steiner_ladders.html">P-1978_05_steiner_ladders</a></dd></dl><p><strong>Statement.</strong> Let <span class="math inline">R</span> be a <em>pointed strip</em>: a half-infinite strip of width 4 (twice the bound 2 on the length of an edge) whose end is cut to a point, the two slanted sides meeting each other at <span class="math inline">120°</span> at the <em>tip</em> <span class="math inline">t(R)</span> and meeting the parallel sides at <span class="math inline">120°</span> (<a class="ref wl-P" href="../papers/P-1978_05_steiner_ladders.html" title="Steiner trees for ladders">1978_05</a> Fig. 3, p.176 [pdf 4]); <span class="math inline">R</span> may be placed anywhere in any orientation. If <span class="math inline">R</span> contains no regular point, then <span class="math inline">t(R)</span> is not a Steiner point of a minimum Steiner tree. Reason: from a Steiner point at the tip one of the three edges enters <span class="math inline">R</span>; since no edge is longer than the longest edge of a minimal spanning tree, the path can be continued inside <span class="math inline">R</span> “always towards the middle of the strip”, and it can only stop at a regular point. (<a class="ref wl-P" href="../papers/P-1978_05_steiner_ladders.html" title="Steiner trees for ladders">1978_05</a> Fact 4, p.176 [pdf 4]; credited to Graham’s unpublished 1967 memorandum.)</p>
+<p><strong>Context.</strong> A local-to-global exclusion principle: an empty region of a certain shape forbids a Steiner point at its tip. The Steiner-hull fact of Gilbert–Pollak (no Steiner point outside the complement of the empty <span class="math inline">120°</span> sectors) is the special case of an infinitely wide strip. In <a class="ref wl-P" href="../papers/P-1978_05_steiner_ladders.html" title="Steiner trees for ladders">1978_05</a> it is applied some twenty times, each time by exhibiting a position and orientation of <span class="math inline">R</span> that misses the ladder; together with “no edge longer than 2” (Fact 3) it does almost all the work of Facts 9–20.</p>
+<p>The paper proves it only by “Idea of proof”; the width 4 appears only in the figure, and the general form (width twice the longest edge of a minimal spanning tree) is the reader’s reading of the proof idea [reader’s inference].</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1978_05_steiner_ladders.html" title="Steiner trees for ladders">P-1978_05_steiner_ladders</a> — Fact 4 and its uses in Facts 10, 11, 14, 16–20</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>generalizes</code> → the Steiner hull, see <a class="wl wl-O" href="../zk/O-steiner-minimal-tree.html" title="Steiner minimal tree">O-steiner-minimal-tree</a></li>
+<li><code>proves</code> → <a class="wl wl-R" href="../zk/R-minimum-steiner-trees-for-ladders.html" title="Minimum steiner trees for ladders">R-minimum-steiner-trees-for-ladders</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-farey-cells-reduce-interval-conditions-to-finite-search.html" title="Farey cells reduce interval conditions to finite search">T-farey-cells-reduce-interval-conditions-to-finite-search</a> — in both, an infinite family of geometric possibilities is cut to a finite case list by a single emptiness condition.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1978_05_steiner_ladders.html">Steiner trees for ladders</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-discrete-geometry.html">Discrete and extremal geometry</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-minimum-steiner-trees-for-ladders.html">R-minimum-steiner-trees-for-ladders</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-farey-cells-reduce-interval-conditions-to-finite-search.html">T-farey-cells-reduce-interval-conditions-to-finite-search</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-steiner-minimal-tree.html">O-steiner-minimal-tree</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

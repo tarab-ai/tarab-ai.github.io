@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Irrationality of the sum of reciprocal lcms of integers with prime factors in a finite set · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-irrationality-of-the-sum-of-reciprocal-lcms-of-integers-with-prime-factors-in-a-finite-set</span></p><h1>Irrationality of the sum of reciprocal lcms of integers with prime factors in a finite set</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">P-1980_11_number_theory</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus (as of 1980_11)</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> p.65 [pdf 61], §7.) “Let <span class="math inline">Q</span> be a set of primes (possibly infinite) and let <span class="math inline">a_1&lt;a_2&lt;a_3&lt;\dots</span> denote the set of integers all of whose prime factors belong to <span class="math inline">Q</span>. The sum <span class="math display">\sum_{n=1}^\infty\frac1{\operatorname{lcm}(a_1,\dots,a_n)}</span> turns out to be irrational if <span class="math inline">Q</span> is infinite. What happens for finite <span class="math inline">Q</span> (with more than one element)?”</p>
+<p><strong>Context.</strong> [reader-computation <code>check_80_11_lcm_series</code>] For <span class="math inline">Q=\{2\}</span> the sum is <span class="math inline">\sum2^{-(n-1)}=2</span>, which is why one element is excluded. For <span class="math inline">Q=\{2,3\}</span> the <span class="math inline">a_n</span> are <span class="math inline">1,2,3,4,6,8,9,12,\dots</span>, the lcm’s <span class="math inline">1,2,6,12,12,24,72,72,\dots</span>, and the sum is <span class="math inline">1.93294997736922\ldots</span>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> p.65 [pdf 61] — stated (§7)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-irrationality-of-sum-of-reciprocals-of-modified-lcms-and-prime-squares-near-prime-cubes.html" title="Irrationality of sum of reciprocals of modified lcms and prime squares near prime cubes">Q-irrationality-of-sum-of-reciprocals-of-modified-lcms-and-prime-squares-near-prime-cubes</a> — both are series of reciprocals of lcm’s, constant on long runs; irrationality needs the lcm to jump by a large factor after a short run.</li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-is-the-critical-density-of-x-2x-3x-irrational.html" title="Is the critical density of x 2x 3x irrational">Q-is-the-critical-density-of-x-2x-3x-irrational</a> — the critical density of <a class="ref wl-P" href="../papers/P-1977_05_extremal_density.html" title="On extremal density theorems for linear forms">1977_05</a> is <span class="math inline">\prod(1-q_j^{-1})\sum_{k\in K}d_k^{-1}</span> over the same ordered list <span class="math inline">d_1&lt;d_2&lt;\dots</span> of integers composed of a finite set of primes, and its irrationality is asked there: two irrationality questions about series indexed by the smooth numbers of a finite prime set. [reader’s inference]</li>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-critical-density-of-one-variable-systems-via-initial-segments-of-smooth-numbers.html" title="Critical density of one variable systems via initial segments of smooth numbers">R-critical-density-of-one-variable-systems-via-initial-segments-of-smooth-numbers</a> — the ordered list <span class="math inline">D</span> of integers <span class="math inline">q_1^{\alpha_1}\cdots q_r^{\alpha_r}</span>.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-irrationality-of-sum-of-reciprocals-of-modified-lcms-and-prime-squares-near-prime-cubes.html">Q-irrationality-of-sum-of-reciprocals-of-modified-lcms-and-prime-squares-near-prime-cubes</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

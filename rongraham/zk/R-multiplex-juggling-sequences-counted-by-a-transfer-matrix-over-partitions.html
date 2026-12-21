@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multiplex juggling sequences counted by a transfer matrix over partitions · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-multiplex-juggling-sequences-counted-by-a-transfer-matrix-over-partitions</span></p><h1>Multiplex juggling sequences counted by a transfer matrix over partitions</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2010_03_multiplex.html">P-2010_03_multiplex</a></dd></dl><p><strong>Statement.</strong> (Butler–Graham 2010.) Fix the multiplicity <span class="math inline">m</span> and the number of balls <span class="math inline">b</span>.</p>
+<ol type="1">
+<li><strong>Lemma 1</strong> (p.6 [pdf 6]). Let <span class="math inline">h=\max\{h(\alpha)-n,h(\beta)\}</span>. The number of walks of length <span class="math inline">n</span> from <span class="math inline">\alpha=\langle a_i\rangle</span> to <span class="math inline">\beta=\langle b_i\rangle</span> in the capacity-<span class="math inline">m</span> state diagram equals the number of ways to choose <span class="math inline">mn</span> ones in a fixed 0-1 matrix <span class="math inline">A</span> (blocks of <span class="math inline">m</span> columns per time step) such that:
+<ul>
+<li>every column sum is 1;</li>
+<li>the row sums are <span class="math inline">m-a_1,\dots,m-a_n,b_1-a_{n+1},\dots,b_h-a_{n+h}</span>;</li>
+<li>heights are weakly decreasing within each block.</li>
+</ul></li>
+<li><strong>Recursion</strong> (§3, Lemma 2, p.10). For <span class="math inline">n</span> beyond the height of <span class="math inline">\sigma</span>, the counts <span class="math inline">x_\gamma(k)</span>, indexed by partitions <span class="math inline">\gamma</span> of <span class="math inline">b</span> into parts <span class="math inline">\le m</span> (multiplicity vectors <span class="math inline">\gamma=(\gamma_1,\dots,\gamma_m)</span>), satisfy <span class="math inline">x(k+1)=A\,x(k)</span> with <span class="math display">a_{\gamma,\delta}=\prod_{i=1}^m\binom{(\gamma_i+\dots+\gamma_m)+1-(\delta_{i+1}+\dots+\delta_m)}{\delta_i}.</span> So the number of closed <span class="math inline">\sigma</span>-walks of length <span class="math inline">n</span> has a rational generating function whose denominator divides the characteristic polynomial of <span class="math inline">A</span> (e.g. <span class="math inline">x^3-10x^2+27x-20</span> for <span class="math inline">b=m=3</span>).</li>
+<li>Primitive walks (first return at step <span class="math inline">n</span>) have generating function <span class="math inline">F/(1+F)</span> (p.11, from <a class="wl wl-P" href="../papers/P-2008_03_primitive_juggling.html" title="Primitive Juggling Sequences">P-2008_03_primitive_juggling</a>).</li>
+</ol>
+<p><strong>Context.</strong> For <span class="math inline">m=1</span> the matrix condition is a permanent of a Ferrers board (<a class="wl wl-R" href="../zk/R-primitive-juggling-sequences-counted-by-ferrers-permanents.html" title="Primitive juggling sequences counted by ferrers permanents">R-primitive-juggling-sequences-counted-by-ferrers-permanents</a>), and <span class="math inline">A</span> is <span class="math inline">1\times1</span> with entry <span class="math inline">b+1</span>, giving <span class="math inline">J(\langle1^b\rangle,n)=b!(b+1)^{n-b}</span>.</p>
+<p>[reader-computation <code>check_10_03</code>] Tables 1–2 were reproduced by brute force, Lemma 2 by direct evaluation, and the <span class="math inline">m=2</span> special case <span class="math inline">a_{(a,b),(a-2c,b+c)}=\binom a2,(a+1)(b+1),\binom{b+1}2</span> for <span class="math inline">c=1,0,-1</span>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2010_03_multiplex.html" title="Enumerating (multiplex) juggling sequences">P-2010_03_multiplex</a> pp.6–12 [pdf 6–12] — introduced</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>generalizes</code> → <a class="wl wl-R" href="../zk/R-primitive-juggling-sequences-counted-by-ferrers-permanents.html" title="Primitive juggling sequences counted by ferrers permanents">R-primitive-juggling-sequences-counted-by-ferrers-permanents</a> — the <span class="math inline">m=1</span> case.</li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-number-of-period-n-juggling-patterns-with-fewer-than-b-balls-is-b-to-the-n.html" title="Number of period n juggling patterns with fewer than b balls is b to the n">R-number-of-period-n-juggling-patterns-with-fewer-than-b-balls-is-b-to-the-n</a> — the 1994 count summed over all states; here one state at a time.</li>
+<li><code>same-object</code> → <a class="wl wl-R" href="../zk/R-descent-polynomials-of-permutations-with-bounded-maxdrop.html" title="Descent polynomials of permutations with bounded maxdrop">R-descent-polynomials-of-permutations-with-bounded-maxdrop</a> — for <span class="math inline">m=1</span> the ground-state closed walks are the permutations with maxdrop <span class="math inline">\le b</span> (<a class="ref wl-P" href="../papers/P-2010_06_bubble.html" title="Descent polynomials for permutations with bounded drop size">2010_06</a> bijection <span class="math inline">t_i=b-i+\pi_i</span>).</li>
+<li><code>could-apply-to</code> → <a class="wl wl-Q" href="../zk/Q-crossing-number-counts-p-2k-of-primitive-juggling-card-sequences.html" title="Crossing number counts p 2k of primitive juggling card sequences">Q-crossing-number-counts-p-2k-of-primitive-juggling-card-sequences</a> — a transfer matrix with crossing weights gives <span class="math inline">\sum_dQ_dq^d</span> (batch 38) [reader’s inference]</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">3</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2010_03_multiplex.html">Enumerating (multiplex) juggling sequences</a></li><li><a class="wl wl-P" href="../papers/P-2010_06_bubble.html">Descent polynomials for permutations with bounded drop size</a></li><li><a class="wl wl-P" href="../papers/P-2017_01_cards.html">Juggling card sequences</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-descent-polynomials-of-permutations-with-bounded-maxdrop.html">R-descent-polynomials-of-permutations-with-bounded-maxdrop</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-crossing-number-counts-p-2k-of-primitive-juggling-card-sequences.html">Q-crossing-number-counts-p-2k-of-primitive-juggling-card-sequences</a></li><li><a class="wl wl-Q" href="../zk/Q-enumerating-prime-height-bounded-and-multiplex-juggling-sequences-by-state.html">Q-enumerating-prime-height-bounded-and-multiplex-juggling-sequences-by-state</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-34.html">Batch 34</a> · <a href="../method/batch-38.html">Batch 38</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

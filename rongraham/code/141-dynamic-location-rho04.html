@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>141-dynamic-location-rho04.py · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+
+</head>
+<body class="code">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a class="here" href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="code-page"><header class="doc-head"><p class="kicker"><a href="index.html">Code</a> · <span class="mono">brain/writing/code/141-dynamic-location-rho04.py</span> · 317 lines</p><h1 class="mono-title">141-dynamic-location-rho04.py</h1></header><pre class="docstring">#141  Chung-Graham, "Dynamic location problems with limited look-ahead", TCS 261 (2001), Table 1.
+
+Graph G0: two points 0,1, d(0,1)=1, move cost c(0)=c(1)=2, one server.  rho(u,w) = least competitive ratio of a
+deterministic (u,w)-window algorithm (it sees its own position and the requests sigma_{t-u},...,sigma_{t+w-1}).
+
+Model (stdlib only, exact integers):
+  w &gt;= 1: if sigma_t = position, cost 0.  Otherwise the algorithm either moves to sigma_t (cost 2) or stays (cost 1).
+  w  = 0: the algorithm decides to switch points (cost 2) or not before sigma_t is revealed, then pays
+          d(position, sigma_t).  (This convention only affects the column w = 0.)
+  OFF: work functions W_x = least off-line cost ending at x; D = W_1 - W_0 is capped to [-2,2] (harmless: a work
+       value more than 2 above the other is never used).  OFF's increment per request is the increase of min(W0,W1).
+  A strategy is a map (position, window) -&gt; {stay, move}.  The game is a finite graph on (position, window, D);
+  the ratio of a strategy is its largest cycle ratio ALG/OFF.  Two cycle sets are used:
+     ALL   = every cycle of the graph (strongest form of an upper bound);
+     REACH = cycles reachable from the start (position 0, OFF at 0, any initial window) (strongest lower bound).
+  rho(u,w) = min over strategies, found by depth-first search over the decisions with pruning:
+  a positive cycle (weight Q*ALG - P*OFF) using decided states only survives every completion.
+  Exactness: a simple cycle has OFF cost &lt;= #states = N, so two distinct cycle ratios near P/Q differ by
+  &gt;= 1/(Q*N); "feasible at P/Q and infeasible at P/Q - 1/(Q*N+1)" pins the value to P/Q.
+  --slow (added 2026-12-21) adds rho(4,0) = 3 and rho(0,5) = 3/2 in both models, with the incremental search
+  search_fast (about 15 min).
+Usage:  python3 141-dynamic-location-rho04.py [--quick | --slow]</pre><div class="run"><p><strong>Run</strong> from the repository root (Python 3, standard library only):</p><pre class="cmd">python3 brain/writing/code/141-dynamic-location-rho04.py   # options: --quick --slow</pre><p><a class="button" href="files/141-dynamic-location-rho04.py" download>Download 141-dynamic-location-rho04.py</a></p></div><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource python numberLines"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-label="1"></a><span class="co">#!/usr/bin/env python3</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-label="2"></a><span class="co">&quot;&quot;&quot;#141  Chung-Graham, &quot;Dynamic location problems with limited look-ahead&quot;, TCS 261 (2001), Table 1.</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-label="3"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-label="4"></a><span class="co">Graph G0: two points 0,1, d(0,1)=1, move cost c(0)=c(1)=2, one server.  rho(u,w) = least competitive ratio of a</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-label="5"></a><span class="co">deterministic (u,w)-window algorithm (it sees its own position and the requests sigma_{t-u},...,sigma_{t+w-1}).</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-label="6"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-label="7"></a><span class="co">Model (stdlib only, exact integers):</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-label="8"></a><span class="co">  w &gt;= 1: if sigma_t = position, cost 0.  Otherwise the algorithm either moves to sigma_t (cost 2) or stays (cost 1).</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-label="9"></a><span class="co">  w  = 0: the algorithm decides to switch points (cost 2) or not before sigma_t is revealed, then pays</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-label="10"></a><span class="co">          d(position, sigma_t).  (This convention only affects the column w = 0.)</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-label="11"></a><span class="co">  OFF: work functions W_x = least off-line cost ending at x; D = W_1 - W_0 is capped to [-2,2] (harmless: a work</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-label="12"></a><span class="co">       value more than 2 above the other is never used).  OFF&#39;s increment per request is the increase of min(W0,W1).</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-label="13"></a><span class="co">  A strategy is a map (position, window) -&gt; {stay, move}.  The game is a finite graph on (position, window, D);</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-label="14"></a><span class="co">  the ratio of a strategy is its largest cycle ratio ALG/OFF.  Two cycle sets are used:</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-label="15"></a><span class="co">     ALL   = every cycle of the graph (strongest form of an upper bound);</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-label="16"></a><span class="co">     REACH = cycles reachable from the start (position 0, OFF at 0, any initial window) (strongest lower bound).</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-label="17"></a><span class="co">  rho(u,w) = min over strategies, found by depth-first search over the decisions with pruning:</span></span>
+<span id="cb6-18"><a href="#cb6-18" aria-label="18"></a><span class="co">  a positive cycle (weight Q*ALG - P*OFF) using decided states only survives every completion.</span></span>
+<span id="cb6-19"><a href="#cb6-19" aria-label="19"></a><span class="co">  Exactness: a simple cycle has OFF cost &lt;= #states = N, so two distinct cycle ratios near P/Q differ by</span></span>
+<span id="cb6-20"><a href="#cb6-20" aria-label="20"></a><span class="co">  &gt;= 1/(Q*N); &quot;feasible at P/Q and infeasible at P/Q - 1/(Q*N+1)&quot; pins the value to P/Q.</span></span>
+<span id="cb6-21"><a href="#cb6-21" aria-label="21"></a><span class="co">  --slow (added 2026-12-21) adds rho(4,0) = 3 and rho(0,5) = 3/2 in both models, with the incremental search</span></span>
+<span id="cb6-22"><a href="#cb6-22" aria-label="22"></a><span class="co">  search_fast (about 15 min).</span></span>
+<span id="cb6-23"><a href="#cb6-23" aria-label="23"></a><span class="co">Usage:  python3 141-dynamic-location-rho04.py [--quick | --slow]</span></span>
+<span id="cb6-24"><a href="#cb6-24" aria-label="24"></a><span class="co">&quot;&quot;&quot;</span></span>
+<span id="cb6-25"><a href="#cb6-25" aria-label="25"></a><span class="im">import</span> sys, time</span>
+<span id="cb6-26"><a href="#cb6-26" aria-label="26"></a><span class="im">from</span> fractions <span class="im">import</span> Fraction <span class="im">as</span> Fr</span>
+<span id="cb6-27"><a href="#cb6-27" aria-label="27"></a></span>
+<span id="cb6-28"><a href="#cb6-28" aria-label="28"></a>QUICK <span class="op">=</span> <span class="st">&#39;--quick&#39;</span> <span class="kw">in</span> sys.argv</span>
+<span id="cb6-29"><a href="#cb6-29" aria-label="29"></a>SLOW <span class="op">=</span> <span class="st">&#39;--slow&#39;</span> <span class="kw">in</span> sys.argv</span>
+<span id="cb6-30"><a href="#cb6-30" aria-label="30"></a>T0 <span class="op">=</span> time.time()</span>
+<span id="cb6-31"><a href="#cb6-31" aria-label="31"></a></span>
+<span id="cb6-32"><a href="#cb6-32" aria-label="32"></a></span>
+<span id="cb6-33"><a href="#cb6-33" aria-label="33"></a><span class="kw">def</span> step(u, w, p, win, D, a, s):</span>
+<span id="cb6-34"><a href="#cb6-34" aria-label="34"></a>    <span class="co">&quot;&quot;&quot;one request.  win = tuple of the u+w visible requests; s = the request revealed next by the adversary.</span></span>
+<span id="cb6-35"><a href="#cb6-35" aria-label="35"></a><span class="co">    a = 1 means &#39;move&#39;.  Returns (p&#39;, win&#39;, D&#39;, alg_cost, off_cost).&quot;&quot;&quot;</span></span>
+<span id="cb6-36"><a href="#cb6-36" aria-label="36"></a>    <span class="cf">if</span> w <span class="op">&gt;=</span> <span class="dv">1</span>:</span>
+<span id="cb6-37"><a href="#cb6-37" aria-label="37"></a>        sig <span class="op">=</span> win[u]</span>
+<span id="cb6-38"><a href="#cb6-38" aria-label="38"></a>        <span class="cf">if</span> p <span class="op">==</span> sig:</span>
+<span id="cb6-39"><a href="#cb6-39" aria-label="39"></a>            a <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb6-40"><a href="#cb6-40" aria-label="40"></a>        alg <span class="op">=</span> <span class="dv">0</span> <span class="cf">if</span> p <span class="op">==</span> sig <span class="cf">else</span> (<span class="dv">2</span> <span class="cf">if</span> a <span class="cf">else</span> <span class="dv">1</span>)</span>
+<span id="cb6-41"><a href="#cb6-41" aria-label="41"></a>        p2 <span class="op">=</span> sig <span class="cf">if</span> a <span class="cf">else</span> p</span>
+<span id="cb6-42"><a href="#cb6-42" aria-label="42"></a>        win2 <span class="op">=</span> win[<span class="dv">1</span>:] <span class="op">+</span> (s,)</span>
+<span id="cb6-43"><a href="#cb6-43" aria-label="43"></a>    <span class="cf">else</span>:</span>
+<span id="cb6-44"><a href="#cb6-44" aria-label="44"></a>        sig <span class="op">=</span> s</span>
+<span id="cb6-45"><a href="#cb6-45" aria-label="45"></a>        p2 <span class="op">=</span> p <span class="op">^</span> a</span>
+<span id="cb6-46"><a href="#cb6-46" aria-label="46"></a>        alg <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> a <span class="op">+</span> (p2 <span class="op">!=</span> sig)</span>
+<span id="cb6-47"><a href="#cb6-47" aria-label="47"></a>        win2 <span class="op">=</span> (win <span class="op">+</span> (s,))[<span class="dv">1</span>:] <span class="cf">if</span> u <span class="cf">else</span> ()</span>
+<span id="cb6-48"><a href="#cb6-48" aria-label="48"></a>    W <span class="op">=</span> [<span class="dv">0</span>, D]</span>
+<span id="cb6-49"><a href="#cb6-49" aria-label="49"></a>    N <span class="op">=</span> [<span class="dv">0</span>, <span class="dv">0</span>]</span>
+<span id="cb6-50"><a href="#cb6-50" aria-label="50"></a>    N[sig] <span class="op">=</span> <span class="bu">min</span>(W[sig], W[<span class="dv">1</span> <span class="op">-</span> sig] <span class="op">+</span> <span class="dv">2</span>)</span>
+<span id="cb6-51"><a href="#cb6-51" aria-label="51"></a>    N[<span class="dv">1</span> <span class="op">-</span> sig] <span class="op">=</span> <span class="bu">min</span>(W[<span class="dv">1</span> <span class="op">-</span> sig] <span class="op">+</span> <span class="dv">1</span>, N[sig] <span class="op">+</span> <span class="dv">2</span>)</span>
+<span id="cb6-52"><a href="#cb6-52" aria-label="52"></a>    off <span class="op">=</span> <span class="bu">min</span>(N) <span class="op">-</span> <span class="bu">min</span>(W)</span>
+<span id="cb6-53"><a href="#cb6-53" aria-label="53"></a>    D2 <span class="op">=</span> <span class="bu">max</span>(<span class="op">-</span><span class="dv">2</span>, <span class="bu">min</span>(<span class="dv">2</span>, N[<span class="dv">1</span>] <span class="op">-</span> N[<span class="dv">0</span>]))</span>
+<span id="cb6-54"><a href="#cb6-54" aria-label="54"></a>    <span class="cf">return</span> p2, win2, D2, alg, off</span>
+<span id="cb6-55"><a href="#cb6-55" aria-label="55"></a></span>
+<span id="cb6-56"><a href="#cb6-56" aria-label="56"></a></span>
+<span id="cb6-57"><a href="#cb6-57" aria-label="57"></a><span class="kw">def</span> windows(L):</span>
+<span id="cb6-58"><a href="#cb6-58" aria-label="58"></a>    <span class="cf">return</span> [<span class="bu">tuple</span>((k <span class="op">&gt;&gt;</span> (L <span class="op">-</span> <span class="dv">1</span> <span class="op">-</span> i)) <span class="op">&amp;</span> <span class="dv">1</span> <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(L)) <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span> <span class="op">&lt;&lt;</span> L)]</span>
+<span id="cb6-59"><a href="#cb6-59" aria-label="59"></a></span>
+<span id="cb6-60"><a href="#cb6-60" aria-label="60"></a></span>
+<span id="cb6-61"><a href="#cb6-61" aria-label="61"></a><span class="kw">def</span> keys(u, w):</span>
+<span id="cb6-62"><a href="#cb6-62" aria-label="62"></a>    L <span class="op">=</span> u <span class="op">+</span> w</span>
+<span id="cb6-63"><a href="#cb6-63" aria-label="63"></a>    <span class="cf">return</span> [(p, win) <span class="cf">for</span> p <span class="kw">in</span> (<span class="dv">0</span>, <span class="dv">1</span>) <span class="cf">for</span> win <span class="kw">in</span> windows(L) <span class="cf">if</span> w <span class="op">==</span> <span class="dv">0</span> <span class="kw">or</span> win[u] <span class="op">!=</span> p]</span>
+<span id="cb6-64"><a href="#cb6-64" aria-label="64"></a></span>
+<span id="cb6-65"><a href="#cb6-65" aria-label="65"></a></span>
+<span id="cb6-66"><a href="#cb6-66" aria-label="66"></a><span class="kw">def</span> all_states(u, w):</span>
+<span id="cb6-67"><a href="#cb6-67" aria-label="67"></a>    <span class="cf">return</span> [(p, win, D) <span class="cf">for</span> p <span class="kw">in</span> (<span class="dv">0</span>, <span class="dv">1</span>) <span class="cf">for</span> win <span class="kw">in</span> windows(u <span class="op">+</span> w) <span class="cf">for</span> D <span class="kw">in</span> <span class="bu">range</span>(<span class="op">-</span><span class="dv">2</span>, <span class="dv">3</span>)]</span>
+<span id="cb6-68"><a href="#cb6-68" aria-label="68"></a></span>
+<span id="cb6-69"><a href="#cb6-69" aria-label="69"></a></span>
+<span id="cb6-70"><a href="#cb6-70" aria-label="70"></a><span class="kw">def</span> positive_cycle(edges, nodes):</span>
+<span id="cb6-71"><a href="#cb6-71" aria-label="71"></a>    dist <span class="op">=</span> {x: <span class="dv">0</span> <span class="cf">for</span> x <span class="kw">in</span> nodes}</span>
+<span id="cb6-72"><a href="#cb6-72" aria-label="72"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(nodes) <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb6-73"><a href="#cb6-73" aria-label="73"></a>        ch <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb6-74"><a href="#cb6-74" aria-label="74"></a>        <span class="cf">for</span> x, y, wt <span class="kw">in</span> edges:</span>
+<span id="cb6-75"><a href="#cb6-75" aria-label="75"></a>            <span class="cf">if</span> dist[x] <span class="op">+</span> wt <span class="op">&gt;</span> dist[y]:</span>
+<span id="cb6-76"><a href="#cb6-76" aria-label="76"></a>                dist[y] <span class="op">=</span> dist[x] <span class="op">+</span> wt</span>
+<span id="cb6-77"><a href="#cb6-77" aria-label="77"></a>                ch <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb6-78"><a href="#cb6-78" aria-label="78"></a>        <span class="cf">if</span> <span class="kw">not</span> ch:</span>
+<span id="cb6-79"><a href="#cb6-79" aria-label="79"></a>            <span class="cf">return</span> <span class="va">False</span></span>
+<span id="cb6-80"><a href="#cb6-80" aria-label="80"></a>    <span class="cf">return</span> <span class="va">True</span></span>
+<span id="cb6-81"><a href="#cb6-81" aria-label="81"></a></span>
+<span id="cb6-82"><a href="#cb6-82" aria-label="82"></a></span>
+<span id="cb6-83"><a href="#cb6-83" aria-label="83"></a><span class="kw">def</span> make_tester(u, w, P, Q, mode):</span>
+<span id="cb6-84"><a href="#cb6-84" aria-label="84"></a>    L <span class="op">=</span> u <span class="op">+</span> w</span>
+<span id="cb6-85"><a href="#cb6-85" aria-label="85"></a></span>
+<span id="cb6-86"><a href="#cb6-86" aria-label="86"></a>    <span class="kw">def</span> decided(strat, p, win):</span>
+<span id="cb6-87"><a href="#cb6-87" aria-label="87"></a>        <span class="cf">if</span> w <span class="op">&gt;=</span> <span class="dv">1</span> <span class="kw">and</span> p <span class="op">==</span> win[u]:</span>
+<span id="cb6-88"><a href="#cb6-88" aria-label="88"></a>            <span class="cf">return</span> <span class="dv">0</span></span>
+<span id="cb6-89"><a href="#cb6-89" aria-label="89"></a>        <span class="cf">return</span> strat.get((p, win))</span>
+<span id="cb6-90"><a href="#cb6-90" aria-label="90"></a></span>
+<span id="cb6-91"><a href="#cb6-91" aria-label="91"></a>    <span class="kw">def</span> bad(strat):</span>
+<span id="cb6-92"><a href="#cb6-92" aria-label="92"></a>        <span class="cf">if</span> mode <span class="op">==</span> <span class="st">&#39;ALL&#39;</span>:</span>
+<span id="cb6-93"><a href="#cb6-93" aria-label="93"></a>            nodes <span class="op">=</span> all_states(u, w)</span>
+<span id="cb6-94"><a href="#cb6-94" aria-label="94"></a>            edges <span class="op">=</span> []</span>
+<span id="cb6-95"><a href="#cb6-95" aria-label="95"></a>            <span class="cf">for</span> (p, win, D) <span class="kw">in</span> nodes:</span>
+<span id="cb6-96"><a href="#cb6-96" aria-label="96"></a>                a <span class="op">=</span> decided(strat, p, win)</span>
+<span id="cb6-97"><a href="#cb6-97" aria-label="97"></a>                <span class="cf">if</span> a <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb6-98"><a href="#cb6-98" aria-label="98"></a>                    <span class="cf">continue</span></span>
+<span id="cb6-99"><a href="#cb6-99" aria-label="99"></a>                <span class="cf">for</span> s <span class="kw">in</span> (<span class="dv">0</span>, <span class="dv">1</span>):</span>
+<span id="cb6-100"><a href="#cb6-100" aria-label="100"></a>                    p2, win2, D2, ac, oc <span class="op">=</span> step(u, w, p, win, D, a, s)</span>
+<span id="cb6-101"><a href="#cb6-101" aria-label="101"></a>                    edges.append(((p, win, D), (p2, win2, D2), Q <span class="op">*</span> ac <span class="op">-</span> P <span class="op">*</span> oc))</span>
+<span id="cb6-102"><a href="#cb6-102" aria-label="102"></a>            <span class="cf">return</span> positive_cycle(edges, nodes)</span>
+<span id="cb6-103"><a href="#cb6-103" aria-label="103"></a>        start <span class="op">=</span> [(<span class="dv">0</span>, win, <span class="dv">2</span>) <span class="cf">for</span> win <span class="kw">in</span> windows(L)]</span>
+<span id="cb6-104"><a href="#cb6-104" aria-label="104"></a>        reach, stack, edges <span class="op">=</span> <span class="bu">set</span>(start), <span class="bu">list</span>(start), []</span>
+<span id="cb6-105"><a href="#cb6-105" aria-label="105"></a>        <span class="cf">while</span> stack:</span>
+<span id="cb6-106"><a href="#cb6-106" aria-label="106"></a>            p, win, D <span class="op">=</span> stack.pop()</span>
+<span id="cb6-107"><a href="#cb6-107" aria-label="107"></a>            a <span class="op">=</span> decided(strat, p, win)</span>
+<span id="cb6-108"><a href="#cb6-108" aria-label="108"></a>            <span class="cf">if</span> a <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb6-109"><a href="#cb6-109" aria-label="109"></a>                <span class="cf">continue</span></span>
+<span id="cb6-110"><a href="#cb6-110" aria-label="110"></a>            <span class="cf">for</span> s <span class="kw">in</span> (<span class="dv">0</span>, <span class="dv">1</span>):</span>
+<span id="cb6-111"><a href="#cb6-111" aria-label="111"></a>                p2, win2, D2, ac, oc <span class="op">=</span> step(u, w, p, win, D, a, s)</span>
+<span id="cb6-112"><a href="#cb6-112" aria-label="112"></a>                v <span class="op">=</span> (p2, win2, D2)</span>
+<span id="cb6-113"><a href="#cb6-113" aria-label="113"></a>                edges.append(((p, win, D), v, Q <span class="op">*</span> ac <span class="op">-</span> P <span class="op">*</span> oc))</span>
+<span id="cb6-114"><a href="#cb6-114" aria-label="114"></a>                <span class="cf">if</span> v <span class="kw">not</span> <span class="kw">in</span> reach:</span>
+<span id="cb6-115"><a href="#cb6-115" aria-label="115"></a>                    reach.add(v)</span>
+<span id="cb6-116"><a href="#cb6-116" aria-label="116"></a>                    stack.append(v)</span>
+<span id="cb6-117"><a href="#cb6-117" aria-label="117"></a>        <span class="cf">return</span> positive_cycle(edges, <span class="bu">list</span>(reach))</span>
+<span id="cb6-118"><a href="#cb6-118" aria-label="118"></a>    <span class="cf">return</span> bad</span>
+<span id="cb6-119"><a href="#cb6-119" aria-label="119"></a></span>
+<span id="cb6-120"><a href="#cb6-120" aria-label="120"></a></span>
+<span id="cb6-121"><a href="#cb6-121" aria-label="121"></a><span class="kw">def</span> search(u, w, r, mode, count_all<span class="op">=</span><span class="va">False</span>):</span>
+<span id="cb6-122"><a href="#cb6-122" aria-label="122"></a>    <span class="co">&quot;&quot;&quot;feasible(r): is there a strategy whose cycles (ALL or REACH) all have ratio &lt;= r?</span></span>
+<span id="cb6-123"><a href="#cb6-123" aria-label="123"></a><span class="co">    With count_all, returns the list of all such complete strategies.&quot;&quot;&quot;</span></span>
+<span id="cb6-124"><a href="#cb6-124" aria-label="124"></a>    P, Q <span class="op">=</span> r.numerator, r.denominator</span>
+<span id="cb6-125"><a href="#cb6-125" aria-label="125"></a>    bad <span class="op">=</span> make_tester(u, w, P, Q, mode)</span>
+<span id="cb6-126"><a href="#cb6-126" aria-label="126"></a>    ks <span class="op">=</span> keys(u, w)</span>
+<span id="cb6-127"><a href="#cb6-127" aria-label="127"></a>    strat, found <span class="op">=</span> {}, []</span>
+<span id="cb6-128"><a href="#cb6-128" aria-label="128"></a></span>
+<span id="cb6-129"><a href="#cb6-129" aria-label="129"></a>    <span class="kw">def</span> dfs(i):</span>
+<span id="cb6-130"><a href="#cb6-130" aria-label="130"></a>        <span class="cf">if</span> bad(strat):</span>
+<span id="cb6-131"><a href="#cb6-131" aria-label="131"></a>            <span class="cf">return</span> <span class="va">False</span></span>
+<span id="cb6-132"><a href="#cb6-132" aria-label="132"></a>        <span class="cf">if</span> i <span class="op">==</span> <span class="bu">len</span>(ks):</span>
+<span id="cb6-133"><a href="#cb6-133" aria-label="133"></a>            found.append(<span class="bu">dict</span>(strat))</span>
+<span id="cb6-134"><a href="#cb6-134" aria-label="134"></a>            <span class="cf">return</span> <span class="kw">not</span> count_all</span>
+<span id="cb6-135"><a href="#cb6-135" aria-label="135"></a>        <span class="cf">for</span> a <span class="kw">in</span> (<span class="dv">0</span>, <span class="dv">1</span>):</span>
+<span id="cb6-136"><a href="#cb6-136" aria-label="136"></a>            strat[ks[i]] <span class="op">=</span> a</span>
+<span id="cb6-137"><a href="#cb6-137" aria-label="137"></a>            <span class="cf">if</span> dfs(i <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb6-138"><a href="#cb6-138" aria-label="138"></a>                <span class="cf">return</span> <span class="va">True</span></span>
+<span id="cb6-139"><a href="#cb6-139" aria-label="139"></a>            <span class="kw">del</span> strat[ks[i]]</span>
+<span id="cb6-140"><a href="#cb6-140" aria-label="140"></a>        <span class="cf">return</span> <span class="va">False</span></span>
+<span id="cb6-141"><a href="#cb6-141" aria-label="141"></a>    res <span class="op">=</span> dfs(<span class="dv">0</span>)</span>
+<span id="cb6-142"><a href="#cb6-142" aria-label="142"></a>    <span class="cf">return</span> found <span class="cf">if</span> count_all <span class="cf">else</span> res</span>
+<span id="cb6-143"><a href="#cb6-143" aria-label="143"></a></span>
+<span id="cb6-144"><a href="#cb6-144" aria-label="144"></a></span>
+<span id="cb6-145"><a href="#cb6-145" aria-label="145"></a><span class="kw">def</span> search_fast(u, w, r, mode):</span>
+<span id="cb6-146"><a href="#cb6-146" aria-label="146"></a>    <span class="co">&quot;&quot;&quot;same question as search(u, w, r, mode), answered faster (added 2026-12-21 for --slow): the decisions are</span></span>
+<span id="cb6-147"><a href="#cb6-147" aria-label="147"></a><span class="co">    taken in breadth-first order from the start states, and positive cycles are detected incrementally (longest-</span></span>
+<span id="cb6-148"><a href="#cb6-148" aria-label="148"></a><span class="co">    path potentials are relaxed only from the states that received new edges; a relaxation chain longer than the</span></span>
+<span id="cb6-149"><a href="#cb6-149" aria-label="149"></a><span class="co">    number of states means a positive cycle).&quot;&quot;&quot;</span></span>
+<span id="cb6-150"><a href="#cb6-150" aria-label="150"></a>    P, Q <span class="op">=</span> r.numerator, r.denominator</span>
+<span id="cb6-151"><a href="#cb6-151" aria-label="151"></a>    L <span class="op">=</span> u <span class="op">+</span> w</span>
+<span id="cb6-152"><a href="#cb6-152" aria-label="152"></a>    states <span class="op">=</span> all_states(u, w)</span>
+<span id="cb6-153"><a href="#cb6-153" aria-label="153"></a>    idx <span class="op">=</span> {s: i <span class="cf">for</span> i, s <span class="kw">in</span> <span class="bu">enumerate</span>(states)}</span>
+<span id="cb6-154"><a href="#cb6-154" aria-label="154"></a>    N <span class="op">=</span> <span class="bu">len</span>(states)</span>
+<span id="cb6-155"><a href="#cb6-155" aria-label="155"></a>    ks <span class="op">=</span> keys(u, w)</span>
+<span id="cb6-156"><a href="#cb6-156" aria-label="156"></a>    <span class="kw">def</span> key_of(p, win):</span>
+<span id="cb6-157"><a href="#cb6-157" aria-label="157"></a>        <span class="cf">if</span> w <span class="op">&gt;=</span> <span class="dv">1</span> <span class="kw">and</span> p <span class="op">==</span> win[u]:</span>
+<span id="cb6-158"><a href="#cb6-158" aria-label="158"></a>            <span class="cf">return</span> <span class="va">None</span>  <span class="co"># forced stay</span></span>
+<span id="cb6-159"><a href="#cb6-159" aria-label="159"></a>        <span class="cf">return</span> (p, win)</span>
+<span id="cb6-160"><a href="#cb6-160" aria-label="160"></a>    <span class="co"># precompute transitions per state and action</span></span>
+<span id="cb6-161"><a href="#cb6-161" aria-label="161"></a>    trans <span class="op">=</span> {}</span>
+<span id="cb6-162"><a href="#cb6-162" aria-label="162"></a>    <span class="cf">for</span> (p, win, D) <span class="kw">in</span> states:</span>
+<span id="cb6-163"><a href="#cb6-163" aria-label="163"></a>        <span class="cf">for</span> a <span class="kw">in</span> (<span class="dv">0</span>, <span class="dv">1</span>):</span>
+<span id="cb6-164"><a href="#cb6-164" aria-label="164"></a>            out <span class="op">=</span> []</span>
+<span id="cb6-165"><a href="#cb6-165" aria-label="165"></a>            <span class="cf">for</span> s <span class="kw">in</span> (<span class="dv">0</span>, <span class="dv">1</span>):</span>
+<span id="cb6-166"><a href="#cb6-166" aria-label="166"></a>                p2, win2, D2, ac, oc <span class="op">=</span> step(u, w, p, win, D, a, s)</span>
+<span id="cb6-167"><a href="#cb6-167" aria-label="167"></a>                out.append((idx[(p2, win2, D2)], Q <span class="op">*</span> ac <span class="op">-</span> P <span class="op">*</span> oc))</span>
+<span id="cb6-168"><a href="#cb6-168" aria-label="168"></a>            trans[(idx[(p, win, D)], a)] <span class="op">=</span> out</span>
+<span id="cb6-169"><a href="#cb6-169" aria-label="169"></a>    bykey <span class="op">=</span> {}</span>
+<span id="cb6-170"><a href="#cb6-170" aria-label="170"></a>    <span class="cf">for</span> (p, win, D) <span class="kw">in</span> states:</span>
+<span id="cb6-171"><a href="#cb6-171" aria-label="171"></a>        bykey.setdefault(key_of(p, win), []).append(idx[(p, win, D)])</span>
+<span id="cb6-172"><a href="#cb6-172" aria-label="172"></a>    <span class="co"># order keys: BFS from start</span></span>
+<span id="cb6-173"><a href="#cb6-173" aria-label="173"></a>    start <span class="op">=</span> [idx[(<span class="dv">0</span>, win, <span class="dv">2</span>)] <span class="cf">for</span> win <span class="kw">in</span> windows(L)]</span>
+<span id="cb6-174"><a href="#cb6-174" aria-label="174"></a>    order, seen <span class="op">=</span> [], <span class="bu">set</span>()</span>
+<span id="cb6-175"><a href="#cb6-175" aria-label="175"></a>    frontier <span class="op">=</span> <span class="bu">list</span>(start)<span class="op">;</span> vis <span class="op">=</span> <span class="bu">set</span>(start)</span>
+<span id="cb6-176"><a href="#cb6-176" aria-label="176"></a>    <span class="cf">while</span> frontier:</span>
+<span id="cb6-177"><a href="#cb6-177" aria-label="177"></a>        nf <span class="op">=</span> []</span>
+<span id="cb6-178"><a href="#cb6-178" aria-label="178"></a>        <span class="cf">for</span> x <span class="kw">in</span> frontier:</span>
+<span id="cb6-179"><a href="#cb6-179" aria-label="179"></a>            st <span class="op">=</span> states[x]<span class="op">;</span> k <span class="op">=</span> key_of(st[<span class="dv">0</span>], st[<span class="dv">1</span>])</span>
+<span id="cb6-180"><a href="#cb6-180" aria-label="180"></a>            <span class="cf">if</span> k <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span> <span class="kw">and</span> k <span class="kw">not</span> <span class="kw">in</span> seen:</span>
+<span id="cb6-181"><a href="#cb6-181" aria-label="181"></a>                seen.add(k)<span class="op">;</span> order.append(k)</span>
+<span id="cb6-182"><a href="#cb6-182" aria-label="182"></a>            <span class="cf">for</span> a <span class="kw">in</span> (<span class="dv">0</span>, <span class="dv">1</span>):</span>
+<span id="cb6-183"><a href="#cb6-183" aria-label="183"></a>                <span class="cf">for</span> y, _ <span class="kw">in</span> trans[(x, a)]:</span>
+<span id="cb6-184"><a href="#cb6-184" aria-label="184"></a>                    <span class="cf">if</span> y <span class="kw">not</span> <span class="kw">in</span> vis:</span>
+<span id="cb6-185"><a href="#cb6-185" aria-label="185"></a>                        vis.add(y)<span class="op">;</span> nf.append(y)</span>
+<span id="cb6-186"><a href="#cb6-186" aria-label="186"></a>        frontier <span class="op">=</span> nf</span>
+<span id="cb6-187"><a href="#cb6-187" aria-label="187"></a>    order <span class="op">+=</span> [k <span class="cf">for</span> k <span class="kw">in</span> ks <span class="cf">if</span> k <span class="kw">not</span> <span class="kw">in</span> seen]</span>
+<span id="cb6-188"><a href="#cb6-188" aria-label="188"></a>    <span class="cf">assert</span> <span class="bu">sorted</span>(order) <span class="op">==</span> <span class="bu">sorted</span>(ks)</span>
+<span id="cb6-189"><a href="#cb6-189" aria-label="189"></a>    strat <span class="op">=</span> {}</span>
+<span id="cb6-190"><a href="#cb6-190" aria-label="190"></a>    <span class="kw">def</span> action(x):</span>
+<span id="cb6-191"><a href="#cb6-191" aria-label="191"></a>        st <span class="op">=</span> states[x]<span class="op">;</span> k <span class="op">=</span> key_of(st[<span class="dv">0</span>], st[<span class="dv">1</span>])</span>
+<span id="cb6-192"><a href="#cb6-192" aria-label="192"></a>        <span class="cf">return</span> <span class="dv">0</span> <span class="cf">if</span> k <span class="kw">is</span> <span class="va">None</span> <span class="cf">else</span> strat.get(k)</span>
+<span id="cb6-193"><a href="#cb6-193" aria-label="193"></a>    <span class="kw">def</span> add_edges(adj, dist, ln, newsrc, reach):</span>
+<span id="cb6-194"><a href="#cb6-194" aria-label="194"></a>        <span class="co"># relax from newsrc; return False on positive cycle</span></span>
+<span id="cb6-195"><a href="#cb6-195" aria-label="195"></a>        q <span class="op">=</span> <span class="bu">list</span>(newsrc)<span class="op">;</span> inq <span class="op">=</span> <span class="bu">set</span>(q)</span>
+<span id="cb6-196"><a href="#cb6-196" aria-label="196"></a>        <span class="cf">while</span> q:</span>
+<span id="cb6-197"><a href="#cb6-197" aria-label="197"></a>            x <span class="op">=</span> q.pop()<span class="op">;</span> inq.discard(x)</span>
+<span id="cb6-198"><a href="#cb6-198" aria-label="198"></a>            <span class="cf">for</span> y, wt <span class="kw">in</span> (adj[x] <span class="kw">or</span> ()):</span>
+<span id="cb6-199"><a href="#cb6-199" aria-label="199"></a>                <span class="cf">if</span> dist[x] <span class="op">+</span> wt <span class="op">&gt;</span> dist[y]:</span>
+<span id="cb6-200"><a href="#cb6-200" aria-label="200"></a>                    dist[y] <span class="op">=</span> dist[x] <span class="op">+</span> wt<span class="op">;</span> ln[y] <span class="op">=</span> ln[x] <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb6-201"><a href="#cb6-201" aria-label="201"></a>                    <span class="cf">if</span> ln[y] <span class="op">&gt;</span> N:</span>
+<span id="cb6-202"><a href="#cb6-202" aria-label="202"></a>                        <span class="cf">return</span> <span class="va">False</span></span>
+<span id="cb6-203"><a href="#cb6-203" aria-label="203"></a>                    <span class="cf">if</span> y <span class="kw">not</span> <span class="kw">in</span> inq:</span>
+<span id="cb6-204"><a href="#cb6-204" aria-label="204"></a>                        inq.add(y)<span class="op">;</span> q.append(y)</span>
+<span id="cb6-205"><a href="#cb6-205" aria-label="205"></a>        <span class="cf">return</span> <span class="va">True</span></span>
+<span id="cb6-206"><a href="#cb6-206" aria-label="206"></a>    <span class="kw">def</span> extend(adj, reach, xs):</span>
+<span id="cb6-207"><a href="#cb6-207" aria-label="207"></a>        <span class="co">&quot;&quot;&quot;give edges to states xs (decided), and in REACH mode expand reachability; returns list of nodes with new out-edges&quot;&quot;&quot;</span></span>
+<span id="cb6-208"><a href="#cb6-208" aria-label="208"></a>        newsrc <span class="op">=</span> []</span>
+<span id="cb6-209"><a href="#cb6-209" aria-label="209"></a>        stack <span class="op">=</span> <span class="bu">list</span>(xs)</span>
+<span id="cb6-210"><a href="#cb6-210" aria-label="210"></a>        <span class="cf">while</span> stack:</span>
+<span id="cb6-211"><a href="#cb6-211" aria-label="211"></a>            x <span class="op">=</span> stack.pop()</span>
+<span id="cb6-212"><a href="#cb6-212" aria-label="212"></a>            <span class="cf">if</span> adj[x] <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>:</span>
+<span id="cb6-213"><a href="#cb6-213" aria-label="213"></a>                <span class="cf">continue</span></span>
+<span id="cb6-214"><a href="#cb6-214" aria-label="214"></a>            a <span class="op">=</span> action(x)</span>
+<span id="cb6-215"><a href="#cb6-215" aria-label="215"></a>            <span class="cf">if</span> a <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb6-216"><a href="#cb6-216" aria-label="216"></a>                <span class="cf">continue</span></span>
+<span id="cb6-217"><a href="#cb6-217" aria-label="217"></a>            adj[x] <span class="op">=</span> trans[(x, a)]<span class="op">;</span> newsrc.append(x)</span>
+<span id="cb6-218"><a href="#cb6-218" aria-label="218"></a>            <span class="cf">if</span> reach <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>:</span>
+<span id="cb6-219"><a href="#cb6-219" aria-label="219"></a>                <span class="cf">for</span> y, _ <span class="kw">in</span> adj[x]:</span>
+<span id="cb6-220"><a href="#cb6-220" aria-label="220"></a>                    <span class="cf">if</span> y <span class="kw">not</span> <span class="kw">in</span> reach:</span>
+<span id="cb6-221"><a href="#cb6-221" aria-label="221"></a>                        reach.add(y)<span class="op">;</span> stack.append(y)</span>
+<span id="cb6-222"><a href="#cb6-222" aria-label="222"></a>        <span class="cf">return</span> newsrc</span>
+<span id="cb6-223"><a href="#cb6-223" aria-label="223"></a>    adj0 <span class="op">=</span> [<span class="va">None</span>] <span class="op">*</span> N</span>
+<span id="cb6-224"><a href="#cb6-224" aria-label="224"></a>    reach0 <span class="op">=</span> <span class="bu">set</span>(start) <span class="cf">if</span> mode <span class="op">==</span> <span class="st">&#39;REACH&#39;</span> <span class="cf">else</span> <span class="va">None</span></span>
+<span id="cb6-225"><a href="#cb6-225" aria-label="225"></a>    dist0 <span class="op">=</span> [<span class="dv">0</span>] <span class="op">*</span> N<span class="op">;</span> ln0 <span class="op">=</span> [<span class="dv">0</span>] <span class="op">*</span> N</span>
+<span id="cb6-226"><a href="#cb6-226" aria-label="226"></a>    init <span class="op">=</span> extend(adj0, reach0, start <span class="cf">if</span> mode <span class="op">==</span> <span class="st">&#39;REACH&#39;</span> <span class="cf">else</span> <span class="bu">range</span>(N))</span>
+<span id="cb6-227"><a href="#cb6-227" aria-label="227"></a>    <span class="cf">if</span> <span class="kw">not</span> add_edges(adj0, dist0, ln0, init, reach0):</span>
+<span id="cb6-228"><a href="#cb6-228" aria-label="228"></a>        <span class="cf">return</span> <span class="va">False</span></span>
+<span id="cb6-229"><a href="#cb6-229" aria-label="229"></a>    <span class="kw">def</span> dfs(i, adj, reach, dist, ln):</span>
+<span id="cb6-230"><a href="#cb6-230" aria-label="230"></a>        <span class="cf">if</span> i <span class="op">==</span> <span class="bu">len</span>(order):</span>
+<span id="cb6-231"><a href="#cb6-231" aria-label="231"></a>            <span class="cf">return</span> <span class="va">True</span></span>
+<span id="cb6-232"><a href="#cb6-232" aria-label="232"></a>        k <span class="op">=</span> order[i]</span>
+<span id="cb6-233"><a href="#cb6-233" aria-label="233"></a>        <span class="cf">for</span> a <span class="kw">in</span> (<span class="dv">0</span>, <span class="dv">1</span>):</span>
+<span id="cb6-234"><a href="#cb6-234" aria-label="234"></a>            strat[k] <span class="op">=</span> a</span>
+<span id="cb6-235"><a href="#cb6-235" aria-label="235"></a>            adj2 <span class="op">=</span> <span class="bu">list</span>(adj)<span class="op">;</span> reach2 <span class="op">=</span> <span class="bu">set</span>(reach) <span class="cf">if</span> reach <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span> <span class="cf">else</span> <span class="va">None</span></span>
+<span id="cb6-236"><a href="#cb6-236" aria-label="236"></a>            dist2 <span class="op">=</span> <span class="bu">list</span>(dist)<span class="op">;</span> ln2 <span class="op">=</span> <span class="bu">list</span>(ln)</span>
+<span id="cb6-237"><a href="#cb6-237" aria-label="237"></a>            cand <span class="op">=</span> [x <span class="cf">for</span> x <span class="kw">in</span> bykey[k] <span class="cf">if</span> (reach2 <span class="kw">is</span> <span class="va">None</span> <span class="kw">or</span> x <span class="kw">in</span> reach2)]</span>
+<span id="cb6-238"><a href="#cb6-238" aria-label="238"></a>            new <span class="op">=</span> extend(adj2, reach2, cand)</span>
+<span id="cb6-239"><a href="#cb6-239" aria-label="239"></a>            <span class="cf">if</span> add_edges(adj2, dist2, ln2, new, reach2) <span class="kw">and</span> dfs(i <span class="op">+</span> <span class="dv">1</span>, adj2, reach2, dist2, ln2):</span>
+<span id="cb6-240"><a href="#cb6-240" aria-label="240"></a>                <span class="cf">return</span> <span class="va">True</span></span>
+<span id="cb6-241"><a href="#cb6-241" aria-label="241"></a>            <span class="kw">del</span> strat[k]</span>
+<span id="cb6-242"><a href="#cb6-242" aria-label="242"></a>        <span class="cf">return</span> <span class="va">False</span></span>
+<span id="cb6-243"><a href="#cb6-243" aria-label="243"></a>    <span class="cf">return</span> dfs(<span class="dv">0</span>, adj0, reach0, dist0, ln0)</span>
+<span id="cb6-244"><a href="#cb6-244" aria-label="244"></a></span>
+<span id="cb6-245"><a href="#cb6-245" aria-label="245"></a><span class="kw">def</span> exact_fast(u, w, r, mode):</span>
+<span id="cb6-246"><a href="#cb6-246" aria-label="246"></a>    Nst <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> (<span class="dv">1</span> <span class="op">&lt;&lt;</span> (u <span class="op">+</span> w)) <span class="op">*</span> <span class="dv">5</span></span>
+<span id="cb6-247"><a href="#cb6-247" aria-label="247"></a>    lo <span class="op">=</span> r <span class="op">-</span> Fr(<span class="dv">1</span>, r.denominator <span class="op">*</span> Nst <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb6-248"><a href="#cb6-248" aria-label="248"></a>    <span class="cf">return</span> search_fast(u, w, r, mode) <span class="kw">and</span> <span class="kw">not</span> search_fast(u, w, lo, mode)</span>
+<span id="cb6-249"><a href="#cb6-249" aria-label="249"></a></span>
+<span id="cb6-250"><a href="#cb6-250" aria-label="250"></a></span>
+<span id="cb6-251"><a href="#cb6-251" aria-label="251"></a><span class="kw">def</span> exact(u, w, r, mode):</span>
+<span id="cb6-252"><a href="#cb6-252" aria-label="252"></a>    N <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> (<span class="dv">1</span> <span class="op">&lt;&lt;</span> (u <span class="op">+</span> w)) <span class="op">*</span> <span class="dv">5</span></span>
+<span id="cb6-253"><a href="#cb6-253" aria-label="253"></a>    lo <span class="op">=</span> r <span class="op">-</span> Fr(<span class="dv">1</span>, r.denominator <span class="op">*</span> N <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb6-254"><a href="#cb6-254" aria-label="254"></a>    <span class="cf">return</span> search(u, w, r, mode) <span class="kw">and</span> <span class="kw">not</span> search(u, w, lo, mode)</span>
+<span id="cb6-255"><a href="#cb6-255" aria-label="255"></a></span>
+<span id="cb6-256"><a href="#cb6-256" aria-label="256"></a></span>
+<span id="cb6-257"><a href="#cb6-257" aria-label="257"></a><span class="kw">def</span> main():</span>
+<span id="cb6-258"><a href="#cb6-258" aria-label="258"></a>    printed <span class="op">=</span> {(<span class="dv">1</span>, <span class="dv">0</span>): Fr(<span class="dv">6</span>), (<span class="dv">0</span>, <span class="dv">1</span>): Fr(<span class="dv">4</span>), (<span class="dv">2</span>, <span class="dv">0</span>): Fr(<span class="dv">4</span>), (<span class="dv">1</span>, <span class="dv">1</span>): Fr(<span class="dv">3</span>), (<span class="dv">0</span>, <span class="dv">2</span>): Fr(<span class="dv">2</span>),</span>
+<span id="cb6-259"><a href="#cb6-259" aria-label="259"></a>               (<span class="dv">3</span>, <span class="dv">0</span>): Fr(<span class="dv">10</span>, <span class="dv">3</span>), (<span class="dv">2</span>, <span class="dv">1</span>): Fr(<span class="dv">8</span>, <span class="dv">3</span>), (<span class="dv">1</span>, <span class="dv">2</span>): Fr(<span class="dv">2</span>), (<span class="dv">0</span>, <span class="dv">3</span>): Fr(<span class="dv">2</span>)}</span>
+<span id="cb6-260"><a href="#cb6-260" aria-label="260"></a>    todo <span class="op">=</span> <span class="bu">sorted</span>(printed, key<span class="op">=</span><span class="kw">lambda</span> k: (<span class="bu">sum</span>(k), k))</span>
+<span id="cb6-261"><a href="#cb6-261" aria-label="261"></a>    <span class="cf">if</span> QUICK:</span>
+<span id="cb6-262"><a href="#cb6-262" aria-label="262"></a>        todo <span class="op">=</span> [k <span class="cf">for</span> k <span class="kw">in</span> todo <span class="cf">if</span> <span class="bu">sum</span>(k) <span class="op">&lt;=</span> <span class="dv">2</span>] <span class="op">+</span> [(<span class="dv">0</span>, <span class="dv">3</span>), (<span class="dv">1</span>, <span class="dv">2</span>)]</span>
+<span id="cb6-263"><a href="#cb6-263" aria-label="263"></a>    <span class="cf">for</span> uw <span class="kw">in</span> todo:</span>
+<span id="cb6-264"><a href="#cb6-264" aria-label="264"></a>        <span class="cf">for</span> mode <span class="kw">in</span> (<span class="st">&#39;ALL&#39;</span>, <span class="st">&#39;REACH&#39;</span>):</span>
+<span id="cb6-265"><a href="#cb6-265" aria-label="265"></a>            <span class="cf">assert</span> exact(<span class="op">*</span>uw, printed[uw], mode), (uw, mode)</span>
+<span id="cb6-266"><a href="#cb6-266" aria-label="266"></a>    <span class="bu">print</span>(<span class="st">&#39;   printed Table 1 entries reproduced exactly in both cycle models:&#39;</span>,</span>
+<span id="cb6-267"><a href="#cb6-267" aria-label="267"></a>          <span class="st">&#39;, &#39;</span>.join(<span class="st">&#39;rho</span><span class="sc">%s</span><span class="st">=</span><span class="sc">%s</span><span class="st">&#39;</span> <span class="op">%</span> (k, printed[k]) <span class="cf">for</span> k <span class="kw">in</span> todo))</span>
+<span id="cb6-268"><a href="#cb6-268" aria-label="268"></a>    <span class="co"># the erratum</span></span>
+<span id="cb6-269"><a href="#cb6-269" aria-label="269"></a>    <span class="cf">for</span> mode <span class="kw">in</span> (<span class="st">&#39;ALL&#39;</span>, <span class="st">&#39;REACH&#39;</span>):</span>
+<span id="cb6-270"><a href="#cb6-270" aria-label="270"></a>        <span class="cf">assert</span> exact(<span class="dv">0</span>, <span class="dv">4</span>, Fr(<span class="dv">5</span>, <span class="dv">3</span>), mode)</span>
+<span id="cb6-271"><a href="#cb6-271" aria-label="271"></a>        <span class="cf">assert</span> <span class="kw">not</span> search(<span class="dv">0</span>, <span class="dv">4</span>, Fr(<span class="dv">3</span>, <span class="dv">2</span>), mode)</span>
+<span id="cb6-272"><a href="#cb6-272" aria-label="272"></a>    <span class="bu">print</span>(<span class="st">&#39;   rho(0,4) = 5/3 in both models; no (0,4)-window strategy achieves the printed 3/2&#39;</span>)</span>
+<span id="cb6-273"><a href="#cb6-273" aria-label="273"></a>    opt <span class="op">=</span> search(<span class="dv">0</span>, <span class="dv">4</span>, Fr(<span class="dv">5</span>, <span class="dv">3</span>), <span class="st">&#39;ALL&#39;</span>, count_all<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb6-274"><a href="#cb6-274" aria-label="274"></a>    <span class="bu">print</span>(<span class="st">&#39;   strategies with ratio &lt;= 5/3 over ALL cycles: </span><span class="sc">%d</span><span class="st"> of 2^16&#39;</span> <span class="op">%</span> <span class="bu">len</span>(opt))</span>
+<span id="cb6-275"><a href="#cb6-275" aria-label="275"></a>    <span class="co"># the mirror-symmetric optimal strategy: at x, move to the request x&#39; = 1-x iff the window starts x&#39;x&#39; and does</span></span>
+<span id="cb6-276"><a href="#cb6-276" aria-label="276"></a>    <span class="co"># not end xx, i.e. window in {x&#39;x&#39;x&#39;x&#39;, x&#39;x&#39;x&#39;x, x&#39;x&#39;xx&#39;}</span></span>
+<span id="cb6-277"><a href="#cb6-277" aria-label="277"></a>    <span class="kw">def</span> sym(p, win):</span>
+<span id="cb6-278"><a href="#cb6-278" aria-label="278"></a>        w <span class="op">=</span> win <span class="cf">if</span> p <span class="op">==</span> <span class="dv">0</span> <span class="cf">else</span> <span class="bu">tuple</span>(<span class="dv">1</span> <span class="op">-</span> c <span class="cf">for</span> c <span class="kw">in</span> win)</span>
+<span id="cb6-279"><a href="#cb6-279" aria-label="279"></a>        <span class="cf">return</span> <span class="dv">1</span> <span class="cf">if</span> w <span class="kw">in</span> {(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>), (<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>), (<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>)} <span class="cf">else</span> <span class="dv">0</span></span>
+<span id="cb6-280"><a href="#cb6-280" aria-label="280"></a>    S <span class="op">=</span> {k: sym(<span class="op">*</span>k) <span class="cf">for</span> k <span class="kw">in</span> keys(<span class="dv">0</span>, <span class="dv">4</span>)}</span>
+<span id="cb6-281"><a href="#cb6-281" aria-label="281"></a>    <span class="cf">assert</span> S <span class="kw">in</span> opt</span>
+<span id="cb6-282"><a href="#cb6-282" aria-label="282"></a>    <span class="bu">print</span>(<span class="st">&#39;   optimal and mirror-symmetric: at x move to the request 1-x iff the window is&#39;</span>, <span class="st">&quot;x&#39;x&#39;x&#39;x&#39;, x&#39;x&#39;x&#39;x or x&#39;x&#39;xx&#39;&quot;</span>)</span>
+<span id="cb6-283"><a href="#cb6-283" aria-label="283"></a>    <span class="co"># its worst case is attained by the periodic requests (0001101)^infinity: ALG pays 5, OFF pays 3 per period</span></span>
+<span id="cb6-284"><a href="#cb6-284" aria-label="284"></a>    seq, p, W, per <span class="op">=</span> (<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>), <span class="dv">0</span>, [<span class="dv">0</span>, <span class="dv">2</span>], []</span>
+<span id="cb6-285"><a href="#cb6-285" aria-label="285"></a>    <span class="cf">for</span> rep <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5</span>):</span>
+<span id="cb6-286"><a href="#cb6-286" aria-label="286"></a>        alg, o0 <span class="op">=</span> <span class="dv">0</span>, <span class="bu">min</span>(W)</span>
+<span id="cb6-287"><a href="#cb6-287" aria-label="287"></a>        <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">7</span>):</span>
+<span id="cb6-288"><a href="#cb6-288" aria-label="288"></a>            win <span class="op">=</span> <span class="bu">tuple</span>(seq[(j <span class="op">+</span> i) <span class="op">%</span> <span class="dv">7</span>] <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">4</span>))</span>
+<span id="cb6-289"><a href="#cb6-289" aria-label="289"></a>            p, _, _, ac, _ <span class="op">=</span> step(<span class="dv">0</span>, <span class="dv">4</span>, p, win, <span class="dv">0</span>, sym(p, win), <span class="dv">0</span>)</span>
+<span id="cb6-290"><a href="#cb6-290" aria-label="290"></a>            sig <span class="op">=</span> win[<span class="dv">0</span>]</span>
+<span id="cb6-291"><a href="#cb6-291" aria-label="291"></a>            N <span class="op">=</span> [<span class="dv">0</span>, <span class="dv">0</span>]</span>
+<span id="cb6-292"><a href="#cb6-292" aria-label="292"></a>            N[sig] <span class="op">=</span> <span class="bu">min</span>(W[sig], W[<span class="dv">1</span> <span class="op">-</span> sig] <span class="op">+</span> <span class="dv">2</span>)</span>
+<span id="cb6-293"><a href="#cb6-293" aria-label="293"></a>            N[<span class="dv">1</span> <span class="op">-</span> sig] <span class="op">=</span> <span class="bu">min</span>(W[<span class="dv">1</span> <span class="op">-</span> sig] <span class="op">+</span> <span class="dv">1</span>, N[sig] <span class="op">+</span> <span class="dv">2</span>)</span>
+<span id="cb6-294"><a href="#cb6-294" aria-label="294"></a>            W <span class="op">=</span> N</span>
+<span id="cb6-295"><a href="#cb6-295" aria-label="295"></a>            alg <span class="op">+=</span> ac</span>
+<span id="cb6-296"><a href="#cb6-296" aria-label="296"></a>        per.append((alg, <span class="bu">min</span>(W) <span class="op">-</span> o0))</span>
+<span id="cb6-297"><a href="#cb6-297" aria-label="297"></a>    <span class="cf">assert</span> per[<span class="dv">1</span>:] <span class="op">==</span> [(<span class="dv">5</span>, <span class="dv">3</span>)] <span class="op">*</span> <span class="dv">4</span></span>
+<span id="cb6-298"><a href="#cb6-298" aria-label="298"></a>    <span class="bu">print</span>(<span class="st">&#39;   against it, (0001101)^infinity costs ALG 5 and OFF 3 per period (ratio 5/3)&#39;</span>)</span>
+<span id="cb6-299"><a href="#cb6-299" aria-label="299"></a>    <span class="cf">if</span> <span class="kw">not</span> QUICK:</span>
+<span id="cb6-300"><a href="#cb6-300" aria-label="300"></a>        <span class="cf">for</span> uw, r <span class="kw">in</span> (((<span class="dv">3</span>, <span class="dv">1</span>), Fr(<span class="dv">8</span>, <span class="dv">3</span>)), ((<span class="dv">2</span>, <span class="dv">2</span>), Fr(<span class="dv">2</span>)), ((<span class="dv">1</span>, <span class="dv">3</span>), Fr(<span class="dv">2</span>))):</span>
+<span id="cb6-301"><a href="#cb6-301" aria-label="301"></a>            <span class="cf">for</span> mode <span class="kw">in</span> (<span class="st">&#39;ALL&#39;</span>, <span class="st">&#39;REACH&#39;</span>):</span>
+<span id="cb6-302"><a href="#cb6-302" aria-label="302"></a>                <span class="cf">assert</span> exact(<span class="op">*</span>uw, r, mode), (uw, mode)</span>
+<span id="cb6-303"><a href="#cb6-303" aria-label="303"></a>        <span class="bu">print</span>(<span class="st">&#39;   extension, u+w=4: rho(3,1)=8/3, rho(2,2)=2, rho(1,3)=2 (both models)&#39;</span>)</span>
+<span id="cb6-304"><a href="#cb6-304" aria-label="304"></a>    <span class="cf">if</span> SLOW:</span>
+<span id="cb6-305"><a href="#cb6-305" aria-label="305"></a>        <span class="cf">for</span> uw, r <span class="kw">in</span> (((<span class="dv">4</span>, <span class="dv">0</span>), Fr(<span class="dv">3</span>)), ((<span class="dv">0</span>, <span class="dv">5</span>), Fr(<span class="dv">3</span>, <span class="dv">2</span>))):</span>
+<span id="cb6-306"><a href="#cb6-306" aria-label="306"></a>            <span class="cf">for</span> mode <span class="kw">in</span> (<span class="st">&#39;ALL&#39;</span>, <span class="st">&#39;REACH&#39;</span>):</span>
+<span id="cb6-307"><a href="#cb6-307" aria-label="307"></a>                t <span class="op">=</span> time.time()</span>
+<span id="cb6-308"><a href="#cb6-308" aria-label="308"></a>                <span class="cf">assert</span> exact_fast(<span class="op">*</span>uw, r, mode), (uw, mode)</span>
+<span id="cb6-309"><a href="#cb6-309" aria-label="309"></a>                <span class="bu">print</span>(<span class="st">&#39;   rho</span><span class="sc">%s</span><span class="st"> = </span><span class="sc">%s</span><span class="st"> in the </span><span class="sc">%s</span><span class="st"> model (%.0fs)&#39;</span> <span class="op">%</span> (uw, r, mode, time.time() <span class="op">-</span> t), flush<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb6-310"><a href="#cb6-310" aria-label="310"></a>        <span class="cf">assert</span> search_fast(<span class="dv">0</span>, <span class="dv">4</span>, Fr(<span class="dv">5</span>, <span class="dv">3</span>), <span class="st">&#39;ALL&#39;</span>) <span class="kw">and</span> <span class="kw">not</span> search_fast(<span class="dv">0</span>, <span class="dv">4</span>, Fr(<span class="dv">3</span>, <span class="dv">2</span>), <span class="st">&#39;REACH&#39;</span>)   <span class="co"># cross-check</span></span>
+<span id="cb6-311"><a href="#cb6-311" aria-label="311"></a>        <span class="bu">print</span>(<span class="st">&#39;   so the printed rho(4,0) = 3 holds, and 3/2 is the value of rho(0,5), not of rho(0,4)&#39;</span>)</span>
+<span id="cb6-312"><a href="#cb6-312" aria-label="312"></a>    <span class="bu">print</span>(<span class="st">&#39;PASS  #141: Table 1 reproduced for </span><span class="sc">%s</span><span class="st">; rho(0,4)=5/3, not 3/2</span><span class="sc">%s</span><span class="st">  (</span><span class="sc">%.1f</span><span class="st">s)&#39;</span> <span class="op">%</span> (<span class="st">&#39;u+w&lt;=2, (0,3), (1,2)&#39;</span> <span class="cf">if</span> QUICK <span class="cf">else</span> <span class="st">&#39;u+w&lt;=3&#39;</span>, <span class="st">&#39;; rho(4,0)=3, rho(0,5)=3/2&#39;</span> <span class="cf">if</span> SLOW <span class="cf">else</span> <span class="st">&#39;&#39;</span>, time.time() <span class="op">-</span> T0))</span>
+<span id="cb6-313"><a href="#cb6-313" aria-label="313"></a></span>
+<span id="cb6-314"><a href="#cb6-314" aria-label="314"></a></span>
+<span id="cb6-315"><a href="#cb6-315" aria-label="315"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">&#39;__main__&#39;</span>:</span>
+<span id="cb6-316"><a href="#cb6-316" aria-label="316"></a>    main()</span></code></pre></div></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+
+<script src="../js/site.js" defer></script>
+</body>
+</html>

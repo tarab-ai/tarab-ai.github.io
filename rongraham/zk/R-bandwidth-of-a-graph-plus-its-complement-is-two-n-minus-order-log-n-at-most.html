@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bandwidth of a graph plus its complement is two n minus order log n at most · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-bandwidth-of-a-graph-plus-its-complement-is-two-n-minus-order-log-n-at-most</span></p><h1>Bandwidth of a graph plus its complement is two n minus order log n at most</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1981_05_bandwidths.html">P-1981_05_bandwidths</a></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1981_05_bandwidths.html" title="On the Bandwidths of a Graph and its Complement">1981_05</a> Theorems 2 and 3, pp.251–252 [pdf 9–10].) There are constants <span class="math inline">c_1,c_2&gt;0</span> with <span class="math display">b(G)+b(\bar G)\le2n-c_1\log n\ \text{ for every graph on }n\text{ vertices},\qquad b(G)+b(\bar G)\ge2n-c_2\log n\ \text{ for almost all graphs}.</span></p>
+<p><strong>Proofs.</strong> (2) Every 2-colouring of <span class="math inline">K_n</span> has a monochromatic <span class="math inline">K_z</span> with <span class="math inline">z\ge\log n/\log4</span>; so <span class="math inline">G</span> or <span class="math inline">\bar G</span> has an independent <span class="math inline">z</span>-set <span class="math inline">Z</span>, and placing half of <span class="math inline">Z</span> at each end of the layout gives bandwidth <span class="math inline">\le n-\lceil z/2\rceil</span>. (3) A random 2-colouring has, with probability <span class="math inline">\to1</span>, no monochromatic <span class="math inline">K_{y,y}</span> for <span class="math inline">y\ge c\log n</span>; if every two disjoint <span class="math inline">y</span>-sets of vertices are joined by an edge, the first <span class="math inline">y</span> and last <span class="math inline">y</span> vertices of any layout are joined, so the bandwidth is <span class="math inline">\ge n-2y+1</span>; this holds for <span class="math inline">G</span> and <span class="math inline">\bar G</span> at once.</p>
+<p><strong>Consequences drawn by the reader.</strong></p>
+<ul>
+<li>[reader’s inference] The same two facts give: the bandwidth of almost every graph is <span class="math inline">n-\Theta(\log n)</span> — see <a class="wl wl-Q" href="../zk/Q-expected-bandwidth-of-random-graphs.html" title="Expected bandwidth of random graphs">Q-expected-bandwidth-of-random-graphs</a>.</li>
+<li>[reader-computation <code>check_81_05</code>] Both facts (<span class="math inline">b\le n-\lceil z/2\rceil</span>; <span class="math inline">b\ge n-2y-1</span> with <span class="math inline">y</span> the largest size of two disjoint unjoined sets) verified on all 156 graphs with 6 vertices. <span class="math inline">\max_G(b(G)+b(\bar G))=2,4,5,7</span> for <span class="math inline">n=3,\dots,6</span>.</li>
+</ul>
+<p><strong>Decomposition remark</strong> (p.253 [pdf 11]). If <span class="math inline">K_n=G_1\cup\dots\cup G_k</span> (edge-disjoint) then <span class="math inline">\sum_ib(G_i)\ge\frac12n+o(n)</span>, “achieved by paths”. [reader’s sketch] Exactly <span class="math inline">\lceil n/2\rceil</span>: a graph of bandwidth <span class="math inline">b</span> has at most <span class="math inline">b(n-1)</span> edges, and <span class="math inline">K_n</span> is the union of <span class="math inline">\lceil n/2\rceil</span> linear forests.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1981_05_bandwidths.html" title="On the Bandwidths of a Graph and its Complement">P-1981_05_bandwidths</a> pp.251–253 [pdf 9–11]</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-bandwidth-of-a-graph.html" title="Bandwidth of a graph">O-bandwidth-of-a-graph</a></li>
+<li><code>poses</code> → <a class="wl wl-Q" href="../zk/Q-exact-maximum-of-the-bandwidth-of-a-graph-plus-that-of-its-complement.html" title="Exact maximum of the bandwidth of a graph plus that of its complement">Q-exact-maximum-of-the-bandwidth-of-a-graph-plus-that-of-its-complement</a></li>
+<li><code>partially-answers</code> → <a class="wl wl-Q" href="../zk/Q-expected-bandwidth-of-random-graphs.html" title="Expected bandwidth of random graphs">Q-expected-bandwidth-of-random-graphs</a> — see above.</li>
+<li><code>uses</code> → <a class="wl wl-T" href="../zk/T-random-array-union-bound.html" title="Random array union bound">T-random-array-union-bound</a> — the first-moment count over pairs of <span class="math inline">y</span>-sets is the same union bound as in the separating-system papers.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1981_05_bandwidths.html">On the Bandwidths of a Graph and its Complement</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-extremal-and-structural-graph-theory.html">Extremal and structural graph theory</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-bandwidth-of-a-graph-plus-its-complement-is-at-least-n-minus-two.html">R-bandwidth-of-a-graph-plus-its-complement-is-at-least-n-minus-two</a></li><li><a class="wl wl-R" href="../zk/R-chung-erdos-spencer-every-graph-splits-into-complete-bipartite-graphs-with-n-squared-over-log-n-vertices.html">R-chung-erdos-spencer-every-graph-splits-into-complete-bipartite-graphs-with-n-squared-over-log-n-vertices</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-random-array-union-bound.html">T-random-array-union-bound</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-exact-maximum-of-the-bandwidth-of-a-graph-plus-that-of-its-complement.html">Q-exact-maximum-of-the-bandwidth-of-a-graph-plus-that-of-its-complement</a></li><li><a class="wl wl-Q" href="../zk/Q-expected-bandwidth-of-random-graphs.html">Q-expected-bandwidth-of-random-graphs</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-15.html">Batch 15</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

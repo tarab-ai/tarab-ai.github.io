@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slicing floorplans are counted by large schroeder numbers · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-slicing-floorplans-are-counted-by-large-schroeder-numbers</span></p><h1>Slicing floorplans are counted by large schroeder numbers</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2003_03_floorplan.html">P-2003_03_floorplan</a></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-2003_03_floorplan.html" title="Floorplan Representations: Complexity and Connections">2003_03</a> Theorem 2.2.2, p.69 [pdf 15].) Slicing floorplans are those obtained from a rectangle by recursive full horizontal or vertical cuts. Up to equivalence, the number with <span class="math inline">n</span> blocks is <span class="math inline">1,2,6,22,90,394,1806,8558,\dots</span>, the large Schröder numbers. This is twice the little Schröder numbers <span class="math inline">1,1,3,11,45,\dots</span> for <span class="math inline">n&gt;1</span>, by skewed slicing trees with root label H or V (Etherington).</p>
+<p><strong>Reader’s reformulation.</strong> [reader-computation <code>check_03_03</code> (c)] Under the floorplan ↔︎ Baxter permutation dictionary, slicing floorplans are the <strong>separable permutations</strong> (avoiding 2413 and 3142). They are the tilings with no simple block, i.e. the solution of <span class="math inline">F=x+2F^2/(1+F)</span>. This is the equation of <a class="wl wl-Q" href="../zk/Q-number-of-simple-tilings-with-n-elements.html" title="Number of simple tilings with n elements">Q-number-of-simple-tilings-with-n-elements</a> with <span class="math inline">S=0</span>. The growth rates are <span class="math inline">3+2\sqrt2=5.83</span> for slicing against <span class="math inline">8</span> for all mosaic floorplans.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2003_03_floorplan.html" title="Floorplan Representations: Complexity and Connections">P-2003_03_floorplan</a> p.69 [pdf 15] — proved (recurrence misprinted; see the paper note’s Errata)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>special-case-of</code> → <a class="wl wl-R" href="../zk/R-mosaic-floorplans-are-counted-by-baxter-numbers.html" title="Mosaic floorplans are counted by baxter numbers">R-mosaic-floorplans-are-counted-by-baxter-numbers</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-number-of-simple-tilings-with-n-elements.html" title="Number of simple tilings with n elements">Q-number-of-simple-tilings-with-n-elements</a> — the <span class="math inline">S=0</span> case of the substitution equation.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2003_03_floorplan.html">Floorplan Representations: Complexity and Connections</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-enumeration-and-binomial-identities.html">Enumeration and binomial identities</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-mosaic-floorplans-are-counted-by-baxter-numbers.html">R-mosaic-floorplans-are-counted-by-baxter-numbers</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-number-of-simple-tilings-with-n-elements.html">Q-number-of-simple-tilings-with-n-elements</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-30.html">Batch 30</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

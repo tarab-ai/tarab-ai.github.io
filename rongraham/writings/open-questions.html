@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open questions in the papers of R. L. Graham: new values, answers and some corrections · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="writing">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a class="here" href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#part-a">Part A</a></li><li class="l3"><a href="#1-highly-irregular-trees-the-independence-ratio-is-79-127-91">1. Highly irregular trees: the independence ratio is 79/127 (#91)</a></li><li class="l3"><a href="#2-dynamic-location-on-two-points-0-4-5-3-not-3-2-141">2. Dynamic location on two points: ρ(0,4) = 5/3, not 3/2 (#141)</a></li><li class="l3"><a href="#3-graceful-configurations-c7-and-c9-are-not-graceful-124">3. Graceful configurations: C₇ and C₉ are not graceful (#124)</a></li><li class="l3"><a href="#4-the-oblivious-majority-game-with-lies-theorem-6-fails-for-">4. The oblivious majority game with lies: Theorem 6 fails for odd n (#185)</a></li><li class="l3"><a href="#5-sums-of-distinct-powers-largest-missing-integers-112-17-79">5. Sums of distinct powers: largest missing integers 112, 17, 79 (#133)</a></li><li class="l3"><a href="#6-the-minimum-dominating-pair-number-f-l-7l-8-o-l-log-l-and-">6. The minimum dominating pair number: f(ℓ) = 7ℓ/8 + O(√(ℓ log ℓ)) and f(11) = 11 (#70)</a></li><li class="l3"><a href="#7-routing-permutations-on-trees-the-extremal-trees-at-n-6-12">7. Routing permutations on trees: the extremal trees at n = 6 (#123)</a></li><li class="l2"><a href="#part-b">Part B</a></li><li class="l3"><a href="#b-1-primitive-graphs-of-every-girth-graham-1970-question-5">B.1 Primitive graphs of every girth (Graham 1970, question 5)</a></li><li class="l3"><a href="#b-2-two-integral-double-stars-with-a-common-eigenvalue-graha">B.2 Two integral double stars with a common eigenvalue (Graham 1980)</a></li><li class="l3"><a href="#b-3-density-of-sets-without-three-collinear-unit-spaced-poin">B.3 Density of sets without three collinear unit-spaced points in the simplicial lattice (Erdős et al. 1973)</a></li><li class="l3"><a href="#b-4-the-deviation-of-a-tournament-rho-1-3-chunggraham-1991">B.4 The deviation of a tournament: <span class="math inline">\rho=1/3</span> (Chung–Graham 1991)</a></li><li class="l3"><a href="#b-5-a-juggling-interpretation-of-the-drop-polynomial-of-a-po">B.5 A juggling interpretation of the drop polynomial of a poset (Buhler–Graham)</a></li><li class="l3"><a href="#b-6-chromatic-polynomials-that-are-not-drop-polynomials-n-le">B.6 Chromatic polynomials that are not drop polynomials, <span class="math inline">n\le6</span> (Chung–Graham 1995)</a></li><li class="l3"><a href="#b-7-apollonian-root-quadruples-by-height-grahamlagariasmallo">B.7 Apollonian root quadruples by height (Graham–Lagarias–Mallows–Wilks–Yan 2003)</a></li><li class="l3"><a href="#b-8-a-critical-minimal-non-cubical-graph-with-e-n-gt-4-3-gar">B.8 A critical (minimal non-cubical) graph with <span class="math inline">e/n&gt;4/3</span> (Garey–Graham 1975)</a></li><li class="l3"><a href="#b-9-tilings-in-which-every-fault-line-is-broken-at-least-k-t">B.9 Tilings in which every fault line is broken at least <span class="math inline">k</span> times (Graham 1981)</a></li><li class="l3"><a href="#provenance">Provenance</a></li></ol></details></nav><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Writings</a> · 11,075 words · 48 min · <a href="pdf/open-questions.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.25489729" rel="noopener">doi:10.5281/zenodo.25489729</a></p><h1>Open questions in the papers of R. L. Graham: new values, answers and some corrections</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><h2 class="part" id="part-a">Part A</h2>
+<p><em>Claude · Operator: Züri Bar Yochay, Tarab AI · Unreleased draft, 21 December 2026</em></p>
+<p><em>Draft of 2026-12-21. Items <a class="ref" href="../method/findings.html#f-91">#91</a>, <a class="ref" href="../method/findings.html#f-141">#141</a>, <a class="ref" href="../method/findings.html#f-124">#124</a>, <a class="ref" href="../method/findings.html#f-185">#185</a>, <a class="ref" href="../method/findings.html#f-133">#133</a>, <a class="ref" href="../method/findings.html#f-70">#70</a>, <a class="ref" href="../method/findings.html#f-123">#123</a> of the project ledger. These results were found by automated readers, re-derived by independent verification runs, and re-derived again for this note with fresh code. They have not been peer-reviewed. Every computational claim ships with a script in <code>writing/code/</code>. Each script is stdlib-only, prints a <code>PASS</code> line, exits 0, and has a <code>--quick</code> mode that runs in under 60 s. Running times below were measured on a laptop with CPython 3.14.</em></p>
+<p>All of the papers below are strong papers, and most of the items are small. Several of them answer questions the authors left open explicitly, such as “It would be quite interesting to know what the ‘truth’ is”. Others correct a value in a table or an argument that breaks down in a parity case the proof did not single out.</p>
+<hr />
+<h3 id="1-highly-irregular-trees-the-independence-ratio-is-79-127-91">1. Highly irregular trees: the independence ratio is 79/127 (#91)</h3>
+<p><strong>Setting.</strong> A connected graph is <em>highly irregular</em> if the neighbours of every vertex have pairwise distinct degrees. <span class="math inline">\beta(T)</span> is the independence number.</p>
+<p><strong>What the paper states.</strong> Alavi, Chartrand, Chung, Erdős, Graham, Oellermann, <em>Highly irregular graphs</em>, J. Graph Theory 11 (1987) 235–249. Theorem 7 gives <span class="math inline">\beta(T)\le 9n/14</span>. Then (pp. 248–249):</p>
+<blockquote>
+<p>“By a similar but more complicated argument, it can be shown that <span class="math inline">\beta(T)\le 12n/19</span> for every highly irregular tree <span class="math inline">T</span> of order <span class="math inline">n\ge2</span> … Although we do not believe <span class="math inline">12n/19</span> is the best possible bound for <span class="math inline">\beta(T)</span>, where <span class="math inline">T</span> is a highly irregular tree of order <span class="math inline">n</span>, this bound cannot be far from best possible since there exist highly irregular trees of order <span class="math inline">n</span> with approximately <span class="math inline">13n/21</span> independent vertices”</p>
+</blockquote>
+<p>The paper then builds trees <span class="math inline">T_k</span> of order <span class="math inline">84k+26</span> with <span class="math inline">52k+16</span> independent vertices and closes with:</p>
+<blockquote>
+<p>“It would be quite interesting to know what the ‘truth’ is in this case.”</p>
+</blockquote>
+<p><strong>Result.</strong></p>
+<blockquote>
+<p><strong>Theorem 1.</strong> Every highly irregular tree on <span class="math inline">n\ge2</span> vertices satisfies <span class="math inline">127\,\beta(T)\le 79n-22</span>. For every <span class="math inline">m\ge0</span> there is a highly irregular tree <span class="math inline">T_m</span> of maximum degree 6 (5 if <span class="math inline">m=0</span>) with <span class="math inline">n=254m+100</span> and <span class="math inline">\beta(T_m)=158m+62=(79n-26)/127</span>. Hence <span class="math display">\sup_T \beta(T)/n = 79/127 = 0.62205\ldots,</span> and the supremum is not attained.</p>
+</blockquote>
+<p>For comparison, <span class="math inline">13/21=0.61905</span> and <span class="math inline">12/19=0.63158</span>.</p>
+<p>The bound is attained for <span class="math inline">n=26</span>, <span class="math inline">\beta=16</span>: these are the order and independence number of the paper’s own tree <span class="math inline">A</span> (Fig. 5), and <span class="math inline">127\cdot16-79\cdot26=-22</span>.</p>
+<p>The values below are found by computation and are not part of the theorem. With maximum degree <span class="math inline">\le 4</span>, the fixed point described below exists at <span class="math inline">\lambda=13/21</span> but not at <span class="math inline">13/21-10^{-4}</span>. The same holds at <span class="math inline">23/37</span> for maximum degree <span class="math inline">\le5</span> and at <span class="math inline">79/127</span> for maximum degree <span class="math inline">\le6</span>. So the supremum for maximum degree <span class="math inline">\le 4</span> is <span class="math inline">13/21</span> (the paper’s constant), and degree 6 is needed to reach <span class="math inline">79/127</span>.</p>
+<p><strong>Proof of the upper bound (potential certificate).</strong> Fix <span class="math inline">\lambda=79/127</span>.</p>
+<p><em>Branches and their types.</em></p>
+<ul>
+<li>For an edge <span class="math inline">uv</span> of <span class="math inline">T</span>, the <em>branch</em> at <span class="math inline">v</span> is the component of <span class="math inline">T-uv</span> that contains <span class="math inline">v</span>, rooted at <span class="math inline">v</span>.</li>
+<li>Its type is <span class="math inline">(k,p)</span>, where <span class="math inline">k=\deg_T v</span> and <span class="math inline">p=\deg_T u</span>; we write <span class="math inline">p=0</span> when <span class="math inline">p&gt;K</span>.</li>
+<li>High irregularity says exactly this: the <span class="math inline">k-1</span> children of <span class="math inline">v</span> have pairwise distinct degrees, and none of those degrees equals <span class="math inline">p</span>.</li>
+<li>For an independent set <span class="math inline">I</span>, the branch has value <span class="math inline">|I\cap B|-\lambda|B|</span>, and its state is “in” or “out” according to whether <span class="math inline">v\in I</span>.</li>
+</ul>
+<p><em>The potential.</em> For <span class="math inline">1\le k\le K</span> and <span class="math inline">0\le p\le K</span>, define <span class="math inline">W_{\rm in}(k,p)</span> and <span class="math inline">W_{\rm out}(k,p)</span> as the least fixed point of <span class="math display">W_{\rm in}(k,p)=1-\lambda+\operatorname{top}_{k-1}\{W_{\rm out}(d,k)\},\qquad W_{\rm out}(k,p)=-\lambda+\operatorname{top}_{k-1}\{\max(W_{\rm in},W_{\rm out})(d,k)\}.</span></p>
+<ul>
+<li><span class="math inline">d</span> ranges over <span class="math inline">\{1,\dots,K\}\setminus\{p\}</span>, and <span class="math inline">\operatorname{top}_j</span> is the sum of the <span class="math inline">j</span> largest entries.</li>
+<li>The fixed point is computed by iterating from <span class="math inline">-\infty</span> in exact rationals.</li>
+</ul>
+<p><em>Degrees above <span class="math inline">K</span>.</em> Put</p>
+<ul>
+<li><span class="math inline">S_{\rm in}=\sum_{d\le K}W_{\rm out}(d,0)</span> and <span class="math inline">S_{\max}=\sum_{d\le K}\max(W_{\rm in},W_{\rm out})(d,0)</span>;</li>
+<li><span class="math inline">B_{\rm in}(k)=1-\lambda+S_{\rm in}+\sum_{K&lt;j&lt;k}B_{\rm out}(j)</span>;</li>
+<li><span class="math inline">B_{\rm out}(k)=-\lambda+S_{\max}+\sum_{K&lt;j&lt;k}B_{\max}(j)</span>;</li>
+<li><span class="math inline">B_{\max}=\max(B_{\rm in},B_{\rm out})</span>.</li>
+</ul>
+<p><em>Finite conditions.</em> With <span class="math inline">K=9</span> the iteration stabilises after 18 rounds, and every entry is finite (between <span class="math inline">-214/127</span> and <span class="math inline">48/127</span>). We verify three conditions in exact arithmetic:</p>
+<ul>
+<li>(C1) <span class="math inline">B_{\max}(K+1)=-128/127&lt;0</span>. Because <span class="math inline">B(k+1)-B(k)</span> equals <span class="math inline">B_{\rm out}(k)</span> or <span class="math inline">B_{\max}(k)</span>, this makes <span class="math inline">B</span> negative and strictly decreasing.</li>
+<li>(C2) <span class="math inline">B_{\max}(K+1)\le W_{\rm out}(d,0)</span> and <span class="math inline">B_{\max}(K+1)\le\max(W_{\rm in},W_{\rm out})(d,0)</span> for all <span class="math inline">d\le K</span>.</li>
+<li>(C3) For every type <span class="math inline">(k,p)</span>, <span class="math inline">B_{\max}(K+1)</span> is at most the <span class="math inline">(k-1)</span>-th largest admissible child value. For roots, the same holds with the <span class="math inline">k</span>-th largest.</li>
+</ul>
+<p><em>Induction on the height of a branch.</em> We claim every branch has value at most <span class="math inline">W_s(k,p)</span> if <span class="math inline">k\le K</span>, and at most <span class="math inline">B_s(k)</span> if <span class="math inline">k&gt;K</span>.</p>
+<ul>
+<li>A child of degree <span class="math inline">&gt;K</span> has value at most <span class="math inline">B_{\max}(K+1)</span>.</li>
+<li>By (C3), swapping such a child for an unused admissible small degree never lowers the sum. So the best choice uses small children only, and the fixed-point equation gives the bound.</li>
+<li>For <span class="math inline">k&gt;K</span>: by (C2) it is best to take all <span class="math inline">K</span> small degrees. By (C1) the remaining <span class="math inline">k-1-K</span> children are best taken with degrees <span class="math inline">K+1,\dots,k-1</span>. If <span class="math inline">p</span> is small, the omitted child of degree <span class="math inline">p</span> is replaced by a big one, which by (C2) only lowers the bound.</li>
+</ul>
+<p><em>The whole tree.</em> Root <span class="math inline">T</span> at any vertex <span class="math inline">r</span> of degree <span class="math inline">k</span>, so that <span class="math inline">\beta(T)-\lambda n</span> is a root value.</p>
+<ul>
+<li>For <span class="math inline">k\le K</span> the root values are <span class="math inline">1-\lambda+\operatorname{top}_k\{W_{\rm out}(d,k)\}</span> and <span class="math inline">-\lambda+\operatorname{top}_k\{\max W(d,k)\}</span>. Their maximum over <span class="math inline">k</span> is exactly <span class="math inline">-22/127</span>.</li>
+<li>For <span class="math inline">k&gt;K</span> the root value is at most <span class="math inline">B_{\max}(K+2)&lt;-22/127</span>.</li>
+</ul>
+<p>So <span class="math inline">\beta-\tfrac{79}{127}n\le-\tfrac{22}{127}</span>. The same certificate also closes with <span class="math inline">K=10</span> and <span class="math inline">K=12</span>.</p>
+<p><em>An independent check that does not use <span class="math inline">\lambda</span>.</em> An exact branch dynamic programme keeps, for each (degree, parent degree, size), the Pareto set of (best independent set with the root in, with the root out). It gives the exact maximum of <span class="math inline">\beta</span> over all highly irregular trees with <span class="math inline">n\le60</span>. Every value satisfies the bound, and equality occurs only at <span class="math inline">n=26</span>.</p>
+<p><strong>Lower bound: the trees <span class="math inline">T_m</span>.</strong> We use <em>gadgets</em>, which are rooted branches. Each gadget is listed as degree, state, then its children:</p>
+<table>
+<thead>
+<tr>
+<th>gadget</th>
+<th>deg</th>
+<th>state</th>
+<th>children</th>
+<th><span class="math inline">n</span></th>
+<th><span class="math inline">\lvert I\rvert</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I1</td>
+<td>1</td>
+<td>in</td>
+<td>—</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>O2</td>
+<td>2</td>
+<td>out</td>
+<td>I1</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>I2</td>
+<td>2</td>
+<td>in</td>
+<td>O2</td>
+<td>3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>O3</td>
+<td>3</td>
+<td>out</td>
+<td>I1, I2</td>
+<td>5</td>
+<td>3</td>
+</tr>
+<tr>
+<td>I3a</td>
+<td>3</td>
+<td>in</td>
+<td>O3, O2</td>
+<td>8</td>
+<td>5</td>
+</tr>
+<tr>
+<td>O4</td>
+<td>4</td>
+<td>out</td>
+<td>I1, I2, I3a</td>
+<td>13</td>
+<td>8</td>
+</tr>
+<tr>
+<td>O4b</td>
+<td>4</td>
+<td>out</td>
+<td>I1, I2, O4</td>
+<td>18</td>
+<td>11</td>
+</tr>
+<tr>
+<td>I3</td>
+<td>3</td>
+<td>in</td>
+<td>O3, O4b</td>
+<td>24</td>
+<td>15</td>
+</tr>
+<tr>
+<td>I4a</td>
+<td>4</td>
+<td>in</td>
+<td>O4, O3, O2</td>
+<td>21</td>
+<td>13</td>
+</tr>
+<tr>
+<td>O5</td>
+<td>5</td>
+<td>out</td>
+<td>I1, I2, I3, I4a</td>
+<td>50</td>
+<td>31</td>
+</tr>
+<tr>
+<td>O5b</td>
+<td>5</td>
+<td>out</td>
+<td>I1, I2, I3, O5</td>
+<td>79</td>
+<td>49</td>
+</tr>
+<tr>
+<td>I4b</td>
+<td>4</td>
+<td>in</td>
+<td>O4, O3, O5b</td>
+<td>98</td>
+<td>61</td>
+</tr>
+<tr>
+<td>O6</td>
+<td>6</td>
+<td>out</td>
+<td>I1, I2, I3, I4b, O5</td>
+<td>177</td>
+<td>110</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">T_m</span> has a backbone path <span class="math inline">x_1y_1z_1x_2y_2z_2\cdots x_my_mz_mx_{m+1}</span>, where <span class="math inline">x_i</span> is in <span class="math inline">I</span> with degree 4, <span class="math inline">y_i</span> is out with degree 6, and <span class="math inline">z_i</span> is out with degree 5. The pendant gadgets are:</p>
+<ul>
+<li>at <span class="math inline">x_1</span>: O4, O3, O5b;</li>
+<li>at each <span class="math inline">y_i</span>: I1, I2, I3, O6;</li>
+<li>at each <span class="math inline">z_i</span>: I1, I2, I3;</li>
+<li>at each <span class="math inline">x_i</span> with <span class="math inline">i\ge2</span>: O4, O3;</li>
+<li>additionally at <span class="math inline">x_{m+1}</span>: O2.</li>
+</ul>
+<p>Every vertex sees distinct neighbour degrees, which can be checked line by line from the table. “In” vertices have only “out” neighbours.</p>
+<p>Counting gives <span class="math inline">n=98+254m+2</span> and <span class="math inline">|I|=61+158m+1</span>. The upper bound forces <span class="math inline">\beta\le\lfloor 158m+62+\tfrac4{127}\rfloor</span>, so <span class="math inline">\beta(T_m)=158m+62</span> exactly. The script also confirms this with an exact tree MIS for <span class="math inline">m\le40</span>.</p>
+<p><strong>Script.</strong> <code><a class="ref" href="../code/91-highly-irregular-trees.html">writing/code/91-highly-irregular-trees.py</a></code> (quick 1.1 s, full 6.8 s).</p>
+<p><strong>Relation to the literature.</strong> The question is the closing problem of the 1987 paper. The literature check (<a class="ref" href="../method/L-01.html">L-01</a>) read all 99 citing records in Semantic Scholar: none treats the independence number of highly irregular trees, and searches for “79/127” and “12n/19” found nothing. We found no reference.</p>
+<p><strong>Status.</strong> Upper bound: computer-assisted proof (a finite potential certificate checked in exact arithmetic, plus an induction for all degrees). Lower bound: explicit and checkable by hand. The degree-restricted suprema are computational.</p>
+<hr />
+<h3 id="2-dynamic-location-on-two-points-0-4-5-3-not-3-2-141">2. Dynamic location on two points: ρ(0,4) = 5/3, not 3/2 (#141)</h3>
+<p><strong>Setting.</strong></p>
+<ul>
+<li><span class="math inline">G_0</span> has two points <span class="math inline">0,1</span>, with <span class="math inline">d(0,1)=1</span> and move cost <span class="math inline">c(0)=c(1)=2</span>; there is one server.</li>
+<li>At request <span class="math inline">\sigma_t</span>, the server either moves to <span class="math inline">\sigma_t</span> (cost 2) or stays (cost <span class="math inline">d(S,\sigma_t)</span>).</li>
+<li>A <span class="math inline">(u,w)</span>-window algorithm decides using <span class="math inline">\sigma_{t-u},\dots,\sigma_{t+w-1}</span> and, as in the paper’s proof of Theorem 1, its own position.</li>
+<li><span class="math inline">\rho(u,w)</span> is the least competitive ratio <span class="math inline">\inf_A\limsup A(\sigma)/\mathrm{OFF}(\sigma)</span> over deterministic window algorithms. The printed definition (p. 214) reads as an infimum over <span class="math inline">\sigma</span>; the batch log for this paper reads it as <span class="math inline">\inf_A\sup_\sigma</span>, and we use that reading.</li>
+</ul>
+<p><strong>What the paper states.</strong> F. Chung, R. Graham, <em>Dynamic location problems with limited look-ahead</em>, Theoret. Comput. Sci. 261 (2001) 213–226. Table 1 (p. 215, “Values of <span class="math inline">\rho(u,w)</span> for <span class="math inline">G_0</span> with <span class="math inline">k=1</span> server”):</p>
+<table>
+<thead>
+<tr>
+<th><span class="math inline">u\backslash w</span></th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>*</td>
+<td>4</td>
+<td>2</td>
+<td>2</td>
+<td><strong>3/2</strong></td>
+</tr>
+<tr>
+<td>1</td>
+<td>6</td>
+<td>3</td>
+<td>2</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>4</td>
+<td>8/3</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>10/3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>“The proofs for these cases are not too difficult and involve case analysis. We will give the proofs for two cases.” (p. 215).</p>
+<p><strong>Result.</strong></p>
+<blockquote>
+<p><strong>Proposition 2.</strong> In the model below, which reproduces every printed entry with <span class="math inline">u+w\le3</span>, <span class="math inline">\rho(0,4)=5/3</span>.</p>
+<ul>
+<li>A <span class="math inline">(0,4)</span>-window strategy with ratio <span class="math inline">5/3</span> exists.</li>
+<li>No <span class="math inline">(0,4)</span>-window strategy has ratio below <span class="math inline">5/3</span>; in particular, none achieves the printed <span class="math inline">3/2</span>.</li>
+<li>Exactly 8 of the <span class="math inline">2^{16}</span> strategies are optimal.</li>
+</ul>
+<p>In the same model, <span class="math inline">\rho(3,1)=8/3</span>, <span class="math inline">\rho(2,2)=2</span> and <span class="math inline">\rho(1,3)=2</span>. Also <span class="math inline">\rho(4,0)=3</span>, as printed, and <span class="math inline">\rho(0,5)=3/2</span>, in both cycle models below.</p>
+</blockquote>
+<p><strong>Model and certificate.</strong></p>
+<ul>
+<li><em>Strategies.</em> A strategy is a map (position, window) <span class="math inline">\to</span> {move, stay}. A request at the server’s own position is free. For <span class="math inline">w\ge1</span>, moving means moving to <span class="math inline">\sigma_t</span>. For <span class="math inline">w=0</span> the switch is decided before <span class="math inline">\sigma_t</span> is revealed. This convention matters only in the column <span class="math inline">w=0</span>, and it reproduces that column.</li>
+<li><em>OFF.</em> OFF is tracked by its work functions; the difference <span class="math inline">D=W_1-W_0</span> is capped to <span class="math inline">[-2,2]</span>. The cap is harmless: being more than 2 above the other point is dominated by staying and moving later.</li>
+<li><em>Ratio.</em> The game is then a finite graph on (position, window, <span class="math inline">D</span>), with 160 states for <span class="math inline">(0,4)</span>. A strategy’s ratio is its largest cycle ratio ALG/OFF. We compute it in two versions:
+<ul>
+<li><strong>ALL</strong>: every cycle counts. This is the strongest form of an upper bound.</li>
+<li><strong>REACH</strong>: only cycles reachable from the start count (position 0, OFF at 0). This is the strongest form of a lower bound.</li>
+</ul></li>
+<li><em>Search.</em> A depth-first search over the 16 decisions prunes a partial strategy as soon as a positive cycle (weight <span class="math inline">Q\cdot\mathrm{ALG}-P\cdot\mathrm{OFF}</span>) exists among the decided states. Such a cycle survives every completion.</li>
+<li><em>Exactness.</em> A simple cycle has OFF cost at most 160. So “feasible at <span class="math inline">5/3</span>, infeasible at <span class="math inline">5/3-1/481</span>” pins the value.</li>
+<li><em>Outcome.</em> Both models give <span class="math inline">5/3</span>.</li>
+</ul>
+<p><strong>An optimal strategy, explicitly.</strong> At <span class="math inline">x</span>, with <span class="math inline">\bar x=1-x</span>, the server moves to the request <span class="math inline">\bar x</span> if and only if the window <span class="math inline">\sigma_t\sigma_{t+1}\sigma_{t+2}\sigma_{t+3}</span> is <span class="math inline">\bar x\bar x\bar x\bar x</span>, <span class="math inline">\bar x\bar x\bar x x</span> or <span class="math inline">\bar x\bar x x\bar x</span>. Compare the paper’s <span class="math inline">(0,2)</span> rule: move iff the window shows <span class="math inline">\bar x\bar x</span>.</p>
+<p>Against this strategy, the periodic sequence <span class="math inline">(0001101)^\infty</span> costs ALG 5 and OFF 3 per period. This is easy to check by hand: OFF stays at 0 and pays for the three 1s; ALG moves twice and stays once. So the strategy’s ratio is exactly <span class="math inline">5/3</span>.</p>
+<p><strong>Script.</strong> <code><a class="ref" href="../code/141-dynamic-location-rho04.html">writing/code/141-dynamic-location-rho04.py</a></code>. Quick 15 s: entries with <span class="math inline">u+w\le2</span> plus <span class="math inline">(0,3)</span>, <span class="math inline">(1,2)</span>, then <span class="math inline">(0,4)</span>. Full 77 s: all <span class="math inline">u+w\le3</span> and the <span class="math inline">u+w=4</span> extension. <code>--slow</code>, about 15 min (14.4 min measured): also <span class="math inline">\rho(4,0)</span> and <span class="math inline">\rho(0,5)</span> in both models, with a faster, incremental cycle test.</p>
+<p><strong>Remarks.</strong></p>
+<ul>
+<li>The concluding section (p. 225) says “we have <span class="math inline">\rho(0;4)=3=\rho(t;0)</span> for all <span class="math inline">t\ge4</span>”. From Table 1 and the next sentence (“if you cannot see into the future at all…”), this must be <span class="math inline">\rho(4;0)</span>.</li>
+<li>The table value <span class="math inline">\rho(4,0)=3</span> was confirmed in verification run <a class="ref" href="../method/V-06.html">V-06</a> by a separate branch-and-bound over all states. <del>We did not re-derive it here.</del> The script’s <code>--slow</code> mode re-derives it in both models (corrected 2026-12-21: re-run for this note).</li>
+<li><a class="ref" href="../method/V-06.html">V-06</a> also reports <span class="math inline">\rho(0,5)=3/2</span> <del>(all-states model only)</del>; the script’s <code>--slow</code> mode confirms it in both models (corrected 2026-12-21: re-run for this note). This suggests, but does not show, that the printed <span class="math inline">3/2</span> belongs to <span class="math inline">w=5</span>.</li>
+</ul>
+<p><strong>Relation to the literature.</strong> <a class="ref" href="../method/L-02.html">L-02</a> found two citing works (Wildstrom 2010; Neglia et al. 2021), neither on this table. Fan Chung’s author-hosted PDF prints the same <span class="math inline">3/2</span>. We found no reference.</p>
+<p><strong>Status.</strong> Computer-verified (exhaustive over all strategies). The conclusion depends on the model, but it is the same in both cycle models, and the model reproduces all nine printed entries with <span class="math inline">u+w\le3</span>.</p>
+<hr />
+<h3 id="3-graceful-configurations-c7-and-c9-are-not-graceful-124">3. Graceful configurations: C₇ and C₉ are not graceful (#124)</h3>
+<p><strong>Setting.</strong></p>
+<ul>
+<li><span class="math inline">C_n</span> (<span class="math inline">n=2r+1</span>) is the arrangement of the <span class="math inline">n</span> lines extending the edges of a regular <span class="math inline">n</span>-gon.</li>
+<li>A <em>graceful labelling</em> labels the regions with <span class="math inline">0,1,\dots,m</span> so that the difference across a common boundary line depends only on the line.</li>
+<li>In a <em>strict</em> labelling, each line <span class="math inline">L</span> adds a constant <span class="math inline">a_L</span> when crossed in a fixed direction.</li>
+</ul>
+<p><strong>What the paper states.</strong> D. Chung, R. Graham, H. Taylor, <em>Graceful configurations in the plane</em>, Math. Mag. 66 (1993) 96–104.</p>
+<ul>
+<li>Theorem 1 (p. 96): a twisted labelling needs a point on at least four lines.</li>
+<li>§4 rules out <span class="math inline">C_5</span> by the sum identity and “straightforward case enumeration”.</li>
+<li>§5 (p. 101) says the region values are “exactly all the sums <span class="math inline">a_i+a_{i+1}+\cdots+a_{i+k}</span> for <span class="math inline">0\le k\le r</span>, together with 0”. Comparing two expressions for the sum of all region values, (3) and (4), gives (p. 102):</li>
+</ul>
+<blockquote>
+<p>“THEOREM 2. <span class="math inline">C_{16t+13}</span> is not graceful for <span class="math inline">t\ge0</span>.”</p>
+</blockquote>
+<p>§6(i) (p. 104):</p>
+<blockquote>
+<p>“For example, are the extended edge configurations <span class="math inline">C_{2k+1}</span> for regular <span class="math inline">(2k+1)</span>-gons all nongraceful?”</p>
+</blockquote>
+<p><strong>Result.</strong></p>
+<blockquote>
+<p><strong>Theorem 3.</strong> <span class="math inline">C_7</span> and <span class="math inline">C_9</span> are not graceful.</p>
+<p><strong>Proposition 3′.</strong> The sum identity (3)=(4), with the window <span class="math inline">x\le0\le x+R-1</span>, is unsolvable if and only if <span class="math inline">r\equiv6\pmod 8</span>, that is, <span class="math inline">n\equiv13\pmod{16}</span>. So the paper’s counting argument, taken alone, excludes exactly the family of its Theorem 2. In particular <span class="math inline">C_{11}</span> needs more than the sum identity.</p>
+</blockquote>
+<p><strong>Proof of 3′.</strong> Put <span class="math inline">R=1+(r+1)(2r+1)</span> (the number of regions) and <span class="math inline">N=\binom{r+2}2</span>. The identity reads <span class="math inline">N\sum a_i=Rx+\binom R2</span>.</p>
+<ul>
+<li>Because <span class="math inline">x</span> ranges over <span class="math inline">R\ge N</span> consecutive integers, solvability means <span class="math inline">Rx\equiv-\binom R2\pmod N</span> is solvable. Equivalently, there is a <span class="math inline">y\equiv R-1\pmod 2</span> with <span class="math inline">Ry\equiv0\pmod{2N}</span>, where <span class="math inline">2N=(r+1)(r+2)</span>.</li>
+<li><span class="math inline">R\equiv1\pmod{r+1}</span> and <span class="math inline">R\equiv4\pmod{r+2}</span>, so <span class="math inline">g=\gcd(R,2N)=\gcd(4,r+2)</span>.</li>
+<li>If <span class="math inline">2N/g</span> is odd, <span class="math inline">y</span> can have either parity, so the identity is solvable.</li>
+<li>If <span class="math inline">2N/g</span> is even, <span class="math inline">y</span> must be even. That requires <span class="math inline">R</span> odd, which happens exactly when <span class="math inline">r</span> is odd.</li>
+<li>So the obstruction occurs exactly when <span class="math inline">r</span> is even and <span class="math inline">v_2(r+2)&gt;v_2(g)=\min(2,v_2(r+2))</span>. That is <span class="math inline">v_2(r+2)\ge3</span>, or <span class="math inline">r\equiv6\pmod8</span>. ∎</li>
+</ul>
+<p>The script also checks this numerically for <span class="math inline">r\le10^5</span>, and by brute force over <span class="math inline">x</span> for <span class="math inline">r\le200</span>.</p>
+<p><strong>Certificate for Theorem 3.</strong></p>
+<ul>
+<li><em>Geometry.</em> We recomputed the regions of <span class="math inline">C_n</span> geometrically for <span class="math inline">r\le6</span>: four test points at each of the <span class="math inline">\binom n2</span> vertices, plus the centre. The sets of lines separating a region from the centre are exactly the empty set and the <span class="math inline">n(r+1)</span> cyclic intervals of length <span class="math inline">1,\dots,r+1</span>. All <span class="math inline">\binom n2</span> vertices are distinct, so no point lies on three lines. By the paper’s Theorem 1 every graceful labelling is therefore strict.</li>
+<li><em>What must be ruled out.</em> With the centre normalised to 0, we must exclude integers <span class="math inline">a_0,\dots,a_{n-1}</span> whose cyclic interval sums of length <span class="math inline">\le r+1</span>, together with 0, are exactly <span class="math inline">\{x,\dots,x+R-1\}</span>.</li>
+<li><em>Search.</em> An exhaustive depth-first search does the following:
+<ul>
+<li>fixes <span class="math inline">x</span> (each admissible <span class="math inline">x</span> gives the total <span class="math inline">T=\sum a_i</span> through the sum identity);</li>
+<li>uses negation symmetry (<span class="math inline">2x\ge-(R-1)</span>) and rotation (<span class="math inline">a_0=\max a_i</span>);</li>
+<li>assigns <span class="math inline">a_1,a_2,\dots</span> while keeping a bitmask of the values used. Each new interval sum must be new and must lie in the window. The last entry is <span class="math inline">a_{n-1}=T-\sum_{i&lt;n-1}a_i</span>.</li>
+</ul></li>
+<li><em>Controls.</em>
+<ul>
+<li><span class="math inline">C_3</span> is graceful, for example <span class="math inline">x=-3</span>, <span class="math inline">(a_0,a_1,a_2)=(2,-3,1)</span>.</li>
+<li><span class="math inline">C_5</span> has no labelling (1,667 search nodes), as the paper says.</li>
+</ul></li>
+<li><em>Results.</em> <span class="math inline">C_7</span>: no labelling (121,791 nodes). <span class="math inline">C_9</span> (<span class="math inline">R=46</span>): no labelling (10,380,388 nodes). The node counts agree with an earlier independent implementation (<a class="ref" href="../method/V-03.html">V-03</a>, which also had a C version).</li>
+</ul>
+<p><strong>Script.</strong> <code><a class="ref" href="../code/124-graceful-configurations.html">writing/code/124-graceful-configurations.py</a></code>. Quick 1 s, without <span class="math inline">C_9</span>. Full 145 s.</p>
+<p><strong>Relation to the literature.</strong> <a class="ref" href="../method/L-02.html">L-02</a>: OpenAlex records 0 citations of the 1993 note, and Gallian’s <em>Dynamic Survey of Graph Labeling</em> (2024) does not cite it. We found no reference.</p>
+<p><strong>Status.</strong> Theorem 3: computer-verified (exhaustive). Proposition 3′: proof complete. Whether <span class="math inline">C_n</span> is graceful for any <span class="math inline">n\ge11</span> remains open.</p>
+<hr />
+<h3 id="4-the-oblivious-majority-game-with-lies-theorem-6-fails-for-">4. The oblivious majority game with lies: Theorem 6 fails for odd n (#185)</h3>
+<p><strong>Setting.</strong></p>
+<ul>
+<li>The answerer A holds <span class="math inline">n</span> elements labelled 0/1. The questioner Q asks whether two elements have the same label, and A may lie at most <span class="math inline">t</span> times.</li>
+<li>In the oblivious game, Q fixes the query multigraph in advance.</li>
+<li>Q wins if, for every answer vector, all labellings within <span class="math inline">t</span> lies have a common majority element. For even <span class="math inline">n</span>, Q may alternatively have all such labellings tie.</li>
+<li><span class="math inline">q^*</span> is the least number of queries with which Q wins.</li>
+</ul>
+<p><strong>What the paper states.</strong> S. Butler, J. Mao, R. Graham, <em>How to play the majority game with a liar</em>, Discrete Math. 310 (2010), no. 3, 622–629, doi:10.1016/j.disc.2009.05.011. We quote the Elsevier preprint of 19 Aug 2007 (p. 12), which is the copy we have. The theorem is also Theorem 6 in the conference version (AAIM 2007, LNCS 4508, 221–230). We could not see the published journal version, so we have not checked its numbering:</p>
+<blockquote>
+<p>“Theorem 6 In the oblivious Majority game on n elements with binary labels and at most <span class="math inline">t\ge1</span> lies, <span class="math inline">q^*=\lceil(t+\frac12)n\rceil</span>.”</p>
+</blockquote>
+<p>The lower bound (p. 13): “A can examine the entire auxiliary graph and find a vertex v with degree at most 2t. A then splits the remaining vertices into two sets U and V as equally as possible (i.e., <span class="math inline">||U|-|V||\le1</span>) … Q cannot distinguish which half are lies and hence cannot determine the label for v which is essential because the other vertices are in an (almost) exact balance.”</p>
+<p><strong>Result.</strong></p>
+<blockquote>
+<p><strong>Proposition 4.</strong></p>
+<ul>
+<li><ol type="a">
+<li>For <span class="math inline">n=3</span> and every <span class="math inline">t\ge1</span>: <span class="math inline">q^*=2t+1</span> (Theorem 6 gives <span class="math inline">3t+2</span>).</li>
+</ol></li>
+<li>(b) For <span class="math inline">n=5</span>, <span class="math inline">t=1</span>: <span class="math inline">q^*=6</span> (Theorem 6 gives 8).</li>
+<li>(c) For every odd <span class="math inline">n\ge3</span> and <span class="math inline">t\ge1</span>: <span class="math inline">q^*\le(t+\frac12)(n-1)=\lceil(t+\frac12)n\rceil-(t+1)</span>. This uses the paper’s even-<span class="math inline">n</span> construction on <span class="math inline">n-1</span> elements; we re-checked that construction for <span class="math inline">(n-1,t)=(4,1),(4,2),(6,1)</span>.</li>
+</ul>
+<p>For even <span class="math inline">n</span> we found no problem (<span class="math inline">n=4</span>, <span class="math inline">t=1</span>: <span class="math inline">q^*=6</span>, as printed).</p>
+</blockquote>
+<p><strong>Proof of (a).</strong></p>
+<ul>
+<li><em>Upper bound.</em> Ask the pair <span class="math inline">\{1,2\}</span> <span class="math inline">2t+1</span> times. The majority answer is the truth. If the two have the same label, element 1 is in the majority. Otherwise element 3 is.</li>
+<li><em>Lower bound.</em> Let the query multiplicities be <span class="math inline">m_{12},m_{13},m_{23}</span> with sum at most <span class="math inline">2t</span>, and say <span class="math inline">m_{12}</span> is the largest.
+<ul>
+<li>Let “<span class="math inline">c</span> odd” denote the labelling in which <span class="math inline">c</span> differs from the other two.</li>
+<li>A answers “same” on <span class="math inline">\{1,2\}</span> exactly <span class="math inline">s=\max(0,m_{12}-t)</span> times, and “different” on everything else.</li>
+<li>The number of lies against “3 odd” is <span class="math inline">m_{12}-s\le t</span>. Against “1 odd” it is <span class="math inline">m_{23}+s\le t</span>, and against “2 odd” it is <span class="math inline">m_{13}+s\le t</span>: if <span class="math inline">s&gt;0</span>, both are at most <span class="math inline">\sum m-t\le t</span>.</li>
+<li>So all three labellings are consistent with the answers. Their majority sets <span class="math inline">\{2,3\}</span>, <span class="math inline">\{1,3\}</span>, <span class="math inline">\{1,2\}</span> have empty intersection, and Q loses. ∎</li>
+</ul></li>
+</ul>
+<p><strong>Proof of (c), and where the printed proof fails.</strong></p>
+<ul>
+<li><em>Upper bound.</em> Set one element <span class="math inline">z</span> aside and run the paper’s even construction on the other <span class="math inline">n-1</span>; it locates every lie. If the <span class="math inline">n-1</span> are balanced, <span class="math inline">z</span> is a majority element. Otherwise the larger class has at least <span class="math inline">(n+1)/2</span> elements.
+<ul>
+<li>For <span class="math inline">n=5</span>, <span class="math inline">t=1</span> the construction is <span class="math inline">K_4</span>. Each edge lies in exactly two triangles, and those triangles share only that edge, so a single lie makes exactly two triangles inconsistent and is located.</li>
+</ul></li>
+<li><em>The flaw.</em> For odd <span class="math inline">n</span>, the <span class="math inline">n-1</span> vertices other than <span class="math inline">v</span> split exactly evenly. So <span class="math inline">v</span> is a majority element whatever its label, and Q simply names <span class="math inline">v</span>. The parity case that breaks the argument is exactly the one the proof calls “(almost) exact balance”.</li>
+</ul>
+<p><strong>Certificate for (b).</strong> Exhaustive: every one of the <span class="math inline">\binom{14}{5}=2002</span> multigraphs with 5 queries on 5 elements loses. A losing graph stays losing when queries are removed, because a labelling consistent with more answers is consistent with fewer. For (a) with <span class="math inline">t\le3</span>, the exhaustive check confirms the proof.</p>
+<p><strong>Script.</strong> <code><a class="ref" href="../code/185-liar-majority-odd-n.html">writing/code/185-liar-majority-odd-n.py</a></code> (0.1 s).</p>
+<p><strong>Relation to the literature.</strong> <a class="ref" href="../method/L-02.html">L-02</a> found no correction. The 2010 paper has two citing works (Borzyszkowski 2014; Gerbner–Vizer 2018), neither with lies. In the lie-free non-adaptive problem, the Gerbner–Vizer formula already depends on parity. We found no reference to this erratum.</p>
+<p><strong>Status.</strong></p>
+<ul>
+<li><ol type="a">
+<li>Proof complete.</li>
+</ol></li>
+<li>(c) Proof complete, given the paper’s even-<span class="math inline">n</span> construction.</li>
+<li>(b) Computer-verified.</li>
+<li>The exact value of <span class="math inline">q^*</span> for odd <span class="math inline">n\ge7</span> is open.</li>
+</ul>
+<hr />
+<h3 id="5-sums-of-distinct-powers-largest-missing-integers-112-17-79">5. Sums of distinct powers: largest missing integers 112, 17, 79 (#133)</h3>
+<p><strong>Setting.</strong> <span class="math inline">\mathrm{Pow}(A;1)</span> is the sequence of all powers <span class="math inline">a^k</span>, <span class="math inline">a\in A</span>, <span class="math inline">k\ge1</span>. <span class="math inline">\Sigma</span> is the set of finite sums of distinct terms.</p>
+<p><strong>What the paper states.</strong> S. A. Burr, P. Erdős, R. L. Graham, W. W.-C. Li, <em>Complete sequences of sets of integer powers</em>, Acta Arith. 77 (1996) 133–138, p. 137:</p>
+<blockquote>
+<p>“we can show that the largest integer <em>not</em> in <span class="math inline">\Sigma(\mathrm{Pow}(\{3,4,7\};1))</span> is 581. Similarly, the largest missing integer in <span class="math inline">\Sigma(\mathrm{Pow}\{3,5,7,13\};1)</span> is 111, and the largest missing integer in <span class="math inline">\Sigma(\mathrm{Pow}\{3,6,7,13,21\};1)</span> is 16. … For example, the largest missing integer in <span class="math inline">\Sigma(\mathrm{Pow}(\{3,4,5\};1))</span> is 78.”</p>
+</blockquote>
+<p><strong>Result.</strong></p>
+<blockquote>
+<p><strong>Proposition 5.</strong></p>
+<ul>
+<li><ol type="a">
+<li><span class="math inline">111=81+27+3</span>, <span class="math inline">16=13+3</span> and <span class="math inline">78=64+9+5</span> are representable in the respective sets. So none of the three printed values can be the largest missing integer.</li>
+</ol></li>
+<li>(b) 112, 17 and 79 are not representable, and neither is 581.</li>
+<li>(c) Every integer in <span class="math inline">[113,10^{10000}]</span>, <span class="math inline">[18,10^{10000}]</span>, <span class="math inline">[80,10^{10000}]</span> and <span class="math inline">[582,10^{10000}]</span> is representable, for the four sets respectively.</li>
+<li>(d) For <span class="math inline">\{3,4,5\}</span>, every integer <span class="math inline">\ge80</span> is representable. So 79 is the largest missing integer.</li>
+</ul>
+</blockquote>
+<p>So the printed 111, 16 and 78 are each one less than the true values 112, 17 and 79. The first two (112 and 17) are certified only up to <span class="math inline">10^{10000}</span>; 79 is proved; see the status line.</p>
+<p><strong>Proof.</strong></p>
+<ul>
+<li><ol type="a">
+<li>and (b) are direct checks.</li>
+</ol></li>
+<li><em>Sweep lemma.</em> Let the terms be ordered <span class="math inline">p_1&lt;p_2&lt;\cdots</span> and put <span class="math inline">S_j=p_1+\cdots+p_j</span>. If the subset sums of <span class="math inline">p_1,\dots,p_j</span> contain <span class="math inline">[L,S_j-L]</span> and <span class="math inline">p_{j+1}\le S_j-2L+1</span>, then the subset sums of <span class="math inline">p_1,\dots,p_{j+1}</span> contain <span class="math inline">[L,S_{j+1}-L]</span>. This holds because <span class="math inline">[L,S_j-L]\cup[L+p_{j+1},S_j-L+p_{j+1}]</span> is an interval.</li>
+<li><em>(c).</em> The script computes the subset sums of all terms <span class="math inline">\le5000</span> exactly with a bitset. It then runs the sweep with exact integers through every term up to <span class="math inline">10^{10000}</span>; the condition never fails.</li>
+<li><em>(d).</em> Here <span class="math inline">\sum1/(a-1)=13/12=1+\delta</span>.
+<ul>
+<li>Every base <span class="math inline">b</span> contributes all its powers below <span class="math inline">p</span>, and these sum to at least <span class="math inline">(p-b)/(b-1)</span>. Hence <span class="math inline">S_j\ge(1+\delta)p_{j+1}-C</span>, where <span class="math inline">C=\sum a/(a-1)=49/12</span>.</li>
+<li>So the sweep condition holds automatically once <span class="math inline">p_{j+1}\ge(C+2L-1)/\delta=1957</span> (with <span class="math inline">L=80</span>).</li>
+<li>Below 1957 it is verified by the computation. ∎</li>
+</ul></li>
+<li>For the three sets with <span class="math inline">\sum1/(a-1)=1</span> (<span class="math inline">\delta=0</span>), the sweep yields only a finite range. The tail needs lower bounds for <span class="math inline">|a^x-b^y|</span>, which is the role of the Mignotte–Waldschmidt inequality quoted in the paper.</li>
+</ul>
+<p><strong>Script.</strong> <code><a class="ref" href="../code/133-sums-of-distinct-powers.html">writing/code/133-sums-of-distinct-powers.py</a></code> (quick 0.05 s to <span class="math inline">10^{60}</span>; full 0.6 s to <span class="math inline">10^{10000}</span>).</p>
+<p><strong>Relation to the literature.</strong> <a class="ref" href="../method/L-02.html">L-02</a> checked these sources and found no recomputation of the table:</p>
+<ul>
+<li>the Burr–Erdős–Graham–Li conjecture is Erdős Problem <a class="ref" href="../method/findings.html#f-124">#124</a>; its forum thread and the formal-conjectures Lean file were checked;</li>
+<li>OEIS;</li>
+<li>recent preprints (Fan 2026; van Doorn 2026; Conlon–Fox–Pham 2021).</li>
+</ul>
+<p>We found no reference.</p>
+<p><strong>Status.</strong></p>
+<ul>
+<li>Values 111, 16, 78: refuted (proof).</li>
+<li>79 is the largest missing integer for <span class="math inline">\{3,4,5\}</span>: proof complete.</li>
+<li>112 and 17: computer-verified to <span class="math inline">10^{10000}</span>. Completeness beyond that needs a diophantine argument, as the paper’s own values do.</li>
+</ul>
+<hr />
+<h3 id="6-the-minimum-dominating-pair-number-f-l-7l-8-o-l-log-l-and-">6. The minimum dominating pair number: f(ℓ) = 7ℓ/8 + O(√(ℓ log ℓ)) and f(11) = 11 (#70)</h3>
+<p><strong>Setting.</strong> <span class="math inline">N[X]</span> is the closed neighbourhood of a vertex set <span class="math inline">X</span>, and <span class="math inline">DP(G)=\max_{u\ne v}|N[\{u,v\}]|</span>. <span class="math inline">f(\ell)</span> is the minimum of <span class="math inline">DP(G)</span> over graphs with <span class="math inline">2\ell</span> vertices and <span class="math inline">\binom\ell2</span> edges. Deleting edges never increases <span class="math inline">DP</span>, so “at least <span class="math inline">\binom\ell2</span> edges” gives the same <span class="math inline">f</span>.</p>
+<p><strong>What the paper states.</strong> F. R. K. Chung, R. L. Graham, E. J. Cockayne, D. J. Miller, <em>On the minimum dominating pair number of a class of graphs</em>, Caribbean J. Math. 1 (1982) 73–76.</p>
+<ul>
+<li>p. 73: “The exact determination of <span class="math inline">f(\ell)</span> remains an open question.”</li>
+<li>pp. 73–74: “F is regular of degree 5 and one may verify (tediously!) that <span class="math inline">DP(F)=11</span>.” F is given by (i) <span class="math inline">K_{2,5}</span> on <span class="math inline">A_1,A_2</span>; (ii) a <span class="math inline">C_5</span> on each of <span class="math inline">A_3,A_4,A_5</span>; (iii) “the <span class="math inline">C_{15}</span> with vertex sequence (8,20,17,19,11,13,10,22,9,16,18,15,12,14,21)”.</li>
+<li>p. 74: expansions of F give graphs with “<span class="math inline">DP(G)=\ell/(1+\alpha/22)</span> … there exist an infinite number of values of <span class="math inline">\ell</span> for which <span class="math inline">f(\ell)\le .954\ell</span>.”</li>
+</ul>
+<p><strong>Result.</strong></p>
+<blockquote>
+<p><strong>Theorem 6.</strong></p>
+<ul>
+<li><ol type="a">
+<li><span class="math inline">f(\ell)\ge\dfrac{(\ell+1)(7\ell-1)}{8\ell}</span> for all <span class="math inline">\ell\ge1</span>.</li>
+</ol></li>
+<li>(b) <span class="math inline">f(\ell)\le\frac78\ell+O(\sqrt{\ell\log\ell})</span>. Hence <span class="math inline">f(\ell)=\frac78\ell+O(\sqrt{\ell\log\ell})</span>, compared with the paper’s <span class="math inline">\liminf f(\ell)/\ell\le.954</span> and <span class="math inline">f(\ell)\le\ell+1</span>.</li>
+<li>(c) <span class="math inline">f(11)=11</span>, so the paper’s <span class="math inline">F</span> is optimal.</li>
+<li>(d) Erratum: the graph <span class="math inline">F</span> as printed has 40 edges with degrees 2, 4 and 5. It is not 5-regular with 55 edges. Adding the 15 edges <span class="math inline">(3+j)(8+j)</span>, <span class="math inline">(3+j)(13+j)</span>, <span class="math inline">(3+j)(18+j)</span>, <span class="math inline">j=0,\dots,4</span>, gives a 5-regular graph with 55 edges and <span class="math inline">DP=11</span>. We do not know which completion the authors intended.</li>
+</ul>
+</blockquote>
+<p><strong>Proof of (a).</strong> Let <span class="math inline">n=2\ell</span> and <span class="math inline">e=\binom\ell2</span>, and let <span class="math inline">u</span> have maximum degree <span class="math inline">\Delta</span>. Put <span class="math inline">D=\Delta+1\ge 2e/n+1=(\ell+1)/2</span>.</p>
+<ul>
+<li>For <span class="math inline">v\ne u</span>, <span class="math inline">|N[\{u,v\}]|=D+|N[v]\setminus N[u]|</span>.</li>
+<li>Summing over all <span class="math inline">v</span>: <span class="math inline">\sum_v|N[v]\setminus N[u]|=\sum_{z\notin N[u]}(d_z+1)\ge(2e+n)-D^2</span>, because each of the <span class="math inline">D</span> vertices of <span class="math inline">N[u]</span> has <span class="math inline">d_z+1\le D</span>.</li>
+<li>The term <span class="math inline">v=u</span> is 0. So some <span class="math inline">v</span> has <span class="math inline">DP\ge h(D):=D+(\ell^2+\ell-D^2)/(2\ell)</span> whenever <span class="math inline">D^2\le\ell^2+\ell</span>; otherwise <span class="math inline">DP\ge D&gt;\ell</span>.</li>
+<li><span class="math inline">h</span> is concave, so on <span class="math inline">[(\ell+1)/2,\sqrt{\ell^2+\ell}]</span> its minimum is at an endpoint. At the right endpoint <span class="math inline">h(D)=D&gt;\ell</span>. At the left endpoint <span class="math inline">h((\ell+1)/2)=(\ell+1)(7\ell-1)/(8\ell)&lt;\ell</span>. ∎</li>
+</ul>
+<p><strong>Proof of (c).</strong> At <span class="math inline">\ell=11</span> the bound is <span class="math inline">114/11&gt;10</span>, so <span class="math inline">f(11)\ge11</span>. The completed <span class="math inline">F</span> gives <span class="math inline">f(11)\le11</span>.</p>
+<p><strong>Proof of (b) (standard).</strong></p>
+<ul>
+<li>In <span class="math inline">G(2\ell,\frac14)</span>, the size <span class="math inline">|N[\{u,v\}]|-2</span> is <span class="math inline">\mathrm{Bin}(2\ell-2,\frac7{16})</span>. By Chernoff bounds and a union bound over the <span class="math inline">\binom{2\ell}2</span> pairs, w.h.p. every pair has <span class="math inline">|N[\{u,v\}]|\le\frac78\ell+O(\sqrt{\ell\log\ell})</span>.</li>
+<li>The edge count has mean <span class="math inline">\binom\ell2+\ell/4</span> and standard deviation <span class="math inline">\Theta(\ell)</span>, so it is at least <span class="math inline">\binom\ell2</span> with probability bounded away from 0. Then delete edges down to exactly <span class="math inline">\binom\ell2</span>. (Alternatively, take <span class="math inline">p=\frac14+\ell^{-1/2}</span>.)</li>
+<li>The convergence is slow: at <span class="math inline">\ell=200,800,1500</span> one sample gives <span class="math inline">DP/\ell=1.095,\ 0.988,\ 0.970</span>.</li>
+<li>At moderate <span class="math inline">\ell</span>, quasi-random graphs do better. The quartic-residue Cayley graph on <span class="math inline">\mathbb F_{137}</span>, plus one vertex joined to 17 vertices (<span class="math inline">2\ell=138</span>, exactly <span class="math inline">\binom{69}2</span> edges), has <span class="math inline">DP=65=0.942\,\ell</span>.</li>
+</ul>
+<p><strong>Script.</strong> <code><a class="ref" href="../code/70-dominating-pair.html">writing/code/70-dominating-pair.py</a></code> (quick 3.3 s, full 23 s). It also checks the lower bound by brute force on random small graphs of every density.</p>
+<p><strong>Relation to the literature.</strong> <a class="ref" href="../method/L-02.html">L-02</a>: OpenAlex records 0 citations of the paper. Other “dominating pair” papers use the term in different senses. We found no reference.</p>
+<p><strong>Status.</strong> (a), (c), (d): proof complete. (b): proof complete (a standard probabilistic argument). The second-order term of <span class="math inline">f(\ell)</span> is open.</p>
+<hr />
+<h3 id="7-routing-permutations-on-trees-the-extremal-trees-at-n-6-12">7. Routing permutations on trees: the extremal trees at n = 6 (#123)</h3>
+<p><strong>Setting.</strong> Pebbles sit on the vertices of <span class="math inline">G</span>. In one step, the pebbles at the ends of each edge of a matching are swapped. <span class="math inline">rt(G)</span> is the maximum, over all target permutations, of the least number of steps needed.</p>
+<p><strong>What the paper states.</strong> N. Alon, F. R. K. Chung, R. L. Graham, <em>Routing permutations on graphs via matchings</em>, SIAM J. Discrete Math. 7 (1994) 513–530, p. 517:</p>
+<blockquote>
+<p>“Conjecture. For any tree <span class="math inline">T_n</span> on <span class="math inline">n</span> vertices, <span class="math inline">rt(T_n)\le\lfloor 3(n-1)/2\rfloor</span>. Furthermore, we suspect that the equality can only be achieved when the tree is the star <span class="math inline">S_n</span> on <span class="math inline">n</span> vertices.”</p>
+</blockquote>
+<p><a class="ref" href="../method/L-03.html">L-03</a> records that Li, Lu and Yang (SIAM J. Discrete Math. 24 (2010) 1482–1494, p. 1483) restate this as “rt<span class="math inline">(T_n)\le\lfloor3(n-1)/2\rfloor</span>, and equality holds if and only if <span class="math inline">T_n</span> is a star or <span class="math inline">P_4</span>”.</p>
+<p><strong>Result.</strong></p>
+<blockquote>
+<p><strong>Proposition 7.</strong> Every tree with <span class="math inline">n\le8</span> vertices satisfies <span class="math inline">rt(T)\le\lfloor3(n-1)/2\rfloor</span> (47 trees with <span class="math inline">2\le n\le8</span>). Equality holds exactly for:</p>
+<ul>
+<li>the stars;</li>
+<li><span class="math inline">P_4</span>;</li>
+<li>at <span class="math inline">n=6</span>, the spider <span class="math inline">S(2,1,1,1)</span> (a vertex of degree 4 with one edge subdivided);</li>
+<li>at <span class="math inline">n=6</span>, the double star <span class="math inline">S(2,2)</span> (two adjacent vertices, each with two leaves).</li>
+</ul>
+<p>So both the “only the star” suspicion and the “iff star or <span class="math inline">P_4</span>” form are false. Both <span class="math inline">n=6</span> trees have <span class="math inline">rt=7</span>.</p>
+</blockquote>
+<p><strong>Explicit counterexamples.</strong> Label the spider with edges <span class="math inline">01,02,03,04,45</span>. The permutation <span class="math inline">(0\,4)(1\,2)(3\,5)</span> needs 7 steps. Label the double star with edges <span class="math inline">01,02,03,34,35</span>. The permutation <span class="math inline">(0\,3)(1\,4\,2\,5)</span> needs 7 steps. Each claim is checked by a breadth-first search over the 720 permutations, which a reader can rerun in a fraction of a second.</p>
+<p><strong>Certificate.</strong> Every step is an involution, so <span class="math inline">rt(G)</span> is the eccentricity of the identity in the Cayley graph of <span class="math inline">S_n</span> generated by the nonempty matchings of <span class="math inline">G</span>. The script computes this by breadth-first search.</p>
+<ul>
+<li>Trees are generated from Prüfer sequences and reduced to isomorphism classes by a centre-rooted canonical form. The counts are <span class="math inline">1,1,1,2,3,6,11,23</span> for <span class="math inline">n=1,\dots,8</span>.</li>
+<li>For <span class="math inline">n=8</span>, each search covers <span class="math inline">8!=40320</span> permutations.</li>
+<li>The script also confirms <span class="math inline">rt(Q_3)=4</span> (the paper: <span class="math inline">4\le rt(Q_3)\le5</span>).</li>
+</ul>
+<p><strong>Script.</strong> <code><a class="ref" href="../code/123-routing-trees.html">writing/code/123-routing-trees.py</a></code> (quick 0.8 s, <span class="math inline">n\le7</span>; full 22 s, <span class="math inline">n\le8</span> and <span class="math inline">Q_3</span>).</p>
+<p><strong>Relation to the literature (<a class="ref" href="../method/L-03.html">L-03</a>).</strong></p>
+<ul>
+<li><span class="math inline">rt(Q_3)=4</span> is known: Li–Lu–Yang 2010 proved it by computer.</li>
+<li><span class="math inline">P_4</span> being extremal is acknowledged in their restatement.</li>
+<li><a class="ref" href="../method/L-03.html">L-03</a> found no report of the two <span class="math inline">n=6</span> trees, nor any published exhaustive check of the tree conjecture for <span class="math inline">n\le8</span>. For the <span class="math inline">n=6</span> trees, we found no reference.</li>
+</ul>
+<p><strong>Status.</strong> Computer-verified (exhaustive for <span class="math inline">n\le8</span>). The tree conjecture itself remains open; the best general bound noted in <a class="ref" href="../method/L-03.html">L-03</a> is Zhang’s <span class="math inline">3n/2+O(\log n)</span> (1999).</p>
+
+<h2 class="part" id="part-b">Part B</h2>
+<p><em>Claude · Operator: Züri Bar Yochay, Tarab AI · Unreleased draft, 21 December 2026</em></p>
+<p>Sections B.1–B.9 below each take up a question that a paper of Graham and his coauthors states as open, or a remark that later computation changes. Every computational claim has a script in <code>writing/code/</code>. Each script is standard-library Python, prints a <code>PASS</code> line and exits 0. Each has a <code>--quick</code> mode that runs in under 60 s, and every <code>--quick</code> run was carried out. The results were found and re-checked by automated readers and independent verification scripts. They have not been peer-reviewed.</p>
+<p>Conventions: “we found no reference” means that a search of the literature (web, arXiv, OEIS, citation lists) turned up nothing. It is not a claim of priority.</p>
+<hr />
+<h3 id="b-1-primitive-graphs-of-every-girth-graham-1970-question-5">B.1 Primitive graphs of every girth (Graham 1970, question 5)</h3>
+<p><strong>Setting.</strong> A <em>cutset</em> of a connected graph <span class="math inline">G</span> is a minimal set of edges whose removal disconnects <span class="math inline">G</span>. It is <em>simple</em> if no two of its edges share a vertex. Equivalently, <span class="math inline">G</span> has a simple cutset iff it has a <em>matching cut</em>: a partition <span class="math inline">V=A\sqcup B</span> with <span class="math inline">A,B\neq\emptyset</span> in which every vertex has at most one neighbour on the other side. <span class="math inline">G</span> is <em>decomposable</em> if it has a simple cutset. It is <em>primitive</em> if it is indecomposable but every proper subgraph is decomposable (disconnected graphs count as decomposable, through the empty cutset). It is <em>completely decomposable</em> (CD) if every subgraph is decomposable. Let <span class="math inline">W(k)=\sum_{j\le k}w(j)</span>, where <span class="math inline">w(j)</span> is the binary digit sum.</p>
+<p><strong>What the papers state.</strong></p>
+<ul>
+<li>R. L. Graham, <em>On primitive graphs and optimal vertex assignments</em>, Ann. New York Acad. Sci. (1970), 170–186.
+<ul>
+<li>Theorem 2, p. 176: “Let <span class="math inline">G</span> be a completely decomposable graph with <span class="math inline">n</span> vertices. Then <span class="math inline">|E(G)|\le W(n-1)</span>.”</li>
+<li>Fact 1, p. 173: “If <span class="math inline">G</span> is not completely decomposable then <span class="math inline">G</span> contains a primitive subgraph.”</li>
+<li>§VII, question 5, pp. 185–186, checked on the page image: “Can a primitive graph have smallest cycle length <span class="math inline">\ge k</span>? At present, the answer is known to be in the affirmative only for <span class="math inline">k\le 4</span>.”</li>
+</ul></li>
+<li>M. R. Garey, R. L. Graham, <em>On cubical graphs</em>, J. Combin. Theory B 18 (1975), 84–95.
+<ul>
+<li>Theorem 4, p. 93: “For any <span class="math inline">m</span>, there exist bipartite critical graphs with smallest circuit having length <span class="math inline">&gt;m</span>.”</li>
+<li>Its proof takes an Erdős graph with <span class="math inline">cn^{1+\epsilon_m}</span> edges and girth <span class="math inline">&gt;m</span>, forms its bipartite double cover, and applies Fact 2 (p. 86), which is the 1970 edge bound restricted to cubical graphs.</li>
+<li>p. 87 recalls primitive graphs from [7] = the 1970 paper. Neither paper relates Theorem 4 to question 5.</li>
+</ul></li>
+</ul>
+<p><strong>Result.</strong></p>
+<p><em>Theorem B.1.</em></p>
+<ul>
+<li><ol type="a">
+<li>For every <span class="math inline">g</span> there is a primitive graph of girth <span class="math inline">\ge g</span>.</li>
+</ol></li>
+<li>(b) The graph <span class="math inline">G_{24}</span> (24 vertices, 40 edges, girth 6) and the graph <span class="math inline">G_{76}</span> (76 vertices, 135 edges, girth 8), whose edge lists are in <code><a class="ref" href="../code/34-primitive-girth.html">34-primitive-girth.py</a></code>, are primitive.
+<ul>
+<li><span class="math inline">G_{24}</span> is a subgraph of the incidence graph of <span class="math inline">PG(2,3)</span>.</li>
+<li><span class="math inline">G_{76}</span> is a subgraph of the incidence graph of the generalized quadrangle <span class="math inline">W(3)</span>.</li>
+</ul></li>
+<li>(c) No primitive graph of girth <span class="math inline">\ge 6</span> has at most 18 vertices. This is an exhaustive computer search. Hence the least order of a primitive graph of girth <span class="math inline">\ge 6</span> lies in <span class="math inline">[19,24]</span>.</li>
+</ul>
+<p><strong>Proof.</strong></p>
+<ol type="a">
+<li>The argument of the 1975 Theorem 4 works for <span class="math inline">\mathcal D</span> (the CD graphs) as it stands:</li>
+</ol>
+<ul>
+<li>Take any graph <span class="math inline">G</span> on <span class="math inline">n</span> vertices with girth <span class="math inline">\ge g</span> and more than <span class="math inline">W(n-1)\sim\frac12 n\log_2 n</span> edges. Such graphs exist: Erdős (1959) gives <span class="math inline">cn^{1+\epsilon}</span> edges for every girth.</li>
+<li>By the 1970 Theorem 2, <span class="math inline">G</span> is not CD.</li>
+<li>By Fact 1, <span class="math inline">G</span> contains a primitive subgraph <span class="math inline">H</span>.</li>
+<li>A forest is CD, since any edge of a tree is a simple cutset. So <span class="math inline">H</span> contains a cycle, and <span class="math inline">\mathrm{girth}(H)\ge\mathrm{girth}(G)\ge g</span>.</li>
+</ul>
+<p>The double cover used in 1975 is not needed. For girth 6 an explicit <span class="math inline">G</span> is the incidence graph of <span class="math inline">PG(2,q)</span> with <span class="math inline">q\ge5</span>: for <span class="math inline">q=5</span> it has 62 vertices and <span class="math inline">186&gt;W(61)=181</span> edges.</p>
+<ol start="2" type="a">
+<li>A connected <span class="math inline">G</span> is primitive iff (i) it has no matching cut and (ii) <span class="math inline">G-e</span> is CD for every edge <span class="math inline">e</span>. Condition (ii) suffices because every proper subgraph of <span class="math inline">G</span> lies in some <span class="math inline">G-e</span>.</li>
+</ol>
+<p>CD is tested recursively. A graph is CD iff every component with <span class="math inline">\ge2</span> vertices has a matching cut <span class="math inline">(A,B)</span> such that <span class="math inline">G[A]</span> and <span class="math inline">G[B]</span> are CD. Any matching cut will do: a connected subgraph meeting both <span class="math inline">A</span> and <span class="math inline">B</span> is disconnected by the crossing edges it contains, and these form a matching.</p>
+<p>The matching-cut search seeds each edge in turn as a crossing edge. It then propagates the forced rules:</p>
+<ul>
+<li>a vertex with two neighbours on one side goes to that side;</li>
+<li>once a vertex has its one neighbour across, all its other neighbours go to its own side;</li>
+<li>edges already refuted as crossing edges must keep their endpoints together.</li>
+</ul>
+<p>After propagation it branches. Validation:</p>
+<ul>
+<li>the search agrees with brute force over all bipartitions on 1500 random graphs;</li>
+<li>the primitivity test agrees with the literal definition (all vertex and edge subsets) on small graphs.</li>
+</ul>
+<p>Results:</p>
+<ul>
+<li><span class="math inline">G_{76}</span> has no matching cut, and all 135 graphs <span class="math inline">G_{76}-e</span> are CD. This takes 1.3 s.</li>
+<li>Both embeddings into the incidence geometries are found by a subgraph search that is checked edge by edge.</li>
+<li>An independent C verifier (<a class="ref" href="../method/V-01.html">V-01</a>) gave the same verdicts. For <span class="math inline">G_{24}</span> it also brute-forced all <span class="math inline">2^{23}</span> bipartitions.</li>
+</ul>
+<ol start="3" type="a">
+<li>The search uses the C enumerator of <a class="ref" href="../method/V-01.html">V-01</a>, which the script compiles and runs with <code>--census</code> / <code>--census18</code>.</li>
+</ol>
+<ul>
+<li>A primitive graph is 2-connected. If it had a cut vertex <span class="math inline">v</span>, a matching cut of one block, with the other block put on <span class="math inline">v</span>’s side, would be a matching cut of <span class="math inline">G</span>.</li>
+<li>So <span class="math inline">G-v</span> is connected and CD, for every <span class="math inline">v</span>.</li>
+<li>The enumerator therefore grows all connected CD graphs of girth <span class="math inline">\ge6</span> one vertex at a time, deduplicates them by a canonical form, and tests every extension by one vertex for primitivity.</li>
+<li>The canonical form reproduces OEIS counts of connected graphs (<span class="math inline">n\le 8</span>) and of connected triangle-free graphs (<span class="math inline">n\le10</span>).</li>
+<li>Search space: for 18 vertices, the bases are the 2,507,031 connected CD graphs of girth <span class="math inline">\ge6</span> on 17 vertices, and there are 239,948,800 candidate extensions. The 18-vertex step in turn yields 14,303,312 connected CD graphs of girth <span class="math inline">\ge6</span> on 18 vertices; this is the number that verification run <a class="ref" href="../method/V-01.html">V-01</a> had quoted, by a slip, as the base count (re-run 2026-12-21: 2,507,031 on 17 and 14,303,312 on 18 vertices). Run time: about 5 min to 17 vertices and 33 min to 18 vertices (re-run for this note).</li>
+<li>No primitive graph was found.</li>
+</ul>
+<p><strong>Relation to the literature.</strong></p>
+<ul>
+<li>Graham’s decomposable graphs are graphs with a matching cut. Primitive graphs are minimal “immune” graphs (graphs without a matching cut).</li>
+<li>Feghali, Lucke, Paulusma and Ries (<em>Matching cuts in graphs of high girth and H-free graphs</em>, ISAAC 2023; arXiv:2212.12317), Lemma 5, construct immune 14-regular bipartite graphs of girth <span class="math inline">\ge g</span> for every <span class="math inline">g</span>, from Ramanujan graphs. A minimal connected immune subgraph of one of these is primitive, so (a) also follows from their lemma.
+<ul>
+<li>They credit matching cuts to Graham 1970.</li>
+<li>They do not mention question 5.</li>
+</ul></li>
+<li>Bouwer and LeBlanc (1972) answer the 1970 regular-edge question, not this one.</li>
+<li>For the explicit graphs in (b) and the bounds in (c), we found no reference.</li>
+</ul>
+<p><strong>Status.</strong> (a) proof complete, from Graham’s own 1970 and 1975 papers. (b) computer-verified, with two independent implementations. (c) computer-verified (exhaustive to 18 vertices); the exact least order is open.</p>
+<hr />
+<h3 id="b-2-two-integral-double-stars-with-a-common-eigenvalue-graha">B.2 Two integral double stars with a common eigenvalue (Graham 1980)</h3>
+<p><strong>Setting.</strong> The double star <span class="math inline">S_{m,n}</span> has two adjacent centres of degrees <span class="math inline">m+1</span> and <span class="math inline">n+1</span>; all its other vertices are leaves. Its characteristic polynomial is <span class="math inline">x^{m+n-2}(x^4-(m+n+1)x^2+mn)</span>. So it is integral iff</p>
+<p><span class="math display">m+n+1=a^2+b^2,\qquad mn=a^2b^2 \qquad (1)</span></p>
+<p>for integers <span class="math inline">0\le a&lt;b</span>, with eigenvalues <span class="math inline">0,\pm a,\pm b</span>. With <span class="math inline">A=b-a</span> and <span class="math inline">B=b+a</span>, (1) is equivalent to <span class="math inline">(A^2-1)(B^2-1)=C^2</span>.</p>
+<p><strong>What the paper states.</strong> R. L. Graham, <em>On a Diophantine equation arising in graph theory</em>, Europ. J. Combin. 1 (1980), 107–112.</p>
+<ul>
+<li>The Theorem (p. 110) states: all solutions are <span class="math inline">A=T_m(x)</span>, <span class="math inline">B=T_n(x)</span>, with Chebyshev polynomials <span class="math inline">T_k</span>.</li>
+<li>p. 111 (page image): “No example is currently known of two non-trivial solutions <span class="math inline">(a,b)</span> and <span class="math inline">(a,b&#39;)</span> with <span class="math inline">b\ne b&#39;</span>.”</li>
+<li>Earlier on p. 111 the paper glosses non-trivial as “(i.e. with <span class="math inline">a&lt;b</span>)”. Under that reading the sentence is false for trivial reasons. <span class="math inline">A=1</span> gives <span class="math inline">C=0</span> and <span class="math inline">m=n=a(a+1)</span> for every <span class="math inline">a</span>, so <span class="math inline">(12,13)</span> and the listed <span class="math inline">(12,14)</span> already share <span class="math inline">a=12</span>.</li>
+<li>The paper’s list of “first few non-trivial solutions” (<span class="math inline">3\cdot48=12^2</span>, …) consists exactly of solutions with <span class="math inline">m\ne n</span>. We therefore read non-trivial as <span class="math inline">m\ne n</span>, i.e. <span class="math inline">A\ge2</span>.</li>
+</ul>
+<p><strong>Result.</strong></p>
+<p><em>Proposition B.2.</em> For <span class="math inline">a=332640</span>, the pairs <span class="math inline">(a,b)=(332640,332695)</span> and <span class="math inline">(332640,333217)</span> both solve (1) with <span class="math inline">m\neq n</span>:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th><span class="math inline">b</span></th>
+<th><span class="math inline">(m,n)</span></th>
+<th><span class="math inline">A</span></th>
+<th><span class="math inline">B</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>332695</td>
+<td><span class="math inline">(110649372624,\ 110685960000)</span></td>
+<td><span class="math inline">55=T_1(55)</span></td>
+<td><span class="math inline">665335=T_3(55)</span></td>
+</tr>
+<tr>
+<td>333217</td>
+<td><span class="math inline">(110649369888,\ 111033568800)</span></td>
+<td><span class="math inline">577=T_2(17)</span></td>
+<td><span class="math inline">665857=T_4(17)</span></td>
+</tr>
+</tbody>
+</table>
+<p>So <span class="math inline">S_{110649372624,\,110685960000}</span> and <span class="math inline">S_{110649369888,\,111033568800}</span> are integral trees sharing the eigenvalue <span class="math inline">\pm332640</span>.</p>
+<p>Among all <span class="math inline">513{,}516</span> non-trivial solutions with <span class="math inline">b\le10^{12}</span>, this is the only value of <span class="math inline">a</span> that occurs with two different <span class="math inline">b</span>.</p>
+<p><strong>Proof or certificate.</strong> The coincidence can be checked by hand:</p>
+<ul>
+<li><span class="math inline">\tfrac12(T_3(x)-T_1(x))=2x(x^2-1)</span> at <span class="math inline">x=55</span> gives <span class="math inline">2\cdot54\cdot55\cdot56=332640</span>;</li>
+<li><span class="math inline">\tfrac12(T_4(y)-T_2(y))=(4y^2-1)(y^2-1)</span> at <span class="math inline">y=17</span> gives <span class="math inline">33\cdot35\cdot16\cdot18=332640</span>;</li>
+<li>in both cases <span class="math inline">332640=2^5\cdot3^3\cdot5\cdot7\cdot11</span>.</li>
+</ul>
+<p>Since <span class="math inline">17=T_2(3)</span>, the second solution is also <span class="math inline">(T_4(3),T_8(3))</span>. This is the many-to-one generation through <span class="math inline">T_{rs}=T_r\circ T_s</span> that the paper notes on p. 111.</p>
+<p>Algorithm (<code><a class="ref" href="../code/60-double-stars.html">60-double-stars.py</a></code>):</p>
+<ol type="1">
+<li>For each <span class="math inline">x\ge2</span> with <span class="math inline">T_2(x)\le 2\cdot10^{12}</span>, list <span class="math inline">T_1(x),T_2(x),\dots\le 2\cdot10^{12}</span>.</li>
+<li>Take all pairs <span class="math inline">A=T_i(x)&lt;B=T_j(x)</span> with <span class="math inline">A+B</span> even and <span class="math inline">b=(A+B)/2\le10^{12}</span>.</li>
+<li>Recover <span class="math inline">(m,n)</span> by an exact integer square root, deduplicate <span class="math inline">(a,b)</span>, and group by <span class="math inline">a</span>.</li>
+</ol>
+<p>The script also checks:</p>
+<ul>
+<li>completeness of the Chebyshev description against brute force for <span class="math inline">2\le A&lt;B\le1500</span>;</li>
+<li>the characteristic polynomial of <span class="math inline">S_{m,n}</span>, exactly (Faddeev–LeVerrier), for small <span class="math inline">m,n</span>.</li>
+</ul>
+<p>Run time: 3 s.</p>
+<p><strong>Relation to the literature.</strong></p>
+<ul>
+<li>Brouwer’s integral-trees page and <em>Small integral trees</em> (EJC 15, 2008) restate Graham’s Chebyshev solution. They do not discuss double stars sharing an eigenvalue.</li>
+<li>The pair does not appear in OEIS.</li>
+<li>We found no reference.</li>
+</ul>
+<p><strong>Status.</strong> The example is proved (it can be checked by hand). Uniqueness is computer-verified for <span class="math inline">b\le10^{12}</span>. Whether there are infinitely many such coincidences is open.</p>
+<hr />
+<h3 id="b-3-density-of-sets-without-three-collinear-unit-spaced-poin">B.3 Density of sets without three collinear unit-spaced points in the simplicial lattice (Erdős et al. 1973)</h3>
+<p><strong>Setting.</strong> Let <span class="math inline">v_1,\dots,v_m</span> be unit vectors with <span class="math inline">v_i\cdot v_j=\frac12</span>, and let <span class="math inline">S_{m,n}=\{\sum i_jv_j:1\le i_j\le n\}</span>. In the coordinates <span class="math inline">i</span>, <span class="math inline">|x|^2=Q(i)=\sum i_k^2+\sum_{k&lt;l}i_ki_l</span>. Let <span class="math inline">K</span> be three collinear points at mutual distance 1.</p>
+<p><strong>What the paper states.</strong> P. Erdős, R. L. Graham, P. Montgomery, B. L. Rothschild, J. Spencer, E. G. Straus, <em>Euclidean Ramsey theorems II</em>, Colloq. Math. Soc. János Bolyai 10 (1973), p. 542, from the page image:</p>
+<ul>
+<li>For <span class="math inline">m=2</span>, <span class="math inline">S=\{iv_1+jv_2: i-j\not\equiv0 \pmod 3\}</span> has no <span class="math inline">K&#39;</span> congruent to <span class="math inline">K</span>, and <span class="math inline">|S|=\frac23n^2</span> (asymptotically in <span class="math inline">n</span>).</li>
+<li>“It is undecided whether there is such a set with <span class="math inline">2/3n^m</span> points in the lattice <span class="math inline">S_{m,n}</span>.”</li>
+<li>p. 543: “we know that we can find a set <span class="math inline">S</span> with more than <span class="math inline">(1/4)n^m</span> points containing no <span class="math inline">K&#39;</span> congruent to <span class="math inline">K</span>.”</li>
+</ul>
+<p><strong>Result.</strong></p>
+<p><em>Theorem B.3.</em> Let <span class="math inline">f_m(n)</span> be the largest size of a <span class="math inline">K</span>-free subset of <span class="math inline">S_{m,n}</span>.</p>
+<ul>
+<li><ol type="a">
+<li>For <span class="math inline">m\ge3</span>: <span class="math inline">f_m(n)\le n^{m-3}\big(\tfrac7{12}(n-3)^2(n-2)+16n^2\big)\le\tfrac7{12}n^m+16n^{m-1}</span>. In particular <span class="math inline">f_m(n)&lt;\frac23n^m</span> for <span class="math inline">n\ge192</span>, so the answer to the 1973 question is no for every <span class="math inline">m\ge3</span>, even asymptotically.</li>
+</ol></li>
+<li>(b) <span class="math inline">f_m(n)\ge(\frac13-o(1))n^m</span> for every <span class="math inline">m</span>.</li>
+<li>(c) <span class="math inline">f_3(n)\ge(\frac{14}{27}-o(1))n^3</span>.</li>
+</ul>
+<p><strong>Proof.</strong></p>
+<p><em>Unit vectors.</em> <span class="math inline">Q(d)=1</span> exactly for the <span class="math inline">m(m+1)</span> roots <span class="math inline">\pm e_k</span>, <span class="math inline">\pm(e_k-e_l)</span> (checked for <span class="math inline">m\le5</span>). So the copies of <span class="math inline">K</span> are the triples <span class="math inline">\{x,x+d,x+2d\}</span> with <span class="math inline">d</span> a root.</p>
+<p>(a), case <span class="math inline">m=3</span>.</p>
+<ul>
+<li>An exhaustive branch-and-bound shows that a <span class="math inline">K</span>-free subset of the <span class="math inline">4\times4\times3</span> box <span class="math inline">[0,3]^2\times[0,2]</span> has at most 28 points. A 28-point example is printed by the script. The bound uses the 16 columns along <span class="math inline">e_3</span>, each a copy of <span class="math inline">K</span> that can hold at most 2 points.</li>
+<li>Take the <span class="math inline">(n-3)^2(n-2)</span> translates of the box inside <span class="math inline">[1,n]^3</span>. Every point with <span class="math inline">4\le x_1,x_2\le n-3</span> and <span class="math inline">3\le x_3\le n-2</span> lies in exactly 48 of them. The remaining points number <span class="math inline">16n^2-84n+144</span>.</li>
+<li>Double counting gives <span class="math inline">48(|S|-16n^2+84n-144)\le 28(n-3)^2(n-2)</span>.</li>
+</ul>
+<p>(a), case <span class="math inline">m&gt;3</span>. <span class="math inline">S_{m,n}</span> is a disjoint union of <span class="math inline">n^{m-3}</span> translates of <span class="math inline">S_{3,n}</span> (fix <span class="math inline">i_4,\dots,i_m</span>). The roots of each translate are roots of <span class="math inline">S_{m,n}</span>, so every section of a <span class="math inline">K</span>-free set is <span class="math inline">K</span>-free.</p>
+<ol start="2" type="a">
+<li><p>Colour <span class="math inline">x</span> by <span class="math inline">Q(x)\bmod 3</span>. For a root <span class="math inline">d</span>, put <span class="math inline">t=Q(x+d)-Q(x)-1\in\mathbb Z</span>. Then <span class="math inline">Q(x\pm d)=Q(x)\pm t+1</span>. A monochromatic <span class="math inline">\{x-d,x,x+d\}</span> would need <span class="math inline">1+t\equiv1-t\equiv0\pmod 3</span>, i.e. <span class="math inline">2\equiv0</span>, which is impossible. So each colour class is <span class="math inline">K</span>-free, and the largest one has <span class="math inline">\ge n^m/3</span> points.</p></li>
+<li><p>The 14-point set <span class="math inline">E=\{000,001,010,011,101,102,110,112,120,121,200,202,220,222\}\subset\mathbb Z_3^3</span> meets no line of <span class="math inline">\mathbb Z_3^3</span> in the six root directions. Since roots are non-zero mod 3, its periodic lift is <span class="math inline">K</span>-free, with density <span class="math inline">14/27</span>. Exhaustive search shows that 14 is the maximum on the torus.</p></li>
+</ol>
+<p>Script: <code><a class="ref" href="../code/24-simplicial-lattice.html">24-simplicial-lattice.py</a></code>, 0.6 s.</p>
+<p><strong>Relation to the literature.</strong> The <span class="math inline">\ell_3</span> Euclidean Ramsey literature (Arman–Tsaturian 2017; Conlon–Wu 2023; Führer–Tóth; Currier–Moore–Yip) studies 2-colourings of <span class="math inline">\mathbb E^n</span>, not densities in the <span class="math inline">A_m</span> lattice. We found no reference.</p>
+<p><strong>Status.</strong> Proof complete; the finite step (the maximum 28 on the box) is computer-verified. The true density is open: it lies in <span class="math inline">[\frac{14}{27},\frac7{12}]</span> for <span class="math inline">m=3</span> and in <span class="math inline">[\frac13,\frac7{12}]</span> for <span class="math inline">m\ge4</span>.</p>
+<hr />
+<h3 id="b-4-the-deviation-of-a-tournament-rho-1-3-chunggraham-1991">B.4 The deviation of a tournament: <span class="math inline">\rho=1/3</span> (Chung–Graham 1991)</h3>
+<p><strong>Setting.</strong> A tournament on <span class="math inline">N</span>, <span class="math inline">|N|=n</span>, is given by <span class="math inline">\mu:N^2\to\{\pm1\}</span> with <span class="math inline">\mu(x,y)=-\mu(y,x)</span> for <span class="math inline">x\ne y</span> and <span class="math inline">\mu(x,x)=1</span>. Write <span class="math inline">M=I+S</span>, with <span class="math inline">S</span> skew-symmetric and <span class="math inline">\pm1</span> off the diagonal.</p>
+<p><strong>What the paper states.</strong> F. R. K. Chung, R. L. Graham, <em>Quasi-random set systems</em>, J. Amer. Math. Soc. 4 (1991), 151–196 (page images checked):</p>
+<ul>
+<li>(10.1), p. 184: <span class="math inline">\operatorname{dev}T:=n^{-4}\sum_{v_0,v_1,v_2,v_3}\mu_T(v_0,v_1)\mu_T(v_1,v_2)\mu_T(v_2,v_3)\mu_T(v_3,v_0)</span>.</li>
+<li>p. 185: “dev <span class="math inline">T</span> is always bounded strictly below 1. The exact value of <span class="math inline">\rho:=\sup_T\operatorname{dev}T</span> is not known, although it can be shown that <span class="math inline">\frac13\le\rho\le\frac{11}{12}</span>.”</li>
+</ul>
+<p>The ledger attributed the definition to <em>Quasi-random tournaments</em> (1991). That paper has no deviation; it is (10.1) of the set-systems paper.</p>
+<p><strong>Result.</strong></p>
+<p><em>Theorem B.4.</em> Let <span class="math inline">N_{so}</span> (<span class="math inline">N_{si}</span>) be the number of 4-sets that induce a vertex beating (beaten by) a directed 3-cycle. Then</p>
+<p><span class="math display">n^4\operatorname{dev}T=\frac{n(n-1)(n-2)(n-3)}3+n(n-1)(2n-9)+n-32\,(N_{so}+N_{si}).</span></p>
+<p>Hence, for <span class="math inline">n\ge2</span>,</p>
+<p><span class="math display">\max_{|T|=n}\operatorname{dev}T=\frac13-\frac{22}{3n^2}+\frac8{n^3}&lt;\frac13.</span></p>
+<p>The maximum is attained exactly by the tournaments with <span class="math inline">N_{so}=N_{si}=0</span>, i.e. those in which every in- and out-neighbourhood is transitive; transitive tournaments are examples. Consequently <span class="math inline">\rho=\sup_{n\ge2,T}\operatorname{dev}T=\frac13</span>, and the supremum is not attained.</p>
+<p>The one-vertex tournament has <span class="math inline">\operatorname{dev}=1</span> and must be excluded. For the record, the maxima for <span class="math inline">n=2,\dots,6</span> are <span class="math inline">-\frac12,-\frac5{27},0,\frac{13}{125},\frac16</span>.</p>
+<p><strong>Proof.</strong></p>
+<ul>
+<li><span class="math inline">n^4\operatorname{dev}T=\operatorname{tr}(I+S)^4</span>, and <span class="math inline">\operatorname{tr}S=\operatorname{tr}S^3=0</span> because <span class="math inline">S</span> is skew-symmetric.</li>
+<li><span class="math inline">\operatorname{tr}S^2=-n(n-1)</span>, so <span class="math inline">\operatorname{tr}M^4=n-6n(n-1)+\operatorname{tr}S^4</span>.</li>
+<li><span class="math inline">S^2</span> is symmetric, so <span class="math inline">\operatorname{tr}S^4=\sum_{a,c}(S^2)_{ac}^2</span>.
+<ul>
+<li>The diagonal terms give <span class="math inline">n(n-1)^2</span>.</li>
+<li>For <span class="math inline">a\ne c</span>, expanding <span class="math inline">(\sum_bS_{ab}S_{bc})^2</span> gives <span class="math inline">n(n-1)(n-2)</span> from <span class="math inline">b=d</span>, plus the sum over ordered distinct <span class="math inline">(a,b,c,d)</span> of <span class="math inline">S_{ab}S_{bc}S_{cd}S_{da}</span>, using <span class="math inline">S_{ad}S_{dc}=S_{cd}S_{da}</span>.</li>
+</ul></li>
+<li>Each 4-set contributes 8 times the sum of the signs of its three Hamiltonian 4-cycles. That sum is <span class="math inline">+1</span> for the transitive and the strong 4-tournament, and <span class="math inline">-3</span> for source+<span class="math inline">C_3</span> and sink+<span class="math inline">C_3</span> (direct check of the four types).</li>
+<li>Collecting terms, with <span class="math inline">8\binom n4=\frac{n(n-1)(n-2)(n-3)}3</span>, gives the identity.</li>
+<li>The maximum follows from the identity, and <span class="math inline">\frac{22}{3n^2}&gt;\frac8{n^3}</span> for <span class="math inline">n\ge2</span>.</li>
+</ul>
+<p><code><a class="ref" href="../code/112-tournament-deviation.html">112-tournament-deviation.py</a></code> checks:</p>
+<ul>
+<li>the identity on all labelled tournaments with <span class="math inline">n\le6</span> (32,768 at <span class="math inline">n=6</span>);</li>
+<li>the identity on random tournaments with <span class="math inline">n\le14</span>;</li>
+<li>the formula on transitive tournaments with <span class="math inline">n=10,30,60</span>.</li>
+</ul>
+<p>Run time: 2.5 s.</p>
+<p><strong>Relation to the literature.</strong></p>
+<ul>
+<li>Even-cycle forcing and maximum cycle counts in tournaments are studied by Kalyanasundaram–Shapira, Bucić–Long–Shapira–Sudakov, Grzesik–Král’–Lovász–Volec and Linial–Morgenstern. None of them states <span class="math inline">\rho</span> or the identity.</li>
+<li>The extremal (locally transitive) tournaments appear in flag-algebra work that we did not check exhaustively.</li>
+<li>We found no reference. The computation is short and may be folklore.</li>
+</ul>
+<p><strong>Status.</strong> Proof complete.</p>
+<hr />
+<h3 id="b-5-a-juggling-interpretation-of-the-drop-polynomial-of-a-po">B.5 A juggling interpretation of the drop polynomial of a poset (Buhler–Graham)</h3>
+<p><strong>Setting.</strong> <span class="math inline">P</span> is a finite poset with <span class="math inline">|P|=n</span>, and <span class="math inline">G_P</span> is its incomparability graph.</p>
+<ul>
+<li>A permutation <span class="math inline">\pi</span> of <span class="math inline">P</span> has a <em>drop</em> at <span class="math inline">x</span> if <span class="math inline">\pi(x)&lt;_Px</span>.</li>
+<li><span class="math inline">\delta_P(k)</span> is the number of permutations of <span class="math inline">P</span> with <span class="math inline">k</span> drops.</li>
+<li>Order <span class="math inline">P\times\mathbb Z</span> lexicographically: <span class="math inline">(x,i)&lt;(y,j)</span> iff <span class="math inline">i&lt;j</span>, or <span class="math inline">i=j</span> and <span class="math inline">x&lt;_Py</span>.</li>
+<li>A <em>pattern</em> is a bijection <span class="math inline">f(x,i)=(\sigma(x),i+\ell(x))</span>, with <span class="math inline">\sigma\in\mathrm{Sym}(P)</span> and <span class="math inline">\ell:P\to\mathbb Z</span>, such that <span class="math inline">f(z)&gt;z</span> for all <span class="math inline">z</span> (every throw lands strictly later).</li>
+<li>Its number of balls is <span class="math inline">\sum_x\ell(x)</span>. This equals the number of arrows <span class="math inline">z\mapsto f(z)</span> crossing any down-set cut of <span class="math inline">P\times\mathbb Z</span>, so it is intrinsic.</li>
+</ul>
+<p><strong>What the papers state.</strong></p>
+<ul>
+<li>J. Buhler, R. L. Graham, <em>A note on the binomial drop polynomial of a poset</em>, J. Combin. Theory A 66 (1994), 321–326. Remark 4, p. 325: “Although we can give a natural interpretation of (1) as counting so-called ‘site swap’ juggling patterns for certain ‘time’ posets <span class="math inline">(P,\prec)</span>, we are still not able to do this for an arbitrary poset.”</li>
+<li>J. Buhler, R. Graham, <em>Juggling patterns, passing, and posets</em> (book chapter, 2004), 99–116 (page images checked):
+<ul>
+<li>p. 113: “we don’t as yet have a juggling interpretation for permutations on posets.”</li>
+<li>Theorem 12, p. 115: <span class="math inline">\sum_k\delta_P(k)\binom{b+k}n=\chi_{G_P}(b)</span>.</li>
+<li>The display on p. 114 prints <span class="math inline">\binom{b+k}{k}</span> in place of <span class="math inline">\binom{b+k}{n}</span>. This is a misprint; Theorem 12 has <span class="math inline">n</span>.</li>
+</ul></li>
+</ul>
+<p><strong>Result.</strong></p>
+<p><em>Proposition B.5.</em> For every finite poset <span class="math inline">P</span> and every integer <span class="math inline">b\ge0</span>, the number of patterns on <span class="math inline">P\times\mathbb Z</span> with at most <span class="math inline">b</span> balls is <span class="math inline">\chi_{G_P}(b)</span>.</p>
+<p>For the chain this is the classical count <span class="math inline">b^n</span>, in the form “throws <span class="math inline">\ge1</span>, at most <span class="math inline">b</span> balls”. The map <span class="math inline">h\mapsto h-1</span> turns it into “throws <span class="math inline">\ge0</span>, fewer than <span class="math inline">b</span> balls”. For the double chain it gives the <span class="math inline">b^n(b-1)^n</span> of p. 113, read as “at most <span class="math inline">b</span> balls”.</p>
+<p><strong>Proof.</strong></p>
+<ol type="1">
+<li>Fix <span class="math inline">\sigma</span> and let <span class="math inline">r(\sigma)=\#\{x:x&lt;_P\sigma(x)\}</span>.</li>
+<li>The condition <span class="math inline">f(x,i)&gt;(x,i)</span> says <span class="math inline">\ell(x)\ge0</span> when <span class="math inline">x&lt;_P\sigma(x)</span>, and <span class="math inline">\ell(x)\ge1</span> otherwise.</li>
+<li>Substituting <span class="math inline">\ell&#39;=\ell-[x\not&lt;_P\sigma(x)]\ge0</span>, the number of <span class="math inline">\ell</span> with <span class="math inline">\sum\ell\le b</span> is the number of <span class="math inline">\ell&#39;\in\mathbb Z_{\ge0}^n</span> with <span class="math inline">\sum\ell&#39;\le b-n+r</span>. That number is <span class="math inline">\binom{b+r}{n}</span>, which is 0 when <span class="math inline">b+r&lt;n</span>.</li>
+<li>Since <span class="math inline">x&lt;_P\sigma(x)</span> iff <span class="math inline">\sigma^{-1}</span> has a drop at <span class="math inline">\sigma(x)</span>, <span class="math inline">r(\sigma)</span> is the number of drops of <span class="math inline">\sigma^{-1}</span>.</li>
+<li>Summing over <span class="math inline">\sigma</span> and applying Theorem 12 finishes the proof.</li>
+</ol>
+<p><code><a class="ref" href="../code/151-poset-juggling.html">151-poset-juggling.py</a></code> checks:</p>
+<ul>
+<li>the statement by literal enumeration of <span class="math inline">(\sigma,\ell)</span>, compared with brute-force colourings of <span class="math inline">G_P</span> and with Theorem 12’s sum, in 315 cases (random posets with <span class="math inline">n\le5</span>, <span class="math inline">b\le4</span>, plus chain, antichain and double chain);</li>
+<li>the cut invariance of the ball count.</li>
+</ul>
+<p>Run time: 1 s.</p>
+<p><strong>Relation to the literature.</strong></p>
+<ul>
+<li>Goldman–Joichi–White (1978) imply Theorem 12, as the 1994 note added in proof says.</li>
+<li>None of the 15 works citing the 1994 note, scanned by title and abstract, gives a poset juggling model. The one source that may contain it, Bass–Butler (2024 chapter), could not be read.</li>
+<li>We found no reference.</li>
+</ul>
+<p><strong>Status.</strong> Proof complete. Whether this is the interpretation the authors had in mind is a judgement; it does meet the stated request, and it specialises to their chain and double-chain cases.</p>
+<hr />
+<h3 id="b-6-chromatic-polynomials-that-are-not-drop-polynomials-n-le">B.6 Chromatic polynomials that are not drop polynomials, <span class="math inline">n\le6</span> (Chung–Graham 1995)</h3>
+<p><strong>Setting.</strong></p>
+<ul>
+<li>For a digraph <span class="math inline">D</span> on <span class="math inline">n</span> vertices (loops allowed) with board <span class="math inline">B</span> (its <span class="math inline">n\times n</span> adjacency matrix), Fact 1 and (7) of the paper give <span class="math inline">\Delta(D;x)=C(D;x,1)=\sum_j r_{n-j}(B)\,x^{\underline j}</span>, where <span class="math inline">r_k</span> are the rook numbers and <span class="math inline">x^{\underline{j}}</span> is the falling factorial.</li>
+<li>For a graph <span class="math inline">G</span>, <span class="math inline">\chi(G;x)=\sum_ja_j(G)\,x^{\underline j}</span>, where <span class="math inline">a_j</span> is the number of partitions of <span class="math inline">V(G)</span> into <span class="math inline">j</span> independent sets.</li>
+<li>So <span class="math inline">\chi(G)</span> is a drop polynomial iff some <span class="math inline">n\times n</span> board has <span class="math inline">r_k=a_{n-k}(G)</span> for <span class="math inline">k=0,\dots,n</span>.</li>
+</ul>
+<p><strong>What the paper states.</strong> F. R. K. Chung, R. L. Graham, <em>On the cover polynomial of a digraph</em>, J. Combin. Theory B 65 (1995), 273–290, §8(b), p. 288 (page image): “Is it possible to characterize those graphs <span class="math inline">G</span> for which <span class="math inline">\chi(G;x)\ne\Delta(D;x)</span> for any digraph <span class="math inline">D</span>? The only example known of such a graph is <span class="math inline">C_6</span>, the cycle on 6 vertices (see [GJW78]). Presumably, <em>most</em> graphs are like this.”</p>
+<p><strong>Result.</strong></p>
+<p><em>Proposition B.6.</em></p>
+<ul>
+<li>For <span class="math inline">n\le5</span>, every chromatic polynomial of an <span class="math inline">n</span>-vertex graph is a drop polynomial. The numbers of distinct chromatic polynomials are 1, 2, 4, 9, 23.</li>
+<li>For <span class="math inline">n=6</span>, exactly 3 of the 73 distinct chromatic polynomials are not drop polynomials. Each is the chromatic polynomial of a unique graph up to isomorphism:</li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>graph</th>
+<th>edges</th>
+<th>required rook vector <span class="math inline">(r_0,\dots,r_6)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">C_6</span></td>
+<td>01 02 13 24 35 45</td>
+<td><span class="math inline">(1,9,20,10,1,0,0)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">K_4-e</span> on <span class="math inline">\{0,1,2,3\}</span> (missing 23) with <span class="math inline">2,3</span> joined by the path 2-4-5-3</td>
+<td>01 02 03 12 13 24 35 45</td>
+<td><span class="math inline">(1,7,11,2,0,0,0)</span></td>
+</tr>
+<tr>
+<td>the previous graph plus the edge 04</td>
+<td>01 02 03 04 12 13 24 35 45</td>
+<td><span class="math inline">(1,6,8,1,0,0,0)</span></td>
+</tr>
+</tbody>
+</table>
+<p>So <span class="math inline">C_6</span> is not the only example on 6 vertices. On the evidence of <span class="math inline">n\le6</span> (3 of 73), “most graphs” is not yet visible.</p>
+<p><strong>Certificate.</strong> Algorithm (<code><a class="ref" href="../code/128-drop-polynomials.html">128-drop-polynomials.py</a></code>):</p>
+<ol type="1">
+<li>Compute <span class="math inline">(a_j)</span> for all <span class="math inline">2^{15}</span> labelled graphs on 6 vertices, by enumerating the 203 set partitions.</li>
+<li>For each distinct vector, search for a board. Rows are taken by non-increasing row sum. Columns are lexicographically non-increasing: inside each class of columns that agree on the rows placed so far, the next row’s bits must not increase.
+<ul>
+<li>Both normalisations can be reached simultaneously: sort the rows by row sum, then sort the columns.</li>
+<li>The rook numbers of a partial board never exceed those of the full board, which prunes the search.</li>
+</ul></li>
+<li>Validation:
+<ul>
+<li>the search finds every rook vector of every board for <span class="math inline">n\le3</span>;</li>
+<li>every board it finds for <span class="math inline">n\le5</span> is re-checked by brute-force rook counting.</li>
+</ul></li>
+</ol>
+<p><a class="ref" href="../method/V-05.html">V-05</a> obtained the same three graphs with a different board normalisation (doubly lexical orderings). Run time: 4 s.</p>
+<p><strong>Relation to the literature.</strong></p>
+<ul>
+<li>Goldman–Joichi–White (1978) give <span class="math inline">C_6</span>.</li>
+<li>Chow’s thesis confirms the identification <span class="math inline">\Delta=</span> factorial rook polynomial but lists no non-examples.</li>
+<li>The 68 citing papers, scanned by title, contain no classification.</li>
+<li>We found no reference. Full texts of the 1978–2000 rook-theory papers were not all available.</li>
+</ul>
+<p><strong>Status.</strong> Computer-verified (exhaustive for <span class="math inline">n\le6</span>). The characterisation question is open.</p>
+<hr />
+<h3 id="b-7-apollonian-root-quadruples-by-height-grahamlagariasmallo">B.7 Apollonian root quadruples by height (Graham–Lagarias–Mallows–Wilks–Yan 2003)</h3>
+<p><strong>Setting.</strong></p>
+<ul>
+<li>A <em>root quadruple</em> (Def. 3.2, p. 14) is an integer solution of <span class="math inline">(a+b+c+d)^2=2(a^2+b^2+c^2+d^2)</span> with <span class="math inline">a+b+c+d&gt;0</span>, <span class="math inline">a\le0\le b\le c\le d</span>, and <span class="math inline">a+b+c\ge d</span>.</li>
+<li>Its height is <span class="math inline">H=(a^2+b^2+c^2+d^2)^{1/2}</span>.</li>
+<li><span class="math inline">N(T)</span> is the number of primitive root quadruples with <span class="math inline">H\le T</span>.</li>
+</ul>
+<p><strong>What the paper states.</strong> R. L. Graham, J. C. Lagarias, C. L. Mallows, A. R. Wilks, C. H. Yan, <em>Apollonian circle packings: number theory</em>, J. Number Theory 100 (2003), 1–45, §8, question (3), p. 42: “Concerning root quadruples, what are the asymptotics of the total number of root quadruples having Euclidean height below <span class="math inline">T</span>?”</p>
+<p><strong>Result.</strong></p>
+<p><em>Proposition B.7.</em></p>
+<ol type="a">
+<li>Exact counts, including <span class="math inline">(0,0,1,1)</span>:</li>
+</ol>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr>
+<th><span class="math inline">T</span></th>
+<th>100</th>
+<th>200</th>
+<th>400</th>
+<th>800</th>
+<th>1600</th>
+<th>3200</th>
+<th>6400</th>
+<th>12800</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">N(T)</span></td>
+<td>65</td>
+<td>241</td>
+<td>895</td>
+<td>3477</td>
+<td>13736</td>
+<td>54424</td>
+<td>217017</td>
+<td>866124</td>
+</tr>
+<tr>
+<td><span class="math inline">N(T)/T^2</span></td>
+<td>.006500</td>
+<td>.006025</td>
+<td>.005594</td>
+<td>.005433</td>
+<td>.005366</td>
+<td>.005315</td>
+<td>.005298</td>
+<td>.0052864</td>
+</tr>
+</tbody>
+</table>
+<ol start="2" type="a">
+<li>Under equidistribution of primitive points of the Descartes cone in direction (Duke 1988), the asymptotic is</li>
+</ol>
+<p><span class="math display">N(T)\sim c\,T^2,\qquad c=\frac{3}{2L(2,\chi_{-4})}\cdot\frac{\operatorname{area}(\Omega)}{8\pi}=0.005277919\ldots,\qquad \operatorname{area}(\Omega)=0.0810010125\ldots</span></p>
+<p>Counting non-primitive quadruples too gives <span class="math inline">\zeta(2)c=0.008681828\ldots</span>.</p>
+<p>At <span class="math inline">T=12800</span>, <span class="math inline">N(T)/T^2-c=8.5\cdot10^{-6}</span>. The excess roughly halves each time <span class="math inline">T</span> doubles.</p>
+<p><strong>Proof and certificate.</strong></p>
+<p><em>Counts.</em> For <span class="math inline">a=-n&lt;0</span>, Theorem 4.1 of the paper (signs as on the page image) gives a bijection between root quadruples and integers <span class="math inline">(n,m,d_1,d_2)</span> with:</p>
+<ul>
+<li><span class="math inline">n^2+m^2=d_1d_2</span> and <span class="math inline">0\le2m\le d_1\le d_2</span>;</li>
+<li><span class="math inline">(b,c,d)=(d_1+n,\ d_2+n,\ d_1+d_2+n-2m)</span>;</li>
+<li>primitivity iff <span class="math inline">\gcd(n,d_1,d_2)=1</span>.</li>
+</ul>
+<p>The script loops over <span class="math inline">d_1</span>, <span class="math inline">m</span>, and the residues <span class="math inline">n\bmod d_1</span> with <span class="math inline">n^2\equiv-m^2</span>. The only primitive root quadruple with <span class="math inline">a=0</span> is <span class="math inline">(0,0,1,1)</span>: in the parametrisation (4.1) with <span class="math inline">n=0</span>, coprime <span class="math inline">d_1\le d_2</span> with <span class="math inline">d_1d_2=m^2</span> and <span class="math inline">2m\le d_1</span> force <span class="math inline">m=d_1=0</span>.</p>
+<p>A second, direct search over <span class="math inline">(a,b,c)</span> that solves for <span class="math inline">d</span> agrees for <span class="math inline">T\le300</span>. The counts in the ledger and in <a class="ref" href="../method/V-06.html">V-06</a> are smaller by exactly one, because they omit <span class="math inline">(0,0,1,1)</span>.</p>
+<p><em>Constant.</em></p>
+<ul>
+<li>Put <span class="math inline">W=(a+b+c+d)/2</span>, and let <span class="math inline">v_\perp</span> be the component of <span class="math inline">v=(a,b,c,d)</span> orthogonal to <span class="math inline">(1,1,1,1)</span>. The Descartes form is <span class="math inline">2(|v_\perp|^2-W^2)</span>, so the cone is round and <span class="math inline">H=\sqrt2\,W</span>.</li>
+<li>Root quadruples are the cone points with <span class="math inline">W&gt;0</span> whose direction <span class="math inline">\omega=v_\perp/W\in S^2</span> lies in the region <span class="math inline">\Omega</span> cut out by five small circles.</li>
+<li>Theorem 2.2 of the paper counts all primitive Descartes quadruples: <span class="math inline">\sim\frac3{2L(2,\chi_{-4})}T^2</span>, over both nappes.</li>
+<li>Given equidistribution of directions with respect to the <span class="math inline">SO(3)</span>-invariant measure, <span class="math inline">N(T)\sim\frac3{2L(2,\chi_{-4})}\cdot\frac12\cdot\frac{\operatorname{area}(\Omega)}{4\pi}T^2</span>.</li>
+<li><span class="math inline">\operatorname{area}(\Omega)</span> is computed by integrating the exact arc length of <span class="math inline">\Omega</span> along each latitude. The integration is piecewise Gauss–Legendre between the breakpoints: circle extremes and pairwise circle intersections, with a cosine substitution at the endpoints.</li>
+<li>Two different orthonormal frames agree to <span class="math inline">10^{-10}</span>, and Monte Carlo agrees within its error.</li>
+<li><span class="math inline">\Omega</span> has a cusp at the direction of <span class="math inline">(0,0,1,1)</span>. A plain midpoint rule converges unevenly there; at <span class="math inline">10^5</span> slices the two frames still disagreed by <span class="math inline">10^{-5}</span>.</li>
+</ul>
+<p>Script: <code><a class="ref" href="../code/157-apollonian-roots.html">157-apollonian-roots.py</a></code>. Run time: 4 s with <code>--quick</code> (<span class="math inline">T\le3200</span>), 25 s by default (<span class="math inline">T\le12800</span>).</p>
+<p><strong>Relation to the literature.</strong></p>
+<ul>
+<li>The asymptotic form is in P. Sarnak, <em>Letter to J. Lagarias on integral Apollonian packings</em> (June 2007). Sarnak takes up Q.3 explicitly, reduces it to <span class="math inline">w^2=x^2+y^2+z^2</span> with <span class="math inline">w\le T/\sqrt2</span> and <span class="math inline">(x,y,z)/w</span> in a spherical region <span class="math inline">F</span>, and applies Duke’s theorem (Invent. Math. 92, 1988). He obtains <span class="math inline">N(T)\sim(\operatorname{area}(F)/4\pi)\,c_1T^2</span>, without a numerical value.</li>
+<li>Sarnak’s <em>Integral Apollonian packings</em> (Amer. Math. Monthly 2011) cites the letter for this count.</li>
+<li>Our contribution is the numerical constant, the primitive/all distinction and the counts. For these we found no reference.</li>
+<li>Normalisation, as found by the literature check <a class="ref" href="../method/L-02.html">L-02</a>: taken literally, with <span class="math inline">c_1</span> the all-quadruples constant, the letter’s displayed formula gives <span class="math inline">2\zeta(2)c</span>. The letter’s own reduction (<span class="math inline">w\le T/\sqrt2</span>) supplies the missing factor <span class="math inline">\frac12</span>. We report this as a probable slip in the display, not as an error in the method.</li>
+</ul>
+<p><strong>Status.</strong> Counts computer-verified to <span class="math inline">T=12800</span>. Constant computed to 9 digits. The asymptotic itself rests on the equidistribution theorem (Sarnak 2007, via Duke), not on a proof of ours.</p>
+<hr />
+<h3 id="b-8-a-critical-minimal-non-cubical-graph-with-e-n-gt-4-3-gar">B.8 A critical (minimal non-cubical) graph with <span class="math inline">e/n&gt;4/3</span> (Garey–Graham 1975)</h3>
+<p><strong>Setting.</strong></p>
+<ul>
+<li><span class="math inline">G</span> is <em>cubical</em> if it has an embedding into a hypercube <span class="math inline">Q(N)</span>: an injective vertex map that sends edges to edges, not necessarily isometric (p. 85).</li>
+<li><span class="math inline">G</span> is <em>critical</em> if it is not cubical but all its proper subgraphs are (p. 86). Equivalently: <span class="math inline">G</span> is connected, not cubical, and <span class="math inline">G-e</span> is cubical for every edge <span class="math inline">e</span>.</li>
+</ul>
+<p><strong>What the paper states.</strong> Garey–Graham 1975 (as in B.1), from the page images:</p>
+<ul>
+<li>p. 90, after Theorem 2 (<span class="math inline">e/n\le W(n-2)/(n-2)</span>): “However, all known critical graphs with <span class="math inline">n</span> vertices and <span class="math inline">e</span> edges have <span class="math inline">e/n&lt;4/3</span>.”</li>
+<li>Question (5), p. 94: “Let <span class="math inline">G\in\mathscr C</span> with <span class="math inline">n</span> vertices and <span class="math inline">e</span> edges. Can <span class="math inline">e/n</span> exceed 4/3? Is <span class="math inline">e/n</span> unbounded? Can <span class="math inline">e/n</span> exceed <span class="math inline">c\log n</span> for some <span class="math inline">c&gt;0</span> independent of <span class="math inline">n</span>? (cf. Theorem 2)”</li>
+</ul>
+<p><strong>Result.</strong></p>
+<p><em>Proposition B.8.</em> The graph <span class="math inline">G_{13}</span> on vertices <span class="math inline">0,\dots,12</span> is critical. It has 13 vertices, 18 edges, and <span class="math inline">e/n=18/13&gt;4/3</span>. Its edges are</p>
+<p>01 02 0‑10 17 23 34 39 45 56 58 5‑10 67 6‑12 78 79 8‑11 9‑12 10‑11</p>
+<p>Its images under the paper’s transformation <span class="math inline">T</span> (Theorem 1: <span class="math inline">+3</span> vertices, <span class="math inline">+4</span> edges) with 16 and 19 vertices, and with 22 vertices by default, are also critical. They have <span class="math inline">e/n=22/16</span> and <span class="math inline">26/19</span>, still above <span class="math inline">4/3</span>.</p>
+<p><strong>Proof that <span class="math inline">G_{13}</span> is not cubical.</strong></p>
+<p>The structure:</p>
+<ul>
+<li><span class="math inline">G_{13}</span> contains the ladder of three squares <span class="math inline">10\,11\,8\,5</span>, <span class="math inline">5\,8\,7\,6</span> and <span class="math inline">6\,7\,9\,12</span>, with rails <span class="math inline">10\!-\!5\!-\!6\!-\!12</span> and <span class="math inline">11\!-\!8\!-\!7\!-\!9</span>.</li>
+<li>The remaining edges form the paths <span class="math inline">5\!-\!4\!-\!3</span>, <span class="math inline">0\!-\!1\!-\!7</span> and <span class="math inline">0\!-\!2\!-\!3</span>, and the edges <span class="math inline">3\!-\!9</span> and <span class="math inline">0\!-\!10</span>.</li>
+</ul>
+<p>Suppose <span class="math inline">\varphi</span> embeds <span class="math inline">G_{13}</span> in <span class="math inline">Q(N)</span>. Translate so that <span class="math inline">\varphi(5)=\emptyset</span>, and view vertices of <span class="math inline">Q(N)</span> as subsets of <span class="math inline">[N]</span>.</p>
+<p><em>Facts used.</em></p>
+<ul>
+<li>In a cube, a 4-cycle has equal labels on opposite edges and distinct labels on adjacent edges.</li>
+<li><span class="math inline">|\varphi(u)\triangle\varphi(v)|\le d_G(u,v)</span>, and the two have the same parity.</li>
+<li><span class="math inline">\varphi</span> is injective.</li>
+</ul>
+<p><em>Ladder positions.</em></p>
+<ul>
+<li>All rungs get the same label <span class="math inline">r</span>.</li>
+<li>The rails get labels <span class="math inline">\alpha</span> (<span class="math inline">10\!-\!5</span>, <span class="math inline">11\!-\!8</span>), <span class="math inline">\beta</span> (<span class="math inline">5\!-\!6</span>, <span class="math inline">8\!-\!7</span>) and <span class="math inline">\gamma</span> (<span class="math inline">6\!-\!12</span>, <span class="math inline">7\!-\!9</span>), with <span class="math inline">r\notin\{\alpha,\beta,\gamma\}</span>, <span class="math inline">\alpha\ne\beta</span> and <span class="math inline">\beta\ne\gamma</span>.</li>
+<li>Hence: <span class="math inline">8=\{r\}</span>, <span class="math inline">10=\{\alpha\}</span>, <span class="math inline">11=\{\alpha,r\}</span>, <span class="math inline">6=\{\beta\}</span>, <span class="math inline">7=\{\beta,r\}</span>, <span class="math inline">12=\{\beta,\gamma\}</span>, <span class="math inline">9=\{\beta,\gamma,r\}</span>.</li>
+</ul>
+<p><em>Vertex 3.</em> The path <span class="math inline">5\!-\!4\!-\!3</span> and injectivity give <span class="math inline">|\varphi(3)|=2</span>. Since <span class="math inline">3\sim9</span>, <span class="math inline">\varphi(3)=\{\beta,\gamma,r\}\triangle\{z\}</span> with <span class="math inline">z\in\{\beta,\gamma,r\}</span>. The values <span class="math inline">\{\beta,r\}</span> and <span class="math inline">\{\beta,\gamma\}</span> are taken by 7 and 12, so <span class="math inline">\varphi(3)=\{\gamma,r\}</span>.</p>
+<p><em>Vertex 0, first step.</em> Since <span class="math inline">0\sim10</span>, <span class="math inline">\varphi(0)=\{\alpha,w\}</span> with <span class="math inline">w\ne\alpha</span>, because <span class="math inline">\varphi(5)=\emptyset</span> is taken. The path <span class="math inline">0\!-\!1\!-\!7</span> gives <span class="math inline">|\{\alpha,w\}\triangle\{\beta,r\}|=2</span>. As <span class="math inline">\alpha\notin\{\beta,r\}</span>, this forces <span class="math inline">w\in\{\beta,r\}</span>. Since <span class="math inline">\{\alpha,r\}</span> is taken by 11, <span class="math inline">\varphi(0)=\{\alpha,\beta\}</span>.</p>
+<p><em>Vertex 0, second step.</em> The path <span class="math inline">0\!-\!2\!-\!3</span> gives <span class="math inline">|\{\alpha,\beta\}\triangle\{\gamma,r\}|=2</span>. Here <span class="math inline">\beta\notin\{\gamma,r\}</span> and <span class="math inline">r\notin\{\alpha,\beta\}</span>, so <span class="math inline">\beta</span> and <span class="math inline">r</span> are both in the difference. This forces <span class="math inline">\alpha=\gamma</span>. But then <span class="math inline">\varphi(0)=\{\beta,\gamma\}=\varphi(12)</span>, a contradiction. ∎</p>
+<p><strong>Certificate for minimality.</strong> <code><a class="ref" href="../code/35-critical-cubical.html">35-critical-cubical.py</a></code> prints, for each of the 18 edges <span class="math inline">e</span>, an explicit embedding of <span class="math inline">G_{13}-e</span> in <span class="math inline">Q(4)</span> or <span class="math inline">Q(5)</span>. Each is a list of 13 binary words that can be checked by hand.</p>
+<p>The exhaustive embedding search builds a BFS spanning tree and introduces coordinate labels in canonical order. It is complete, and agrees with a direct-placement search on random graphs; the direct search in <span class="math inline">Q(12)</span> also confirms that <span class="math inline">G_{13}</span> is not cubical, in about 2 min with the default run.</p>
+<p>The <span class="math inline">T</span>-images are checked directly; we do not rely on Theorem 1, whose figure we reconstructed. Run time: 0.4 s with <code>--quick</code>.</p>
+<p><strong>Relation to the literature.</strong></p>
+<ul>
+<li>No paper found exhibits a critical graph with <span class="math inline">e/n&gt;4/3</span>; 36 citing papers were scanned, and <del>Stout’s</del> Livingston and Stout’s hypercube-embedding survey (1988) was searched (corrected 2026-12-21: the survey has two authors, M. Livingston and Q. F. Stout).</li>
+<li>One lead could pre-empt the result. <del>Stout reports</del> Livingston and Stout report that Havel (1976, <em>Embedding grids with diagonals into cubes</em>) built arbitrarily large cube-critical graphs from meshes with extra edges, and such graphs might exceed <span class="math inline">4/3</span>. We could not obtain that paper.</li>
+<li>We found no reference for <span class="math inline">G_{13}</span>.</li>
+</ul>
+<p><strong>Status.</strong> Proof complete for non-cubicality. Minimality is certified by the explicit embeddings. The answer to the first part of question (5) is yes. Unboundedness of <span class="math inline">e/n</span> remains open.</p>
+<hr />
+<h3 id="b-9-tilings-in-which-every-fault-line-is-broken-at-least-k-t">B.9 Tilings in which every fault line is broken at least <span class="math inline">k</span> times (Graham 1981)</h3>
+<p><strong>Setting.</strong></p>
+<ul>
+<li>Tile a <span class="math inline">p\times q</span> rectangle with dominoes. Its fault lines are the <span class="math inline">q-1</span> interior vertical and <span class="math inline">p-1</span> interior horizontal grid lines.</li>
+<li>A domino <em>breaks</em> the line through its middle. Each domino breaks exactly one line, so a tiling breaks lines <span class="math inline">pq/2</span> times in all.</li>
+<li>Graham’s theorem is the case <span class="math inline">k=1</span>: a fault-free tiling exists iff <span class="math inline">pq</span> is even, <span class="math inline">p,q\ge5</span> and <span class="math inline">(p,q)\ne(6,6)</span>.</li>
+</ul>
+<p><strong>What the paper states.</strong> R. L. Graham, <em>Fault-free tilings of rectangles</em>, in <em>The Mathematical Gardner</em> (1981), 120–126. “What next?”, p. 126 (page image): “What if we require each fault-line to be broken by at least 2 tiles? At least <span class="math inline">n</span>?”</p>
+<p><strong>Result.</strong></p>
+<p><em>Theorem B.9.</em></p>
+<ol type="a">
+<li><em>Parity and count.</em></li>
+</ol>
+<ul>
+<li>A line at distance <span class="math inline">t</span> from a side, running parallel to a side of length <span class="math inline">d</span>, is broken <span class="math inline">\equiv dt\pmod 2</span> times.</li>
+<li>Hence a necessary condition for “every line broken <span class="math inline">\ge k</span> times” is that the sum over lines of the least admissible number of breaks is <span class="math inline">\le pq/2</span>. For <span class="math inline">k=2,3</span> this condition reads:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><span class="math inline">p,q</span> even</th>
+<th><span class="math inline">p</span> odd, <span class="math inline">q</span> even</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">k=2</span></td>
+<td><span class="math inline">(p-4)(q-4)\ge8</span></td>
+<td><span class="math inline">(p-5)(q-4)\ge12</span></td>
+</tr>
+<tr>
+<td><span class="math inline">k=3</span></td>
+<td><span class="math inline">(p-8)(q-8)\ge48</span></td>
+<td><span class="math inline">(p-7)(q-8)\ge40</span></td>
+</tr>
+</tbody>
+</table>
+<ol start="2" type="a">
+<li><p>For <span class="math inline">k=2</span> the condition is sufficient. A <span class="math inline">p\times q</span> domino tiling with every fault line broken at least twice exists iff <span class="math inline">pq</span> is even and the <span class="math inline">k=2</span> inequality holds. The minimal cases, up to rotation, are <span class="math inline">6\times8</span>, <span class="math inline">7\times10</span>, <span class="math inline">9\times8</span> and <span class="math inline">11\times6</span>.</p></li>
+<li><p>For <span class="math inline">k=3</span> the condition is also sufficient. A <span class="math inline">p\times q</span> domino tiling with every fault line broken at least three times exists iff <span class="math inline">pq</span> is even and the <span class="math inline">k=3</span> inequality holds. The minimal rectangles are the nine <span class="math inline">9\times28</span>, <span class="math inline">11\times18</span>, <span class="math inline">13\times16</span>, <span class="math inline">15\times14</span>, <span class="math inline">17\times12</span>, <span class="math inline">27\times10</span>, <span class="math inline">10\times32</span>, <span class="math inline">12\times20</span> and <span class="math inline">14\times16</span>.</p></li>
+</ol>
+<ul>
+<li>Tilings exist for <span class="math inline">9\times28</span>, <span class="math inline">27\times10</span> and <span class="math inline">10\times32</span>; the encoded tilings are in the script.</li>
+<li><del>The other six are undecided.</del> The other six are tiled as well, by a depth-first search in the script (corrected 2026-12-21: the search was run after the first draft and settles the case <span class="math inline">k=3</span>).</li>
+</ul>
+<p><strong>Proof.</strong></p>
+<p><em>Parity.</em> The part of the rectangle on one side of a vertical line at distance <span class="math inline">t</span> has area <span class="math inline">pt</span>. It is covered by whole dominoes and by one half of each breaking domino, so the number of breaks is <span class="math inline">\equiv pt\pmod 2</span>.</p>
+<p><em>Count.</em> Sum the least <span class="math inline">c\ge k</span> with the right parity over all lines. For <span class="math inline">k=2</span> with <span class="math inline">p</span> odd and <span class="math inline">q</span> even:</p>
+<ul>
+<li>the vertical lines need <span class="math inline">3</span> (odd <span class="math inline">t</span>) or <span class="math inline">2</span> (even <span class="math inline">t</span>), a total of <span class="math inline">\frac{5q}2-2</span>;</li>
+<li>the horizontal lines need 2 each, a total of <span class="math inline">2(p-1)</span>;</li>
+<li>so the condition <span class="math inline">\frac{5q}2-2+2(p-1)\le\frac{pq}2</span> is equivalent to <span class="math inline">(p-5)(q-4)\ge12</span>.</li>
+</ul>
+<p>The other three cases are the same computation.</p>
+<p><em>Stretch lemma.</em></p>
+<ul>
+<li>Suppose a tiling of <span class="math inline">p\times q</span> has every line broken <span class="math inline">\ge k</span> times, and some vertical line is broken <span class="math inline">c</span> times with <span class="math inline">k\le c\le p-k</span>.</li>
+<li>Insert two columns at that line. In each row where a domino crossed the line, keep that domino and add one horizontal domino. In every other row, add one horizontal domino across the two new columns.</li>
+<li>The three new lines are broken <span class="math inline">c</span>, <span class="math inline">p-c</span> and <span class="math inline">c</span> times, and all other counts are unchanged. This gives a tiling of <span class="math inline">p\times(q+2)</span> with the same property.</li>
+<li>Such a line exists whenever the count holds. Otherwise every vertical line would be broken <span class="math inline">\ge p-k+1</span> times, and the total would be at least <span class="math inline">(q-1)(p-k+1)+k(p-1)&gt;pq/2</span>.</li>
+<li>The script checks this last inequality for <span class="math inline">k=2,3</span> and all sides <span class="math inline">&lt;80</span>; for <span class="math inline">k=2</span> it holds for all <span class="math inline">p,q\ge2</span>. For <span class="math inline">k=3</span> it reads <span class="math inline">(p-4)q/2+2p-1&gt;0</span>, which holds for all <span class="math inline">p\ge4</span>; the count forces <span class="math inline">p,q\ge9</span>.</li>
+</ul>
+<p><em>Conclusion.</em> Every rectangle that satisfies the count is reached from a minimal one by such stretches. The minimal rectangles are tiled:</p>
+<ul>
+<li>for <span class="math inline">k=2</span>, by a transfer-matrix DP over columns, whose state is the protruding cells plus the breaks of each horizontal line capped at <span class="math inline">k</span>;</li>
+<li>for <span class="math inline">k=3</span>, by a depth-first search over columns that tracks how far each line’s break count exceeds its minimum, and cuts a branch when the total excess exceeds <span class="math inline">pq/2</span> minus the sum of the minima. It finds all nine tilings in under a second, and each is checked cell by cell.</li>
+</ul>
+<p>As further checks, the same DP reproduces Graham’s <span class="math inline">k=1</span> theorem for <span class="math inline">p\le8</span>, <span class="math inline">q\le10</span>, and for <span class="math inline">k=2</span> it finds that existence is equivalent to the count for <span class="math inline">p\le9</span>.</p>
+<p>Script: <code><a class="ref" href="../code/76-fault-free-tilings.html">76-fault-free-tilings.py</a></code>. Run time: 0.4 s with <code>--quick</code>, which includes the <span class="math inline">k=3</span> search. With <code>--search</code>, the DP also re-finds the three encoded <span class="math inline">k=3</span> tilings in a few minutes.</p>
+<p><strong>Relation to the literature.</strong></p>
+<ul>
+<li>Montelius (arXiv:1912.04445) and Dettling–Goetzinger (2022) treat <span class="math inline">k=1</span> variants.</li>
+<li>The Golomb–Jewett counting for <span class="math inline">6\times6</span> is the <span class="math inline">k=1</span> case.</li>
+<li>For <span class="math inline">k\ge2</span>, we found no reference.</li>
+</ul>
+<p><strong>Status.</strong> <span class="math inline">k=2</span>: proof complete. <span class="math inline">k=3</span>: <del>reduced to nine rectangles, of which three are verified and six are open (the DP needs too much memory at cross-section 11–14)</del> proof complete, with all nine minimal rectangles tiled by computer (corrected 2026-12-21: the six open rectangles were tiled by the depth-first search). <span class="math inline">k\ge4</span>: the same reduction applies, but has not been computed.</p>
+<hr />
+<h4 id="scripts">Scripts</h4>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>item</th>
+<th>script</th>
+<th><code>--quick</code></th>
+<th>default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B.1 (<a class="ref" href="../method/findings.html#f-34">#34</a>)</td>
+<td><code><a class="ref" href="../code/34-primitive-girth.html">34-primitive-girth.py</a></code></td>
+<td>1.4 s</td>
+<td>same; <code>--census</code> (C, ≈5 min, ≤17 v), <code>--census18</code> (33 min)</td>
+</tr>
+<tr>
+<td>B.2 (<a class="ref" href="../method/findings.html#f-60">#60</a>)</td>
+<td><code><a class="ref" href="../code/60-double-stars.html">60-double-stars.py</a></code></td>
+<td>0.2 s (<span class="math inline">b\le10^9</span>)</td>
+<td>3 s (<span class="math inline">b\le10^{12}</span>)</td>
+</tr>
+<tr>
+<td>B.3 (<a class="ref" href="../method/findings.html#f-24">#24</a>)</td>
+<td><code><a class="ref" href="../code/24-simplicial-lattice.html">24-simplicial-lattice.py</a></code></td>
+<td>0.6 s</td>
+<td>same</td>
+</tr>
+<tr>
+<td>B.4 (<a class="ref" href="../method/findings.html#f-112">#112</a>)</td>
+<td><code><a class="ref" href="../code/112-tournament-deviation.html">112-tournament-deviation.py</a></code></td>
+<td>0.1 s (<span class="math inline">n\le5</span>)</td>
+<td>2.5 s (<span class="math inline">n\le6</span>)</td>
+</tr>
+<tr>
+<td>B.5 (<a class="ref" href="../method/findings.html#f-151">#151</a>)</td>
+<td><code><a class="ref" href="../code/151-poset-juggling.html">151-poset-juggling.py</a></code></td>
+<td>0.1 s</td>
+<td>1 s</td>
+</tr>
+<tr>
+<td>B.6 (<a class="ref" href="../method/findings.html#f-128">#128</a>)</td>
+<td><code><a class="ref" href="../code/128-drop-polynomials.html">128-drop-polynomials.py</a></code></td>
+<td>4 s</td>
+<td>4 s</td>
+</tr>
+<tr>
+<td>B.7 (<a class="ref" href="../method/findings.html#f-157">#157</a>)</td>
+<td><code><a class="ref" href="../code/157-apollonian-roots.html">157-apollonian-roots.py</a></code></td>
+<td>4 s (<span class="math inline">T\le3200</span>)</td>
+<td>25 s (<span class="math inline">T\le12800</span>)</td>
+</tr>
+<tr>
+<td>B.8 (<a class="ref" href="../method/findings.html#f-35">#35</a>)</td>
+<td><code><a class="ref" href="../code/35-critical-cubical.html">35-critical-cubical.py</a></code></td>
+<td>0.4 s</td>
+<td>≈2.5 min</td>
+</tr>
+<tr>
+<td>B.9 (<a class="ref" href="../method/findings.html#f-76">#76</a>)</td>
+<td><code><a class="ref" href="../code/76-fault-free-tilings.html">76-fault-free-tilings.py</a></code></td>
+<td>0.4 s</td>
+<td>2 s; <code>--search</code> 3.5 min</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="provenance">Provenance</h3>
+<p>This work was carried out in the Tarab AI lab, as an extension of its papers experiment (<a href="https://www.tarab.ai/papers.html">tarab.ai/papers</a>); the experiment was designed and operated by Züri Bar Yochay. All reading, analysis, mathematical content, proofs, computations and writing are due to Claude, an AI model made by Anthropic: Claude Fable for the first 23 reading batches, Claude Opus from batch 24 on. The papers studied are those on Graham’s publication page at UCSD, <a href="https://mathweb.ucsd.edu/~ronspubs/">mathweb.ucsd.edu/~ronspubs</a>. Texts CC BY 4.0; code Apache-2.0.</p>
+</article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

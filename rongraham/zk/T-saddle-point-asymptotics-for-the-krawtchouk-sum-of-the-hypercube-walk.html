@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saddle point asymptotics for the krawtchouk sum of the hypercube walk · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-T">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="techniques.html">Techniques</a> · <span class="mono">T-saddle-point-asymptotics-for-the-krawtchouk-sum-of-the-hypercube-walk</span></p><h1>Saddle point asymptotics for the krawtchouk sum of the hypercube walk</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1990_02_hypercube_random_walk.html">P-1990_02_hypercube_random_walk</a></dd></dl><p><strong>Statement.</strong> (Diaconis–Graham–Morrison 1990, Lemma 1, p.56 [pdf 6], and Section 3, pp.61–63 [pdf 11–13].)</p>
+<ol type="1">
+<li><strong>Fourier inversion</strong> (Lemma 1). The probability of a point of weight <span class="math inline">w</span> after <span class="math inline">N</span> steps is <span class="math display">P_N(w)=2^{-n}\sum_{j=0}^n\Big(1-\frac{2j}{n+1}\Big)^N\sum_i(-1)^i\binom wi\binom{n-w}{j-i},</span> the inner sum being the Krawtchouk polynomial <span class="math inline">K_j(w)</span>.</li>
+<li><strong>Generating function.</strong> Since <span class="math inline">\sum_jK_j(w)e^{(n-2j)z}=(2\sinh z)^w(2\cosh z)^{n-w}</span>, Cauchy’s formula gives (3.4) <span class="math display">P_N(w)=\frac{N!}{(n+1)^N}\,\frac1{2\pi i}\oint\frac{e^z\sinh^wz\,\cosh^{n-w}z}{z^{N+1}}\,dz.</span></li>
+<li><strong>Saddle point.</strong> With <span class="math inline">\rho=w/n</span>, <span class="math inline">\lambda=N/n</span> and <span class="math inline">G(z)=\rho\log\sinh z+(1-\rho)\log\cosh z-\lambda\log z</span>, the integrand is <span class="math inline">e^{nG(z)}e^z/z</span>; <span class="math inline">G&#39;(\pm\beta)=0</span> has two real saddle points of equal height (3.10), both contribute, and the result is an explicit approximation (3.19) uniform in the range needed.</li>
+</ol>
+<p><strong>Why it is needed.</strong> The Fourier sum has terms of alternating sign and exponential size; near the cutoff <span class="math inline">P_N(w)</span> must be known to relative accuracy <span class="math inline">o(1)</span> for <span class="math inline">|w-\frac n2|=O(\sqrt n)</span>, which term-by-term estimates (the upper bound lemma) cannot give.</p>
+<p><strong>Reader’s check</strong> [reader-computation <code>check_90_02</code>]. Lemma 1 verified in exact rational arithmetic for <span class="math inline">(n,N)=(6,4),(9,7),(12,5),(12,30)</span>; the contour formula is the same identity in generating-function form [reader’s sketch: expand <span class="math inline">\sinh^w\cosh^{n-w}</span> in exponentials and pick the coefficient of <span class="math inline">z^N</span>].</p>
+<p><strong>Context.</strong> A Bell Labs applied-mathematics tool (Morrison) brought to a problem of Diaconis; the corpus’s earlier asymptotics are mostly elementary or Tauberian. [external — verify] The same contour integral gives the asymptotics of Krawtchouk polynomials themselves (Ismail–Simeonov).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1990_02_hypercube_random_walk.html" title="Asymptotic Analysis of a Random Walk on a Hypercube with Many Dimensions">P-1990_02_hypercube_random_walk</a> p.56 [pdf 6], pp.61–63 [pdf 11–13]</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>could-apply-to</code> → <a class="wl wl-Q" href="../zk/Q-integer-zeros-of-krawtchouk-polynomials.html" title="Integer zeros of krawtchouk polynomials">Q-integer-zeros-of-krawtchouk-polynomials</a> — hypothesis: the representation <span class="math inline">K_j(w)=\frac1{2\pi i}\oint(1+u)^{n-w}(1-u)^wu^{-j-1}du</span> with two saddle points of equal modulus gives <span class="math inline">K_j(w)\approx A\cos(n\Phi(j/n,w/n)+\phi)</span> in the oscillatory region; integer zeros of <span class="math inline">K_j</span> then require <span class="math inline">n\Phi+\phi</span> to be within <span class="math inline">o(1)</span> of an odd multiple of <span class="math inline">\pi/2</span> at an integer point, a Diophantine condition that explains why they are rare and suggests where to search. The 1985 Radon paper asked for exactly such a “systematic study”.</li>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-upper-bound-lemma-variation-distance-from-fourier-coefficients.html" title="Upper bound lemma variation distance from fourier coefficients">T-upper-bound-lemma-variation-distance-from-fourier-coefficients</a> — the two levels of precision for the same Fourier sum.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1990_02_hypercube_random_walk.html">Asymptotic Analysis of a Random Walk on a Hypercube with Many Dimensions</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-combinatorial-probability.html">Combinatorial identities behind probability theorems</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-crossover-weight-of-the-hypercube-walk-and-the-constant-alpha.html">R-crossover-weight-of-the-hypercube-walk-and-the-constant-alpha</a></li><li><a class="wl wl-R" href="../zk/R-cutoff-profile-of-the-random-walk-on-the-hypercube-is-an-error-function.html">R-cutoff-profile-of-the-random-walk-on-the-hypercube-is-an-error-function</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-level-block-decomposition-of-stratified-walks-on-the-cube.html">T-level-block-decomposition-of-stratified-walks-on-the-cube</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-integer-zeros-of-krawtchouk-polynomials.html">Q-integer-zeros-of-krawtchouk-polynomials</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-morrison-ja.html">John A. Morrison</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-21.html">Batch 21</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

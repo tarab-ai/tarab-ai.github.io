@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ronald Graham: laying the foundations of online optimization · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="paper">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a class="here" href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#commentary">Commentary</a></li><li class="l3"><a href="#precis">Précis</a></li><li class="l3"><a href="#contributes">Contributes</a></li><li class="l3"><a href="#uses">Uses</a></li><li class="l3"><a href="#cites-own-earlier-work">Cites own earlier work</a></li><li class="l3"><a href="#links-typed-with-why">Links (typed, with why)</a></li><li class="l3"><a href="#fingerprints">Fingerprints</a></li><li class="l3"><a href="#readers-notes">Reader’s notes</a></li><li class="l3"><a href="#errata-found-by-reading">Errata found by reading</a></li><li class="l2"><a href="#connections">Connections</a></li><li class="l2"><a href="#backlinks">Linked from</a></li></ol></details></nav><article class="prose"><header class="bib"><p class="kicker"><a href="index.html">Papers</a> · <span class="mono">P-2020-pro_16_albers</span> · survey</p><h1><span class="tex-auto">Ronald Graham: laying the foundations of online optimization</span></h1><p class="authors">S. Albers</p><p class="venue">Documenta Math., Extra Volume ISMP (2012), 1–7 ("Optimization Stories", ed. M. Grötschel). The catalog year 2020 is wrong. · 2020</p><p class="hubs"><a class="hub" href="../zk/H-scheduling-and-worst-case-analysis.html">Scheduling and worst-case analysis of heuristics</a></p><p class="pdf"><a class="pdf-link" href="https://mathweb.ucsd.edu/~ronspubs/pro_16_albers.pdf" rel="noopener">Original paper (PDF, UCSD)</a> <span class="muted small">on Graham’s publication page at UC San Diego</span></p></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><section class="commentary" aria-labelledby="commentary"><h2 id="commentary">Commentary</h2><p class="small muted">The project’s reading note on this paper, as written by the reader and extended by later batches.</p><dl class="meta"><dt>received</dt><dd>not printed</dd><dt>promises</dt><dd><span class="muted">—</span></dd><dt>kind</dt><dd>about-graham</dd><dt>source</dt><dd>pro_16_albers.pdf</dd><dt>text quality</dt><dd>text</dd></dl><h3 id="precis">Précis</h3>
+<p>A 7-page tribute in the ISMP 2012 “Optimization Stories” volume.</p>
+<p><strong>Biography (pp.1–2).</strong></p>
+<ul>
+<li>University at 15; BS (Alaska) 1958; MS/PhD at Berkeley 1961/62; Bell Labs and AT&amp;T until 1999; then UCSD.</li>
+<li>“almost 30 articles” with Erdős; President of the AMS and of the International Jugglers’ Association; Pólya Prize; Steele Prize 2003.</li>
+</ul>
+<p><strong>Mathematics (pp.3–6).</strong> Graham’s 1966/1969 scheduling bounds, recast as <strong>online algorithms</strong>:</p>
+<ul>
+<li>List is <span class="math inline">(2-\frac1m)</span>-competitive, with a short proof and the tight example of <span class="math inline">m(m-1)</span> unit jobs plus one job of length <span class="math inline">m</span> (<span class="math inline">2m-1</span> against <span class="math inline">m</span>).</li>
+<li>Sorted List (LPT) is <span class="math inline">\frac43-\frac1{3m}</span>, with the proof idea in one paragraph.</li>
+<li>Later history: “competitive analysis” named by Sleator–Tarjan (1985). The deterministic competitive ratio lies in <span class="math inline">[1.88,1.9201]</span>. With preemption it is <span class="math inline">e/(e-1)\approx1.58</span>. Limited migration gives about <span class="math inline">1.46</span>. Randomised algorithms have lower bound <span class="math inline">e/(e-1)</span>, and it is open whether any beats deterministic ones for general <span class="math inline">m</span> (the essay’s “major question”).</li>
+</ul>
+<h3 id="contributes">Contributes</h3>
+<ul>
+<li>none (exposition)</li>
+</ul>
+<h3 id="uses">Uses</h3>
+<ul>
+<li>[5] Graham 1966 BSTJ, [6] Graham 1969 SIAM; Albers–Hellwig (migration); Borodin–El-Yaniv and Fiat–Woeginger (online books); Pruhs–Sgall–Torng, “Online scheduling” [7]; [2] the AMS Steele citation.</li>
+</ul>
+<h3 id="cites-own-earlier-work">Cites own earlier work</h3>
+<ul>
+<li>(about Graham) <a class="wl wl-P" href="../papers/P-1966_04_multiprocessing.html" title="Bounds for Certain Multiprocessing Anomalies">P-1966_04_multiprocessing</a>, <a class="wl wl-P" href="../papers/P-1969_02_multiprocessing.html" title="Bounds on Multiprocessing Timing Anomalies">P-1969_02_multiprocessing</a>.</li>
+</ul>
+<h3 id="links-typed-with-why">Links (typed, with why)</h3>
+<ul>
+<li><code>same-object</code> → <a class="wl wl-R" href="../zk/R-list-scheduling-anomaly-bound.html" title="List scheduling anomaly bound">R-list-scheduling-anomaly-bound</a> and <a class="wl wl-R" href="../zk/R-lpt-bound-four-thirds.html" title="Lpt bound four thirds">R-lpt-bound-four-thirds</a>: the statements agree with the corpus.
+<ul>
+<li>The List proof given is the later short averaging argument (as in <a class="wl wl-P" href="../papers/P-1978_15_combinatorial_scheduling.html" title="Combinatorial scheduling theory">P-1978_15_combinatorial_scheduling</a>). It is not the 1966 chain argument.</li>
+<li>The 1966 paper’s actual subject (precedence constraints and <strong>anomalies</strong>) is not mentioned.</li>
+</ul></li>
+<li><code>uncited-precedent</code> → <a class="wl wl-R" href="../zk/R-interchange-stable-schedules-within-two-minus-two-over-n-plus-one.html" title="Interchange stable schedules within two minus two over n plus one">R-interchange-stable-schedules-within-two-minus-two-over-n-plus-one</a> (FINDINGS #194). An essay on “laying the foundations” of worst-case and online analysis omits Graham’s unpublished 1972 bound for interchange-stable schedules, which is the pure price of anarchy for identical machines. It is the most “modern” of his scheduling ratios.</li>
+<li><code>uncited-precedent</code> → Graham’s bin-packing worst-case work (First Fit <span class="math inline">\frac{17}{10}</span>; <a class="ref wl-P" href="../papers/P-1972_05_packing_bounds.html" title="Bounds on multiprocessing anomalies and related packing algorithms">1972_05</a> and the Johnson–Demers–Ullman–Garey–Graham line). This is the other classical online algorithm with a Graham ratio, and it is not mentioned.</li>
+</ul>
+<h3 id="fingerprints">Fingerprints</h3>
+<ul>
+<li>“late 1060s” (sic); “allowed to look not only after his mathematical papers but also his income”; <span class="math inline">[1.88,1.9201]</span>; <span class="math inline">e/(e-1)</span>.</li>
+</ul>
+<h3 id="readers-notes">Reader’s notes</h3>
+<ul>
+<li>[reader-computation <code>check_albers</code>] The tight List example gives <span class="math inline">(2m-1)/m</span> for <span class="math inline">m=2..8</span>.</li>
+<li>“Almost 30 articles” with Erdős fits the catalog (29 Erdős-coauthored items) [reader’s count, from catalog authors].</li>
+</ul>
+<h3 id="errata-found-by-reading">Errata found by reading</h3>
+<ul>
+<li>p.2, Fig. 1 caption: “late 1060s” should be 1960s.</li>
+<li>Ref. [2] is labelled “AMS document about the 2003 Steele Prize” but its URL is the Wikipedia article on Graham.</li>
+<li>Catalog: year 2020 should be <strong>2012</strong> (Documenta Math. Extra Volume ISMP).</li>
+</ul>
+<p>No published erratum is filed.</p></section><section class="connections" aria-labelledby="connections"><h2 id="connections">Connections</h2><figure class="minitl"><svg viewBox="0 0 640 90" role="img" aria-label="Connected papers by year"><line class="axis" x1="20" x2="620" y1="44" y2="44"/><line class="tick" x1="96.7" x2="96.7" y1="40" y2="48"/><text x="96.7" y="62">1970</text><line class="tick" x1="200.6" x2="200.6" y1="40" y2="48"/><text x="200.6" y="62">1980</text><line class="tick" x1="304.4" x2="304.4" y1="40" y2="48"/><text x="304.4" y="62">1990</text><line class="tick" x1="408.3" x2="408.3" y1="40" y2="48"/><text x="408.3" y="62">2000</text><line class="tick" x1="512.1" x2="512.1" y1="40" y2="48"/><text x="512.1" y="62">2010</text><line class="tick" x1="616.0" x2="616.0" y1="40" y2="48"/><text x="616.0" y="62">2020</text><a href="P-1966_04_multiprocessing.html"><circle class="dot-m" cx="55.2" cy="34" r="3.2"><title>1966 · Bounds for Certain Multiprocessing Anomalies</title></circle></a><a href="P-1969_02_multiprocessing.html"><circle class="dot-m" cx="86.3" cy="34" r="3.2"><title>1969 · Bounds on Multiprocessing Timing Anomalies</title></circle></a><line class="self" x1="616.0" x2="616.0" y1="26" y2="62"/></svg><figcaption><span class="k k-m"></span>cited (Graham’s own references) <span class="k k-f"></span>found by the readers <span class="k k-ab"></span>strict uncited precedent (A/B)</figcaption></figure><div class="conn-group conn-cites"><h3>Cites (earlier papers it mentions) <span class="muted">2</span></h3><ul><li><a class="plink" href="P-1966_04_multiprocessing.html"><span class="py">1966</span> <span class="tex-auto">Bounds for Certain Multiprocessing Anomalies</span></a> — <span class="why tex-auto">, [[<a class="ref wl-P" href="../papers/P-1969_02_multiprocessing.html" title="Bounds on Multiprocessing Timing Anomalies">P-1969_02_multiprocessing</a>]].</span></li><li><a class="plink" href="P-1969_02_multiprocessing.html"><span class="py">1969</span> <span class="tex-auto">Bounds on Multiprocessing Timing Anomalies</span></a> — <span class="why tex-auto">, [[<a class="ref wl-P" href="../papers/P-1969_02_multiprocessing.html" title="Bounds on Multiprocessing Timing Anomalies">P-1969_02_multiprocessing</a>]].</span></li></ul></div></section><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-scheduling-and-worst-case-analysis.html">Scheduling and worst-case analysis of heuristics</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">3</span></h3><ul><li><a class="wl wl-R" href="../zk/R-interchange-stable-schedules-within-two-minus-two-over-n-plus-one.html">R-interchange-stable-schedules-within-two-minus-two-over-n-plus-one</a></li><li><a class="wl wl-R" href="../zk/R-list-scheduling-anomaly-bound.html">R-list-scheduling-anomaly-bound</a></li><li><a class="wl wl-R" href="../zk/R-lpt-bound-four-thirds.html">R-lpt-bound-four-thirds</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-albers-s.html">Susanne Albers</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-40.html">Batch 40</a> · <a href="../writings/portrait.html">Portrait</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

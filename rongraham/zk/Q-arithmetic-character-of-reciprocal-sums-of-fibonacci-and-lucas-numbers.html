@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arithmetic character of reciprocal sums of fibonacci and lucas numbers · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-arithmetic-character-of-reciprocal-sums-of-fibonacci-and-lucas-numbers</span></p><h1>Arithmetic character of reciprocal sums of fibonacci and lucas numbers</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">P-1980_11_number_theory</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus (as of 1980_11)</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> pp.64–65 [pdf 60–61], §7.) “It has been noted that for the sequence of Fibonacci numbers <span class="math inline">F_n</span> defined by <span class="math inline">F_0=0</span>, <span class="math inline">F_1=1</span>, <span class="math inline">F_{n+2}=F_{n+1}+F_n</span>, <span class="math inline">n\ge0</span>, we have [Goo (74)], [Hog-Bi (76)] <span class="math display">\sum_{n=0}^\infty\frac1{F_{2^n}}=\frac{7-\sqrt5}2.</span> However, nothing is known about the character of the related sums <span class="math display">\sum_{n=1}^\infty\frac1{F_{2^n+1}}\quad\text{or}\quad\sum_{n=0}^\infty\frac1{L_{2^n}}</span> where <span class="math inline">L_n=F_{n-1}+F_{n+1}</span>. Is it true that <span class="math inline">\sum_{k=1}^\infty\frac1{F_{n_k}}</span> is irrational for any sequence <span class="math inline">n_1&lt;n_2&lt;\dots</span> with <span class="math inline">\frac{n_{k+1}}{n_k}\ge c&gt;1</span>? Is it enough to have <span class="math inline">\frac{n_k}k\to\infty</span>? Also, what about <span class="math inline">\sum_{n=1}^\infty\frac1{F_n}</span>?”</p>
+<p><strong>Context.</strong> [reader-computation <code>check_80_11_fibonacci_sums</code>] <span class="math inline">\sum_{n\ge0}1/F_{2^n}=1+1+\frac13+\frac1{21}+\dots=2.38196601125\ldots=(7-\sqrt5)/2</span> to 50 digits (the term <span class="math inline">n=0</span> is <span class="math inline">1/F_1</span>). Numerically <span class="math inline">\sum_{n\ge1}1/F_{2^n+1}=0.7300382225\ldots</span>, <span class="math inline">\sum_{n\ge0}1/L_{2^n}=1.4979203809\ldots</span>, <span class="math inline">\sum_{n\ge1}1/F_n=3.3598856662\ldots</span>.</p>
+<p>A sum of the same family turns out to be the extremal constant of Chung and Graham’s theorem announced in the monograph’s “Added in proof” (iii): <span class="math inline">\alpha_0=1+\sum_{k\ge1}1/F_{2k}=2.5353705\ldots</span>.</p>
+<p><strong>Origin in the corpus.</strong> Fibonacci numbers run through Graham’s 1964 papers (<a class="wl wl-P" href="../papers/P-1964_05_fibonacci.html" title="A Property of Fibonacci Numbers">P-1964_05_fibonacci</a>, <a class="wl wl-P" href="../papers/P-1964_06_fibonacci.html" title="A Fibonacci-like Sequence of Composite Numbers">P-1964_06_fibonacci</a>) and <a class="wl wl-P" href="../papers/P-1972_07_fibonacci_sums.html" title="On Sums of Fibonacci Numbers">P-1972_07_fibonacci_sums</a>, but always additively (completeness, sums of reciprocals do not occur there); this is the first appearance of reciprocal Fibonacci sums in the corpus.</p>
+<p><strong>Later history.</strong> [external — verify] André-Jeannin (1989): <span class="math inline">\sum1/F_n</span> is irrational. Mahler’s method (Becker–Töpfer 1994; Duverney, Kanoko, Tanaka; Nishioka) gives the transcendence of <span class="math inline">\sum1/F_{2^n+1}</span> and <span class="math inline">\sum1/L_{2^n}</span>; Duverney–Nishioka–Nishioka–Shiokawa (1997) the transcendence of <span class="math inline">\sum1/F_{2n}</span>-type sums via Nesterenko’s theorem. The lacunary question for general <span class="math inline">n_k</span> is open.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> pp.64–65 [pdf 60–61] — stated (§7)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-fibonacci-numbers.html" title="Fibonacci numbers">O-fibonacci-numbers</a> — notation.</li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-every-sequence-has-c-of-x-at-most-0-3944-with-equality-for-an-even-fibonacci-sequence.html" title="Every sequence has c of x at most 0 3944 with equality for an even fibonacci sequence">R-every-sequence-has-c-of-x-at-most-0-3944-with-equality-for-an-even-fibonacci-sequence</a> — the constant there is <span class="math inline">\big(1+\sum_{k\ge1}1/F_{2k}\big)^{-1}</span> — a reciprocal Fibonacci sum of the kind whose arithmetic character is asked about here; the monograph states both (p.65, p.107) without connecting them.</li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-irrationality-of-reciprocal-sums-of-doubly-exponential-sequences-and-the-sylvester-recurrence.html" title="Irrationality of reciprocal sums of doubly exponential sequences and the sylvester recurrence">Q-irrationality-of-reciprocal-sums-of-doubly-exponential-sequences-and-the-sylvester-recurrence</a> — <span class="math inline">F_{2^n}</span> grows like <span class="math inline">c^{2^n}</span> and <span class="math inline">\sum1/F_{2^n}</span> is algebraic by a telescoping identity — the Fibonacci analogue of Sylvester’s sequence.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-fibonacci-and-linear-recurrences.html">Fibonacci numbers and linear recurrences</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

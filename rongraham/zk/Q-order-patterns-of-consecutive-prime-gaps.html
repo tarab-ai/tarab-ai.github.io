@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order patterns of consecutive prime gaps · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-order-patterns-of-consecutive-prime-gaps</span></p><h1>Order patterns of consecutive prime gaps</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">P-1980_11_number_theory</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus (as of 1980_11)</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> p.92 [pdf 88], §9.) “With <span class="math inline">p_k</span> denoting the <span class="math inline">k</span>-th prime, let <span class="math inline">d_k=p_{k+1}-p_k</span>. No doubt for <span class="math inline">r</span> consecutive <span class="math inline">d_i</span>’s, all possible orderings occur (asymptotically with equal probability?). However, we cannot even exclude the possibility that from a certain point on, <span class="math display">d_m&gt;d_{m+1},\qquad d_{m+2}&gt;d_{m+1}.&quot;</span></p>
+<p><strong>Context.</strong> (Read: for alternate <span class="math inline">m</span> — the gaps might eventually go down, up, down, up for ever.) [reader-computation <code>check_80_11_gap_patterns</code>] For the primes below <span class="math inline">10^7</span>: ties among <span class="math inline">(d_m,d_{m+1},d_{m+2})</span> occur with frequency <span class="math inline">0.136</span>; the six strict orders have frequencies <span class="math inline">0.149,0.140,0.140,0.148,0.143,0.145</span> (monotone triples slightly favoured). The longest strictly alternating stretch has 29 gaps.</p>
+<p><strong>Later history.</strong> [external — verify] Banks, Freiberg and Turnage-Butterbaugh (2015, “Consecutive primes in tuples”), using the Maynard–Tao method: for every <span class="math inline">r</span> there are infinitely many <span class="math inline">m</span> with <span class="math inline">d_m&lt;d_{m+1}&lt;\dots&lt;d_{m+r}</span>, and likewise with <span class="math inline">&gt;</span>. This excludes the alternating possibility; “all orderings” and equal frequencies remain open.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> p.92 [pdf 88] — stated (§9)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-order-patterns-of-consecutive-values-of-euler-phi.html" title="Order patterns of consecutive values of euler phi">Q-order-patterns-of-consecutive-values-of-euler-phi</a> — for <span class="math inline">\phi,\sigma,d</span> every pattern has a density (p.82).</li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-density-of-n-with-largest-prime-factor-of-n-plus-one-exceeding-that-of-n.html" title="Density of n with largest prime factor of n plus one exceeding that of n">Q-density-of-n-with-largest-prime-factor-of-n-plus-one-exceeding-that-of-n</a> — the next problem: a pattern of length 2 whose density cannot be proved.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">3</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-order-patterns-of-consecutive-values-of-euler-phi.html">Q-order-patterns-of-consecutive-values-of-euler-phi</a></li><li><a class="wl wl-Q" href="../zk/Q-pomerance-primes-with-p-n-squared-exceeding-all-symmetric-products.html">Q-pomerance-primes-with-p-n-squared-exceeding-all-symmetric-products</a></li><li><a class="wl wl-Q" href="../zk/Q-sum-of-reciprocal-differences-between-a-prime-and-the-smaller-primes.html">Q-sum-of-reciprocal-differences-between-a-prime-and-the-smaller-primes</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

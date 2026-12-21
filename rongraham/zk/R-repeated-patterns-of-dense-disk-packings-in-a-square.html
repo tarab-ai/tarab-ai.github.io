@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repeated patterns of dense disk packings in a square · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-repeated-patterns-of-dense-disk-packings-in-a-square</span></p><h1>Repeated patterns of dense disk packings in a square</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1996_07_dense_disks.html">P-1996_07_dense_disks</a></dd></dl><p><strong>Statement.</strong> (Graham–Lubachevsky 1996; computational, conjectural optimality.) Diameters <span class="math inline">m</span> (unit = side of the square of centres) of pattern packings of <span class="math inline">n</span> equal disks in a square, and thresholds beyond which the pattern is beaten:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>series</th>
+<th><span class="math inline">m(k)</span></th>
+<th>optimal up to</th>
+<th>beaten at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">k^2</span></td>
+<td><span class="math inline">1/(k-1)</span></td>
+<td>36</td>
+<td>49</td>
+</tr>
+<tr>
+<td><span class="math inline">k^2-1</span></td>
+<td><span class="math inline">1/(k-3+\sqrt{2+\sqrt3})</span></td>
+<td>35</td>
+<td>48</td>
+</tr>
+<tr>
+<td><span class="math inline">k^2-2</span></td>
+<td><span class="math inline">1/(k-5+2\sqrt{2+\sqrt3})</span></td>
+<td>34</td>
+<td>47</td>
+</tr>
+<tr>
+<td><span class="math inline">k^2-3</span></td>
+<td>(pdf 14)</td>
+<td>61</td>
+<td>78</td>
+</tr>
+<tr>
+<td><span class="math inline">k(k+1)</span></td>
+<td><span class="math inline">1/(k\cos\alpha)</span>, <span class="math inline">\cos\alpha=\frac{k^2-k+\sqrt{2k}}{k^2+1}</span></td>
+<td>56</td>
+<td>72 (alternative pattern)</td>
+</tr>
+<tr>
+<td><span class="math inline">k^2+\lfloor k/2\rfloor</span></td>
+<td><span class="math inline">1/(k\cos\alpha)</span>, <span class="math inline">\tan\alpha=\frac k{2(k-1)}</span></td>
+<td>52</td>
+<td>exists only for <span class="math inline">k\le7</span></td>
+</tr>
+</tbody>
+</table>
+<p>Plus improved packings for <span class="math inline">n=21,28,34,40,43,44,45,47</span> and conjectured optima for <span class="math inline">n=51,52,54,55,56,60,61</span>.</p>
+<p>[reader-computation <code>check_96_07</code>] every formula against the printed decimals; the <span class="math inline">k(k+1)</span> / alternative crossover exactly at <span class="math inline">k=8</span> (with the corrected sign).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1996_07_dense_disks.html" title="Repeated Patterns of Dense Packings of Equal Disks in a Square">P-1996_07_dense_disks</a> pp.1–17 — introduced</li>
+<li><a class="wl wl-P" href="../papers/P-1997_03_disk_packings.html" title="Patterns and Structures in Disk Packings">P-1997_03_disk_packings</a> pp.137–140 [pdf 15–18] — summarised (Fig. 5.4–5.5: <span class="math inline">k^2-3</span> optimal for <span class="math inline">k=5..8</span>, beaten at <span class="math inline">k=9</span>; <span class="math inline">k^2-2</span> optimal at <span class="math inline">k=6</span> with four equivalent packings, and at <span class="math inline">k=5</span>; <span class="math inline">k^2-1</span> three equivalent packings at <span class="math inline">k=5,6</span>; <span class="math inline">k(k+1)</span> non-optimal from 72; <span class="math inline">k^2+\lfloor k/2\rfloor</span> overlaps for <span class="math inline">k&gt;7</span>) as the “interplay between two patterns, square and hexagonal”. (batch 27)</li>
+<li><a class="wl wl-P" href="../papers/P-2000_01_dense_disks.html" title="Improving Dense Packings of Equal Disks in a Square">P-2000_01_dense_disks</a> — records for <span class="math inline">n=32,37,48,50</span> improved by a new two-phase heuristic; <span class="math inline">n=48</span> (<span class="math inline">k^2-1</span>, <span class="math inline">k=7</span>) now <span class="math inline">0.16940542937029</span>; all other records re-found. (batch 28)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-conjectured-optimal-packings-of-equal-disks-in-a-triangle-from-billiards-simulation.html" title="Conjectured optimal packings of equal disks in a triangle from billiards simulation">R-conjectured-optimal-packings-of-equal-disks-in-a-triangle-from-billiards-simulation</a></li>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-oler-packing-inequality.html" title="Oler packing inequality">R-oler-packing-inequality</a> — consistency check only (reader).</li>
+<li><code>extends</code> ← <a class="wl wl-R" href="../zk/R-improved-packings-of-32-37-48-and-50-disks-in-a-square.html" title="Improved packings of 32 37 48 and 50 disks in a square">R-improved-packings-of-32-37-48-and-50-disks-in-a-square</a>, <a class="wl wl-P" href="../papers/P-2000_01_dense_disks.html" title="Improving Dense Packings of Equal Disks in a Square">P-2000_01_dense_disks</a>. (batch 28)</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>contributes</code> ← <a class="wl wl-P" href="../papers/P-1996_07_dense_disks.html" title="Repeated Patterns of Dense Packings of Equal Disks in a Square">P-1996_07_dense_disks</a></li>
+<li><code>extends</code> ← <a class="wl wl-P" href="../papers/P-2003_01_circles_in_rectangles.html" title="Dense Packings of Congruent Circles in Rectangles with a Variable Aspect Ratio">P-2003_01_circles_in_rectangles</a> — (batch 29) rectangles of free aspect ratio; NOR’s <span class="math inline">N(k)=12,120,1512</span> quoted beside the rectangle analogue <span class="math inline">208,2910</span>.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">6</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1996_07_dense_disks.html">Repeated Patterns of Dense Packings of Equal Disks in a Square</a></li><li><a class="wl wl-P" href="../papers/P-1997_02_curved_hexagonal.html">Curved Hexagonal Packings of Equal Disks in a Circle</a></li><li><a class="wl wl-P" href="../papers/P-1997_03_disk_packings.html">Patterns and Structures in Disk Packings</a></li><li><a class="wl wl-P" href="../papers/P-1998_01_circles.html">Dense Packings of Congruent Circles in a Circle</a></li><li><a class="wl wl-P" href="../papers/P-2000_01_dense_disks.html">Improving Dense Packings of Equal Disks in a Square</a></li><li><a class="wl wl-P" href="../papers/P-2003_01_circles_in_rectangles.html">Dense Packings of Congruent Circles in Rectangles with a Variable Aspect Ratio</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-discrete-geometry.html">Discrete and extremal geometry</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">6</span></h3><ul><li><a class="wl wl-R" href="../zk/R-best-known-packings-of-up-to-65-circles-in-a-circle.html">R-best-known-packings-of-up-to-65-circles-in-a-circle</a></li><li><a class="wl wl-R" href="../zk/R-conjectured-optimal-packings-of-equal-disks-in-a-triangle-from-billiards-simulation.html">R-conjectured-optimal-packings-of-equal-disks-in-a-triangle-from-billiards-simulation</a></li><li><a class="wl wl-R" href="../zk/R-curved-hexagonal-packings-of-hexagonal-numbers-of-disks-in-a-circle.html">R-curved-hexagonal-packings-of-hexagonal-numbers-of-disks-in-a-circle</a></li><li><a class="wl wl-R" href="../zk/R-improved-packings-of-32-37-48-and-50-disks-in-a-square.html">R-improved-packings-of-32-37-48-and-50-disks-in-a-square</a></li><li><a class="wl wl-R" href="../zk/R-least-area-rectangles-for-n-congruent-circles-and-irregular-n.html">R-least-area-rectangles-for-n-congruent-circles-and-irregular-n</a></li><li><a class="wl wl-R" href="../zk/R-pattern-sequences-and-frustrated-packings-from-billiards-simulation.html">R-pattern-sequences-and-frustrated-packings-from-billiards-simulation</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-optimality-of-the-repeated-pattern-packings-of-disks-in-a-square.html">Q-optimality-of-the-repeated-pattern-packings-of-disks-in-a-square</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-lubachevsky.html">Boris D. Lubachevsky</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-26.html">Batch 26</a> · <a href="../method/batch-27.html">Batch 27</a> · <a href="../method/batch-28.html">Batch 28</a> · <a href="../method/batch-29.html">Batch 29</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

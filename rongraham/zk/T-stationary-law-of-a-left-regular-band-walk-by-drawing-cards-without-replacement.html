@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stationary law of a left regular band walk by drawing cards without replacement · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-T">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="techniques.html">Techniques</a> · <span class="mono">T-stationary-law-of-a-left-regular-band-walk-by-drawing-cards-without-replacement</span></p><h1>Stationary law of a left regular band walk by drawing cards without replacement</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2012_01_flipping.html">P-2012_01_flipping</a></dd></dl><p><strong>Statement.</strong> (Brown; Bidigare–Hanlon–Rockmore; Brown–Diaconis. Used in Chung–Graham <a class="ref wl-P" href="../papers/P-2012_01_flipping.html" title="Edge flipping in graphs">2012_01</a> §2–3.) Suppose a Markov chain on colourings acts by “cards”: each step applies a random card <span class="math inline">c</span> (probability <span class="math inline">w_c</span>) that overwrites the colours of the vertices in its support. Then the states form a left-regular band, and:</p>
+<ul>
+<li><strong>Stationary law:</strong> draw the cards <em>without replacement</em> with probabilities proportional to <span class="math inline">w_c</span> among the cards still relevant. The first card to cover a vertex fixes its colour; this is the most recent flip, read backwards in time.</li>
+<li><strong>Spectrum:</strong> eigenvalues are indexed by the support lattice, <span class="math inline">\lambda_X=\sum_{c:\,{\rm supp}\,c\subseteq X}w_c</span>, with Möbius-inversion multiplicities.</li>
+<li><strong>Mixing:</strong> once every vertex is covered, the chain has forgotten its start; coupon collecting bounds the time.</li>
+</ul>
+<p><strong>Context.</strong> [reader-computation <code>check_12_01</code>] An exact dynamic programme over “covered sets” implements the without-replacement description. It reproduces the paper’s cycle, block, extremal-pattern and vertex-flipping formulas. Caution: vertex flipping in §8 is a <em>different</em> process, in which an already-marked drawn vertex does nothing.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2012_01_flipping.html" title="Edge flipping in graphs">P-2012_01_flipping</a> pp.38–45 — used (edge flipping as an LRB walk)</li>
+<li><a class="wl wl-P" href="../papers/P-2015_02_flipping.html" title="Edge flipping in the complete graph">P-2015_02_flipping</a> Propositions 1–2 (“reduced” and “reversed” interpretations) — the same description, re-derived for <span class="math inline">K_n</span> without the LRB language. Proposition 3 (“constructive”) is the edge-order version used for <span class="math inline">F_n(k)</span>. (batch 37)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>could-apply-to</code> → <a class="wl wl-Q" href="../zk/Q-constants-and-cutoff-for-the-aldous-cube-walk.html" title="Constants and cutoff for the aldous cube walk">Q-constants-and-cutoff-for-the-aldous-cube-walk</a> — “set” walks on the cube (randomise a coordinate) are LRB walks with spectrum <span class="math inline">|T|/n</span>, and coupon-collector cutoff. Comparing with the Aldous walk may pin constants. [reader’s inference]</li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-milk-monge-and-down-and-under-shuffles-and-levy-cycle-types.html" title="Milk monge and down and under shuffles and levy cycle types">R-milk-monge-and-down-and-under-shuffles-and-levy-cycle-types</a> — card-deck descriptions of random walks; the Tsetlin library is the prototype LRB walk. [reader’s inference]</li>
+<li><code>analogous-to</code> → <a class="wl wl-P" href="../papers/P-2001_01_east.html" title="Combinatorics for the East Model">P-2001_01_east</a> — exactly solvable chains on <span class="math inline">\{0,1\}^n</span>. [reader’s inference]</li>
+<li><code>analogous-to</code> ← <a class="wl wl-P" href="../papers/P-2017_01_cards.html" title="Juggling card sequences">P-2017_01_cards</a> — random juggling cards <span class="math inline">C_i</span> form the bottom-to-random shuffle (mirror of the Tsetlin random-to-top prototype); <a class="ref wl-P" href="../papers/P-2017_01_cards.html" title="Juggling card sequences">2017_01</a> Theorem 2 gives its exact <span class="math inline">n</span>-step law, depending on <span class="math inline">\sigma</span> only through <span class="math inline">L(\sigma)</span>. Neither paper cites the other. (batch 38) [reader’s inference]</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">3</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2012_01_flipping.html">Edge flipping in graphs</a></li><li><a class="wl wl-P" href="../papers/P-2015_02_flipping.html">Edge flipping in the complete graph</a></li><li><a class="wl wl-P" href="../papers/P-2017_01_cards.html">Juggling card sequences</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">3</span></h3><ul><li><a class="wl wl-R" href="../zk/R-edge-flipping-on-the-complete-graph-stationary-law-and-asymptotics.html">R-edge-flipping-on-the-complete-graph-stationary-law-and-asymptotics</a></li><li><a class="wl wl-R" href="../zk/R-edge-flipping-walk-has-eigenvalues-e-of-t-over-m.html">R-edge-flipping-walk-has-eigenvalues-e-of-t-over-m</a></li><li><a class="wl wl-R" href="../zk/R-juggling-card-sequences-stirling-counts-narayana-crossings-and-one-over-b-cycles.html">R-juggling-card-sequences-stirling-counts-narayana-crossings-and-one-over-b-cycles</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-constants-and-cutoff-for-the-aldous-cube-walk.html">Q-constants-and-cutoff-for-the-aldous-cube-walk</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-juggling-card-sequence.html">O-juggling-card-sequence</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-35.html">Batch 35</a> · <a href="../method/batch-37.html">Batch 37</a> · <a href="../method/batch-38.html">Batch 38</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

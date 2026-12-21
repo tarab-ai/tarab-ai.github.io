@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is lambda k 2 finite for all k and lambda k 3 finite for odd k · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-is-lambda-k-2-finite-for-all-k-and-lambda-k-3-finite-for-odd-k</span></p><h1>Is lambda k 2 finite for all k and lambda k 3 finite for odd k</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">P-1980_11_number_theory</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus (as of 1980_11)</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> pp.86–87 [pdf 82–83], §9.) With <span class="math inline">r(k,m,p)</span> the least positive integer such that <span class="math inline">r,r+1,\dots,r+m-1</span> are all <span class="math inline">k</span>-th power residues modulo <span class="math inline">p</span> and <span class="math inline">\Lambda(k,m)=\limsup_{p\to\infty}r(k,m,p)</span>: after the table of known values (<span class="math inline">\Lambda(2,2)=9</span>, <span class="math inline">\Lambda(3,2)=77</span>, <span class="math inline">\Lambda(4,2)=1224</span>, <span class="math inline">\Lambda(5,2)=7888</span>, <span class="math inline">\Lambda(6,2)=202124</span>, <span class="math inline">\Lambda(7,2)=1649375</span>, <span class="math inline">\Lambda(3,3)=23532</span>, <span class="math inline">\Lambda(k,3)=\infty</span> for all even <span class="math inline">k</span>, <span class="math inline">\Lambda(k,4)=\infty</span> for all <span class="math inline">k</span>),</p>
+<p>“Is it true that <span class="math inline">\Lambda(k,2)&lt;\infty</span> for all <span class="math inline">k</span> and <span class="math inline">\Lambda(k,3)&lt;\infty</span> for all odd <span class="math inline">k</span>? If so, what are estimates for their values?”</p>
+<p><strong>Context.</strong> The complement of Graham’s 1964 theorem: runs of four never have a bounded start; runs of two (and of three for odd <span class="math inline">k</span>) are conjectured always to have one. [reader-computation <code>check_80_11_lehmer</code>] <span class="math inline">\Lambda(2,2)=9</span>, <span class="math inline">\Lambda(3,2)=77</span> and <span class="math inline">\Lambda(4,2)=1224</span> recomputed by a search over all assignments of characters to primes (91, 1090 and 62085 nodes); the same search gives <span class="math inline">\Lambda(2,3)&gt;400</span> and <span class="math inline">\Lambda(3,3)&gt;400</span>, consistent with <span class="math inline">\infty</span> and <span class="math inline">23532</span>. (Direct search over primes is hopeless: the largest <span class="math inline">r(3,2,p)</span> for <span class="math inline">10^3&lt;p&lt;2\cdot10^5</span> is 52.)</p>
+<p><strong>Origin in the corpus.</strong> <a class="wl wl-P" href="../papers/P-1964_03_quadruples.html" title="On Quadruples of Consecutive kth Power Residues">P-1964_03_quadruples</a> ([Gr (64) c]) settled <span class="math inline">m=4</span>: <a class="wl wl-R" href="../zk/R-lambda-k-4-is-infinite.html" title="Lambda k 4 is infinite">R-lambda-k-4-is-infinite</a>, <a class="wl wl-Q" href="../zk/Q-lehmer-conjecture-lambda-k-4.html" title="Lehmer conjecture lambda k 4">Q-lehmer-conjecture-lambda-k-4</a>.</p>
+<p><strong>Later history.</strong> [external — verify] Hildebrand (1991, “On consecutive <span class="math inline">k</span>-th power residues, II”) proved <span class="math inline">\Lambda(k,2)&lt;\infty</span> for every <span class="math inline">k</span>. The case <span class="math inline">m=3</span>, <span class="math inline">k</span> odd, is reported open.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> pp.86–87 [pdf 82–83] — stated (§9)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-lehmer-function-lambda-k-m.html" title="Lehmer function lambda k m">O-lehmer-function-lambda-k-m</a> — definition.</li>
+<li><code>uses</code> → <a class="wl wl-T" href="../zk/T-prescribing-local-conditions-at-finitely-many-primes.html" title="Prescribing local conditions at finitely many primes">T-prescribing-local-conditions-at-finitely-many-primes</a> — by Kummer’s theorem every assignment of characters to finitely many primes occurs, so <span class="math inline">\Lambda(k,m)</span> is a finite combinatorial maximum over assignments — the method of the Lehmers’ computations and of the reader’s check.</li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-growth-of-van-der-waerden-numbers.html" title="Growth of van der waerden numbers">Q-growth-of-van-der-waerden-numbers</a> — a van der Waerden-type statement for completely multiplicative colourings: <span class="math inline">\Lambda(k,m)&lt;\infty</span> says every multiplicative <span class="math inline">k</span>-colouring (by a character) has the identity class containing <span class="math inline">m</span> consecutive integers below a bound.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-power-residues-and-characters.html">Power residues and characters</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-lambda-k-4-is-infinite.html">R-lambda-k-4-is-infinite</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-graham-conjecture-two-to-the-n-congruent-to-k-modulo-n.html">Q-graham-conjecture-two-to-the-n-congruent-to-k-modulo-n</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">2</span></h3><ul><li><a class="wl wl-A" href="../zk/A-lehmer-dh.html">D. H. Lehmer</a></li><li><a class="wl wl-A" href="../zk/A-lehmer-emma.html">Emma Lehmer</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

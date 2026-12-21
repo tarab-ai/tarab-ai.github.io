@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Splitting a period into even and odd parts · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-T">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="techniques.html">Techniques</a> · <span class="mono">T-splitting-a-period-into-even-and-odd-parts</span></p><h1>Splitting a period into even and odd parts</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1965_01_lattice_periodic.html">P-1965_01_lattice_periodic</a></dd></dl><p><strong>Statement.</strong> Given a problem about functions of period <span class="math inline">p</span> in which the building blocks carry a sign <span class="math inline">(-1)^a</span>, write <span class="math inline">p=E(p)O(p)</span> with <span class="math inline">E(p)</span> a power of 2 and <span class="math inline">O(p)</span> odd, and treat the two parts by opposite mechanisms.</p>
+<ol type="1">
+<li><em>Sampling on the odd part.</em> <span class="math inline">f(z)=\sum_{k=0}^{O(p)-1}i\bigl[\tfrac{z-k}{O(p)}\bigr]f(z)</span>: each summand is an expanded copy of a function of period <span class="math inline">E(p)</span>.</li>
+<li><em>Obstruction at the odd part.</em> Pair each point <span class="math inline">u</span> with <span class="math inline">v=u\pm O(q)</span>: the two are congruent modulo the odd part but an odd distance apart, so a primitive function takes opposite values on them; hence every odd-part sample of a primitive function sums to zero (<a class="ref wl-P" href="../papers/P-1965_01_lattice_periodic.html" title="On the Decomposition of Lattice-Periodic Functions">1965_01</a>, p.1197 and Lemma 3, pp.1204–1205).</li>
+<li><em>Independence of the period chosen.</em> Because <span class="math inline">O(c)</span> is odd, the sets <span class="math inline">\{kO(c)O(m)+a\}</span> and <span class="math inline">\{kO(m)+a\}</span> contain complete residue systems modulo <span class="math inline">E(m)</span> and so coincide modulo <span class="math inline">m</span>; therefore “the sample has mean zero” is the same statement whichever period of <span class="math inline">f</span> one uses (Lemma 2, pp.1202–1204).</li>
+<li><em>Freedom at the 2-part.</em> For period <span class="math inline">2^\alpha</span> no obstruction beyond mean zero remains (<a class="wl wl-T" href="../zk/T-dyadic-alternating-basis-for-mean-zero-functions.html" title="Dyadic alternating basis for mean zero functions">T-dyadic-alternating-basis-for-mean-zero-functions</a>).</li>
+</ol>
+<p><strong>Context.</strong> The 2-adic valuation decides everything because the signs are <span class="math inline">\pm1</span>. In Fourier language: step 2 kills the characters of odd order, step 4 shows all characters of even order are reachable [reader’s remark].</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1965_01_lattice_periodic.html" title="On the Decomposition of Lattice-Periodic Functions">P-1965_01_lattice_periodic</a> pp.1193–1198 [pdf 3–8] (1-D), pp.1201–1205 [pdf 11–15] (<span class="math inline">n</span>-D) — introduced</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-prescribing-local-conditions-at-finitely-many-primes.html" title="Prescribing local conditions at finitely many primes">T-prescribing-local-conditions-at-finitely-many-primes</a> — both isolate one prime’s contribution and recombine by a Chinese-remainder step (“<span class="math inline">A</span> and <span class="math inline">B</span> contain a complete residue system modulo <span class="math inline">E(m)</span> … hence modulo <span class="math inline">E(m)O(m)</span>, <span class="math inline">A</span> and <span class="math inline">B</span> are identical”).</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1965_01_lattice_periodic.html">On the Decomposition of Lattice-Periodic Functions</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-lattice-periodic-decomposition-into-primitive-functions.html">R-lattice-periodic-decomposition-into-primitive-functions</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-02.html">Batch 02</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

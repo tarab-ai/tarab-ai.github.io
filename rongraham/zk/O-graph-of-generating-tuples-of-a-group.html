@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graph of generating tuples of a group · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-O">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="objects.html">Objects</a> · <span class="mono">O-graph-of-generating-tuples-of-a-group</span></p><h1>Graph of generating tuples of a group</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1997_05_generating_set.html">P-1997_05_generating_set</a></dd></dl><p><strong>Definition.</strong> For a finite group <span class="math inline">G</span> and <span class="math inline">t\ge d(G)</span> (the minimum number of generators), <span class="math inline">X(G,t)</span> (written <span class="math inline">G^*</span> in <a class="ref wl-P" href="../papers/P-1997_05_generating_set.html" title="Random Walks on Generating Sets for Finite Groups">1997_05</a>) is the set of <span class="math inline">t</span>-tuples <span class="math inline">(x_1,\dots,x_t)\in G^t</span> that generate <span class="math inline">G</span>; two tuples are adjacent if one is obtained from the other by a <em>Nielsen move</em> <span class="math inline">x_i\mapsto x_ix_j^{\pm1}</span> or <span class="math inline">x_j^{\pm1}x_i</span> (<span class="math inline">i\ne j</span>). The product replacement algorithm (Celler et al. 1995) is the random walk on this graph; its stationary distribution is uniform when the graph is connected.</p>
+<p><strong>Known.</strong> Abelian <span class="math inline">G</span>: connected iff <span class="math inline">t\ge d(G)+1</span>; for <span class="math inline">t=d(G)</span>, <span class="math inline">\varphi(m_n)</span> equal components (<a class="wl wl-R" href="../zk/R-components-of-the-graph-of-generating-tuples-of-a-finite-abelian-group.html" title="Components of the graph of generating tuples of a finite abelian group">R-components-of-the-graph-of-generating-tuples-of-a-finite-abelian-group</a>). <span class="math inline">S_n</span>, <span class="math inline">t\ge3</span>: conjectured connected (<a class="wl wl-Q" href="../zk/Q-is-the-graph-of-generating-triples-of-the-symmetric-group-connected.html" title="Is the graph of generating triples of the symmetric group connected">Q-is-the-graph-of-generating-triples-of-the-symmetric-group-connected</a>).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1997_05_generating_set.html" title="Random Walks on Generating Sets for Finite Groups">P-1997_05_generating_set</a> — as the state space <span class="math inline">G^*</span></li>
+<li><a class="wl wl-P" href="../papers/P-1997_06_stratified.html" title="Stratified Random Walks on the n-Cube">P-1997_06_stratified</a> — <span class="math inline">G=\mathbb Z_2</span>: <span class="math inline">Q_n\setminus\{0\}</span></li>
+<li><a class="wl wl-P" href="../papers/P-1999_01_abelian_graph.html" title="The Graph of Generating Sets of an Abelian Group">P-1999_01_abelian_graph</a> — studied as a graph</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-O" href="../zk/O-cutoff-phenomenon-for-random-walks-on-groups.html" title="Cutoff phenomenon for random walks on groups">O-cutoff-phenomenon-for-random-walks-on-groups</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1997_05_generating_set.html">Random Walks on Generating Sets for Finite Groups</a></li><li><a class="wl wl-P" href="../papers/P-1999_01_abelian_graph.html">The Graph of Generating Sets of an Abelian Group</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-components-of-the-graph-of-generating-tuples-of-a-finite-abelian-group.html">R-components-of-the-graph-of-generating-tuples-of-a-finite-abelian-group</a></li><li><a class="wl wl-R" href="../zk/R-product-replacement-walk-on-generating-tuples-mixes-in-order-n-squared-log-n.html">R-product-replacement-walk-on-generating-tuples-mixes-in-order-n-squared-log-n</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-diameter-of-the-graph-of-generating-tuples.html">Q-diameter-of-the-graph-of-generating-tuples</a></li><li><a class="wl wl-Q" href="../zk/Q-is-the-graph-of-generating-triples-of-the-symmetric-group-connected.html">Q-is-the-graph-of-generating-triples-of-the-symmetric-group-connected</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-27.html">Batch 27</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

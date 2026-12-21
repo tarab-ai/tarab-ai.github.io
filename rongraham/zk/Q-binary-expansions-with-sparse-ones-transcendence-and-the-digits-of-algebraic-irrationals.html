@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binary expansions with sparse ones transcendence and the digits of algebraic irrationals · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-binary-expansions-with-sparse-ones-transcendence-and-the-digits-of-algebraic-irrationals</span></p><h1>Binary expansions with sparse ones transcendence and the digits of algebraic irrationals</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">P-1980_11_number_theory</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus (as of 1980_11)</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> p.61 [pdf 57], §7.) “It has been known for some time (see [Er (75)]) that the sum <span class="math inline">\sum_{k=1}^\infty\frac1{2^{n_k}}</span> is transcendental if <span class="math inline">n_1&lt;n_2&lt;\dots</span> is a sequence which increases rapidly enough, e.g., <span class="math inline">\limsup_kn_k/k^t=\infty</span> for every <span class="math inline">t</span> is sufficient. As far as we know the weaker condition <span class="math display">\limsup_kn_k/k=\infty</span> suffices. On the other hand, we do not know any algebraic number for which <span class="math display">\limsup_k(n_{k+1}-n_k)=\infty</span> but one would certainly expect that <span class="math inline">\sqrt2</span> is such a number. In fact, perhaps all algebraic irrationals are normal. There seems to be some hope of proving that if <span class="math inline">n_k&gt;ck^2</span> then <span class="math inline">\sum_{k=1}^\infty\frac1{2^{n_k}}</span> is not the root of any quadratic polynomial.”</p>
+<p><strong>Context.</strong> Three questions: (a) does <span class="math inline">\limsup n_k/k=\infty</span> (the ones in the binary expansion have density zero along a subsequence) force transcendence; (b) exhibit an algebraic irrational whose binary expansion has arbitrarily long runs of zeros; (c) show that a number with at most <span class="math inline">\sqrt{N/c}</span> ones among its first <span class="math inline">N</span> binary digits is not a quadratic irrational.</p>
+<p>[reader-computation <code>check_80_11_sqrt2_bits</code>] In the first <span class="math inline">10^4</span> (resp. <span class="math inline">10^5</span>) binary digits of <span class="math inline">\sqrt2</span> after the point the longest run of zeros has length 12 (resp. 18) — the <span class="math inline">\log_2N</span> of a random sequence — and 49790 of the first <span class="math inline">10^5</span> digits are ones.</p>
+<p><strong>Later history.</strong> [external — verify] (c) is essentially the theorem of Bailey, Borwein, Crandall and Pomerance (2004): an algebraic irrational of degree <span class="math inline">D</span> has at least <span class="math inline">CN^{1/D}</span> ones among its first <span class="math inline">N</span> binary digits; so <span class="math inline">n_k/k^2\to\infty</span> (or <span class="math inline">n_k&gt;ck^2</span> with <span class="math inline">c</span> large) excludes quadratic irrationals. Adamczewski–Bugeaud (2007) show the binary expansion of an algebraic irrational has complexity <span class="math inline">p(n)/n\to\infty</span>. (a) and (b), and normality, are open.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> p.61 [pdf 57] — stated (§7)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-irrationality-of-sum-a-n-over-two-to-the-a-n-and-representations-of-n-over-two-to-the-n.html" title="Irrationality of sum a n over two to the a n and representations of n over two to the n">Q-irrationality-of-sum-a-n-over-two-to-the-a-n-and-representations-of-n-over-two-to-the-n</a> — the same dichotomy (gaps tending to infinity versus gaps unbounded only along a subsequence) for the weighted series <span class="math inline">\sum a_n/2^{a_n}</span>.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-irrationality-of-sum-a-n-over-two-to-the-a-n-and-representations-of-n-over-two-to-the-n.html">Q-irrationality-of-sum-a-n-over-two-to-the-a-n-and-representations-of-n-over-two-to-the-n</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

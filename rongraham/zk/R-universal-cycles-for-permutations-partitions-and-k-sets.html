@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universal cycles for permutations partitions and k sets · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-universal-cycles-for-permutations-partitions-and-k-sets</span></p><h1>Universal cycles for permutations partitions and k sets</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1992_06_universal_cycles.html">P-1992_06_universal_cycles</a></dd></dl><p><strong>Statement.</strong> (Chung–Diaconis–Graham 1992, §§4–6.)</p>
+<ol type="1">
+<li><strong>Permutations.</strong> U-cycles for <span class="math inline">S_n</span> (order-isomorphism) exist with <span class="math inline">N</span> symbols for some <span class="math inline">N\le6n</span> (Hurlbert); the least <span class="math inline">N(n)</span> satisfies <span class="math inline">N(2)=2</span>, <span class="math inline">N(3)=4</span>, <span class="math inline">N(4)=5</span>, <span class="math inline">N(n)\ge n+1</span> for <span class="math inline">n\ge3</span>.</li>
+<li><strong>Set partitions.</strong> No U-cycle for <span class="math inline">P_3</span>; U-cycles for <span class="math inline">P_n</span> exist for <span class="math inline">n\ge4</span> (e.g. <span class="math inline">U_4=abcbccccddcdeec</span>); any alphabet has <span class="math inline">|A|\ge n</span>.</li>
+<li><strong><span class="math inline">k</span>-subsets of <span class="math inline">[n]</span></strong> (window = set of its symbols). Necessary: <span class="math inline">k\mid\binom{n-1}{k-1}</span>. Sufficient for <span class="math inline">k=2</span> (<span class="math inline">n</span> odd), <span class="math inline">k=3</span>, <span class="math inline">n\ge8</span> (Jackson), <span class="math inline">k=4</span> with <span class="math inline">(n,4)=1</span>, <span class="math inline">n</span> large, and <span class="math inline">k=6</span> (Hurlbert, condition <span class="math inline">\binom{n-1}5\equiv0\pmod6</span>).</li>
+</ol>
+<p><strong>Proof ideas.</strong> Transition graph <span class="math inline">\to</span> reduced digraph that is balanced and strongly connected <span class="math inline">\to</span> Eulerian circuit; for partitions a “breaker” symbol argument; for <span class="math inline">k</span>-sets Jackson’s difference tabulation (blocks with prescribed difference patterns).</p>
+<p>[reader-computation <code>check_92_06</code>] items 1–2 small cases; a U-cycle for <span class="math inline">\binom{[7]}3</span> (below Jackson’s range).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1992_06_universal_cycles.html" title="Universal cycles for combinatorial structures">P-1992_06_universal_cycles</a> §§4–6 — proved or reported</li>
+<li><a class="wl wl-P" href="../papers/P-2007_03_ujc.html" title="Universal Juggling Cycles">P-2007_03_ujc</a> — same Eulerian-digraph construction for site swaps (batch 32)</li>
+<li><a class="wl wl-P" href="../papers/P-2008_05_products.html" title="Products of Universal Cycles">P-2008_05_products</a> — the cycles 132134, 123233334434553 and 1112122134132 used as factors of products for card tricks. (batch 33)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-universal-cycle.html" title="Universal cycle">O-universal-cycle</a></li>
+<li><code>poses</code> → <a class="wl wl-Q" href="../zk/Q-permutation-universal-cycles-with-n-plus-one-symbols.html" title="Permutation universal cycles with n plus one symbols">Q-permutation-universal-cycles-with-n-plus-one-symbols</a>, <a class="wl wl-Q" href="../zk/Q-universal-cycles-for-k-subsets-whenever-k-divides-binomial.html" title="Universal cycles for k subsets whenever k divides binomial">Q-universal-cycles-for-k-subsets-whenever-k-divides-binomial</a>, <a class="wl wl-Q" href="../zk/Q-counting-and-inverting-universal-cycles.html" title="Counting and inverting universal cycles">Q-counting-and-inverting-universal-cycles</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">3</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1992_06_universal_cycles.html">Universal cycles for combinatorial structures</a></li><li><a class="wl wl-P" href="../papers/P-2007_03_ujc.html">Universal Juggling Cycles</a></li><li><a class="wl wl-P" href="../papers/P-2008_05_products.html">Products of Universal Cycles</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-product-of-universal-cycles.html">R-product-of-universal-cycles</a></li><li><a class="wl wl-R" href="../zk/R-universal-juggling-cycles-number-and-lengths.html">R-universal-juggling-cycles-number-and-lengths</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-permutation-universal-cycles-with-n-plus-one-symbols.html">Q-permutation-universal-cycles-with-n-plus-one-symbols</a></li><li><a class="wl wl-Q" href="../zk/Q-universal-cycles-for-k-subsets-whenever-k-divides-binomial.html">Q-universal-cycles-for-k-subsets-whenever-k-divides-binomial</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-universal-cycle.html">O-universal-cycle</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-24.html">Batch 24</a> · <a href="../method/batch-33.html">Batch 33</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

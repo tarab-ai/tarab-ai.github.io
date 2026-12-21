@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limit shape distributions of iterated triangle subdivisions · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-limit-shape-distributions-of-iterated-triangle-subdivisions</span></p><h1>Limit shape distributions of iterated triangle subdivisions</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2010_12_iterated_triangles.html">P-2010_12_iterated_triangles</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus</span></dd></dl><p><strong>Statement.</strong> (Butler–Graham, <a class="ref wl-P" href="../papers/P-2010_12_iterated_triangles.html" title="Iterated triangle partitions">2010_12</a> §6, pp.14–16 [pdf 14–16].) “What can be said about the limiting distribution when using bisectors? Is there a limiting distribution when using the Gergonne point, if so what is it? What triangles are missed when <span class="math inline">P</span> is mapped to itself using the Gergonne daughters? What is the behavior as <span class="math inline">n</span> tends to infinity when using the Lemoine point? If the triangles are becoming flat what can be said about the rate of convergence?”</p>
+<p>Also:</p>
+<ul>
+<li>the spikes at Farey fractions in the histogram of (smallest/middle angle)² under medians: “Is there any explanation for this behavior?” (p.15);</li>
+<li>“what characterizes points where in the limit most triangles are not flat?”;</li>
+<li>mixed or random centres; higher-dimensional simplices (Schwartz);</li>
+<li>proving Blackwell’s pseudo-fatness inequality with <span class="math inline">c=0.99</span> (p.10: “at present no one has confirmed analytically”).</li>
+</ul>
+<p><strong>Context.</strong> The incentre limit law exists (<a class="wl wl-R" href="../zk/R-incentre-subdivision-maps-contract-by-root-three-over-two-so-shapes-have-a-limit-law.html" title="Incentre subdivision maps contract by root three over two so shapes have a limit law">R-incentre-subdivision-maps-contract-by-root-three-over-two-so-shapes-have-a-limit-law</a>) but is not identified. The centroid flattens (Blackwell, Bárány et al., Hough). The Gergonne map expands near corners, so contraction arguments fail. Suggested by David Blackwell (<a class="wl wl-A" href="../zk/A-blackwell.html" title="David Blackwell">A-blackwell</a>).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2010_12_iterated_triangles.html" title="Iterated triangle partitions">P-2010_12_iterated_triangles</a> pp.10, 14–16 — posed</li>
+<li><a class="wl wl-P" href="../papers/P-2013_06_bisectors.html" title="Subdivision using angle bisectors is dense in the space of triangles">P-2013_06_bisectors</a> p.7 — the incentre law has full support (Theorem 2); for the Lemoine point (symmedians) density is suggested by pictures but not proved (batch 36)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-constants-and-cutoff-for-the-aldous-cube-walk.html" title="Constants and cutoff for the aldous cube walk">Q-constants-and-cutoff-for-the-aldous-cube-walk</a> — quantitative convergence to a stationary law. [reader’s inference]</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-2010_12_iterated_triangles.html" title="Iterated triangle partitions">P-2010_12_iterated_triangles</a>, <a class="wl wl-R" href="../zk/R-incentre-subdivision-maps-contract-by-root-three-over-two-so-shapes-have-a-limit-law.html" title="Incentre subdivision maps contract by root three over two so shapes have a limit law">R-incentre-subdivision-maps-contract-by-root-three-over-two-so-shapes-have-a-limit-law</a></li>
+<li><code>partially-answers</code> ← <a class="wl wl-R" href="../zk/R-incentre-subdivision-is-dense-in-the-space-of-triangles.html" title="Incentre subdivision is dense in the space of triangles">R-incentre-subdivision-is-dense-in-the-space-of-triangles</a> (batch 36)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2010_12_iterated_triangles.html">Iterated triangle partitions</a></li><li><a class="wl wl-P" href="../papers/P-2013_06_bisectors.html">Subdivision using angle bisectors is dense in the space of triangles</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-discrete-geometry.html">Discrete and extremal geometry</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-incentre-subdivision-is-dense-in-the-space-of-triangles.html">R-incentre-subdivision-is-dense-in-the-space-of-triangles</a></li><li><a class="wl wl-R" href="../zk/R-incentre-subdivision-maps-contract-by-root-three-over-two-so-shapes-have-a-limit-law.html">R-incentre-subdivision-maps-contract-by-root-three-over-two-so-shapes-have-a-limit-law</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-blackwell.html">David Blackwell</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-35.html">Batch 35</a> · <a href="../method/batch-36.html">Batch 36</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

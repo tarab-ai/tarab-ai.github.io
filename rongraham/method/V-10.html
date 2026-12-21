@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V-10 — adversarial verification of FINDINGS #11, #12, #15, #41, #44, #55/#78, #61, #69, #70 · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a class="here" href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#11-1967-02-closing-conjecture-false-for-n-2-true-for-n-3-377">#11 — 1967_02 closing conjecture: false for n = 2, true for n = 3 (3774)</a></li><li class="l2"><a href="#12-1966-01-a-galeryser-problem-answer-yes-for-m-40-exception">#12 — 1966_01: a Gale–Ryser problem; answer yes for m ≤ 40; exceptions only at m = 6, 12, 18 (checked to 18)</a></li><li class="l2"><a href="#15-1972-05-fig-26-contradicts-best-possible-bound-2-2-n-1">#15 — 1972_05 Fig. 26 contradicts “best possible bound 2 − 2/(n+1)”</a></li><li class="l2"><a href="#41-1976-05-the-o-k2-guess-is-wrong-3k-2-points-suffice-on-th">#41 — 1976_05: the O(k²) guess is wrong; 3k − 2 points suffice on the line</a></li><li class="l2"><a href="#44-1976-12-opening-conjecture-refuted-by-the-pell-family">#44 — 1976_12 opening conjecture refuted by the Pell family</a></li><li class="l2"><a href="#55-78-the-fig-11-instance-is-the-same-table-is-in-the-sci-am">#55 / #78 — the Fig. 11 instance is π; the same table is in the Sci. Am. article</a></li><li class="l2"><a href="#61-1980-10-two-residue-sets-give-r-r-4-3-so-the-lower-consta">#61 — 1980_10: two-residue sets give ⌊r(r+4)/3⌋, so the lower constant can be ⅓</a></li><li class="l2"><a href="#69-1982-04-1978-08-tilings-baxter-permutations-what-goes-bey">#69 — 1982_04 ↔︎ 1978_08: tilings ↔︎ Baxter permutations; what goes beyond 2003_03?</a></li><li class="l2"><a href="#70-1982-08-f-l-7l-8-o-l-log-l-and-f-11-11">#70 — 1982_08: f(ℓ) = 7ℓ/8 + O(√(ℓ log ℓ)), and f(11) = 11</a></li><li class="l2"><a href="#background-processes-and-incomplete-items">Background processes and incomplete items</a></li></ol></details></nav><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Method</a> · <span class="mono">zk/_verify/V-10.md</span></p><h1>V-10 — adversarial verification of FINDINGS #11, #12, #15, #41, #44, #55/#78, #61, #69, #70</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p>
+<p>Verifier V-10. Checks: <code><a class="ref" href="../code/V-10-checks.html">_verify/V-10-checks.py</a></code> (stdlib; default run about 50 s, exit 0, ends <code>PASS</code>; <code>--slow</code> adds <a class="ref wl-P" href="../papers/P-1966_01_finite_set.html" title="On Partitions of a Finite Set">1966_01</a> m = 18, 19, tilings n = 9 and a larger 3-block search). Scratch files: <code>scratchpad/v10_*</code>. Every decisive statement was read from the page image (pdftoppm), not only from OCR.</p>
+<hr />
+<h2 id="11-1967-02-closing-conjecture-false-for-n-2-true-for-n-3-377">#11 — 1967_02 closing conjecture: false for n = 2, true for n = 3 (3774)</h2>
+<p><strong>Restatement.</strong> <a class="ref wl-P" href="../papers/P-1967_02_truth.html" title="On n-Valued Functionally Complete Truth Functions">1967_02</a> p.195 [pdf 6], checked against the page image: “it is tempting to conjecture that <em>if</em> for any 2-subset <span class="math inline">S=\{t_1,t_2\}\subseteq\{1,\dots,n^2\}</span> and any distinct <span class="math inline">a,b\in I</span>, it is true that <span class="math inline">[a,b]_S\in P(F)</span>, <em>then</em> <span class="math inline">F</span> is functionally complete.” Here <span class="math inline">P(F)</span> is the set of binary functions definable from <span class="math inline">F</span>, so it contains the projections <span class="math inline">p, q</span> (the proof on p.194 uses <span class="math inline">[p_1,p_2]_S\in P(F)</span>). The reader says the conjecture is false at n = 2 (counterexample ¬p) and true at n = 3, where the hypothesis picks out exactly the 3774 Sheffer functions.</p>
+<p><strong>Premise.</strong> The paper is about n ≥ 2 (“n-valued (n ≥ 2)”, p.190), so n = 2 is in scope. The conjecture’s hypothesis is a condition on two positions at a time. The projection of <span class="math inline">P(F)</span> onto two positions <span class="math inline">(a,b)</span> is the closure of <span class="math inline">\{(p_a,p_b),(q_a,q_b)\}</span> under <span class="math inline">F</span> applied coordinatewise, so the hypothesis can be decided exactly.</p>
+<p><strong>Independent derivation.</strong></p>
+<ul>
+<li>n = 2: I enumerated all 16 functions and computed the full clone closure (16 binary functions). Exactly four satisfy the hypothesis: NAND, NOR, ¬p and ¬q. Only NAND and NOR are complete. ¬p and ¬q (truth tables [1,1,0,0] and [1,0,1,0]) satisfy the hypothesis because p and ¬p realise (0,1) and (1,0) at any two positions that differ in p. They are not complete, since their clone has only four binary members.</li>
+<li>n = 3: I tested completeness by Słupecki’s criterion, which is a different method from the reader’s: a function is complete iff it generates all 27 unary functions and depends on both variables. All <span class="math inline">3^9</span> functions were checked. There are 3774 Sheffer functions, which matches T(3) = 3774 quoted on p.194. The hypothesis set is the same set of 3774.</li>
+</ul>
+<p><strong>Attacks.</strong></p>
+<ul>
+<li>“Distinct a, b” read as all pairs: then ¬p fails the hypothesis, because (0,0) is not realised at positions (0,0),(1,1). The literal wording says “distinct”, so the counterexample stands.</li>
+<li>Could the conjecture be meant only for n ≥ 3? Nothing in the text says so.</li>
+<li>For n = 3 the conjecture is in fact an iff, because completeness trivially implies the hypothesis.</li>
+</ul>
+<p><strong>Verdict: CONFIRMED.</strong> Small addition: at n = 2 the only counterexamples are ¬p and ¬q.</p>
+<p><strong>Novelty hint: likely-known.</strong> The n = 3 statement follows from the known list of maximal clones of 3-valued logic (Jablonskij) [external — verify]. The n = 2 failure is elementary, but I found it in no corpus paper.</p>
+<p><strong>Evidence.</strong> Section <a class="ref" href="../method/findings.html#f-11">#11</a> of <a class="ref" href="../code/V-10-checks.html">V-10-checks.py</a>; page image of <a class="ref wl-P" href="../papers/P-1967_02_truth.html" title="On n-Valued Functionally Complete Truth Functions">1967_02</a> pdf p.6.</p>
+<hr />
+<h2 id="12-1966-01-a-galeryser-problem-answer-yes-for-m-40-exception">#12 — 1966_01: a Gale–Ryser problem; answer yes for m ≤ 40; exceptions only at m = 6, 12, 18 (checked to 18)</h2>
+<p><strong>Restatement.</strong> <a class="ref wl-P" href="../papers/P-1966_01_finite_set.html" title="On Partitions of a Finite Set">1966_01</a> p.222–223 [pdf 8–9]. The paper says it is not clear whether, for every n with <span class="math inline">A(m)\le n\le J(m)</span>, there is an admissible partition of <span class="math inline">I_n</span> with largest block m. It also shows by the n = 28 example that the necessary conditions <span class="math inline">1\le n_j\le\lfloor m/j\rfloor</span> are not sufficient. The reader says the question has answer yes for m ≤ 40, and that the conditions fail to be sufficient only at m = 6 (1 vector), 12 (5) and 18 (3), checked to m = 18.</p>
+<p><strong>Premise.</strong> The reformulation is correct. A conjugate pair is an injective placement of elements into cells (f, f’), with at most one element per cell. That is a 0/1 matrix with row sums <span class="math inline">r_i=i\,n_i</span> and column sums <span class="math inline">c_k=k\,n&#39;_k</span>. Lemmas 1–2 force both partitions to have block sizes exactly {1,…,m}. Any grouping of the elements of a row into blocks of size i works. So admissibility of the vector <span class="math inline">(n_j)</span> means: there is <span class="math inline">(n&#39;_k)</span> with <span class="math inline">1\le n&#39;_k\le\lfloor m/k\rfloor</span> such that a 0/1 matrix with these row and column sums exists. That is Gale–Ryser.</p>
+<p><strong>Independent derivation.</strong></p>
+<ul>
+<li>I used Gale–Ryser in its conjugate form (<span class="math inline">\sum_{\text{top }s} r\le\sum_k\min(c_k,s)</span>). Because the right side is additive over columns, I could run a depth-first search over column sums with additive pruning. This differs from the reader’s enumeration of all pairs.</li>
+<li>Exceptional vectors: m = 6 has exactly one, and it is the paper’s own n = 28 vector (1,3,2,1,1,1). m = 12 has 5 (n = 112, 112, 113, 114, 116). m = 18 has 3 (n = 257, 258, 260). Every other m ≤ 19 has none. <strong>New: m = 19 has none either.</strong> An m = 20 run was started but did not finish (see the end of this file).</li>
+<li>Existence for every n in [A(m), J(m)], m ≤ 40: I found a symmetric witness (r = c) for every n. For m = 6, 12, 20 and 40 I also built the actual pair of partitions from the matrix (Ryser’s greedy) and checked injectivity of (f, f’) and largest block m directly from the definition.</li>
+</ul>
+<p><strong>Attacks.</strong></p>
+<ul>
+<li>Is “largest block m” really forced on P’? Yes, by Lemma 1.</li>
+<li>Could a vector be admissible with some <span class="math inline">n&#39;_k=0</span>? No, by Lemma 2 applied to P’.</li>
+<li>Is the multiples-of-6 pattern an artefact of the search bound? My bound is exhaustive for each m. Whether m = 24 is exceptional was not tested (about 3·10⁷ vectors).</li>
+</ul>
+<p><strong>Verdict: CONFIRMED</strong> (extended: none at m = 19). The “6, 12, 18” pattern is an observation, not a theorem.</p>
+<p><strong>Novelty hint: can’t-tell.</strong> Knuth revisited the Knowlton–Graham problem (2013) [external — verify]; whether he settled the [A(m), J(m)] question is unknown to me.</p>
+<p><strong>Evidence.</strong> Section <a class="ref" href="../method/findings.html#f-12">#12</a> of the checks; scratch <code>v10_c12.py</code>, <code>v10_m20.out</code>.</p>
+<hr />
+<h2 id="15-1972-05-fig-26-contradicts-best-possible-bound-2-2-n-1">#15 — 1972_05 Fig. 26 contradicts “best possible bound 2 − 2/(n+1)”</h2>
+<p><strong>Restatement.</strong></p>
+<ul>
+<li><strong>The rule:</strong> “critical path” / longest-chain list scheduling with precedence constraints. When a processor is free it starts the ready task that heads the longest chain of unexecuted tasks.</li>
+<li><strong>The claim:</strong> “it can be shown that the best possible bound on this ratio is given by <span class="math inline">\omega^*/\omega_0\le2-\frac2{n+1}</span>”.
+<ul>
+<li><a class="ref wl-P" href="../papers/P-1966_04_multiprocessing.html" title="Bounds for Certain Multiprocessing Anomalies">1966_04</a> p.1581 [pdf 19]. “Longest chain” is not defined there, and the proof is promised “in a later paper”.</li>
+<li><a class="ref wl-P" href="../papers/P-1969_02_multiprocessing.html" title="Bounds on Multiprocessing Timing Anomalies">1969_02</a> p.421 [pdf 6], same sentence, where chain length is explicitly “the sum of the task times in the chain”. <a class="ref wl-P" href="../papers/P-1969_02_multiprocessing.html" title="Bounds on Multiprocessing Timing Anomalies">1969_02</a> also says that the descendant-sum rule <span class="math inline">\omega_M</span> can reach 2 − 2/(n+1), but that is only a lower-bound example.</li>
+</ul></li>
+<li><strong>The refutation:</strong> <a class="ref wl-P" href="../papers/P-1972_05_packing_bounds.html" title="Bounds on multiprocessing anomalies and related packing algorithms">1972_05</a> p.214–215 [pdf 10–11], Fig. 26, eq. (15). The critical-path rule reaches <span class="math inline">\omega_{CP}=2n-1-2\epsilon</span> against <span class="math inline">\omega_0=n</span>, so the ratio is arbitrarily close to 2 − 1/n. There are two misprints in print: “for three processors” should be “for n processors”, and (15) “2−1+2ε/n” should be <span class="math inline">2-(1+2\epsilon)/n</span>. <a class="ref wl-P" href="../papers/P-1972_05_packing_bounds.html" title="Bounds on multiprocessing anomalies and related packing algorithms">1972_05</a> keeps 2 − 2/(n+1) only for (i) pairwise interchange, eq. (8), and (ii) unit-time tasks, eq. (16): “may be the maximum value possible in this case”.</li>
+</ul>
+<p><strong>Independent derivation.</strong> I rebuilt Fig. 26 from the page image:</p>
+<ul>
+<li>task X (time ε) precedes n unit tasks, which all precede Z (time n − 1 − ε);</li>
+<li>independent tasks: n − 1 of time ε and n − 1 of time n − 1 − ε.</li>
+</ul>
+<p>I simulated with exact fractions, under every tie-breaking order between task types:</p>
+<ul>
+<li><strong>Chain length = sum of times:</strong> <span class="math inline">\omega_{CP}</span> is forced to equal 2n − 1 − 2ε for n = 2..7.</li>
+<li><strong>Chain length = number of tasks</strong> (one reading of <a class="ref wl-P" href="../papers/P-1966_04_multiprocessing.html" title="Bounds for Certain Multiprocessing Anomalies">1966_04</a>): the worst tie-break also gives 2n − 1 − 2ε.</li>
+<li><strong>Optimum:</strong> an explicit schedule finishes at n, which equals total work / n.</li>
+</ul>
+<p>n = 2 gives ratio 1.49, tending to 3/2 &gt; 4/3. The upper bound 2 − 1/n (Theorem 1 of <a class="ref wl-P" href="../papers/P-1966_04_multiprocessing.html" title="Bounds for Certain Multiprocessing Anomalies">1966_04</a>) caps the critical-path worst case, so the true worst-case ratio is the supremum 2 − 1/n, approached but not attained.</p>
+<p><strong>Attacks.</strong></p>
+<ul>
+<li>The “interchange” caveat in the FINDINGS row belongs to <a class="ref wl-P" href="../papers/P-1972_05_packing_bounds.html" title="Bounds on multiprocessing anomalies and related packing algorithms">1972_05</a> (8), not to this contradiction. The critical-path contradiction does not depend on what “interchange” means.</li>
+<li>Corpus: <a class="ref wl-P" href="../papers/P-1978_15_combinatorial_scheduling.html" title="Combinatorial scheduling theory">1978_15</a> p.~190 says CP “can … produce the worst possible schedule, … 2 − 1/n”, which is the same correction. <a class="ref wl-P" href="../papers/P-1979_03_scheduling_survey.html" title="Optimization and approximation in deterministic sequencing and scheduling: a survey">1979_03</a> p.296 cites Chen–Liu/Kunde for unit times: <span class="math inline">C_{\max}(CP)/C^*\le 4/3</span> (m = 2) and <span class="math inline">2-\frac1{m-1}</span> (m ≥ 3, marked tight). Since <span class="math inline">2-\frac1{m-1}&gt;2-\frac2{m+1}</span> for m ≥ 4, <strong>the unit-time guess (16) of <a class="ref wl-P" href="../papers/P-1972_05_packing_bounds.html" title="Bounds on multiprocessing anomalies and related packing algorithms">1972_05</a> is also false for m ≥ 4</strong>, by a result already printed in the corpus.</li>
+</ul>
+<p><strong>Verdict: CONFIRMED.</strong></p>
+<ul>
+<li>Rule: longest-chain (critical path) list scheduling.</li>
+<li>Bound claimed “best possible”: 2 − 2/(n+1), in <a class="ref wl-P" href="../papers/P-1966_04_multiprocessing.html" title="Bounds for Certain Multiprocessing Anomalies">1966_04</a> p.1581 and <a class="ref wl-P" href="../papers/P-1969_02_multiprocessing.html" title="Bounds on Multiprocessing Timing Anomalies">1969_02</a> p.421.</li>
+<li>Refuted by: <a class="ref wl-P" href="../papers/P-1972_05_packing_bounds.html" title="Bounds on multiprocessing anomalies and related packing algorithms">1972_05</a> Fig. 26 (ratio → 2 − 1/n).</li>
+</ul>
+<p><strong>Novelty hint: likely-known.</strong> Graham himself reversed it in <a class="ref wl-P" href="../papers/P-1972_05_packing_bounds.html" title="Bounds on multiprocessing anomalies and related packing algorithms">1972_05</a> and <a class="ref wl-P" href="../papers/P-1978_15_combinatorial_scheduling.html" title="Combinatorial scheduling theory">1978_15</a>, without flagging the earlier claim.</p>
+<p><strong>Evidence.</strong> Section <a class="ref" href="../method/findings.html#f-15">#15</a> of the checks; page images <a class="ref wl-P" href="../papers/P-1966_04_multiprocessing.html" title="Bounds for Certain Multiprocessing Anomalies">1966_04</a> pdf 19, <a class="ref wl-P" href="../papers/P-1969_02_multiprocessing.html" title="Bounds on Multiprocessing Timing Anomalies">1969_02</a> pdf 6, <a class="ref wl-P" href="../papers/P-1972_05_packing_bounds.html" title="Bounds on multiprocessing anomalies and related packing algorithms">1972_05</a> pdf 11, <a class="ref wl-P" href="../papers/P-1979_03_scheduling_survey.html" title="Optimization and approximation in deterministic sequencing and scheduling: a survey">1979_03</a> pdf 10.</p>
+<hr />
+<h2 id="41-1976-05-the-o-k2-guess-is-wrong-3k-2-points-suffice-on-th">#41 — 1976_05: the O(k²) guess is wrong; 3k − 2 points suffice on the line</h2>
+<p><strong>Restatement.</strong> <a class="ref wl-P" href="../papers/P-1976_05_distances.html" title="On the set of distances determined by the union of arithmetic progressions">1976_05</a> p.75 [pdf 19]: “It seems likely that in order to achieve <span class="math inline">|D^*(P_k)|=3k-3</span> (or <span class="math inline">|D^*(Q_k)|=3k</span> on a circle), one must have a fairly large total number of points. In our constructions, we used <span class="math inline">O(k^2)</span> points. Perhaps this is the correct order of magnitude for the minimum number required.” The reader says that on the line, 3k − 2 points suffice.</p>
+<p><strong>Premise.</strong> On the line every progression has common difference 1: <span class="math inline">A_i=\{a_i+x: 0\le x\le n_i\}</span> (p.58). <span class="math inline">D^*</span> is the set of distinct consecutive gaps. N points give N − 1 gaps, so N ≥ 3k − 2 is a trivial lower bound. The claim is that this bound is attained.</p>
+<p><strong>Independent derivation.</strong> This is my own construction, not the reader’s, and it comes with a proof. Take generic <span class="math inline">0&lt;f_1&lt;\dots&lt;f_{k-2}&lt;g&lt;1</span> and these k progressions:</p>
+<ul>
+<li>one long progression <span class="math inline">\{0,1,\dots,k-2\}</span>;</li>
+<li>k − 2 two-point progressions <span class="math inline">\{i-2+f_i,\ i-1+f_i\}</span>;</li>
+<li>one three-point progression <span class="math inline">\{k-3+g,\ k-2+g,\ k-1+g\}</span>.</li>
+</ul>
+<p>That is (k − 1) + 2(k − 2) + 3 = 3k − 2 points. The 3k − 3 gaps are the affine forms:</p>
+<ul>
+<li><span class="math inline">1-f_1</span> (left end);</li>
+<li><span class="math inline">f_{j+1},\ f_{j+2}-f_{j+1},\ 1-f_{j+2}</span> in the unit intervals <span class="math inline">[j,j+1]</span>, j = 0..k − 4;</li>
+<li><span class="math inline">f_{k-2},\ g-f_{k-2},\ 1-g</span> in <span class="math inline">[k-3,k-2]</span>;</li>
+<li><span class="math inline">g</span> and <span class="math inline">1</span> at the right end.</li>
+</ul>
+<p>These 3k − 3 forms are pairwise distinct, so a generic choice makes all gaps distinct. Exact-arithmetic check for k = 2..150 with an explicit choice.</p>
+<p><strong>Attacks.</strong></p>
+<ul>
+<li>The guess also covers the circle, where N ≥ 3k. My quick attempt to wrap the line construction onto a circle failed for k ≤ 12. The reader found 3k-point circle examples only for k ≤ 5. So the guess is refuted for the line and still open for the circle.</li>
+<li>Trivial? The lower bound is trivial; attaining it is not, because unit steps force many gap coincidences. Random searches fail beyond k ≈ 5.</li>
+</ul>
+<p><strong>Verdict: CONFIRMED</strong> for the line, with a full proof here. The circle part of the guess remains open.</p>
+<p><strong>Novelty hint: possibly-new.</strong> No later corpus paper revisits it (grep for “3k” and “union of arithmetic progressions” finds only <a class="ref wl-P" href="../papers/P-1976_05_distances.html" title="On the set of distances determined by the union of arithmetic progressions">1976_05</a>).</p>
+<p><strong>Evidence.</strong> Section <a class="ref" href="../method/findings.html#f-41">#41</a> of the checks.</p>
+<hr />
+<h2 id="44-1976-12-opening-conjecture-refuted-by-the-pell-family">#44 — 1976_12 opening conjecture refuted by the Pell family</h2>
+<p><strong>Restatement.</strong> <a class="ref wl-P" href="../papers/P-1976_12_factorial_products.html" title="On products of factorials">1976_12</a> p.337 [pdf 1], abstract and introduction, from the image: “if <span class="math inline">A_1,\dots,A_n</span> are disjoint intervals each consisting of at least 3 integers then perhaps the product <span class="math inline">\prod_{k=1}^n\prod_{a_k\in A_k}a_k</span> is a [nonzero] square only in a finite number of cases.”</p>
+<p><strong>Independent derivation.</strong></p>
+<ul>
+<li><span class="math inline">(a-1)a(a+1)(2a-2)(2a-1)(2a)=4a^2(a-1)^2(a+1)(2a-1)</span>. This is a square iff <span class="math inline">(a+1)(2a-1)=m^2</span>, i.e. <span class="math inline">(4a+1)^2-8m^2=9</span>.</li>
+<li>Solutions give a = 74, 2522, 85682, 2910674, …, an infinite Pell orbit.</li>
+<li>a = 74 gives <span class="math inline">73\cdot74\cdot75\cdot146\cdot147\cdot148=1134420^2</span>.</li>
+<li>The blocks are disjoint (a + 1 &lt; 2a − 2 for a ≥ 4), not adjacent, each has exactly 3 integers, and n = 2 is fixed.</li>
+<li>An independent squarefree-kernel sieve finds 23 disjoint pairs with both starts ≤ 2·10⁵ (24 to 10⁶), including a second family (14700, 29402), (499392, 998786).</li>
+</ul>
+<p><strong>Attacks.</strong></p>
+<ul>
+<li>Under either reading of n (fixed or free), the family refutes the conjecture as stated.</li>
+<li><strong>The corpus already retracts it.</strong> Erdős–Graham <a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> p.67 [pdf 63, image checked] restates the problem with “at least <strong>4</strong> integers” and quotes <strong>Pomerance’s</strong> family of <em>four</em> blocks of 3 consecutive integers whose product is a square (verified here for n = 2..9). So the “≥ 3” version was already known to be false in 1980, through 4 blocks. The Pell family is a sharper refutation with only 2 blocks.</li>
+<li>The “≥ 4” version is not refuted here. The reader found one pair of 4-blocks (33–36, 1680–1683); I did not recheck it.</li>
+</ul>
+<p><strong>Verdict: CONFIRMED-WITH-CORRECTION.</strong> The refutation is correct, but it is not new to the corpus: <a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> silently changed 3 to 4 because of Pomerance’s 4-block family. The Pell family adds the 2-block case.</p>
+<p><strong>Novelty hint: likely-known.</strong> <a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> plus later work on “squares from blocks of consecutive integers”, e.g. Bennett–van Luijk [external — verify].</p>
+<p><strong>Evidence.</strong> Section <a class="ref" href="../method/findings.html#f-44">#44</a> of the checks; page images <a class="ref wl-P" href="../papers/P-1976_12_factorial_products.html" title="On products of factorials">1976_12</a> pdf 1, <a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> pdf 63.</p>
+<hr />
+<h2 id="55-78-the-fig-11-instance-is-the-same-table-is-in-the-sci-am">#55 / #78 — the Fig. 11 instance is π; the same table is in the Sci. Am. article</h2>
+<p><strong>Restatement.</strong> <a class="ref wl-P" href="../papers/P-1978_15_combinatorial_scheduling.html" title="Combinatorial scheduling theory">1978_15</a> p.204 [pdf 22], Fig. 11: 100 ten-digit weights, “Can the 100 weights shown be packed into 10 bins of capacity 150,000,000,000?” <a class="ref wl-P" href="../papers/P-1978_07_scheduling.html" title="The combinatorial mathematics of scheduling">1978_07</a> (Scientific American) p.129 [pdf 6] prints the same table under “SUM = 5 × 10¹¹” with bins of “CAPACITY = 5 × 10¹⁰”. Its caption says: “The total of the 100 weights shown is 5 × 10¹¹. Can the weights be packed into 10 bins of capacity 5 × 10¹⁰?”</p>
+<p><strong>Digit-by-digit check.</strong> I read both tables from 300-dpi crops. The <a class="ref wl-P" href="../papers/P-1978_15_combinatorial_scheduling.html" title="Combinatorial scheduling theory">1978_15</a> table is identical to the OCR text. The Sci. Am. OCR has two errors (“§982534904”, “56493038196”); the image shows 5982534904 and 5493038196, the same as <a class="ref wl-P" href="../papers/P-1978_15_combinatorial_scheduling.html" title="Combinatorial scheduling theory">1978_15</a>. <strong>The two tables are identical in all 100 entries, and in layout.</strong></p>
+<p><strong>π comparison.</strong> I computed π by Machin’s formula and compared:</p>
+<ul>
+<li>The printed weights contain π’s decimals 1–950 as blocks 1–95, exactly.</li>
+<li>They are laid out in a fixed interleaved pattern. Block group g (blocks 10g+1…10g+10) fills rows g and g + 10: blocks 1–5 go to row g, columns 1, 3, 5, then row g + 10, columns 2, 4; blocks 6–10 go to row g, columns 2, 4, then row g + 10, columns 1, 3, 5.</li>
+<li><strong>The five non-π entries sit exactly in the slots of π blocks 96–100:</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>π block</th>
+<th>slot (row, col)</th>
+<th>π digits</th>
+<th>printed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>96</td>
+<td>(10, 2)</td>
+<td>1857780532</td>
+<td>8903894223</td>
+</tr>
+<tr>
+<td>97</td>
+<td>(10, 4)</td>
+<td>1712268066</td>
+<td>2858849455</td>
+</tr>
+<tr>
+<td>98</td>
+<td>(20, 1)</td>
+<td>1300192787</td>
+<td>9550031194</td>
+</tr>
+<tr>
+<td>99</td>
+<td>(20, 3)</td>
+<td>6611195909</td>
+<td>6252505467</td>
+</tr>
+<tr>
+<td>100</td>
+<td>(20, 5)</td>
+<td>2164201989</td>
+<td>4157424218</td>
+</tr>
+</tbody>
+</table>
+<p>The replacements bear no digit-level resemblance to the π blocks they replace. They do not occur in the first 60,000 decimals of π, nor in e, √2 or √3 (20,000 digits each). So they are <strong>replacements, not “altered” π blocks</strong>.</p>
+<p><strong>Purpose of the alteration (my finding).</strong></p>
+<ul>
+<li>True π blocks 1–100 total 481,922,934,726. With them, <strong>first-fit-decreasing already packs all 100 weights into 10 bins of 5·10¹⁰</strong>, so the question would have a trivial “yes”.</li>
+<li>The five replacements sum to 31,722,704,557 = 5·10¹¹ − Σ(blocks 1–95). This makes the total exactly 10 × capacity. Any 10-bin packing must then be perfect: an exact 10-way partition, the hard case. FFD now needs 11 bins.</li>
+<li>So the replacement is deliberate: it turns a trivial instance into the hardest form of the question. The Sci. Am. caption states the total, so the intent is explicit.</li>
+</ul>
+<p><strong>Erratum.</strong> The book’s capacity “150,000,000,000” makes the question trivial (FFD uses 4 bins). It should be 50,000,000,000, as in Sci. Am.</p>
+<p><strong>Heuristic.</strong> A Gaussian local-limit estimate of the expected number of perfect 10-partitions is 10^−1.97. This agrees with the reader’s line 108 (“near 10⁻²”) and <strong>contradicts the <a class="ref" href="../method/batch-12.html">batch-12</a> summary (line 130), “about as likely to exist as not”</strong>. The summary sentence should be corrected: a perfect packing is probably (≈99%) nonexistent, heuristically.</p>
+<p><strong>Verdict: CONFIRMED-WITH-CORRECTION.</strong></p>
+<ul>
+<li>“5 altered blocks” should read: π blocks 96–100 replaced by five unrelated numbers chosen so the total is exactly 5·10¹¹.</li>
+<li>Purpose identified: with the real π digits, FFD packs into 10 bins.</li>
+<li><a class="ref" href="../method/findings.html#f-78">#78</a> (same instance in <a class="ref wl-P" href="../papers/P-1978_07_scheduling.html" title="The combinatorial mathematics of scheduling">1978_07</a>): CONFIRMED, identical to the digit.</li>
+</ul>
+<p><strong>Novelty hint: possibly-new / can’t-tell.</strong> The π origin is not stated in either text; some reader of Sci. Am. may have noticed it.</p>
+<p><strong>Evidence.</strong> Section <a class="ref" href="../method/findings.html#f-55">#55</a> of the checks; crops <code>v10_f11top-22.png</code>, <code>v10_f11bot-22.png</code>, <code>v10_sa_top-6.png</code>, <code>v10_sa_bot-6.png</code> in the scratchpad.</p>
+<hr />
+<h2 id="61-1980-10-two-residue-sets-give-r-r-4-3-so-the-lower-consta">#61 — 1980_10: two-residue sets give ⌊r(r+4)/3⌋, so the lower constant can be ⅓</h2>
+<p><strong>Restatement.</strong> <a class="ref wl-P" href="../papers/P-1980_10_exact_order.html" title="On bases with an exact order">1980_10</a> Theorem 2 (p.203): <span class="math inline">\frac14(1+o(1))r^2\le g(r)\le\frac54(1+o(1))r^2</span>, where <span class="math inline">g(r)=\max\{\operatorname{ord}^*(A):\operatorname{ord}(A)=r\}</span>. The paper says g(2) = 4 and g(3) ≥ 7, and asks for <span class="math inline">\lim g(r)/r^2</span>. <a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> p.51 repeats ¼ and 5/4 (“no idea what the right coefficient is”). The reader says residue sets {b, b+1} mod n give ⌊r(r+4)/3⌋ for 2 ≤ r ≤ 12.</p>
+<p><strong>Premise.</strong> Take <span class="math inline">A=\{x&gt;0:x\equiv b,b+1 \pmod n\}</span>.</p>
+<ul>
+<li>ord(A) is the least r with <span class="math inline">\bigcup_{k\le r}[kb,kb+k]=\mathbb Z_n</span>.</li>
+<li>ord*(A) = n − 1, since sA is an interval of s + 1 residues.</li>
+<li>(*) holds because consecutive elements differ by 1.</li>
+</ul>
+<p>So these sets are valid witnesses for g. Note the claim’s wording “so the lower constant is ¼” in the brief should read “¼ can be raised to ⅓”. The paper’s ¼ is a valid bound, not an error.</p>
+<p><strong>Independent derivation.</strong></p>
+<ul>
+<li>Exhaustive over all (n, b), with n bounded by the counting condition: the maximum is ⌊r(r+4)/3⌋ for <strong>every r = 2..24</strong>.</li>
+<li>Explicit families with n = ⌊r(r+4)/3⌋ + 1 and b = r + 2, r, r + 1 for r ≡ 0, 1, 2 (mod 3), plus b = 2 for r = 2, 4. They have ord exactly r for r = 2..449.</li>
+<li><strong>Proof for r = 3t.</strong> Take n = (3t+1)(t+1), b = 3t + 2, N = t + 1, M = 3t + 1.
+<ul>
+<li><span class="math inline">I_k = M(k\bmod N)+[k,2k]</span>. For each residue i &lt; N − 2 of k mod N, the intervals with k = i + N, i + 2N merge into <span class="math inline">[(M+1)i+N,(M+2)i+4N]</span>, and consecutive blocks overlap.</li>
+<li>The classes i = N − 2 and N − 1 close the circle exactly, so the intervals with k ≤ 3t cover <span class="math inline">\mathbb Z_n</span>.</li>
+<li>Without k = 3N − 3, the residue 3N² − 7N + 1 is uncovered, so ord = 3t exactly.</li>
+<li>Hence <span class="math inline">g(3t)\ge3t^2+4t</span> for all t, so <span class="math inline">\limsup g(r)/r^2\ge\frac13</span>.</li>
+</ul></li>
+</ul>
+<p><strong>Attacks.</strong></p>
+<ul>
+<li>The ⌊r(r+4)/3⌋ values are optimal only among two-residue sets. Larger residue sets could do better; the reader reported nothing beyond that for r ≤ 4.</li>
+<li>The liminf version (needed to replace ¼ in a “for all r” statement) is proven here only on r ≡ 0 (mod 3). It is checked numerically for the other classes up to r = 449.</li>
+<li>g is not obviously monotone, so the r = 3t result does not transfer to other r.</li>
+</ul>
+<p><strong>Verdict: CONFIRMED-WITH-CORRECTION.</strong></p>
+<ul>
+<li>⌊r(r+4)/3⌋ holds (extended to r ≤ 24 exhaustively and to r ≤ 449 by families).</li>
+<li>⅓ is proven as a limsup (r = 3t family, proof above), and is numerical for r ≢ 0 mod 3.</li>
+<li>The paper’s ¼ is not wrong, only improvable.</li>
+</ul>
+<p><strong>Novelty hint: can’t-tell / likely-known.</strong> Later work on Erdős–Graham exact order (e.g. Nash; Nathanson) may have improved the ¼ [external — verify].</p>
+<p><strong>Evidence.</strong> Section <a class="ref" href="../method/findings.html#f-61">#61</a> of the checks.</p>
+<hr />
+<h2 id="69-1982-04-1978-08-tilings-baxter-permutations-what-goes-bey">#69 — 1982_04 ↔︎ 1978_08: tilings ↔︎ Baxter permutations; what goes beyond 2003_03?</h2>
+<p><strong>What <a class="ref wl-P" href="../papers/P-2003_03_floorplan.html" title="Floorplan Representations: Complexity and Connections">2003_03</a> proves.</strong> Yao–Chen–Cheng–Graham, Theorem 2.1.16: the number of mosaic floorplans with n blocks is B(n). The proof is a bijection with twin binary trees, then Dulucq–Guibert’s twin-trees ↔︎ Baxter-permutations bijection.</p>
+<ul>
+<li>A “mosaic floorplan” is a generic rectangulation (no four rectangles meet at a point) up to the T-junction-preserving equivalence.</li>
+<li><a class="ref wl-P" href="../papers/P-2003_03_floorplan.html" title="Floorplan Representations: Complexity and Connections">2003_03</a> says nothing about <strong>simple</strong> tilings, nor about <a class="ref wl-P" href="../papers/P-1982_04_tiling.html" title="Tiling Rectangles with Rectangles">1982_04</a>, which it does not cite.</li>
+<li>2001_08 has the same count.</li>
+</ul>
+<p><strong>What the reader claimed beyond <a class="ref wl-P" href="../papers/P-2003_03_floorplan.html" title="Floorplan Representations: Complexity and Connections">2003_03</a>:</strong></p>
+<ol type="1">
+<li>a direct dictionary (two orders, “left or below” and “left or above”) rather than through twin trees;</li>
+<li><strong>simple tiling ⇔ simple permutation</strong> (no proper interval of length ≥ 2);</li>
+<li>hence the counts of simple tilings 0, 0, 2, 0, 12, 24, 116, 418, 1722, 7046 for n = 3..12;</li>
+<li>n = 6 impossible;</li>
+<li>a substitution equation <span class="math inline">F=x+\frac{2F^2}{1+F}+S(F)</span> and growth rate ≈ 5.52, against the paper’s crude upper bound 20000ⁿ.</li>
+</ol>
+<p><strong>Independent derivation.</strong> I did not use the reader’s dictionary. I used a different map:</p>
+<ul>
+<li>label the rectangles by the order of repeated top-left corner removal, and by the order of repeated bottom-left removal;</li>
+<li>the permutation compares the two orders.</li>
+</ul>
+<p>I applied it to every cross-free integer tiling of w × h grids with w + h = n + 1 (each generic class is drawable there):</p>
+<ul>
+<li>n ≤ 9 (1,076,632 tilings for n = 9): distinct images = 1, 2, 6, 22, 92, 422, 2074, 10754, 58202 = B(n), and every image is Baxter;</li>
+<li>simplicity of the tiling (the <a class="ref wl-P" href="../papers/P-1982_04_tiling.html" title="Tiling Rectangles with Rectangles">1982_04</a> definition, tested geometrically over all candidate sub-rectangles) is constant on classes and coincides with simplicity of the permutation;</li>
+<li>simple counts for n = 3..9: 0, 0, 2, 0, 12, 24, 116, matching the reader.</li>
+</ul>
+<p><strong>Attacks.</strong></p>
+<ul>
+<li><strong>n = 6 is not new.</strong> <a class="ref wl-P" href="../papers/P-1982_04_tiling.html" title="Tiling Rectangles with Rectangles">1982_04</a> [pdf 2] already says “It turns out (although we will not prove it here) that no simple tiling can have exactly six elements.” The enumeration supplies a proof by computation, restricted to generic tilings.</li>
+<li><strong>Crosses.</strong> <a class="ref wl-P" href="../papers/P-1982_04_tiling.html" title="Tiling Rectangles with Rectangles">1982_04</a> does not forbid four elements meeting at a point. The Baxter dictionary covers only cross-free tilings. A search of all tilings of 4×4 and 4×5 grids with n ≤ 12, and of 5×5 grids with n ≤ 10, found <strong>no simple tiling containing a cross</strong>, but this is not a proof. If simple tilings with crosses exist for larger n, the counts refer to generic tilings only.</li>
+<li><strong>“Essentially different”.</strong> <a class="ref wl-P" href="../papers/P-1982_04_tiling.html" title="Tiling Rectangles with Rectangles">1982_04</a> counts under “a rather natural definition of equivalence” that it does not give. The reader’s counts use mosaic equivalence, so 5.52 vs 20000 is a sharpening of a deliberately crude bound, not a contradiction.</li>
+<li><strong>Definition loophole.</strong> As literally worded, the definition admits the 1- and 2-element tilings: two elements form R itself, which is not “strictly inside”. The reader noted this.</li>
+</ul>
+<p><strong>Verdict: CONFIRMED-WITH-CORRECTION.</strong> Beyond <a class="ref wl-P" href="../papers/P-2003_03_floorplan.html" title="Floorplan Representations: Complexity and Connections">2003_03</a> the reader’s content is (2), (3) and (5): the simple ↔︎ simple correspondence and the resulting counts and growth rate. These are reproduced here for n ≤ 9 by an independent map. (1) is a different bijection than <a class="ref wl-P" href="../papers/P-2003_03_floorplan.html" title="Floorplan Representations: Complexity and Connections">2003_03</a>’s, but bijections are in print there. (4) was asserted, without proof, in <a class="ref wl-P" href="../papers/P-1982_04_tiling.html" title="Tiling Rectangles with Rectangles">1982_04</a> itself. Everything holds for generic (cross-free) tilings. (5) was not re-derived beyond the counts to n = 9.</p>
+<p><strong>Novelty hint: likely-known</strong> for tilings ↔︎ Baxter (<a class="ref wl-P" href="../papers/P-2003_03_floorplan.html" title="Floorplan Representations: Complexity and Connections">2003_03</a> in the corpus; Ackerman–Barequet–Pinter 2006 [external — verify]). <strong>Possibly-new / can’t-tell</strong> for “simple tiling ↔︎ simple Baxter permutation” and the counts.</p>
+<p><strong>Evidence.</strong> Section <a class="ref" href="../method/findings.html#f-69">#69</a> of the checks; scratch <code>v10_c69b.py</code>, <code>v10_c69_n9.out</code>, <code>v10_c69d.py</code>.</p>
+<hr />
+<h2 id="70-1982-08-f-l-7l-8-o-l-log-l-and-f-11-11">#70 — 1982_08: f(ℓ) = 7ℓ/8 + O(√(ℓ log ℓ)), and f(11) = 11</h2>
+<p><strong>Restatement.</strong></p>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-1982_08_dominating_pair.html" title="On the Minimum Dominating Pair Number of a Class of Graphs">1982_08</a> p.73 [pdf 1]: f(ℓ) is the minimum, over graphs with 2ℓ vertices and <span class="math inline">\binom\ell2</span> edges, of <span class="math inline">DP(G)=\max_{u\ne v}|N[\{u,v\}]|</span>. The graph <span class="math inline">K_\ell\cup\overline{K_\ell}</span> gives f(ℓ) ≤ ℓ + 1. F gives DP(F) = 11 at ℓ = 11. The expansions give <span class="math inline">f(\ell)&lt;.9542\,\ell</span> infinitely often. “The exact determination of f(ℓ) remains an open question.”</li>
+<li>The reader says <span class="math inline">f(\ell)=\frac78\ell+O(\sqrt{\ell\log\ell})</span> and f(11) = 11.</li>
+</ul>
+<p><strong>Independent derivation.</strong></p>
+<ul>
+<li><em>Lower bound</em> (I re-derived each step).
+<ul>
+<li>Let u have maximum degree Δ and put D = Δ + 1. Then <span class="math inline">\sum_v|N[v]\setminus N[u]|=\sum_{z\notin N[u]}(d_z+1)\ge 2e+n-D^2</span>.</li>
+<li>Some v ≠ u therefore attains <span class="math inline">D+(2e+n-D^2)/n=:h(D)</span>; the term for v = u is 0, so averaging over n − 1 others only helps.</li>
+<li>Also DP ≥ D.</li>
+<li>h is concave, and h(D) ≥ D whenever D² ≤ 2e + n, i.e. D ≤ ≈ ℓ + ½. Therefore <span class="math inline">\min_D\max(D,h(D))=h(\lceil(\ell+1)/2\rceil)\ge\frac{(\ell+1)(7\ell-1)}{8\ell}</span>.</li>
+<li>Checked exactly for ℓ &lt; 400. At ℓ = 11 the bound is 114/11 = 10.36, so <strong>f(11) ≥ 11</strong>.</li>
+</ul></li>
+<li><em>Upper bound at ℓ = 11.</em> I reconstructed F. As printed it has 40 edges with degrees 2, 4, 5, which confirms the reader’s erratum. Adding 3 + j ∼ 8 + j, 13 + j, 18 + j gives 55 edges, 5-regular, DP = 11. So <strong>f(11) = 11</strong>.</li>
+<li><em>Asymptotic upper bound.</em> In G(2ℓ, ¼), each pair dominates <span class="math inline">2+\frac7{16}(n-2)\pm O(\sqrt{n\log n})</span> vertices, by Chernoff plus a union bound over <span class="math inline">\binom n2</span> pairs. The expected edge count is <span class="math inline">\binom\ell2+\ell/4</span>, and deleting edges does not increase DP. Hence <span class="math inline">f(\ell)\le\frac78\ell+O(\sqrt{\ell\log\ell})</span>, and with the lower bound, f(ℓ) = 7ℓ/8 + O(√(ℓ log ℓ)).</li>
+<li><em>Concrete graphs beating .954ℓ.</em> Quartic-residue Cayley graphs plus one vertex, recomputed independently: q = 137 gives DP/ℓ = .942; q = 241 gives .917.</li>
+</ul>
+<p><strong>Attacks.</strong></p>
+<ul>
+<li>Monotonicity in the edge count is fine: “at least <span class="math inline">\binom\ell2</span> edges” (the paper’s construction) is the same as “exactly”, since removing edges cannot increase DP.</li>
+<li>The O(√(ℓ log ℓ)) term is large at small ℓ: a random density-¼ graph at ℓ = 200 has DP/ℓ = 1.08. So the 7/8 constant is genuinely asymptotic, and the “beats .954” examples at moderate ℓ come from the quasi-random (quartic-residue) graphs, not from random ones.</li>
+<li>The paper never claims .954 is optimal, so this is an answer to its open question, not a correction.</li>
+</ul>
+<p><strong>Verdict: CONFIRMED.</strong></p>
+<ul>
+<li>f(ℓ) = 7ℓ/8 + O(√(ℓ log ℓ)), with lower bound <span class="math inline">\frac{(\ell+1)(7\ell-1)}{8\ell}</span>.</li>
+<li>f(11) = 11, so the paper’s F is optimal.</li>
+<li>Printed F lacks 15 edges.</li>
+</ul>
+<p><strong>Novelty hint: possibly-new / can’t-tell.</strong> It is elementary, so it may be in the Bollobás-inspired follow-up literature [external — verify].</p>
+<p><strong>Evidence.</strong> Section <a class="ref" href="../method/findings.html#f-70">#70</a> of the checks.</p>
+<hr />
+<h2 id="background-processes-and-incomplete-items">Background processes and incomplete items</h2>
+<ul>
+<li><code>v10_c12_m.py 20</code> (<a class="ref wl-P" href="../papers/P-1966_01_finite_set.html" title="On Partitions of a Finite Set">1966_01</a> exceptional vectors at m = 20) ran for about 27 minutes without finishing. <strong>I killed it; m = 20 did not complete.</strong> Claims are stated to m = 19.</li>
+<li>The search for simple tilings containing a cross covered 4×4 and 4×5 grids (n ≤ 12) and 5×5 grids (n ≤ 10). It hit its time limit at 5×5, n = 11. Larger grids were not searched.</li>
+<li>No V-10 background process is left running (checked with ps after killing).</li>
+<li>Not done: a 3k-point circle construction for <a class="ref wl-P" href="../papers/P-1976_05_distances.html" title="On the set of distances determined by the union of arithmetic progressions">1976_05</a>; a proof of ⌊r(r+4)/3⌋ for r ≢ 0 (mod 3); re-derivation of the growth rate 5.52; recheck of the 4-block pair (33–36, 1680–1683).</li>
+</ul></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

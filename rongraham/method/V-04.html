@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V-04: adversarial verification of FINDINGS #101, #102, #103, #106, #107, #108, #112, #113, #114, #117 · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a class="here" href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#101-the-1989-04-note-berkowitz-is-the-corners-problem-in-gf-">#101: the 1989_04 Note (Berkowitz) is the corners problem in GF(2)^n × GF(2)^n</a></li><li class="l2"><a href="#102-the-proof-of-1990-03-thm-7-1-needs-no-uniformity-giving-">#102: the proof of 1990_03 Thm 7.1 needs no uniformity, giving Chvátal’s conjecture when (k²−k+1)Δ₂ ≤ Δ</a></li><li class="l2"><a href="#103-the-1989-03-imprint-is-a-ternary-median-like-operation-f">#103: the 1989_03 imprint is a ternary (median-like) operation for finite-windex graphs, answering the 1985_06 “variety” question</a></li><li class="l2"><a href="#106-the-chunggraham-belief-about-non-quasi-random-graphs-wit">#106: the Chung–Graham belief about non-quasi-random graphs with random K_t counts holds for t ≤ 7</a></li><li class="l2"><a href="#107-1990-04-thm-6-1-answers-part-1-of-the-1989-09-iterated-d">#107: 1990_04 Thm 6.1 answers part 1 of the 1989_09 iterated-density question</a></li><li class="l2"><a href="#108-half-set-discrepancy-for-k-t-is-c-t-not-2-ct2-sketch">#108: half-set discrepancy for K_t is c^{−t}, not 2^{−ct²} (sketch)</a></li><li class="l2"><a href="#112-tournament-deviation-supremum-1-3">#112: tournament deviation supremum ρ = 1/3</a></li><li class="l2"><a href="#113-two-open-questions-of-1991-01-are-answered-by-examples-p">#113: two open questions of 1991_01 are answered by examples printed in the same paper</a></li><li class="l2"><a href="#114-1991-02-thm-3-is-a-strong-edge-colouring-so-the-c5-and-p">#114: 1991_02 Thm 3 is a strong edge colouring, so the C₅ and P₄ gaps reduce to one induced-matching problem, and χ_S(G,P₄) ≤ the strong chromatic index</a></li><li class="l2"><a href="#117-even-2k-cycle-counts-force-tournament-quasi-randomness-f">#117: even 2k-cycle counts force tournament quasi-randomness for every k ≥ 2</a></li><li class="l2"><a href="#summary-table">Summary table</a></li></ol></details></nav><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Method</a> · <span class="mono">zk/_verify/V-04.md</span></p><h1>V-04: adversarial verification of FINDINGS #101, #102, #103, #106, #107, #108, #112, #113, #114, #117</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p>
+<p>Verifier V-04. Computations are in <code><a class="ref" href="../code/V-04-checks.html">_verify/V-04-checks.py</a></code>. It uses only the standard library and reuses no code from the batch scripts. The default run takes about 6 s and ends with “V-04: all checks passed”. <code>--slow</code> only adds more random tournaments for <a class="ref" href="../method/findings.html#f-112">#112</a>. Every decisive statement was read from a page image (rendered at 90–150 dpi) as well as from the OCR text.</p>
+<p>Following the lesson from <a class="ref" href="../method/V-02.html">V-02</a>, I listed the hypotheses of every “for all” claim and checked each one. Three claims turned out to rest on an unstated hypothesis or an overstatement: <a class="ref" href="../method/findings.html#f-103">#103</a> (the scope of the class), <a class="ref" href="../method/findings.html#f-107">#107</a> (the claim that the answer is “unconnected in print”) and <a class="ref" href="../method/findings.html#f-112">#112</a> (the claim holds only for n ≥ 2).</p>
+<hr />
+<h2 id="101-the-1989-04-note-berkowitz-is-the-corners-problem-in-gf-">#101: the 1989_04 Note (Berkowitz) is the corners problem in GF(2)^n × GF(2)^n</h2>
+<p><strong>Restatement.</strong> <a class="ref wl-P" href="../papers/P-1989_04_maximal_antiramsey.html" title="Maximal Antiramsey Graphs and the Strong Chromatic Number">1989_04</a> p.279 [pdf 17], read from the image: “the largest set S ⊆ A³ with A = GF(2)^n so that (i) (x̄,ȳ,z̄) ∈ S ⇒ x̄+ȳ+z̄ = 0̄; (ii) there do not exist x̄≠x̄′, ȳ≠ȳ′, z̄≠z̄′ with (x̄′,ȳ,z̄), (x̄,ȳ′,z̄), (x̄,ȳ,z̄′) ∈ S … S must correspond to a triple system on A³ in which no 4 points span 2 triples and no 6 points span 3 triples … |S| = o(n²).” Here n is used for both the dimension and N = 2^n. The reader says this is exactly the corners problem, and that the one-line proof is the triangle-removal proof of the corners theorem.</p>
+<p><strong>Premise.</strong> Correct. By (i), S is the graph of z = x+y over a set P of pairs. Put w = x+y+z. Then x′ = z+y = x+w, y′ = y+w and z′ = x+y, and all three inequalities in (ii) are equivalent to w ≠ 0. So (ii) says that P contains no corner {(x,y), (x+w,y), (x,y+w)} with w ≠ 0. The point (x,y,z) itself does not need to be in S, and indeed it is not required by the definition. The “triple system” is linear and 3-partite (any two coordinates determine the third). In such a system, three triples on at most 6 points must form a triangle configuration, and a triangle configuration is exactly (ii) up to relabelling. So the Ruzsa–Szemerédi (6,3) theorem applies verbatim.</p>
+<p><strong>Independent derivation.</strong> <code>check_101</code>:</p>
+<ul>
+<li>An exhaustive check of all 2^16 subsets for N = 4 (and all subsets for N = 2) confirms (ii) ⇔ corner ⇔ “3 triples on ≤ 6 points”. Random sets for N = 8 and 16 agree.</li>
+<li>The largest corner-free sets have size 2 (N = 2) and 8 (N = 4), matching the reader.</li>
+</ul>
+<p><strong>Attacks tried.</strong></p>
+<ul>
+<li>A configuration in (ii) with the three changed coordinates of the same class: impossible, because each triple has one vertex per class.</li>
+<li>A (6,3)-configuration that is not a triangle: impossible in a linear system.</li>
+<li>n versus N: o(n²) means o(N²), a notational slip that batch 21 already recorded.</li>
+<li>The corpus never uses the word “corner” in this sense, and <a class="ref wl-P" href="../papers/P-1991_02_anti_ramsey.html" title="Further Results on Maximal Anti-Ramsey Graphs">1991_02</a> p.194 only says Berkowitz’s question “still is unresolved”.</li>
+</ul>
+<p><strong>Verdict: CONFIRMED.</strong> The Note is the corners problem in F₂ⁿ × F₂ⁿ, and its one sentence is the (6,3)/triangle-removal proof of the corners theorem in that group.</p>
+<p><strong>Novelty hint: likely-known.</strong> The corners–Ruzsa–Szemerédi derivation is standard (Solymosi 2003), and corners in F₂ⁿ × F₂ⁿ is a standard number-on-forehead communication problem (Chandra–Furst–Lipton; Lacey–McClain; Shkredov) [external — verify]. What may be unrecorded is that Burr–Erdős–Graham–Sós printed the reduction in 1989 for Berkowitz.</p>
+<p><strong>Evidence:</strong> <a class="ref wl-P" href="../papers/P-1989_04_maximal_antiramsey.html" title="Maximal Antiramsey Graphs and the Strong Chromatic Number">1989_04</a> pdf 16–17; <code>check_101</code>.</p>
+<hr />
+<h2 id="102-the-proof-of-1990-03-thm-7-1-needs-no-uniformity-giving-">#102: the proof of 1990_03 Thm 7.1 needs no uniformity, giving Chvátal’s conjecture when (k²−k+1)Δ₂ ≤ Δ</h2>
+<p><strong>Restatement.</strong></p>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-1990_03_erdos_ko_rado.html" title="Old and New Proofs of the Erdős–Ko–Rado Theorem">1990_03</a> p.120 [pdf 9]: “Theorem 7.1. Every non-trivial intersecting family 𝓕 ⊂ (X choose k) possesses an edge-filling 𝒢 ⊂ (X choose 2) satisfying |𝒢| ≤ k²−k+1.”</li>
+<li>p.121 [pdf 10]: Theorem 8.1 says that if (k²−k+1)Δ₂(𝓗) ≤ Δ₁(𝓗), then the k-graph 𝓗 has the EKR property. Conjecture 8.2 (Chvátal) concerns complexes.</li>
+<li>The reader says that both proofs work for families of rank ≤ k, so Chvátal’s conjecture holds for complexes of rank k with (k²−k+1)Δ₂ ≤ Δ.</li>
+</ul>
+<p><strong>Line-by-line check without uniformity.</strong></p>
+<ol type="1">
+<li>A non-trivial intersecting 𝓕 contains no singleton, since a singleton {x} would force x into every member. So every member has size between 2 and k.</li>
+<li>If 𝓕 is 2-intersecting, the pairs of any one member F (|F| ≥ 2) fill 𝓕, and there are C(|F|,2) ≤ C(k,2) ≤ k²−k+1 of them. Uniformity is not used.</li>
+<li>Otherwise there are F₁, F₂ with F₁∩F₂ = {x}, and non-triviality gives F₃ with x ∉ F₃. Set 𝒢 = {yz : y ∈ F₁−x, z ∈ F₂−x} ∪ {xu : u ∈ F₃}. Then y ≠ z because F₁∩F₂ = {x}, so each yz really is a pair.
+<ul>
+<li>Case (a), x ∉ F: F meets F₁−x and F₂−x.</li>
+<li>Case (b), x ∈ F: F meets F₃ in some u ≠ x.</li>
+<li>Size: |𝒢| ≤ (|F₁|−1)(|F₂|−1) + |F₃| ≤ (k−1)² + k = k²−k+1.</li>
+<li>Only the upper bound |F| ≤ k is used anywhere.</li>
+</ul></li>
+<li>Theorem 8.1: |𝓕| ≤ Σ_{G∈𝒢} #{H ∈ 𝓗 : G ⊆ H} ≤ (k²−k+1)Δ₂ ≤ Δ₁. A trivial 𝓕 lies in a star, so |𝓕| ≤ Δ₁. The empty set can never be in an intersecting family.</li>
+</ol>
+<p><strong>Independent derivation.</strong> <code>check_102</code>:</p>
+<ul>
+<li>All 434 non-trivial intersecting families of mixed sizes on [4], plus 3000 random families of sizes 2–5 on [7]: the construction is an edge-filling of size ≤ k²−k+1.</li>
+<li>25 random rank-3 complexes that meet 7Δ₂ ≤ Δ: an exact maximum-clique search finds the largest intersecting subfamily ≤ Δ.</li>
+</ul>
+<p><strong>Attacks tried.</strong></p>
+<ul>
+<li>Members of size 1 or 0: excluded, as above.</li>
+<li>Whether the condition is vacuous: it is not. Complexes with a hub vertex lying in many triples that are otherwise pair-disjoint satisfy it, and they contain non-trivial intersecting subfamilies.</li>
+<li>In a complex, every pair inside a k-set lies in 2^{k−2} members, so Δ₂ ≥ 2^{k−2}. The condition therefore needs Δ ≥ (k²−k+1)2^{k−2}, which is restrictive but satisfiable.</li>
+<li>No later corpus paper mentions Chvátal’s conjecture.</li>
+</ul>
+<p><strong>Verdict: CONFIRMED.</strong> Theorems 7.1 and 8.1 hold verbatim for hypergraphs of rank ≤ k. In particular, every complex of rank k with (k²−k+1)Δ₂ ≤ Δ satisfies Chvátal’s conjecture. The finer bound (|F₁|−1)(|F₂|−1)+|F₃| is also available.</p>
+<p><strong>Novelty hint: can’t-tell.</strong> The step is a one-line corollary of a printed proof. The general principle (a small pair-cover gives |𝓕| ≤ τ·Δ₂) is folklore-like, and the Chvátal-conjecture literature (Snevily, Borg, Czabarka–Hurlbert–Kamat, Frankl–Kupavskii) may contain it or something stronger [external — verify].</p>
+<p><strong>Evidence:</strong> <a class="ref wl-P" href="../papers/P-1990_03_erdos_ko_rado.html" title="Old and New Proofs of the Erdős–Ko–Rado Theorem">1990_03</a> pdf 9–10; <code>check_102</code>.</p>
+<hr />
+<h2 id="103-the-1989-03-imprint-is-a-ternary-median-like-operation-f">#103: the 1989_03 imprint is a ternary (median-like) operation for finite-windex graphs, answering the 1985_06 “variety” question</h2>
+<p><strong>Restatement.</strong></p>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-1989_03_dynamic_location.html" title="A Dynamic Location Problem for Graphs">1989_03</a> p.115 [pdf 5], from the image: “imp(v̄,w̄:x̄) … z_i = v_i if v_i = w_i and z_i = x_i otherwise. A subset V ⊆ W is imprint closed if v̄, w̄, x̄ ∈ V implies imp(v̄,w̄:x̄) ∈ V.”</li>
+<li>Thm 4.1, p.117 [pdf 7]: (P1) finite windex ⇔ (P3) G is isomorphic to an imprint-closed subgraph of a product of cliques ⇔ (P4) G is a weak retract of a product of cliques.</li>
+<li><a class="ref wl-P" href="../papers/P-1985_06_isometric.html" title="On Isometric Embeddings of Graphs">1985_06</a> p.529 [pdf 3], Remark: “the category of connected graphs and isometric embeddings behaves much like a variety … it is not clear at this point that a graph and its metric can be interpreted as an algebra.”</li>
+<li>The reader says that the imprint gives the ternary operation, so the question has a positive answer “on the largest class where all canonical factors are complete”.</li>
+</ul>
+<p><strong>Premise and independent derivation</strong> (<code>check_103</code>).</p>
+<ul>
+<li><strong>Correct:</strong> imp is coordinatewise a majority operation: imp(a,a,c) = imp(a,c,a) = imp(c,a,a) = a. On three distinct values it returns the third argument. So imp(v,w;x) = q(x,v,w), where q is “majority, else the first argument”, the quasi-median rule. By (P3), finite-windex graphs are exactly the connected imprint-closed vector graphs, which is “subalgebras of products of cliques”.</li>
+<li><strong>Wrong: “the largest class where all canonical factors are complete”.</strong> C₆ embeds isometrically in Q₃, and all three Graham–Winkler factors are K₂. But alternate vertices 000, 110, 011 have imprint 010 ∉ C₆, and they have no median. C₆ is triangle-free with ω = 2, so by Thm 10.1 (windex 2 ⇔ median) and Lemma 9.1 (finite windex ⇒ WX = ω), WX(C₆) = ∞. The class with all canonical factors complete (isometric subgraphs of Hamming graphs) strictly contains the finite-windex class. This is the same fact behind batch 21’s erratum to procedure (B).</li>
+<li><strong>Not a variety from the paper alone.</strong>
+<ul>
+<li>Subalgebras need not give connected graphs: {00,11} ⊂ K₂×K₂ is imprint-closed, but B_V is two isolated vertices. Connectivity is not an algebraic condition.</li>
+<li>Closure under homomorphic images (H), which a variety needs, is not addressed in <a class="ref wl-P" href="../papers/P-1989_03_dynamic_location.html" title="A Dynamic Location Problem for Graphs">1989_03</a>.</li>
+<li>The maps of the 1985 remark are isometric embeddings. <a class="ref wl-P" href="../papers/P-1989_03_dynamic_location.html" title="A Dynamic Location Problem for Graphs">1989_03</a>’s maps are weak retractions. Neither paper shows that these are homomorphisms of the algebra.</li>
+</ul></li>
+</ul>
+<p><strong>Attacks tried.</strong> Those above. The corpus has no later mention of “imprint”, “median algebra” or “quasi-median”.</p>
+<p><strong>Verdict: WEAKER.</strong></p>
+<ul>
+<li>What holds: on the finite-windex class (the quasi-median graphs), Thm 4.1 (P3) says exactly that these graphs are the connected subalgebras of products of cliques under the ternary majority operation imp. That is a partial, algebraic answer for one subclass.</li>
+<li>It does not answer the 1985 question for connected graphs in general, nor for all graphs whose canonical factors are complete (C₆ is a counterexample). Turning it into a variety statement needs H-closure and the identities, which come from outside the paper (the quasi-median algebras of Bandelt–Mulder–Wilkeit).</li>
+</ul>
+<p><strong>Novelty hint: likely-known.</strong> Quasi-median graphs are known to be exactly the weak retracts of Hamming graphs (CGS 1989; Wilkeit), and quasi-median algebras form a variety (Bandelt–Mulder–Wilkeit 1994) [external — verify].</p>
+<p><strong>Evidence:</strong> <a class="ref wl-P" href="../papers/P-1989_03_dynamic_location.html" title="A Dynamic Location Problem for Graphs">1989_03</a> pdf 5, 7, 18–19; <a class="ref wl-P" href="../papers/P-1985_06_isometric.html" title="On Isometric Embeddings of Graphs">1985_06</a> text p.529; <code>check_103</code>.</p>
+<hr />
+<h2 id="106-the-chunggraham-belief-about-non-quasi-random-graphs-wit">#106: the Chung–Graham belief about non-quasi-random graphs with random K_t counts holds for t ≤ 7</h2>
+<p><strong>What the paper believes</strong> (<a class="ref wl-P" href="../papers/P-1990_05_quasi_hypergraphs.html" title="Quasi-Random Hypergraphs">1990_05</a> p.123 [pdf 19], from the image): “For each fixed t, is there a 2-graph G(n) so that N_{G(n)}(K_r) = (1+o(1)) n<sup>r/2</sup>{C(r,2)}, 2 ≤ r ≤ t, but so that G(n) is not quasi-random? Or even stronger, so that N_{G(n)}(K_{t+1}) ≠ (1+o(1)) n<sup>{t+1}/2</sup>{C(t+1,2)}? … We certainly believe that such G(n) exist but we do not at present have a proof of this, even for the case t = 5!”</p>
+<p>The counts are labelled counts at density 1/2, so the question is about homomorphism densities t(K_r) = 2^{−C(r,2)}. The belief covers every t, and “even for t = 5” means they could not do t = 5.</p>
+<p><strong>Hypotheses checked.</strong></p>
+<ul>
+<li>Step functions give graph sequences: W-random graphs, or quasi-random bipartite blocks, have clique counts (1+o(1)) n^r t(K_r,W).</li>
+<li>A non-constant step graphon is not quasi-random: in the t = 3 example the C₄ density exceeds 1/16.</li>
+<li>Entries must lie in [0,1].</li>
+<li>The K_{t+1} density must differ from 2^{−C(t+1,2)}, which gives the stronger form.</li>
+</ul>
+<p><strong>Independent derivation</strong> (<code>check_106</code>). I recomputed the clique densities as polynomials. Unlike the batch’s multiset method, this enumerates all maps [r] → [N] and counts the exponent vectors.</p>
+<ul>
+<li>t = 3, exact: (p₁₁, p₁₂, p₂₂) = (11/24, 5/8, 7/24) gives t(K₂) = 1/2 and t(K₃) = 1/8 exactly, with 64 t(K₄) = 1496155/1492992 ≠ 1.</li>
+<li>t = 4..7: a fresh Krawczyk test in exact rational arithmetic.
+<ul>
+<li>The inverse A is the exact inverse of J(x₀).</li>
+<li>J over the box is bounded by monotonicity, which is valid because the polynomials have nonnegative coefficients and the box is positive.</li>
+<li>Box radius 10⁻⁹.</li>
+<li>Result: the zero exists in every case; all entries lie in (0,1) and are not all 1/2; 2^{C(t+1,2)} t(K_{t+1}) is enclosed in [0.999957], [1.002474], [0.999744], [1.000029], none of which is 1.</li>
+</ul></li>
+<li>The reader’s monotonicity argument is also sound.</li>
+</ul>
+<p><strong>Attacks tried.</strong></p>
+<ul>
+<li>“Exact certificates” is accurate only for t = 3. For t = 4..7 the certificates are rigorous interval (Krawczyk/Brouwer) existence proofs around rational centres, not closed-form solutions.</li>
+<li>The K_{t+1} defect is tiny (|2^{C(t+1,2)} t(K_{t+1}) − 1| ≈ 3·10⁻⁵ for t = 7), but it is certified, so the stronger form also holds.</li>
+<li>General t is not proved.</li>
+<li>No later corpus paper (<a class="ref wl-P" href="../papers/P-1991_01_quasi_set.html" title="Quasi-Random Set Systems">1991_01</a>, <a class="ref wl-P" href="../papers/P-1992_03_quasi_Z_n.html" title="Quasi-Random Subsets of Z_n">1992_03</a>, <a class="ref wl-P" href="../papers/P-2008_01_quasi_degrees.html" title="Quasi-random graphs with given degree sequences">2008_01</a>) revisits the question.</li>
+</ul>
+<p><strong>Verdict: CONFIRMED-WITH-CORRECTION.</strong> The belief holds, in its stronger form, for every t ≤ 7, including the t = 5 case the authors singled out. The t = 3 example is exact; t = 4..7 are rigorous interval-Newton certificates, not exact solutions. General t remains open in the corpus.</p>
+<p><strong>Novelty hint: can’t-tell.</strong> “Cliques are not forcing” may be known in general from graph-limit or forcing-family work [external — verify]. The t = 5 case is the one the paper asks for.</p>
+<p><strong>Evidence:</strong> <a class="ref wl-P" href="../papers/P-1990_05_quasi_hypergraphs.html" title="Quasi-Random Hypergraphs">1990_05</a> pdf 19; <code>check_106</code>.</p>
+<hr />
+<h2 id="107-1990-04-thm-6-1-answers-part-1-of-the-1989-09-iterated-d">#107: 1990_04 Thm 6.1 answers part 1 of the 1989_09 iterated-density question</h2>
+<p><strong>Restatement.</strong></p>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-1989_09_monochromatic_configurations.html" title="On the Distribution of Monochromatic Configurations">1989_09</a> p.86 [pdf 16], from the image: “if ⟨⟨x,y,z⟩⟩ := {x,y,z,x+y,x+z,y+z,x+y+z} then is it true that for any r-coloring of ℕ there is a δ &gt; 0 such that d{x : d̄{y : d̄{z : ⟨⟨x,y,z⟩⟩ is monochromatic} &gt; δ} &gt; δ} &gt; δ?” The outer d carries no bar; the two inner ones are upper densities.</li>
+<li><a class="ref wl-P" href="../papers/P-1990_04_iterated.html" title="Iterated Combinatorial Density Theorems">1990_04</a> pp.105–106 [pdf 11–12], from the images: δ = δ(m,p,c,r); Γ(x₁..x_{m−1}) = {x : ⟨x₁,…,x_{m−1},x⟩ monochromatic}; Γ(x₁..x_i) = {x : d̄(Γ(x₁..x_i,x)) ≥ δ}; Theorem 6.1: d̲(Γ) ≥ δ.</li>
+</ul>
+<p><strong>Premise.</strong></p>
+<ul>
+<li>D(3,1,1) has 13 coefficient vectors and contains all seven nonzero 0/1 vectors (<code>check_107</code>). So a monochromatic (3,1,1)-set contains a monochromatic ⟨⟨x,y,z⟩⟩, whatever convention is used for non-positive entries.</li>
+<li>The Γ-sets are monotone in the innermost set, and the variable order (x outermost) matches.</li>
+<li>Replacing “≥ δ” by “&gt; δ/2” gives the strict inequalities. Lower density is at least as strong as the unbarred outer d.</li>
+<li>δ depends only on r, which is more than asked.</li>
+</ul>
+<p><strong>Attack that partly succeeded (the “unconnected in print” part).</strong> The authors themselves print the finite-sums consequence, twice:</p>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-1990_04_iterated.html" title="Iterated Combinatorial Density Theorems">1990_04</a> p.110 [pdf 16]: “An iterated density version of the finite sums theorem follows from Theorem 6.1.”</li>
+<li><a class="ref wl-P" href="../papers/P-1990_07_partitions.html" title="Quantitative Versionen von kombinatorischen Partitionssätzen">1990_07</a> (Frankl–Graham–Rödl, German survey) p.140 [pdf 11], Satz 5.1, “Eine Verschärfung des Folkman–Rado–Sandersschen Satzes”: a direct iterated density theorem for monochromatic Σ-sets of independent k-sets, with δ &lt; 2^{−n(r,k)k}.</li>
+</ul>
+<p>What is missing is only a pointer back to the <a class="ref wl-P" href="../papers/P-1989_09_monochromatic_configurations.html" title="On the Distribution of Monochromatic Configurations">1989_09</a> question.</p>
+<p><strong>Verdict: CONFIRMED-WITH-CORRECTION.</strong> Yes, Theorem 6.1 with (m,p,c) = (3,1,1) answers part 1 affirmatively, with δ = δ(r). But the answer is stated in print by the same authors, in general form (<a class="ref wl-P" href="../papers/P-1990_04_iterated.html" title="Iterated Combinatorial Density Theorems">1990_04</a> p.110; <a class="ref wl-P" href="../papers/P-1990_07_partitions.html" title="Quantitative Versionen von kombinatorischen Partitionssätzen">1990_07</a> Satz 5.1). Only the explicit cross-reference to the question is absent, so “unconnected in print” overstates the gap. Part 2 (true constants) remains open.</p>
+<p><strong>Novelty hint: likely-known</strong> (the authors’ own theorem; the question was probably posed before <a class="ref wl-P" href="../papers/P-1990_04_iterated.html" title="Iterated Combinatorial Density Theorems">1990_04</a> appeared).</p>
+<p><strong>Evidence:</strong> <a class="ref wl-P" href="../papers/P-1989_09_monochromatic_configurations.html" title="On the Distribution of Monochromatic Configurations">1989_09</a> pdf 16; <a class="ref wl-P" href="../papers/P-1990_04_iterated.html" title="Iterated Combinatorial Density Theorems">1990_04</a> pdf 11–12, 16; <a class="ref wl-P" href="../papers/P-1990_07_partitions.html" title="Quantitative Versionen von kombinatorischen Partitionssätzen">1990_07</a> text pp.140–141; <code>check_107</code>.</p>
+<hr />
+<h2 id="108-half-set-discrepancy-for-k-t-is-c-t-not-2-ct2-sketch">#108: half-set discrepancy for K_t is c^{−t}, not 2^{−ct²} (sketch)</h2>
+<p><strong>Restatement.</strong></p>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-1990_10_induced_subgraphs.html" title="On Graphs Not Containing Prescribed Induced Subgraphs">1990_10</a> p.112 [pdf 2]: if H(t) is not induced in G(n), there is S with |S| = ⌊n/2⌋ and |e(S) − n²/16| &gt; 2^{−2(t²+27)} n².</li>
+<li>p.118 [pdf 8], from the image: “can the factor 2^{−(2t²+27)} be replaced by a substantially larger quantity, such as c^{−t} … we have no interesting upper bounds here.”</li>
+<li>The reader sketches 2^{−2t−O(1)} ≤ δ(K_t) ≤ 2^{−t/4+O(1)}.</li>
+</ul>
+<p><strong>Lower bound, checked step by step.</strong></p>
+<ol type="1">
+<li>Average e(S) over half-sets with |S∩X| = j, for m = |X| ≤ n/2 (needed so that j = 0, m/2, m are all feasible). The result is exactly a falling-factorial quadratic. <code>check_108</code> verifies this by brute force for n = 12 and every j.</li>
+<li>Write E(j) = A(j/m)² + B(j/m) + C. Then A = 2E(m) − 4E(m/2) + 2E(0) and B = −E(m) + 4E(m/2) − 3E(0). The coefficients sum to zero, so n²/16 cancels and |A|, |B| ≤ 8δn². Also |c − ¼| ≤ 4δ.</li>
+<li>Hence |e(X) − m²/4| ≤ (8+8+1)δn² + O(n), slightly better than the reader’s 20. The bound is two-sided.</li>
+<li>Greedy neighbourhood descent: m_{i+1} ≥ (m_i/2)(1 − 68δn²/m_i²). The relative losses grow geometrically, so their product stays bounded below until m_i ≈ C√δ·n. That gives a clique of size ½log₂(1/δ) − O(1), so δ(K_t) ≥ 2^{−2t−O(1)}.</li>
+</ol>
+<p><strong>Upper bound.</strong></p>
+<ul>
+<li>Take a random graph on m = 2^{t/2} vertices. The expected number of K_t is ≤ 2^{t/2}/t! → 0, and ‖E‖ ≤ (2+o(1))√m (Füredi–Komlós).</li>
+<li>Its independent-set blow-up is K_t-free and satisfies e(S) = ¼((n/2)² − |s|² + sᵀEs) exactly (<code>check_108</code>), with zero-diagonal Seidel matrix E.</li>
+<li>So the discrepancy is ≤ n²/(8m) + n²/(4√m) = 2^{−t/4+O(1)} n².</li>
+<li>Numerics: at t = 12, m = 64, a random graph has clique number 8 and ‖E‖ = 1.92√m.</li>
+</ul>
+<p><strong>Attacks tried.</strong></p>
+<ul>
+<li>The sign and degree conventions of the averaging step; the feasibility of j at m ≤ n/2; O(n) terms against δn² for fixed δ; the diagonal of the blow-up; whether K_t-freeness and the norm bound hold simultaneously (both hold almost surely for large t, which the O(1) absorbs).</li>
+<li>I found no gap.</li>
+<li>Scope: this settles c^{−t} for H = K_t and its complement only. The paper’s δ(t) = min_{|H|=t} δ(H) gets the upper bound 2^{−t/4+O(1)} but no c^{−t} lower bound for general H.</li>
+</ul>
+<p><strong>Verdict: CONFIRMED</strong> for cliques: 2^{−2t−O(1)} ≤ δ(K_t) ≤ 2^{−t/4+O(1)}. This also gives the paper’s missing “interesting upper bound”, δ(t) ≤ 2^{−t/4+O(1)}. Small correction: the constant 20 can be 17.</p>
+<p><strong>Novelty hint: likely-known.</strong> Fox–Sudakov (“Induced Ramsey-type theorems”, 2008) answer this Chung–Graham question with a 2^{−O(t)} bound for every H, as I recall [external — verify]. The clique case is then a special case.</p>
+<p><strong>Evidence:</strong> <a class="ref wl-P" href="../papers/P-1990_10_induced_subgraphs.html" title="On Graphs Not Containing Prescribed Induced Subgraphs">1990_10</a> pdf 2, 8; <code>check_108</code>.</p>
+<hr />
+<h2 id="112-tournament-deviation-supremum-1-3">#112: tournament deviation supremum ρ = 1/3</h2>
+<p><strong>Which paper defines deviation.</strong></p>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-1991_01_quasi_set.html" title="Quasi-Random Set Systems">1991_01</a> (Chung–Graham, <em>Quasi-random set systems</em>) §10, eq. (10.1), p.184 [pdf 34], from the image: dev T := n^{−4} Σ_{v₀..v₃} μ_T(v₀,v₁)μ_T(v₁,v₂)μ_T(v₂,v₃)μ_T(v₃,v₀), with the convention μ_T(x,x) = 1 (p.183 [pdf 33]).</li>
+<li>The question is on p.185 [pdf 35]: “dev T is always bounded strictly below 1. The exact value of ρ := sup_T dev T is not known, although it can be shown that 1/3 ≤ ρ ≤ 11/12.”</li>
+<li>Batch 24 is right that <a class="ref wl-P" href="../papers/P-1991_03_quasi_tournaments.html" title="Quasi-Random Tournaments">1991_03</a> (<em>Quasi-random tournaments</em>) has no “deviation” (grep confirms). It uses only N#(E4C), its property P₂.</li>
+</ul>
+<p><strong>Independent derivation.</strong> With M = I+S (S skew, ±1 off the diagonal), n⁴ dev T = tr M⁴ = n − 6n(n−1) + tr S⁴. Since S² is symmetric, tr S⁴ = Σ_{a,c}(S²)_{ac}². Expanding the off-diagonal squares gives tr S⁴ = n(n−1)² + n(n−1)(n−2) + Σ over ordered distinct 4-tuples of the signed 4-cycle. Each 4-set contributes 8 × (the sum of its three Hamiltonian-cycle signs). The machine computes these sums as +1 (transitive), +1 (strong), −3 (source + C₃), −3 (sink + C₃). Hence</p>
+<p>n⁴ dev T = n(n−1)(n−2)(n−3)/3 + 2n(n−1)(n−2) − 5n(n−1) + n − 32(N_so + N_si),</p>
+<p>and the maximum is 1/3 − 22/(3n²) + 8/n³, attained exactly by tournaments with no source+C₃ or sink+C₃ 4-set (for example transitive ones). <code>check_112</code> verifies the identity on every tournament with n ≤ 6 (by direct matrix powers and by score-sequence classification) and on 120 random ones with n = 7..13, and verifies that transitive T attains the maximum at n = 10 and 30.</p>
+<p><strong>Attack that succeeded (an unstated hypothesis, n ≥ 2).</strong> For n = 1, dev T = 1, so read literally, sup_T dev T = 1, which also contradicts the paper’s “bounded strictly below 1”. For n = 2, dev T = −1/2: tournament deviation can be negative. The maximum by n is 1, −1/2, −5/27, 0, 13/125, 1/6 for n = 1..6, increasing to 1/3 for n ≥ 2 and never attained. The claim is right for sup over n ≥ 2, and for lim sup as n → ∞, which is what the paper’s 1/3 ≤ ρ ≤ 11/12 must intend.</p>
+<p><strong>Verdict: CONFIRMED-WITH-CORRECTION.</strong> ρ = sup_{T, n≥2} dev T = lim_n max dev T(n) = 1/3, approached by transitive tournaments and not attained. The exact maximum is 1/3 − 22/(3n²) + 8/n³ for every n ≥ 2. Deviation is defined in <a class="ref wl-P" href="../papers/P-1991_01_quasi_set.html" title="Quasi-Random Set Systems">1991_01</a> (10.1), not in <a class="ref wl-P" href="../papers/P-1991_03_quasi_tournaments.html" title="Quasi-Random Tournaments">1991_03</a>. The trivial n = 1 tournament must be excluded.</p>
+<p><strong>Novelty hint: possibly-new / can’t-tell.</strong> The extremal tournaments (no source+C₃ or sink+C₃ 4-set) are the locally transitive ones. Later flag-algebra work on quasi-random tournaments (Coregliano–Razborov; Bucić–Long–Shapira–Sudakov) may contain the identity [external — verify].</p>
+<p><strong>Evidence:</strong> <a class="ref wl-P" href="../papers/P-1991_01_quasi_set.html" title="Quasi-Random Set Systems">1991_01</a> pdf 33–35; <a class="ref wl-P" href="../papers/P-1991_03_quasi_tournaments.html" title="Quasi-Random Tournaments">1991_03</a> text (no “dev”); <code>check_112</code>.</p>
+<hr />
+<h2 id="113-two-open-questions-of-1991-01-are-answered-by-examples-p">#113: two open questions of 1991_01 are answered by examples printed in the same paper</h2>
+<p><strong>Restatement.</strong></p>
+<ul>
+<li>Q1, p.182 [pdf 32]: if a 3-graph has e(A,B,C) = (1+o(1))n³/54 for all balanced tripartitions, is dev G = o(1)?</li>
+<li>Q2, p.191 [pdf 41], from the image: G_l = δ<sup>{(k−l)}(P_p</sup>{(l)}) has dev_l = o(1) and dev_{l+1} ≥ (1+o(1))2^{−C(k,l)}. “It would be interesting to know if in fact we could have dev_l G′<em>l = o(1), dev</em>{l+1} G′_l = 1+o(1).”</li>
+<li>The reader answers Q1 “no”, using Spencer’s δ^{(1)}(G_{1/2}) (p.193 [pdf 43]: uniform subset counts, “dev H = 1”), and answers Q2 “yes, with G′_l = G_l”.</li>
+</ul>
+<p><strong>Definitions checked.</strong></p>
+<ul>
+<li>δ^{(i)} maps k-graphs to (k+i)-graphs, with μ(X) = Π_{Y⊂X,|Y|=k} μ(Y) (p.186–187 [pdf 36–37]).</li>
+<li>dev_l is the l-octahedron average with μ̄ = 1 on repeated arguments (p.154 [pdf 4]).</li>
+</ul>
+<p><strong>Independent derivation</strong> (<code>check_113</code>).</p>
+<ul>
+<li><strong>Q1.</strong>
+<ul>
+<li>Inclusion–exclusion e(A,B,C) = e(A∪B∪C) − e(A∪B) − e(A∪C) − e(B∪C) + e(A) + e(B) + e(C) holds exactly.</li>
+<li>For H = δ^{(1)}(G), e(H[X]) = C(|X|,3)/2 − tr(E_X³)/12 holds exactly for all X (n = 9), and |tr E_X³| ≤ ‖E‖|X|². So any G with ‖E‖ = o(n) works, including quasi-random and Paley graphs, not only random ones. Then e(X) = ½C(|X|,3) + o(n³) for every X, and e(A,B,C) = n³/54 + o(n³) for every balanced tripartition.</li>
+<li>dev H = 1 exactly: brute force over all n⁶ octahedra for n = 5, 6.</li>
+<li>So the answer is no.</li>
+</ul></li>
+<li><strong>Q2.</strong>
+<ul>
+<li>In an (l+1)-octahedron with distinct vertices, each l-subset Z of a member uses at most l of the l+1 doubled coordinates. So Z lies in 2^{(free coordinates)} ≥ 2 members, an even number, and the product is +1.</li>
+<li>Hence dev_{l+1}(δ^{(k−l)}P) ≥ 1 − 2·Pr(repeat) = 1 − O(1/n) for every l-graph P.</li>
+<li>Checked for k = 3, l = 1: every all-distinct 2-octahedron has product +1; dev₂ = 0.44 at n = 8 and 0.54 at n = 12, consistent with 1 − O(1/n); dev₁ = 0.20 and 0.12, falling like (mean P)² + O(1/n).</li>
+<li>dev_l G_l = o(1) is the paper’s own statement.</li>
+</ul></li>
+</ul>
+<p><strong>Attacks tried.</strong></p>
+<ul>
+<li>Q1 asks only about balanced parts: the counterexample works for all part sizes.</li>
+<li>Repeated vertices in Q2: they contribute only O(1/n).</li>
+<li>Whether “dev_{l+1} = 1+o(1)” could mean something else: dev ≤ 1 always, so 1 − O(1/n) is exactly 1+o(1).</li>
+<li>Paley 1-graphs have φ(0) = 0, so the l = 1 case needs any balanced ±1 function instead. This does not affect the answer.</li>
+</ul>
+<p><strong>Verdict: CONFIRMED.</strong> Q1: no, by Spencer’s example on p.193, or by δ^{(1)} of any quasi-random graph. Q2: yes, the paper’s own G_l already has dev_{l+1} = 1 − O(1/n). The printed bound 2^{−C(k,l)} is far from the truth.</p>
+<p><strong>Novelty hint: likely-known</strong> in substance. Coboundaries and two-graphs are standard, and the hierarchy of dev_l corresponds to Gowers/hypergraph-regularity norms, where such separating examples are classical [external — verify]. It is new as an observation about this paper.</p>
+<p><strong>Evidence:</strong> <a class="ref wl-P" href="../papers/P-1991_01_quasi_set.html" title="Quasi-Random Set Systems">1991_01</a> pdf 32, 36–37, 41, 43; <code>check_113</code>.</p>
+<hr />
+<h2 id="114-1991-02-thm-3-is-a-strong-edge-colouring-so-the-c5-and-p">#114: 1991_02 Thm 3 is a strong edge colouring, so the C₅ and P₄ gaps reduce to one induced-matching problem, and χ_S(G,P₄) ≤ the strong chromatic index</h2>
+<p><strong>Restatement.</strong></p>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-1991_02_anti_ramsey.html" title="Further Results on Maximal Anti-Ramsey Graphs">1991_02</a> Thm 3, pp.202–205 [pdf 10–13]: G is coloured so that “every pair of edges receiving the same color are strongly independent” (disjoint, with no other edge on their four endpoints).</li>
+<li>Remark p.205 [pdf 13], from the image: χ_S(n,e,C₅) &gt; c_n n for e = (¼+ε)n², and O(n²/log n) for e = (½−ε)n²: “The gap between these two bounds is embarrassing.” For P₄: &gt; c′_n n at e = εn², and ≤ n at e = n²/exp(c√log n).</li>
+</ul>
+<p><strong>Premise.</strong></p>
+<ul>
+<li>A colouring in which same-coloured edges are strongly independent is by definition a strong edge colouring: each colour class is an induced matching.</li>
+<li>If L has no two strongly independent edges, then two edges of a (not necessarily induced) copy of L cannot share a colour. They would be strongly independent in G, hence in L.</li>
+<li>So χ_S(n,e,L) ≤ min_{G(n,e)} χ′_s(G) =: sq(n,e) for every such L, including P₄, C₅ and K₃.</li>
+<li>Subgraphs of a union of induced matchings remain unions of induced matchings, so sq is monotone in e.</li>
+</ul>
+<p><strong>Independent derivation</strong> (<code>check_114</code>).</p>
+<ul>
+<li>Greedy strong edge colourings of six random G(7, 0.6) make every copy of P₄, C₅ and K₃ rainbow. Copies of P₅ are not rainbow in 5 of 6 cases.</li>
+<li>Exact values of χ_S(G,P₄) against χ′_s: K₃ 1 &lt; 3; paw 3 &lt; 4; C₅, K₄, C₄ equal. Also ≤ on 25 random graphs, and for C₅.</li>
+</ul>
+<p><strong>Attacks tried.</strong></p>
+<ul>
+<li>For P₄ the reduction is essentially two-sided. If e = ab and f = bc share a colour, there is no P₄ through both, which forces N(a) ⊆ {b,c} and N(c) ⊆ {a,b}. So in graphs of minimum degree ≥ 3 the colour classes are induced matchings and χ_S(G,P₄) = χ′_s(G).</li>
+<li>For C₅ the reduction gives only the upper bound. Disjoint edges joined by one edge need a fifth vertex to lie on a common C₅, so χ_S(G,C₅) can be smaller than χ′_s(G), and the lower side of the C₅ gap is not reduced.</li>
+<li>“Closes to n^{o(1)}” depends on the external Alon–Moitra–Sudakov construction: C(n,2) − o(n²) edges as a union of n^{1+o(1)} induced matchings [external — verify]. It is not a corpus result.</li>
+<li>The paper itself notes that its colouring handles the whole class of graphs without strongly independent edges (p.205), so the reduction is half-stated there.</li>
+</ul>
+<p><strong>Verdict: CONFIRMED-WITH-CORRECTION.</strong> The Thm 3 colouring is a strong edge colouring. For every L with no induced 2K₂ (P₄, C₅, …), χ_S(n,e,L) ≤ sq(n,e), and χ_S(G,P₄) ≤ χ′_s(G), with equality when every two adjacent edges lie on a common P₄. So the upper sides of both gaps are one induced-matching problem. For P₄ the problem is the same up to low-degree vertices; for C₅ only the upper bound reduces. Closing the gap to n^{o(1)} needs Alon–Moitra–Sudakov.</p>
+<p><strong>Novelty hint: likely-known.</strong> The P₄ ↔︎ Ruzsa–Szemerédi link is already in <a class="ref wl-P" href="../papers/P-1989_04_maximal_antiramsey.html" title="Maximal Antiramsey Graphs and the Strong Chromatic Number">1989_04</a>, and the C₅ improvement via Alon–Moitra–Sudakov may be noted in the literature [external — verify].</p>
+<p><strong>Evidence:</strong> <a class="ref wl-P" href="../papers/P-1991_02_anti_ramsey.html" title="Further Results on Maximal Anti-Ramsey Graphs">1991_02</a> pdf 10–13; <code>check_114</code>.</p>
+<hr />
+<h2 id="117-even-2k-cycle-counts-force-tournament-quasi-randomness-f">#117: even 2k-cycle counts force tournament quasi-randomness for every k ≥ 2</h2>
+<p><strong>Restatement.</strong> <a class="ref wl-P" href="../papers/P-1991_03_quasi_tournaments.html" title="Quasi-Random Tournaments">1991_03</a> p.194 [pdf 22], from the image: “is the following property quasi-random: P₁₂(2k): |{(v₀,…,v_{2k−1}) ∈ N^{2k} : Π_i χ_T(v_i,v_{i+1}) = 1}| = (1+o(1)) n^{2k}/2? Of course P₁₂(4) is just P₂.” The reader says yes for every k ≥ 2, because tr S^{2k} = (−1)^k Σ μ^{2k}.</p>
+<p><strong>Sign check.</strong> S is real skew-symmetric, so its eigenvalues are ±iλ_j. Then S^{2k} = (S²)^k = (−SᵀS)^k = (−1)^k (SᵀS)^k, so tr S^{2k} = (−1)^k Σσ_j^{2k} with σ_j the singular values, which equal |λ_j|. The sign is correct. <code>check_117</code> verifies it in exact integer arithmetic (tr S^{2k} = (−1)^k tr (SᵀS)^k, with the latter ≥ 0, and tr S^{odd} = 0) for n = 6, 9, 12 and k = 2, 3, 4.</p>
+<p><strong>Argument.</strong></p>
+<ol type="1">
+<li>The count equals (n^{2k} + tr(I+S)^{2k})/2 (brute force, n = 4, 5, k = 2, 3). The diagonal convention, undefined in <a class="ref wl-P" href="../papers/P-1991_03_quasi_tournaments.html" title="Quasi-Random Tournaments">1991_03</a>, changes only O(n^{2k−1}) walks.</li>
+<li>tr(I+S)^{2k} = n + Σ_{l=1..k} C(2k,2l)(−1)^l Σσ^{2l} (checked exactly). Since Σσ^{2l} ≤ (Σσ²)^l = (n(n−1))^l, every term with l &lt; k is O(n^{2k−2}).</li>
+<li>So P₁₂(2k) ⇔ Σσ^{2k} = o(n^{2k}). Because Σσ² = n(n−1), this is equivalent to σ_max = o(n), which is the k = 2 case, P₂ ⇔ dev T = o(1) (<a class="ref wl-P" href="../papers/P-1991_01_quasi_set.html" title="Quasi-Random Set Systems">1991_01</a> (10.1) and Theorem 10.1(iv)).</li>
+<li>k = 1 fails trivially (the count is n), so k ≥ 2 is needed.</li>
+</ol>
+<p>Numerically, at n = 40 and k = 3, tr(I+S)⁶/n⁶ = −0.130 for the transitive tournament and −0.002 for a random one.</p>
+<p><strong>Attacks tried.</strong> The sign when k is odd is negative, which matters only for one-sided versions. Repeated vertices and the diagonal convention change only O(n^{2k−1}) walks. I looked for a non-quasi-random tournament whose Σσ^{2k} cancels: impossible, since every term is nonnegative. The argument even gives a one-sided strengthening: for k even, “count ≤ (½+o(1))n^{2k}” alone forces quasi-randomness; for k odd, “≥” alone does.</p>
+<p><strong>Verdict: CONFIRMED.</strong> P₁₂(2k) is a quasi-random property for every k ≥ 2. The sign (−1)^k is right, and the one-sided forms hold as stated.</p>
+<p><strong>Novelty hint: likely-known.</strong> I recall that Kalyanasundaram–Shapira, “A note on even cycles and quasirandom tournaments” (2013), answers this Chung–Graham question. My memory of their exact statement (cycles with distinct vertices, and possibly a mod-4 distinction) is uncertain [external — verify].</p>
+<p><strong>Evidence:</strong> <a class="ref wl-P" href="../papers/P-1991_03_quasi_tournaments.html" title="Quasi-Random Tournaments">1991_03</a> pdf 22; <a class="ref wl-P" href="../papers/P-1991_01_quasi_set.html" title="Quasi-Random Set Systems">1991_01</a> pdf 34; <code>check_117</code>.</p>
+<hr />
+<h2 id="summary-table">Summary table</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Verdict</th>
+<th>One line</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>101</td>
+<td>CONFIRMED</td>
+<td>(ii) ⇔ corner, exhaustive for N ≤ 4 and random for N = 8, 16; the Note is the RS corners proof</td>
+</tr>
+<tr>
+<td>102</td>
+<td>CONFIRMED</td>
+<td>Thm 7.1/8.1 never use uniformity; Chvátal holds when (k²−k+1)Δ₂ ≤ Δ</td>
+</tr>
+<tr>
+<td>103</td>
+<td>WEAKER</td>
+<td>imp is the quasi-median majority operation, but only for finite windex; C₆ refutes “largest class with complete factors”; no H-closure</td>
+</tr>
+<tr>
+<td>106</td>
+<td>CONFIRMED-WITH-CORRECTION</td>
+<td>t ≤ 7 holds (stronger form); exact only for t = 3, rigorous Krawczyk boxes for 4..7</td>
+</tr>
+<tr>
+<td>107</td>
+<td>CONFIRMED-WITH-CORRECTION</td>
+<td>answers part 1, but <a class="ref wl-P" href="../papers/P-1990_04_iterated.html" title="Iterated Combinatorial Density Theorems">1990_04</a> p.110 and <a class="ref wl-P" href="../papers/P-1990_07_partitions.html" title="Quantitative Versionen von kombinatorischen Partitionssätzen">1990_07</a> Satz 5.1 state the finite-sums consequence themselves</td>
+</tr>
+<tr>
+<td>108</td>
+<td>CONFIRMED</td>
+<td>2^{−2t−O(1)} ≤ δ(K_t) ≤ 2^{−t/4+O(1)}; constant 17 instead of 20; cliques only</td>
+</tr>
+<tr>
+<td>112</td>
+<td>CONFIRMED-WITH-CORRECTION</td>
+<td>ρ = 1/3 for n ≥ 2 (n = 1 gives dev 1; dev can be negative); deviation is defined in <a class="ref wl-P" href="../papers/P-1991_01_quasi_set.html" title="Quasi-Random Set Systems">1991_01</a> (10.1)</td>
+</tr>
+<tr>
+<td>113</td>
+<td>CONFIRMED</td>
+<td>Spencer’s δ^{(1)}G answers Q1 no; G_l itself answers Q2 yes, with dev_{l+1} = 1 − O(1/n)</td>
+</tr>
+<tr>
+<td>114</td>
+<td>CONFIRMED-WITH-CORRECTION</td>
+<td>strong edge colouring: yes; two-sided for P₄, upper bound only for C₅; n^{o(1)} needs Alon–Moitra–Sudakov</td>
+</tr>
+<tr>
+<td>117</td>
+<td>CONFIRMED</td>
+<td>tr S^{2k} = (−1)^k tr(SᵀS)^k; all k ≥ 2, with one-sided versions</td>
+</tr>
+</tbody>
+</table></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

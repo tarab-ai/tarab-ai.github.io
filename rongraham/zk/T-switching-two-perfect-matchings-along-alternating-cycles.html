@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switching two perfect matchings along alternating cycles · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-T">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="techniques.html">Techniques</a> · <span class="mono">T-switching-two-perfect-matchings-along-alternating-cycles</span></p><h1>Switching two perfect matchings along alternating cycles</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1981_09_permanents.html">P-1981_09_permanents</a></dd></dl><p><strong>Statement.</strong> To prove <span class="math inline">n_k^2\ge n_{k-1}n_{k+1}</span> for counts <span class="math inline">n_{k-1},n_k,n_{k+1}</span> of perfect matchings in three bipartite graphs <span class="math inline">G_{k-1},G_k,G_{k+1}</span> that differ only in the edges at two special vertices: superimpose a matching <span class="math inline">\mu</span> of <span class="math inline">G_{k-1}</span> and a matching <span class="math inline">\nu</span> of <span class="math inline">G_{k+1}</span>. Their union is a disjoint union of doubled edges and alternating cycles. Follow the alternating path/cycle through the two special vertices and exchange the roles of <span class="math inline">\mu</span> and <span class="math inline">\nu</span> along the appropriate arc; the result is a pair of matchings of <span class="math inline">G_k</span>, and the exchange can be undone, so the map is injective. In <a class="ref wl-P" href="../papers/P-1981_09_permanents.html" title="On the Permanents of Complements of the Direct Sum of Identity Matrices">1981_09</a> (pp.131–134 [pdf 11–14]) the bookkeeping is an “8-to-8” correspondence on configurations around rows 1 and 2 of the generalised matrix of Fig. 4.</p>
+<p><strong>Remarks.</strong> The matching analogue of the Gessel–Viennot / Lindström path-switching used in <a class="wl wl-T" href="../zk/T-switching-two-lattice-paths-between-crossings.html" title="Switching two lattice paths between crossings">T-switching-two-lattice-paths-between-crossings</a>. [reader’s inference] Such injections prove special cases of inequalities that hold in general by Alexandrov–Fenchel-type arguments (here: Alexandrov’s permanent inequality); the injection gives a combinatorial interpretation of the difference <span class="math inline">n_k^2-n_{k-1}n_{k+1}</span>, which the analytic proof does not.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1981_09_permanents.html" title="On the Permanents of Complements of the Direct Sum of Identity Matrices">P-1981_09_permanents</a> pp.131–134 [pdf 11–14]</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-switching-two-lattice-paths-between-crossings.html" title="Switching two lattice paths between crossings">T-switching-two-lattice-paths-between-crossings</a> — same idea, different objects.</li>
+<li><code>uses</code> ← <a class="wl wl-R" href="../zk/R-log-concavity-of-the-permanent-n-a-b-in-the-number-of-wrong-guesses-of-one-type.html" title="Log concavity of the permanent n a b in the number of wrong guesses of one type">R-log-concavity-of-the-permanent-n-a-b-in-the-number-of-wrong-guesses-of-one-type</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1981_09_permanents.html">On the Permanents of Complements of the Direct Sum of Identity Matrices</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-matchings-and-ordered-sets.html">Matchings, Hall-type conditions and ranked posets</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-log-concavity-of-the-permanent-n-a-b-in-the-number-of-wrong-guesses-of-one-type.html">R-log-concavity-of-the-permanent-n-a-b-in-the-number-of-wrong-guesses-of-one-type</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">2</span></h3><ul><li><a class="wl wl-T" href="../zk/T-swapping-two-adjacent-guesses-in-a-strategy-tree-with-a-matching-swap-of-the-deck.html">T-swapping-two-adjacent-guesses-in-a-strategy-tree-with-a-matching-swap-of-the-deck</a></li><li><a class="wl wl-T" href="../zk/T-switching-two-lattice-paths-between-crossings.html">T-switching-two-lattice-paths-between-crossings</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-15.html">Batch 15</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monochromatic right triangle of prescribed area in every finite colouring of the lattice · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-monochromatic-right-triangle-of-prescribed-area-in-every-finite-colouring-of-the-lattice</span></p><h1>Monochromatic right triangle of prescribed area in every finite colouring of the lattice</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_03_partitions.html">P-1980_03_partitions</a></dd></dl><p><strong>Statement.</strong> (Graham 1980.)</p>
+<ul>
+<li><strong>Theorem 1</strong> (p.90 [pdf 2]). For each <span class="math inline">r</span> there is a positive integer <span class="math inline">T(r)</span> such that in every partition of the lattice points of the plane into <span class="math inline">r</span> classes, some class contains the vertices of a right triangle of area exactly <span class="math inline">T(r)</span>. (The proof gives legs parallel to the axes and <span class="math inline">T=S_1S_2\cdots S_r</span> with <span class="math inline">S_1=1</span>, <span class="math inline">S_{i+1}=(S_i+1)!\cdot W(2(S_i+1)!+1,\,i+1)!</span>.)</li>
+<li><strong>Corollary</strong> (p.94 [pdf 6]). For any finite colouring of <span class="math inline">E^2</span>, any <span class="math inline">\alpha&gt;0</span> and any two non-parallel lines <span class="math inline">L_1,L_2</span>, some class contains a triangle of area <span class="math inline">\alpha</span> with two sides parallel to <span class="math inline">L_1,L_2</span>.</li>
+<li><strong>Density version</strong> (stated, p.96 [pdf 8]). For every <span class="math inline">\epsilon&gt;0</span> there are <span class="math inline">T(\epsilon)</span> and <span class="math inline">n(\epsilon)</span> such that every <span class="math inline">R\subseteq[1,n]^2</span> with <span class="math inline">|R|&gt;\epsilon n^2</span>, <span class="math inline">n&gt;n(\epsilon)</span>, contains a triangle of area <span class="math inline">T(\epsilon)</span> — by Szemerédi’s theorem in place of van der Waerden’s. The continuous analogue is “an old theorem of Erdős”: an unbounded plane set of positive measure contains triangles of all areas.</li>
+</ul>
+<p><strong>Proof.</strong> <a class="wl wl-T" href="../zk/T-iterated-van-der-waerden-with-factorially-divisible-scales.html" title="Iterated van der waerden with factorially divisible scales">T-iterated-van-der-waerden-with-factorially-divisible-scales</a>.</p>
+<p><strong>Context.</strong> Answers Gurevich’s question in dimension 2. Contrast with congruent copies: in the plane with <span class="math inline">r</span> colours essentially nothing congruent is forced (<a class="wl wl-R" href="../zk/R-non-spherical-sets-are-not-ramsey.html" title="Non spherical sets are not ramsey">R-non-spherical-sets-are-not-ramsey</a>, strip colourings). Lower bound: <span class="math inline">T(r)\ge\frac12\operatorname{lcm}(2,\dots,r)</span>. [reader-computation <code>check_80_03</code>] <span class="math inline">T(2)=2</span> exactly, forced already on the <span class="math inline">5\times5</span> grid.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_03_partitions.html" title="On partitions of E^n">P-1980_03_partitions</a> pp.90–94, 96–97 [pdf 2–6, 8–9]</li>
+<li><a class="wl wl-P" href="../papers/P-1994_05_euclidean_ramsey.html" title="Recent Trends in Euclidean Ramsey Theory">P-1994_05_euclidean_ramsey</a> p.126 [pdf 8] — restated with the simplex-volume generalization. (batch 25)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-van-der-waerden-theorem.html" title="Van der waerden theorem">R-van-der-waerden-theorem</a>, <a class="wl wl-T" href="../zk/T-iterated-van-der-waerden-with-factorially-divisible-scales.html" title="Iterated van der waerden with factorially divisible scales">T-iterated-van-der-waerden-with-factorially-divisible-scales</a></li>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-szemeredi-theorem-on-arithmetic-progressions.html" title="Szemeredi theorem on arithmetic progressions">R-szemeredi-theorem-on-arithmetic-progressions</a> — density version.</li>
+<li><code>poses</code> → <a class="wl wl-Q" href="../zk/Q-growth-of-the-forced-triangle-area-t-of-r.html" title="Growth of the forced triangle area t of r">Q-growth-of-the-forced-triangle-area-t-of-r</a>, <a class="wl wl-Q" href="../zk/Q-monochromatic-parallelograms-rhombi-or-rectangles-of-prescribed-area.html" title="Monochromatic parallelograms rhombi or rectangles of prescribed area">Q-monochromatic-parallelograms-rhombi-or-rectangles-of-prescribed-area</a></li>
+<li><code>generalizes</code> ← <a class="wl wl-R" href="../zk/R-one-colour-class-contains-simplices-of-every-volume-and-direction-set.html" title="One colour class contains simplices of every volume and direction set">R-one-colour-class-contains-simplices-of-every-volume-and-direction-set</a></li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>analogous-to</code> ← <a class="wl wl-R" href="../zk/R-monochromatic-corner-with-loglog-n-colours.html" title="Monochromatic corner with loglog n colours">R-monochromatic-corner-with-loglog-n-colours</a> — (batch 31) equal legs instead of fixed area; explicit <span class="math inline">c\log\log N</span> colours</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">3</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_03_partitions.html">On partitions of E^n</a></li><li><a class="wl wl-P" href="../papers/P-1994_05_euclidean_ramsey.html">Recent Trends in Euclidean Ramsey Theory</a></li><li><a class="wl wl-P" href="../papers/P-2006_03_righttriangles.html">Monochromatic Equilateral Right Triangles on the Integer Grid</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">2</span></h3><ul><li><a class="wl wl-H" href="../zk/H-discrete-geometry.html">Discrete and extremal geometry</a></li><li><a class="wl wl-H" href="../zk/H-ramsey-theory.html">Ramsey theory</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">4</span></h3><ul><li><a class="wl wl-R" href="../zk/R-monochromatic-corner-with-loglog-n-colours.html">R-monochromatic-corner-with-loglog-n-colours</a></li><li><a class="wl wl-R" href="../zk/R-one-colour-class-contains-simplices-of-every-volume-and-direction-set.html">R-one-colour-class-contains-simplices-of-every-volume-and-direction-set</a></li><li><a class="wl wl-R" href="../zk/R-szemeredi-theorem-on-arithmetic-progressions.html">R-szemeredi-theorem-on-arithmetic-progressions</a></li><li><a class="wl wl-R" href="../zk/R-van-der-waerden-theorem.html">R-van-der-waerden-theorem</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-iterated-van-der-waerden-with-factorially-divisible-scales.html">T-iterated-van-der-waerden-with-factorially-divisible-scales</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-growth-of-the-forced-triangle-area-t-of-r.html">Q-growth-of-the-forced-triangle-area-t-of-r</a></li><li><a class="wl wl-Q" href="../zk/Q-monochromatic-parallelograms-rhombi-or-rectangles-of-prescribed-area.html">Q-monochromatic-parallelograms-rhombi-or-rectangles-of-prescribed-area</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-25.html">Batch 25</a> · <a href="../method/batch-31.html">Batch 31</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monochromatic corner with loglog n colours · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-monochromatic-corner-with-loglog-n-colours</span></p><h1>Monochromatic corner with loglog n colours</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2006_03_righttriangles.html">P-2006_03_righttriangles</a></dd></dl><p><strong>Statement.</strong> (Graham–Solymosi 2006.)</p>
+<ul>
+<li><strong>Theorem 1</strong> ([pdf 2]). There is <span class="math inline">c&gt;0</span> such that every colouring of <span class="math inline">[N]^2</span> with at most <span class="math inline">c\log\log N</span> colours contains a monochromatic corner <span class="math inline">(x,y),(x+d,y),(x,y+d)</span> with <span class="math inline">d&gt;0</span>.</li>
+<li><strong>Corollary 2.</strong> Colouring <span class="math inline">(x,y)</span> by the colour of <span class="math inline">x-y</span> gives <span class="math inline">W(3,r)\le2^{2^{cr}}</span>, where <span class="math inline">W(3,r)</span> is the <span class="math inline">r</span>-colour van der Waerden number for 3-APs.</li>
+<li><strong>Theorem 4</strong> ([pdf 4], proof omitted). If <span class="math inline">N&gt;2^{2^{3r}}</span>, every <span class="math inline">r</span>-colouring has at least <span class="math inline">\delta(r)N^3</span> monochromatic corners, with <span class="math inline">\delta(r)=(3r)^{-2^{r+2}}</span>.</li>
+</ul>
+<p><strong>Proof.</strong> <a class="wl wl-T" href="../zk/T-popular-colour-on-an-antidiagonal-and-its-lower-triangular-product.html" title="Popular colour on an antidiagonal and its lower triangular product">T-popular-colour-on-an-antidiagonal-and-its-lower-triangular-product</a>.</p>
+<p>[reader-computation <code>check_06_03</code>] Lemma 3’s arithmetic is verified. The least <span class="math inline">N</span> forcing a monochromatic corner in every 2-colouring is <span class="math inline">5</span>.</p>
+<p><strong>Later history.</strong> [external — verify] Shkredov’s density bound <span class="math inline">1/(\log\log\log N)^c</span> was the best for corners in 2006; substantially better density bounds for corners have been announced since (2020s), and any such bound improves Theorem 1’s colour count directly.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2006_03_righttriangles.html" title="Monochromatic Equilateral Right Triangles on the Integer Grid">P-2006_03_righttriangles</a> [pdf 2–4]: proved (batch 31).</li>
+<li><a class="wl wl-P" href="../papers/P-2010_01_cube.html" title="Some Ramsey-type results for the n-cube">P-2010_01_cube</a> p.195 [pdf 7] — cited as [2]; re-derived as the <span class="math inline">A=B=[N]</span> case of Theorem 2 (small-sumset products). The cube version is <a class="wl wl-R" href="../zk/R-monochromatic-binary-trees-and-self-crossing-paths-in-coloured-cube-diagonals.html" title="Monochromatic binary trees and self crossing paths in coloured cube diagonals">R-monochromatic-binary-trees-and-self-crossing-paths-in-coloured-cube-diagonals</a>; ‘complete the square’ is asked in <a class="wl wl-Q" href="../zk/Q-complete-the-square-fourth-point-of-a-monochromatic-or-dense-corner.html" title="Complete the square fourth point of a monochromatic or dense corner">Q-complete-the-square-fourth-point-of-a-monochromatic-or-dense-corner</a>. (batch 34)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-van-der-waerden-theorem.html" title="Van der waerden theorem">R-van-der-waerden-theorem</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-positive-fraction-of-the-solutions-of-a-partition-regular-system-is-monochromatic.html" title="Positive fraction of the solutions of a partition regular system is monochromatic">R-positive-fraction-of-the-solutions-of-a-partition-regular-system-is-monochromatic</a>
+<ul>
+<li>Theorem 4 is the explicit corner case.</li>
+</ul></li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-monochromatic-right-triangle-of-prescribed-area-in-every-finite-colouring-of-the-lattice.html" title="Monochromatic right triangle of prescribed area in every finite colouring of the lattice">R-monochromatic-right-triangle-of-prescribed-area-in-every-finite-colouring-of-the-lattice</a>
+<ul>
+<li>Graham 1980 fixes the area; here the legs are equal and the colour count is explicit.</li>
+</ul></li>
+<li><code>could-apply-to</code> → <a class="wl wl-Q" href="../zk/Q-growth-of-van-der-waerden-numbers.html" title="Growth of van der waerden numbers">Q-growth-of-van-der-waerden-numbers</a>
+<ul>
+<li>An elementary doubly exponential upper bound for 3-APs.</li>
+</ul></li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-berkowitz-problem-largest-corner-free-subset-of-gf2-n-squared.html" title="Berkowitz problem largest corner free subset of gf2 n squared">Q-berkowitz-problem-largest-corner-free-subset-of-gf2-n-squared</a>
+<ul>
+<li>The same configuration over <span class="math inline">GF(2)^n</span>, in density form.</li>
+</ul></li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>proves</code> ← <a class="wl wl-P" href="../papers/P-2006_03_righttriangles.html" title="Monochromatic Equilateral Right Triangles on the Integer Grid">P-2006_03_righttriangles</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2006_03_righttriangles.html">Monochromatic Equilateral Right Triangles on the Integer Grid</a></li><li><a class="wl wl-P" href="../papers/P-2010_01_cube.html">Some Ramsey-type results for the n-cube</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-ramsey-theory.html">Ramsey theory</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">6</span></h3><ul><li><a class="wl wl-R" href="../zk/R-corners-in-small-sumset-products-partial-hales-jewett-lines-and-geometric-progressions.html">R-corners-in-small-sumset-products-partial-hales-jewett-lines-and-geometric-progressions</a></li><li><a class="wl wl-R" href="../zk/R-monochromatic-binary-trees-and-self-crossing-paths-in-coloured-cube-diagonals.html">R-monochromatic-binary-trees-and-self-crossing-paths-in-coloured-cube-diagonals</a></li><li><a class="wl wl-R" href="../zk/R-monochromatic-right-triangle-of-prescribed-area-in-every-finite-colouring-of-the-lattice.html">R-monochromatic-right-triangle-of-prescribed-area-in-every-finite-colouring-of-the-lattice</a></li><li><a class="wl wl-R" href="../zk/R-positive-fraction-of-the-solutions-of-a-partition-regular-system-is-monochromatic.html">R-positive-fraction-of-the-solutions-of-a-partition-regular-system-is-monochromatic</a></li><li><a class="wl wl-R" href="../zk/R-van-der-waerden-theorem.html">R-van-der-waerden-theorem</a></li><li><a class="wl wl-R" href="../zk/R-wbar-3-k-grows-faster-than-any-polynomial.html">R-wbar-3-k-grows-faster-than-any-polynomial</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-popular-colour-on-an-antidiagonal-and-its-lower-triangular-product.html">T-popular-colour-on-an-antidiagonal-and-its-lower-triangular-product</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">3</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-berkowitz-problem-largest-corner-free-subset-of-gf2-n-squared.html">Q-berkowitz-problem-largest-corner-free-subset-of-gf2-n-squared</a></li><li><a class="wl wl-Q" href="../zk/Q-complete-the-square-fourth-point-of-a-monochromatic-or-dense-corner.html">Q-complete-the-square-fourth-point-of-a-monochromatic-or-dense-corner</a></li><li><a class="wl wl-Q" href="../zk/Q-growth-of-van-der-waerden-numbers.html">Q-growth-of-van-der-waerden-numbers</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-31.html">Batch 31</a> · <a href="../method/batch-34.html">Batch 34</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

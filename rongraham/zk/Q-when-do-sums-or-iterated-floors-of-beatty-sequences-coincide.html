@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When do sums or iterated floors of beatty sequences coincide · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-when-do-sums-or-iterated-floors-of-beatty-sequences-coincide</span></p><h1>When do sums or iterated floors of beatty sequences coincide</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2010_09_beatty.html">P-2010_09_beatty</a></dd><dt>status</dt><dd>open</dd></dl><p><strong>Statement.</strong> (Graham–O’Bryant, §3, p.11 [pdf 11].) “The meta-issue is to find an efficient algorithm that will determine whether a generalized polynomial with algebraic coefficients is identically zero on the positive integers.”</p>
+<ul>
+<li><strong>Problem 1.</strong> Find a necessary and sufficient condition on <span class="math inline">\alpha_i,\beta_j\in[0,1)</span> such that <span class="math inline">\sum_{i=1}^d\lfloor n\alpha_i\rfloor=\sum_{j=1}^\ell\lfloor n\beta_j\rfloor</span> for all <span class="math inline">n\ge1</span>. “We suspect that this equality happens only if <span class="math inline">d=\ell</span> and for some <span class="math inline">a,b,c,d</span>, <span class="math inline">\alpha_a+\alpha_b=\beta_c+\beta_d=1</span>, and that this (and trivial solutions) are the only way that equality can occur.”</li>
+<li><strong>Problem 2.</strong> The same for iterated floors of lengths <span class="math inline">d</span> and <span class="math inline">\ell</span>. “There are very many solutions in rationals, and we do not have a guess as to their structure.”</li>
+<li>“The most difficult case to understand, for both questions, seems to be when the <span class="math inline">\alpha,\beta</span> are all rational, but not all integral.”</li>
+</ul>
+<p><strong>Context.</strong> Concrete Mathematics Bonus Problem 3.49 is the <span class="math inline">d=\ell=2</span> case of Problem 1 (multiset version).</p>
+<p>[reader-computation <code>check_10_09</code>] Problem 1 over rationals with denominators <span class="math inline">\le8</span> (<span class="math inline">d=\ell=2,3</span>; <span class="math inline">n\le1680</span>): every coincidence is an exchange of complementary pairs <span class="math inline">a/k,(k-a)/k</span> with the <strong>same</strong> denominator <span class="math inline">k</span>. With different denominators <span class="math inline">\lfloor n\alpha\rfloor+\lfloor n(1-\alpha)\rfloor</span> differ at multiples of one denominator. So the suspected form needs “equal denominators” added for rational pairs. Example: <span class="math inline">\lfloor\frac n3\rfloor+\lfloor\frac{2n}3\rfloor=\lfloor\frac n6\rfloor+\lfloor\frac{5n}6\rfloor</span> fails at <span class="math inline">n=3</span>. Allowing zeros, <span class="math inline">d\ne\ell</span> is trivially possible (<span class="math inline">\alpha=0</span> terms); the “<span class="math inline">d=\ell</span>” should be read modulo zero entries.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2010_09_beatty.html" title="Can You Hear the Shape of a Beatty Sequence?">P-2010_09_beatty</a> p.11 — posed</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-irrational-perfect-multiple-coverings-by-beatty-sequences-repeat-a-modulus.html" title="Irrational perfect multiple coverings by beatty sequences repeat a modulus">Q-irrational-perfect-multiple-coverings-by-beatty-sequences-repeat-a-modulus</a> — same pair-exchange phenomenon (complementary Beatty pairs) in covering form.</li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-uspensky-at-most-two-beatty-sequences-partition.html" title="Uspensky at most two beatty sequences partition">R-uspensky-at-most-two-beatty-sequences-partition</a></li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-2010_09_beatty.html" title="Can You Hear the Shape of a Beatty Sequence?">P-2010_09_beatty</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2010_09_beatty.html">Can You Hear the Shape of a Beatty Sequence?</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-do-iterated-beatty-floors-determine-their-multipliers-rasmussen-conjecture.html">Q-do-iterated-beatty-floors-determine-their-multipliers-rasmussen-conjecture</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-34.html">Batch 34</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

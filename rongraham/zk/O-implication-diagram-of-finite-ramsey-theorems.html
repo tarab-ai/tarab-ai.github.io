@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Implication diagram of finite ramsey theorems · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-O">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="objects.html">Objects</a> · <span class="mono">O-implication-diagram-of-finite-ramsey-theorems</span></p><h1>Implication diagram of finite ramsey theorems</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1971_06_finite_ramsey.html">P-1971_06_finite_ramsey</a></dd></dl><p><strong>Definition.</strong> For a graded poset <span class="math inline">P</span>: <span class="math inline">R(P)</span> (Ramsey theorem) — for all <span class="math inline">k,l,r</span> there is <span class="math inline">N</span> such that if <span class="math inline">n\ge N</span> and the rank-<span class="math inline">k</span> elements below a rank-<span class="math inline">n</span> element <span class="math inline">p</span> are <span class="math inline">r</span>-coloured, then all rank-<span class="math inline">k</span> elements below some rank-<span class="math inline">l</span> element below <span class="math inline">p</span> have one colour. If <span class="math inline">P</span> has an associative product: <span class="math inline">S(P)</span> (Schur theorem) — for all <span class="math inline">k,r</span> and large <span class="math inline">n</span>, any <span class="math inline">r</span>-colouring of the elements below a rank-<span class="math inline">n</span> element <span class="math inline">p</span> admits <span class="math inline">k</span> distinct elements all of whose nonempty products of distinct factors are below <span class="math inline">p</span> and have one colour. (<a class="ref wl-P" href="../papers/P-1971_06_finite_ramsey.html" title="A Survey of Finite Ramsey Theorems">1971_06</a> p.23 [pdf 3].)</p>
+<p><strong>Diagram 1</strong> (<a class="ref wl-P" href="../papers/P-1971_06_finite_ramsey.html" title="A Survey of Finite Ramsey Theorems">1971_06</a> p.24 [pdf 4]; arrows as read from the scan and the text, [ocr-reconstructed]):</p>
+<ul>
+<li>(GLR) graded posets / classes of categories → (KPS), (VS), (S)</li>
+<li>(KPS) <span class="math inline">k</span>-parameter sets → (VS) in low dimension, (S) subsets, (S’) unions, (AP) Hales–Jewett, (LE) linear equations, (UPS) upside-down partitions of sets, (NC) <span class="math inline">n</span>-cube, (MM) multigrades</li>
+<li>(IS) infinite subsets → (S); (S) → (PS) partitions of sets → (PI) partitions of integers; (UPS) → (UPI)</li>
+<li>(AP) → (VdW); (VdW) → (I) finite sums (Folkman’s proof); (LE) → (VdW), (I); (R) Rado regularity → (LE); (S’) → (I)</li>
+<li><ol type="I">
+<li>→ (SCH) Schur; (S), (I) → (G) groups</li>
+</ol></li>
+</ul>
+<p><strong>Remarks.</strong> The poset language makes “upside down” precise: (PS) and (UPS) are the same lattice of partitions with opposite orders and different ranks; (PS) is equivalent to (S), (UPS) is deep. The diagram is also a list of what is <em>not</em> known to imply what — see <a class="wl wl-Q" href="../zk/Q-missing-implications-among-finite-ramsey-theorems.html" title="Missing implications among finite ramsey theorems">Q-missing-implications-among-finite-ramsey-theorems</a>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1971_06_finite_ramsey.html" title="A Survey of Finite Ramsey Theorems">P-1971_06_finite_ramsey</a> pp.23–35 [pdf 3–15] — introduced</li>
+<li><a class="wl wl-P" href="../papers/P-1972_09_ramsey_categories.html" title="Ramsey&#x27;s Theorem for a Class of Categories">P-1972_09_ramsey_categories</a> — the top node (GLR) and its three outgoing arrows to (KPS), (VS), (S) proved (Corollaries 4, 2, 1); the affine theorem (Corollary 3) is an additional node not drawn in 1971 (batch 06)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>generalizes</code> → <a class="wl wl-R" href="../zk/R-ramsey-theorem-for-parameter-sets.html" title="Ramsey theorem for parameter sets">R-ramsey-theorem-for-parameter-sets</a> — (KPS) is one node; its corollaries in <a class="ref wl-P" href="../papers/P-1971_04_n_ramsey.html" title="Ramsey&#x27;s Theorem for n-Parameter Sets">1971_04</a> are the outgoing arrows.</li>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-folkman-finite-sums-theorem-from-van-der-waerden.html" title="Folkman finite sums theorem from van der waerden">R-folkman-finite-sums-theorem-from-van-der-waerden</a> — the arrow (VdW) → (I).</li>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-dual-ramsey-theorem-for-partitions.html" title="Dual ramsey theorem for partitions">R-dual-ramsey-theorem-for-partitions</a> (UPS), <a class="wl wl-R" href="../zk/R-monochromatic-products-in-large-finite-groups.html" title="Monochromatic products in large finite groups">R-monochromatic-products-in-large-finite-groups</a> (G), <a class="wl wl-R" href="../zk/R-ramsey-theorem-as-parameter-set-corollary.html" title="Ramsey theorem as parameter set corollary">R-ramsey-theorem-as-parameter-set-corollary</a> ((KPS) → (S)).</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1971_06_finite_ramsey.html">A Survey of Finite Ramsey Theorems</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-ramsey-theory.html">Ramsey theory</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-missing-implications-among-finite-ramsey-theorems.html">Q-missing-implications-among-finite-ramsey-theorems</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-ramsey-property-of-a-category-with-ranked-subobjects.html">O-ramsey-property-of-a-category-with-ranked-subobjects</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-06.html">Batch 06</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch 31 log — 2005–2006: Apollonian packings I–III, monochromatic corners, an off-diagonal van der Waerden function, data locality, NoC synthesis, two-types-per-bin packing · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a class="here" href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#papers-read">Papers read</a></li><li class="l2"><a href="#notes-created-37">Notes created (37)</a></li><li class="l2"><a href="#notes-extended-append-only-lines-tagged-batch-31">Notes extended (append-only; lines tagged “(batch 31)”)</a></li><li class="l2"><a href="#candidate-links">Candidate links</a></li><li class="l3"><a href="#priority-high-three-could-apply-to"><code>priority: high</code> (three <code>could-apply-to</code>)</a></li><li class="l3"><a href="#answers-refutes"><code>answers</code> / <code>refutes</code></a></li><li class="l3"><a href="#uncited-precedent"><code>uncited-precedent</code></a></li><li class="l3"><a href="#could-apply-to-other"><code>could-apply-to</code> (other)</a></li><li class="l3"><a href="#same-object-analogous-to"><code>same-object</code> / <code>analogous-to</code></a></li><li class="l3"><a href="#threads-checked">Threads checked</a></li><li class="l2"><a href="#errata-found-by-reading">Errata found by reading</a></li><li class="l2"><a href="#problems-hit">Problems hit</a></li><li class="l2"><a href="#most-interesting-thing-in-this-batch">Most interesting thing in this batch</a></li></ol></details></nav><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Method</a> · <span class="mono">zk/_log/batch-31.md</span></p><h1>Batch 31 log — 2005–2006: Apollonian packings I–III, monochromatic corners, an off-diagonal van der Waerden function, data locality, NoC synthesis, two-types-per-bin packing</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p>
+<p>reader_model: opus-5.5</p>
+<p><strong>Checks file.</strong> Computations are in <code><a class="ref" href="../code/batch-31-checks.html">_log/batch-31-checks.py</a></code>. It needs only plain <code>python3</code> and the standard library, and runs clean in about 60 s.</p>
+<ul>
+<li>Blocks: <code>check_05_03</code>, <code>check_06_01</code>, <code>check_06_02</code>, <code>check_06_03</code>, <code>check_06_04</code>, <code>check_06_06</code>, <code>check_06_07</code>, <code>check_06_08</code>.</li>
+<li>The optional block <code>heights</code> recounts root quadruples to <span class="math inline">T=1600</span>.</li>
+<li>To run a single block: <code>python3 <a class="ref" href="../code/batch-31-checks.html">batch-31-checks.py</a> 06_02</code>.</li>
+</ul>
+<p><strong>Scratch scripts.</strong> These use the <code>b31_</code> prefix and live outside the repo:</p>
+<ul>
+<li><code>b31_area.py</code>: exact spherical area of the root-quadruple region.</li>
+<li><code>b31_rootconst.py</code>: Monte Carlo cross-check of that area.</li>
+<li><code>b31_count.py</code>: root-quadruple counts to <span class="math inline">T=6400</span>, which took 17 min.</li>
+<li><code>b31_install.py</code>: exclusive-create installer.</li>
+<li><code>b31_append.py</code>: append-only editor.</li>
+<li><code>b31_pg.py</code>: page locator.</li>
+</ul>
+<h2 id="papers-read">Papers read</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>id</th>
+<th>depth</th>
+<th>notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2005_03_apollonian.html" title="Apollonian Circle Packings: Geometry and Group Theory I. The Apollonian Group">2005_03_apollonian</a></td>
+<td>deep</td>
+<td>Part I: augmented coordinates, <span class="math inline">\mathcal A^S</span> is a Coxeter group, 48 orbits, dual group</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2006_01_apollonian.html" title="Apollonian Circle Packings: Geometry and Group Theory II. Super-Apollonian Group and Integral Packings">2006_01_apollonian</a></td>
+<td>deep</td>
+<td>Part II: super-packings, nesting depth, integral/strong/super-integral classification, finite covolume</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2006_02_apollonian.html" title="Apollonian Circle Packings: Geometry and Group Theory III. Higher Dimensions">2006_02_apollonian</a></td>
+<td>deep</td>
+<td>Part III: dimension <span class="math inline">n</span>, discreteness only for <span class="math inline">n=2,3</span>, super-rational iff <span class="math inline">n=2k^2</span> or <span class="math inline">(2k-1)^2</span></td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2006_03_righttriangles.html" title="Monochromatic Equilateral Right Triangles on the Integer Grid">2006_03_righttriangles</a></td>
+<td>deep</td>
+<td>Graham–Solymosi: corners with <span class="math inline">c\log\log N</span> colours</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2006_04_vdw.html" title="On the Growth of a van der Waerden-like Function">2006_04_vdw</a></td>
+<td>deep</td>
+<td><span class="math inline">\overline W(3,k)&gt;k^{c\log k}</span></td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2006_06_localitymaximizing.html" title="Maximizing data locality in distributed systems">2006_06_localitymaximizing</a></td>
+<td>deep</td>
+<td>splittable placement within <span class="math inline">\tau+2</span></td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2006_07_noc.html" title="Communication Latency Aware Low Power NoC Synthesis">2006_07_noc</a></td>
+<td>deep (ocr-poor; tables from the PDF images)</td>
+<td>NoC topology/wire style by MCF</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2006_08_parallelism.html" title="Parallelism versus Memory Allocation in Pipelined Router Forwarding Engines">2006_08_parallelism</a></td>
+<td>deep</td>
+<td>two types per bin: NP-complete, <span class="math inline">\frac32</span>-approximation, online</td>
+</tr>
+<tr>
+<td>2004_03_router</td>
+<td>skim (<code>duplicate_of</code> <a class="ref wl-P" href="../papers/P-2006_08_parallelism.html" title="Parallelism versus Memory Allocation in Pipelined Router Forwarding Engines">2006_08</a>)</td>
+<td>SPAA version, without Mao; differences recorded in P-2006_08</td>
+</tr>
+</tbody>
+</table>
+<p>2006_05_diestel (book review, <code>read: light</code>) is not in this batch.</p>
+<h2 id="notes-created-37">Notes created (37)</h2>
+<ul>
+<li><strong>papers (8):</strong> <a class="ref wl-P" href="../papers/P-2005_03_apollonian.html" title="Apollonian Circle Packings: Geometry and Group Theory I. The Apollonian Group">P-2005_03_apollonian</a>, <a class="ref wl-P" href="../papers/P-2006_01_apollonian.html" title="Apollonian Circle Packings: Geometry and Group Theory II. Super-Apollonian Group and Integral Packings">P-2006_01_apollonian</a>, <a class="ref wl-P" href="../papers/P-2006_02_apollonian.html" title="Apollonian Circle Packings: Geometry and Group Theory III. Higher Dimensions">P-2006_02_apollonian</a>, <a class="ref wl-P" href="../papers/P-2006_03_righttriangles.html" title="Monochromatic Equilateral Right Triangles on the Integer Grid">P-2006_03_righttriangles</a>, <a class="ref wl-P" href="../papers/P-2006_04_vdw.html" title="On the Growth of a van der Waerden-like Function">P-2006_04_vdw</a>, <a class="ref wl-P" href="../papers/P-2006_06_localitymaximizing.html" title="Maximizing data locality in distributed systems">P-2006_06_localitymaximizing</a>, <a class="ref wl-P" href="../papers/P-2006_07_noc.html" title="Communication Latency Aware Low Power NoC Synthesis">P-2006_07_noc</a>, <a class="ref wl-P" href="../papers/P-2006_08_parallelism.html" title="Parallelism versus Memory Allocation in Pipelined Router Forwarding Engines">P-2006_08_parallelism</a></li>
+<li><strong>results (9):</strong>
+<ul>
+<li><a class="ref wl-R" href="../zk/R-super-apollonian-group-is-a-hyperbolic-coxeter-group.html" title="Super apollonian group is a hyperbolic coxeter group">R-super-apollonian-group-is-a-hyperbolic-coxeter-group</a></li>
+<li><a class="ref wl-R" href="../zk/R-integral-apollonian-super-packings-classified.html" title="Integral apollonian super packings classified">R-integral-apollonian-super-packings-classified</a></li>
+<li><a class="ref wl-R" href="../zk/R-n-dimensional-apollonian-groups-discrete-only-in-dimensions-two-and-three.html" title="N dimensional apollonian groups discrete only in dimensions two and three">R-n-dimensional-apollonian-groups-discrete-only-in-dimensions-two-and-three</a></li>
+<li><a class="ref wl-R" href="../zk/R-monochromatic-corner-with-loglog-n-colours.html" title="Monochromatic corner with loglog n colours">R-monochromatic-corner-with-loglog-n-colours</a></li>
+<li><a class="ref wl-R" href="../zk/R-wbar-3-k-grows-faster-than-any-polynomial.html" title="Wbar 3 k grows faster than any polynomial">R-wbar-3-k-grows-faster-than-any-polynomial</a></li>
+<li><a class="ref wl-R" href="../zk/R-locality-maximizing-placement-within-tau-plus-two.html" title="Locality maximizing placement within tau plus two">R-locality-maximizing-placement-within-tau-plus-two</a></li>
+<li><a class="ref wl-R" href="../zk/R-two-types-per-bin-packing-np-complete-and-three-halves-approximation.html" title="Two types per bin packing np complete and three halves approximation">R-two-types-per-bin-packing-np-complete-and-three-halves-approximation</a></li>
+<li><a class="ref wl-R" href="../zk/R-latency-constrained-minimum-power-noc-topology-by-multicommodity-flow.html" title="Latency constrained minimum power noc topology by multicommodity flow">R-latency-constrained-minimum-power-noc-topology-by-multicommodity-flow</a></li>
+<li><a class="ref wl-R" href="../zk/R-mcnaughton-wrap-around-rule-with-at-most-m-minus-one-preemptions.html" title="Mcnaughton wrap around rule with at most m minus one preemptions">R-mcnaughton-wrap-around-rule-with-at-most-m-minus-one-preemptions</a>. Its first_seen is P-1979_03; it is recorded now because two 2006 papers rebuild it.</li>
+</ul></li>
+<li><strong>objects (1):</strong> <a class="ref wl-O" href="../zk/O-super-apollonian-group.html" title="Super apollonian group">O-super-apollonian-group</a></li>
+<li><strong>techniques (3):</strong>
+<ul>
+<li><a class="ref wl-T" href="../zk/T-popular-colour-on-an-antidiagonal-and-its-lower-triangular-product.html" title="Popular colour on an antidiagonal and its lower triangular product">T-popular-colour-on-an-antidiagonal-and-its-lower-triangular-product</a></li>
+<li><a class="ref wl-T" href="../zk/T-blowing-up-a-progression-free-colouring-into-spaced-blocks.html" title="Blowing up a progression free colouring into spaced blocks">T-blowing-up-a-progression-free-colouring-into-spaced-blocks</a></li>
+<li><a class="ref wl-T" href="../zk/T-item-bin-incidence-forest-and-cycle-elimination.html" title="Item bin incidence forest and cycle elimination">T-item-bin-incidence-forest-and-cycle-elimination</a></li>
+</ul></li>
+<li><strong>questions (6):</strong> Each was checked against P-1980_11 and the existing Q notes first; none existed.
+<ul>
+<li><a class="ref wl-Q" href="../zk/Q-presentation-of-the-n-dimensional-super-apollonian-group.html" title="Presentation of the n dimensional super apollonian group">Q-presentation-of-the-n-dimensional-super-apollonian-group</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-rational-equivalence-of-the-descartes-wilker-and-lorentz-forms-in-dimension-n.html" title="Rational equivalence of the descartes wilker and lorentz forms in dimension n">Q-rational-equivalence-of-the-descartes-wilker-and-lorentz-forms-in-dimension-n</a> (status <code>solved-by:reader</code>)</li>
+<li><a class="ref wl-Q" href="../zk/Q-strongly-integral-descartes-configurations-in-dimension-at-least-three.html" title="Strongly integral descartes configurations in dimension at least three">Q-strongly-integral-descartes-configurations-in-dimension-at-least-three</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-class-group-meaning-of-super-packing-symmetries-and-nesting-depth.html" title="Class group meaning of super packing symmetries and nesting depth">Q-class-group-meaning-of-super-packing-symmetries-and-nesting-depth</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-is-the-off-diagonal-van-der-waerden-number-w-3-k-polynomial-in-k.html" title="Is the off diagonal van der waerden number w 3 k polynomial in k">Q-is-the-off-diagonal-van-der-waerden-number-w-3-k-polynomial-in-k</a> (status <code>solved-externally</code>, Green 2021 [external — verify])</li>
+<li><a class="ref wl-Q" href="../zk/Q-splittable-bin-packing-with-at-most-r-types-per-bin.html" title="Splittable bin packing with at most r types per bin">Q-splittable-bin-packing-with-at-most-r-types-per-bin</a></li>
+</ul></li>
+<li><strong>people (10):</strong> <a class="ref wl-A" href="../zk/A-solymosi.html" title="József Solymosi">A-solymosi</a>, <a class="ref wl-A" href="../zk/A-bhagwan.html" title="Ranjita Bhagwan">A-bhagwan</a>, <a class="ref wl-A" href="../zk/A-savage-s.html" title="Stefan Savage">A-savage-s</a>, <a class="ref wl-A" href="../zk/A-voelker.html" title="Geoffrey M. Voelker">A-voelker</a>, <a class="ref wl-A" href="../zk/A-varghese.html" title="George Varghese">A-varghese</a>, <a class="ref wl-A" href="../zk/A-hu-y.html" title="Yuanfang Hu">A-hu-y</a>, <a class="ref wl-A" href="../zk/A-zhu-y.html" title="Yi Zhu">A-zhu-y</a>, <a class="ref wl-A" href="../zk/A-northshield.html" title="Sam Northshield">A-northshield</a>, <a class="ref wl-A" href="../zk/A-stephenson-k.html" title="Kenneth Stephenson">A-stephenson-k</a>, <a class="ref wl-A" href="../zk/A-butler-s.html" title="Steve Butler">A-butler-s</a></li>
+</ul>
+<h2 id="notes-extended-append-only-lines-tagged-batch-31">Notes extended (append-only; lines tagged “(batch 31)”)</h2>
+<ul>
+<li><strong>people:</strong>
+<ul>
+<li>Coauthors: <a class="ref wl-A" href="../zk/A-lagarias.html" title="Jeffrey C. Lagarias">A-lagarias</a>, <a class="ref wl-A" href="../zk/A-mallows.html" title="Colin L. Mallows">A-mallows</a>, <a class="ref wl-A" href="../zk/A-wilks.html" title="Allan R. Wilks">A-wilks</a>, <a class="ref wl-A" href="../zk/A-yan-ch.html" title="Catherine H. Yan">A-yan-ch</a>, <a class="ref wl-A" href="../zk/A-chung.html" title="Fan R. K. Chung">A-chung</a>, <a class="ref wl-A" href="../zk/A-cheng-ck.html" title="Chung-Kuan Cheng">A-cheng-ck</a>.</li>
+<li><a class="ref wl-A" href="../zk/A-chen-h.html" title="Hongyu Chen">A-chen-h</a> and <a class="ref wl-A" href="../zk/A-mao-j.html" title="Jia Mao">A-mao-j</a> were created by batch 30 minutes earlier; same persons, so appended.</li>
+<li>Credited in the text: <a class="ref wl-A" href="../zk/A-landman.html" title="Bruce M. Landman">A-landman</a>, <a class="ref wl-A" href="../zk/A-bourgain.html" title="Jean Bourgain">A-bourgain</a>, <a class="ref wl-A" href="../zk/A-nathanson.html" title="Melvyn B. Nathanson">A-nathanson</a>.</li>
+</ul></li>
+<li><strong>Apollonian:</strong>
+<ul>
+<li><a class="ref wl-Q" href="../zk/Q-open-questions-on-integral-apollonian-packings.html" title="Open questions on integral apollonian packings">Q-open-questions-on-integral-apollonian-packings</a>: three Appearances and two Incoming links. Its status line changed from <code>open</code> to <code>partially:reader</code>: (6) is classified by <a class="ref wl-P" href="../papers/P-2006_01_apollonian.html" title="Apollonian Circle Packings: Geometry and Group Theory II. Super-Apollonian Group and Integral Packings">2006_01</a>, and (3) now has a reader constant.</li>
+<li><a class="ref wl-Q" href="../zk/Q-positive-and-strong-density-conjectures-for-integral-apollonian-packings.html" title="Positive and strong density conjectures for integral apollonian packings">Q-positive-and-strong-density-conjectures-for-integral-apollonian-packings</a>.</li>
+<li><a class="ref wl-O" href="../zk/O-integral-apollonian-circle-packing.html" title="Integral apollonian circle packing">O-integral-apollonian-circle-packing</a>.</li>
+<li><a class="ref wl-R" href="../zk/R-root-quadruples-of-an-integral-apollonian-packing-are-counted-by-a-class-number.html" title="Root quadruples of an integral apollonian packing are counted by a class number">R-root-quadruples-of-an-integral-apollonian-packing-are-counted-by-a-class-number</a>.</li>
+<li><a class="ref wl-P" href="../papers/P-2003_02_appolonian.html" title="Apollonian Circle Packings: Number Theory">P-2003_02_appolonian</a>: promises fulfilled.</li>
+<li><a class="ref wl-T" href="../zk/T-reverse-cauchy-schwarz-for-the-lorentzian-permanent-form.html" title="Reverse cauchy schwarz for the lorentzian permanent form">T-reverse-cauchy-schwarz-for-the-lorentzian-permanent-form</a>.</li>
+</ul></li>
+<li><strong>Ramsey and van der Waerden:</strong> <a class="ref wl-Q" href="../zk/Q-growth-of-van-der-waerden-numbers.html" title="Growth of van der waerden numbers">Q-growth-of-van-der-waerden-numbers</a>, <a class="ref wl-Q" href="../zk/Q-van-der-waerden-number-w-of-m-is-at-most-two-to-the-m-squared.html" title="Van der waerden number w of m is at most two to the m squared">Q-van-der-waerden-number-w-of-m-is-at-most-two-to-the-m-squared</a>, <a class="ref wl-O" href="../zk/O-van-der-waerden-numbers.html" title="Van der waerden numbers">O-van-der-waerden-numbers</a>, <a class="ref wl-R" href="../zk/R-van-der-waerden-theorem.html" title="Van der waerden theorem">R-van-der-waerden-theorem</a>, <a class="ref wl-R" href="../zk/R-szemeredi-theorem-on-arithmetic-progressions.html" title="Szemeredi theorem on arithmetic progressions">R-szemeredi-theorem-on-arithmetic-progressions</a>, <a class="ref wl-Q" href="../zk/Q-berkowitz-problem-largest-corner-free-subset-of-gf2-n-squared.html" title="Berkowitz problem largest corner free subset of gf2 n squared">Q-berkowitz-problem-largest-corner-free-subset-of-gf2-n-squared</a>, <a class="ref wl-Q" href="../zk/Q-squares-in-sets-of-lattice-points-with-divergent-sum-of-reciprocal-squared-norms.html" title="Squares in sets of lattice points with divergent sum of reciprocal squared norms">Q-squares-in-sets-of-lattice-points-with-divergent-sum-of-reciprocal-squared-norms</a>, <a class="ref wl-R" href="../zk/R-monochromatic-right-triangle-of-prescribed-area-in-every-finite-colouring-of-the-lattice.html" title="Monochromatic right triangle of prescribed area in every finite colouring of the lattice">R-monochromatic-right-triangle-of-prescribed-area-in-every-finite-colouring-of-the-lattice</a>, <a class="ref wl-R" href="../zk/R-positive-fraction-of-the-solutions-of-a-partition-regular-system-is-monochromatic.html" title="Positive fraction of the solutions of a partition regular system is monochromatic">R-positive-fraction-of-the-solutions-of-a-partition-regular-system-is-monochromatic</a>, <a class="ref wl-P" href="../papers/P-1988_05_systems.html" title="Quantitative Theorems for Regular Systems of Equations">P-1988_05_systems</a>, <a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a>, <a class="ref wl-T" href="../zk/T-monochromatic-two-point-boxes-in-a-coloured-product-iterated.html" title="Monochromatic two point boxes in a coloured product iterated">T-monochromatic-two-point-boxes-in-a-coloured-product-iterated</a>, <a class="ref wl-T" href="../zk/T-parity-splitting-and-block-concatenation-for-progression-free-orderings.html" title="Parity splitting and block concatenation for progression free orderings">T-parity-splitting-and-block-concatenation-for-progression-free-orderings</a>.</li>
+<li><strong>Scheduling and packing:</strong>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-1979_03_scheduling_survey.html" title="Optimization and approximation in deterministic sequencing and scheduling: a survey">P-1979_03_scheduling_survey</a>: Contributes and Cited by.</li>
+<li><a class="ref wl-R" href="../zk/R-preemption-gain-at-most-two-minus-one-over-m.html" title="Preemption gain at most two minus one over m">R-preemption-gain-at-most-two-minus-one-over-m</a>, <a class="ref wl-O" href="../zk/O-three-field-classification-of-scheduling-problems.html" title="Three field classification of scheduling problems">O-three-field-classification-of-scheduling-problems</a>, <a class="ref wl-T" href="../zk/T-tight-packing-reduction-from-three-partition.html" title="Tight packing reduction from three partition">T-tight-packing-reduction-from-three-partition</a>, <a class="ref wl-O" href="../zk/O-bin-packing-first-fit-and-best-fit-rules.html" title="Bin packing first fit and best fit rules">O-bin-packing-first-fit-and-best-fit-rules</a>, <a class="ref wl-R" href="../zk/R-first-fit-seventeen-tenths-bound.html" title="First fit seventeen tenths bound">R-first-fit-seventeen-tenths-bound</a>, <a class="ref wl-P" href="../papers/P-1972_14_allocation.html" title="Worst-Case Analysis of Memory Allocation Algorithms">P-1972_14_allocation</a>, <a class="ref wl-P" href="../papers/P-2002_06_interconnect_topology.html" title="Balancing the Interconnect Topology for Arrays of Processors between Cost and Power">P-2002_06_interconnect_topology</a>, <a class="ref wl-R" href="../zk/R-best-level-to-bridge-in-an-h-tree-interconnect.html" title="Best level to bridge in an h tree interconnect">R-best-level-to-bridge-in-an-h-tree-interconnect</a>, <a class="ref wl-Q" href="../zk/Q-borderline-open-problems-of-the-1979-scheduling-classification.html" title="Borderline open problems of the 1979 scheduling classification">Q-borderline-open-problems-of-the-1979-scheduling-classification</a>.</li>
+</ul></li>
+<li><strong>hubs</strong> (each gets “## Batch 31 additions”): <a class="ref wl-H" href="../zk/H-discrete-geometry.html" title="Discrete and extremal geometry">H-discrete-geometry</a>, <a class="ref wl-H" href="../zk/H-power-residues-and-characters.html" title="Power residues and characters">H-power-residues-and-characters</a>, <a class="ref wl-H" href="../zk/H-ramsey-theory.html" title="Ramsey theory">H-ramsey-theory</a>, <a class="ref wl-H" href="../zk/H-scheduling-and-worst-case-analysis.html" title="Scheduling and worst-case analysis of heuristics">H-scheduling-and-worst-case-analysis</a>, <a class="ref wl-H" href="../zk/H-combinatorial-algorithms.html" title="Combinatorial algorithms and generation">H-combinatorial-algorithms</a>, <a class="ref wl-H" href="../zk/H-bell-labs-applied-origins.html" title="Problems that walked in: Bell Labs origins">H-bell-labs-applied-origins</a>, <a class="ref wl-H" href="../zk/H-graph-distance-matrices-and-addressing.html" title="Graph distance matrices and addressing">H-graph-distance-matrices-and-addressing</a>.</li>
+</ul>
+<p>All <code>[[links]]</code> in new and touched notes resolve (checked by script).</p>
+<h2 id="candidate-links">Candidate links</h2>
+<h3 id="priority-high-three-could-apply-to"><code>priority: high</code> (three <code>could-apply-to</code>)</h3>
+<ol type="1">
+<li><strong><a class="wl wl-R" href="../zk/R-integral-apollonian-super-packings-classified.html" title="Integral apollonian super packings classified">R-integral-apollonian-super-packings-classified</a> → <a class="wl wl-Q" href="../zk/Q-open-questions-on-integral-apollonian-packings.html" title="Open questions on integral apollonian packings">Q-open-questions-on-integral-apollonian-packings</a> (3)</strong>
+<ul>
+<li><code>could-apply-to</code>, <code>priority: high</code>.</li>
+<li>Why plausibly decisive: Thm 6.3 (each primitive packing once per unit cell) and Thm 7.1 (finite covolume) turn the root-quadruple-by-height question into a light-cone lattice count. The reader computed the resulting constant exactly, <span class="math inline">c=\frac{3}{2L(2,\chi_{-4})}\cdot\frac{{\rm area}(\Omega_R)}{8\pi}=0.0052779</span>. Counts to <span class="math inline">T=6400</span> converge to it at rate <span class="math inline">O(1/T)</span>. Only the equidistribution input remains [external — verify].</li>
+</ul></li>
+<li><strong><a class="wl wl-P" href="../papers/P-2006_02_apollonian.html" title="Apollonian Circle Packings: Geometry and Group Theory III. Higher Dimensions">P-2006_02_apollonian</a> (Lemma 6.6, Thm 6.3) → <a class="wl wl-Q" href="../zk/Q-rational-equivalence-of-the-descartes-wilker-and-lorentz-forms-in-dimension-n.html" title="Rational equivalence of the descartes wilker and lorentz forms in dimension n">Q-rational-equivalence-of-the-descartes-wilker-and-lorentz-forms-in-dimension-n</a></strong>
+<ul>
+<li><code>could-apply-to</code>, <code>priority: high</code>.</li>
+<li>Why plausibly decisive: two explicit <span class="math inline">2\times2</span> rational blocks show that <span class="math inline">Q_W\simeq Q_L</span> for all even <span class="math inline">n</span>. With the paper’s own Thm 6.3 this settles both open pairs: the stated necessary conditions are sufficient. An independent Hasse–Minkowski computation to <span class="math inline">n=150</span> agrees.</li>
+</ul></li>
+<li><strong><a class="wl wl-T" href="../zk/T-blowing-up-a-progression-free-colouring-into-spaced-blocks.html" title="Blowing up a progression free colouring into spaced blocks">T-blowing-up-a-progression-free-colouring-into-spaced-blocks</a> → <a class="wl wl-Q" href="../zk/Q-is-the-off-diagonal-van-der-waerden-number-w-3-k-polynomial-in-k.html" title="Is the off diagonal van der waerden number w 3 k polynomial in k">Q-is-the-off-diagonal-van-der-waerden-number-w-3-k-polynomial-in-k</a></strong>
+<ul>
+<li><code>could-apply-to</code>, <code>priority: high</code>.</li>
+<li>Why plausibly decisive: the block construction already converts any 3-AP-free set plus a progression-free colouring into superpolynomial growth. The one missing ingredient for <span class="math inline">W(3,k)</span> is a red set whose complement avoids long <em>progressions</em>, not just long blocks. That is exactly what Green’s 2021 random-quadric construction supplied [external — verify].</li>
+</ul></li>
+</ol>
+<h3 id="answers-refutes"><code>answers</code> / <code>refutes</code></h3>
+<ul>
+<li>Reader → Q-rational-equivalence… (answers; reader’s sketch + computation).</li>
+<li><a class="ref wl-P" href="../papers/P-2006_01_apollonian.html" title="Apollonian Circle Packings: Geometry and Group Theory II. Super-Apollonian Group and Integral Packings">2006_01</a> Thms 4.3, 5.1 → <a class="ref wl-Q" href="../zk/Q-open-questions-on-integral-apollonian-packings.html" title="Open questions on integral apollonian packings">Q-open-questions-on-integral-apollonian-packings</a> (6) (answers: strongly integral packings classified).</li>
+<li>External: Green 2021 → <a class="ref wl-Q" href="../zk/Q-is-the-off-diagonal-van-der-waerden-number-w-3-k-polynomial-in-k.html" title="Is the off diagonal van der waerden number w 3 k polynomial in k">Q-is-the-off-diagonal-van-der-waerden-number-w-3-k-polynomial-in-k</a> (refutes polynomiality) [external — verify].</li>
+</ul>
+<h3 id="uncited-precedent"><code>uncited-precedent</code></h3>
+<ul>
+<li><strong>McNaughton wrap-around</strong>, P-1979_03 p.308 → <a class="ref wl-P" href="../papers/P-2006_06_localitymaximizing.html" title="Maximizing data locality in distributed systems">2006_06</a>’s canonical packing and §2.1 NP-hardness, and → <a class="ref wl-P" href="../papers/P-2006_08_parallelism.html" title="Parallelism versus Memory Allocation in Pipelined Router Forwarding Engines">2006_08</a>’s Algorithm A. The survey even says “minimizing the number of preemptions is easily seen to be NP-hard”.</li>
+<li><a class="ref wl-P" href="../papers/P-1972_14_allocation.html" title="Worst-Case Analysis of Memory Allocation Algorithms">P-1972_14_allocation</a> (<em>Worst-case analysis of memory allocation algorithms</em>) → <a class="ref wl-P" href="../papers/P-2006_08_parallelism.html" title="Parallelism versus Memory Allocation in Pipelined Router Forwarding Engines">2006_08</a> (<em>Parallelism versus memory allocation</em>), which is bin packing as memory allocation again. <a class="ref wl-P" href="../papers/P-2006_08_parallelism.html" title="Parallelism versus Memory Allocation in Pipelined Router Forwarding Engines">2006_08</a> cites only the Coffman–Garey–Johnson survey.</li>
+<li><a class="ref wl-P" href="../papers/P-2002_06_interconnect_topology.html" title="Balancing the Interconnect Topology for Arrays of Processors between Cost and Power">P-2002_06_interconnect_topology</a> → <a class="ref wl-P" href="../papers/P-2006_07_noc.html" title="Communication Latency Aware Low Power NoC Synthesis">2006_07</a>: same Cheng–Graham cost/power-versus-hops trade-off, not cited.</li>
+<li><a class="ref wl-P" href="../papers/P-2006_06_localitymaximizing.html" title="Maximizing data locality in distributed systems">2006_06</a> ↔︎ <a class="ref wl-P" href="../papers/P-2006_08_parallelism.html" title="Parallelism versus Memory Allocation in Pipelined Router Forwarding Engines">2006_08</a>: same authors (Chung, Graham), same year, same splittable-packing device; neither cites the other.</li>
+</ul>
+<h3 id="could-apply-to-other"><code>could-apply-to</code> (other)</h3>
+<ul>
+<li>P-2005_03 (size function of the Coxeter normal form) → <a class="ref wl-Q" href="../zk/Q-open-questions-on-integral-apollonian-packings.html" title="Open questions on integral apollonian packings">Q-open-questions-on-integral-apollonian-packings</a> (2): this is a certificate, not a direct formula.</li>
+<li>P-2006_01 → Q-positive-and-strong-density-conjectures: the ambient arithmetic group of later thin-orbit work [external — verify].</li>
+<li>P-2006_02 → <a class="ref wl-Q" href="../zk/Q-open-questions-on-integral-apollonian-packings.html" title="Open questions on integral apollonian packings">Q-open-questions-on-integral-apollonian-packings</a> (5): the extra relations <span class="math inline">(S_jS_k)^3=I</span> in dimension 3.</li>
+<li><a class="ref wl-R" href="../zk/R-monochromatic-corner-with-loglog-n-colours.html" title="Monochromatic corner with loglog n colours">R-monochromatic-corner-with-loglog-n-colours</a> → <a class="ref wl-Q" href="../zk/Q-growth-of-van-der-waerden-numbers.html" title="Growth of van der waerden numbers">Q-growth-of-van-der-waerden-numbers</a>: an elementary <span class="math inline">W(3,r)\le2^{2^{cr}}</span>.</li>
+<li><a class="ref wl-T" href="../zk/T-item-bin-incidence-forest-and-cycle-elimination.html" title="Item bin incidence forest and cycle elimination">T-item-bin-incidence-forest-and-cycle-elimination</a> → <a class="ref wl-Q" href="../zk/Q-splittable-bin-packing-with-at-most-r-types-per-bin.html" title="Splittable bin packing with at most r types per bin">Q-splittable-bin-packing-with-at-most-r-types-per-bin</a>: a hyperforest version.</li>
+<li>P-2006_06 → <a class="ref wl-Q" href="../zk/Q-borderline-open-problems-of-the-1979-scheduling-classification.html" title="Borderline open problems of the 1979 scheduling classification">Q-borderline-open-problems-of-the-1979-scheduling-classification</a>: min–max fragmentation is a new variant of <span class="math inline">P|pmtn|C_{\max}</span>.</li>
+</ul>
+<h3 id="same-object-analogous-to"><code>same-object</code> / <code>analogous-to</code></h3>
+<ul>
+<li><a class="ref wl-O" href="../zk/O-super-apollonian-group.html" title="Super apollonian group">O-super-apollonian-group</a> ~ <a class="ref wl-T" href="../zk/T-reverse-cauchy-schwarz-for-the-lorentzian-permanent-form.html" title="Reverse cauchy schwarz for the lorentzian permanent form">T-reverse-cauchy-schwarz-for-the-lorentzian-permanent-form</a>: a Lorentzian form as the invariant.</li>
+<li><a class="ref wl-R" href="../zk/R-monochromatic-corner-with-loglog-n-colours.html" title="Monochromatic corner with loglog n colours">R-monochromatic-corner-with-loglog-n-colours</a> ~ <a class="ref wl-R" href="../zk/R-positive-fraction-of-the-solutions-of-a-partition-regular-system-is-monochromatic.html" title="Positive fraction of the solutions of a partition regular system is monochromatic">R-positive-fraction-of-the-solutions-of-a-partition-regular-system-is-monochromatic</a> (FGR88, cited), ~ R-monochromatic-right-triangle-of-prescribed-area… (Graham 1980, not cited), and ~ Q-berkowitz… (corners over <span class="math inline">GF(2)^n</span>).</li>
+<li>T-popular-colour-on-an-antidiagonal… ~ <a class="ref wl-T" href="../zk/T-monochromatic-two-point-boxes-in-a-coloured-product-iterated.html" title="Monochromatic two point boxes in a coloured product iterated">T-monochromatic-two-point-boxes-in-a-coloured-product-iterated</a>.</li>
+<li>T-blowing-up… ~ <a class="ref wl-T" href="../zk/T-parity-splitting-and-block-concatenation-for-progression-free-orderings.html" title="Parity splitting and block concatenation for progression free orderings">T-parity-splitting-and-block-concatenation-for-progression-free-orderings</a>.</li>
+<li>R-two-types-per-bin… ~ <a class="ref wl-R" href="../zk/R-first-fit-seventeen-tenths-bound.html" title="First fit seventeen tenths bound">R-first-fit-seventeen-tenths-bound</a> and <a class="ref wl-O" href="../zk/O-bin-packing-first-fit-and-best-fit-rules.html" title="Bin packing first fit and best fit rules">O-bin-packing-first-fit-and-best-fit-rules</a>.</li>
+<li>R-latency-constrained… ~ <a class="ref wl-R" href="../zk/R-best-level-to-bridge-in-an-h-tree-interconnect.html" title="Best level to bridge in an h tree interconnect">R-best-level-to-bridge-in-an-h-tree-interconnect</a>.</li>
+</ul>
+<h3 id="threads-checked">Threads checked</h3>
+<ul>
+<li><strong>Apollonian errata from <a class="ref wl-P" href="../papers/P-2003_02_appolonian.html" title="Apollonian Circle Packings: Number Theory">2003_02</a></strong> (Thm 7.2’s characteristic polynomial, (7.8), Table 3’s 13154→13806): Parts I–III never return to §7 growth rates or to the missing-curvature tables. The errata are <strong>neither inherited nor fixed</strong>.</li>
+<li><strong>Batch-29 lead (root quadruples by height, about <span class="math inline">0.0052T^2</span>):</strong>
+<ul>
+<li>Not stated in any of I–III. The constant is now derived: <span class="math inline">c=0.0052779</span>, from the exact area <span class="math inline">0.0810010</span> of the ordered-root region on <span class="math inline">S^2</span> by quadrature, cross-checked by Monte Carlo (<span class="math inline">0.00529</span>).</li>
+<li>Counts are <span class="math inline">3476,13735,54423,217016</span> at <span class="math inline">T=800..6400</span>, with the excess over <span class="math inline">c</span> halving per doubling.</li>
+<li>The ingredients (finite covolume, unit-cell parametrisation) are in Part II.</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2006_04_vdw.html" title="On the Growth of a van der Waerden-like Function">2006_04</a> against the vdW hubs, the $1000 <span class="math inline">W(m)\le2^{m^2}</span> prize and Gowers:</strong>
+<ul>
+<li>Gowers’s bound and Berlekamp’s bound are quoted. The prize is <strong>not</strong> mentioned.</li>
+<li>The paper is about the off-diagonal <span class="math inline">W(3,k)</span>, the opposite corner from the prize conjecture.</li>
+<li>With <a class="ref wl-P" href="../papers/P-2006_03_righttriangles.html" title="Monochromatic Equilateral Right Triangles on the Integer Grid">2006_03</a>, the corpus now has <span class="math inline">r^{c\log r}&lt;W_r(3)&lt;2^{2^{cr}}</span>.</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2006_03_righttriangles.html" title="Monochromatic Equilateral Right Triangles on the Integer Grid">2006_03</a> against Euclidean Ramsey, corners and <span class="math inline">\{x,2x,3x\}</span>:</strong>
+<ul>
+<li>Corners connect to the Berkowitz <span class="math inline">GF(2)^n</span> corners question, to the squares question and to Graham’s 1980 fixed-area right triangles (uncited).</li>
+<li>The Euclidean Ramsey notes are connected only through Gallai–Witt.</li>
+<li>The <span class="math inline">\{x,2x,3x\}</span> thread is not touched, which is a negative result.</li>
+<li><a class="ref wl-P" href="../papers/P-2006_03_righttriangles.html" title="Monochromatic Equilateral Right Triangles on the Integer Grid">2006_03</a>’s claim that [EG80] “first asked” the density question conflicts with the monograph itself reporting Ajtai–Szemerédi 1974 as proved.</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2006_06_localitymaximizing.html" title="Maximizing data locality in distributed systems">2006_06</a>, <a class="ref wl-P" href="../papers/P-2006_07_noc.html" title="Communication Latency Aware Low Power NoC Synthesis">2006_07</a> and <a class="ref wl-P" href="../papers/P-2006_08_parallelism.html" title="Parallelism versus Memory Allocation in Pipelined Router Forwarding Engines">2006_08</a> — uncited use of Graham’s own results:</strong> confirmed in all three. McNaughton via the 1979 survey covers 06 and 08; the 1972 memory-allocation paper bears on 08; <a class="ref wl-P" href="../papers/P-2002_06_interconnect_topology.html" title="Balancing the Interconnect Topology for Arrays of Processors between Cost and Power">2002_06</a> bears on 07. No bin-packing worst-case ratio from 1972–74 is reused; the type constraint changes the problem.</li>
+</ul>
+<h2 id="errata-found-by-reading">Errata found by reading</h2>
+<ul>
+<li><strong><a class="ref wl-P" href="../papers/P-2005_03_apollonian.html" title="Apollonian Circle Packings: Geometry and Group Theory I. The Apollonian Group">2005_03</a></strong>, p.575 [pdf 29], proof of Thm 6.1 Case 2:
+<ul>
+<li>“<span class="math inline">r_k(U)=2r_h+r_j</span>” should be <span class="math inline">2r_h+r_k</span>.</li>
+<li>The last line of (6.9) reads <span class="math inline">r_k&lt;3r_i+3r_j+r_k</span>; it should be <span class="math inline">r_h&lt;\dots</span>.</li>
+<li>“To prove (ii)” should be “(iii)”.</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2006_01_apollonian.html" title="Apollonian Circle Packings: Geometry and Group Theory II. Super-Apollonian Group and Integral Packings">2006_01</a></strong>, p.17: “see Section 5 of Part I” for the size bound <span class="math inline">f(U)\ge8</span> should point to Section 6.
+<ul>
+<li>Not an erratum: p.31’s “For g = 1, 2, 4, there are no…” is the text layer dropping ≠ [ocr-reconstructed].</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2006_02_apollonian.html" title="Apollonian Circle Packings: Geometry and Group Theory III. Higher Dimensions">2006_02</a></strong>, p.46 [pdf 10]: “<span class="math inline">n=2k^2</span> for even <span class="math inline">k</span>” should read “for any <span class="math inline">k</span>”. As printed it would exclude <span class="math inline">n=2,18,50</span>. [reader-computation]</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2006_03_righttriangles.html" title="Monochromatic Equilateral Right Triangles on the Integer Grid">2006_03</a></strong>, [pdf 2]: the priority attribution to [EG80] is anachronistic (Ajtai–Szemerédi 1974).</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2006_04_vdw.html" title="On the Growth of a van der Waerden-like Function">2006_04</a></strong>:
+<ul>
+<li>p.2, table: <span class="math inline">W(3,3)=6</span> should be <strong>9</strong> [reader-computation].</li>
+<li>The abstract (“largest <span class="math inline">w</span> such that there is a colouring…”) and §1 (“least <span class="math inline">w</span> such that any colouring…”) define <span class="math inline">\overline W</span> differently, off by one.</li>
+<li>The text layer reads <span class="math inline">k^{ck}</span> for the upper bound; the PDF has <span class="math inline">k^{ck^2}</span>, so this is not an erratum.</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2006_07_noc.html" title="Communication Latency Aware Low Power NoC Synthesis">2006_07</a></strong>:
+<ul>
+<li>p.579 text: “28.5% compared to hypercube (area = 7000um)” should be 35.6% at 7000, or 28.5% at 11000.</li>
+<li>Table 4, row 7×7/4104: Imp 325.96 should be 326.96 [reader-computation].</li>
+</ul></li>
+<li><strong>2004_03</strong> (conference version of <a class="ref wl-P" href="../papers/P-2006_08_parallelism.html" title="Parallelism versus Memory Allocation in Pipelined Router Forwarding Engines">2006_08</a>), §8: “at most <span class="math inline">r</span> bins” should be “<span class="math inline">r</span> types”. The journal version corrects it.</li>
+</ul>
+<h2 id="problems-hit">Problems hit</h2>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2006_07_noc.html" title="Communication Latency Aware Low Power NoC Synthesis">2006_07</a>’s two-column text layer interleaves the columns. Tables 3–4 and the errata were read from the PDF image (p.579).</li>
+<li>The bar over <span class="math inline">\overline W</span> and the ≠ in <a class="ref wl-P" href="../papers/P-2006_01_apollonian.html" title="Apollonian Circle Packings: Geometry and Group Theory II. Super-Apollonian Group and Integral Packings">2006_01</a> are lost in text layers; both were checked against the images.</li>
+<li><span class="math inline">\overline W(3,7)</span> by naive exhaustive search exceeds a minute, so the checks stop at <span class="math inline">k=6</span>.</li>
+<li>The root count at <span class="math inline">T=6400</span> takes 17 min, so it is recorded from the scratch run rather than in the checks; <span class="math inline">T\le1600</span> is reproducible via <code>heights</code>.</li>
+<li><a class="ref wl-P" href="../papers/P-2006_03_righttriangles.html" title="Monochromatic Equilateral Right Triangles on the Integer Grid">2006_03</a> has no printed book page numbers, so it is cited by pdf page only.</li>
+<li>A predicate bug (“not (a+b)%2 or …”) briefly gave false 3-AP failures in my checks. It was fixed before any number was recorded.</li>
+</ul>
+<h2 id="most-interesting-thing-in-this-batch">Most interesting thing in this batch</h2>
+<p>The Apollonian series (<a class="ref wl-P" href="../papers/P-2003_02_appolonian.html" title="Apollonian Circle Packings: Number Theory">2003_02</a> plus Parts I–III) never answers its own 2003 question about how many root quadruples have height at most <span class="math inline">T</span>, but Part II holds every ingredient. Thm 6.3 shows that one <span class="math inline">\mathbb Z^2</span>-periodic super-packing contains each primitive integral packing exactly once per unit cell. Thm 7.1 shows the super-Apollonian group has finite covolume in the integral Lorentz group.</p>
+<p>Combining these with <a class="ref wl-P" href="../papers/P-2003_02_appolonian.html" title="Apollonian Circle Packings: Number Theory">2003_02</a>’s count of primitive Descartes quadruples, <span class="math inline">\frac{3}{2G}T^2</span>, and the exact spherical area <span class="math inline">0.0810010</span> of the region cut out by the root inequalities gives <span class="math inline">N(T)\sim0.0052779\,T^2</span>. Counts to <span class="math inline">T=6400</span> (<span class="math inline">217016</span>, ratio <span class="math inline">0.005298</span>) close in on it with the error halving at each doubling.</p>
+<p>A second, smaller surprise is how often 2006 Graham rebuilt Graham without citing it. McNaughton’s 1959 wrap-around rule, recorded in his own 1979 survey together with the NP-hardness of minimising splits, is the starting point of two separate 2006 packing papers. Neither of those papers cites it, or the other.</p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

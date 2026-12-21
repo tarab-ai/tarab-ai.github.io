@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infinitely many integers not of the form n minus phi of n · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-infinitely-many-integers-not-of-the-form-n-minus-phi-of-n</span></p><h1>Infinitely many integers not of the form n minus phi of n</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">P-1980_11_number_theory</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus (as of 1980_11)</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> p.83 [pdf 79], §9.) “It was asked by Erdős and Sierpiński whether there are infinitely many integers not of the form <span class="math inline">n-\phi(n)</span>. If the Goldbach conjecture is valid then every odd number is of this form. What is the situation for even numbers?”</p>
+<p><strong>Context.</strong> (<span class="math inline">pq-\phi(pq)=p+q-1</span>, so an odd number <span class="math inline">2k+1=p+q-1</span> needs <span class="math inline">2k+2=p+q</span> with <span class="math inline">p\ne q</span>.) [reader-computation <code>check_80_11_noncototients</code>] The integers <span class="math inline">\le1000</span> not of the form <span class="math inline">n-\phi(n)</span> number 98, all even: <span class="math inline">10,26,34,50,52,58,86,100,116,122,\dots</span> (a composite <span class="math inline">n</span> has <span class="math inline">n-\phi(n)\ge\sqrt n</span>, so <span class="math inline">n\le10^6</span> suffices).</p>
+<p><strong>Later history.</strong> [external — verify] Browkin and Schinzel (1995): <span class="math inline">2^k\cdot509203</span> is never of the form <span class="math inline">n-\phi(n)</span>, so there are infinitely many “noncototients”. (<span class="math inline">509203</span> is a Riesel number: the proof uses a covering system — compare <a class="wl wl-Q" href="../zk/Q-smallest-sierpinski-number-and-prime-free-families-without-a-covering-system.html" title="Smallest sierpinski number and prime free families without a covering system">Q-smallest-sierpinski-number-and-prime-free-families-without-a-covering-system</a>.)</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> p.83 [pdf 79] — stated (§9)</li>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> p.103 [pdf 99] — restated under Problem 48 of [Er (63)*]: “Erdős [Er (73)] has succeeded in showing that there are infinitely many <span class="math inline">n</span> which are not of the form <span class="math inline">\sigma(k)-k</span>. In fact, these <span class="math inline">n</span> have positive upper density. This is still not known for <span class="math inline">k-\phi(k)</span>.” (batch 14)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>could-apply-to</code> → <a class="wl wl-T" href="../zk/T-covering-congruences.html" title="Covering congruences">T-covering-congruences</a> — the family <span class="math inline">2^k m</span> must avoid <span class="math inline">n-\phi(n)</span> for every <span class="math inline">k</span>; forcing <span class="math inline">2^km-1</span> to be composite for all <span class="math inline">k</span> by a covering system (the Sierpiński–Riesel device of §3, p.27) is the natural route — and, if the Later history above is right [external — verify], the one that settled the question.</li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-does-sigma-of-m-equal-phi-of-n-infinitely-often.html" title="Does sigma of m equal phi of n infinitely often">Q-does-sigma-of-m-equal-phi-of-n-infinitely-often</a> — the companion statement for <span class="math inline">\sigma(n)-n</span> is quoted in the same paragraph.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-covering-the-integers.html">Covering the integers by structured sequences</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-covering-congruences.html">T-covering-congruences</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-lehmer-totient-problem-and-equal-consecutive-totients.html">Q-lehmer-totient-problem-and-equal-consecutive-totients</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

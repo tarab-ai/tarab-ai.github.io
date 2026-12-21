@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zettelkasten conventions · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#folders">Folders</a></li><li class="l2"><a href="#ids">IDs</a></li><li class="l2"><a href="#paper-note-template-papers-p-md">Paper note template (<code>papers/P-….md</code>)</a></li><li class="l2"><a href="#atomic-note-template">Atomic note template</a></li><li class="l2"><a href="#link-types">Link types</a></li><li class="l2"><a href="#rules-of-evidence">Rules of evidence</a></li><li class="l2"><a href="#amendments-after-the-pilot-batch-01-binding-for-later-batche">Amendments after the pilot (batch 01) — binding for later batches</a></li><li class="l2"><a href="#concurrency-two-readers-may-run-at-once">Concurrency (two readers may run at once)</a></li></ol></details></nav><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <span class="mono">zk/CONVENTIONS.md</span></p></header><h1 id="zettelkasten-conventions-inside-the-brain-of-ron-graham">Zettelkasten conventions — “Inside the brain of Ron Graham”</h1>
+<p>Obsidian-compatible Markdown. One idea per atomic note. Links are <code>[[note-id]]</code>. Every link carries a <strong>type</strong> and a one-line <strong>why</strong>. A link without a why is not allowed.</p>
+<h2 id="folders">Folders</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Prefix</th>
+<th>One note per…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>papers/</code></td>
+<td><code>P-</code></td>
+<td>paper (literature note)</td>
+</tr>
+<tr>
+<td><code>results/</code></td>
+<td><code>R-</code></td>
+<td>theorem/lemma/bound/construction, stated precisely</td>
+</tr>
+<tr>
+<td><code>techniques/</code></td>
+<td><code>T-</code></td>
+<td>proof technique or method</td>
+</tr>
+<tr>
+<td><code>questions/</code></td>
+<td><code>Q-</code></td>
+<td>open question, conjecture, problem, “we could not show…”</td>
+</tr>
+<tr>
+<td><code>objects/</code></td>
+<td><code>O-</code></td>
+<td>mathematical object, structure, named constant, integer sequence</td>
+</tr>
+<tr>
+<td><code>hubs/</code></td>
+<td><code>H-</code></td>
+<td>theme entry point (curated, maintained by the orchestrator)</td>
+</tr>
+<tr>
+<td><code>people/</code></td>
+<td><code>A-</code></td>
+<td>coauthor (minimal; only name + papers)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ids">IDs</h2>
+<ul>
+<li>Paper: <code>P-&lt;source-file-stem&gt;</code> for year-prefixed files, e.g. <code><a class="ref wl-P" href="../papers/P-1966_01_finite_set.html" title="On Partitions of a Finite Set">P-1966_01_finite_set</a></code>; for files without a year prefix (TM_, pre_, mis_, pat_, pro_) <code>P-&lt;YYYY&gt;-&lt;stem&gt;</code>, e.g. <code><a class="ref wl-P" href="../papers/P-1964-TM_transpositions.html" title="Sequential Generation by Transpositions of all the Arrangements of n Symbols">P-1964-TM_transpositions</a></code>.</li>
+<li>Atomic: <code>&lt;prefix&gt;-&lt;kebab-slug&gt;</code> short, descriptive, stable, e.g. <code><a class="ref wl-R" href="../zk/R-conjugate-partitions-exist-iff-n-not-2-5-9.html" title="Conjugate partitions exist iff n not 2 5 9">R-conjugate-partitions-exist-iff-n-not-2-5-9</a></code>, <code>T-product-construction</code>, <code><a class="ref wl-O" href="../zk/O-van-der-waerden-numbers.html" title="Van der waerden numbers">O-van-der-waerden-numbers</a></code>, <code>Q-erdos-graham-unit-fractions-coloring</code>.</li>
+<li><strong>Before creating an atomic note, search the existing notes</strong> (<code>grep -ril</code> over <code>brain/zk/</code>) for the same concept under another name. Reuse and extend it instead of duplicating. When unsure, link to the existing note with <code>same-object?</code> and say why.</li>
+</ul>
+<h2 id="paper-note-template-papers-p-md">Paper note template (<code>papers/P-….md</code>)</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">id:</span><span class="co"> P-1966_01_finite_set</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> On Partitions of a Finite Set</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="an">year:</span><span class="co"> 1966</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="an">authors:</span><span class="co"> [R. L. Graham]</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="an">venue:</span><span class="co"> J. Combinatorial Theory 1 (1966)</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="an">kind:</span><span class="co"> research            # research | survey | expository | problem-collection | book-chapter | preprint | tech-memo</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="an">source:</span><span class="co"> 1966_01_finite_set.pdf</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="an">text_quality:</span><span class="co"> ocr-good    # text | ocr-good | ocr-poor (formulas unreliable)</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="an">hubs:</span><span class="co"> [H-partitions]</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## Précis</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>3–8 sentences: what problem, why it arose (motivation as Graham tells it), what&#39;s proved, how.</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## Contributes</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>[<span class="co">[</span><span class="ot">R-…</span><span class="co">]</span>] — main theorem</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>[<span class="co">[</span><span class="ot">Q-…</span><span class="co">]</span>] — question posed in §4</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="fu">## Uses</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>[<span class="co">[</span><span class="ot">T-…</span><span class="co">]</span>] — where/how</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>[<span class="co">[</span><span class="ot">O-…</span><span class="co">]</span>]</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="fu">## Cites own earlier work</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>[<span class="co">[</span><span class="ot">P-…</span><span class="co">]</span>] (as reference <span class="co">[</span><span class="ot">n</span><span class="co">]</span>) — what for</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="fu">## Links (typed, with why)</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`uncited-precedent`</span> → [<span class="co">[</span><span class="ot">P-1971-…</span><span class="co">]</span>] — this paper re-uses X which was already developed there, but does not cite it.</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`could-apply-to`</span> → [<span class="co">[</span><span class="ot">Q-…</span><span class="co">]</span>] — hypothesis: technique T here might settle Q because …</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="fu">## Fingerprints</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>Specific numbers, sequences, constants appearing (e.g. &quot;2, 5, 9 exceptional&quot;, &quot;1, 3, 8, 21, …&quot;).</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="fu">## Reader&#39;s notes</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>Anything striking: remarks in passing, heuristics, conjectured-without-saying, unusual methods, errata.</span></code></pre></div>
+<h2 id="atomic-note-template">Atomic note template</h2>
+<div class="sourceCode" id="cb2"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="an">id:</span><span class="co"> R-…</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="an">kind:</span><span class="co"> result | technique | question | object</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="an">first_seen:</span><span class="co"> P-1966_…</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="an">status:</span><span class="co"> (questions only) open | solved-by:P-… | partially:P-… | solved-externally (cite) | unknown</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>**Statement.** Precise, with quantifiers, in LaTeX ($…$). For questions, quote Graham verbatim if possible</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>and give page.</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>**Context.** 1–3 sentences.</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## Appearances</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>[<span class="co">[</span><span class="ot">P-…</span><span class="co">]</span>] p.N — role (introduced / used / generalized / re-proved / restated)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## Links</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`&lt;type&gt;`</span> → [<span class="co">[</span><span class="ot">…</span><span class="co">]</span>] — why</span></code></pre></div>
+<h2 id="link-types">Link types</h2>
+<p><code>uses</code> · <code>generalizes</code> · <code>special-case-of</code> · <code>answers</code> · <code>partially-answers</code> · <code>poses</code> · <code>re-proves</code> · <code>same-object</code> · <code>same-object?</code> (suspected, needs check) · <code>corrects</code> · <code>analogous-to</code> · <code>uncited-precedent</code> (later paper uses something from an earlier Graham paper it does not cite) · <code>could-apply-to</code> (hypothesis: a result/technique might settle a question — <strong>must say why</strong>).</p>
+<h2 id="rules-of-evidence">Rules of evidence</h2>
+<ol type="1">
+<li>Every statement in a result note must be traceable to a page of a source paper.</li>
+<li>Mark OCR uncertainty: if a formula was reconstructed from garbled OCR, write <code>[ocr-reconstructed]</code>. For important formulas, look at the PDF page image instead of trusting OCR.</li>
+<li>Hypothetical links (<code>could-apply-to</code>, <code>same-object?</code>) are cheap to propose — propose freely — but must be labelled as hypotheses. They get verified later.</li>
+<li>Never claim a question is open “today” from the paper alone; status reflects only the corpus until the literature-check phase.</li>
+</ol>
+<h2 id="amendments-after-the-pilot-batch-01-binding-for-later-batche">Amendments after the pilot (batch 01) — binding for later batches</h2>
+<ul>
+<li><strong>Pages:</strong> cite journal page, with the PDF page in brackets on first use: <code>p.437 [pdf 3]</code>.</li>
+<li><strong>Evidence tags:</strong> <code>[reader-computation]</code> (reproducible; put the code in <code>_log/batch-NN-checks.py</code>), <code>[reader's inference]</code> / <code>[reader's sketch]</code> (your own argument, not in the paper), <code>[external — verify]</code> (facts from memory about the wider literature), <code>[ocr-reconstructed]</code>.</li>
+<li><strong>Errors in print:</strong> record them in the paper note under <code>## Errata found by reading</code>, and list them in the batch log. Many are already known in the literature (e.g. Knuth 1990 corrected <a class="ref wl-P" href="../papers/P-1964_06_fibonacci.html" title="A Fibonacci-like Sequence of Composite Numbers">1964_06</a>); say “may be known” unless sure.</li>
+<li><strong>Question notes</strong> carry <code>## Incoming links</code> (who answers/targets them) in addition to outgoing <code>## Links</code>. <code>status: open</code> means “not seen solved in the corpus so far” — never a claim about today.</li>
+<li><strong><code>first_seen</code></strong> is by reading order.</li>
+<li><strong>Paper frontmatter</strong> adds <code>received:</code> (date the journal received it, if printed) and <code>promises:</code> (papers announced as “to appear”/“in preparation” — check later batches for them).</li>
+<li><strong>People notes</strong> (<code>A-</code>) cover coauthors <em>and</em> people credited in the text (posed the problem, computed a table). Template: name · role(s) · papers (with role) · questions they posed.</li>
+<li><strong>Hub template:</strong> Scope · Papers · Key notes · Threads (recurring storylines across papers) · Watch list (catalog titles not yet read that likely belong here).</li>
+<li><strong>Link types between any note kinds</strong> are allowed (object↔︎result, technique↔︎question, …).</li>
+</ul>
+<h2 id="concurrency-two-readers-may-run-at-once">Concurrency (two readers may run at once)</h2>
+<ul>
+<li>Never rewrite an atomic note you did not create in your batch: only <strong>append</strong> (Appearances lines, Links, Incoming links) using Edit. Re-check existence immediately before creating a note; if it appeared meanwhile, extend it instead.</li>
+<li>Hubs: append only.</li>
+</ul></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

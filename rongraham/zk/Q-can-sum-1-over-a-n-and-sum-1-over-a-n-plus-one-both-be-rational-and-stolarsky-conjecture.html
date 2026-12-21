@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can sum 1 over a n and sum 1 over a n plus one both be rational and stolarsky conjecture · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-can-sum-1-over-a-n-and-sum-1-over-a-n-plus-one-both-be-rational-and-stolarsky-conjecture</span></p><h1>Can sum 1 over a n and sum 1 over a n plus one both be rational and stolarsky conjecture</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">P-1980_11_number_theory</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus (as of 1980_11)</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> p.64 [pdf 60], §7.) “We asked: If <span class="math inline">a_n\to\infty</span> (fast but not too fast¹) is it true that not both <span class="math inline">\sum_n\frac1{a_n}</span> and <span class="math inline">\sum_n\frac1{1+a_n}</span> can be rational? D. Cantor observed that this holds for <span class="math inline">a_n=\binom n2</span>; up to now this is the most rapidly growing sequence which has this rationality property. [Footnote 1: “Half-fast?”]</p>
+<p>If 1 is replaced by a larger constant then higher degree polynomials can be used. For example, if <span class="math inline">p(x)=x^3+6x^2+5x</span> then both <span class="math inline">\sum_{n\ge1}\frac1{p(n)}</span> and <span class="math inline">\sum_{n\ge1}\frac1{p(n)+8}</span> are rational (since both <span class="math inline">p(n)</span> and <span class="math inline">p(n)+8</span> completely split over the integers). Similar examples are known using polynomials with degrees as large as 10 (see [Har-Wri (60)]). Whether there is a polynomial <span class="math inline">f(x)</span> of degree exceeding 10 so that for some <span class="math inline">m</span>, both <span class="math inline">f(x)</span> and <span class="math inline">f(x)+m</span> completely split over the integers is not known.</p>
+<p>The following pretty conjecture is due to Stolarsky: <span class="math display">\sum_{n=1}^\infty\frac1{a_n+t}</span> cannot be rational for every positive integer <span class="math inline">t</span>. Unfortunately, we could get nowhere with this conjecture.”</p>
+<p><strong>Context.</strong> Three problems: (a) both sums rational for fast-growing <span class="math inline">a_n</span>; (b) polynomials <span class="math inline">f</span>, <span class="math inline">f+m</span> of degree <span class="math inline">&gt;10</span> both splitting over <span class="math inline">\mathbb Z</span> (ideal solutions of the Prouhet–Tarry–Escott problem); (c) Stolarsky’s conjecture.</p>
+<p><strong>Both worked examples are misprinted</strong> [reader-computation <code>check_80_11_cantor</code>, <code>check_80_11_cubic_pair</code>].</p>
+<ul>
+<li>With <span class="math inline">a_n=\binom n2</span> literally, <span class="math inline">1+a_n=\frac{n^2-n+2}2</span> has no rational root and <span class="math inline">\sum_{n\ge2}\frac1{1+a_n}=\frac{2\pi}{\sqrt7}\tanh\frac{\pi\sqrt7}2-1=1.37365\ldots</span>. Cantor’s example must be <span class="math inline">a_n=\binom n2-1=\frac{(n-2)(n+1)}2</span> (<span class="math inline">n\ge3</span>): then <span class="math inline">\sum\frac1{a_n}=\frac{11}9</span> and <span class="math inline">\sum\frac1{a_n+1}=\sum_{n\ge3}\frac2{n(n-1)}=1</span>.</li>
+<li><span class="math inline">p(x)=x^3+6x^2+5x=x(x+1)(x+5)</span>, but <span class="math inline">p(x)+8</span> has no integer root (it is irreducible). The partner is <span class="math inline">p(x)-12=(x-1)(x+3)(x+4)</span> (the roots <span class="math inline">\{0,-1,-5\}</span> and <span class="math inline">\{1,-3,-4\}</span> have equal sums and equal sums of squares); shifting to avoid the zero at <span class="math inline">n=1</span>: <span class="math inline">q(x)=x(x+4)(x+5)</span>, <span class="math inline">q(x)+12=(x+1)(x+2)(x+6)</span>, with <span class="math inline">\sum_{n\ge1}\frac1{q(n)}=\frac{77}{1200}</span> and <span class="math inline">\sum_{n\ge1}\frac1{q(n)+12}=\frac{21}{400}</span>.</li>
+</ul>
+<p><strong>Later history.</strong> [external — verify] (b): an ideal Prouhet–Tarry–Escott solution of size 12 (Kuosa, Meyrignac and Chen Shuwen, 1999) gives degree 12; size 11 is unknown. (a) and (c): Kovač (2024) and Kovač–Tao (2024) construct sequences of doubly exponential growth with both <span class="math inline">\sum1/a_n</span> and <span class="math inline">\sum1/(a_n+1)</span> rational, and disprove Stolarsky’s conjecture (a sequence with <span class="math inline">\sum1/(a_n+t)</span> rational for every admissible rational <span class="math inline">t</span>); details not checked.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> p.64 [pdf 60] — stated (§7)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-T" href="../zk/T-tests-for-nonrationality-of-a-parametric-sum.html" title="Tests for nonrationality of a parametric sum">T-tests-for-nonrationality-of-a-parametric-sum</a> — the rational cases are exactly the telescoping ones (partial fractions over integer roots), the mechanism of the Graham–Pollak memorandum; the open cases are those where no telescoping is available.</li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-do-triples-of-shifted-reciprocal-sums-contain-an-open-set.html" title="Do triples of shifted reciprocal sums contain an open set">Q-do-triples-of-shifted-reciprocal-sums-contain-an-open-set</a> — the same pairs <span class="math inline">(\sum1/a_k,\sum1/(a_k+1))</span>, there studied as a point set.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-do-triples-of-shifted-reciprocal-sums-contain-an-open-set.html">Q-do-triples-of-shifted-reciprocal-sums-contain-an-open-set</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

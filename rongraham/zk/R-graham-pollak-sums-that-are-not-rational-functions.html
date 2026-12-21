@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graham pollak sums that are not rational functions · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-graham-pollak-sums-that-are-not-rational-functions</span></p><h1>Graham pollak sums that are not rational functions</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1970-TM_certain_sums.html">P-1970-TM_certain_sums</a></dd></dl><p><strong>Statement.</strong> (Graham–Pollak memorandum, 1 October 1970; pages of the memo, PDF page = memo page + 1. Formulas read from the scan, [ocr-reconstructed] where marked.)</p>
+<ul>
+<li><strong>Proposition 1</strong> (pp.2–3). If <span class="math inline">r(x,y)</span> has rational coefficients and <span class="math inline">R(n)=\sum_{k=1}^nr(n,k)=P(n)/Q(n)</span> with <span class="math inline">Q</span> monic, then <span class="math inline">P</span> and <span class="math inline">Q</span> have rational coefficients (solve the linear system for the coefficients at enough integer points). <strong>1′</strong>: the same over <span class="math inline">\mathbb Q(\alpha)</span>.</li>
+<li><strong>Proposition 2</strong> (p.4). <span class="math inline">\sum_{k=1}^n\frac1{n+k}</span> is not a rational function of <span class="math inline">n</span>. Proof I: a prime <span class="math inline">p\in(n,2n]</span> divides exactly one denominator, so the reduced denominator is divisible by all such primes and grows faster than any polynomial. Proof II: the sum tends to <span class="math inline">\log2</span>, which is irrational, while a rational function with rational coefficients has a rational limit.</li>
+<li><strong>Proposition 2′</strong> (p.5). For algebraic <span class="math inline">\alpha</span>, <span class="math inline">\sum_{k=1}^n\frac1{n+k+\alpha}</span> is not rational (<span class="math inline">\log2</span> is transcendental).</li>
+<li><strong>Proposition 3</strong> (pp.5–6). <span class="math inline">\sum_{k=1}^n\frac1{n^r+k}</span> is not rational, <span class="math inline">r\ge1</span>: with <span class="math inline">P_n=\prod_{p\le n}p^{n/(p-1)}\le n^{(1+\varepsilon)n}</span> dividing out the small primes, the denominator is at least <span class="math inline">n^{(r-1-\varepsilon)n}</span> [ocr-reconstructed].</li>
+<li><strong>Proposition 4</strong> (pp.6–7). <span class="math inline">\sum_{k=1}^n\frac1{f(n)+k}</span> is not rational for a polynomial <span class="math inline">f</span> with rational coefficients [hypotheses on <span class="math inline">f</span> ocr-reconstructed].</li>
+<li><strong>Proposition 5</strong> (p.7). <span class="math inline">\sum_{k=1}^n\frac1{n^2+k^2}</span> is not rational (<span class="math inline">n</span> times it tends to <span class="math inline">\pi/4</span>).</li>
+<li><strong>Proposition 6</strong> (p.8). <span class="math inline">\sum_{k=1}^n\frac1{n^2+k^3}</span> is not rational: its order of growth is not an integral power of <span class="math inline">n</span>.</li>
+<li><strong>Proposition 7</strong> (pp.9–10). For transcendental <span class="math inline">\alpha</span>, <span class="math inline">\sum_{k=1}^n\frac1{n+k+\alpha}</span> is not rational: treat <span class="math inline">\alpha</span> as an indeterminate <span class="math inline">x</span>; each factor <span class="math inline">n+k+x</span> would have to divide the denominator, whose degree in <span class="math inline">x</span> is bounded.</li>
+</ul>
+<p><strong>Context.</strong> Evidence for <a class="wl wl-Q" href="../zk/Q-johnson-conjecture-rational-sums-are-telescoping.html" title="Johnson conjecture rational sums are telescoping">Q-johnson-conjecture-rational-sums-are-telescoping</a>; “the methods presented will not be fully exploited but rather they will be applied to special cases from which it is left to the reader to decide under what generality the same ideas carry through.”</p>
+<p><strong>Reader’s check.</strong> [reader-computation] Limits <span class="math inline">\log2</span> and <span class="math inline">\pi/4</span> numerically; primes in <span class="math inline">(n,2n]</span> divide the denominator of <span class="math inline">\sum1/(n+k)</span> for <span class="math inline">n&lt;200</span>; <span class="math inline">\log(\text{denominator of }\sum1/(n^2+k))/(n\log n)</span> is about 1.3–1.7 for <span class="math inline">n\le80</span>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1970-TM_certain_sums.html" title="Some Remarks on Certain Sums of Rational Functions">P-1970-TM_certain_sums</a> pp.2–10 [pdf 3–11] — proved</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-T" href="../zk/T-tests-for-nonrationality-of-a-parametric-sum.html" title="Tests for nonrationality of a parametric sum">T-tests-for-nonrationality-of-a-parametric-sum</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-unit-fraction-corollaries-special-denominator-sets.html" title="Unit fraction corollaries special denominator sets">R-unit-fraction-corollaries-special-denominator-sets</a> — statements about which numbers finite sums of prescribed unit fractions can or cannot be, proved by looking at the primes in the denominators.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1970-TM_certain_sums.html">Some Remarks on Certain Sums of Rational Functions</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">2</span></h3><ul><li><a class="wl wl-H" href="../zk/H-egyptian-fractions.html">Egyptian fractions (finite sums of distinct unit fractions)</a></li><li><a class="wl wl-H" href="../zk/H-enumeration-and-binomial-identities.html">Enumeration and binomial identities</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-unit-fraction-corollaries-special-denominator-sets.html">R-unit-fraction-corollaries-special-denominator-sets</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-johnson-conjecture-rational-sums-are-telescoping.html">Q-johnson-conjecture-rational-sums-are-telescoping</a></li><li><a class="wl wl-Q" href="../zk/Q-sums-of-reciprocals-of-blocks-of-consecutive-integers.html">Q-sums-of-reciprocals-of-blocks-of-consecutive-integers</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-04.html">Batch 04</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

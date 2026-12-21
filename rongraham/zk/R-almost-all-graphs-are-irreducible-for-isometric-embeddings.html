@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Almost all graphs are irreducible for isometric embeddings · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-almost-all-graphs-are-irreducible-for-isometric-embeddings</span></p><h1>Almost all graphs are irreducible for isometric embeddings</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1985_06_isometric.html">P-1985_06_isometric</a></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1985_06_isometric.html" title="On Isometric Embeddings of Graphs">1985_06</a> p.530 [pdf 4]; Corollary 2 of the PNAS note.) In the random graph model with edge probability <span class="math inline">1/2</span>, “the probability that a random graph with <span class="math inline">n</span> vertices is irreducible goes to 1 as <span class="math inline">n\to\infty</span>”.</p>
+<p><strong>Proof sketch in the paper.</strong> “By relatively standard probabilistic arguments” almost all graphs have the property that for any two pairs <span class="math inline">\{\alpha,\beta\}</span>, <span class="math inline">\{\alpha&#39;,\beta&#39;\}</span> there is a pair <span class="math inline">\{x,y\}</span> such that the six points induce the configuration of Figure 2 (<span class="math inline">x</span> adjacent to <span class="math inline">\alpha,\alpha&#39;</span> and <span class="math inline">y</span> to <span class="math inline">\beta,\beta&#39;</span>, <span class="math inline">xy</span> an edge, the other cross pairs non-adjacent); then <span class="math inline">\alpha x+\beta y=2&lt;4=\alpha y+\beta x</span>, so every two edges are <span class="math inline">\theta</span>-related to a common edge <span class="math inline">\{x,y\}</span> and <span class="math inline">\hat\theta</span> has one class.</p>
+<p>[reader-computation <code>check_85_06</code>] Already among small graphs irreducibility is common: 308 of the 787 six-vertex graphs examined; in the Figure 1 example 14 of the 22 possible added edges make the graph irreducible.</p>
+<p><strong>Context.</strong> Product structure is rare; the theory is about the exceptional graphs that have it.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><code>1984_01_isometric</code> p.7260 [pdf 2] — Corollary 2</li>
+<li><a class="wl wl-P" href="../papers/P-1985_06_isometric.html" title="On Isometric Embeddings of Graphs">P-1985_06_isometric</a> p.530 [pdf 4] — proved (sketch)</li>
+<li><a class="wl wl-P" href="../papers/P-1988_03_isometric_embeddings.html" title="Isometric Embeddings of Graphs">P-1988_03_isometric_embeddings</a> pp.142–143 [pdf 10–11] — §6, Lemmas 6.1, 6.2. (batch 20)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-isometric-dimension-and-the-canonical-embedding-of-a-graph.html" title="Isometric dimension and the canonical embedding of a graph">O-isometric-dimension-and-the-canonical-embedding-of-a-graph</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-almost-all-graphs-are-neither-harmonious-nor-graceful.html" title="Almost all graphs are neither harmonious nor graceful">R-almost-all-graphs-are-neither-harmonious-nor-graceful</a> — the corpus’s other “almost all graphs” statement (<a class="ref wl-P" href="../papers/P-1980_07_harmonious.html" title="On additive bases and harmonious graphs">1980_07</a>), there by counting, here by an extension property.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1985_06_isometric.html">On Isometric Embeddings of Graphs</a></li><li><a class="wl wl-P" href="../papers/P-1988_03_isometric_embeddings.html">Isometric Embeddings of Graphs</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-extremal-and-structural-graph-theory.html">Extremal and structural graph theory</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-almost-all-graphs-are-neither-harmonious-nor-graceful.html">R-almost-all-graphs-are-neither-harmonious-nor-graceful</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-addressing-number-and-distance-inertia-of-random-graphs.html">Q-addressing-number-and-distance-inertia-of-random-graphs</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-isometric-dimension-and-the-canonical-embedding-of-a-graph.html">O-isometric-dimension-and-the-canonical-embedding-of-a-graph</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-18.html">Batch 18</a> · <a href="../method/batch-20.html">Batch 20</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

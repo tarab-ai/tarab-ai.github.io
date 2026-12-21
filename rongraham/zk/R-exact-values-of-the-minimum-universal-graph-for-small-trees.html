@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exact values of the minimum universal graph for small trees · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-exact-values-of-the-minimum-universal-graph-for-small-trees</span></p><h1>Exact values of the minimum universal graph for small trees</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1978_04_small_trees.html">P-1978_04_small_trees</a></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1978_04_small_trees.html" title="On graphs which contain all small trees">1978_04</a> Table I and pp.20–21 [pdf 7–8].) <span class="math inline">s(\mathcal T_n)</span> = least number of edges of a graph containing every tree with <span class="math inline">n</span> edges; <span class="math inline">\|G^*(n)\|</span> = edges of the graph given by the recursive apex construction.</p>
+<table>
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+</colgroup>
+<thead>
+<tr>
+<th><span class="math inline">n</span></th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">s(\mathcal T_n)</span> (paper)</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>4</td>
+<td>6</td>
+<td>8</td>
+<td>11</td>
+<td>13</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td><span class="math inline">\|G^*(n)\|</span> (paper)</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>4</td>
+<td>6</td>
+<td>8</td>
+<td>11</td>
+<td>14</td>
+<td>17</td>
+<td>21</td>
+<td>25</td>
+</tr>
+<tr>
+<td>degree-sequence bound (Theorem 1 with exact floors) [reader]</td>
+<td>–</td>
+<td>1</td>
+<td>2</td>
+<td>4</td>
+<td>5</td>
+<td>7</td>
+<td>9</td>
+<td>11</td>
+<td>13</td>
+<td>15</td>
+<td>17</td>
+</tr>
+<tr>
+<td><span class="math inline">s(\mathcal T_n;n+1)</span> [reader-computation]</td>
+<td>–</td>
+<td>–</td>
+<td>2</td>
+<td>4</td>
+<td>6</td>
+<td>8</td>
+<td>11</td>
+<td>13</td>
+<td><strong>16</strong></td>
+<td><strong>18</strong></td>
+<td>not computed</td>
+</tr>
+</tbody>
+</table>
+<p>In the paper: for <span class="math inline">n\le5</span> the construction is optimal by the degree bound plus one adjacency remark; <span class="math inline">n=6</span>: 10 edges are excluded by a case analysis (Fig. 4), and <span class="math inline">G^*(6)</span> has 11; <span class="math inline">n=7</span>: “the obvious lower bound of 12 can be increased to 13 by noting that any <span class="math inline">G\in\mathcal S(\mathcal T_7)</span> must contain the tree with degree sequence <span class="math inline">(4,4,1,1,1,1,1,1)</span>”; a 13-edge graph is drawn (Fig. 7), so the construction is no longer optimal from <span class="math inline">n=7</span>. All optimal examples have <span class="math inline">n+1</span> vertices.</p>
+<p>[reader-computation <code>check_78_04</code>] Method: a graph on <span class="math inline">n+1</span> vertices containing the star has a vertex <span class="math inline">x</span> joined to all others, and containing the path forces <span class="math inline">H=G-x</span> to contain two disjoint paths covering its <span class="math inline">n</span> vertices; enumerate <span class="math inline">H</span> by number of extra edges. Results: the paper’s values for <span class="math inline">n\le7</span> are confirmed; <span class="math inline">s(\mathcal T_8;9)=16</span> and no graph with <span class="math inline">\le15</span> edges on any number of vertices contains all 47 trees with 8 edges, so <strong><span class="math inline">s(\mathcal T_8)=16</span></strong>, attained by <span class="math inline">x+H</span> with <span class="math inline">E(H)=\{23,34,45,56,67,78,13,36\}</span>; <span class="math inline">s(\mathcal T_9;10)=18</span>, hence <span class="math inline">s(\mathcal T_9)\le18</span> (general lower bound not completed). Lower-bound searches over all graphs: <span class="math inline">\le10,12,15</span> edges for <span class="math inline">n=6,7,8</span>.</p>
+<p><strong>Context.</strong> The differences <span class="math inline">s(\mathcal T_n)-s(\mathcal T_{n-1})=1,1,2,2,2,3,2,3,2</span> for <span class="math inline">n=1..9</span> (the last from <span class="math inline">s(\mathcal T_9;10)</span>): the increments are still far from showing <span class="math inline">\log n</span> growth.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1978_04_small_trees.html" title="On graphs which contain all small trees">P-1978_04_small_trees</a> pp.19–21 [pdf 6–8] — Table I, Figs. 4–7</li>
+<li><a class="wl wl-P" href="../papers/P-1979_01_universal.html" title="On universal graphs">P-1979_01_universal</a> p.139 [pdf 4] — the question whether <span class="math inline">s(\mathcal T_n)=s(\mathcal T_n;n+1)</span> repeated, with a figure of small optimal graphs. (batch 12)</li>
+<li><a class="wl wl-P" href="../papers/P-1983_06_universal_trees.html" title="On Universal Graphs for Spanning Trees">P-1983_06_universal_trees</a> — [reader-computation] the 1983 construction is the complete graph for <span class="math inline">n\le10</span> vertices, so it says nothing in the range of the exact values. (batch 17)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-T" href="../zk/T-degree-sequence-domination-lower-bound.html" title="Degree sequence domination lower bound">T-degree-sequence-domination-lower-bound</a>, <a class="wl wl-R" href="../zk/R-universal-graphs-for-trees-between-half-n-log-n-and-n-to-the-one-plus-o-of-one.html" title="Universal graphs for trees between half n log n and n to the one plus o of one">R-universal-graphs-for-trees-between-half-n-log-n-and-n-to-the-one-plus-o-of-one</a></li>
+<li><code>partially-answers</code> → <a class="wl wl-Q" href="../zk/Q-is-the-minimum-universal-graph-for-trees-attained-on-n-plus-one-vertices.html" title="Is the minimum universal graph for trees attained on n plus one vertices">Q-is-the-minimum-universal-graph-for-trees-attained-on-n-plus-one-vertices</a> — yes for <span class="math inline">n\le8</span> [reader-computation].</li>
+<li><code>could-apply-to</code> → <a class="wl wl-Q" href="../zk/Q-is-the-minimum-universal-graph-for-trees-of-order-n-log-n.html" title="Is the minimum universal graph for trees of order n log n">Q-is-the-minimum-universal-graph-for-trees-of-order-n-log-n</a> — small exact values as test data for any conjectured optimal construction.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">3</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1978_04_small_trees.html">On graphs which contain all small trees</a></li><li><a class="wl wl-P" href="../papers/P-1979_01_universal.html">On universal graphs</a></li><li><a class="wl wl-P" href="../papers/P-1983_06_universal_trees.html">On Universal Graphs for Spanning Trees</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-extremal-and-structural-graph-theory.html">Extremal and structural graph theory</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">3</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-is-the-minimum-universal-graph-for-trees-asymptotic-to-half-n-log-n.html">Q-is-the-minimum-universal-graph-for-trees-asymptotic-to-half-n-log-n</a></li><li><a class="wl wl-Q" href="../zk/Q-is-the-minimum-universal-graph-for-trees-attained-on-n-plus-one-vertices.html">Q-is-the-minimum-universal-graph-for-trees-attained-on-n-plus-one-vertices</a></li><li><a class="wl wl-Q" href="../zk/Q-is-the-minimum-universal-graph-for-trees-of-order-n-log-n.html">Q-is-the-minimum-universal-graph-for-trees-of-order-n-log-n</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-universal-graphs-and-trees-for-all-trees-with-n-edges.html">O-universal-graphs-and-trees-for-all-trees-with-n-edges</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-chung.html">Fan R. K. Chung</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-12.html">Batch 12</a> · <a href="../method/batch-17.html">Batch 17</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

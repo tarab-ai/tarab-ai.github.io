@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Some of My Favorite Problems in Ramsey Theory · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="paper has-findings">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a class="here" href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#commentary">Commentary</a></li><li class="l3"><a href="#precis">Précis</a></li><li class="l3"><a href="#problem-map-status-against-the-zk">Problem map (status against the ZK)</a></li><li class="l3"><a href="#contributes">Contributes</a></li><li class="l3"><a href="#uses">Uses</a></li><li class="l3"><a href="#cites-own-earlier-work">Cites own earlier work</a></li><li class="l3"><a href="#links-typed-with-why">Links (typed, with why)</a></li><li class="l3"><a href="#readers-notes">Reader’s notes</a></li><li class="l3"><a href="#errata-found-by-reading">Errata found by reading</a></li><li class="l2"><a href="#findings">Findings</a></li><li class="l2"><a href="#connections">Connections</a></li><li class="l2"><a href="#backlinks">Linked from</a></li></ol></details></nav><article class="prose"><header class="bib"><p class="kicker"><a href="index.html">Papers</a> · <span class="mono">P-2007_04_favorite_problems</span> · survey</p><h1><span class="tex-auto">Some of My Favorite Problems in Ramsey Theory</span></h1><p class="authors">R. Graham</p><p class="venue">INTEGERS: Electronic J. Combin. Number Theory 7(2) (2007), #A15 (Proc. Integers Conference 2005 in honor of Tom Brown); text dated December 7, 2006 · 2007</p><p class="hubs"><a class="hub" href="../zk/H-ramsey-theory.html">Ramsey theory</a><a class="hub" href="../zk/H-erdos-conjectures.html">Conjectures and questions of Erdős taken up by Graham</a><a class="hub" href="../zk/H-discrete-geometry.html">Discrete and extremal geometry</a></p><p class="pdf"><a class="pdf-link" href="https://mathweb.ucsd.edu/~ronspubs/07_04_favorite_problems.pdf" rel="noopener">Original paper (PDF, UCSD)</a> <span class="muted small">on Graham’s publication page at UC San Diego</span></p></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><section class="commentary" aria-labelledby="commentary"><h2 id="commentary">Commentary</h2><p class="small muted">The project’s reading note on this paper, as written by the reader and extended by later batches.</p><dl class="meta"><dt>received</dt><dd>not printed (dated Dec 7, 2006)</dd><dt>promises</dt><dd><span class="muted">—</span></dd><dt>kind</dt><dd>survey</dd><dt>source</dt><dd>2007_04_favorite_problems.pdf</dd><dt>text quality</dt><dd>text</dd></dl><h3 id="precis">Précis</h3>
+<p>A problem list with prizes, in Graham’s mature style. It runs from classical Ramsey numbers (§2), Erdős–Szekeres (§2), partition regularity (§3) and the chromatic number of the plane (§4) to Euclidean Ramsey theory (§5), van der Waerden numbers (§6) and density Hales–Jewett (§7). Each problem is placed against the current state of the art (Conlon 2006, Croot 2003, Shelah–Soifer, Gowers). Compared with <a class="wl wl-P" href="../papers/P-2003_05_favorites.html" title="Finding Favorites">P-2003_05_favorites</a>’s sibling lists (<a class="wl wl-P" href="../papers/P-2004_04_openproblems.html" title="Open problems in Euclidean Ramsey Theory">P-2004_04_openproblems</a>, <a class="wl wl-P" href="../papers/P-1997_04_euclidean_ramsey.html" title="Euclidean Ramsey Theory (Handbook of Discrete and Computational Geometry, Chapter 11)">P-1997_04_euclidean_ramsey</a> 2nd ed.) the novelties are: the <strong>Pythagorean</strong> problem (Problem 6), the <strong>quantitative density Hales–Jewett</strong> problem, the restored $25 conjecture on 3-point sets, and the lowered Ramsey prizes.</p>
+<h3 id="problem-map-status-against-the-zk">Problem map (status against the ZK)</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>prize</th>
+<th>statement</th>
+<th>ZK note</th>
+<th>change since <a class="ref wl-P" href="../papers/P-1992_08_ramsey_roots.html" title="Roots of Ramsey Theory">1992_08</a> / <a class="ref wl-P" href="../papers/P-2004_04_openproblems.html" title="Open problems in Euclidean Ramsey Theory">2004_04</a></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>$100</td>
+<td><span class="math inline">\lim R(n)^{1/n}</span> exists</td>
+<td><a class="wl wl-Q" href="../zk/Q-classical-ramsey-numbers-exact-values-and-growth.html" title="Classical ramsey numbers exact values and growth">Q-classical-ramsey-numbers-exact-values-and-growth</a></td>
+<td>the prizes are $100/$250 here, vs. Erdős’s “$250/$500” in <a class="ref wl-P" href="../papers/P-1992_08_ramsey_roots.html" title="Roots of Ramsey Theory">1992_08</a>; Conlon’s <span class="math inline">R(n+1,n+1)\le\binom{2n}n n^{-c\log n/\log\log n}</span> is new</td>
+</tr>
+<tr>
+<td>2</td>
+<td>$250</td>
+<td>its value</td>
+<td>same</td>
+<td>—</td>
+</tr>
+<tr>
+<td>3</td>
+<td>$100</td>
+<td>constructive <span class="math inline">R(n)&gt;(1+c)^n</span></td>
+<td>same</td>
+<td>—</td>
+</tr>
+<tr>
+<td>4</td>
+<td>$1000</td>
+<td><span class="math inline">f(n)=2^{n-2}+1</span> (happy end)</td>
+<td><a class="wl wl-Q" href="../zk/Q-erdos-szekeres-happy-end-conjecture.html" title="Erdos szekeres happy end conjecture">Q-erdos-szekeres-happy-end-conjecture</a></td>
+<td>unchanged</td>
+</tr>
+<tr>
+<td>5</td>
+<td>$100</td>
+<td><span class="math inline">f(n)=o(4^n/\sqrt n)</span></td>
+<td><a class="wl wl-Q" href="../zk/Q-erdos-szekeres-number-is-at-most-four-minus-c-to-the-n.html" title="Erdos szekeres number is at most four minus c to the n">Q-erdos-szekeres-number-is-at-most-four-minus-c-to-the-n</a> (weaker form)</td>
+<td>new, smaller prize</td>
+</tr>
+<tr>
+<td>6</td>
+<td>$250</td>
+<td><span class="math inline">x^2+y^2=z^2</span> partition regular</td>
+<td><a class="wl wl-Q" href="../zk/Q-is-the-pythagorean-equation-partition-regular.html" title="Is the pythagorean equation partition regular">Q-is-the-pythagorean-equation-partition-regular</a> (new)</td>
+<td>first appearance; “open for about 30 years”</td>
+</tr>
+<tr>
+<td>7, 8</td>
+<td>$100, $250</td>
+<td><span class="math inline">\chi(E^2)\ge5</span>; <span class="math inline">\le6</span></td>
+<td><a class="wl wl-Q" href="../zk/Q-chromatic-number-of-euclidean-n-space.html" title="Chromatic number of euclidean n space">Q-chromatic-number-of-euclidean-n-space</a></td>
+<td>Shelah–Soifer ZF dependence added</td>
+</tr>
+<tr>
+<td>9</td>
+<td>$1000</td>
+<td>spherical ⇒ Ramsey</td>
+<td><a class="wl wl-Q" href="../zk/Q-is-every-spherical-set-ramsey.html" title="Is every spherical set ramsey">Q-is-every-spherical-set-ramsey</a></td>
+<td>unchanged</td>
+</tr>
+<tr>
+<td>10</td>
+<td>$100</td>
+<td>4-point subsets of a circle Ramsey</td>
+<td><a class="wl wl-Q" href="../zk/Q-is-every-four-point-subset-of-a-circle-ramsey.html" title="Is every four point subset of a circle ramsey">Q-is-every-four-point-subset-of-a-circle-ramsey</a></td>
+<td>unchanged</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>$25</td>
+<td>every 3-point <span class="math inline">T</span> avoidable by a 3-colouring of <span class="math inline">E^2</span></td>
+<td><a class="wl wl-Q" href="../zk/Q-is-any-three-point-set-avoidable-by-three-colourings-of-the-plane.html" title="Is any three point set avoidable by three colourings of the plane">Q-is-any-three-point-set-avoidable-by-three-colourings-of-the-plane</a></td>
+<td>back after its absence from <a class="ref wl-P" href="../papers/P-2004_04_openproblems.html" title="Open problems in Euclidean Ramsey Theory">2004_04</a></td>
+</tr>
+<tr>
+<td>C2</td>
+<td>$50</td>
+<td>every 2-colouring of <span class="math inline">E^2</span> has monochromatic copies of every 3-point set except equilateral triangles</td>
+<td><a class="wl wl-Q" href="../zk/Q-every-non-equilateral-triangle-is-monochromatic-in-every-two-colouring-of-the-plane.html" title="Every non equilateral triangle is monochromatic in every two colouring of the plane">Q-every-non-equilateral-triangle-is-monochromatic-in-every-two-colouring-of-the-plane</a></td>
+<td>“3-point set” now includes collinear triples</td>
+</tr>
+<tr>
+<td>Q</td>
+<td>—</td>
+<td>is 16 best for collinear triples (“perhaps 4, or even 3!”)</td>
+<td><a class="wl wl-Q" href="../zk/Q-can-four-and-sixteen-colours-for-degenerate-triangles-be-reduced.html" title="Can four and sixteen colours for degenerate triangles be reduced">Q-can-four-and-sixteen-colours-for-degenerate-triangles-be-reduced</a></td>
+<td><a class="ref wl-P" href="../papers/P-2004_04_openproblems.html" title="Open problems in Euclidean Ramsey Theory">2004_04</a> asked “could it be 2?”; now the guess is 3 or 4</td>
+</tr>
+<tr>
+<td>C</td>
+<td>$1000</td>
+<td><span class="math inline">W(n)&lt;2^{n^2}</span></td>
+<td><a class="wl wl-Q" href="../zk/Q-van-der-waerden-number-w-of-m-is-at-most-two-to-the-m-squared.html" title="Van der waerden number w of m is at most two to the m squared">Q-van-der-waerden-number-w-of-m-is-at-most-two-to-the-m-squared</a></td>
+<td>unchanged; Gowers’s prize “left me $1000 poorer” (<a class="wl wl-Q" href="../zk/Q-van-der-waerden-number-w-of-k-is-at-most-a-tower-of-k-twos.html" title="Van der waerden number w of k is at most a tower of k twos">Q-van-der-waerden-number-w-of-k-is-at-most-a-tower-of-k-twos</a>)</td>
+</tr>
+<tr>
+<td>P, W</td>
+<td>—</td>
+<td>any bound on <span class="math inline">N(\epsilon,t)</span>; warm-up <span class="math inline">t=3</span></td>
+<td><a class="wl wl-Q" href="../zk/Q-quantitative-bounds-for-density-hales-jewett.html" title="Quantitative bounds for density hales jewett">Q-quantitative-bounds-for-density-hales-jewett</a> (new)</td>
+<td>first appearance</td>
+</tr>
+</tbody>
+</table>
+<h3 id="contributes">Contributes</h3>
+<ul>
+<li><a class="wl wl-Q" href="../zk/Q-is-the-pythagorean-equation-partition-regular.html" title="Is the pythagorean equation partition regular">Q-is-the-pythagorean-equation-partition-regular</a></li>
+<li><a class="wl wl-Q" href="../zk/Q-quantitative-bounds-for-density-hales-jewett.html" title="Quantitative bounds for density hales jewett">Q-quantitative-bounds-for-density-hales-jewett</a></li>
+</ul>
+<h3 id="uses">Uses</h3>
+<ul>
+<li>Rödl (Brown–Rödl) and Croot on unit-fraction partition regularity; Conlon 2006; Gowers; Shelah’s primitive recursive van der Waerden bounds; Furstenberg–Katznelson; Sperner.</li>
+</ul>
+<h3 id="cites-own-earlier-work">Cites own earlier work</h3>
+<ul>
+<li>Erdős–Graham 1980 monograph <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a>; <em>Ramsey Theory</em> (GRS); EGMRSS Euclidean Ramsey I–III (<a class="wl wl-P" href="../papers/P-1973_02_euclidean_ramsey_i.html" title="Euclidean Ramsey Theorems. I">P-1973_02_euclidean_ramsey_i</a> …); <em>Rudiments</em>; Chung–Graham <em>Erdős on Graphs</em>.</li>
+</ul>
+<h3 id="links-typed-with-why">Links (typed, with why)</h3>
+<ul>
+<li><code>answers</code> (reported) → <a class="wl wl-Q" href="../zk/Q-partition-regularity-of-equations-in-unit-fractions.html" title="Partition regularity of equations in unit fractions">Q-partition-regularity-of-equations-in-unit-fractions</a> — p.4: “it was shown by Rödl that <span class="math inline">1/x+1/y=1/z</span> is partition regular”. This is the first question of <a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> §4, and it <strong>confirms in the corpus</strong> the <a class="ref" href="../method/batch-14.html">batch-14</a> priority-high reduction via <span class="math inline">u\mapsto L/u</span> (Brown–Rödl).</li>
+<li><code>answers</code> (reported) → <a class="wl wl-Q" href="../zk/Q-does-every-colouring-or-dense-set-of-integers-contain-unit-fractions-summing-to-one.html" title="Does every colouring or dense set of integers contain unit fractions summing to one">Q-does-every-colouring-or-dense-set-of-integers-contain-unit-fractions-summing-to-one</a> — p.4: Croot showed <span class="math inline">\sum_{x\in S}1/x=1</span> is partition regular, with <span class="math inline">S\subset[2,e^{167000r}]</span> for <span class="math inline">r</span> colours. This is the Erdős–Graham colouring question of <a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a>.</li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-is-the-pythagorean-equation-partition-regular.html" title="Is the pythagorean equation partition regular">Q-is-the-pythagorean-equation-partition-regular</a> ↔︎ <a class="wl wl-Q" href="../zk/Q-partition-regularity-of-equations-in-unit-fractions.html" title="Partition regularity of equations in unit fractions">Q-partition-regularity-of-equations-in-unit-fractions</a> — the “nonlinear” Rado problems, side by side in the text.</li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-counting-minimal-colourings-delta-is-additive-and-finite-or-continuum.html" title="Counting minimal colourings delta is additive and finite or continuum">Q-counting-minimal-colourings-delta-is-additive-and-finite-or-continuum</a> — the same months (Alexeev–Fox–Graham); Shelah–Soifer’s ZF-dependence of <span class="math inline">\chi(E^2)</span> is the Euclidean version of their ZF+LM result.</li>
+<li><code>generalizes</code> ← <a class="wl wl-P" href="../papers/P-2008_06_old_and_new.html" title="Old and New Problems and Results in Ramsey Theory">P-2008_06_old_and_new</a> — the expanded 2008 version: same prizes, adds off-diagonal Ramsey problems (Erdős $250 for <span class="math inline">R(4,n)</span>; Erdős/Burr; Erdős/Sós), Rado’s <span class="math inline">M(n)</span> challenge, the ZF+LM question and Hippler’s 208; numbers “Problem 7” twice. (batch 33)</li>
+</ul>
+<h3 id="readers-notes">Reader’s notes</h3>
+<ul>
+<li><strong>Partial answer to the 16-colour question.</strong> [reader-computation <code>check_07_04</code>] For collinear <span class="math inline">L=\{v_0,v_1,v_2\}</span> with <span class="math inline">|v_0v_1|:|v_1v_2|=p:r</span> rational in lowest terms, <span class="math inline">q=p+r</span>, colour <span class="math inline">x</span> by <span class="math inline">\lfloor\|x\|^2/h\rfloor\bmod 2q</span> with <span class="math inline">h=(p(a+b)^2-qa^2)/q</span>. The linear term cancels in <span class="math inline">r\|v_0\|^2+p\|v_2\|^2-q\|v_1\|^2=qh</span>. If all three colours agreed, the left side would be a multiple of <span class="math inline">2qh</span> plus an error in <span class="math inline">(-qh,qh)</span>, which is impossible. So <strong><span class="math inline">2q</span> colours suffice in every <span class="math inline">E^n</span></strong>: 4 for <span class="math inline">(1,1,2)</span> (the known value), 6 for ratio 1:2, 8 for 1:3, and fewer than 16 whenever <span class="math inline">p+r\le7</span>. Irrational ratios are not reached, and nothing here goes below 4. Possibly folklore. Tested on 36,000 random lines and adversarial values.</li>
+<li>Sperner check [reader-computation]: <span class="math inline">N(\epsilon,2)</span> is the least <span class="math inline">N</span> with <span class="math inline">\binom N{\lfloor N/2\rfloor}&lt;\epsilon2^N</span>, <span class="math inline">\approx2/(\pi\epsilon^2)</span>.</li>
+<li>The van der Waerden values <span class="math inline">W(3..6)=9,35,178,1132</span> sit between Berlekamp’s <span class="math inline">n2^n</span> and <span class="math inline">2^{n^2}</span> (trivial check).</li>
+<li>Status since 2007 [external — verify]: Problem 5 was settled by Suk (2017, <span class="math inline">f(n)\le2^{n+o(n)}</span>). The two-colour case of Problem 6 was settled by Heule–Kullmann–Marek (2016, SAT: 7825). Problem 7 was settled by de Grey (2018, <span class="math inline">\chi\ge5</span>). The density Hales–Jewett bounds came from Polymath (2009–12).</li>
+</ul>
+<h3 id="errata-found-by-reading">Errata found by reading</h3>
+<ul>
+<li>p.6: “<span class="math inline">W(n)\le W&#39;(n)</span>” style notation for Shelah’s bound not defined; Berlekamp sentence lacks its closing parenthesis (“(due to Berlekamp [2] has”). Trivial.</li>
+<li>§7 begins “This concept was first introduced in the seminal paper of Hales and Jewett” with no antecedent (a heading or sentence is missing at the top of p.7). Section 4’s heading “The Chromatic Number of the Plane” appears out of order at the foot of p.4. Layout only.</li>
+</ul></section><section class="findings" aria-labelledby="findings"><h2 id="findings">Findings <span class="muted">1</span></h2><p class="small muted">Rows of the <a href="../method/findings.html">findings ledger</a> that concern this paper, with their verification (V-NN) and literature (L-NN) verdicts.</p><ol class="findings-list"><li><a class="fnum" href="../method/findings.html#f-167">#167</a><div class="fbody"><p class="claim">confirmations: Rödl (via 2007_04) confirms batch 14 unit-fraction reduction; <a class="ref wl-P" href="../papers/P-2008_01_quasi_degrees.html" title="Quasi-random graphs with given degree sequences">2008_01</a> partly delivers <a class="ref wl-P" href="../papers/P-2002_03_quasi_sparse.html" title="Sparse Quasi-Random Graphs">2002_03</a>'s promised follow-up <span class="fkind">confirmation</span></p><p class="fstatus"><span class="sl">reported</span></p></div></li></ol></section><section class="connections" aria-labelledby="connections"><h2 id="connections">Connections</h2><figure class="minitl"><svg viewBox="0 0 640 90" role="img" aria-label="Connected papers by year"><line class="axis" x1="20" x2="620" y1="44" y2="44"/><line class="tick" x1="96.7" x2="96.7" y1="40" y2="48"/><text x="96.7" y="62">1970</text><line class="tick" x1="200.6" x2="200.6" y1="40" y2="48"/><text x="200.6" y="62">1980</text><line class="tick" x1="304.4" x2="304.4" y1="40" y2="48"/><text x="304.4" y="62">1990</text><line class="tick" x1="408.3" x2="408.3" y1="40" y2="48"/><text x="408.3" y="62">2000</text><line class="tick" x1="512.1" x2="512.1" y1="40" y2="48"/><text x="512.1" y="62">2010</text><line class="tick" x1="616.0" x2="616.0" y1="40" y2="48"/><text x="616.0" y="62">2020</text><a href="P-1980_11_number_theory.html"><circle class="dot-m" cx="200.6" cy="34" r="3.2"><title>1980 · Old and new problems and results in combinatorial number theory</title></circle></a><a href="P-1973_02_euclidean_ramsey_i.html"><circle class="dot-m" cx="127.9" cy="34" r="3.2"><title>1973 · Euclidean Ramsey Theorems. I</title></circle></a><a href="P-2008_06_old_and_new.html"><circle class="dot-f" cx="491.4" cy="54" r="3.2"><title>2008 · Old and New Problems and Results in Ramsey Theory</title></circle></a><a href="P-2007_02_minimal_colorings.html"><circle class="dot-f" cx="481.0" cy="54" r="3.2"><title>2007 · On minimal colorings without monochromatic solutions to a linear equation</title></circle></a><line class="self" x1="481.0" x2="481.0" y1="26" y2="62"/></svg><figcaption><span class="k k-m"></span>cited (Graham’s own references) <span class="k k-f"></span>found by the readers <span class="k k-ab"></span>strict uncited precedent (A/B)</figcaption></figure><div class="conn-group conn-cites"><h3>Cites (earlier papers it mentions) <span class="muted">2</span></h3><ul><li><a class="plink" href="P-1973_02_euclidean_ramsey_i.html"><span class="py">1973</span> <span class="tex-auto">Euclidean Ramsey Theorems. I</span></a> — <span class="why tex-auto">; *Ramsey Theory* (GRS); EGMRSS Euclidean Ramsey I–III ([[<a class="ref wl-P" href="../papers/P-1973_02_euclidean_ramsey_i.html" title="Euclidean Ramsey Theorems. I">P-1973_02_euclidean_ramsey_i</a>]] …); *Rudiments*; Chung–Graham *Erdős on Graphs*.</span></li><li><a class="plink" href="P-1980_11_number_theory.html"><span class="py">1980</span> <span class="tex-auto">Old and new problems and results in combinatorial number theory</span></a> — <span class="why tex-auto">; *Ramsey Theory* (GRS); EGMRSS Euclidean Ramsey I–III ([[<a class="ref wl-P" href="../papers/P-1973_02_euclidean_ramsey_i.html" title="Euclidean Ramsey Theorems. I">P-1973_02_euclidean_ramsey_i</a>]] …); *Rudiments*; Chung–Graham *Erdős on Graphs*.</span></li></ul></div><div class="conn-group conn-fout"><h3>Found links to earlier papers <span class="muted">1</span></h3><ul><li><span class="lt lt-analogy">analogous-to</span> <a class="plink" href="P-2007_02_minimal_colorings.html"><span class="py">2007</span> <span class="tex-auto">On minimal colorings without monochromatic solutions to a linear equation</span></a> — <span class="why tex-auto">the ZF+LM independence here parallels Shelah–Soifer's for $\chi(E^2)$ ([[P-2007_04_favorite_problems]] §4 mentions it in the same months).</span></li></ul></div><div class="conn-group conn-fin"><h3>Found links from later papers <span class="muted">1</span></h3><ul><li><span class="lt lt-general">generalizes</span> <a class="plink" href="P-2008_06_old_and_new.html"><span class="py">2008</span> <span class="tex-auto">Old and New Problems and Results in Ramsey Theory</span></a> — <span class="why tex-auto">the expanded 2008 version: same prizes, adds off-diagonal Ramsey problems (Erdős $250 for $R(4,n)$; Erdős/Burr; Erdős/Sós), Rado's $M(n)$ challenge, the ZF+LM question and Hippler's 208; numbers "Problem 7" twice. (batch 33)</span></li></ul></div></section><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2007_02_minimal_colorings.html">On minimal colorings without monochromatic solutions to a linear equation</a></li><li><a class="wl wl-P" href="../papers/P-2008_06_old_and_new.html">Old and New Problems and Results in Ramsey Theory</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-ramsey-theory.html">Ramsey theory</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-rado-theorem-on-ramsey-systems-of-linear-equations.html">R-rado-theorem-on-ramsey-systems-of-linear-equations</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">16</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-can-four-and-sixteen-colours-for-degenerate-triangles-be-reduced.html">Q-can-four-and-sixteen-colours-for-degenerate-triangles-be-reduced</a></li><li><a class="wl wl-Q" href="../zk/Q-chromatic-number-of-euclidean-n-space.html">Q-chromatic-number-of-euclidean-n-space</a></li><li><a class="wl wl-Q" href="../zk/Q-classical-ramsey-numbers-exact-values-and-growth.html">Q-classical-ramsey-numbers-exact-values-and-growth</a></li><li><a class="wl wl-Q" href="../zk/Q-density-version-of-the-hales-jewett-theorem.html">Q-density-version-of-the-hales-jewett-theorem</a></li><li><a class="wl wl-Q" href="../zk/Q-does-every-colouring-or-dense-set-of-integers-contain-unit-fractions-summing-to-one.html">Q-does-every-colouring-or-dense-set-of-integers-contain-unit-fractions-summing-to-one</a></li><li><a class="wl wl-Q" href="../zk/Q-erdos-szekeres-happy-end-conjecture.html">Q-erdos-szekeres-happy-end-conjecture</a></li><li><a class="wl wl-Q" href="../zk/Q-erdos-szekeres-number-is-at-most-four-minus-c-to-the-n.html">Q-erdos-szekeres-number-is-at-most-four-minus-c-to-the-n</a></li><li><a class="wl wl-Q" href="../zk/Q-every-non-equilateral-triangle-is-monochromatic-in-every-two-colouring-of-the-plane.html">Q-every-non-equilateral-triangle-is-monochromatic-in-every-two-colouring-of-the-plane</a></li><li><a class="wl wl-Q" href="../zk/Q-is-any-three-point-set-avoidable-by-three-colourings-of-the-plane.html">Q-is-any-three-point-set-avoidable-by-three-colourings-of-the-plane</a></li><li><a class="wl wl-Q" href="../zk/Q-is-every-four-point-subset-of-a-circle-ramsey.html">Q-is-every-four-point-subset-of-a-circle-ramsey</a></li><li><a class="wl wl-Q" href="../zk/Q-is-every-spherical-set-ramsey.html">Q-is-every-spherical-set-ramsey</a></li><li><a class="wl wl-Q" href="../zk/Q-is-the-pythagorean-equation-partition-regular.html">Q-is-the-pythagorean-equation-partition-regular</a></li><li><a class="wl wl-Q" href="../zk/Q-partition-regularity-of-equations-in-unit-fractions.html">Q-partition-regularity-of-equations-in-unit-fractions</a></li><li><a class="wl wl-Q" href="../zk/Q-quantitative-bounds-for-density-hales-jewett.html">Q-quantitative-bounds-for-density-hales-jewett</a></li><li><a class="wl wl-Q" href="../zk/Q-van-der-waerden-number-w-of-k-is-at-most-a-tower-of-k-twos.html">Q-van-der-waerden-number-w-of-k-is-at-most-a-tower-of-k-twos</a></li><li><a class="wl wl-Q" href="../zk/Q-van-der-waerden-number-w-of-m-is-at-most-two-to-the-m-squared.html">Q-van-der-waerden-number-w-of-m-is-at-most-two-to-the-m-squared</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/V-07.html">V-07</a> · <a href="../method/V-09.html">V-09</a> · <a href="../method/batch-32.html">Batch 32</a> · <a href="../method/batch-33.html">Batch 33</a> · <a href="../writings/portrait.html">Portrait</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

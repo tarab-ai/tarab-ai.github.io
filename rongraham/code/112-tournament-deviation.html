@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>112-tournament-deviation.py · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+
+</head>
+<body class="code">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a class="here" href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="code-page"><header class="doc-head"><p class="kicker"><a href="index.html">Code</a> · <span class="mono">brain/writing/code/112-tournament-deviation.py</span> · 87 lines</p><h1 class="mono-title">112-tournament-deviation.py</h1></header><pre class="docstring">#112 -- the deviation of a tournament (Chung-Graham, Quasi-random set systems, JAMS 1991, (10.1), p.184).
+
+dev T = n^-4 sum_{v0..v3} mu(v0,v1)mu(v1,v2)mu(v2,v3)mu(v3,v0) = n^-4 tr M^4, M = I + S, S skew +-1.
+Identity: n^4 dev T = n(n-1)(n-2)(n-3)/3 + n(n-1)(2n-9) + n - 32 (N_so + N_si), where N_so (N_si) is the
+number of 4-sets inducing a vertex dominating (dominated by) a 3-cycle.  Hence
+max_T dev T = 1/3 - 22/(3n^2) + 8/n^3 (n &gt;= 2), attained iff N_so = N_si = 0, and rho = 1/3.
+
+Checks: the four 4-vertex tournaments and their Hamiltonian-cycle sign sums; the identity for every
+labelled tournament with n &lt;= 6 (n &lt;= 5 with --quick) and for random tournaments up to n = 14; the
+maximum per n for n &lt;= 6 by exhaustion; transitive tournaments attain the formula.</pre><div class="run"><p><strong>Run</strong> from the repository root (Python 3, standard library only):</p><pre class="cmd">python3 brain/writing/code/112-tournament-deviation.py   # options: --quick</pre><p><a class="button" href="files/112-tournament-deviation.py" download>Download 112-tournament-deviation.py</a></p></div><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource python numberLines"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="co">#!/usr/bin/env python3</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-label="2"></a><span class="co">&quot;&quot;&quot;#112 -- the deviation of a tournament (Chung-Graham, Quasi-random set systems, JAMS 1991, (10.1), p.184).</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-label="3"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-label="4"></a><span class="co">dev T = n^-4 sum_{v0..v3} mu(v0,v1)mu(v1,v2)mu(v2,v3)mu(v3,v0) = n^-4 tr M^4, M = I + S, S skew +-1.</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-label="5"></a><span class="co">Identity: n^4 dev T = n(n-1)(n-2)(n-3)/3 + n(n-1)(2n-9) + n - 32 (N_so + N_si), where N_so (N_si) is the</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-label="6"></a><span class="co">number of 4-sets inducing a vertex dominating (dominated by) a 3-cycle.  Hence</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-label="7"></a><span class="co">max_T dev T = 1/3 - 22/(3n^2) + 8/n^3 (n &gt;= 2), attained iff N_so = N_si = 0, and rho = 1/3.</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-label="8"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-label="9"></a><span class="co">Checks: the four 4-vertex tournaments and their Hamiltonian-cycle sign sums; the identity for every</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-label="10"></a><span class="co">labelled tournament with n &lt;= 6 (n &lt;= 5 with --quick) and for random tournaments up to n = 14; the</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-label="11"></a><span class="co">maximum per n for n &lt;= 6 by exhaustion; transitive tournaments attain the formula.</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-label="12"></a><span class="co">&quot;&quot;&quot;</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-label="13"></a><span class="im">import</span> sys, itertools, random, time</span>
+<span id="cb1-14"><a href="#cb1-14" aria-label="14"></a><span class="im">from</span> fractions <span class="im">import</span> Fraction</span>
+<span id="cb1-15"><a href="#cb1-15" aria-label="15"></a>QUICK <span class="op">=</span> <span class="st">&quot;--quick&quot;</span> <span class="kw">in</span> sys.argv</span>
+<span id="cb1-16"><a href="#cb1-16" aria-label="16"></a>T0 <span class="op">=</span> time.time()</span>
+<span id="cb1-17"><a href="#cb1-17" aria-label="17"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-label="18"></a><span class="kw">def</span> tournaments(n):</span>
+<span id="cb1-19"><a href="#cb1-19" aria-label="19"></a>    pairs <span class="op">=</span> <span class="bu">list</span>(itertools.combinations(<span class="bu">range</span>(n), <span class="dv">2</span>))</span>
+<span id="cb1-20"><a href="#cb1-20" aria-label="20"></a>    <span class="cf">for</span> bits <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span> <span class="op">&lt;&lt;</span> <span class="bu">len</span>(pairs)):</span>
+<span id="cb1-21"><a href="#cb1-21" aria-label="21"></a>        mu <span class="op">=</span> [[<span class="dv">1</span> <span class="cf">if</span> i <span class="op">==</span> j <span class="cf">else</span> <span class="dv">0</span> <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(n)] <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n)]</span>
+<span id="cb1-22"><a href="#cb1-22" aria-label="22"></a>        <span class="cf">for</span> k, (i, j) <span class="kw">in</span> <span class="bu">enumerate</span>(pairs):</span>
+<span id="cb1-23"><a href="#cb1-23" aria-label="23"></a>            s <span class="op">=</span> <span class="dv">1</span> <span class="cf">if</span> bits <span class="op">&gt;&gt;</span> k <span class="op">&amp;</span> <span class="dv">1</span> <span class="cf">else</span> <span class="op">-</span><span class="dv">1</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-label="24"></a>            mu[i][j] <span class="op">=</span> s<span class="op">;</span> mu[j][i] <span class="op">=</span> <span class="op">-</span>s</span>
+<span id="cb1-25"><a href="#cb1-25" aria-label="25"></a>        <span class="cf">yield</span> mu</span>
+<span id="cb1-26"><a href="#cb1-26" aria-label="26"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-label="27"></a><span class="kw">def</span> tr4(mu):</span>
+<span id="cb1-28"><a href="#cb1-28" aria-label="28"></a>    n <span class="op">=</span> <span class="bu">len</span>(mu)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-label="29"></a>    M2 <span class="op">=</span> [[<span class="bu">sum</span>(mu[i][k] <span class="op">*</span> mu[k][j] <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(n)) <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(n)] <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n)]</span>
+<span id="cb1-30"><a href="#cb1-30" aria-label="30"></a>    <span class="cf">return</span> <span class="bu">sum</span>(M2[i][j] <span class="op">*</span> M2[j][i] <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n) <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(n))</span>
+<span id="cb1-31"><a href="#cb1-31" aria-label="31"></a></span>
+<span id="cb1-32"><a href="#cb1-32" aria-label="32"></a><span class="kw">def</span> wins(mu, i, j): <span class="cf">return</span> mu[i][j] <span class="op">==</span> <span class="op">-</span><span class="dv">1</span>          <span class="co"># arcs are the pairs with mu = -1 (p.183); either convention works</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-label="33"></a></span>
+<span id="cb1-34"><a href="#cb1-34" aria-label="34"></a><span class="kw">def</span> kind4(mu, X):</span>
+<span id="cb1-35"><a href="#cb1-35" aria-label="35"></a>    <span class="co">&quot;&quot;&quot;classify the 4-set X: &#39;tt&#39; transitive, &#39;strong&#39;, &#39;so&#39; (source + C3), &#39;si&#39; (sink + C3)&quot;&quot;&quot;</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-label="36"></a>    out <span class="op">=</span> {v: <span class="bu">sum</span>(wins(mu, v, w) <span class="cf">for</span> w <span class="kw">in</span> X <span class="cf">if</span> w <span class="op">!=</span> v) <span class="cf">for</span> v <span class="kw">in</span> X}</span>
+<span id="cb1-37"><a href="#cb1-37" aria-label="37"></a>    sc <span class="op">=</span> <span class="bu">sorted</span>(out.values())</span>
+<span id="cb1-38"><a href="#cb1-38" aria-label="38"></a>    <span class="cf">if</span> sc <span class="op">==</span> [<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>]: <span class="cf">return</span> <span class="st">&quot;tt&quot;</span></span>
+<span id="cb1-39"><a href="#cb1-39" aria-label="39"></a>    <span class="cf">if</span> sc <span class="op">==</span> [<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">2</span>]: <span class="cf">return</span> <span class="st">&quot;strong&quot;</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-label="40"></a>    <span class="cf">if</span> sc <span class="op">==</span> [<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">3</span>]: <span class="cf">return</span> <span class="st">&quot;so&quot;</span></span>
+<span id="cb1-41"><a href="#cb1-41" aria-label="41"></a>    <span class="cf">if</span> sc <span class="op">==</span> [<span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>]: <span class="cf">return</span> <span class="st">&quot;si&quot;</span></span>
+<span id="cb1-42"><a href="#cb1-42" aria-label="42"></a>    <span class="cf">raise</span> <span class="pp">AssertionError</span>(sc)</span>
+<span id="cb1-43"><a href="#cb1-43" aria-label="43"></a></span>
+<span id="cb1-44"><a href="#cb1-44" aria-label="44"></a><span class="kw">def</span> cyc_sum(mu, X):</span>
+<span id="cb1-45"><a href="#cb1-45" aria-label="45"></a>    a, b, c, d <span class="op">=</span> X</span>
+<span id="cb1-46"><a href="#cb1-46" aria-label="46"></a>    <span class="cf">return</span> <span class="bu">sum</span>(mu[p][q] <span class="op">*</span> mu[q][r] <span class="op">*</span> mu[r][s] <span class="op">*</span> mu[s][p] <span class="cf">for</span> (p, q, r, s) <span class="kw">in</span> ((a, b, c, d), (a, b, d, c), (a, c, b, d)))</span>
+<span id="cb1-47"><a href="#cb1-47" aria-label="47"></a></span>
+<span id="cb1-48"><a href="#cb1-48" aria-label="48"></a><span class="bu">print</span>(<span class="st">&quot;== 1. 4-vertex tournaments&quot;</span>)</span>
+<span id="cb1-49"><a href="#cb1-49" aria-label="49"></a>sig <span class="op">=</span> {}</span>
+<span id="cb1-50"><a href="#cb1-50" aria-label="50"></a><span class="cf">for</span> mu <span class="kw">in</span> tournaments(<span class="dv">4</span>):</span>
+<span id="cb1-51"><a href="#cb1-51" aria-label="51"></a>    sig.setdefault(kind4(mu, (<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>)), <span class="bu">set</span>()).add(cyc_sum(mu, (<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>)))</span>
+<span id="cb1-52"><a href="#cb1-52" aria-label="52"></a><span class="cf">assert</span> sig <span class="op">==</span> {<span class="st">&quot;tt&quot;</span>: {<span class="dv">1</span>}, <span class="st">&quot;strong&quot;</span>: {<span class="dv">1</span>}, <span class="st">&quot;so&quot;</span>: {<span class="op">-</span><span class="dv">3</span>}, <span class="st">&quot;si&quot;</span>: {<span class="op">-</span><span class="dv">3</span>}}</span>
+<span id="cb1-53"><a href="#cb1-53" aria-label="53"></a><span class="bu">print</span>(<span class="st">&quot;   sum of the three Hamiltonian 4-cycle signs: transitive +1, strong +1, source+C3 -3, sink+C3 -3&quot;</span>)</span>
+<span id="cb1-54"><a href="#cb1-54" aria-label="54"></a></span>
+<span id="cb1-55"><a href="#cb1-55" aria-label="55"></a><span class="kw">def</span> formula(n, nbad): <span class="cf">return</span> n <span class="op">*</span> (n <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> (n <span class="op">-</span> <span class="dv">2</span>) <span class="op">*</span> (n <span class="op">-</span> <span class="dv">3</span>) <span class="op">//</span> <span class="dv">3</span> <span class="op">+</span> n <span class="op">*</span> (n <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> (<span class="dv">2</span> <span class="op">*</span> n <span class="op">-</span> <span class="dv">9</span>) <span class="op">+</span> n <span class="op">-</span> <span class="dv">32</span> <span class="op">*</span> nbad</span>
+<span id="cb1-56"><a href="#cb1-56" aria-label="56"></a></span>
+<span id="cb1-57"><a href="#cb1-57" aria-label="57"></a><span class="bu">print</span>(<span class="st">&quot;== 2. the identity&quot;</span>)</span>
+<span id="cb1-58"><a href="#cb1-58" aria-label="58"></a>nmax <span class="op">=</span> <span class="dv">5</span> <span class="cf">if</span> QUICK <span class="cf">else</span> <span class="dv">6</span></span>
+<span id="cb1-59"><a href="#cb1-59" aria-label="59"></a><span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, nmax <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb1-60"><a href="#cb1-60" aria-label="60"></a>    best <span class="op">=</span> <span class="va">None</span><span class="op">;</span> cnt <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb1-61"><a href="#cb1-61" aria-label="61"></a>    <span class="cf">for</span> mu <span class="kw">in</span> tournaments(n):</span>
+<span id="cb1-62"><a href="#cb1-62" aria-label="62"></a>        nbad <span class="op">=</span> <span class="bu">sum</span>(kind4(mu, X) <span class="kw">in</span> (<span class="st">&quot;so&quot;</span>, <span class="st">&quot;si&quot;</span>) <span class="cf">for</span> X <span class="kw">in</span> itertools.combinations(<span class="bu">range</span>(n), <span class="dv">4</span>))</span>
+<span id="cb1-63"><a href="#cb1-63" aria-label="63"></a>        t <span class="op">=</span> tr4(mu)<span class="op">;</span> <span class="cf">assert</span> t <span class="op">==</span> formula(n, nbad)<span class="op">;</span> cnt <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb1-64"><a href="#cb1-64" aria-label="64"></a>        best <span class="op">=</span> t <span class="cf">if</span> best <span class="kw">is</span> <span class="va">None</span> <span class="cf">else</span> <span class="bu">max</span>(best, t)</span>
+<span id="cb1-65"><a href="#cb1-65" aria-label="65"></a>    mx <span class="op">=</span> Fraction(best, n <span class="op">**</span> <span class="dv">4</span>)</span>
+<span id="cb1-66"><a href="#cb1-66" aria-label="66"></a>    <span class="cf">if</span> n <span class="op">&gt;=</span> <span class="dv">2</span>: <span class="cf">assert</span> mx <span class="op">==</span> Fraction(<span class="dv">1</span>, <span class="dv">3</span>) <span class="op">-</span> Fraction(<span class="dv">22</span>, <span class="dv">3</span> <span class="op">*</span> n <span class="op">*</span> n) <span class="op">+</span> Fraction(<span class="dv">8</span>, n <span class="op">**</span> <span class="dv">3</span>) <span class="op">&lt;</span> Fraction(<span class="dv">1</span>, <span class="dv">3</span>)</span>
+<span id="cb1-67"><a href="#cb1-67" aria-label="67"></a>    <span class="bu">print</span>(<span class="st">&quot;   n = </span><span class="sc">%d</span><span class="st">: identity holds for all </span><span class="sc">%5d</span><span class="st"> labelled tournaments; max dev = </span><span class="sc">%s</span><span class="st">&quot;</span> <span class="op">%</span> (n, cnt, mx))</span>
+<span id="cb1-68"><a href="#cb1-68" aria-label="68"></a>rng <span class="op">=</span> random.Random(<span class="dv">112</span>)</span>
+<span id="cb1-69"><a href="#cb1-69" aria-label="69"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">60</span> <span class="cf">if</span> QUICK <span class="cf">else</span> <span class="dv">300</span>):</span>
+<span id="cb1-70"><a href="#cb1-70" aria-label="70"></a>    n <span class="op">=</span> rng.randint(<span class="dv">7</span>, <span class="dv">14</span>)</span>
+<span id="cb1-71"><a href="#cb1-71" aria-label="71"></a>    mu <span class="op">=</span> [[<span class="dv">1</span> <span class="cf">if</span> i <span class="op">==</span> j <span class="cf">else</span> <span class="dv">0</span> <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(n)] <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n)]</span>
+<span id="cb1-72"><a href="#cb1-72" aria-label="72"></a>    <span class="cf">for</span> i, j <span class="kw">in</span> itertools.combinations(<span class="bu">range</span>(n), <span class="dv">2</span>):</span>
+<span id="cb1-73"><a href="#cb1-73" aria-label="73"></a>        s <span class="op">=</span> rng.choice((<span class="dv">1</span>, <span class="op">-</span><span class="dv">1</span>))<span class="op">;</span> mu[i][j] <span class="op">=</span> s<span class="op">;</span> mu[j][i] <span class="op">=</span> <span class="op">-</span>s</span>
+<span id="cb1-74"><a href="#cb1-74" aria-label="74"></a>    nbad <span class="op">=</span> <span class="bu">sum</span>(kind4(mu, X) <span class="kw">in</span> (<span class="st">&quot;so&quot;</span>, <span class="st">&quot;si&quot;</span>) <span class="cf">for</span> X <span class="kw">in</span> itertools.combinations(<span class="bu">range</span>(n), <span class="dv">4</span>))</span>
+<span id="cb1-75"><a href="#cb1-75" aria-label="75"></a>    <span class="cf">assert</span> tr4(mu) <span class="op">==</span> formula(n, nbad)</span>
+<span id="cb1-76"><a href="#cb1-76" aria-label="76"></a><span class="bu">print</span>(<span class="st">&quot;   identity holds on random tournaments with 7 &lt;= n &lt;= 14&quot;</span>)</span>
+<span id="cb1-77"><a href="#cb1-77" aria-label="77"></a></span>
+<span id="cb1-78"><a href="#cb1-78" aria-label="78"></a><span class="bu">print</span>(<span class="st">&quot;== 3. transitive tournaments&quot;</span>)</span>
+<span id="cb1-79"><a href="#cb1-79" aria-label="79"></a><span class="cf">for</span> n <span class="kw">in</span> (<span class="dv">10</span>, <span class="dv">30</span>, <span class="dv">60</span>):</span>
+<span id="cb1-80"><a href="#cb1-80" aria-label="80"></a>    mu <span class="op">=</span> [[<span class="dv">1</span> <span class="cf">if</span> i <span class="op">==</span> j <span class="cf">else</span> (<span class="op">-</span><span class="dv">1</span> <span class="cf">if</span> i <span class="op">&lt;</span> j <span class="cf">else</span> <span class="dv">1</span>) <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(n)] <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n)]</span>
+<span id="cb1-81"><a href="#cb1-81" aria-label="81"></a>    d <span class="op">=</span> Fraction(tr4(mu), n <span class="op">**</span> <span class="dv">4</span>)</span>
+<span id="cb1-82"><a href="#cb1-82" aria-label="82"></a>    <span class="cf">assert</span> d <span class="op">==</span> Fraction(<span class="dv">1</span>, <span class="dv">3</span>) <span class="op">-</span> Fraction(<span class="dv">22</span>, <span class="dv">3</span> <span class="op">*</span> n <span class="op">*</span> n) <span class="op">+</span> Fraction(<span class="dv">8</span>, n <span class="op">**</span> <span class="dv">3</span>)</span>
+<span id="cb1-83"><a href="#cb1-83" aria-label="83"></a>    <span class="bu">print</span>(<span class="st">&quot;   n = </span><span class="sc">%d</span><span class="st">: dev = </span><span class="sc">%.6f</span><span class="st">&quot;</span> <span class="op">%</span> (n, <span class="bu">float</span>(d)))</span>
+<span id="cb1-84"><a href="#cb1-84" aria-label="84"></a><span class="cf">assert</span> Fraction(formula(<span class="dv">1</span>, <span class="dv">0</span>), <span class="dv">1</span>) <span class="op">==</span> <span class="dv">1</span></span>
+<span id="cb1-85"><a href="#cb1-85" aria-label="85"></a><span class="bu">print</span>(<span class="st">&quot;   n = 1: dev = 1 (the one-vertex tournament must be excluded from the supremum)&quot;</span>)</span>
+<span id="cb1-86"><a href="#cb1-86" aria-label="86"></a><span class="bu">print</span>(<span class="st">&quot;PASS: #112 max dev T(n) = 1/3 - 22/(3n^2) + 8/n^3 for n &gt;= 2, so rho = 1/3 (</span><span class="sc">%.1f</span><span class="st">s)&quot;</span> <span class="op">%</span> (time.time() <span class="op">-</span> T0))</span></code></pre></div></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+
+<script src="../js/site.js" defer></script>
+</body>
+</html>

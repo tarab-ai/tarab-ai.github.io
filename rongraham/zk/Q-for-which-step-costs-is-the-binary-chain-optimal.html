@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For which step costs is the binary chain optimal · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-for-which-step-costs-is-the-binary-chain-optimal</span></p><h1>For which step costs is the binary chain optimal</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1978_11_addition_chains.html">P-1978_11_addition_chains</a></dd><dt>status</dt><dd>open</dd></dl><p><strong>Statement.</strong> Let the cost of a chain be <span class="math inline">\sum_k\lambda(a_k,b_k)</span> for a function <span class="math inline">\lambda:\mathbb Z\times\mathbb Z\to\mathbb R</span>. “It would be interesting to know for which <span class="math inline">\lambda</span> the ‘binary representation’ chain to <span class="math inline">n</span> is always optimal. This is the case for example for <span class="math inline">\lambda(x,y)=(x+1)(y+1)</span> (see [2]), but it is not the case for <span class="math inline">\lambda(x,y)=x+y</span>.” (<a class="ref wl-P" href="../papers/P-1978_11_addition_chains.html" title="Addition chains with multiplicative cost">1978_11</a> p.119 [pdf 5].) The theorem of the paper is the case <span class="math inline">\lambda=xy</span>.</p>
+<p><strong>Context.</strong> <span class="math inline">\lambda</span> models the cost of multiplying an <span class="math inline">a</span>-block number by a <span class="math inline">b</span>-block number; <span class="math inline">xy</span> is schoolbook multiplication, a constant is the classical addition-chain problem.</p>
+<p><strong>Reader’s findings</strong> [reader-computation <code>check_78_11</code>], by exhaustive search over all chains. “Binary chain” means the chain of <span class="math inline">g</span>’s recursion with the cheaper of the two ways of doing <span class="math inline">n\to2n+1</span>.</p>
+<ol type="1">
+<li><span class="math inline">\lambda=1</span> and <span class="math inline">\lambda=x+y</span>: first failure at <span class="math inline">n=15</span>.</li>
+<li><span class="math inline">\lambda=(x+1)(y+1)</span>: <strong>fails at <span class="math inline">n=15</span></strong> (binary 126; the chain <span class="math inline">1,2,3,6,9,15</span> costs 124), contrary to the paper’s remark. <span class="math inline">\lambda=(dx+1)(dy+1)</span>, <span class="math inline">d=2,3,4,5,10</span>: no failure for <span class="math inline">n\le48</span>.</li>
+<li>The family <span class="math inline">\lambda=(xy)^\alpha</span>:
+<ul>
+<li><span class="math inline">\alpha&gt;1</span>: the binary chain fails for all large <span class="math inline">n\equiv2\pmod4</span>. Reason [reader’s sketch]: for <span class="math inline">n=4j+2</span> compare ending <span class="math inline">\ldots,2j+1,4j+2</span> with ending <span class="math inline">\ldots,2j,4j,4j+1,4j+2</span>; the difference is <span class="math inline">(2j+1)^{2\alpha}-(2j)^{2\alpha}-O(j^\alpha)\sim2\alpha(2j)^{2\alpha-1}</span>, positive for large <span class="math inline">j</span> when <span class="math inline">2\alpha-1&gt;\alpha</span>. First failures: <span class="math inline">n=4</span> (<span class="math inline">\alpha=2</span>), 6 (<span class="math inline">1.5</span>), 14 (<span class="math inline">1.2</span>), 30 (<span class="math inline">1.15</span>), 110 (<span class="math inline">1.1</span>); for <span class="math inline">\alpha=1.05</span> the comparison turns at <span class="math inline">n=6278</span>.</li>
+<li><span class="math inline">\alpha_0&lt;\alpha\le1</span>, where <span class="math inline">\alpha_0=0.70160\ldots</span> is the root of <span class="math inline">3^\alpha+7^\alpha+12^\alpha+56^\alpha=6^\alpha+25^\alpha+50^\alpha</span>: no failure found (<span class="math inline">n\le128</span> at <span class="math inline">\alpha=0.7025</span>; <span class="math inline">n\le96</span> at <span class="math inline">0.75, 0.9, 1</span>).</li>
+<li><span class="math inline">\alpha&lt;\alpha_0</span>: fails at <span class="math inline">n=15</span> (the chain <span class="math inline">1,2,3,5,10,15</span>).</li>
+</ul>
+So <span class="math inline">\alpha=1</span> is the largest exponent for which the theorem can hold: the result is sharp on that side. Conjecture [reader’s inference]: within this family the binary chain is always optimal exactly for <span class="math inline">\alpha_0\le\alpha\le1</span>. A Karatsuba-type cost, exponent <span class="math inline">\log_23/2\approx0.79</span> per factor, lies inside the window; a nearly linear cost (<span class="math inline">\alpha\to\frac12</span>) lies outside. (The model <span class="math inline">(ab)^\alpha</span> for unbalanced operands is a simplification.)</li>
+</ol>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1978_11_addition_chains.html" title="Addition chains with multiplicative cost">P-1978_11_addition_chains</a> — posed</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>partially-answers</code> ← <a class="wl wl-R" href="../zk/R-binary-addition-chains-minimize-multiplicative-cost.html" title="Binary addition chains minimize multiplicative cost">R-binary-addition-chains-minimize-multiplicative-cost</a> (<span class="math inline">\lambda=xy</span>)</li>
+<li><code>could-apply-to</code> ← <a class="wl wl-T" href="../zk/T-two-point-difference-inequality-as-induction-hypothesis.html" title="Two point difference inequality as induction hypothesis">T-two-point-difference-inequality-as-induction-hypothesis</a> — hypothesis: for <span class="math inline">\alpha_0\le\alpha&lt;1</span> a difference inequality <span class="math inline">f(n)-f(x)\ge D_\alpha(n,x)</span> with <span class="math inline">D_\alpha</span> fitted to the binary recursion should be provable the same way; the obstruction is that for <span class="math inline">\alpha\ne1</span> the last-step cost no longer telescopes exactly, so slack must be shown rather than equality.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1978_11_addition_chains.html" title="Addition chains with multiplicative cost">P-1978_11_addition_chains</a>, <a class="wl wl-R" href="../zk/R-binary-addition-chains-minimize-multiplicative-cost.html" title="Binary addition chains minimize multiplicative cost">R-binary-addition-chains-minimize-multiplicative-cost</a>, <a class="wl wl-T" href="../zk/T-two-point-difference-inequality-as-induction-hypothesis.html" title="Two point difference inequality as induction hypothesis">T-two-point-difference-inequality-as-induction-hypothesis</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1978_11_addition_chains.html">Addition chains with multiplicative cost</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-combinatorial-algorithms.html">Combinatorial algorithms and generation</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-binary-addition-chains-minimize-multiplicative-cost.html">R-binary-addition-chains-minimize-multiplicative-cost</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

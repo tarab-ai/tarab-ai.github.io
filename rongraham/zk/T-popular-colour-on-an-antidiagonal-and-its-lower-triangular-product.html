@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Popular colour on an antidiagonal and its lower triangular product · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-T">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="techniques.html">Techniques</a> · <span class="mono">T-popular-colour-on-an-antidiagonal-and-its-lower-triangular-product</span></p><h1>Popular colour on an antidiagonal and its lower triangular product</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2006_03_righttriangles.html">P-2006_03_righttriangles</a></dd></dl><p><strong>Statement.</strong> To force a monochromatic corner <span class="math inline">\{(x,y),(x+d,y),(x,y+d)\}</span>:</p>
+<ol type="1">
+<li>Take the colour class <span class="math inline">P</span> that is most popular on an antidiagonal <span class="math inline">x+y=s</span>.</li>
+<li>For two points <span class="math inline">(x_i,y_i),(x_j,y_j)\in P</span> with <span class="math inline">x_i&lt;x_j</span>, the point <span class="math inline">(x_i,y_j)</span> completes a corner with them. So the <em>lower-triangular Cartesian product</em> <span class="math inline">T=\{(x_i,y_j):i&lt;j\}</span> avoids that colour, or we are done.</li>
+<li><span class="math inline">T</span> has <span class="math inline">\binom{|P|}2</span> points on fewer than <span class="math inline">N</span> antidiagonals, so some antidiagonal carries <span class="math inline">\binom{|P|}2/N</span> of them, coloured with the remaining colours.</li>
+<li>Recurse on that antidiagonal with the next most popular colour. After <span class="math inline">r</span> steps all colours are excluded from a nonempty set, a contradiction.</li>
+</ol>
+<p>The losses are quadratic-over-<span class="math inline">N</span> at each step: <span class="math inline">s_{i+1}\ge\binom{s_i}2/((r-i)N)</span>. Hence <span class="math inline">N=(2r)^{2^r}</span> suffices, i.e. <span class="math inline">r\sim\log\log N</span> colours (Lemma 3).</p>
+<p><strong>Context.</strong> A colour-focusing argument in which each focus is a Cartesian product rather than a progression. The paper says it extends to 3-APs in <span class="math inline">\mathbb Z_p</span> and to affine lines in <span class="math inline">GF(3)^n</span>, and with more care to counting (Theorem 4).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2006_03_righttriangles.html" title="Monochromatic Equilateral Right Triangles on the Integer Grid">P-2006_03_righttriangles</a> [pdf 2–3] (batch 31).</li>
+<li><a class="wl wl-P" href="../papers/P-2010_01_cube.html" title="Some Ramsey-type results for the n-cube">P-2010_01_cube</a> pp.190–194 [pdf 2–6] — transplanted to <span class="math inline">D(n)=\{0,1\}^n\times\{0,1\}^n</span> (lines <span class="math inline">L(I,C)</span> replace antidiagonals; <span class="math inline">\sum_{t&lt;n/3}\binom nt&lt;1.9^n</span> controls the grid sizes), and to <span class="math inline">A\times B</span> with small sumset (lines of slope <span class="math inline">-1</span>). (batch 34)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>proves</code> → <a class="wl wl-R" href="../zk/R-monochromatic-corner-with-loglog-n-colours.html" title="Monochromatic corner with loglog n colours">R-monochromatic-corner-with-loglog-n-colours</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-monochromatic-two-point-boxes-in-a-coloured-product-iterated.html" title="Monochromatic two point boxes in a coloured product iterated">T-monochromatic-two-point-boxes-in-a-coloured-product-iterated</a>
+<ul>
+<li>Also an iteration inside products. There the boxes are forced; here the products are forced to avoid colours.</li>
+</ul></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2006_03_righttriangles.html">Monochromatic Equilateral Right Triangles on the Integer Grid</a></li><li><a class="wl wl-P" href="../papers/P-2010_01_cube.html">Some Ramsey-type results for the n-cube</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-ramsey-theory.html">Ramsey theory</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-monochromatic-binary-trees-and-self-crossing-paths-in-coloured-cube-diagonals.html">R-monochromatic-binary-trees-and-self-crossing-paths-in-coloured-cube-diagonals</a></li><li><a class="wl wl-R" href="../zk/R-monochromatic-corner-with-loglog-n-colours.html">R-monochromatic-corner-with-loglog-n-colours</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-monochromatic-two-point-boxes-in-a-coloured-product-iterated.html">T-monochromatic-two-point-boxes-in-a-coloured-product-iterated</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-31.html">Batch 31</a> · <a href="../method/batch-34.html">Batch 34</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

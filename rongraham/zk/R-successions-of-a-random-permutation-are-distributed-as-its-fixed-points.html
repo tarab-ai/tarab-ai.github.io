@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Successions of a random permutation are distributed as its fixed points · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-successions-of-a-random-permutation-are-distributed-as-its-fixed-points</span></p><h1>Successions of a random permutation are distributed as its fixed points</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2014_05_pairs.html">P-2014_05_pairs</a></dd></dl><p><strong>Statement.</strong> (Diaconis–Evans–Graham 2014, Theorem 1.1 (due to J. Pitman), p.104 [pdf 3].) For uniform <span class="math inline">\pi\in S_n</span>, <span class="math inline">S_n=\{k\in[n-1]:\pi(k+1)=\pi(k)+1\}</span> and <span class="math inline">T_n=\{k\in[n-1]:\pi(k)=k\}</span> have the same distribution as random subsets of <span class="math inline">[n-1]</span>. Both are exchangeable, and <span class="math inline">\#S_n\Rightarrow</span> Poisson(1).</p>
+<p><strong>Refinements.</strong></p>
+<ul>
+<li>Theorem 4.1 (p.109 [pdf 8]): for each <span class="math inline">h</span>, writing <span class="math inline">\rho\pi</span> in Foata’s cycle form and erasing the parentheses gives a bijection that carries <span class="math inline">\{k\le n-h:\pi(k)=k\}</span> to <span class="math inline">\{k:\hat\sigma^{-1}(k+h)=\hat\sigma^{-1}(k)+1\}</span>.</li>
+<li>Remark 4.3 (p.110 [pdf 9]): <span class="math inline">P\{\#\{k:\pi^{-1}(k+h)=\pi^{-1}(k)+1\}=m\}=\sum_{\ell=m}^{m+h}\big(\frac1{\ell!}\sum_{k=0}^{n-\ell}\frac{(-1)^k}{k!}\big)\binom{n-h}m\binom h{\ell-m}/\binom n\ell</span>. [ocr-reconstructed; confirmed by computation]</li>
+<li>Proposition 5.1 (circular successions, p.110): <span class="math inline">P\{\#U_n=m\}=\frac1{m!}\Big(\sum_{h=0}^{n-m-1}\frac{(-1)^h}{h!}\frac n{n-m-h}+(-1)^{n-m}\frac n{(n-m)!}\Big)</span>.</li>
+</ul>
+<p>[reader-computation <code>check_14_05</code>] All of the above checked exhaustively (<span class="math inline">n\le7</span> or 8).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2014_05_pairs.html" title="Unseparated pairs and fixed points in random permutations">P-2014_05_pairs</a> pp.104–115 [pdf 3–14] — three proofs; generalizations</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-T" href="../zk/T-generating-tree-by-inserting-the-largest-element.html" title="Generating tree by inserting the largest element">T-generating-tree-by-inserting-the-largest-element</a> — §3’s chain inserts <span class="math inline">n</span> into a permutation of <span class="math inline">[n-1]</span>.</li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-drops-and-descents-of-permutations-are-equidistributed.html" title="Drops and descents of permutations are equidistributed">R-drops-and-descents-of-permutations-are-equidistributed</a> — the same Foata transformation, used for another pair of statistics.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2014_05_pairs.html">Unseparated pairs and fixed points in random permutations</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-combinatorial-probability.html">Combinatorial identities behind probability theorems</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-drops-and-descents-of-permutations-are-equidistributed.html">R-drops-and-descents-of-permutations-are-equidistributed</a></li><li><a class="wl wl-R" href="../zk/R-fixed-points-of-a-random-commutator-are-asymptotically-poisson.html">R-fixed-points-of-a-random-commutator-are-asymptotically-poisson</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-pitman.html">Jim Pitman</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-37.html">Batch 37</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

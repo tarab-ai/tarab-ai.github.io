@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Largest v with no integer between u and v composed of primes dividing uv · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-largest-v-with-no-integer-between-u-and-v-composed-of-primes-dividing-uv</span></p><h1>Largest v with no integer between u and v composed of primes dividing uv</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">P-1980_11_number_theory</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus (as of 1980_11)</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> p.91 [pdf 87], §9.) “Given <span class="math inline">u</span>, let <span class="math inline">v=f(u)</span> be the largest integer such that no <span class="math inline">m\in(u,v)</span> is composed entirely of primes dividing <span class="math inline">uv</span>. Estimate <span class="math inline">f(u)</span>.”</p>
+<p><strong>Context.</strong> [reader’s inference] For every prime <span class="math inline">p\mid u</span> the least power of <span class="math inline">p</span> exceeding <span class="math inline">u</span> is such an <span class="math inline">m</span> unless <span class="math inline">v</span> does not exceed it, so <span class="math inline">f(u)\le\min_{p\mid u}p^{\lfloor\log_pu\rfloor+1}\le u\cdot\min_{p\mid u}p</span>; in particular <span class="math inline">f(u)&lt;2u</span> for even <span class="math inline">u</span>, and <span class="math inline">f(p^a)=p^{a+1}</span>. [reader-computation <code>check_80_11_f_u</code>] <span class="math inline">f(u)</span> for <span class="math inline">u=2,\dots,30</span>: <span class="math inline">4,9,8,25,8,49,16,27,16,121,16,169,16,25,32,289,24,361,25,27,32,529,27,125,32,81,32,841,32</span>. For primes <span class="math inline">f(p)=p^2</span> (checked for <span class="math inline">p\le59</span>); for composite <span class="math inline">u\le60</span>, <span class="math inline">1.07\le f(u)/u\le7</span> (<span class="math inline">f(45)=75</span>, <span class="math inline">f(48)=54</span>, <span class="math inline">f(60)=64</span>). So <span class="math inline">f</span> oscillates between <span class="math inline">u^{1+o(1)}</span> and <span class="math inline">u^2</span>; the open part is its behaviour for <span class="math inline">u</span> all of whose prime factors are large.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> p.91 [pdf 87] — stated (§9)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-largest-m-such-that-every-integer-up-to-m-is-a-sum-of-two-n-smooth-numbers.html" title="Largest m such that every integer up to m is a sum of two n smooth numbers">Q-largest-m-such-that-every-integer-up-to-m-is-a-sum-of-two-n-smooth-numbers</a> — gaps between integers composed of a prescribed set of primes.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

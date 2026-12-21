@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fishburn domination cycles in linear extension majority graphs · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-fishburn-domination-cycles-in-linear-extension-majority-graphs</span></p><h1>Fishburn domination cycles in linear extension majority graphs</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1982_03_partial_orders.html">P-1982_03_partial_orders</a></dd><dt>status</dt><dd>open <span class="meta-c">(1) answered by the reader's computation: 9 elements; (2), (3) open in the corpus</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1982_03_partial_orders.html" title="Linear Extensions of Partial Orders and the FKG Inequality">1982_03</a> Remark 3, p.233 [pdf 21]; <a class="ref wl-P" href="../papers/P-1982_09_fkg_inequality.html" title="Applications of the FKG Inequality and Its Relatives">1982_09</a> does not repeat it.) For <span class="math inline">x,y</span> in a partially ordered set <span class="math inline">X</span> on <span class="math inline">n</span> elements say <span class="math inline">x</span> <em>dominates</em> <span class="math inline">y</span> (<span class="math inline">x\succ y</span>) if more linear extensions <span class="math inline">\lambda</span> have <span class="math inline">\lambda(x)&gt;\lambda(y)</span> than <span class="math inline">\lambda(y)&gt;\lambda(x)</span>. Fishburn showed that cycles <span class="math inline">x\succ y\succ z\succ x</span> are possible — “the smallest such <span class="math inline">X</span> known has 31 elements” — and constructed <span class="math inline">X</span> in which every vertex of the domination graph <span class="math inline">D(X)</span> has outdegree at least one.</p>
+<ol type="1">
+<li>“What is the least <span class="math inline">X</span> such that <span class="math inline">D(X)</span> has a cycle?”</li>
+<li>“Is it possible to characterize those directed graphs which occur as <span class="math inline">D(X)</span> for some <span class="math inline">X</span>?”</li>
+<li>“What if we require <span class="math inline">|\{\lambda:\lambda(x)&gt;\lambda(y)\}|&gt;\alpha|\{\lambda:\lambda(y)&gt;\lambda(x)\}|</span> for some (fixed) <span class="math inline">\alpha&gt;1</span>? What is the largest <span class="math inline">\alpha</span> for which the corresponding domination graph can have a cycle?”</li>
+</ol>
+<p><strong>Reader’s answer to (1): nine elements.</strong> [reader-computation <code>check_82_03</code>] The domination graph is acyclic for every poset on <span class="math inline">\le8</span> points (all 16999 posets on 8 points), and among all posets on 9 points (every one-point extension of an 8-point poset, 550,338 candidates) exactly <strong>five</strong> have a cycle:</p>
+<ul>
+<li>the <span class="math inline">\mathbb Z_3</span>-symmetric poset with chains <span class="math inline">0&lt;3&lt;6</span>, <span class="math inline">1&lt;4&lt;7</span>, <span class="math inline">2&lt;5&lt;8</span> and cross relations <span class="math inline">1&lt;6</span>, <span class="math inline">2&lt;7</span>, <span class="math inline">0&lt;8</span>: 1431 linear extensions; three 3-cycles (bottoms <span class="math inline">0\succ2\succ1\succ0</span>, middles <span class="math inline">3\succ5\succ4\succ3</span>, tops <span class="math inline">6\succ8\succ7\succ6</span>), each with <span class="math inline">\Pr=\frac{80}{159}=0.5031</span>;</li>
+<li>two dual pairs with 711 and 394 linear extensions, each with a single 3-cycle; probabilities <span class="math inline">(\frac{356}{711},\frac{359}{711},\frac{357}{711})</span> and <span class="math inline">(\frac{198}{394},\frac{199}{394},\frac{200}{394})</span>.</li>
+</ul>
+<p>So the answer to “the smallest such <span class="math inline">X</span> known has 31 elements” is 9, and for question (3) the 9-point posets give <span class="math inline">\alpha</span> up to <span class="math inline">\frac{80}{79}</span> only (ratio of the two counts); larger posets are needed for larger <span class="math inline">\alpha</span>.</p>
+<p><strong>Context.</strong> The partial-order version of the Condorcet paradox / non-transitive dice: pairwise majority over a uniform random linear extension. [external — verify] Later literature (“linear extension majority cycles”): Gehrlein and Fishburn (1990) found by computer that no poset on <span class="math inline">\le8</span> points has a cycle and that exactly five 9-point posets do, which agrees with the computation above; for (3), the supremum of <span class="math inline">\alpha</span> is, to the reader’s knowledge, not determined (Brightwell, Fishburn and Winkler studied the related constants). Question (2) — which digraphs are domination graphs — the reader has not seen answered.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1982_03_partial_orders.html" title="Linear Extensions of Partial Orders and the FKG Inequality">P-1982_03_partial_orders</a> p.233 [pdf 21]</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-random-linear-extension-of-a-partial-order.html" title="Random linear extension of a partial order">O-random-linear-extension-of-a-partial-order</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-counterexamples-to-monotonicity-of-linear-extension-probabilities.html" title="Counterexamples to monotonicity of linear extension probabilities">R-counterexamples-to-monotonicity-of-linear-extension-probabilities</a> — another “intuitive but false” property of <span class="math inline">\Pr(x&lt;y\mid P)</span>.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1982_03_partial_orders.html" title="Linear Extensions of Partial Orders and the FKG Inequality">P-1982_03_partial_orders</a></li>
+<li><code>answers</code> (reader’s, part 1) ← <a class="wl wl-O" href="../zk/O-random-linear-extension-of-a-partial-order.html" title="Random linear extension of a partial order">O-random-linear-extension-of-a-partial-order</a> — exhaustive enumeration; see above.</li>
+<li><code>analogous-to</code> ← <a class="wl wl-P" href="../papers/P-2018_01_nontransitive.html" title="Maximally Nontransitive Dice">P-2018_01_nontransitive</a> — another cycling pairwise-majority relation. (batch 39)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1982_03_partial_orders.html">Linear Extensions of Partial Orders and the FKG Inequality</a></li><li><a class="wl wl-P" href="../papers/P-2018_01_nontransitive.html">Maximally Nontransitive Dice</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-matchings-and-ordered-sets.html">Matchings, Hall-type conditions and ranked posets</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">2</span></h3><ul><li><a class="wl wl-O" href="../zk/O-nontransitive-dice-and-their-n-fold-tournaments.html">O-nontransitive-dice-and-their-n-fold-tournaments</a></li><li><a class="wl wl-O" href="../zk/O-random-linear-extension-of-a-partial-order.html">O-random-linear-extension-of-a-partial-order</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-fishburn.html">Peter C. Fishburn</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-16.html">Batch 16</a> · <a href="../method/batch-39.html">Batch 39</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

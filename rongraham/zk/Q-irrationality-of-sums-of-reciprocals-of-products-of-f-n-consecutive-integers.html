@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Irrationality of sums of reciprocals of products of f n consecutive integers · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-irrationality-of-sums-of-reciprocals-of-products-of-f-n-consecutive-integers</span></p><h1>Irrationality of sums of reciprocals of products of f n consecutive integers</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">P-1980_11_number_theory</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus (as of 1980_11)</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> pp.65–66 [pdf 61–62], §7.) “It seems that series like <span class="math inline">\sum_{n=1}^\infty\big(\prod_{i=1}^n(n+i)\big)^{-1}</span> are very hard to treat, though they surely are irrational. However, it is known [Hansen (75)], for example, that <span class="math display">\sum_{n\ge1}\frac1{\binom{2n}n}=\frac13+\frac{2\pi}{3^{5/2}},\qquad\sum_{n\ge1}\frac{(-1)^{n-1}}{\binom{2n}n}=\frac15+\frac4{5^{3/2}}\log\Big(\frac{1+\sqrt5}2\Big),</span> and so, are transcendental. Let <span class="math inline">f(n)\to\infty</span> as <span class="math inline">n\to\infty</span>. Is it true that <span class="math display">\sum_{n=1}^\infty\Big(\prod_{1\le i\le f(n)}(n+i)\Big)^{-1}</span> is irrational? The answer is almost surely in the affirmative if <span class="math inline">f(n)</span> is assumed to be nondecreasing but at present we lack methods to decide such questions.”</p>
+<p><strong>Context.</strong> [reader-computation <code>check_80_11_hansen</code>] The two closed forms check numerically (<span class="math inline">0.7363998587\ldots</span> and <span class="math inline">0.3721635763\ldots</span>). The series called “very hard to treat” also has a closed form: <span class="math inline">\prod_{i=1}^n(n+i)=(2n)!/n!</span> and <span class="math display">\sum_{n\ge1}\frac{n!}{(2n)!}=\frac{\sqrt\pi}2\,e^{1/4}\operatorname{erf}\big(\tfrac12\big)=0.5922965364\ldots</span> (15 digits). [reader’s inference] Indeed <span class="math inline">\sum_{n\ge0}\frac{n!}{(2n)!}z^n={}_1F_1(1;\frac12;\frac z4)</span>, an <span class="math inline">E</span>-function satisfying a first-order linear differential equation.</p>
+<p><strong>Later history.</strong> [external — verify] Because <span class="math inline">{}_1F_1(1;\frac12;z)</span> is a transcendental <span class="math inline">E</span>-function with rational parameters, the Siegel–Shidlovskii theorem should give the transcendence of its value at <span class="math inline">z=\frac14</span>, i.e. of <span class="math inline">\sum n!/(2n)!</span> — so the case <span class="math inline">f(n)=n</span> was probably within reach of methods available in 1980; the reader has not found this stated in the literature. The question for general <span class="math inline">f</span> is open.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> pp.65–66 [pdf 61–62] — stated (§7)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-prime-factors-of-the-central-binomial-coefficient.html" title="Prime factors of the central binomial coefficient">O-prime-factors-of-the-central-binomial-coefficient</a> — the central binomial coefficients of <a class="ref wl-P" href="../papers/P-1975_03_prime_factors.html" title="On the prime factors of $\binom{2n}{n}$">1975_03</a> appear here as denominators.</li>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-tests-for-nonrationality-of-a-parametric-sum.html" title="Tests for nonrationality of a parametric sum">T-tests-for-nonrationality-of-a-parametric-sum</a> — closed forms for sums of reciprocals of products of consecutive integers; in the Graham–Pollak memorandum the question was whether such a sum is a rational function of its parameter.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

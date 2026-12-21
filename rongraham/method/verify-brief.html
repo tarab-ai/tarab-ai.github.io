@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase 3 — adversarial verification brief · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a class="here" href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Method</a> · <span class="mono">tools/VERIFY_BRIEF.md</span></p><h1>Phase 3 — adversarial verification brief</h1></header>
+<p>You are a verifier. A reader has made a claim about Ron Graham’s papers: an open question answered, a counterexample, an erratum, a hidden identity, or an uncited precedent. Your job is to try hard to <strong>break</strong> it. A claim is only as good as the strongest attack it survives.</p>
+<h2 id="inputs">Inputs</h2>
+<ul>
+<li>Ledger: <code><a class="ref" href="../method/findings.html">brain/zk/_log/FINDINGS.md</a></code>. Your claims are given by row number (#N).</li>
+<li>For each claim, the batch log <code>_log/batch-NN.md</code> and its <code>batch-NN-checks.py</code> contain the reader’s argument and computation. The Zettelkasten notes (<code>zk/papers</code>, <code>zk/results</code>, <code>zk/questions</code>, …) are linked from there.</li>
+<li>The original papers are listed in <code>brain/corpus/catalog.jsonl</code> (<code>path</code> field, relative to `<code>). Extracted text is in</code>brain/corpus/text/<id>.txt<code>. **Always check the decisive statement against the PDF page image** (</code>pdftoppm -r 150 -f P -l P`), not only the extracted text: OCR errors have caused false errata before.</li>
+</ul>
+<h2 id="for-each-claim">For each claim</h2>
+<ol type="1">
+<li><strong>Restate it exactly</strong>: what the paper says (quote with page, <code>p.X [pdf Y]</code>), and what the reader says instead.</li>
+<li><strong>Is the premise right?</strong> Does the paper really state or leave open what the reader says? Check the definitions and hypotheses: the reader may have used a different definition, dropped a hypothesis, or misread a symbol.</li>
+<li><strong>Re-derive independently.</strong> Do not just re-run the reader’s script. Write your own computation from the paper’s definitions, in a different way where you can (a different algorithm, exact arithmetic, a brute force on small cases). For a proof, check every step and actively look for the missing case.</li>
+<li><strong>Attack.</strong> Look for the counterexample to the claim, the edge case, or the reason it is trivial or already in the paper. For an “uncited precedent” or “same object”, check that the two objects really coincide, not merely resemble each other.</li>
+<li><strong>Check whether the corpus itself already says it.</strong> A later Graham paper may state the answer: search <code>brain/corpus/text/</code> with grep.</li>
+<li><strong>Verdict</strong>, one of:
+<ul>
+<li><code>CONFIRMED</code>: survives everything; give the strongest evidence.</li>
+<li><code>CONFIRMED-WITH-CORRECTION</code>: the substance holds, but some detail is wrong; give the corrected statement.</li>
+<li><code>WEAKER</code>: only a weaker statement holds; give it.</li>
+<li><code>REFUTED</code>: the claim is wrong; say why.</li>
+<li><code>UNDECIDED</code>: say exactly what is missing.</li>
+</ul>
+Also add a <strong>novelty hint</strong>: <code>likely-known</code> / <code>possibly-new</code> / <code>can't-tell</code>, with your reason. Do not do web searches; Phase 4 does the literature check. Only say what you know, tagged <code>[external — verify]</code>.</li>
+</ol>
+<h2 id="output">Output</h2>
+<ul>
+<li><code>brain/zk/_verify/V-NN.md</code>: one section per claim, with Restatement · Premise · Independent derivation · Attacks tried · Verdict · Novelty hint · Evidence files.</li>
+<li><code>brain/zk/_verify/V-NN-checks.py</code>: plain python3 using the standard library only. It must exit 0 and end with a clear pass line. Keep the default run under 2 minutes and put slow parts behind a <code>--slow</code> flag.</li>
+<li>Do <strong>not</strong> edit FINDINGS.md or any notes; the orchestrator updates them from your report. You may append a <code>## Verification (V-NN)</code> line to the relevant R-/Q- note with the verdict, but never rewrite one.</li>
+<li>Use a scratchpad filename prefix unique to your run (<code>vNN_</code>).</li>
+<li>Reply in ≤250 words: one line per claim (<code>#N: VERDICT — one-sentence reason; novelty hint</code>), then the single most important thing you learned.</li>
+</ul></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

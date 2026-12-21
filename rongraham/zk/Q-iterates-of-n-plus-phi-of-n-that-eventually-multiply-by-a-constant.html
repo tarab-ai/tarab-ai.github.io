@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iterates of n plus phi of n that eventually multiply by a constant · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-iterates-of-n-plus-phi-of-n-that-eventually-multiply-by-a-constant</span></p><h1>Iterates of n plus phi of n that eventually multiply by a constant</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">P-1980_11_number_theory</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus (as of 1980_11)</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> p.81 [pdf 77], §9.) “Let <span class="math inline">g(n)=n+\phi(n)=g_1(n)</span> and <span class="math inline">g_k(n)=g(g_{k-1}(n))</span> for <span class="math inline">k\ge2</span>. For which <span class="math inline">n</span> is <span class="math inline">g_{k+r}(n)=2g_k(n)</span> for all (large) <span class="math inline">k</span>? The known solutions to <span class="math inline">g_{k+2}(n)=2g_k(n)</span> are <span class="math inline">n=10</span> and <span class="math inline">n=94</span>. Selfridge and Weintraub both found solutions to <span class="math inline">g_{k+9}(n)=9g_k(n)</span> (all <span class="math inline">n</span> found were even) and Weintraub also discovered <span class="math display">g_{k+25}(3114)=729\,g_k(3114),\qquad k\ge6.</span> We know of no general rules for forming such examples.”</p>
+<p><strong>Context.</strong> [reader’s inference] One rule is visible: <span class="math inline">g(pm)=p\,g(m)</span> whenever the prime <span class="math inline">p</span> divides <span class="math inline">m</span>. Hence if an orbit ever returns to <span class="math inline">c</span> times an earlier term <span class="math inline">x</span> and every prime factor of <span class="math inline">c</span> divides <span class="math inline">x</span>, it repeats with ratio <span class="math inline">c</span> for ever; all the examples are of this kind, and the problem is to find the first return.</p>
+<p>[reader-computation <code>check_80_11_n_plus_phi</code>] <span class="math inline">g(g(n))=2n</span> has 98 solutions <span class="math inline">n\le10^6</span>, all in three orbits: <span class="math inline">4\to6\to8\to\cdots</span> (the trivial one, <span class="math inline">2^a</span> and <span class="math inline">3\cdot2^a</span>), <span class="math inline">10\to14\to20\to\cdots</span>, and <span class="math inline">70\to94\to140\to188\to\cdots</span> (so <span class="math inline">94</span> is preceded by <span class="math inline">70</span>). <span class="math inline">g_{k+25}(3114)=729g_k(3114)</span> holds from <span class="math inline">k=5</span> on. <strong>A ratio not mentioned in the text:</strong> <span class="math inline">g_{k+4}=3g_k</span> along <span class="math inline">738\to978\to1302\to1662\to2214=3\cdot738</span> (<span class="math inline">738=2\cdot3^2\cdot41</span>), reached from 24 starting values <span class="math inline">n\le2000</span> (the least is 530); there are further orbits of this type (through 11202, 13890, …). The least <span class="math inline">x</span> with <span class="math inline">g_9(x)=9x</span> is <span class="math inline">28002</span>; a second orbit with ratio 9 is entered by <span class="math inline">n=1994</span> (<span class="math inline">g_{k+9}=9g_k</span> from <span class="math inline">k=30</span> on, <span class="math inline">g_{30}(1994)=8892342</span>). Of the <span class="math inline">n\le2000</span>, 535 end in a doubling orbit, 24 in the tripling orbits, one (<span class="math inline">1994</span>) in the <span class="math inline">(9,9)</span> orbit, and the other 1440 show no multiplicative return within 40 steps.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> p.81 [pdf 77] — stated (§9)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-iterating-phi-plus-one-and-sigma-minus-one-until-a-prime-is-reached.html" title="Iterating phi plus one and sigma minus one until a prime is reached">Q-iterating-phi-plus-one-and-sigma-minus-one-until-a-prime-is-reached</a> — the same kind of perturbed-<span class="math inline">\phi</span> iteration, here growing instead of stopping.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-iterated-euler-function-distribution-of-the-number-of-steps-to-reach-one.html">Q-iterated-euler-function-distribution-of-the-number-of-steps-to-reach-one</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

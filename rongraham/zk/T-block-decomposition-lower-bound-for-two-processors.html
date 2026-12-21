@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Block decomposition lower bound for two processors · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-T">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="techniques.html">Techniques</a> · <span class="mono">T-block-decomposition-lower-bound-for-two-processors</span></p><h1>Block decomposition lower bound for two processors</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1972_04_two_processors.html">P-1972_04_two_processors</a></dd></dl><p><strong>Statement.</strong> To prove a two-processor unit-task schedule optimal, cut it into consecutive blocks <span class="math inline">\chi_m,\dots,\chi_0</span> (in order of execution) such that every task of <span class="math inline">\chi_{k+1}</span> precedes every task of <span class="math inline">\chi_k</span> in the partial order and <span class="math inline">|\chi_k|=2n_k-1</span>. Then in <em>any</em> schedule <span class="math inline">\chi_{k+1}</span> must be finished before <span class="math inline">\chi_k</span> starts, and <span class="math inline">2n_k-1</span> tasks need <span class="math inline">n_k</span> time units on two processors; so every schedule has length at least <span class="math inline">\sum n_k</span>.</p>
+<p><strong>As used</strong> (Coffman–Graham, proof of Theorem 1, pp.203–206 [pdf 5–8]). In the schedule of <span class="math inline">L^*</span>, the cuts are placed at the tasks <span class="math inline">W_i</span> executed by the second processor that are “out of order”: <span class="math inline">W_0</span> is the last task (possibly an empty one, label 0) on <span class="math inline">P_2</span>; <span class="math inline">W_i</span> is the latest task <span class="math inline">T</span> with <span class="math inline">\alpha(T)&lt;\alpha(V_{i-1})</span> and <span class="math inline">\tau(T)&lt;\tau(V_{i-1})</span>, and <span class="math inline">V_i</span> is its partner on <span class="math inline">P_1</span>. <span class="math inline">\chi_i</span> = the tasks strictly after <span class="math inline">V_{i+1}</span>’s time unit up to <span class="math inline">V_i</span>’s, without <span class="math inline">W_i</span>. The “heart of the proof” is that <span class="math inline">T&#39;\in\chi_{k+1}</span>, <span class="math inline">T\in\chi_k</span> imply <span class="math inline">T&#39;\prec T</span>, shown by a double induction on execution times using Lemma 1 and the lexicographic rule. Since the <span class="math inline">W_i</span> are the only tasks outside the blocks and each block of <span class="math inline">2n_k-1</span> tasks plus its <span class="math inline">W</span> occupies <span class="math inline">n_k</span> time units, <span class="math inline">\omega(L^*)=\sum n_k</span>.</p>
+<p><strong>Why it is the right tool.</strong> A schedule that wastes capacity (idles, or runs a low-priority task early) can only be optimal if the waste was forced; the block structure exhibits the forcing as a chain of complete bipartite precedence relations.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1972_04_two_processors.html" title="Optimal Scheduling for Two-Processor Systems">P-1972_04_two_processors</a> pp.203–206 [pdf 5–8]</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> ← <a class="wl wl-R" href="../zk/R-coffman-graham-two-processor-optimality.html" title="Coffman graham two processor optimality">R-coffman-graham-two-processor-optimality</a></li>
+<li><code>generalizes</code> → <a class="wl wl-T" href="../zk/T-idle-time-covered-by-a-chain.html" title="Idle time covered by a chain">T-idle-time-covered-by-a-chain</a> — the 1966 argument finds a chain of single tasks running during all idle time; here the chain consists of blocks, each entirely preceding the next, which gives an exact bound instead of a factor-2 one.</li>
+<li><code>could-apply-to</code> → <a class="wl wl-Q" href="../zk/Q-worst-case-of-coffman-graham-lists-on-n-processors.html" title="Worst case of coffman graham lists on n processors">Q-worst-case-of-coffman-graham-lists-on-n-processors</a> — hypothesis: on <span class="math inline">n</span> processors the same cuts still produce a chain of blocks each wholly preceding the next, but a block no longer has a forced size; bounding the capacity lost inside each block would bound the ratio. [reader’s inference] [external — verify: Lam and Sethi (1977) proved the ratio <span class="math inline">2-2/n</span> for <span class="math inline">n\ge2</span> by an argument of this kind]</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1972_04_two_processors.html">Optimal Scheduling for Two-Processor Systems</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-scheduling-and-worst-case-analysis.html">Scheduling and worst-case analysis of heuristics</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-coffman-graham-two-processor-optimality.html">R-coffman-graham-two-processor-optimality</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-idle-time-covered-by-a-chain.html">T-idle-time-covered-by-a-chain</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-worst-case-of-coffman-graham-lists-on-n-processors.html">Q-worst-case-of-coffman-graham-lists-on-n-processors</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

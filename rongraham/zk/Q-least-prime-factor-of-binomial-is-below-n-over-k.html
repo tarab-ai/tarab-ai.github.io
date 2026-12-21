@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Least prime factor of binomial is below n over k · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-least-prime-factor-of-binomial-is-below-n-over-k</span></p><h1>Least prime factor of binomial is below n over k</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1976_09_prime_factors.html">P-1976_09_prime_factors</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus; false as printed (batch-10 reader-computation: C(62,6)); the corrected form is open — may be known</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1976_09_prime_factors.html" title="On the prime factors of $\binom nk$">1976_09</a> p.351 [pdf 4].) With <span class="math inline">p(x)</span> the least prime factor: “J. L. Selfridge and P. Erdős conjectured and Ecklund [1] proved that <span class="math inline">p(\binom nk)&lt;\frac n2</span> for <span class="math inline">k&gt;1</span>, with the unique exception of <span class="math inline">p(\binom73)=5</span>. Selfridge and Erdős [9] proved that <span class="math display">p\Bigl(\binom nk\Bigr)&lt;\frac{c_1n}{k^{c_2}}</span> and they conjecture <span class="math display">p\Bigl(\binom nk\Bigr)&lt;\frac nk\quad\text{for }n&gt;k^2.\text{&quot;}</span></p>
+<p><strong>Reader’s check</strong> [reader-computation <code>check_76_09</code>; may be known]. For <span class="math inline">2\le k&lt;60</span> and <span class="math inline">k^2&lt;n\le20000</span>:</p>
+<ul>
+<li>the conjecture with “<span class="math inline">\le</span>” fails exactly once: <span class="math inline">\binom{62}6=19\cdot29\cdot31\cdot59\cdot61</span>, least prime factor <span class="math inline">19&gt;\frac{62}6</span>;</li>
+<li>with the printed strict “<span class="math inline">&lt;</span>” it also fails whenever <span class="math inline">p(\binom nk)=\frac nk</span>: <span class="math inline">\binom62=3\cdot5</span>, <span class="math inline">\binom{14}2=7\cdot13</span>, <span class="math inline">\binom{15}3=5\cdot7\cdot13</span>, <span class="math inline">\binom{215}5</span>, … (63 cases for <span class="math inline">n\le4000</span>). The same is true of Ecklund’s theorem as quoted (<span class="math inline">\binom42</span>, <span class="math inline">\binom62</span>, <span class="math inline">\binom{14}2</span>, <span class="math inline">\binom{14}4</span>, …). So the statement meant is “<span class="math inline">p(\binom nk)\le\frac nk</span> for <span class="math inline">n&gt;k^2</span>”, and it has the exception <span class="math inline">\binom{62}6</span>.</li>
+</ul>
+<p>[external — verify] In later formulations (Erdős–Lacampagne–Selfridge 1988/1993; Guy, <em>Unsolved Problems in Number Theory</em>, B31, B33) the conjecture reads <span class="math inline">p(\binom nk)\le\frac nk</span> for <span class="math inline">n\ge k^2-1</span> “with the exception <span class="math inline">\binom{62}6</span>”, and <span class="math inline">p(\binom nk)\le\max(\frac nk,29)</span>; still open.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1976_09_prime_factors.html" title="On the prime factors of $\binom nk$">P-1976_09_prime_factors</a> p.351 [pdf 4] — stated</li>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> pp.73–74 [pdf 69–70] — restated in the same form: “Ecklund [Ec (69)] proved that <span class="math inline">p(\binom nk)&lt;\frac n2</span> for <span class="math inline">k&gt;1</span> with the unique exception of <span class="math inline">p(\binom73)=5</span>, thus settling a conjecture of Erdős and Selfridge. They also conjectured that <span class="math inline">p(\binom nk)&lt;\frac nk</span> for <span class="math inline">n&gt;k^2</span>; they have proved that <span class="math inline">p(\binom nk)&lt;c_1n/k^{c_2}</span>.” — the exception <span class="math inline">\binom{62}6=19\cdot29\cdot31\cdot59\cdot61</span> found in batch 10 is still not mentioned [reader-computation <code>check_80_11_least_prime_factor</code>] (batch 14)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-small-prime-and-large-prime-parts-of-a-binomial-coefficient.html" title="Small prime and large prime parts of a binomial coefficient">O-small-prime-and-large-prime-parts-of-a-binomial-coefficient</a>, <a class="wl wl-T" href="../zk/T-carry-free-addition-criterion-for-binomials-mod-p.html" title="Carry free addition criterion for binomials mod p">T-carry-free-addition-criterion-for-binomials-mod-p</a> (Lucas’s form: <span class="math inline">p\mid\binom nk</span> iff some base-<span class="math inline">p</span> digit of <span class="math inline">k</span> exceeds that of <span class="math inline">n</span> — the test used in the search)</li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-is-the-smallest-odd-prime-factor-of-the-central-binomial-bounded.html" title="Is the smallest odd prime factor of the central binomial bounded">Q-is-the-smallest-odd-prime-factor-of-the-central-binomial-bounded</a> — least prime factor of <span class="math inline">\binom{2n}n</span>; here <span class="math inline">k</span> is small compared with <span class="math inline">n</span>.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1976_09_prime_factors.html" title="On the prime factors of $\binom nk$">P-1976_09_prime_factors</a></li>
+<li><code>corrects</code> ← <a class="wl wl-P" href="../papers/P-1976_09_prime_factors.html" title="On the prime factors of $\binom nk$">P-1976_09_prime_factors</a> (reader’s notes) — the exception and the inequality sign.</li>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> — restated in the Erdős–Graham problem book, pp.73–74 [pdf 69–70] (batch 14)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1976_09_prime_factors.html">On the prime factors of $\binom nk$</a></li><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-erdos-conjectures.html">Conjectures and questions of Erdős taken up by Graham</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-least-n-with-k-consecutive-integers-below-it-free-of-primes-between-k-and-2k.html">Q-least-n-with-k-consecutive-integers-below-it-free-of-primes-between-k-and-2k</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-erdos.html">Paul Erdős</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

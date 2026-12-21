@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Are almost all combs invalid and is the comb index unbounded · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-are-almost-all-combs-invalid-and-is-the-comb-index-unbounded</span></p><h1>Are almost all combs invalid and is the comb index unbounded</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2014_03_combs.html">P-2014_03_combs</a></dd><dt>status</dt><dd>open</dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-2014_03_combs.html" title="De Bruijn sequences with varying combs">2014_03</a> §6, pp.14–15.)</p>
+<ol type="1">
+<li>“Conjecture. As <span class="math inline">n</span> gets large almost all combs do not have a de Bruijn sequence, i.e., the fraction of combs with a de Bruijn sequence goes to 0.” The data: <span class="math inline">1/4</span>, <span class="math inline">16/25</span>, <span class="math inline">224/454</span> of comb classes are invalid for <span class="math inline">n=3,4,5</span>.</li>
+<li>“The biggest open problem in this area concerns the determination of whether a given comb has a de Bruijn sequence … there is currently no better method than exhaustion.”</li>
+<li>Index: the least <span class="math inline">p</span> such that some cyclic sequence of length <span class="math inline">p\,2^n</span> shows every word exactly <span class="math inline">p</span> times under <span class="math inline">C</span>. Fact 1: <span class="math inline">\mathrm{index}(C)\le2^{\mathrm{span}(C)-\mathrm{weight}(C)}</span>. “It is unknown if the index of a comb can be arbitrarily large.” (Krahn’s 1994 thesis did <span class="math inline">p=2</span>.)</li>
+<li>Smaller problems: which 0-1 sequence works for the most combs; the longest constant runs a comb sequence can have (cf. <span class="math inline">[0,1,7,17,23]</span>, which has eight 1’s in a row); classify the combs that work with LFSR sequences; and sequences containing patterns like <span class="math inline">W\,O^k\,\bar W</span>.</li>
+</ol>
+<p><strong>Context.</strong> This continues <a class="wl wl-Q" href="../zk/Q-which-index-sets-admit-generalized-de-bruijn-cycles.html" title="Which index sets admit generalized de bruijn cycles">Q-which-index-sets-admit-generalized-de-bruijn-cycles</a> (Cooper–Graham 2004) with the same object.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2014_03_combs.html" title="De Bruijn sequences with varying combs">P-2014_03_combs</a> pp.14–15 — posed</li>
+<li><a class="wl wl-P" href="../papers/P-2020_02_favorite.html" title="Some of my favorite problems (I)">P-2020_02_favorite</a> p.131 [pdf 5] — Table 8.1 reprints the 4-tooth data. Its counts are cycles up to rotation and complement. It lists 8 combs against the 9 valid affine classes; the missing one is <span class="math inline">(1,2,4,9)</span>, <a class="ref wl-P" href="../papers/P-2014_03_combs.html" title="De Bruijn sequences with varying combs">2014_03</a>’s <span class="math inline">[0,1,3,8]</span> with 2 cycles [reader-computation <code>check_20_02</code>]. (batch 40)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>generalizes</code> → <a class="wl wl-Q" href="../zk/Q-which-index-sets-admit-generalized-de-bruijn-cycles.html" title="Which index sets admit generalized de bruijn cycles">Q-which-index-sets-admit-generalized-de-bruijn-cycles</a> — the same question, now with a density conjecture.</li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-bounds-for-approximate-generalized-de-bruijn-cycles.html" title="Bounds for approximate generalized de bruijn cycles">Q-bounds-for-approximate-generalized-de-bruijn-cycles</a> — the index is another relaxation of exact validity.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-2014_03_combs.html" title="De Bruijn sequences with varying combs">P-2014_03_combs</a></li>
+<li><code>could-apply-to</code> ← <a class="wl wl-T" href="../zk/T-cutting-down-a-de-bruijn-cycle-by-a-finite-field-logarithm.html" title="Cutting down a de bruijn cycle by a finite field logarithm">T-cutting-down-a-de-bruijn-cycle-by-a-finite-field-logarithm</a> — hypothesis (batch 37): via LFSRs, validity is a rank condition (probability bounded below) plus a local condition at the inserted zero. If the local condition does not fail with probability <span class="math inline">\to1</span>, a positive fraction of combs is valid and conjecture 1 is false. Testable by sampling random combs for <span class="math inline">n=7..10</span> against all primitive polynomials.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2014_03_combs.html">De Bruijn sequences with varying combs</a></li><li><a class="wl wl-P" href="../papers/P-2020_02_favorite.html">Some of my favorite problems (I)</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-combinatorial-algorithms.html">Combinatorial algorithms and generation</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-cutting-down-a-de-bruijn-cycle-by-a-finite-field-logarithm.html">T-cutting-down-a-de-bruijn-cycle-by-a-finite-field-logarithm</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-bounds-for-approximate-generalized-de-bruijn-cycles.html">Q-bounds-for-approximate-generalized-de-bruijn-cycles</a></li><li><a class="wl wl-Q" href="../zk/Q-which-index-sets-admit-generalized-de-bruijn-cycles.html">Q-which-index-sets-admit-generalized-de-bruijn-cycles</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-37.html">Batch 37</a> · <a href="../method/batch-40.html">Batch 40</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

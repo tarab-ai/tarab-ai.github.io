@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List of subset minima is realizable iff no other list has the same multiplicities · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-list-of-subset-minima-is-realizable-iff-no-other-list-has-the-same-multiplicities</span></p><h1>List of subset minima is realizable iff no other list has the same multiplicities</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_01_shortest_distance.html">P-1980_01_shortest_distance</a></dd></dl><p><strong>Statement.</strong> (M. L. Fredman; <a class="ref wl-P" href="../papers/P-1980_01_shortest_distance.html" title="Information bounds are weak in the shortest distance problem">1980_01</a> §7, Theorem 11 and corollaries, pp.443–444 [pdf 16–17].) Let <span class="math inline">S_1,\dots,S_m</span> be subsets of an <span class="math inline">n</span>-element set <span class="math inline">X</span> of distinct reals. A list <span class="math inline">(l_1,\dots,l_m)</span>, <span class="math inline">l_i\in S_i</span>, is <em>realizable</em> if some ordering of <span class="math inline">X</span> makes <span class="math inline">l_i=\min S_i</span> for all <span class="math inline">i</span>. Then the list is realizable <strong>iff</strong> no other list of representatives uses every element of <span class="math inline">X</span> the same number of times. Consequently the number of realizable lists is at most <span class="math inline">\binom{m+n-1}{n-1}&lt;2^{m+n}</span>, and the information bound <span class="math inline">I(S_1,\dots,S_m)=\log(\#\text{answers})</span> is at most <span class="math inline">m+n</span>.</p>
+<p><strong>Proof idea.</strong> As for Theorem 4: a second list with the same multiplicities gives <span class="math inline">\sum_iw(l_i)&lt;\sum_iw(l&#39;_i)</span> with both sides equal. Conversely, non-realizability is a directed cycle among the relations “<span class="math inline">l_i&lt;y</span> for <span class="math inline">y\in S_i\setminus\{l_i\}</span>”, and rotating representatives around the cycle gives the second list. [reader’s sketch of the converse]</p>
+<p><strong>Context.</strong> For fixed <span class="math inline">m</span> the minima can be found in <span class="math inline">n+O(1)</span> comparisons; for general <span class="math inline">m,n</span> “the problem does not seem to be solvable in linear time” — yet the information bound is linear. [reader-computation <code>check_80_01</code>] the iff and the count verified on 400 random systems (<span class="math inline">n,m\le5</span>).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_01_shortest_distance.html" title="Information bounds are weak in the shortest distance problem">P-1980_01_shortest_distance</a> pp.443–444 [pdf 16–17]</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>special-case-of</code> → <a class="wl wl-R" href="../zk/R-connection-matrix-is-realizable-iff-its-signature-is-unique.html" title="Connection matrix is realizable iff its signature is unique">R-connection-matrix-is-realizable-iff-its-signature-is-unique</a> — same principle, one index instead of two.</li>
+<li><code>uses</code> → <a class="wl wl-T" href="../zk/T-infeasibility-certificate-is-a-second-object-with-the-same-margins.html" title="Infeasibility certificate is a second object with the same margins">T-infeasibility-certificate-is-a-second-object-with-the-same-margins</a></li>
+<li><code>poses</code> → <a class="wl wl-Q" href="../zk/Q-minima-of-m-subsets-in-a-linear-number-of-comparisons.html" title="Minima of m subsets in a linear number of comparisons">Q-minima-of-m-subsets-in-a-linear-number-of-comparisons</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_01_shortest_distance.html">Information bounds are weak in the shortest distance problem</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-connection-matrix-is-realizable-iff-its-signature-is-unique.html">R-connection-matrix-is-realizable-iff-its-signature-is-unique</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-infeasibility-certificate-is-a-second-object-with-the-same-margins.html">T-infeasibility-certificate-is-a-second-object-with-the-same-margins</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-minima-of-m-subsets-in-a-linear-number-of-comparisons.html">Q-minima-of-m-subsets-in-a-linear-number-of-comparisons</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-fredman.html">Michael L. Fredman</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

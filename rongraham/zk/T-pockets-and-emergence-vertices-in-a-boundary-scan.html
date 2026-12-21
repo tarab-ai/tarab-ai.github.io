@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pockets and emergence vertices in a boundary scan · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-T">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="techniques.html">Techniques</a> · <span class="mono">T-pockets-and-emergence-vertices-in-a-boundary-scan</span></p><h1>Pockets and emergence vertices in a boundary scan</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1983_09_convex_hull.html">P-1983_09_convex_hull</a></dd></dl><p><strong>The move.</strong> Scan the boundary of a simple polygon once, keeping a stack that is a convex polygon, and characterize what may be skipped (<a class="ref wl-P" href="../papers/P-1983_09_convex_hull.html" title="Finding the Convex Hull of a Simple Polygon">1983_09</a> §2).</p>
+<ul>
+<li>A <em>pocket</em> is a boundary path <span class="math inline">P[r_{i-1},r_i]</span> all of whose vertices lie on or to the right of the chord <span class="math inline">L[r_{i-1},r_i]</span> (its <em>top</em>). No vertex inside the closure of a pocket other than its endpoints is extreme (Lemma 2.1, by the Jordan curve theorem).</li>
+<li>The <em>emergence vertex</em> of a pocket is the first later vertex outside its closure. It is the next vertex <span class="math inline">x</span> unless <span class="math inline">(r_{i-1},r_i,x)&gt;0</span> and <span class="math inline">(y,r_i,x)&lt;0</span> (<span class="math inline">y</span> the vertex before <span class="math inline">r_i</span>) — then the boundary has turned into the pocket and the emergence vertex is the first <span class="math inline">x^*</span> with <span class="math inline">(r_{i-1},r_i,x^*)&lt;0</span>: it must come out across the top, because the polygon is simple and its exterior is unbounded (Lemma 2.2).</li>
+<li>A sequence <span class="math inline">(r_1,\dots,r_s)</span> from one extreme vertex to another is the hull chain iff it is convex and consecutive members bound pockets (Lemma 2.3).</li>
+</ul>
+<p><strong>Why it works.</strong> Simplicity turns a global question (is this vertex inside the hull so far?) into a local one: after entering a region through a known side, the boundary can only leave through a determined chord, so one orientation test per vertex suffices while waiting.</p>
+<p><strong>When it applies.</strong> On-line processing of a non-self-intersecting curve where a region, once closed off, can be left only through its mouth. [reader-computation <code>check_83_09</code>] Omitting the “wait” (Box III) breaks the scan already for a non-convex quadrilateral.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1983_09_convex_hull.html" title="Finding the Convex Hull of a Simple Polygon">P-1983_09_convex_hull</a> pp.325–327 [pdf 2–4]</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>used-in</code> → <a class="wl wl-R" href="../zk/R-convex-hull-of-a-simple-polygon-in-linear-time-with-one-stack.html" title="Convex hull of a simple polygon in linear time with one stack">R-convex-hull-of-a-simple-polygon-in-linear-time-with-one-stack</a>.</li>
+<li><code>refines</code> → <a class="wl wl-T" href="../zk/T-angular-sort-then-backtracking-scan.html" title="Angular sort then backtracking scan">T-angular-sort-then-backtracking-scan</a> — the same stack discipline with a filter in front.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1983_09_convex_hull.html">Finding the Convex Hull of a Simple Polygon</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">2</span></h3><ul><li><a class="wl wl-H" href="../zk/H-combinatorial-algorithms.html">Combinatorial algorithms and generation</a></li><li><a class="wl wl-H" href="../zk/H-discrete-geometry.html">Discrete and extremal geometry</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-convex-hull-of-a-simple-polygon-in-linear-time-with-one-stack.html">R-convex-hull-of-a-simple-polygon-in-linear-time-with-one-stack</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-angular-sort-then-backtracking-scan.html">T-angular-sort-then-backtracking-scan</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-17.html">Batch 17</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

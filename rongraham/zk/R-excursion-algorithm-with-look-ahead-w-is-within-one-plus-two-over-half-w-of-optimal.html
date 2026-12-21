@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excursion algorithm with look ahead w is within one plus two over half w of optimal · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-excursion-algorithm-with-look-ahead-w-is-within-one-plus-two-over-half-w-of-optimal</span></p><h1>Excursion algorithm with look ahead w is within one plus two over half w of optimal</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2001_04_dynamic_location.html">P-2001_04_dynamic_location</a></dd></dl><p><strong>Statement.</strong> (Chung–Graham 2001, §4, pp.219–222 [pdf 7–10].) In any metric space with one server and excursions (the server moves to <span class="math inline">x</span> and pays <span class="math inline">d(x,\sigma_t)</span> for the request), let <span class="math inline">\overline{\mathrm{OFF}}</span> be the off-line excursion optimum.</p>
+<ul>
+<li><strong>Theorem 5:</strong> for <span class="math inline">w\ge2</span> there is an on-line algorithm with look-ahead <span class="math inline">w</span> costing at most <span class="math inline">\bigl(1+2/\lfloor w/2\rfloor\bigr)\overline{\mathrm{OFF}}(\sigma)</span>. It cuts each window at the shortest hop <span class="math inline">d(\sigma_s,\sigma_{s+1})</span> in the window’s second half, and serves the block before the cut optimally. Since <span class="math inline">\sum_id(\sigma_i,\sigma_{i+1})\le2\overline{\mathrm{OFF}}</span>, the cut hops cost at most <span class="math inline">\frac2{\lfloor w/2\rfloor}\overline{\mathrm{OFF}}</span>.</li>
+<li><strong>Remark:</strong> for <span class="math inline">w=1</span> the best on-line factor is 2.</li>
+<li><strong>Fact 2:</strong> <span class="math inline">\mathrm{OFF}\le2\,\overline{\mathrm{OFF}}</span>.</li>
+<li><strong>Lemma 1:</strong> <span class="math inline">\bar\rho_k^{[\infty]}\ge\rho_k</span>.</li>
+<li><strong>Conjecture 2:</strong> <span class="math inline">\bar\rho_k^{[\infty]}=\rho_k</span>; true for <span class="math inline">k=1</span> by Theorem 5.</li>
+</ul>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2001_04_dynamic_location.html" title="Dynamic location problems with limited look-ahead">P-2001_04_dynamic_location</a> pp.219–222 [pdf 7–10] — introduced</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>partially-answers</code> → <a class="wl wl-Q" href="../zk/Q-is-there-a-window-k-algorithm-within-one-plus-one-over-k-of-the-optimal-cost.html" title="Is there a window k algorithm within one plus one over k of the optimal cost">Q-is-there-a-window-k-algorithm-within-one-plus-one-over-k-of-the-optimal-cost</a> — the 1989 conjecture asks for <span class="math inline">1+1/w</span>. This gives <span class="math inline">1+4/w+O(1/w^2)</span> on every graph (nontrivial from <span class="math inline">w=6</span>). [reader’s inference: the 1989 cost model is the excursion model with factor 1]</li>
+<li><code>could-apply-to</code> → <a class="wl wl-Q" href="../zk/Q-is-there-a-window-k-algorithm-within-one-plus-one-over-k-of-the-optimal-cost.html" title="Is there a window k algorithm within one plus one over k of the optimal cost">Q-is-there-a-window-k-algorithm-within-one-plus-one-over-k-of-the-optimal-cost</a> — <strong>priority: high</strong>. Charge each cut hop to the off-line trajectory instead of to <span class="math inline">\sum d(\sigma_i,\sigma_{i+1})</span> and choose among the <span class="math inline">\lfloor w/2\rfloor</span> offsets by averaging; this should lower the constant 4 in <span class="math inline">1+4/w</span> toward the conjectured 1. [reader’s inference]</li>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-request-sequences-with-no-common-optimal-first-response.html" title="Request sequences with no common optimal first response">T-request-sequences-with-no-common-optimal-first-response</a> — the lower-bound side. Blocks with no common optimal first move force the <span class="math inline">1/w</span> loss that Theorem 5’s cut absorbs.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>contributes</code> ← <a class="wl wl-P" href="../papers/P-2001_04_dynamic_location.html" title="Dynamic location problems with limited look-ahead">P-2001_04_dynamic_location</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2001_04_dynamic_location.html">Dynamic location problems with limited look-ahead</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-combinatorial-algorithms.html">Combinatorial algorithms and generation</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-request-sequences-with-no-common-optimal-first-response.html">T-request-sequences-with-no-common-optimal-first-response</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-is-there-a-window-k-algorithm-within-one-plus-one-over-k-of-the-optimal-cost.html">Q-is-there-a-window-k-algorithm-within-one-plus-one-over-k-of-the-optimal-cost</a></li><li><a class="wl wl-Q" href="../zk/Q-windex-phenomenon-for-k-servers-and-computing-the-look-ahead-ratios.html">Q-windex-phenomenon-for-k-servers-and-computing-the-look-ahead-ratios</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-28.html">Batch 28</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

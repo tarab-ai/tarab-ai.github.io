@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Growth of the smallest n system · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-growth-of-the-smallest-n-system</span></p><h1>Growth of the smallest n system</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>status</dt><dd>open</dd><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1972_11_groupoids.html">P-1972_11_groupoids</a></dd></dl><p><strong>Question.</strong> (Folkman–Graham 1972, §3, p.10 [pdf 10]; P 780 of Colloquium Mathematicum.) What is the order of growth of <span class="math inline">S(n)</span>, the least size of an <span class="math inline">[n]</span>-system? “The bounds on <span class="math inline">S(n)</span> given in (2) and (9) leave considerable room for improvement. It is not clear which bound is closer to the true order of growth of <span class="math inline">S(n)</span>. The best upper bound currently known for <span class="math inline">S(5)</span> is 96.”</p>
+<p>Known from the paper: <span class="math inline">\frac1{2n-1}\binom{2n-1}n&lt;S(n)\le n^{2^{n-2}}</span> — exponential against doubly exponential. <span class="math inline">S(4)=6</span>; <span class="math inline">15\le S(5)\le96</span>.</p>
+<p><strong>Reader’s notes.</strong></p>
+<ul>
+<li>[reader-computation] 96 is attained by <span class="math inline">\mathbb Z_4\times\mathbb Z_2^3\times\mathbb Z_3</span> with depth counters (<a class="wl wl-T" href="../zk/T-depth-counters-indexed-by-tree-paths.html" title="Depth counters indexed by tree paths">T-depth-counters-indexed-by-tree-paths</a>); nothing smaller exists in that family. Affine operations on cyclic groups never work for <span class="math inline">n=5</span>.</li>
+<li>[reader’s inference] A direct product is an <span class="math inline">[n]</span>-system iff each pair of bracketings is separated in some factor, so <span class="math inline">S(n)</span> is at most the cheapest “separating family” of small groupoids — a covering problem on the <span class="math inline">\binom C2</span> pairs of bracketings.</li>
+<li>[external — verify] status in the later literature.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>motivates</code> ← <a class="wl wl-R" href="../zk/R-smallest-n-system-values-and-bounds.html" title="Smallest n system values and bounds">R-smallest-n-system-values-and-bounds</a></li>
+<li><code>could-apply-to</code> ← <a class="wl wl-T" href="../zk/T-depth-counters-indexed-by-tree-paths.html" title="Depth counters indexed by tree paths">T-depth-counters-indexed-by-tree-paths</a></li>
+</ul>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1972_11_groupoids.html" title="On Highly Non-Associative Groupoids">P-1972_11_groupoids</a> p.10 — posed (P 780)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1972_11_groupoids.html">On Highly Non-Associative Groupoids</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-logic-and-finite-algebras.html">Many-valued logic and finite algebras</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-smallest-n-system-values-and-bounds.html">R-smallest-n-system-values-and-bounds</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-depth-counters-indexed-by-tree-paths.html">T-depth-counters-indexed-by-tree-paths</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-06.html">Batch 06</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

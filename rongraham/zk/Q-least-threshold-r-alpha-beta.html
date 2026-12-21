@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Least threshold r alpha beta · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-least-threshold-r-alpha-beta</span></p><h1>Least threshold r alpha beta</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1963_02_partitions.html">P-1963_02_partitions</a></dd><dt>status</dt><dd>partially:P-1963_02_partitions</dd></dl><p><strong>Statement.</strong> For positive rationals <span class="math inline">\alpha,\beta</span> let <span class="math inline">r(\alpha,\beta)</span> be the least integer such that every integer <span class="math inline">n&gt;r(\alpha,\beta)</span> can be written <span class="math inline">n=a_1+\dots+a_k</span> with integers <span class="math inline">\beta&lt;a_1&lt;\dots&lt;a_k</span> and <span class="math inline">\sum1/a_i=\alpha</span> (it exists by Theorem 3 of <a class="ref wl-P" href="../papers/P-1963_02_partitions.html" title="A Theorem on Partitions">1963_02</a>). Determine <span class="math inline">r(\alpha,\beta)</span>.</p>
+<blockquote>
+<p>“It seems to be a difficult question to determine exactly the least integer value that <span class="math inline">r(\alpha,\beta)</span> may assume. Theorem 1 shows that we may take <span class="math inline">r(1,1)</span> to be any integer <span class="math inline">\ge77</span>. On the other hand, in some recent unpublished work of D. H. Lehmer, it has been shown that we must have <span class="math inline">r(1,1)\ge77</span>, i.e., 77 cannot be partitioned into distinct positive integers whose reciprocals sum to 1.” (<a class="ref wl-P" href="../papers/P-1963_02_partitions.html" title="A Theorem on Partitions">1963_02</a>, p.441)</p>
+</blockquote>
+<p><strong>Context.</strong> Only the value <span class="math inline">r(1,1)=77</span> is known in the paper. The proofs of Theorems 2 and 3 give bounds that are explicit in principle (<span class="math inline">78m+U_m-m</span> for <span class="math inline">\alpha=1</span>, <span class="math inline">\beta=m</span>) but depend on auxiliary representations whose size is not controlled.</p>
+<p><strong>Status note.</strong> “Partially” = the single value <span class="math inline">r(1,1)=77</span>. Not a claim about the present state of the literature.</p>
+<p>[reader-computation] 77 is confirmed non-representable by exhaustive search; the representable <span class="math inline">n&lt;78</span> are 1, 11, 24, 30, 31, 32, 37, 38, 43, 45, 50, 52, 53, 54, 55, 57, 59, 60, 61, 62, 64, 65, 66, 67, 69, 71, 73, 74, 75, 76.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1963_02_partitions.html" title="A Theorem on Partitions">P-1963_02_partitions</a> p.441 [pdf 7] — posed</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-O" href="../zk/O-threshold-of-completeness.html" title="Threshold of completeness">O-threshold-of-completeness</a> — <span class="math inline">r(\alpha,\beta)</span> is the threshold of completeness of a constrained subset-sum problem.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><a class="wl wl-R" href="../zk/R-partition-distinct-parts-reciprocals-sum-to-one-above-77.html" title="Partition distinct parts reciprocals sum to one above 77">R-partition-distinct-parts-reciprocals-sum-to-one-above-77</a> <code>partially-answers</code> → this note — gives <span class="math inline">r(1,1)=77</span> (with Lehmer’s lower bound).</li>
+<li><a class="wl wl-T" href="../zk/T-seed-table-plus-doubling-bootstrap.html" title="Seed table plus doubling bootstrap">T-seed-table-plus-doubling-bootstrap</a> <code>could-apply-to</code> → this note — hypothesis: other small <span class="math inline">(\alpha,\beta)</span> should yield to a seed table plus dilation by a suitable factor <span class="math inline">c&gt;\beta</span>.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1963_02_partitions.html">A Theorem on Partitions</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">2</span></h3><ul><li><a class="wl wl-H" href="../zk/H-egyptian-fractions.html">Egyptian fractions (finite sums of distinct unit fractions)</a></li><li><a class="wl wl-H" href="../zk/H-partitions.html">Partitions of integers (with side conditions)</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-partition-distinct-parts-reciprocals-sum-to-one-above-77.html">R-partition-distinct-parts-reciprocals-sum-to-one-above-77</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-seed-table-plus-doubling-bootstrap.html">T-seed-table-plus-doubling-bootstrap</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-how-many-unit-fractions-are-needed-for-a-fraction-with-denominator-b.html">Q-how-many-unit-fractions-are-needed-for-a-fraction-with-denominator-b</a></li><li><a class="wl wl-Q" href="../zk/Q-threshold-of-completeness-of-polynomial-values.html">Q-threshold-of-completeness-of-polynomial-values</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-threshold-of-completeness.html">O-threshold-of-completeness</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-01.html">Batch 01</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

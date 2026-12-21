@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smallest nonzero signed sum of reciprocals up to n · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-smallest-nonzero-signed-sum-of-reciprocals-up-to-n</span></p><h1>Smallest nonzero signed sum of reciprocals up to n</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">P-1980_11_number_theory</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus (as of 1980_11)</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> p.42 [pdf 38], §4.) “These questions lead to the consideration of the distribution of the sums <span class="math inline">\sum_{k=0}^n\frac{\delta_k}k</span> where <span class="math inline">\delta_k=0</span> or <span class="math inline">\pm1</span>. It should be easy to see that there is a <span class="math inline">c&gt;0</span> so that the inequality <span class="math display">\min_{\delta_k}\Bigl\{\Bigl|\sum_{k=1}^n\frac{\delta_k}k\Bigr|\Bigr\}&lt;\frac c{2^n},\qquad\delta_k=0,\pm1</span> holds for all <span class="math inline">n</span> where the value 0 is not allowed. Unfortunately, we do not see how to prove this at present. It seems quite likely that there is a <span class="math inline">c&gt;0</span> independent of <span class="math inline">n</span> so that <span class="math inline">\lim_n(2+c)^n\min_{\delta_k}\sum_{k=1}^n\frac{\delta_k}k=0</span>. Of course, <span class="math inline">\bigl|\sum_{k=1}^n\frac{\delta_k}k\bigr|\ge\frac1{L_n}</span> where <span class="math inline">L_n=\operatorname{lcm}\{2,3,\dots,n\}</span>. For large <span class="math inline">n</span> we no doubt must have inequality but this we cannot prove. Examples of equality exist for small <span class="math inline">n</span>, e.g., <span class="math inline">\frac12-\frac13-\frac14=-\frac1{12}</span>.”</p>
+<p><strong>Context.</strong> (The lower limit <span class="math inline">k=0</span> in the first sum is a misprint for <span class="math inline">k=1</span>.) Pigeonhole gives two of the <span class="math inline">t(n)</span> distinct subset sums within <span class="math inline">H_n/(t(n)-1)</span> of each other, and their difference is a signed sum with coefficients <span class="math inline">0,\pm1</span>; since <span class="math inline">t(n)=2^{n(1-o(1))}</span> only (<a class="wl wl-Q" href="../zk/Q-number-of-distinct-subset-sums-of-the-reciprocals-up-to-n.html" title="Number of distinct subset sums of the reciprocals up to n">Q-number-of-distinct-subset-sums-of-the-reciprocals-up-to-n</a>) this falls short of <span class="math inline">c/2^n</span> — presumably why it “should be easy” but is not.</p>
+<p>[reader-computation <code>check_80_11_signed_min</code>] <span class="math inline">L_n\cdot\min=1,1,1,2,2,4,7,4,3,12,12,9,9,9,18,46,46,874,874,874,299</span> for <span class="math inline">n=2,\dots,22</span>: equality <span class="math inline">\min=1/L_n</span> only for <span class="math inline">n=2,3,4</span>. <span class="math inline">2^n\cdot\min</span> stays between <span class="math inline">0.20</span> (<span class="math inline">n=13</span>) and <span class="math inline">7.9</span> (<span class="math inline">n=21</span>) with no visible trend, so neither <span class="math inline">c/2^n</span> nor <span class="math inline">(2+c)^{-n}</span> can be read off at this size.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> p.42 [pdf 38] — stated (§4)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-Q" href="../zk/Q-number-of-distinct-subset-sums-of-the-reciprocals-up-to-n.html" title="Number of distinct subset sums of the reciprocals up to n">Q-number-of-distinct-subset-sums-of-the-reciprocals-up-to-n</a> — pigeonhole on the distinct subset sums gives <span class="math inline">H_n/(t(n)-1)</span>.</li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-how-close-to-one-can-sums-of-distinct-unit-fractions-come.html" title="How close to one can sums of distinct unit fractions come">Q-how-close-to-one-can-sums-of-distinct-unit-fractions-come</a> — same question with target 1 and coefficients 0, 1.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

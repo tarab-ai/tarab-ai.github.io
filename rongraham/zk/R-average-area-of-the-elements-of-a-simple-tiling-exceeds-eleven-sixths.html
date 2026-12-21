@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Average area of the elements of a simple tiling exceeds eleven sixths · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-average-area-of-the-elements-of-a-simple-tiling-exceeds-eleven-sixths</span></p><h1>Average area of the elements of a simple tiling exceeds eleven sixths</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1982_04_tiling.html">P-1982_04_tiling</a></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1982_04_tiling.html" title="Tiling Rectangles with Rectangles">1982_04</a> Theorem 2, p.288 [pdf 3].) Elements have integer sides. “(a) The average area of the elements in a simple tiling of a <span class="math inline">3\times3</span> rectangle is <span class="math inline">9/5</span>. For all other simple tilings of rectangles it is strictly greater than <span class="math inline">11/6</span>. (b) There is a unique (up to rotation, translation and reflection) simple tiling of the plane for which the average area of the elements is <span class="math inline">11/6</span>.” Moreover simply tiled rectangles exist with average area as close to <span class="math inline">11/6</span> as desired (large pieces of the plane tiling with the border completed; “details … to the energetic reader”; the cover of the issue).</p>
+<p>Equivalently: a simple tiling of an <span class="math inline">m\times n</span> rectangle other than the pinwheel has fewer than <span class="math inline">\frac6{11}mn</span> elements, and <span class="math inline">\frac6{11}</span> is best possible.</p>
+<p><strong>Proof</strong> — <a class="wl wl-T" href="../zk/T-charging-unit-squares-to-their-pinwheel-neighbours.html" title="Charging unit squares to their pinwheel neighbours">T-charging-unit-squares-to-their-pinwheel-neighbours</a>. With <span class="math inline">n_i</span> the number of elements of area <span class="math inline">i</span>: <span class="math inline">5n_1\le\sum_A\nu(A)\le n_2+7n_3+7n_4+14\sum_{i&gt;4}n_i\le\sum_{i\ge2}(6i-11)n_i</span>, hence <span class="math inline">\operatorname{area}R=\sum in_i\ge\frac{11}6\sum n_i</span>. Equality forces <span class="math inline">n_i=0</span> for <span class="math inline">i\ge4</span>, every unit square surrounded as in Fig. 8 (three dominoes and a <span class="math inline">1\times3</span>), every <span class="math inline">1\times3</span> as in Fig. 7(a); this forces a unique periodic tiling of the plane (period: the 6-tile pattern <span class="math inline">B</span> of Fig. 9(b), area 11, <span class="math inline">n_1:n_2:n_3=2:3:1</span>), which “can never terminate with an exact rectangle”.</p>
+<p><strong>Reader’s checks</strong> [reader-computation <code>check_82_04</code>]. Inequality (1), the Lemma and the conclusion hold on every simple tiling of integer rectangles up to <span class="math inline">5\times7</span>, <span class="math inline">6\times6</span> (119,626 tilings); the smallest averages found: <span class="math inline">3\times3</span>: <span class="math inline">\frac95</span>; <span class="math inline">3\times5</span>: <span class="math inline">\frac{15}8=1.875</span>; <span class="math inline">5\times8</span>: <span class="math inline">\frac{40}{21}=1.905</span>; <span class="math inline">3\times7</span>: <span class="math inline">\frac{21}{11}</span>; <span class="math inline">5\times5</span>: <span class="math inline">\frac{25}{13}</span>. So among small rectangles Fig. 2 is the tightest after the pinwheel, as the paper says (“especially ‘tight’”).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1982_04_tiling.html" title="Tiling Rectangles with Rectangles">P-1982_04_tiling</a> pp.288–290 [pdf 3–5]</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-simple-tiling-of-a-rectangle-by-rectangles.html" title="Simple tiling of a rectangle by rectangles">O-simple-tiling-of-a-rectangle-by-rectangles</a>, <a class="wl wl-T" href="../zk/T-charging-unit-squares-to-their-pinwheel-neighbours.html" title="Charging unit squares to their pinwheel neighbours">T-charging-unit-squares-to-their-pinwheel-neighbours</a></li>
+<li><code>answers</code> → <a class="wl wl-Q" href="../zk/Q-maximum-number-of-elements-in-a-simple-tiling-of-an-m-by-n-rectangle.html" title="Maximum number of elements in a simple tiling of an m by n rectangle">Q-maximum-number-of-elements-in-a-simple-tiling-of-an-m-by-n-rectangle</a> — asymptotically (<span class="math inline">\frac6{11}mn</span>); exact values are open.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1982_04_tiling.html">Tiling Rectangles with Rectangles</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-maximum-number-of-elements-in-a-simple-tiling-of-an-m-by-n-rectangle.html">Q-maximum-number-of-elements-in-a-simple-tiling-of-an-m-by-n-rectangle</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-simple-tiling-of-a-rectangle-by-rectangles.html">O-simple-tiling-of-a-rectangle-by-rectangles</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-gilbert-en.html">Edgar N. Gilbert</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-16.html">Batch 16</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

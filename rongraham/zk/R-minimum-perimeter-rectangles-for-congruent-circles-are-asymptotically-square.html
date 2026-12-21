@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimum perimeter rectangles for congruent circles are asymptotically square · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-minimum-perimeter-rectangles-for-congruent-circles-are-asymptotically-square</span></p><h1>Minimum perimeter rectangles for congruent circles are asymptotically square</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2009_02_minimum_perimeter.html">P-2009_02_minimum_perimeter</a></dd></dl><p><strong>Statement.</strong> (Lubachevsky–Graham 2009.)</p>
+<ol type="1">
+<li>(§7, Theorem, pp.1961–1962 [pdf 15–16]; proved) If a rectangle with sides <span class="math inline">m\pm\varepsilon</span> has least perimeter among rectangles holding <span class="math inline">n</span> unit-diameter circles, then <span class="math inline">\varepsilon\le(\frac{\sqrt3}2(2m+1))^{1/2}=O(\sqrt m)</span>. Hence <span class="math inline">L/S\to1</span> (e.g. <span class="math inline">L/S\le1.0869</span> at <span class="math inline">m=1000</span>).</li>
+<li>(Computational, with proofs within the class <span class="math inline">R_n</span>.) The optimum in <span class="math inline">R_n</span> (hexagonal, square-grid and hybrid patterns with holes) is known for <span class="math inline">n\le5000</span>. <span class="math inline">n=7</span> is the smallest non-regular <span class="math inline">n</span> (<span class="math inline">P^{opt}/r=16+4\sqrt3-2(2-\sqrt{2\sqrt3})</span>). <span class="math inline">n=k(k+1)</span> is optimally the hexagon <span class="math inline">w=k,h=k+1</span> exactly for <span class="math inline">4\le k\le33</span>. Dimorphic and hybrid optima occur up to <span class="math inline">n=541</span> and not beyond (to 5000). <span class="math inline">n=13,21,31,43,57</span> have irregular optima outside the class.</li>
+</ol>
+<p><strong>Proof idea for 1.</strong> Folkman–Graham/Oler: a convex region of area <span class="math inline">A</span> and perimeter <span class="math inline">P</span> holds at most <span class="math inline">\frac2{\sqrt3}A+\frac12P+1</span> points at mutual distance <span class="math inline">\ge1</span>. A square of the same perimeter holds at least <span class="math inline">\frac2{\sqrt3}m^2</span>, and the area deficit <span class="math inline">\frac2{\sqrt3}\varepsilon^2</span> must be paid for by <span class="math inline">2m+1</span>.</p>
+<p>[reader-computation <code>check_09_02</code>] item 2 within the class reproduced.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2009_02_minimum_perimeter.html" title="Minimum perimeter rectangles that enclose congruent non-overlapping circles">P-2009_02_minimum_perimeter</a> pp.1947–1962 — proved / computed</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-oler-packing-inequality.html" title="Oler packing inequality">R-oler-packing-inequality</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-least-area-rectangles-for-n-congruent-circles-and-irregular-n.html" title="Least area rectangles for n congruent circles and irregular n">R-least-area-rectangles-for-n-congruent-circles-and-irregular-n</a> — same class, area objective.</li>
+<li><code>poses</code> → <a class="wl wl-Q" href="../zk/Q-which-n-have-irregular-minimum-perimeter-circle-packings.html" title="Which n have irregular minimum perimeter circle packings">Q-which-n-have-irregular-minimum-perimeter-circle-packings</a></li>
+<li><code>poses</code> → <a class="wl wl-Q" href="../zk/Q-double-optimal-circle-packings-and-local-optimality-of-perimeter-optima.html" title="Double optimal circle packings and local optimality of perimeter optima">Q-double-optimal-circle-packings-and-local-optimality-of-perimeter-optima</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2009_02_minimum_perimeter.html">Minimum perimeter rectangles that enclose congruent non-overlapping circles</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-discrete-geometry.html">Discrete and extremal geometry</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-oler-packing-inequality.html">R-oler-packing-inequality</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-double-optimal-circle-packings-and-local-optimality-of-perimeter-optima.html">Q-double-optimal-circle-packings-and-local-optimality-of-perimeter-optima</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-lubachevsky.html">Boris D. Lubachevsky</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-33.html">Batch 33</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

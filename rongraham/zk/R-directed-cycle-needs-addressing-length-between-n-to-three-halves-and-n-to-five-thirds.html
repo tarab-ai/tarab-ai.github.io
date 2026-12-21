@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Directed cycle needs addressing length between n to three halves and n to five thirds · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-directed-cycle-needs-addressing-length-between-n-to-three-halves-and-n-to-five-thirds</span></p><h1>Directed cycle needs addressing length between n to three halves and n to five thirds</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1985_03_addressing_problem.html">P-1985_03_addressing_problem</a></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1985_03_addressing_problem.html" title="On the Addressing Problem for Directed Graphs">1985_03</a> Theorems 6, 7, pp.45–47 [pdf 5–7].) For the directed cycle <span class="math inline">C_n</span> (distance matrix <span class="math inline">d_{ij}\equiv j-i\pmod n</span>):</p>
+<ul>
+<li>Theorem 6: no addressing of length less than <span class="math inline">cn^{3/2}</span>; the proof gives <span class="math inline">(8/9)^{1/2}n^{3/2}(1+o(1))</span>.</li>
+<li>Theorem 7: there is an addressing of length <span class="math inline">cn^{5/3}(\ln n)^{1/3}</span>.</li>
+</ul>
+<p><em>Extremal-set form</em> (p.45): pairs <span class="math inline">(A_i,B_i)</span>, <span class="math inline">1\le i\le n</span>, with <span class="math inline">|A_i\cap B_j|&lt;n</span> and <span class="math inline">\equiv j-i\pmod n</span>; minimise <span class="math inline">|\bigcup(A_i\cup B_i)|</span>.</p>
+<p><strong>Lower bound.</strong> Column <span class="math inline">U_k</span> “reduces” <span class="math inline">(i,j)</span> if <span class="math inline">(a_{ik},a_{jk})=(0,1)</span>. <span class="math inline">S_i=\{k:U_k\text{ reduces }(i+1,i)\}</span> has <span class="math inline">n-1</span> elements, and <span class="math inline">|S_i\cap S_{i+j}|\le j-1</span> because such a column also reduces <span class="math inline">(i+1,i+j)</span>, a distance <span class="math inline">j-1</span>. With <span class="math inline">m=\lceil(2n)^{1/2}\rceil</span>: <span class="math inline">t\ge|S_1\cup\dots\cup S_m|\ge m(n-1)-\sum_{i&lt;j\le m}(j-i-1)=m(n-1)-\binom m3</span>.</p>
+<p><strong>Upper bound</strong> (sketch; “details … selectively omitted”). Three procedures: blocks of columns with a 0 at <span class="math inline">i\equiv k\pmod j</span> and ones on the <span class="math inline">q</span> preceding residues, for <span class="math inline">j=sp</span>, <span class="math inline">p</span> prime in <span class="math inline">(r,2r)</span>, kill the entries <span class="math inline">\ge n-q</span>; “sliding window” columns <span class="math inline">X_{jk}</span> (ones on a cyclic interval of length <span class="math inline">j</span>, zeros on the next <span class="math inline">j</span>) for <span class="math inline">j=2^iq</span> kill the entries below <span class="math inline">n-q</span>; Theorem 1 finishes the remainder, all entries being by then at most <span class="math inline">n^{2/3}(\ln n)^{1/3}</span>. Parameters <span class="math inline">q=[n^{1/3}(\ln n)^{-1/3}]</span>, <span class="math inline">r=[n^{1/2}(\ln n)^{1/2}]</span>, <span class="math inline">s=[n^{1/6}(\ln n)^{-1/6}]</span>.</p>
+<p>[reader-computation <code>check_85_03</code>] <span class="math inline">\sum_{i&lt;j\le m}(j-i-1)=\binom m3</span> (the printed closed form is wrong); exact minima for <span class="math inline">n=2,3,4</span>: <span class="math inline">2,6,10</span>; cyclic counting bound <span class="math inline">6,10,15,18,21,25,30</span> for <span class="math inline">n=3,\dots,9</span>.</p>
+<p><strong>Context.</strong> “It is in fact possible to take care of all the <span class="math inline">(n-1)</span>’s in the distance matrix in order <span class="math inline">n^{3/2}</span> … Somewhat greater address length seems to be required to take care of the whole matrix, but not as much as <span class="math inline">n(n-1)</span>.”</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1985_03_addressing_problem.html" title="On the Addressing Problem for Directed Graphs">P-1985_03_addressing_problem</a> pp.45–47 [pdf 5–7] — proved (upper bound sketched)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-addressing-of-a-digraph-by-zero-one-star-words.html" title="Addressing of a digraph by zero one star words">O-addressing-of-a-digraph-by-zero-one-star-words</a></li>
+<li><code>partially-answers</code> → <a class="wl wl-Q" href="../zk/Q-addressing-length-of-the-directed-cycle.html" title="Addressing length of the directed cycle">Q-addressing-length-of-the-directed-cycle</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-addressing-numbers-of-cycles-and-complete-bipartite-graphs.html" title="Addressing numbers of cycles and complete bipartite graphs">R-addressing-numbers-of-cycles-and-complete-bipartite-graphs</a> — the undirected cycle needs only <span class="math inline">n/2</span> or <span class="math inline">n-1</span> symbols; orientation raises the cost from linear to at least <span class="math inline">n^{3/2}</span>.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1985_03_addressing_problem.html">On the Addressing Problem for Directed Graphs</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-graph-distance-matrices-and-addressing.html">Graph distance matrices and addressing</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-addressing-numbers-of-cycles-and-complete-bipartite-graphs.html">R-addressing-numbers-of-cycles-and-complete-bipartite-graphs</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-addressing-length-of-the-directed-cycle.html">Q-addressing-length-of-the-directed-cycle</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-18.html">Batch 18</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

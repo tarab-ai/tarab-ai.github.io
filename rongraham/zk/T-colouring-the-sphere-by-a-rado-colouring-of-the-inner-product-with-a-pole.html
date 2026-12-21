@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colouring the sphere by a rado colouring of the inner product with a pole · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-T">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="techniques.html">Techniques</a> · <span class="mono">T-colouring-the-sphere-by-a-rado-colouring-of-the-inner-product-with-a-pole</span></p><h1>Colouring the sphere by a rado colouring of the inner product with a pole</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1983_04_n_sphere_ramsey.html">P-1983_04_n_sphere_ramsey</a></dd></dl><p><strong>Statement.</strong> To avoid copies of <span class="math inline">X=\{x_i\}\subset S^N</span> under orthogonal maps, colour <span class="math inline">x</span> by a function of its height <span class="math inline">u\cdot x</span> over a fixed pole <span class="math inline">u</span>: “the color of <span class="math inline">x</span> just depends on its distance from the ‘north pole’”. A linear dependence <span class="math inline">\sum\alpha_ix_i=0</span> is preserved by orthogonal maps, so the heights <span class="math inline">z_i=u\cdot x_i&#39;</span> of every copy satisfy the one homogeneous equation <span class="math inline">\sum\alpha_iz_i=0</span>; if that equation is not partition regular (Rado: no subfamily of the <span class="math inline">\alpha_i</span> sums to zero), a colouring of <span class="math inline">\mathbb R^+</span> without monochromatic solutions pulls back to the open hemisphere.</p>
+<p><strong>Bookkeeping needed on a sphere</strong> (not needed in <span class="math inline">E^n</span>): heights can be zero or negative. So (a) take the product of the Rado colourings for <em>all</em> sub-equations <span class="math inline">\sum_{j\in J}\alpha_jz_j=0</span>, to handle copies with some points on the equator; (b) use disjoint palettes on the two open hemispheres; (c) colour the equator recursively, one dimension down, ending with a 3-colouring of the circle.</p>
+<p><strong>Lineage.</strong> The Euclidean ancestor is <a class="wl wl-T" href="../zk/T-spherical-shell-colouring-by-squared-norm.html" title="Spherical shell colouring by squared norm">T-spherical-shell-colouring-by-squared-norm</a> (<a class="ref wl-P" href="../papers/P-1973_02_euclidean_ramsey_i.html" title="Euclidean Ramsey Theorems. I">1973_02</a>): there the invariant quantity is <span class="math inline">|v|^2</span> and the invariant identity is inhomogeneous; the height <span class="math inline">u\cdot x</span> plays on the sphere the role that <span class="math inline">|v|^2</span> plays in space (on a sphere through the origin’s antipode they are the same thing: <span class="math inline">|x-u|^2=2-2u\cdot x</span>). [reader’s inference]</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1983_04_n_sphere_ramsey.html" title="Euclidean Ramsey Theorems on the n-Sphere">P-1983_04_n_sphere_ramsey</a> pp.106–107 [pdf 2–3] — proof of Theorem 1</li>
+<li><a class="wl wl-P" href="../papers/P-1985_02_euclidean_ramsey.html" title="Old and New Euclidean Ramsey Theorems">P-1985_02_euclidean_ramsey</a> pp.23–24 [pdf 4–5] — same proof (batch 18)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-spherical-shell-colouring-by-squared-norm.html" title="Spherical shell colouring by squared norm">T-spherical-shell-colouring-by-squared-norm</a> — same reduction of a congruence-invariant geometric condition to one linear equation over <span class="math inline">\mathbb R</span>; <code>uncited-precedent</code> at the level of method (Part I is cited only for its statements).</li>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-rado-theorem-on-ramsey-systems-of-linear-equations.html" title="Rado theorem on ramsey systems of linear equations">R-rado-theorem-on-ramsey-systems-of-linear-equations</a></li>
+<li><code>uses</code> ← <a class="wl wl-R" href="../zk/R-sphere-ramsey-sets-have-a-zero-subsum-in-every-linear-dependence.html" title="Sphere ramsey sets have a zero subsum in every linear dependence">R-sphere-ramsey-sets-have-a-zero-subsum-in-every-linear-dependence</a></li>
+<li><code>analogous-to</code> ← <a class="wl wl-P" href="../papers/P-2007_02_minimal_colorings.html" title="On minimal colorings without monochromatic solutions to a linear equation">P-2007_02_minimal_colorings</a> — its “strongly free” colourings (free for every sub-sum of coefficients) are the bookkeeping (a) here (batch 32)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">3</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1983_04_n_sphere_ramsey.html">Euclidean Ramsey Theorems on the n-Sphere</a></li><li><a class="wl wl-P" href="../papers/P-1985_02_euclidean_ramsey.html">Old and New Euclidean Ramsey Theorems</a></li><li><a class="wl wl-P" href="../papers/P-2007_02_minimal_colorings.html">On minimal colorings without monochromatic solutions to a linear equation</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-rado-theorem-on-ramsey-systems-of-linear-equations.html">R-rado-theorem-on-ramsey-systems-of-linear-equations</a></li><li><a class="wl wl-R" href="../zk/R-sphere-ramsey-sets-have-a-zero-subsum-in-every-linear-dependence.html">R-sphere-ramsey-sets-have-a-zero-subsum-in-every-linear-dependence</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-spherical-shell-colouring-by-squared-norm.html">T-spherical-shell-colouring-by-squared-norm</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-rado.html">Richard Rado</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-17.html">Batch 17</a> · <a href="../method/batch-18.html">Batch 18</a> · <a href="../method/batch-32.html">Batch 32</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

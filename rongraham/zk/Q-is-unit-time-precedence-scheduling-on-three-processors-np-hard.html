@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is unit time precedence scheduling on three processors np hard · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-is-unit-time-precedence-scheduling-on-three-processors-np-hard</span></p><h1>Is unit time precedence scheduling on three processors np hard</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1978_15_combinatorial_scheduling.html">P-1978_15_combinatorial_scheduling</a></dd><dt>status</dt><dd>open <span class="meta-c">[external — verify] still open in 2026 for every fixed m &gt;= 3 (Garey–Johnson's open problem 8)</span></dd></dl><p><strong>Statement.</strong> For unit-time tasks under an arbitrary partial order, an optimal schedule on two processors can be found in polynomial time (Fujii–Kasami–Ninomiya; Coffman–Graham; Garey–Johnson), and the problem is NP-complete when the number of processors is part of the input (Ullman). What happens for three processors — or any fixed <span class="math inline">m\ge3</span>?</p>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-1978_15_combinatorial_scheduling.html" title="Combinatorial scheduling theory">1978_15</a> p.199 [pdf 17]: for three processors “this tantalizing question remains completely unanswered”.</li>
+<li><a class="ref wl-P" href="../papers/P-1979_03_scheduling_survey.html" title="Optimization and approximation in deterministic sequencing and scheduling: a survey">1979_03</a> p.295 [pdf 9]: “<span class="math inline">P\,|\,prec,p_j=1\,|\,C_{\max}</span> is known to be NP-hard [Ullman 1975; Lenstra &amp; Rinnooy Kan 1978A]. It is an open question whether this remains true for any constant value of <span class="math inline">m\ge3</span>.”</li>
+</ul>
+<p><strong>Context.</strong> In the <span class="math inline">\alpha|\beta|\gamma</span> notation: <span class="math inline">P3\,|\,prec,p_j=1\,|\,C_{\max}</span>. The boundary on the other sides is known by 1978: times in <span class="math inline">\{1,2\}</span> on two processors is NP-complete (Ullman); trees on any number of processors are easy (Hu). In <a class="ref wl-P" href="../papers/P-1979_03_scheduling_survey.html" title="Optimization and approximation in deterministic sequencing and scheduling: a survey">1979_03</a> the Coffman–Graham rule on <span class="math inline">m</span> processors is within <span class="math inline">2-\frac2m</span> (<a class="wl wl-R" href="../zk/R-coffman-graham-lists-are-within-two-minus-two-over-m.html" title="Coffman graham lists are within two minus two over m">R-coffman-graham-lists-are-within-two-minus-two-over-m</a>), i.e. <span class="math inline">\frac43</span> for <span class="math inline">m=3</span>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1978_15_combinatorial_scheduling.html" title="Combinatorial scheduling theory">P-1978_15_combinatorial_scheduling</a> p.199 [pdf 17]</li>
+<li><a class="wl wl-P" href="../papers/P-1979_03_scheduling_survey.html" title="Optimization and approximation in deterministic sequencing and scheduling: a survey">P-1979_03_scheduling_survey</a> p.295 [pdf 9]</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>generalizes</code> → <a class="wl wl-R" href="../zk/R-coffman-graham-two-processor-optimality.html" title="Coffman graham two processor optimality">R-coffman-graham-two-processor-optimality</a> — the case <span class="math inline">m=2</span>.</li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-local-optimal-list-algorithms-beyond-two-processors-unit-tasks.html" title="Local optimal list algorithms beyond two processors unit tasks">Q-local-optimal-list-algorithms-beyond-two-processors-unit-tasks</a> — the 1972 form of the question (“is there a good list rule for <span class="math inline">n\ge3</span>?”), posed before NP-completeness gave the language to ask it sharply.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1978_15_combinatorial_scheduling.html" title="Combinatorial scheduling theory">P-1978_15_combinatorial_scheduling</a>, <a class="wl wl-P" href="../papers/P-1979_03_scheduling_survey.html" title="Optimization and approximation in deterministic sequencing and scheduling: a survey">P-1979_03_scheduling_survey</a></li>
+<li><code>could-apply-to</code> ← <a class="wl wl-T" href="../zk/T-lexicographic-labelling-from-the-sinks.html" title="Lexicographic labelling from the sinks">T-lexicographic-labelling-from-the-sinks</a> — hypothesis: none of the three two-processor methods extends (matching has no 3-uniform analogue that is polynomial; the lexicographic rule loses optimality), which is why the question is hard in both directions.</li>
+<li><code>special-case-of</code> ← <a class="wl wl-Q" href="../zk/Q-borderline-open-problems-of-the-1979-scheduling-classification.html" title="Borderline open problems of the 1979 scheduling classification">Q-borderline-open-problems-of-the-1979-scheduling-classification</a> — listed there among the survey’s open problems.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1978_15_combinatorial_scheduling.html">Combinatorial scheduling theory</a></li><li><a class="wl wl-P" href="../papers/P-1979_03_scheduling_survey.html">Optimization and approximation in deterministic sequencing and scheduling: a survey</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">2</span></h3><ul><li><a class="wl wl-H" href="../zk/H-combinatorial-algorithms.html">Combinatorial algorithms and generation</a></li><li><a class="wl wl-H" href="../zk/H-scheduling-and-worst-case-analysis.html">Scheduling and worst-case analysis of heuristics</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-lexicographic-labelling-from-the-sinks.html">T-lexicographic-labelling-from-the-sinks</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">3</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-borderline-open-problems-of-the-1979-scheduling-classification.html">Q-borderline-open-problems-of-the-1979-scheduling-classification</a></li><li><a class="wl wl-Q" href="../zk/Q-is-single-processor-scheduling-with-time-restrictions-np-hard-for-fixed-b.html">Q-is-single-processor-scheduling-with-time-restrictions-np-hard-for-fixed-b</a></li><li><a class="wl wl-Q" href="../zk/Q-local-optimal-list-algorithms-beyond-two-processors-unit-tasks.html">Q-local-optimal-list-algorithms-beyond-two-processors-unit-tasks</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

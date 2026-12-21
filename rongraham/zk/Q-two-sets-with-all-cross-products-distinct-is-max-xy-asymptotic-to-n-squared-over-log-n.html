@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two sets with all cross products distinct is max xy asymptotic to n squared over log n · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-two-sets-with-all-cross-products-distinct-is-max-xy-asymptotic-to-n-squared-over-log-n</span></p><h1>Two sets with all cross products distinct is max xy asymptotic to n squared over log n</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">P-1980_11_number_theory</a></dd><dt>status</dt><dd>partially:external (Szemerédi [Sz (76)]: $xy&lt;cn^2/\log n$, as reported in 1980_11 p.99; the asymptotic formula for $\max xy$ open)</dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> pp.98–99 [pdf 94–95], §10.) “In Problem 9, it was asked whether for two sequences <span class="math inline">1\le a_1&lt;\dots&lt;a_x\le n</span>, <span class="math inline">1\le b_1&lt;\dots&lt;b_y\le n</span>, such that all products <span class="math inline">a_ib_j</span> are distinct, it is true that <span class="math inline">xy&lt;cn^2/\log n</span>. This has now been proved by Szemerédi and appears in [Sz (76)]. Probably <span class="math display">\max xy=(1+o(1))\frac{n^2}{\log n}</span> but this has not yet been proved (see [Er-Sz (76) b]).”</p>
+<p><strong>Context.</strong> [reader’s sketch] The lower bound in the conjecture is easy, so the open half is the upper bound with constant 1. Take <span class="math inline">B</span> = the primes in <span class="math inline">(n/\log n,n]</span> and <span class="math inline">A</span> = the integers <span class="math inline">\le n</span> with no prime factor exceeding <span class="math inline">n/\log n</span>. If <span class="math inline">ap=a&#39;p&#39;</span> with <span class="math inline">p\ne p&#39;</span> in <span class="math inline">B</span> then <span class="math inline">p&#39;\mid a</span>, impossible; so all products are distinct. <span class="math inline">|B|\sim n/\log n</span>, and <span class="math inline">|A|\ge n-\sum_{n/\log n&lt;p\le n}n/p=n(1-o(1))</span>.</p>
+<p>[reader-computation <code>check_80_11_p09_cross_products</code>] For <span class="math inline">n=3000</span> these two sets (<span class="math inline">2263</span> and <span class="math inline">356</span> elements) have all <span class="math inline">ab</span> distinct; <span class="math inline">|A||B|/(n^2/\log n)=0.717</span> and <span class="math inline">0.782</span> for <span class="math inline">n=3000</span> and <span class="math inline">10^5</span> (the convergence to 1 is of the slow kind <span class="math inline">1-O(\log\log n/\log n)</span>).</p>
+<p><strong>Origin in the corpus.</strong> Problem 9 of Erdős’s 1963 collection [Er (63)*] (“Quelques problèmes de la théorie des nombres”, not a Graham paper and not in the corpus). No earlier corpus paper states it.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> pp.98–99 [pdf 94–95] — stated (§10)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-sets-with-distinct-pairwise-products-asymptotic-constant-and-the-real-analogue.html" title="Sets with distinct pairwise products asymptotic constant and the real analogue">Q-sets-with-distinct-pairwise-products-asymptotic-constant-and-the-real-analogue</a> — the one-sequence version (Problem 6: all <span class="math inline">a_ia_j</span> distinct); here two sequences are multiplied and the product of their sizes is bounded.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-szemeredi.html">Endre Szemerédi</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

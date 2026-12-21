@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stanley can two different posets have the same fibre size function · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-stanley-can-two-different-posets-have-the-same-fibre-size-function</span></p><h1>Stanley can two different posets have the same fibre size function</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1982_03_partial_orders.html">P-1982_03_partial_orders</a></dd><dt>status</dt><dd>open <span class="meta-c">"is still open" in the paper; the reader's computation answers it (yes, at n = 7)</span></dd></dl><p><strong>Statement.</strong> (R. Stanley; <a class="ref wl-P" href="../papers/P-1982_03_partial_orders.html" title="Linear Extensions of Partial Orders and the FKG Inequality">1982_03</a> Remark 4, p.234 [pdf 22].) “The following nice problem of Stanley (see [St1]) is still open. Let <span class="math inline">X</span> be a partially ordered set on <span class="math inline">n</span> elements and let <span class="math inline">(a_1,a_2,a_3,\dots)</span> be a sequence of nonnegative integers satisfying <span class="math inline">\sum_ka_k=n</span>. Define <span class="math inline">f_X(a_1,a_2,a_3,\dots)</span> to be the number of order preserving maps <span class="math inline">\rho:X\to\{1,2,3,\dots\}</span> such that <span class="math inline">|\{x\in X:\rho(x)=i\}|=a_i</span>. Is it possible for two different partially ordered sets <span class="math inline">X</span> and <span class="math inline">X&#39;</span> to have <span class="math inline">f_X(a_1,a_2,\dots)=f_{X&#39;}(a_1,a_2,\dots)</span> for all <span class="math inline">(a_1,a_2,\dots)</span>? Stanley has shown that if such <span class="math inline">X</span>, <span class="math inline">X&#39;</span> exist then <span class="math inline">n\ge7</span>.”</p>
+<p><strong>Reader’s answer: yes, with <span class="math inline">n=7</span>, and the pair is unique at that size.</strong> [reader-computation <code>check_82_03</code>] All posets on <span class="math inline">n\le7</span> points were generated (counts <span class="math inline">1,2,5,16,63,318,2045</span>) and <span class="math inline">f_X</span> computed on all compositions of <span class="math inline">n</span> (zeros in the sequence carry no information). For <span class="math inline">n\le6</span>, <span class="math inline">f_X</span> determines <span class="math inline">X</span> — agreeing with Stanley’s bound. For <span class="math inline">n=7</span> exactly two posets share their function:</p>
+<ul>
+<li><span class="math inline">X</span>: <span class="math inline">0&lt;2&lt;5</span>, <span class="math inline">1&lt;5</span>, <span class="math inline">1&lt;3&lt;6</span>, <span class="math inline">1&lt;4&lt;6</span>, <span class="math inline">0&lt;6</span>;</li>
+<li><span class="math inline">X&#39;</span>: <span class="math inline">0&lt;2&lt;6</span>, <span class="math inline">1&lt;4&lt;6</span>, <span class="math inline">1&lt;3&lt;5</span>, <span class="math inline">0&lt;5</span>.</li>
+</ul>
+<p>Both have minimal elements <span class="math inline">0,1</span>, maximal elements <span class="math inline">5,6</span>, ten relations and 66 linear extensions; they are not isomorphic (<span class="math inline">X</span> has 8 covering pairs, <span class="math inline">X&#39;</span> has 7). The functions agree both for strict maps (<span class="math inline">x&lt;y\Rightarrow\rho(x)&lt;\rho(y)</span>, as in the paper’s definition of order-preserving on p.228) and for weak maps. Neither poset is self-dual-related to the other in an obvious way: [reader’s inference] <span class="math inline">X&#39;</span> is not the dual of <span class="math inline">X</span> (duality reverses compositions, and the pair was found as unlabelled posets with <em>identical</em> <span class="math inline">f</span>).</p>
+<p>[external — verify] The function <span class="math inline">f_X</span> is the (strict) <span class="math inline">P</span>-partition quasisymmetric generating function <span class="math inline">K_X</span> of a naturally labelled poset; McNamara and Ward, “Equality of <span class="math inline">P</span>-partition generating functions” (Ann. Comb. 2014), report that the smallest naturally labelled posets with equal generating functions have 7 elements, which matches. Whether <span class="math inline">K_X</span> distinguishes <em>trees</em> is a current open problem (a quasisymmetric relative of Stanley’s chromatic-symmetric-function tree conjecture).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1982_03_partial_orders.html" title="Linear Extensions of Partial Orders and the FKG Inequality">P-1982_03_partial_orders</a> p.234 [pdf 22]</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-order-preserving-maps-of-a-partial-order-into-a-chain.html" title="Order preserving maps of a partial order into a chain">O-order-preserving-maps-of-a-partial-order-into-a-chain</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-unimodality-of-the-distance-polynomial-coefficients-of-a-tree.html" title="Unimodality of the distance polynomial coefficients of a tree">Q-unimodality-of-the-distance-polynomial-coefficients-of-a-tree</a> — “does this polynomial invariant determine the structure” questions recur in the corpus (distance polynomials of trees, 1978; here fibre-size functions of posets).</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1982_03_partial_orders.html" title="Linear Extensions of Partial Orders and the FKG Inequality">P-1982_03_partial_orders</a></li>
+<li><code>answers</code> (reader’s) ← <a class="wl wl-P" href="../papers/P-1982_03_partial_orders.html" title="Linear Extensions of Partial Orders and the FKG Inequality">P-1982_03_partial_orders</a> — exhaustive enumeration at <span class="math inline">n=7</span>.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1982_03_partial_orders.html">Linear Extensions of Partial Orders and the FKG Inequality</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-matchings-and-ordered-sets.html">Matchings, Hall-type conditions and ranked posets</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-order-preserving-maps-of-a-partial-order-into-a-chain.html">O-order-preserving-maps-of-a-partial-order-into-a-chain</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-stanley.html">Richard P. Stanley</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-16.html">Batch 16</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

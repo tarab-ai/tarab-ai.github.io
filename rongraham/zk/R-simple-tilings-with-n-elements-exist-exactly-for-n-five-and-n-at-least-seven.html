@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple tilings with n elements exist exactly for n five and n at least seven · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-simple-tilings-with-n-elements-exist-exactly-for-n-five-and-n-at-least-seven</span></p><h1>Simple tilings with n elements exist exactly for n five and n at least seven</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1982_04_tiling.html">P-1982_04_tiling</a></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1982_04_tiling.html" title="Tiling Rectangles with Rectangles">1982_04</a> Problem 1 and Theorem 1, pp.286–287 [pdf 1–2].) A simple tiling (<a class="wl wl-O" href="../zk/O-simple-tiling-of-a-rectangle-by-rectangles.html" title="Simple tiling of a rectangle by rectangles">O-simple-tiling-of-a-rectangle-by-rectangles</a>) with <span class="math inline">n</span> elements exists if and only if <span class="math inline">n=5</span> or <span class="math inline">n\ge7</span>.</p>
+<ul>
+<li><span class="math inline">n\le4</span>: none (“no fair counting <span class="math inline">n=1</span>!”). <span class="math inline">n=5</span>: the pinwheel.</li>
+<li><span class="math inline">n=6</span>: “It turns out (although we will not prove it here) that no simple tiling can have exactly six elements.”</li>
+<li><strong>Theorem 1.</strong> For all <span class="math inline">n\ge7</span> a simple tiling with <span class="math inline">n</span> elements exists.</li>
+</ul>
+<p><strong>Proof of Theorem 1</strong> (Fig. 4). Staircase-shaped blocks are concatenated left to right: one “left block” (5 or 6 elements), <span class="math inline">m\ge0</span> copies of a 7-element “middle block”, one “right block” (2, 4, 6 or 8 elements). The number of elements is <span class="math inline">\{5,6\}+7m+\{2,4,6,8\}</span>, which covers every integer <span class="math inline">\ge7</span>. A second 7-element middle block (Fig. 5) may be used in any mixture, giving at least <span class="math inline">c\,2^{n/7}</span> different simple tilings.</p>
+<p><strong>Reader’s verification</strong> [reader-computation <code>check_82_04</code>]. <span class="math inline">\{5,6\}+\{2,4,6,8\}+7m</span> covers all <span class="math inline">n\ge7</span> (residues <span class="math inline">7,8,9,10,11,12,13,14</span>). The <span class="math inline">n=6</span> gap: none of the 422 six-element tilings in general position is simple, and independently no simple tiling of a <span class="math inline">3\times3</span> or <span class="math inline">3\times4</span> grid has 6 elements (a six-element tiling has at most 5 interior lines). In permutation language: there is no simple Baxter permutation of length 3, 4 or 6, two of length 5, twelve of length 7. That the constructions of Fig. 4 are simple was not re-checked tile by tile; existence for <span class="math inline">7\le n\le12</span> is confirmed by the counts <span class="math inline">12,24,116,418,1722,7046</span>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1982_04_tiling.html" title="Tiling Rectangles with Rectangles">P-1982_04_tiling</a> pp.286–288 [pdf 1–3]</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-simple-tiling-of-a-rectangle-by-rectangles.html" title="Simple tiling of a rectangle by rectangles">O-simple-tiling-of-a-rectangle-by-rectangles</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-fault-free-tilings-of-rectangles-by-a-by-b-tiles.html" title="Fault free tilings of rectangles by a by b tiles">R-fault-free-tilings-of-rectangles-by-a-by-b-tiles</a> — “one anomalous exception to a clean rule” again: there the <span class="math inline">6\times6</span> square, here <span class="math inline">n=6</span>.</li>
+<li><code>poses</code> → <a class="wl wl-Q" href="../zk/Q-number-of-simple-tilings-with-n-elements.html" title="Number of simple tilings with n elements">Q-number-of-simple-tilings-with-n-elements</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1982_04_tiling.html">Tiling Rectangles with Rectangles</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-number-of-simple-tilings-with-n-elements.html">Q-number-of-simple-tilings-with-n-elements</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-simple-tiling-of-a-rectangle-by-rectangles.html">O-simple-tiling-of-a-rectangle-by-rectangles</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-gilbert-en.html">Edgar N. Gilbert</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-16.html">Batch 16</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

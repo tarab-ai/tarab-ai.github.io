@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Least prime not dividing a product of log n consecutive integers · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-least-prime-not-dividing-a-product-of-log-n-consecutive-integers</span></p><h1>Least prime not dividing a product of log n consecutive integers</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">P-1980_11_number_theory</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus (as of 1980_11)</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> p.91 [pdf 87], §9.) “Let <span class="math inline">g(n,k)</span> be the smallest prime which does not divide <span class="math inline">\prod_{i=1}^k(n+i)</span>. Is it true that infinitely often <span class="math inline">g(n,\log n)&gt;(2+\epsilon)\log n</span>?”</p>
+<p><strong>Context.</strong> Every prime <span class="math inline">\le k</span> divides a product of <span class="math inline">k</span> consecutive integers, so <span class="math inline">g(n,k)&gt;k</span> always; the question is whether the primes up to <span class="math inline">(2+\epsilon)k</span> can all be caught by an interval of length <span class="math inline">k=\log n</span>. [reader-computation <code>check_80_11_g_log</code>] With <span class="math inline">k=\lfloor\log n\rfloor</span>: <span class="math inline">g&gt;2\log n</span> for <span class="math inline">26\%</span> of <span class="math inline">10^3\le n\le10^6</span>, <span class="math inline">&gt;2.5\log n</span> for <span class="math inline">6\%</span>, <span class="math inline">&gt;3\log n</span> for <span class="math inline">1.7\%</span>, <span class="math inline">&gt;4\log n</span> for <span class="math inline">0.03\%</span>; the record ratios are <span class="math inline">4.58</span> (<span class="math inline">n=151</span>), <span class="math inline">4.77</span> (436), <span class="math inline">4.95</span> (1764), <span class="math inline">5.07</span> (<span class="math inline">n=113729</span>, <span class="math inline">k=11</span>, <span class="math inline">g=59</span>). At this range the inequality holds for a positive proportion of <span class="math inline">n</span>; the difficulty is to keep it for arbitrarily large <span class="math inline">n</span>, where <span class="math inline">k=\log n</span> consecutive integers must between them be divisible by every prime up to <span class="math inline">(2+\epsilon)k</span>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> p.91 [pdf 87] — stated (§9)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-least-n-with-k-consecutive-integers-below-it-free-of-primes-between-k-and-2k.html" title="Least n with k consecutive integers below it free of primes between k and 2k">Q-least-n-with-k-consecutive-integers-below-it-free-of-primes-between-k-and-2k</a> — the opposite extreme: there no prime in <span class="math inline">(k,2k)</span> divides the product, here all of them do.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-average-of-the-least-m-with-n-dividing-a-product-of-k-consecutive-integers.html">Q-average-of-the-least-m-with-n-dividing-a-product-of-k-consecutive-integers</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

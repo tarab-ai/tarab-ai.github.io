@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reciprocal sum of primes not dividing the central binomial has a constant normal value · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-reciprocal-sum-of-primes-not-dividing-the-central-binomial-has-a-constant-normal-value</span></p><h1>Reciprocal sum of primes not dividing the central binomial has a constant normal value</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1975_03_prime_factors.html">P-1975_03_prime_factors</a></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1975_03_prime_factors.html" title="On the prime factors of $\binom{2n}{n}$">1975_03</a> Theorems 2, 3 and Corollary, pp.86–88 [pdf 4–6].) With <span class="math inline">f(n)=\sum_{p\le n,\ p\nmid\binom{2n}n}1/p</span> and <span class="math display">c_0=\sum_{k=2}^\infty\frac{\log k}{2^k}=0.50783\ldots,</span> <span class="math display">\frac1x\sum_{n\le x}f(n)\to c_0,\qquad\frac1x\sum_{n\le x}f(n)^2\to c_0^2 .</span> Hence <span class="math inline">f(n)=c_0+o(1)</span> for all <span class="math inline">n</span> outside a set of density 0.</p>
+<p><strong>Proof idea.</strong> For <span class="math inline">\sqrt n&lt;p\le n</span> the criterion is one inequality on <span class="math inline">n\bmod p</span> and one on <span class="math inline">\lfloor n/p\rfloor</span>; primes <span class="math inline">p\in(\frac n{k+1},\frac nk]</span> contribute with “probability” <span class="math inline">2^{-k}</span>-type weights after averaging over <span class="math inline">n</span>, and <span class="math inline">\sum_{n/(k+1)&lt;p\le n/k}1/p\approx\log(1+\frac1k)/\log n\cdot</span>(count), which sums to <span class="math inline">c_0=\sum_r2^{-r}\log(1+\frac1r)</span>. The second moment shows the events for different primes are uncorrelated on average.</p>
+<p><strong>But</strong> “we cannot decide if <span class="math inline">f(n)</span> is unbounded” — <a class="wl wl-Q" href="../zk/Q-is-the-reciprocal-sum-of-non-dividing-primes-bounded.html" title="Is the reciprocal sum of non dividing primes bounded">Q-is-the-reciprocal-sum-of-non-dividing-primes-bounded</a>.</p>
+<p>[reader-computation] <span class="math inline">c_0=0.5078339229</span> by both series. Empirical means of <span class="math inline">f</span> and <span class="math inline">f^2</span> over <span class="math inline">n\le6000</span>: <span class="math inline">0.460</span> and <span class="math inline">0.224</span> (limits <span class="math inline">0.508</span>, <span class="math inline">0.258</span>); <span class="math inline">\max_{n\le20000}f(n)=f(3250)=1.179</span>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1975_03_prime_factors.html" title="On the prime factors of $\binom{2n}{n}$">P-1975_03_prime_factors</a> pp.86–88 [pdf 4–6] — proved</li>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> p.72 [pdf 68] — quoted: “We have shown [Er+3 (75)] that <span class="math inline">\lim_{x\to\infty}\frac1x\sum_{n\le x}f(n)=\sum_{k=2}^\infty\frac{\log k}{2^k}=\gamma_0</span> and <span class="math inline">\lim_{x\to\infty}\frac1x\sum_{n\le x}f^2(n)=\gamma_0^2</span> so that for all but <span class="math inline">o(n)</span> integers <span class="math inline">m\le n</span>, <span class="math inline">f(m)=\gamma_0+o(1)</span>.” (batch 14)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-prime-factors-of-the-central-binomial-coefficient.html" title="Prime factors of the central binomial coefficient">O-prime-factors-of-the-central-binomial-coefficient</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1975_03_prime_factors.html">On the prime factors of $\binom{2n}{n}$</a></li><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-combinatorial-probability.html">Combinatorial identities behind probability theorems</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-density-of-rows-of-pascals-triangle-with-exactly-r-squarefree-entries.html">Q-density-of-rows-of-pascals-triangle-with-exactly-r-squarefree-entries</a></li><li><a class="wl wl-Q" href="../zk/Q-is-the-reciprocal-sum-of-non-dividing-primes-bounded.html">Q-is-the-reciprocal-sum-of-non-dividing-primes-bounded</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-ruzsa.html">Imre Z. Ruzsa</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

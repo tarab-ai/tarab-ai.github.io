@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch 30 log — 2003–2005: floorplans, hexagonal interconnects, finding favorites, generalized de Bruijn cycles, guessing secrets II, Euclidean Ramsey open problems, juggling and posets, Fraenkel’s tiling conjecture · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a class="here" href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#papers-read">Papers read</a></li><li class="l2"><a href="#notes-created-44">Notes created (44)</a></li><li class="l2"><a href="#notes-extended-append-only-lines-tagged-batch-30-76-notes">Notes extended (append-only; lines tagged “(batch 30)”; 76 notes)</a></li><li class="l2"><a href="#candidate-links">Candidate links</a></li><li class="l3"><a href="#priority-high-three-could-apply-to"><code>priority: high</code> (three <code>could-apply-to</code>)</a></li><li class="l3"><a href="#answers-refutes-confirms"><code>answers</code> / <code>refutes</code> / <code>confirms</code></a></li><li class="l3"><a href="#uncited-precedent"><code>uncited-precedent</code></a></li><li class="l3"><a href="#could-apply-to-other"><code>could-apply-to</code> (other)</a></li><li class="l3"><a href="#same-object-analogous-to"><code>same-object?</code> / <code>analogous-to</code></a></li><li class="l3"><a href="#threads-checked-from-the-brief">Threads checked (from the brief)</a></li><li class="l2"><a href="#errata-found-by-reading">Errata found by reading</a></li><li class="l2"><a href="#problems-hit">Problems hit</a></li><li class="l2"><a href="#most-interesting-thing-in-this-batch">Most interesting thing in this batch</a></li></ol></details></nav><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Method</a> · <span class="mono">zk/_log/batch-30.md</span></p><h1>Batch 30 log — 2003–2005: floorplans, hexagonal interconnects, finding favorites, generalized de Bruijn cycles, guessing secrets II, Euclidean Ramsey open problems, juggling and posets, Fraenkel’s tiling conjecture</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p>
+<p>reader_model: opus-5.5</p>
+<p>Computations are in <code><a class="ref" href="../code/batch-30-checks.html">_log/batch-30-checks.py</a></code>. It needs only plain <code>python3</code> and the standard library, and runs in about 36 s.</p>
+<ul>
+<li>Blocks: <code>check_03_03</code>, <code>check_03_04</code>, <code>check_03_05</code>, <code>check_04_01</code>, <code>check_04_02</code>, <code>check_04_05</code>, <code>check_05_02</code>. There is no block for <a class="ref wl-P" href="../papers/P-2004_04_openproblems.html" title="Open problems in Euclidean Ramsey Theory">2004_04</a>, a survey with nothing to compute.</li>
+<li>The slowest blocks are <code>03_05</code> (game trees, about 4 s) and <code>04_02</code> (canonical forms over <span class="math inline">7!</span> relabelings, about 17 s).</li>
+<li>To run a single block: <code>python3 <a class="ref" href="../code/batch-30-checks.html">batch-30-checks.py</a> 05_02</code>.</li>
+<li>Scratch scripts used the <code>b30_</code> prefix and live outside the repo: the intersecting-family classifier, the Theorem 4.7 variants, and page renders of <a class="ref wl-P" href="../papers/P-2004_04_openproblems.html" title="Open problems in Euclidean Ramsey Theory">2004_04</a> and <a class="ref wl-P" href="../papers/P-1997_04_euclidean_ramsey.html" title="Euclidean Ramsey Theory (Handbook of Discrete and Computational Geometry, Chapter 11)">1997_04</a>.</li>
+</ul>
+<p>Batch 29 (2002–03) had finished before I started writing.</p>
+<ul>
+<li>I only appended to notes I did not create, and tagged each such line “(batch 30)”.</li>
+<li>Every new note was installed only after a fresh existence check, and none existed.</li>
+<li>Status fields changed (allowed by the brief): <a class="ref wl-Q" href="../zk/Q-number-of-simple-tilings-with-n-elements.html" title="Number of simple tilings with n elements">Q-number-of-simple-tilings-with-n-elements</a>, <a class="ref wl-Q" href="../zk/Q-red-unit-pair-or-blue-unit-square-in-the-plane.html" title="Red unit pair or blue unit square in the plane">Q-red-unit-pair-or-blue-unit-square-in-the-plane</a>, <a class="ref wl-Q" href="../zk/Q-juggling-interpretation-of-the-binomial-drop-polynomial-of-an-arbitrary-poset.html" title="Juggling interpretation of the binomial drop polynomial of an arbitrary poset">Q-juggling-interpretation-of-the-binomial-drop-polynomial-of-an-arbitrary-poset</a>, <a class="ref wl-Q" href="../zk/Q-fraenkel-conjecture-on-partitions-into-spectra-with-distinct-moduli.html" title="Fraenkel conjecture on partitions into spectra with distinct moduli">Q-fraenkel-conjecture-on-partitions-into-spectra-with-distinct-moduli</a>.</li>
+<li>One self-correction: a line I had appended to <a class="ref wl-A" href="../zk/A-simpson-sg.html" title="Stephen G. Simpson">A-simpson-sg</a> was removed. It belonged to R. J. Simpson, who now has a new note, <a class="ref wl-A" href="../zk/A-simpson-rj.html" title="R. J. Simpson">A-simpson-rj</a>.</li>
+</ul>
+<h2 id="papers-read">Papers read</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>id</th>
+<th>title</th>
+<th>authors</th>
+<th>kind</th>
+<th>pages read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2003_03_floorplan.html" title="Floorplan Representations: Complexity and Connections">2003_03_floorplan</a></td>
+<td>Floorplan Representations: Complexity and Connections</td>
+<td>Yao, Chen, Cheng, Graham</td>
+<td>research</td>
+<td>all (text)</td>
+</tr>
+<tr>
+<td>2001_08_floorplan (dup)</td>
+<td>Revisiting Floorplan Representations (ISPD 2001)</td>
+<td>same</td>
+<td>research</td>
+<td>all; differences recorded</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2003_04_hexagonal.html" title="A Hierarchical Three-Way Interconnect Architecture for Hexagonal Processors">2003_04_hexagonal</a></td>
+<td>A Hierarchical Three-Way Interconnect Architecture for Hexagonal Processors</td>
+<td>Zhou, E. Cheng, B. Yao, C.-K. Cheng, Graham</td>
+<td>research</td>
+<td>all (two-column text)</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2003_05_favorites.html" title="Finding Favorites">2003_05_favorites</a></td>
+<td>Finding Favorites</td>
+<td>Chung, Graham, Mao, A. Yao</td>
+<td>research</td>
+<td>all (text)</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2004_01_de_bruijn.html" title="Generalized de Bruijn Cycles">2004_01_de_bruijn</a></td>
+<td>Generalized de Bruijn Cycles</td>
+<td>Cooper, Graham</td>
+<td>research</td>
+<td>all (text)</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2004_02_guessing.html" title="Guessing Secrets with Inner Product Questions">2004_02_guessing</a></td>
+<td>Guessing Secrets with Inner Product Questions</td>
+<td>Chung, Graham, Lu</td>
+<td>research</td>
+<td>all (text)</td>
+</tr>
+<tr>
+<td>2002_07_guessing_secrets (dup)</td>
+<td>same (SODA 2002)</td>
+<td>same</td>
+<td>research</td>
+<td>all; differences recorded</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2004_04_openproblems.html" title="Open problems in Euclidean Ramsey Theory">2004_04_openproblems</a></td>
+<td>Open problems in Euclidean Ramsey Theory</td>
+<td>Graham</td>
+<td>survey</td>
+<td>all (OCR; pp.3, 4, 9, 10 checked against images)</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2004_05_juggling.html" title="Juggling Patterns, Passing, and Posets">2004_05_juggling</a></td>
+<td>Juggling Patterns, Passing, and Posets</td>
+<td>Buhler, Graham</td>
+<td>research (expository)</td>
+<td>all (OCR)</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2005_02_fraenkel_tiling.html" title="A discrete Fourier kernel and Fraenkel&#x27;s tiling conjecture">2005_02_fraenkel_tiling</a></td>
+<td>A discrete Fourier kernel and Fraenkel’s tiling conjecture</td>
+<td>Graham, O’Bryant</td>
+<td>research</td>
+<td>all (text)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="notes-created-44">Notes created (44)</h2>
+<ul>
+<li>papers (8):
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2003_03_floorplan.html" title="Floorplan Representations: Complexity and Connections">P-2003_03_floorplan</a>, <a class="ref wl-P" href="../papers/P-2003_04_hexagonal.html" title="A Hierarchical Three-Way Interconnect Architecture for Hexagonal Processors">P-2003_04_hexagonal</a>, <a class="ref wl-P" href="../papers/P-2003_05_favorites.html" title="Finding Favorites">P-2003_05_favorites</a>, <a class="ref wl-P" href="../papers/P-2004_01_de_bruijn.html" title="Generalized de Bruijn Cycles">P-2004_01_de_bruijn</a></li>
+<li><a class="ref wl-P" href="../papers/P-2004_02_guessing.html" title="Guessing Secrets with Inner Product Questions">P-2004_02_guessing</a>, <a class="ref wl-P" href="../papers/P-2004_04_openproblems.html" title="Open problems in Euclidean Ramsey Theory">P-2004_04_openproblems</a>, <a class="ref wl-P" href="../papers/P-2004_05_juggling.html" title="Juggling Patterns, Passing, and Posets">P-2004_05_juggling</a>, <a class="ref wl-P" href="../papers/P-2005_02_fraenkel_tiling.html" title="A discrete Fourier kernel and Fraenkel&#x27;s tiling conjecture">P-2005_02_fraenkel_tiling</a></li>
+</ul></li>
+<li>results (13):
+<ul>
+<li><a class="ref wl-R" href="../zk/R-mosaic-floorplans-are-counted-by-baxter-numbers.html" title="Mosaic floorplans are counted by baxter numbers">R-mosaic-floorplans-are-counted-by-baxter-numbers</a></li>
+<li><a class="ref wl-R" href="../zk/R-slicing-floorplans-are-counted-by-large-schroeder-numbers.html" title="Slicing floorplans are counted by large schroeder numbers">R-slicing-floorplans-are-counted-by-large-schroeder-numbers</a></li>
+<li><a class="ref wl-R" href="../zk/R-hierarchical-y-tree-on-hexagonal-cells.html" title="Hierarchical y tree on hexagonal cells">R-hierarchical-y-tree-on-hexagonal-cells</a></li>
+<li><a class="ref wl-R" href="../zk/R-finding-a-favorite-adaptively-takes-at-most-n-minus-binary-weight-queries.html" title="Finding a favorite adaptively takes at most n minus binary weight queries">R-finding-a-favorite-adaptively-takes-at-most-n-minus-binary-weight-queries</a></li>
+<li><a class="ref wl-R" href="../zk/R-oblivious-finding-favorites-one-bad-value-exactly-and-ramanujan-graphs-in-general.html" title="Oblivious finding favorites one bad value exactly and ramanujan graphs in general">R-oblivious-finding-favorites-one-bad-value-exactly-and-ramanujan-graphs-in-general</a></li>
+<li><a class="ref wl-R" href="../zk/R-validity-of-index-sets-for-generalized-de-bruijn-cycles.html" title="Validity of index sets for generalized de bruijn cycles">R-validity-of-index-sets-for-generalized-de-bruijn-cycles</a></li>
+<li><a class="ref wl-R" href="../zk/R-complete-digraph-with-loops-decomposes-into-d-cycles-iff-d-divides-n-squared.html" title="Complete digraph with loops decomposes into d cycles iff d divides n squared">R-complete-digraph-with-loops-decomposes-into-d-cycles-iff-d-divides-n-squared</a></li>
+<li><a class="ref wl-R" href="../zk/R-inner-product-questions-of-weight-at-most-2k-minus-1-weakly-separate-k-secrets.html" title="Inner product questions of weight at most 2k minus 1 weakly separate k secrets">R-inner-product-questions-of-weight-at-most-2k-minus-1-weakly-separate-k-secrets</a></li>
+<li><a class="ref wl-R" href="../zk/R-maximal-intersecting-triple-systems-up-to-isomorphism.html" title="Maximal intersecting triple systems up to isomorphism">R-maximal-intersecting-triple-systems-up-to-isomorphism</a></li>
+<li><a class="ref wl-R" href="../zk/R-discrete-fourier-transform-of-a-rational-beatty-set.html" title="Discrete fourier transform of a rational beatty set">R-discrete-fourier-transform-of-a-rational-beatty-set</a></li>
+<li><a class="ref wl-R" href="../zk/R-binary-perfect-coverings-by-rational-beatty-sets.html" title="Binary perfect coverings by rational beatty sets">R-binary-perfect-coverings-by-rational-beatty-sets</a></li>
+<li><a class="ref wl-R" href="../zk/R-covering-fraenkel-conjecture-holds-for-at-most-five-sequences.html" title="Covering fraenkel conjecture holds for at most five sequences">R-covering-fraenkel-conjecture-holds-for-at-most-five-sequences</a></li>
+<li><a class="ref wl-R" href="../zk/R-two-juggler-passing-patterns-and-a-juggling-reading-of-the-poset-theorem.html" title="Two juggler passing patterns and a juggling reading of the poset theorem">R-two-juggler-passing-patterns-and-a-juggling-reading-of-the-poset-theorem</a></li>
+</ul></li>
+<li>questions (13), each after searching P-1980_11 and the Q- folder (no monograph hits; Fraenkel’s conjecture already existed and was extended):
+<ul>
+<li><a class="ref wl-Q" href="../zk/Q-is-the-adaptive-finding-favorites-number-n-minus-binary-weight.html" title="Is the adaptive finding favorites number n minus binary weight">Q-is-the-adaptive-finding-favorites-number-n-minus-binary-weight</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-oblivious-finding-favorites-growth-and-whether-one-bad-value-is-the-worst-case.html" title="Oblivious finding favorites growth and whether one bad value is the worst case">Q-oblivious-finding-favorites-growth-and-whether-one-bad-value-is-the-worst-case</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-finding-favorites-when-the-good-value-is-only-a-plurality.html" title="Finding favorites when the good value is only a plurality">Q-finding-favorites-when-the-good-value-is-only-a-plurality</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-length-of-the-sum-or-difference-multiset-game.html" title="Length of the sum or difference multiset game">Q-length-of-the-sum-or-difference-multiset-game</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-which-index-sets-admit-generalized-de-bruijn-cycles.html" title="Which index sets admit generalized de bruijn cycles">Q-which-index-sets-admit-generalized-de-bruijn-cycles</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-bounds-for-approximate-generalized-de-bruijn-cycles.html" title="Bounds for approximate generalized de bruijn cycles">Q-bounds-for-approximate-generalized-de-bruijn-cycles</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-cycle-decompositions-of-the-complete-digraph-with-loops-into-prescribed-lengths.html" title="Cycle decompositions of the complete digraph with loops into prescribed lengths">Q-cycle-decompositions-of-the-complete-digraph-with-loops-into-prescribed-lengths</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-every-triangle-is-monochromatic-in-every-three-colouring-of-three-space.html" title="Every triangle is monochromatic in every three colouring of three space">Q-every-triangle-is-monochromatic-in-every-three-colouring-of-three-space</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-fewest-points-of-a-plane-set-not-forced-against-a-red-unit-pair.html" title="Fewest points of a plane set not forced against a red unit pair">Q-fewest-points-of-a-plane-set-not-forced-against-a-red-unit-pair</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-covering-fraenkel-conjecture.html" title="Covering fraenkel conjecture">Q-covering-fraenkel-conjecture</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-vanishing-sums-of-reciprocals-of-one-minus-roots-of-unity.html" title="Vanishing sums of reciprocals of one minus roots of unity">Q-vanishing-sums-of-reciprocals-of-one-minus-roots-of-unity</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-sine-reciprocal-inequality-forcing-the-binary-beatty-family.html" title="Sine reciprocal inequality forcing the binary beatty family">Q-sine-reciprocal-inequality-forcing-the-binary-beatty-family</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-irrational-perfect-multiple-coverings-by-beatty-sequences-repeat-a-modulus.html" title="Irrational perfect multiple coverings by beatty sequences repeat a modulus">Q-irrational-perfect-multiple-coverings-by-beatty-sequences-repeat-a-modulus</a></li>
+</ul></li>
+<li>people (10): <a class="ref wl-A" href="../zk/A-chen-h.html" title="Hongyu Chen">A-chen-h</a>, <a class="ref wl-A" href="../zk/A-mao-j.html" title="Jia Mao">A-mao-j</a>, <a class="ref wl-A" href="../zk/A-cooper-jn.html" title="Joshua N. Cooper">A-cooper-jn</a>, <a class="ref wl-A" href="../zk/A-obryant.html" title="Kevin O&#x27;Bryant">A-obryant</a>, <a class="ref wl-A" href="../zk/A-zwicker.html" title="William S. Zwicker">A-zwicker</a>, <a class="ref wl-A" href="../zk/A-cook-m.html" title="Matthew Cook">A-cook-m</a>, <a class="ref wl-A" href="../zk/A-balister.html" title="Paul Balister">A-balister</a>, <a class="ref wl-A" href="../zk/A-vukicevic.html" title="Damir Vukičević">A-vukicevic</a>, <a class="ref wl-A" href="../zk/A-martin-g.html" title="Greg Martin">A-martin-g</a>, <a class="ref wl-A" href="../zk/A-simpson-rj.html" title="R. J. Simpson">A-simpson-rj</a></li>
+</ul>
+<h2 id="notes-extended-append-only-lines-tagged-batch-30-76-notes">Notes extended (append-only; lines tagged “(batch 30)”; 76 notes)</h2>
+<ul>
+<li>Tilings and Baxter: <a class="ref wl-Q" href="../zk/Q-number-of-simple-tilings-with-n-elements.html" title="Number of simple tilings with n elements">Q-number-of-simple-tilings-with-n-elements</a> (status → <code>partially:<a class="ref wl-P" href="../papers/P-2003_03_floorplan.html" title="Floorplan Representations: Complexity and Connections">P-2003_03_floorplan</a></code>), <a class="ref wl-P" href="../papers/P-1982_04_tiling.html" title="Tiling Rectangles with Rectangles">P-1982_04_tiling</a>, <a class="ref wl-P" href="../papers/P-1978_08_baxter.html" title="The number of Baxter permutations">P-1978_08_baxter</a>, <a class="ref wl-O" href="../zk/O-baxter-permutation.html" title="Baxter permutation">O-baxter-permutation</a>, <a class="ref wl-R" href="../zk/R-number-of-baxter-permutations.html" title="Number of baxter permutations">R-number-of-baxter-permutations</a>, <a class="ref wl-T" href="../zk/T-generating-tree-by-inserting-the-largest-element.html" title="Generating tree by inserting the largest element">T-generating-tree-by-inserting-the-largest-element</a>.</li>
+<li>Interconnects: <a class="ref wl-P" href="../papers/P-2002_06_interconnect_topology.html" title="Balancing the Interconnect Topology for Arrays of Processors between Cost and Power">P-2002_06_interconnect_topology</a>, <a class="ref wl-R" href="../zk/R-best-level-to-bridge-in-an-h-tree-interconnect.html" title="Best level to bridge in an h tree interconnect">R-best-level-to-bridge-in-an-h-tree-interconnect</a>.</li>
+<li>Guessing secrets:
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2001_06_guessing_long.html" title="Guessing Secrets">P-2001_06_guessing_long</a>, <a class="ref wl-P" href="../papers/P-1969_05_state_assignments.html" title="Universal Single Transition Time Asynchronous State Assignments">P-1969_05_state_assignments</a>, <a class="ref wl-O" href="../zk/O-guessing-secrets-game.html" title="Guessing secrets game">O-guessing-secrets-game</a>;</li>
+<li><a class="ref wl-Q" href="../zk/Q-optimal-constants-for-guessing-two-or-more-secrets.html" title="Optimal constants for guessing two or more secrets">Q-optimal-constants-for-guessing-two-or-more-secrets</a>, <a class="ref wl-Q" href="../zk/Q-kahn-conjecture-non-extendible-intersecting-k-graphs-with-linearly-many-edges.html" title="Kahn conjecture non extendible intersecting k graphs with linearly many edges">Q-kahn-conjecture-non-extendible-intersecting-k-graphs-with-linearly-many-edges</a>;</li>
+<li><a class="ref wl-R" href="../zk/R-explicit-two-two-separating-systems-from-inner-products-quadratic-residues-and-small-bias-codes.html" title="Explicit two two separating systems from inner products quadratic residues and small bias codes">R-explicit-two-two-separating-systems-from-inner-products-quadratic-residues-and-small-bias-codes</a>.</li>
+</ul></li>
+<li>Euclidean Ramsey: 13 Q notes (Conjectures 1, 2, 4–11, the <span class="math inline">\chi</span> note, Q-red-unit-pair… with status → <code>partially:<a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a></code>, and Q-is-any-three-point-set-avoidable…); <a class="ref wl-P" href="../papers/P-1997_04_euclidean_ramsey.html" title="Euclidean Ramsey Theory (Handbook of Discrete and Computational Geometry, Chapter 11)">P-1997_04_euclidean_ramsey</a>; <a class="ref wl-R" href="../zk/R-asymmetric-euclidean-ramsey-theorems.html" title="Asymmetric euclidean ramsey theorems">R-asymmetric-euclidean-ramsey-theorems</a>; R-kunen-…; R-edge-ramsey-sets-….</li>
+<li>Juggling:
+<ul>
+<li><a class="ref wl-Q" href="../zk/Q-juggling-interpretation-of-the-binomial-drop-polynomial-of-an-arbitrary-poset.html" title="Juggling interpretation of the binomial drop polynomial of an arbitrary poset">Q-juggling-interpretation-of-the-binomial-drop-polynomial-of-an-arbitrary-poset</a> (status → <code>partially:reader</code>), <a class="ref wl-O" href="../zk/O-site-swap-juggling-pattern.html" title="Site swap juggling pattern">O-site-swap-juggling-pattern</a>;</li>
+<li>R-number-of-period-n-juggling-patterns-…, R-drops-and-descents-…, R-binomial-drop-polynomial-…;</li>
+<li><a class="ref wl-P" href="../papers/P-1994_01_juggling.html" title="Juggling Drops and Descents">P-1994_01_juggling</a>, <a class="ref wl-P" href="../papers/P-1994_02_poset.html" title="A Note on the Binomial Drop Polynomial of a Poset">P-1994_02_poset</a>.</li>
+</ul></li>
+<li>Cycles: <a class="ref wl-O" href="../zk/O-universal-cycle.html" title="Universal cycle">O-universal-cycle</a>, <a class="ref wl-Q" href="../zk/Q-counting-and-inverting-universal-cycles.html" title="Counting and inverting universal cycles">Q-counting-and-inverting-universal-cycles</a>, <a class="ref wl-Q" href="../zk/Q-decomposition-conjectures-quoted-in-the-1981-chung-graham-survey.html" title="Decomposition conjectures quoted in the 1981 chung graham survey">Q-decomposition-conjectures-quoted-in-the-1981-chung-graham-survey</a>.</li>
+<li>Beatty:
+<ul>
+<li><a class="ref wl-Q" href="../zk/Q-fraenkel-conjecture-on-partitions-into-spectra-with-distinct-moduli.html" title="Fraenkel conjecture on partitions into spectra with distinct moduli">Q-fraenkel-conjecture-on-partitions-into-spectra-with-distinct-moduli</a> (status → <code>partially:<a class="ref wl-P" href="../papers/P-2005_02_fraenkel_tiling.html" title="A discrete Fourier kernel and Fraenkel&#x27;s tiling conjecture">P-2005_02_fraenkel_tiling</a></code>), <a class="ref wl-P" href="../papers/P-1973_03_covering.html" title="Covering the positive integers by disjoint sets of the form {[nα + β] : n = 1, 2, …}">P-1973_03_covering</a>;</li>
+<li><a class="ref wl-R" href="../zk/R-eventual-covering-families-with-an-irrational-modulus.html" title="Eventual covering families with an irrational modulus">R-eventual-covering-families-with-an-irrational-modulus</a>, <a class="ref wl-O" href="../zk/O-beatty-sequence.html" title="Beatty sequence">O-beatty-sequence</a>;</li>
+<li><a class="ref wl-Q" href="../zk/Q-characterize-all-eventual-covering-families.html" title="Characterize all eventual covering families">Q-characterize-all-eventual-covering-families</a>, R-skolem-bang-criterion-….</li>
+</ul></li>
+<li>People: <a class="ref wl-A" href="../zk/A-chung.html" title="Fan R. K. Chung">A-chung</a>, <a class="ref wl-A" href="../zk/A-lu-l.html" title="Linyuan Lu">A-lu-l</a>, <a class="ref wl-A" href="../zk/A-yao.html" title="Andrew C.-C. Yao">A-yao</a>, <a class="ref wl-A" href="../zk/A-yao-b.html" title="Bo Yao">A-yao-b</a>, <a class="ref wl-A" href="../zk/A-cheng-ck.html" title="Chung-Kuan Cheng">A-cheng-ck</a>, <a class="ref wl-A" href="../zk/A-cheng-ey.html" title="Esther Y. Cheng">A-cheng-ey</a>, <a class="ref wl-A" href="../zk/A-zhou-f.html" title="Feng Zhou">A-zhou-f</a>, <a class="ref wl-A" href="../zk/A-taylor-ad.html" title="Alan D. Taylor">A-taylor-ad</a>, <a class="ref wl-A" href="../zk/A-knuth.html" title="Donald E. Knuth">A-knuth</a>, <a class="ref wl-A" href="../zk/A-buhler.html" title="Joe P. Buhler">A-buhler</a>, <a class="ref wl-A" href="../zk/A-fraenkel.html" title="Aviezri S. Fraenkel">A-fraenkel</a>, <a class="ref wl-A" href="../zk/A-frankl.html" title="Péter Frankl">A-frankl</a>, <a class="ref wl-A" href="../zk/A-toth-g.html" title="Géza Tóth">A-toth-g</a>, <a class="ref wl-A" href="../zk/A-kunen.html" title="Kenneth Kunen">A-kunen</a>, <a class="ref wl-A" href="../zk/A-hall-marshall.html" title="Marshall Hall, Jr.">A-hall-marshall</a>, <a class="ref wl-A" href="../zk/A-stanley.html" title="Richard P. Stanley">A-stanley</a>.</li>
+<li>Hubs (“Batch 30 additions”): <a class="ref wl-H" href="../zk/H-covering-the-integers.html" title="Covering the integers by structured sequences">H-covering-the-integers</a>, <a class="ref wl-H" href="../zk/H-distribution-modulo-one.html" title="Distribution modulo one and Diophantine approximation">H-distribution-modulo-one</a>, <a class="ref wl-H" href="../zk/H-power-residues-and-characters.html" title="Power residues and characters">H-power-residues-and-characters</a>, <a class="ref wl-H" href="../zk/H-enumeration-and-binomial-identities.html" title="Enumeration and binomial identities">H-enumeration-and-binomial-identities</a>, <a class="ref wl-H" href="../zk/H-combinatorial-algorithms.html" title="Combinatorial algorithms and generation">H-combinatorial-algorithms</a>, <a class="ref wl-H" href="../zk/H-bell-labs-applied-origins.html" title="Problems that walked in: Bell Labs origins">H-bell-labs-applied-origins</a>, <a class="ref wl-H" href="../zk/H-coding-theory.html" title="Coding theory and finite geometry">H-coding-theory</a>, <a class="ref wl-H" href="../zk/H-ramsey-theory.html" title="Ramsey theory">H-ramsey-theory</a>, <a class="ref wl-H" href="../zk/H-discrete-geometry.html" title="Discrete and extremal geometry">H-discrete-geometry</a>, <a class="ref wl-H" href="../zk/H-matchings-and-ordered-sets.html" title="Matchings, Hall-type conditions and ranked posets">H-matchings-and-ordered-sets</a>, <a class="ref wl-H" href="../zk/H-extremal-and-structural-graph-theory.html" title="Extremal and structural graph theory">H-extremal-and-structural-graph-theory</a>, <a class="ref wl-H" href="../zk/H-combinatorial-probability.html" title="Combinatorial identities behind probability theorems">H-combinatorial-probability</a>, <a class="ref wl-H" href="../zk/H-graph-distance-matrices-and-addressing.html" title="Graph distance matrices and addressing">H-graph-distance-matrices-and-addressing</a>.</li>
+</ul>
+<h2 id="candidate-links">Candidate links</h2>
+<h3 id="priority-high-three-could-apply-to"><code>priority: high</code> (three <code>could-apply-to</code>)</h3>
+<ol type="1">
+<li><strong><a class="ref wl-R" href="../zk/R-two-juggler-passing-patterns-and-a-juggling-reading-of-the-poset-theorem.html" title="Two juggler passing patterns and a juggling reading of the poset theorem">R-two-juggler-passing-patterns-and-a-juggling-reading-of-the-poset-theorem</a> → <a class="ref wl-Q" href="../zk/Q-juggling-interpretation-of-the-binomial-drop-polynomial-of-an-arbitrary-poset.html" title="Juggling interpretation of the binomial drop polynomial of an arbitrary poset">Q-juggling-interpretation-of-the-binomial-drop-polynomial-of-an-arbitrary-poset</a>.</strong>
+<ul>
+<li><code>could-apply-to</code> / proposed <code>answers</code>, <code>priority: high</code>.</li>
+<li>The construction: periodic bijections <span class="math inline">f(x,i)=(\sigma(x),i+\ell(x))</span> of <span class="math inline">P\times\mathbb Z</span> that move every throw strictly later, with <span class="math inline">\sum\ell\le b</span> balls, number <span class="math inline">\chi_{G_P}(b)</span> for every poset.</li>
+<li>Why plausibly decisive: it is a two-line consequence of Theorem 12 (rises of <span class="math inline">\sigma</span> = drops of <span class="math inline">\sigma^{-1}</span>), checked by brute force on random posets.</li>
+<li>It specializes to the chain (site swaps) and to the double chain (passing), the two cases the authors had. The open question, restated in <a class="ref wl-P" href="../papers/P-2004_05_juggling.html" title="Juggling Patterns, Passing, and Posets">2004_05</a>, asked for exactly this.</li>
+</ul></li>
+<li><strong>Saks–Werman / Alonso–Reingold–Schott majority lower bounds → <a class="ref wl-Q" href="../zk/Q-is-the-adaptive-finding-favorites-number-n-minus-binary-weight.html" title="Is the adaptive finding favorites number n minus binary weight">Q-is-the-adaptive-finding-favorites-number-n-minus-binary-weight</a>.</strong>
+<ul>
+<li><code>could-apply-to</code>, <code>priority: high</code>; the evidence is [external — verify].</li>
+<li>Why plausibly decisive: “find a majority element by equality comparisons” is the same problem as <span class="math inline">f(n)</span> if the output requirements match. Its known exact answer <span class="math inline">n-\nu_2(n)</span> equals the paper’s upper bound, so it would settle the <span class="math inline">f</span> half of question (i), leaving only <span class="math inline">f_1=f</span>.</li>
+<li>The reader’s game-tree data (<span class="math inline">f_1=n-w_2(n)</span> for odd <span class="math inline">n\le23</span>) supports the <span class="math inline">f_1</span> half.</li>
+</ul></li>
+<li><strong><a class="ref wl-R" href="../zk/R-complete-digraph-with-loops-decomposes-into-d-cycles-iff-d-divides-n-squared.html" title="Complete digraph with loops decomposes into d cycles iff d divides n squared">R-complete-digraph-with-loops-decomposes-into-d-cycles-iff-d-divides-n-squared</a> (Balister’s closed-trail packings) → <a class="ref wl-Q" href="../zk/Q-which-index-sets-admit-generalized-de-bruijn-cycles.html" title="Which index sets admit generalized de bruijn cycles">Q-which-index-sets-admit-generalized-de-bruijn-cycles</a>, the arithmetic-progression case.</strong>
+<ul>
+<li><code>could-apply-to</code>, <code>priority: high</code>; this is a hypothesis.</li>
+<li>Why plausibly decisive: for <span class="math inline">I=AP(n,d)</span>, an <span class="math inline">I</span>-cycle is exactly a decomposition of the de Bruijn graph <span class="math inline">B(q,n-1)</span> into <span class="math inline">\gcd(d,q^n)</span> closed trails of equal length. Balister’s theorems decompose digraphs into closed trails of prescribed lengths, and §5 already uses them for <span class="math inline">\tilde K_n</span>.</li>
+<li>If the de Bruijn graph meets their hypotheses, the AP case reduces to the loop obstruction seen in Theorem 2.1.</li>
+</ul></li>
+</ol>
+<h3 id="answers-refutes-confirms"><code>answers</code> / <code>refutes</code> / <code>confirms</code></h3>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2003_03_floorplan.html" title="Floorplan Representations: Complexity and Connections">P-2003_03_floorplan</a> → <a class="ref wl-Q" href="../zk/Q-number-of-simple-tilings-with-n-elements.html" title="Number of simple tilings with n elements">Q-number-of-simple-tilings-with-n-elements</a>: answers the dictionary half in print. All tilings number <span class="math inline">B(n)</span> (Theorem 2.1.16; 2001_08 by T-junction recurrence). This confirms the <a class="ref" href="../method/batch-16.html">batch-16</a> reader’s computational prediction.</li>
+<li><a class="ref wl-P" href="../papers/P-2004_02_guessing.html" title="Guessing Secrets with Inner Product Questions">P-2004_02_guessing</a> → batch 28’s correction of the 2001 <span class="math inline">k=3</span> list: <strong>confirms</strong>. The two families added “following Matthew Cook” are exactly the two batch 28 found by computer.</li>
+<li><a class="ref wl-P" href="../papers/P-2004_04_openproblems.html" title="Open problems in Euclidean Ramsey Theory">P-2004_04_openproblems</a> (asymmetric (c), Juhász) → <a class="ref wl-Q" href="../zk/Q-red-unit-pair-or-blue-unit-square-in-the-plane.html" title="Red unit pair or blue unit square in the plane">Q-red-unit-pair-or-blue-unit-square-in-the-plane</a> part (a): answered as reported (already reported in <a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> by batch 14). The status field is now updated.</li>
+<li><a class="ref wl-R" href="../zk/R-covering-fraenkel-conjecture-holds-for-at-most-five-sequences.html" title="Covering fraenkel conjecture holds for at most five sequences">R-covering-fraenkel-conjecture-holds-for-at-most-five-sequences</a> → Q-fraenkel-conjecture…: partially answers (<span class="math inline">m\le5</span> in the corpus), re-derived independently by the reader.</li>
+<li>Reader → <a class="ref wl-Q" href="../zk/Q-irrational-perfect-multiple-coverings-by-beatty-sequences-repeat-a-modulus.html" title="Irrational perfect multiple coverings by beatty sequences repeat a modulus">Q-irrational-perfect-multiple-coverings-by-beatty-sequences-repeat-a-modulus</a>: <strong>refutes the literal statement</strong> (p.288’s “suspicion”). Two Rayleigh pairs give a perfect 2-covering by four distinct irrational moduli. The minimal version stays open.</li>
+<li>Reader → <a class="ref wl-Q" href="../zk/Q-finding-favorites-when-the-good-value-is-only-a-plurality.html" title="Finding favorites when the good value is only a plurality">Q-finding-favorites-when-the-good-value-is-only-a-plurality</a>: corrects the extreme case from <span class="math inline">\binom n2-1</span> to <span class="math inline">\binom{n-1}2</span>.</li>
+</ul>
+<h3 id="uncited-precedent"><code>uncited-precedent</code></h3>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2003_03_floorplan.html" title="Floorplan Representations: Complexity and Connections">P-2003_03_floorplan</a> → <a class="ref wl-P" href="../papers/P-1982_04_tiling.html" title="Tiling Rectangles with Rectangles">P-1982_04_tiling</a>. Graham’s 1982 “how many essentially different tilings?” asks about the same objects the 2003 paper counts by Baxter numbers. It is not cited.</li>
+<li>(Resolved) <a class="ref wl-P" href="../papers/P-2001_06_guessing_long.html" title="Guessing Secrets">P-2001_06_guessing_long</a> → <a class="ref wl-P" href="../papers/P-1969_05_state_assignments.html" title="Universal Single Transition Time Asynchronous State Assignments">P-1969_05_state_assignments</a>. In <a class="ref wl-P" href="../papers/P-2004_02_guessing.html" title="Guessing Secrets with Inner Product Questions">2004_02</a> Graham’s group cites Friedman–Graham–Ullman 1969 as the origin of the problem. The SODA 2002 version still does not.</li>
+</ul>
+<h3 id="could-apply-to-other"><code>could-apply-to</code> (other)</h3>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2004_01_de_bruijn.html" title="Generalized de Bruijn Cycles">P-2004_01_de_bruijn</a> §3 (Jacobi-logarithm decoding of reduced <span class="math inline">I</span>-cycles) → <a class="ref wl-Q" href="../zk/Q-counting-and-inverting-universal-cycles.html" title="Counting and inverting universal cycles">Q-counting-and-inverting-universal-cycles</a>.</li>
+<li><a class="ref wl-P" href="../papers/P-2005_02_fraenkel_tiling.html" title="A discrete Fourier kernel and Fraenkel&#x27;s tiling conjecture">P-2005_02_fraenkel_tiling</a> (Covering Criterion) → <a class="ref wl-Q" href="../zk/Q-characterize-all-eventual-covering-families.html" title="Characterize all eventual covering families">Q-characterize-all-eventual-covering-families</a>.</li>
+<li><a class="ref wl-Q" href="../zk/Q-sine-reciprocal-inequality-forcing-the-binary-beatty-family.html" title="Sine reciprocal inequality forcing the binary beatty family">Q-sine-reciprocal-inequality-forcing-the-binary-beatty-family</a> → Q-fraenkel-conjecture… (the paper’s own conditional route).</li>
+</ul>
+<h3 id="same-object-analogous-to"><code>same-object?</code> / <code>analogous-to</code></h3>
+<ul>
+<li><code>same-object?</code> <a class="ref wl-P" href="../papers/P-2004_04_openproblems.html" title="Open problems in Euclidean Ramsey Theory">P-2004_04_openproblems</a> ↔︎ <a class="ref wl-P" href="../papers/P-1997_04_euclidean_ramsey.html" title="Euclidean Ramsey Theory (Handbook of Discrete and Computational Geometry, Chapter 11)">P-1997_04_euclidean_ramsey</a>. They are the same list, except that Conjecture 3 (<span class="math inline">E^3\to_3T</span>) replaces the Handbook’s 11.1.3 (<span class="math inline">E^2\not\to_3T</span>). Both page images were checked.</li>
+<li><code>analogous-to</code> <a class="ref wl-P" href="../papers/P-2003_05_favorites.html" title="Finding Favorites">P-2003_05_favorites</a> ↔︎ <a class="ref wl-O" href="../zk/O-guessing-secrets-game.html" title="Guessing secrets game">O-guessing-secrets-game</a>. These are two Chung–Graham adversarial pair-query games of 2003, each with adaptive merging and an oblivious pseudo-random construction.</li>
+<li><code>analogous-to</code> <a class="ref wl-R" href="../zk/R-validity-of-index-sets-for-generalized-de-bruijn-cycles.html" title="Validity of index sets for generalized de bruijn cycles">R-validity-of-index-sets-for-generalized-de-bruijn-cycles</a> ↔︎ <a class="ref wl-O" href="../zk/O-universal-cycle.html" title="Universal cycle">O-universal-cycle</a>: two generalizations of de Bruijn cycles. <a class="ref wl-P" href="../papers/P-2004_01_de_bruijn.html" title="Generalized de Bruijn Cycles">2004_01</a> does not cite <a class="ref wl-P" href="../papers/P-1992_06_universal_cycles.html" title="Universal cycles for combinatorial structures">1992_06</a>.</li>
+<li><code>analogous-to</code> R-mosaic-floorplans… ↔︎ <a class="ref wl-T" href="../zk/T-generating-tree-by-inserting-the-largest-element.html" title="Generating tree by inserting the largest element">T-generating-tree-by-inserting-the-largest-element</a>: 2001_08’s T-junction recurrence is the 1978 recurrence.</li>
+</ul>
+<h3 id="threads-checked-from-the-brief">Threads checked (from the brief)</h3>
+<ul>
+<li><strong><a class="ref wl-P" href="../papers/P-2004_02_guessing.html" title="Guessing Secrets with Inner Product Questions">2004_02</a> vs <a class="ref wl-P" href="../papers/P-2001_06_guessing_long.html" title="Guessing Secrets">2001_06</a> / <a class="ref wl-P" href="../papers/P-1969_05_state_assignments.html" title="Universal Single Transition Time Asynchronous State Assignments">1969_05</a>:</strong> positive on both counts. <a class="ref wl-P" href="../papers/P-1969_05_state_assignments.html" title="Universal Single Transition Time Asynchronous State Assignments">1969_05</a> is now cited (p.178), and Cook’s two added families are batch 28’s. But the new list has two misprints ((ii), (ix)) and drops <span class="math inline">K_5^{(3)}</span>. The exact <span class="math inline">\tau=3</span> classification (8 classes on 7 points, 15 in all) is in <a class="ref wl-R" href="../zk/R-maximal-intersecting-triple-systems-up-to-isomorphism.html" title="Maximal intersecting triple systems up to isomorphism">R-maximal-intersecting-triple-systems-up-to-isomorphism</a>.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2004_05_juggling.html" title="Juggling Patterns, Passing, and Posets">2004_05</a> vs <a class="ref wl-P" href="../papers/P-1994_01_juggling.html" title="Juggling Drops and Descents">1994_01</a>:</strong> an expository rerun with three errata. The two-juggler count is misdescribed. It led to the proposed answer of the open poset-juggling question (priority 1).</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2004_01_de_bruijn.html" title="Generalized de Bruijn Cycles">2004_01</a> vs <a class="ref wl-P" href="../papers/P-1992_06_universal_cycles.html" title="Universal cycles for combinatorial structures">1992_06</a>:</strong> no citation and no shared technique beyond de Bruijn graphs. Recorded as <code>analogous-to</code> plus one weak <code>could-apply-to</code>.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2003_04_hexagonal.html" title="A Hierarchical Three-Way Interconnect Architecture for Hexagonal Processors">2003_04</a> vs disk packing:</strong> negative. The hexagonal lattice is only a substrate. The real thread is <a class="ref wl-P" href="../papers/P-2002_06_interconnect_topology.html" title="Balancing the Interconnect Topology for Arrays of Processors between Cost and Power">2002_06</a> (same authors), which the paper refines.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2005_02_fraenkel_tiling.html" title="A discrete Fourier kernel and Fraenkel&#x27;s tiling conjecture">2005_02</a> vs the 1973 Beatty papers:</strong> cites <a class="ref wl-P" href="../papers/P-1973_03_covering.html" title="Covering the positive integers by disjoint sets of the form {[nα + β] : n = 1, 2, …}">1973_03</a>, uses its irrational theorem, and “suspects” a multi-covering analogue, which the reader refutes as stated. Fraenkel’s conjecture now stands at <span class="math inline">m\le5</span> in the corpus.</li>
+<li><strong>Open-problem check for <a class="ref wl-P" href="../papers/P-2003_05_favorites.html" title="Finding Favorites">2003_05</a> and <a class="ref wl-P" href="../papers/P-2004_04_openproblems.html" title="Open problems in Euclidean Ramsey Theory">2004_04</a>:</strong>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2003_05_favorites.html" title="Finding Favorites">2003_05</a>: none of (i)–(vi) is answered in the ZK. Question (i) has a likely external answer for <span class="math inline">f</span> (priority 2).</li>
+<li><a class="ref wl-P" href="../papers/P-2004_04_openproblems.html" title="Open problems in Euclidean Ramsey Theory">2004_04</a>: only (c) (Juhász) hits an existing open note. Conj. 9 (happy end) and <span class="math inline">\chi(E^2)</span> already carry [external] notes. Everything else is open in the ZK.</li>
+</ul></li>
+</ul>
+<h2 id="errata-found-by-reading">Errata found by reading</h2>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2003_03_floorplan.html" title="Floorplan Representations: Complexity and Connections">2003_03</a>:
+<ul>
+<li>Table I misprints <span class="math inline">B(11)</span> as 1,882,690 (true value 1,882,960), as does 2001_08.</li>
+<li>Theorem 2.2.2’s recurrence with <span class="math inline">A_0=A_1=1</span> already gives the slicing column, so “twice <span class="math inline">A_n</span>” double-counts. [reader-computation]</li>
+</ul></li>
+<li><a class="ref wl-P" href="../papers/P-2003_04_hexagonal.html" title="A Hierarchical Three-Way Interconnect Architecture for Hexagonal Processors">2003_04</a>:
+<ul>
+<li>“same values” for X and Y is false: <span class="math inline">3/7</span> vs <span class="math inline">0.593</span>.</li>
+<li>Theorem 1’s <span class="math inline">2^n</span> should be <span class="math inline">2^{n-1}</span> with <span class="math inline">C[1]</span> fixed.</li>
+<li>Theorem 4’s trunk length should be <span class="math inline">(\sqrt3)^n</span>.</li>
+<li>Lemma 2’s second clause is false; Fig. 7’s own sequence gives 7. [reader-computation]</li>
+</ul></li>
+<li><a class="ref wl-P" href="../papers/P-2003_05_favorites.html" title="Finding Favorites">2003_05</a>: the extreme case of (iv) needs <span class="math inline">\binom{n-1}2</span> queries, not <span class="math inline">\binom n2-1</span> [reader-computation]. There is also a minor <span class="math inline">p\ge41</span> / <span class="math inline">p\ge37</span> inconsistency.</li>
+<li><a class="ref wl-P" href="../papers/P-2004_01_de_bruijn.html" title="Generalized de Bruijn Cycles">2004_01</a>: Theorem 2.1 needs <span class="math inline">d&lt;q^2</span>.</li>
+<li><a class="ref wl-P" href="../papers/P-2004_02_guessing.html" title="Guessing Secrets with Inner Product Questions">2004_02</a>:
+<ul>
+<li>(ii) misprinted, so it is not maximal;</li>
+<li>(ix) not intersecting;</li>
+<li><span class="math inline">K_5^{(3)}</span> dropped (7 of 8 <span class="math inline">\tau=3</span> classes listed);</li>
+<li>Vukičević’s coefficient formula misplaces the <span class="math inline">\frac32</span>. [reader-computation]</li>
+</ul></li>
+<li><a class="ref wl-P" href="../papers/P-2004_04_openproblems.html" title="Open problems in Euclidean Ramsey Theory">2004_04</a>: Theorem 9 “not edge-Ramsey if <span class="math inline">n\ne6</span>” contradicts Theorem 8 for <span class="math inline">n=4</span>.</li>
+<li><a class="ref wl-P" href="../papers/P-2004_05_juggling.html" title="Juggling Patterns, Passing, and Posets">2004_05</a>:
+<ul>
+<li>41479 → 66666 should be 55555;</li>
+<li>the 450321 example writes the cycle backwards, giving 2 descents against 3 drops;</li>
+<li>the “<span class="math inline">b^n(b-1)^n</span> patterns with <span class="math inline">b</span> objects” should be “at most <span class="math inline">b</span> balls, no empty hands”;</li>
+<li>“Lemma 3” should be Lemma 2. [reader-computation]</li>
+</ul></li>
+<li><a class="ref wl-P" href="../papers/P-2005_02_fraenkel_tiling.html" title="A discrete Fourier kernel and Fraenkel&#x27;s tiling conjecture">2005_02</a>:
+<ul>
+<li>the sentence after Corollary 4.3 about nontrivial 2-coverings fails under the CFC’s own nontriviality hypothesis for <span class="math inline">q=5,21,\dots,1365</span>;</li>
+<li>the p.288 suspicion is false as stated;</li>
+<li>the count “346” could not be reproduced (834 under the printed filter), though the theorem was re-derived. [reader-computation]</li>
+</ul></li>
+</ul>
+<h2 id="problems-hit">Problems hit</h2>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2004_04_openproblems.html" title="Open problems in Euclidean Ramsey Theory">2004_04</a> and <a class="ref wl-P" href="../papers/P-2004_05_juggling.html" title="Juggling Patterns, Passing, and Posets">2004_05</a> are OCR. Arrows were unreadable, so the <a class="ref wl-P" href="../papers/P-2004_04_openproblems.html" title="Open problems in Euclidean Ramsey Theory">2004_04</a> images were rendered for pp.3, 4, 9 and 10. <a class="ref wl-P" href="../papers/P-2004_05_juggling.html" title="Juggling Patterns, Passing, and Posets">2004_05</a>’s formulas were reconstructed from context and checked by computation.</li>
+<li><a class="ref wl-P" href="../papers/P-2003_04_hexagonal.html" title="A Hierarchical Three-Way Interconnect Architecture for Hexagonal Processors">2003_04</a>’s two-column text interleaves the columns. Theorem 4’s exponent is uncertain from the text layer.</li>
+<li><a class="ref wl-P" href="../papers/P-2005_02_fraenkel_tiling.html" title="A discrete Fourier kernel and Fraenkel&#x27;s tiling conjecture">2005_02</a> Theorem 4.7: the intermediate counts (346; 1, 1, 10) depend on unstated normalizations. The reader re-derived the conclusion by a different exhaustive search instead.</li>
+<li>The <a class="ref wl-P" href="../papers/P-2004_05_juggling.html" title="Juggling Patterns, Passing, and Posets">2004_05</a> venue (an MAA book) was identified from memory [external — verify]. Biographical remarks on Cooper, O’Bryant and Cook are marked [external — verify].</li>
+<li><code>check_04_01</code> skips the exhaustive non-existence search for <span class="math inline">q=6</span>, <span class="math inline">d=18</span>, which is too slow in pure Python.</li>
+</ul>
+<h2 id="most-interesting-thing-in-this-batch">Most interesting thing in this batch</h2>
+<p>Graham’s own later papers keep confirming what earlier readers found by computation alone.</p>
+<ul>
+<li>The 2004 guessing-secrets paper adds exactly the two intersecting families that batch 28’s search found missing (credited to Matthew Cook). It also finally cites the 1969 Bell Labs paper batch 28 had flagged as an uncited precedent.</li>
+<li>The 2003 floorplan paper proves the “tilings = Baxter permutations” dictionary that the <a class="ref" href="../method/batch-16.html">batch-16</a> reader conjectured from computation. Its conference version even re-derives the 1978 Baxter recurrence as a count of T-junctions.</li>
+<li>Yet the same papers introduce new slips: a non-intersecting family in a “complete list”, a dropped class, a misprinted Baxter number.</li>
+<li>The most consequential find is the reader’s own. The juggling chapter restates as open the search for “a juggling interpretation for permutations on posets”. The obvious <span class="math inline">P\times\mathbb Z</span> generalization of the two-juggler double chain gives one in two lines.</li>
+</ul></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

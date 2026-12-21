@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which step distribution maximizes the mixing time of x to 2x plus b · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-which-step-distribution-maximizes-the-mixing-time-of-x-to-2x-plus-b</span></p><h1>Which step distribution maximizes the mixing time of x to 2x plus b</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1987_05_random_walks.html">P-1987_05_random_walks</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1987_05_random_walks.html" title="Random Walks Arising in Random Number Generation">1987_05</a> p.1164 [pdf 17].) Consider <span class="math inline">X_{n+1}=2X_n+b_n\pmod p</span> where <span class="math inline">\mu(1)=\mu(-1)=\beta</span>, <span class="math inline">\mu(0)=1-2\beta</span>. “If <span class="math inline">\beta=\frac14</span> or <span class="math inline">\beta=\frac12</span>, <span class="math inline">c\log p</span> steps suffice. However, if <span class="math inline">\beta=\frac13</span> then <span class="math inline">c\log p\log\log p</span> steps may be required (e.g., when <span class="math inline">p=2^t-1</span>). It would be very interesting to know which value of <span class="math inline">\beta</span> maximizes the value of <span class="math inline">N</span> required for <span class="math inline">\|P_N-U\|\to0</span>.” (“This, in fact, strikes the authors as somewhat curious.”)</p>
+<p><strong>Reader’s analysis</strong> [reader’s inference; reader-computation <code>check_87_05</code>; not from the corpus].</p>
+<ul>
+<li>For <span class="math inline">p=2^t-1</span> the Fourier coefficient of one period at the slowest mode tends to <span class="math inline">\Pi(\beta)=\prod_{k\ge1}\bigl((1-2\beta)+2\beta\cos\frac{2\pi}{2^k}\bigr)=(1-4\beta)(1-2\beta)\prod_{k\ge3}(\cdots)</span>, the later factors being positive. So <span class="math inline">\Pi(\beta)=0</span> <strong>exactly</strong> for <span class="math inline">\beta=\frac14</span> and <span class="math inline">\beta=\frac12</span>: these two are the exceptional, fast values, and the curiosity is explained — <span class="math inline">\frac13</span> is the generic behaviour, not the anomaly.</li>
+<li>If the argument of Theorem 2 extends to all <span class="math inline">\beta</span> (the first-moment computation does verbatim; the variance estimate would need Facts 1–2 for the new products), the number of steps for <span class="math inline">p=2^t-1</span> is about <span class="math inline">t\log t/(2\log(1/|\Pi(\beta)|))</span>. On <span class="math inline">(\frac14,\frac12)</span>, <span class="math inline">|\Pi|</span> is maximal at <span class="math inline">\beta\approx0.3675</span> with <span class="math inline">|\Pi|=0.0905</span> (against <span class="math inline">0.0834</span> at <span class="math inline">\frac13</span>): among “honest” step laws the slowest is near <span class="math inline">\beta=0.37</span>, slightly lazier than uniform… while for <span class="math inline">\beta&lt;\frac14</span>, <span class="math inline">|\Pi(\beta)|\to1</span> as <span class="math inline">\beta\to0</span> and the question as literally posed has no maximum (a walk that almost never moves randomly needs arbitrarily many steps).</li>
+<li>Exact computation at <span class="math inline">p=511</span> and <span class="math inline">p=2047</span>: the number of steps to reach distance <span class="math inline">0.1</span> is <span class="math inline">9</span> and <span class="math inline">11</span> for <span class="math inline">\beta=\frac14</span> and <span class="math inline">\frac12</span>; <span class="math inline">13</span> and <span class="math inline">17</span> for <span class="math inline">\beta=\frac13</span>; <span class="math inline">14</span> and <span class="math inline">18</span> for <span class="math inline">\beta=\frac38</span>.</li>
+</ul>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1987_05_random_walks.html" title="Random Walks Arising in Random Number Generation">P-1987_05_random_walks</a> p.1164 [pdf 17] — posed</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-the-random-process-x-to-a-x-plus-b-modulo-p.html" title="The random process x to a x plus b modulo p">O-the-random-process-x-to-a-x-plus-b-modulo-p</a>.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1987_05_random_walks.html" title="Random Walks Arising in Random Number Generation">P-1987_05_random_walks</a></li>
+<li><code>could-apply-to</code> ← <a class="wl wl-T" href="../zk/T-separating-function-with-two-moments-for-a-variation-distance-lower-bound.html" title="Separating function with two moments for a variation distance lower bound">T-separating-function-with-two-moments-for-a-variation-distance-lower-bound</a> (batch 19) — hypothesis: run Theorem 2’s argument for general <span class="math inline">\beta</span>; the mean of the separating function is <span class="math inline">t\,\Pi(\beta)^r</span>, which is zero for <span class="math inline">\beta=\frac14,\frac12</span> and otherwise gives <span class="math inline">N\approx t\log t/(2\log(1/|\Pi(\beta)|))</span>. Test: the exact step counts above.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1987_05_random_walks.html">Random Walks Arising in Random Number Generation</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-combinatorial-probability.html">Combinatorial identities behind probability theorems</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-separating-function-with-two-moments-for-a-variation-distance-lower-bound.html">T-separating-function-with-two-moments-for-a-variation-distance-lower-bound</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-19.html">Batch 19</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Longest arithmetic progression of primes below x · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-longest-arithmetic-progression-of-primes-below-x</span></p><h1>Longest arithmetic progression of primes below x</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">P-1980_11_number_theory</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus (as of 1980_11)</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> p.23 [pdf 19], §2.) “Can one prove that the longest arithmetic progression <span class="math inline">\{a+kd:0\le k&lt;t\}</span> with <span class="math inline">a+kt\le x</span>, which consists entirely of primes satisfies <span class="math inline">t=o(\log x)</span>? Only <span class="math inline">t\le(1+o(1))\log x</span> is clear; this follows from the prime number theorem. Suppose that at least <span class="math inline">ct</span> of the terms are prime. It is not hard to see that <span class="math inline">t&lt;(\log x)^{\alpha(c)}</span> where <span class="math inline">\alpha(c)\to\infty</span> as <span class="math inline">c\to0</span>. If there is any justice <span class="math inline">\alpha(c)</span> should not tend to infinity. If we take <span class="math inline">t=\log x</span> perhaps the number of primes tends to 0 uniformly in <span class="math inline">d</span>.”</p>
+<p><strong>Context.</strong> “<span class="math inline">a+kt\le x</span>” is printed for <span class="math inline">a+kd\le x</span>. The bound <span class="math inline">t\le(1+o(1))\log x</span>: <span class="math inline">d</span> must be divisible by every prime <span class="math inline">&lt;t</span>. The last sentence presumably means the <em>proportion</em> of primes among <span class="math inline">\log x</span> terms.</p>
+<p><strong>Later history.</strong> [external — verify] Lower bounds for the longest progression of primes below <span class="math inline">x</span> come from Green–Tao (extremely slowly growing); <span class="math inline">t=o(\log x)</span> appears to be open.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> p.23 [pdf 19] — stated (§2)</li>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> p.104 [pdf 100] — Problems 49 and 51 of [Er (63)*] recalled: “The longest arithmetic progression of primes then known was Golubev’s 12-term sequence <span class="math inline">23143+30030k</span>, <span class="math inline">0\le k\le11</span>. As mentioned in section 2, this has been improved by Weintraub [Weint (77)] who found a 17-term arithmetic progression of primes (see also [Kar (69)]).” [reader-computation <code>check_80_11_p49_golubev</code>] The twelve numbers are prime and the thirteenth (<span class="math inline">k=12</span>) is composite (batch 14)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-is-r-k-of-n-little-o-of-n-over-every-power-of-log-n.html" title="Is r k of n little o of n over every power of log n">Q-is-r-k-of-n-little-o-of-n-over-every-power-of-log-n</a> — the existence side; here the upper bound for the length is asked.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-primes-with-nondecreasing-gaps-does-q-n-over-n-squared-tend-to-infinity.html">Q-primes-with-nondecreasing-gaps-does-q-n-over-n-squared-tend-to-infinity</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

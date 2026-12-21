@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alternating between guarantees and bad examples · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-T">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="techniques.html">Techniques</a> · <span class="mono">T-alternating-between-guarantees-and-bad-examples</span></p><h1>Alternating between guarantees and bad examples</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1978_03_scheduling.html">P-1978_03_scheduling</a></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1978_03_scheduling.html" title="Performance Guarantees for Scheduling Algorithms">1978_03</a> §3, p.18 [pdf 16]; method, in the authors’ words.) “The best technique seems to be to converge on the worst-case performance ratio from both sides. Prove the best guarantee you can, find examples on which the algorithm behaves poorly, and then try to narrow the gap by working alternatively on the upper and lower bounds. … information gained from failing to find bad examples may be of use in proving a better guarantee (and vice versa).” And for inventing algorithms (p.8): “examine the worst-case examples for the previous algorithm to see if there are any further common sense principles we could use to avoid them” (list → LPT because the bad example “might be attributed to delaying the longest task until last”).</p>
+<p><strong>Context.</strong> A rare explicit statement of working method. It describes the history visible in the corpus: <span class="math inline">2-\frac1n</span> with examples (<a class="ref wl-P" href="../papers/P-1966_04_multiprocessing.html" title="Bounds for Certain Multiprocessing Anomalies">1966_04</a>); LPT from the example (<a class="ref wl-P" href="../papers/P-1969_02_multiprocessing.html" title="Bounds on Multiprocessing Timing Anomalies">1969_02</a>); the bin-packing constants <span class="math inline">\frac{17}{10}</span>, <span class="math inline">\frac{11}9</span> pinned from both sides (<a class="ref wl-P" href="../papers/P-1972_14_allocation.html" title="Worst-Case Analysis of Memory Allocation Algorithms">1972_14</a>, <a class="ref wl-P" href="../papers/P-1973_08_packing.html" title="An analysis of some packing algorithms">1973_08</a>, <a class="ref wl-P" href="../papers/P-1974_04_one_dimensional_packing.html" title="Worst-case performance bounds for simple one-dimensional packing algorithms">1974_04</a>); the critical-path constant corrected by an example (<a class="ref wl-P" href="../papers/P-1972_05_packing_bounds.html" title="Bounds on multiprocessing anomalies and related packing algorithms">1972_05</a>). The authors add the caveat that “each specific problem seems to require special techniques” and note “the great length and complexity required in the proofs for some very simple algorithms”.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1978_03_scheduling.html" title="Performance Guarantees for Scheduling Algorithms">P-1978_03_scheduling</a> pp.8, 18 [pdf 6, 16] — stated as advice</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-minimal-counterexample-then-exchange-normal-form.html" title="Minimal counterexample then exchange normal form">T-minimal-counterexample-then-exchange-normal-form</a> — the upper-bound half in practice: a minimal counterexample is forced to look like the known bad examples.</li>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-performance-guarantee-and-worst-case-performance-ratio.html" title="Performance guarantee and worst case performance ratio">O-performance-guarantee-and-worst-case-performance-ratio</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-seed-table-plus-doubling-bootstrap.html" title="Seed table plus doubling bootstrap">T-seed-table-plus-doubling-bootstrap</a> — the same two-sided habit in Graham’s number theory: compute until the pattern is forced, then prove the pattern. [reader’s inference]</li>
+<li><code>analogous-to</code> ← <a class="wl wl-P" href="../papers/P-1978_13_subgraph_independence.html" title="On subgraph number independence in trees">P-1978_13_subgraph_independence</a> — weak: an independence theorem proved by one tunable bad example. (batch 11)</li>
+<li><code>analogous-to</code> ← <a class="wl wl-T" href="../zk/T-reducibility-order-on-problem-classes-with-computed-borderline.html" title="Reducibility order on problem classes with computed borderline">T-reducibility-order-on-problem-classes-with-computed-borderline</a> — the complexity counterpart: alternate between polynomial algorithms and NP-hardness proofs until the maximal easy and minimal hard classes meet. (batch 12)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1978_03_scheduling.html">Performance Guarantees for Scheduling Algorithms</a></li><li><a class="wl wl-P" href="../papers/P-1978_13_subgraph_independence.html">On subgraph number independence in trees</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-scheduling-and-worst-case-analysis.html">Scheduling and worst-case analysis of heuristics</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-reducibility-order-on-problem-classes-with-computed-borderline.html">T-reducibility-order-on-problem-classes-with-computed-borderline</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-is-the-multifit-ratio-twenty-seventeenths.html">Q-is-the-multifit-ratio-twenty-seventeenths</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-12.html">Batch 12</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

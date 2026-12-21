@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stanley sequences greedy progression free sequences from 0 and a · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-stanley-sequences-greedy-progression-free-sequences-from-0-and-a</span></p><h1>Stanley sequences greedy progression free sequences from 0 and a</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">P-1980_11_number_theory</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus (as of 1980_11)</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> p.22 [pdf 18], §2.) “Stanley has raised the following question (generalizing an earlier question of Szekeres). Starting with <span class="math inline">a_0=0</span>, <span class="math inline">a_1=a</span>, form the infinite sequence <span class="math inline">a_0,a_1,a_2,a_3,\dots</span> recursively by choosing <span class="math inline">a_{n+1}</span> to be the least integer exceeding <span class="math inline">a_n</span> which can be adjoined so that no 3-term A.P. is formed. Can the <span class="math inline">a_k</span> be explicitly determined? For example, if <span class="math inline">a=1</span> then the <span class="math inline">a_k</span> are just those integers which have no 2 in their base 3 expansion. Similar characterizations are known when <span class="math inline">a=3^r</span> and <span class="math inline">a=2\cdot3^r</span> (see [Odl-Sta (78)]). For these cases, if <span class="math inline">\alpha=\frac{\log3}{\log2}</span> then <span class="math inline">\liminf_n\frac{a_n}{n^\alpha}=1/2</span>, <span class="math inline">\limsup_n\frac{a_n}{n^\alpha}=1</span>. However, the case of <span class="math inline">a=4</span> (and all other values not equal to <span class="math inline">3^r</span> or <span class="math inline">2\cdot3^r</span>) seems to be of a completely different character. There are currently no conjectures for the <span class="math inline">a_k</span> in this case.”</p>
+<p><strong>Context.</strong> [reader-computation <code>check_80_11_stanley</code>] <span class="math inline">a=1</span>: the first terms are the integers without digit 2 in base 3; for <span class="math inline">a=1,2,3,6</span> the ratio <span class="math inline">a_n/n^{\log3/\log2}</span> stays in <span class="math inline">[\frac12,1]</span> for <span class="math inline">200\le n\le2100</span>, as stated. <span class="math inline">a=4</span>: <span class="math inline">0,4,5,7,11,12,16,23,26,31,33,37,38,44,49,56,73,78,80,85,95,99,\dots</span>; for <span class="math inline">a=4,5,7</span> the same ratio is between <span class="math inline">0.8</span> and <span class="math inline">1.7</span> and growing (<span class="math inline">a_{2000}=262751,\ 236605,\ 283537</span> against <span class="math inline">88290</span> for <span class="math inline">a=1</span>), while <span class="math inline">a_n\log n/n^2</span> is between <span class="math inline">0.43</span> and <span class="math inline">0.54</span> at <span class="math inline">n=1000</span> and <span class="math inline">2000</span> — compatible with growth of order <span class="math inline">n^2/\log n</span> (what a “random” greedy choice would give), not with <span class="math inline">n^{\log3/\log2}</span>.</p>
+<p><strong>Later history.</strong> [external — verify] Odlyzko–Stanley conjectured two types of growth (<span class="math inline">n^{\log_23}</span> or <span class="math inline">n^2/\log n</span>); still open (Moy 2011; Rolnick 2017 on “independent” and “regular” Stanley sequences).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> p.22 [pdf 18] — stated (§2)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-monotone-progressions-in-infinite-permutations-three-forced-five-avoidable.html" title="Monotone progressions in infinite permutations three forced five avoidable">R-monotone-progressions-in-infinite-permutations-three-forced-five-avoidable</a> — the greedy 3-AP-free set is the ternary Cantor-like set also behind the constructions of <a class="ref wl-P" href="../papers/P-1977_06_no_long_aps.html" title="On permutations containing no long arithmetic progressions">1977_06</a>.</li>
+<li><code>uses</code> → <a class="wl wl-T" href="../zk/T-parity-splitting-and-block-concatenation-for-progression-free-orderings.html" title="Parity splitting and block concatenation for progression free orderings">T-parity-splitting-and-block-concatenation-for-progression-free-orderings</a> — the base-3 digit structure is the additive twin of the parity-splitting recursion.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-dickson-sum-free-extensions-eventually-periodic-and-the-ulam-sequence.html">Q-dickson-sum-free-extensions-eventually-periodic-and-the-ulam-sequence</a></li><li><a class="wl wl-Q" href="../zk/Q-growth-and-differences-of-the-greedy-sidon-sequence-of-mian-and-chowla.html">Q-growth-and-differences-of-the-greedy-sidon-sequence-of-mian-and-chowla</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

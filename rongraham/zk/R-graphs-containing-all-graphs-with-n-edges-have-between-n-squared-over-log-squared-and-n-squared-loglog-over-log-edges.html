@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graphs containing all graphs with n edges have between n squared over log squared and n squared loglog over log edges · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-graphs-containing-all-graphs-with-n-edges-have-between-n-squared-over-log-squared-and-n-squared-loglog-over-log-edges</span></p><h1>Graphs containing all graphs with n edges have between n squared over log squared and n squared loglog over log edges</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1981_15_caterpillars.html">P-1981_15_caterpillars</a> <span class="meta-c">quoted there as "to appear"; proved in P-1982_02_all_sparse_graphs</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1982_02_all_sparse_graphs.html" title="On Graphs which Contain All Sparse Graphs">1982_02</a> Theorem 1, p.21 [pdf 1].) Let <span class="math inline">\mathcal H_n</span> be the class of all graphs with <span class="math inline">n</span> edges and <span class="math inline">s(n)</span> the minimum number of edges of a graph containing every <span class="math inline">H\in\mathcal H_n</span> as a subgraph. For <span class="math inline">n</span> sufficiently large and constants <span class="math inline">c,c&#39;</span>, <span class="math display">\frac{cn^2}{\log^2n}&lt;s(n)&lt;\frac{c&#39;n^2\log\log n}{\log n}.</span></p>
+<p><strong>Supporting statements</strong> (pp.22–24 [pdf 2–4]).</p>
+<ul>
+<li>Claim 1. For <span class="math inline">a&lt;b&lt;a\log a</span>, <span class="math inline">\log\log\log a\ge1</span>, <span class="math inline">p=\log\log a/\log a</span>: there is a bipartite graph <span class="math inline">H</span> on <span class="math inline">A\cup B</span>, <span class="math inline">|A|=a</span>, <span class="math inline">|B|=b</span>, with at most <span class="math inline">abp</span> edges, such that for any <span class="math inline">k</span> disjoint subsets <span class="math inline">S_1,\dots,S_k</span> of <span class="math inline">B</span>, each of size at most <span class="math inline">p^{-1}</span>, with <span class="math inline">2kp^{-2}&lt;a</span>: <span class="math inline">|\bigcup_iN(S_i)|\ge kp^{-2}</span>, <span class="math inline">N(S)</span> = common neighbours of <span class="math inline">S</span> in <span class="math inline">A</span>.</li>
+<li>Claim 2. Such an <span class="math inline">H</span> is universal in the strong sense: for every bipartite <span class="math inline">H&#39;</span> on <span class="math inline">X\cup Y</span> with <span class="math inline">|X|\le\frac12a</span>, <span class="math inline">|Y|=b</span> and maximum degree <span class="math inline">p^{-1}</span>, every injection <span class="math inline">Y\to B</span> extends to an embedding of <span class="math inline">H&#39;</span>.</li>
+<li>Claim 3. There is a graph with <span class="math inline">4n^2\log\log n/\log n</span> edges containing all graphs with <span class="math inline">n</span> vertices and maximum degree <span class="math inline">d=\log n/\log\log n</span>.</li>
+<li>Claim 4. Hence a graph with <span class="math inline">Cn^2\log\log n/\log n</span> edges containing all graphs with <span class="math inline">n</span> edges.</li>
+</ul>
+<p><strong>Proof ideas.</strong> Lower: <a class="wl wl-T" href="../zk/T-counting-the-subgraphs-of-a-host-against-the-number-of-guests.html" title="Counting the subgraphs of a host against the number of guests">T-counting-the-subgraphs-of-a-host-against-the-number-of-guests</a>. Upper: <a class="wl wl-T" href="../zk/T-degree-splitting-equitable-colouring-and-hall-embedding-into-random-bipartite-layers.html" title="Degree splitting equitable colouring and hall embedding into random bipartite layers">T-degree-splitting-equitable-colouring-and-hall-embedding-into-random-bipartite-layers</a>.</p>
+<p><strong>Context.</strong> Replaces the “essentially trivial” <span class="math inline">c_1n\log n&lt;s(\mathcal G_n)&lt;c_2n^2</span> of the 1979 survey and refutes its guess <span class="math inline">s(\mathcal G_n)=n^{1+o(1)}</span>. [reader-computation <code>check_82_02</code>] The counting bound is optimal for its method up to a constant. [external — verify] <span class="math inline">s(n)=\Theta(n^2/\log^2n)</span> (Alon–Asodi 2002).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1981_15_caterpillars.html" title="Universal Caterpillars">P-1981_15_caterpillars</a> p.348 [pdf 1] — quoted as (2), with the upper bound written <span class="math inline">(1+o(1))n^2\log\log n/\log n</span></li>
+<li><a class="wl wl-P" href="../papers/P-1982_02_all_sparse_graphs.html" title="On Graphs which Contain All Sparse Graphs">P-1982_02_all_sparse_graphs</a> — proved</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>answers</code> → <a class="wl wl-Q" href="../zk/Q-universal-graphs-for-other-classes-of-graphs.html" title="Universal graphs for other classes of graphs">Q-universal-graphs-for-other-classes-of-graphs</a> — the class of all graphs with <span class="math inline">n</span> edges: not <span class="math inline">n^{1+o(1)}</span>, but <span class="math inline">o(n^2)</span>.</li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-universal-graphs-for-trees-between-half-n-log-n-and-n-to-the-one-plus-o-of-one.html" title="Universal graphs for trees between half n log n and n to the one plus o of one">R-universal-graphs-for-trees-between-half-n-log-n-and-n-to-the-one-plus-o-of-one</a> — the tree case, where the host is nearly linear.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1982_02_all_sparse_graphs.html">On Graphs which Contain All Sparse Graphs</a></li><li><a class="wl wl-P" href="../papers/P-1982_05_hypergraph_decomposition.html">Minimal Decompositions of Hypergraphs into Mutually Isomorphic Subhypergraphs</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-extremal-and-structural-graph-theory.html">Extremal and structural graph theory</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">2</span></h3><ul><li><a class="wl wl-T" href="../zk/T-counting-the-subgraphs-of-a-host-against-the-number-of-guests.html">T-counting-the-subgraphs-of-a-host-against-the-number-of-guests</a></li><li><a class="wl wl-T" href="../zk/T-degree-splitting-equitable-colouring-and-hall-embedding-into-random-bipartite-layers.html">T-degree-splitting-equitable-colouring-and-hall-embedding-into-random-bipartite-layers</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-universal-graphs-for-other-classes-of-graphs.html">Q-universal-graphs-for-other-classes-of-graphs</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-16.html">Batch 16</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

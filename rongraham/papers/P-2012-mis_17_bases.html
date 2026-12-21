@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collapsing numbers in bases 2, 3, and beyond · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="paper">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a class="here" href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#commentary">Commentary</a></li><li class="l3"><a href="#precis">Précis</a></li><li class="l3"><a href="#contributes">Contributes</a></li><li class="l3"><a href="#uses">Uses</a></li><li class="l3"><a href="#cites-own-earlier-work">Cites own earlier work</a></li><li class="l3"><a href="#links-typed-with-why">Links (typed, with why)</a></li><li class="l3"><a href="#fingerprints">Fingerprints</a></li><li class="l3"><a href="#readers-notes">Reader’s notes</a></li><li class="l3"><a href="#cited-by-later-appearances">Cited by / later appearances</a></li><li class="l3"><a href="#errata-found-by-reading">Errata found by reading</a></li><li class="l2"><a href="#connections">Connections</a></li><li class="l2"><a href="#backlinks">Linked from</a></li></ol></details></nav><article class="prose"><header class="bib"><p class="kicker"><a href="index.html">Papers</a> · <span class="mono">P-2012-mis_17_bases</span> · research</p><h1><span class="tex-auto">Collapsing numbers in bases 2, 3, and beyond</span></h1><p class="authors">S. Butler, R. Graham, R. Stong</p><p class="venue">Gathering for Gardner 10 (G4G10, 2012) exchange book · 2012</p><p class="pdf"><a class="pdf-link" href="https://mathweb.ucsd.edu/~ronspubs/mis_17_bases.pdf" rel="noopener">Original paper (PDF, UCSD)</a> <span class="muted small">on Graham’s publication page at UC San Diego</span></p></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><section class="commentary" aria-labelledby="commentary"><h2 id="commentary">Commentary</h2><p class="small muted">The project’s reading note on this paper, as written by the reader and extended by later batches.</p><dl class="meta"><dt>kind</dt><dd>research</dd><dt>source</dt><dd>mis_17_bases.pdf</dd><dt>text quality</dt><dd>text (10 pages; p.N = pdf N)</dd></dl><h3 id="precis">Précis</h3>
+<p>A Gardner-gift paper. Write <span class="math inline">n</span> in base <span class="math inline">b</span>, put plus signs between some digits, and add the pieces (in base <span class="math inline">b</span>). Repeat until one digit is left. How many steps are needed in the worst case? Example: 10211914 (Gardner’s birthday) in base 10.</p>
+<ul>
+<li><strong>Base 2</strong> (§2): at most <strong>2 steps</strong>, always. Galperin’s problem from the Puzzles column of <em>Emissary</em> (p.2).
+<ul>
+<li><strong>Theorem 5</strong> (p.5): with <span class="math inline">m</span> ones in the expansion of <span class="math inline">n</span>, one step reaches the next power of 2 above <span class="math inline">m</span>. The only exception is <span class="math inline">n=31</span>.</li>
+<li>So the second step is trivial.</li>
+</ul></li>
+<li><strong>Base 3</strong> (§3–4): at most 2 steps except for <strong>11 numbers</strong> that need 3: 1781, 3239, 3887, 11177, 14821, 33047, 41065, 43981, 98657, 131461, 393901 (listed with base-3 expansions).</li>
+<li><strong>Base <span class="math inline">b\ge4</span></strong> (§5): <strong>3 steps always suffice</strong>. Infinitely many numbers need 3, e.g. Observation 7: <span class="math inline">2\,0\cdots0\,(b-2)(b-1)</span> in base <span class="math inline">b</span>.
+<ul>
+<li>The smallest such number is <span class="math inline">3b^2-b-1</span>.</li>
+</ul></li>
+<li>Proofs: digit-sum bookkeeping. Splitting into a few blocks so that the sum lands on, or just below, a power of <span class="math inline">b</span>. Inequalities such as <span class="math inline">k(k+1)&lt;2^{k-1}</span> (<span class="math inline">k\ge7</span>).</li>
+</ul>
+<h3 id="contributes">Contributes</h3>
+<ul>
+<li><a class="wl wl-R" href="../zk/R-collapsing-a-number-to-one-digit-takes-at-most-two-steps-in-base-two-and-three-in-any-base.html" title="Collapsing a number to one digit takes at most two steps in base two and three in any base">R-collapsing-a-number-to-one-digit-takes-at-most-two-steps-in-base-two-and-three-in-any-base</a></li>
+</ul>
+<h3 id="uses">Uses</h3>
+<ul>
+<li>Elementary digit sums. Galperin’s base-2 problem (Emissary).</li>
+</ul>
+<h3 id="cites-own-earlier-work">Cites own earlier work</h3>
+<ul>
+<li>None.</li>
+</ul>
+<h3 id="links-typed-with-why">Links (typed, with why)</h3>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-elmsley-binary-rule-for-bringing-the-top-card-to-any-position.html" title="Elmsley binary rule for bringing the top card to any position">R-elmsley-binary-rule-for-bringing-the-top-card-to-any-position</a> — thread check (<a class="ref wl-P" href="../papers/P-2007_01_elmsley.html" title="The Solutions to Elmsley&#x27;s Problem">2007_01</a>): another binary-digit recreation for a Gardner audience. <strong>Only an analogy</strong>: no shared statement or method. Recorded so the thread is closed.</li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-integers-with-small-digits-in-three-or-more-bases.html" title="Integers with small digits in three or more bases">Q-integers-with-small-digits-in-three-or-more-bases</a> — digit questions in base 3 near powers. No method transfer seen. [reader’s inference]</li>
+<li><code>analogous-to</code> → <a class="wl wl-P" href="../papers/P-2013-mis_18_digits.html" title="Sets of reals with few m-tuple sums">P-2013-mis_18_digits</a> — the “Tom Odda” note of the same months, also a puzzle-to-theorem piece (the file names pair them as <code>mis_17</code>/<code><a class="ref wl-P" href="../papers/P-2013-mis_18_digits.html" title="Sets of reals with few m-tuple sums">mis_18</a></code>).</li>
+</ul>
+<h3 id="fingerprints">Fingerprints</h3>
+<ul>
+<li>10211914; 31 the only exception; 11 base-3 exceptions; 393901; 387420487 → <span class="math inline">3^{17}</span>; <span class="math inline">3b^2-b-1</span>; “log* n steps”</li>
+</ul>
+<h3 id="readers-notes">Reader’s notes</h3>
+<ul>
+<li>[reader-computation <code>check_bases</code>] Exhaustive search:
+<ul>
+<li>Base 2, <span class="math inline">n&lt;2^{14}</span>: one step reaches the next power of 2 for every <span class="math inline">n</span> except 31.</li>
+<li>Base 3, <span class="math inline">n&lt;3^{12}</span>: exactly the 11 printed exceptions need 3 steps. Their printed base-3 expansions are correct.</li>
+<li>Bases 4, 5, 6, 7, 10: every <span class="math inline">n&lt;3b^2-b-1</span> takes ≤2 steps. <span class="math inline">3b^2-b-1</span> and <span class="math inline">2\,0^z(b-2)(b-1)</span> (<span class="math inline">z\le3</span>) take exactly 3.</li>
+<li>Base 4: every <span class="math inline">n&lt;4^6</span> takes ≤3.</li>
+</ul></li>
+<li>[reader-computation] 10211914 has a unique intermediate value (100) in a two-step collapse. 387420487 has the unique two-step intermediate <span class="math inline">129140163=3^{17}</span>.</li>
+<li>The heuristic <span class="math inline">n&#39;\approx c\log n</span> (so <span class="math inline">\log^*n</span> steps for naive splitting) is stated and not proved. It is only motivation.</li>
+</ul>
+<h3 id="cited-by-later-appearances">Cited by / later appearances</h3>
+<ul>
+<li><code>same-object</code> ← <a class="wl wl-P" href="../papers/P-2016_02_insert_and_add.html" title="Inserting Plus Signs and Adding">P-2016_02_insert_and_add</a> — the Monthly version (2016), citing this as [2]. The errata above are fixed there; it adds the “fewest plus signs” and “several numbers” problems. (batch 37)</li>
+</ul><h3 id="errata-found-by-reading">Errata found by reading</h3>
+<ul>
+<li><strong>Observation 7</strong> (p.10): “<span class="math inline">2\,0\ldots0(b-2)(b-1)_{(b)}</span> takes two steps.” The proof that follows, and the abstract, show it takes <strong>three</strong> steps. “Two” is a slip. [reader-computation <code>check_bases</code>: exactly 3 steps for <span class="math inline">b=4,\dots,7,10</span> and <span class="math inline">z\le3</span>]</li>
+<li>§5 proof (p.10): “if <span class="math inline">m\ge b^2</span> then <strong>by Lemma 1</strong> in one step we will collapse to a number of the form <span class="math inline">c0\ldots0de</span>”. The statement used is <strong>Lemma 2</strong> (digit sum <span class="math inline">m\ge b^2</span> collapses in one step to <span class="math inline">c0\ldots0de</span>, p.10); Lemma 1 is the bound for <span class="math inline">n&lt;3b^2-b-1</span>. [reader’s inference]</li>
+<li>§4 (p.9): “using the consequences of Theorem 4” is invoked for a base-3 fact. Theorem 4 (p.5) is a base-2 statement (differences <span class="math inline">D&lt;2^q</span>). The intended reference is the base-3 analysis of §3. [reader’s inference]</li>
+<li>Not errata: the catalog dates the file 2012. G4G10 was held in 2012, consistent with that.</li>
+</ul>
+</section><section class="connections" aria-labelledby="connections"><h2 id="connections">Connections</h2><figure class="minitl"><svg viewBox="0 0 640 90" role="img" aria-label="Connected papers by year"><line class="axis" x1="20" x2="620" y1="44" y2="44"/><line class="tick" x1="96.7" x2="96.7" y1="40" y2="48"/><text x="96.7" y="62">1970</text><line class="tick" x1="200.6" x2="200.6" y1="40" y2="48"/><text x="200.6" y="62">1980</text><line class="tick" x1="304.4" x2="304.4" y1="40" y2="48"/><text x="304.4" y="62">1990</text><line class="tick" x1="408.3" x2="408.3" y1="40" y2="48"/><text x="408.3" y="62">2000</text><line class="tick" x1="512.1" x2="512.1" y1="40" y2="48"/><text x="512.1" y="62">2010</text><line class="tick" x1="616.0" x2="616.0" y1="40" y2="48"/><text x="616.0" y="62">2020</text><a href="P-2013-mis_18_digits.html"><circle class="dot-f" cx="543.3" cy="54" r="3.2"><title>2013 · Sets of reals with few m-tuple sums</title></circle></a><a href="P-2016_02_insert_and_add.html"><circle class="dot-m" cx="574.5" cy="34" r="3.2"><title>2016 · Inserting Plus Signs and Adding</title></circle></a><a href="P-2014_01_unrolling.html"><circle class="dot-f" cx="553.7" cy="54" r="3.2"><title>2014 · Unrolling residues to avoid progressions</title></circle></a><a href="P-2016_02_insert_and_add.html"><circle class="dot-f" cx="574.5" cy="54" r="3.2"><title>2016 · Inserting Plus Signs and Adding</title></circle></a><line class="self" x1="532.9" x2="532.9" y1="26" y2="62"/></svg><figcaption><span class="k k-m"></span>cited (Graham’s own references) <span class="k k-f"></span>found by the readers <span class="k k-ab"></span>strict uncited precedent (A/B)</figcaption></figure><div class="conn-group conn-cited"><h3>Cited by (later papers that mention it) <span class="muted">1</span></h3><ul><li><a class="plink" href="P-2016_02_insert_and_add.html"><span class="py">2016</span> <span class="tex-auto">Inserting Plus Signs and Adding</span></a> — <span class="why tex-auto">the Monthly version (2016), citing this as [2]. The errata above are fixed there; it adds the "fewest plus signs" and "several numbers" problems. (batch 37)</span></li></ul></div><div class="conn-group conn-fin"><h3>Found links from later papers <span class="muted">3</span></h3><ul><li><span class="lt lt-analogy">analogous-to</span> <a class="plink" href="P-2013-mis_18_digits.html"><span class="py">2013</span> <span class="tex-auto">Sets of reals with few m-tuple sums</span></a> — <span class="why tex-auto">the "Tom Odda" note of the same months, also a puzzle-to-theorem piece (the file names pair them as `mis_17`/`mis_18`).</span></li><li><span class="lt lt-analogy">analogous-to</span> <a class="plink" href="P-2014_01_unrolling.html"><span class="py">2014</span> <span class="tex-auto">Unrolling residues to avoid progressions</span></a> — <span class="why tex-auto">the base-11 "first nonzero digit" colouring of §5 is a digit game in the same spirit as the collapsing problem. [reader's inference]</span></li><li><span class="lt lt-same">same-object</span> <a class="plink" href="P-2016_02_insert_and_add.html"><span class="py">2016</span> <span class="tex-auto">Inserting Plus Signs and Adding</span></a> — <span class="why tex-auto">the Monthly note is the condensed journal version of the G4G10 paper: the same theorem, the same 11 base-3 exceptions, and the same $3b^2-b-1$. New in 2016: the base-2 proof is reorganised as the "triples" strategy with Proposition 1 for five 1's (G4G10 Theorem 5 had $n=31=11111_2$ as its single exc</span></li></ul></div></section><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">3</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2013-mis_18_digits.html">Sets of reals with few m-tuple sums</a></li><li><a class="wl wl-P" href="../papers/P-2014_01_unrolling.html">Unrolling residues to avoid progressions</a></li><li><a class="wl wl-P" href="../papers/P-2016_02_insert_and_add.html">Inserting Plus Signs and Adding</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-collapsing-a-number-to-one-digit-takes-at-most-two-steps-in-base-two-and-three-in-any-base.html">R-collapsing-a-number-to-one-digit-takes-at-most-two-steps-in-base-two-and-three-in-any-base</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">3</span></h3><ul><li><a class="wl wl-A" href="../zk/A-butler-s.html">Steve Butler</a></li><li><a class="wl wl-A" href="../zk/A-galperin.html">Gregory Galperin</a></li><li><a class="wl wl-A" href="../zk/A-stong.html">Richard Stong</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-36.html">Batch 36</a> · <a href="../method/batch-37.html">Batch 37</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

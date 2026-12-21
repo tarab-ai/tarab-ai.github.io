@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two phase removal with a density threshold · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-T">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="techniques.html">Techniques</a> · <span class="mono">T-two-phase-removal-with-a-density-threshold</span></p><h1>Two phase removal with a density threshold</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1982_05_hypergraph_decomposition.html">P-1982_05_hypergraph_decomposition</a> <span class="meta-c">the graph version is in P-1979_08_graph_decomposition</span></dd></dl><p><strong>Statement.</strong> To decompose several (hyper)graphs with <span class="math inline">e</span> edges each into few mutually isomorphic parts, remove common parts greedily, using two different guarantees:</p>
+<ol type="1">
+<li><strong>Dense phase</strong> (<span class="math inline">e\ge E_0</span>): a common part with <span class="math inline">e^k/\binom nr^{k-1}</span> edges (averaging over bijections). With <span class="math inline">\alpha=e/\binom nr</span>: <span class="math inline">\alpha_{i+1}\le\alpha_i-\alpha_i^k</span>, so <span class="math inline">\alpha_i\le i^{-1/(k-1)}</span>; after <span class="math inline">T</span> steps at most <span class="math inline">T^{-1/(k-1)}\binom nr</span> edges remain.</li>
+<li><strong>Sparse phase</strong> (<span class="math inline">e&lt;E_0</span>): a common part guaranteed by a structural lemma — a star with <span class="math inline">\sqrt{e/5n}</span> edges for <span class="math inline">r=3</span> (<span class="math inline">\alpha=5en</span>: <span class="math inline">\alpha_{i+1}\le\alpha_i-\sqrt{\alpha_i}</span>, finished within <span class="math inline">2\sqrt{\alpha_0}</span> steps), <span class="math inline">\sqrt{ce/n^{r-2}}</span> in general, or just one edge.</li>
+</ol>
+<p>The number of parts is (steps in 1) + (steps in 2); the threshold <span class="math inline">E_0</span> is chosen to balance them.</p>
+<p><strong>In the paper.</strong> Theorem 1: <span class="math inline">E_0=n^{5/3}</span>, <span class="math inline">n^{4/3}+2\sqrt5\,n^{4/3}</span> parts. Theorem 2: <span class="math inline">E_0=n^{3-2/k}</span>, <span class="math inline">n^{2-1/k}+2\sqrt5\,n^{2-1/k}</span> parts. Theorems 3, 4: <span class="math inline">E_0=n^{r/2}</span>, then single edges.</p>
+<p><strong>Reader’s remark</strong> [<code>check_82_05</code>]. With phase 2 costing <span class="math inline">2\sqrt{5nE_0}</span> and phase 1 costing <span class="math inline">(\binom n3/E_0)^{k-1}</span>, the balance is at <span class="math inline">E_0=n^{(6k-7)/(2k-1)}</span>, total <span class="math inline">n^{4(k-1)/(2k-1)}</span> — this is Theorem 1’s choice at <span class="math inline">k=2</span> but not Theorem 2’s for <span class="math inline">k\ge3</span>, whose bound it improves (<span class="math inline">n^{1.6}</span> instead of <span class="math inline">n^{1.667}</span> at <span class="math inline">k=3</span>).</p>
+<p><strong>Why it works.</strong> [reader’s inference] The averaging bound is quadratic (degree <span class="math inline">k</span>) in the density and so dies quickly; any bound of the form <span class="math inline">\sqrt{e\cdot\text{something}}</span> takes over below the crossing point. The two recurrences are the discrete forms of <span class="math inline">\dot\alpha=-\alpha^k</span> and <span class="math inline">\dot\alpha=-\sqrt\alpha</span>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1982_05_hypergraph_decomposition.html" title="Minimal Decompositions of Hypergraphs into Mutually Isomorphic Subhypergraphs">P-1982_05_hypergraph_decomposition</a> pp.245–249 [pdf 5–9]</li>
+<li><a class="wl wl-P" href="../papers/P-1979_08_graph_decomposition.html" title="Minimal decompositions of two graphs into pairwise isomorphic subgraphs">P-1979_08_graph_decomposition</a> — the graph version (averaging down to <span class="math inline">O(n)</span> edges, then a structural argument)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-T" href="../zk/T-greedy-common-subgraph-by-averaging-over-bijections.html" title="Greedy common subgraph by averaging over bijections">T-greedy-common-subgraph-by-averaging-over-bijections</a>, <a class="wl wl-R" href="../zk/R-every-three-graph-with-e-edges-on-n-points-contains-a-star-with-root-e-over-five-n-edges.html" title="Every three graph with e edges on n points contains a star with root e over five n edges">R-every-three-graph-with-e-edges-on-n-points-contains-a-star-with-root-e-over-five-n-edges</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-peeling-unavoidable-star-forests.html" title="Peeling unavoidable star forests">T-peeling-unavoidable-star-forests</a> — phase 2 is the same idea as <a class="ref wl-P" href="../papers/P-1981_11_graph_decomposition.html" title="Minimal decomposition of all graphs with equinumerous vertices and edges into mutually isomorphic subgraphs">1981_11</a>’s: the removable part is an unavoidable star configuration.</li>
+<li><code>could-apply-to</code> → <a class="wl wl-Q" href="../zk/Q-u-decompositions-of-uniform-hypergraphs.html" title="U decompositions of uniform hypergraphs">Q-u-decompositions-of-uniform-hypergraphs</a> — the balanced threshold (see above).</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1982_05_hypergraph_decomposition.html">Minimal Decompositions of Hypergraphs into Mutually Isomorphic Subhypergraphs</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-extremal-and-structural-graph-theory.html">Extremal and structural graph theory</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-bounds-for-u-decompositions-of-uniform-hypergraphs.html">R-bounds-for-u-decompositions-of-uniform-hypergraphs</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">2</span></h3><ul><li><a class="wl wl-T" href="../zk/T-greedy-common-subgraph-by-averaging-over-bijections.html">T-greedy-common-subgraph-by-averaging-over-bijections</a></li><li><a class="wl wl-T" href="../zk/T-peeling-unavoidable-star-forests.html">T-peeling-unavoidable-star-forests</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-u-decompositions-of-uniform-hypergraphs.html">Q-u-decompositions-of-uniform-hypergraphs</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-16.html">Batch 16</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

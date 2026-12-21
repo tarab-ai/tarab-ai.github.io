@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digraph addressing is a zero one factorisation and the complete digraph needs n · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-digraph-addressing-is-a-zero-one-factorisation-and-the-complete-digraph-needs-n</span></p><h1>Digraph addressing is a zero one factorisation and the complete digraph needs n</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1985_03_addressing_problem.html">P-1985_03_addressing_problem</a></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1985_03_addressing_problem.html" title="On the Addressing Problem for Directed Graphs">1985_03</a> Theorem 4 and Corollary, pp.43–44 [pdf 3–4].) An <span class="math inline">n\times n</span> non-negative integer matrix <span class="math inline">M</span> with zero diagonal has an addressing of length <span class="math inline">t</span> if and only if <span class="math inline">M=BC</span> for some <span class="math inline">n\times t</span> and <span class="math inline">t\times n</span> <span class="math inline">\{0,1\}</span>-matrices <span class="math inline">B</span>, <span class="math inline">C</span> (<span class="math inline">b_{ik}=1</span> iff <span class="math inline">a_{ik}=0</span>; <span class="math inline">c_{kj}=1</span> iff <span class="math inline">a_{jk}=1</span>; <span class="math inline">b_{ik}=c_{ki}=1</span> is impossible because <span class="math inline">m_{ii}=0</span>). Corollary: the complete digraph <span class="math inline">K_n^*</span> has no addressing of length less than <span class="math inline">n</span>, because its distance matrix <span class="math inline">J-I</span> is non-singular.</p>
+<p>Length <span class="math inline">n</span> is attained: by “the <span class="math inline">\{0,1\}</span>-complement of the identity matrix; any permutation matrix or its complement will do”, and with stars, e.g. (R. Roth, <span class="math inline">n=5</span>)</p>
+<pre><code>* 0 0 1 1
+0 * 1 0 1
+0 1 * 1 0
+1 0 1 * 0
+1 1 0 0 *</code></pre>
+<p>“The factorization argument turns out not to be useful in the best-case analysis, since there are <span class="math inline">n\times n</span> matrices <span class="math inline">M</span> with zero diagonal and positive integers everywhere else such that rank<span class="math inline">(M)</span> is only 3.”</p>
+<p>[reader-computation <code>check_85_03</code>] Roth’s array addresses <span class="math inline">K_5^*</span>; its zero-sets are the edges of a pentagon and its one-sets the edges of the complementary pentagon, so <span class="math inline">B</span>, <span class="math inline">C</span> are the clique and stable-set matrices of <span class="math inline">C_5</span> and <span class="math inline">BC=J-I</span> is the <span class="math inline">(\alpha,\omega)=(2,2)</span> system of <a class="ref wl-P" href="../papers/P-1979_11_perfect_graph.html" title="Combinatorial designs related to the strong perfect graph conjecture">1979_11</a>. <span class="math inline">((i-j)^2)</span> is a rank-3 example for the last remark.</p>
+<p><strong>Context.</strong> The directed counterpart of Graham–Pollak’s <span class="math inline">n-1</span>; here the lower bound is one line of linear algebra and is attained in many ways.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1985_03_addressing_problem.html" title="On the Addressing Problem for Directed Graphs">P-1985_03_addressing_problem</a> pp.43–44 [pdf 3–4] — proved</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-addressing-of-a-digraph-by-zero-one-star-words.html" title="Addressing of a digraph by zero one star words">O-addressing-of-a-digraph-by-zero-one-star-words</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-graham-pollak-complete-graph-needs-n-minus-one-bicliques.html" title="Graham pollak complete graph needs n minus one bicliques">R-graham-pollak-complete-graph-needs-n-minus-one-bicliques</a> — rank of <span class="math inline">J-I</span> here, inertia of <span class="math inline">J-I</span> there.</li>
+<li><code>same-object</code> → <a class="wl wl-O" href="../zk/O-alpha-omega-graph.html" title="Alpha omega graph">O-alpha-omega-graph</a> — minimum addressings of <span class="math inline">K_n^*</span> = solutions of <span class="math inline">XY=J-I</span> in 0/1 matrices; the uniform ones are the <span class="math inline">(\alpha,\omega)</span>-systems. Not cited. (batch 12 had predicted this “directed twin”.)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1985_03_addressing_problem.html">On the Addressing Problem for Directed Graphs</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-graph-distance-matrices-and-addressing.html">Graph distance matrices and addressing</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-graham-pollak-complete-graph-needs-n-minus-one-bicliques.html">R-graham-pollak-complete-graph-needs-n-minus-one-bicliques</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-alpha-omega-graph.html">O-alpha-omega-graph</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-18.html">Batch 18</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

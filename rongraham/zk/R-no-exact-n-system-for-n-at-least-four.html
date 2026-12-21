@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No exact n system for n at least four · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-no-exact-n-system-for-n-at-least-four</span></p><h1>No exact n system for n at least four</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1972_11_groupoids.html">P-1972_11_groupoids</a></dd></dl><p><strong>Statement.</strong> (Folkman–Graham 1972, Lemmas 2–3, pp.7–9 [pdf 7–9].) An <span class="math inline">[n]</span>-system <span class="math inline">(S,F)</span> is <em>exact</em> if <span class="math inline">|S|=\frac1{2n-1}\binom{2n-1}n</span>, i.e. for every <span class="math inline">x_1,\dots,x_n</span> the products of <span class="math inline">x_1,\dots,x_n</span> are <em>all</em> of <span class="math inline">S</span>.</p>
+<ul>
+<li>(Lemma 2) In an exact <span class="math inline">[n]</span>-system with <span class="math inline">n\ge4</span> no element has an identity: <span class="math inline">F(e,x)=x</span> and <span class="math inline">F(x,e)=x</span> never hold.</li>
+<li>(Lemma 3) If <span class="math inline">(S,F)</span> is an exact <span class="math inline">[n]</span>-system then <span class="math inline">n\le3</span>. Hence <span class="math inline">S(n)\ge1+\frac1{2n-1}\binom{2n-1}n</span> for <span class="math inline">n\ge4</span>; best possible for <span class="math inline">n=3</span> (Example 1 is exact).</li>
+</ul>
+<p><strong>Proof idea.</strong> Exactness is used as <em>surjectivity</em>: any element, in particular <span class="math inline">x</span> itself, is some product of <span class="math inline">x,x,\dots,x</span>. Lemma 2: if <span class="math inline">F(e,x)=x</span> and <span class="math inline">x</span> is a product that is not the left comb, regroup it as a product of fewer factors <span class="math inline">x,y_2,\dots,y_t</span> (<span class="math inline">t&lt;n</span>); substituting <span class="math inline">x=F(e,x)</span> in two places gives two different bracketings of <span class="math inline">e,x,y_2,\dots,y_t</span> with the same value. So <span class="math inline">x</span> is the left comb <span class="math inline">F(w,z)</span> for <em>every</em> last factor <span class="math inline">z</span> — <span class="math inline">F(w,\cdot)</span> is constant — and then <span class="math inline">w(w(ww))=w((ww)w)</span>. Lemma 3: write <span class="math inline">x=F(A,B)</span> with <span class="math inline">A,B</span> products of <span class="math inline">a,b\ge2</span> copies of <span class="math inline">x</span>; substituting this expression for one occurrence of <span class="math inline">x</span> inside <span class="math inline">A</span> (resp. <span class="math inline">B</span>) produces two bracketings of one sequence of at most <span class="math inline">n</span> elements with equal values unless <span class="math inline">A</span> is a left comb and <span class="math inline">B</span> a right comb, and that last case is killed by one more substitution ((18)–(20)).</p>
+<p>[reader-computation] For <span class="math inline">n=4</span> (no <span class="math inline">[4]</span>-system on 5 elements) confirmed by exhaustive search.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1972_11_groupoids.html" title="On Highly Non-Associative Groupoids">P-1972_11_groupoids</a> pp.7–9 [pdf 7–9] — proved</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> ← <a class="wl wl-R" href="../zk/R-smallest-n-system-values-and-bounds.html" title="Smallest n system values and bounds">R-smallest-n-system-values-and-bounds</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-minimal-counterexample-then-exchange-normal-form.html" title="Minimal counterexample then exchange normal form">T-minimal-counterexample-then-exchange-normal-form</a> — substitution of an identity into itself until two normal forms collide. [reader’s inference]</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1972_11_groupoids.html">On Highly Non-Associative Groupoids</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-logic-and-finite-algebras.html">Many-valued logic and finite algebras</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-smallest-n-system-values-and-bounds.html">R-smallest-n-system-values-and-bounds</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-n-system-highly-non-associative-groupoid.html">O-n-system-highly-non-associative-groupoid</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

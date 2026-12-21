@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Remark on a Paper of Erdős and Nathanson · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="paper">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a class="here" href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#commentary">Commentary</a></li><li class="l3"><a href="#precis">Précis</a></li><li class="l3"><a href="#contributes">Contributes</a></li><li class="l3"><a href="#uses">Uses</a></li><li class="l3"><a href="#cites-own-earlier-work">Cites own earlier work</a></li><li class="l3"><a href="#links-typed-with-why">Links (typed, with why)</a></li><li class="l3"><a href="#fingerprints">Fingerprints</a></li><li class="l3"><a href="#readers-notes">Reader’s notes</a></li><li class="l3"><a href="#cited-by-later-appearances">Cited by / later appearances</a></li><li class="l3"><a href="#errata-found-by-reading">Errata found by reading</a></li><li class="l2"><a href="#connections">Connections</a></li><li class="l2"><a href="#backlinks">Linked from</a></li></ol></details></nav><article class="prose"><header class="bib"><p class="kicker"><a href="index.html">Papers</a> · <span class="mono">P-1996_03_remark</span> · research</p><h1><span class="tex-auto">A Remark on a Paper of Erdős and Nathanson</span></h1><p class="authors">R. L. Graham</p><p class="venue">chapter 12 of a collection (catalog: 'J. Number Theory?'); [external — verify] Number Theory: New York Seminar 1991–1995, Springer 1996 · 1996</p><p class="hubs"><a class="hub" href="../zk/H-erdos-conjectures.html">Conjectures and questions of Erdős taken up by Graham</a><a class="hub" href="../zk/H-combinatorial-probability.html">Combinatorial identities behind probability theorems</a></p><p class="pdf"><a class="pdf-link" href="https://mathweb.ucsd.edu/~ronspubs/96_03_remark.pdf" rel="noopener">Original paper (PDF, UCSD)</a> <span class="muted small">on Graham’s publication page at UC San Diego</span></p></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><section class="commentary" aria-labelledby="commentary"><h2 id="commentary">Commentary</h2><p class="small muted">The project’s reading note on this paper, as written by the reader and extended by later batches.</p><dl class="meta"><dt>received</dt><dd>not printed</dd><dt>promises</dt><dd><span class="muted">—</span></dd><dt>kind</dt><dd>research</dd><dt>source</dt><dd>1996_03_remark.pdf</dd><dt>text quality</dt><dd>ocr <span class="meta-c">3 pages; cited by pdf page</span></dd></dl><h3 id="precis">Précis</h3>
+<p>Erdős–Nathanson: if <span class="math inline">A</span> is an asymptotic basis of order <span class="math inline">h</span> and the number <span class="math inline">f(n)</span> of pairwise disjoint representations of <span class="math inline">n</span> satisfies <span class="math inline">f(n)\ge c\log n</span> with <span class="math inline">c&gt;1/\log(t^h/(t^h-1))</span>, then <span class="math inline">A</span> splits into <span class="math inline">t</span> disjoint bases of order <span class="math inline">h</span>; the engine is a combinatorial Theorem 2 about families <span class="math inline">S(n)</span> of disjoint <span class="math inline">h</span>-sets with <span class="math inline">|S(n)|\ge c\log n</span>. They ask whether <span class="math inline">\lim f(n)=\infty</span> suffices; that would follow if <span class="math inline">\lim|S(n)|=\infty</span> sufficed in Theorem 2. <strong>Theorem</strong> (pdf 1–2): for <span class="math inline">t=h=2</span> there are families <span class="math inline">S&#39;(n)</span> of disjoint pairs with <span class="math inline">|S&#39;(n)|&gt;c\log n</span> for every <span class="math inline">c&lt;1/\log2</span> such that <em>no</em> 2-colouring of <span class="math inline">\mathbb N</span> splits all but finitely many <span class="math inline">S&#39;(n)</span> — so the logarithmic hypothesis of Theorem 2 is sharp up to the constant and Theorem 2 cannot prove the conjecture. Proof: choose random perfect matchings; a fixed set of <span class="math inline">N</span> elements is split by a random perfect matching of its <span class="math inline">2N</span>-element universe with probability <span class="math inline">2^N/\binom{2N}N</span>, and a union bound over the <span class="math inline">2^{2N}</span> colourings with <span class="math inline">t\approx\log\binom{2N}N\cdot\binom{2N}N/2^N</span> matchings kills all of them. The optimal constant <span class="math inline">\alpha</span> satisfies <span class="math inline">1/\log2\le\alpha\le1/\log(4/3)</span> (pdf 3).</p>
+<h3 id="contributes">Contributes</h3>
+<ul>
+<li><a class="wl wl-R" href="../zk/R-erdos-nathanson-logarithmic-condition-is-sharp-by-random-matchings.html" title="Erdos nathanson logarithmic condition is sharp by random matchings">R-erdos-nathanson-logarithmic-condition-is-sharp-by-random-matchings</a> — the Theorem</li>
+<li><a class="wl wl-Q" href="../zk/Q-erdos-nathanson-conjecture-unbounded-disjoint-representations-allow-splitting-a-basis.html" title="Erdos nathanson conjecture unbounded disjoint representations allow splitting a basis">Q-erdos-nathanson-conjecture-unbounded-disjoint-representations-allow-splitting-a-basis</a> — the EN conjecture and the constant <span class="math inline">\alpha</span></li>
+</ul>
+<h3 id="uses">Uses</h3>
+<ul>
+<li>Erdős–Nathanson, <em>Partitions of bases into disjoint unions of bases</em> (J. Number Theory 29 (1988)).</li>
+</ul>
+<h3 id="cites-own-earlier-work">Cites own earlier work</h3>
+<ul>
+<li>None.</li>
+</ul>
+<h3 id="links-typed-with-why">Links (typed, with why)</h3>
+<ul>
+<li><code>answers</code> → <a class="wl wl-Q" href="../zk/Q-erdos-nathanson-conjecture-unbounded-disjoint-representations-allow-splitting-a-basis.html" title="Erdos nathanson conjecture unbounded disjoint representations allow splitting a basis">Q-erdos-nathanson-conjecture-unbounded-disjoint-representations-allow-splitting-a-basis</a> — negatively for the combinatorial route (Theorem 2), not for the conjecture itself.</li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-erdos-newman-splitting-a-set-with-bounded-representation-function.html" title="Erdos newman splitting a set with bounded representation function">Q-erdos-newman-splitting-a-set-with-bounded-representation-function</a> — splitting a basis versus splitting a set with bounded representations: both are “colour the integers so every representation set is split” problems; the random-matching union bound is the obvious tool for both. [reader’s inference]</li>
+<li><code>analogous-to</code> — <span class="math inline">S&#39;(n)</span> is a family of disjoint pairs with no 2-colouring splitting all but finitely many: a Property B lower-bound construction in disguise (no Property B note exists in the ZK). [reader’s inference]</li>
+</ul>
+<h3 id="fingerprints">Fingerprints</h3>
+<ul>
+<li><span class="math inline">|S&#39;(n)|&gt;c\log n</span> for any <span class="math inline">c&lt;1/\log2</span>; <span class="math inline">1/\log2\le\alpha\le1/\log\frac43</span></li>
+<li><span class="math inline">c&gt;\log^{-1}\bigl(t^h/(t^h-1)\bigr)</span>; random perfect matchings <span class="math inline">M_i</span>, <span class="math inline">1\le i\le t</span></li>
+</ul>
+<h3 id="readers-notes">Reader’s notes</h3>
+<ul>
+<li>[reader-computation <code>check_96_03</code>] <span class="math inline">P(\text{a random perfect matching of }[2N]\text{ splits a fixed }N\text{-set})=2^N/\binom{2N}N</span> checked exhaustively for <span class="math inline">N\le4</span>; the ratio <span class="math inline">N/\log t</span> for the union-bound <span class="math inline">t</span> is <span class="math inline">1.30,1.33,1.37,1.39</span> at <span class="math inline">N=10,20,40,80</span>, creeping to <span class="math inline">1/\log2=1.443</span> — the <span class="math inline">\log N</span> corrections make the constant <span class="math inline">1/\log2</span> visible only asymptotically.</li>
+<li>The gap <span class="math inline">[1.443,3.476]</span> is between a union bound (lower) and EN’s Lovász-local-lemma-type argument (upper); the true answer is a threshold for a random 2-colouring problem. [reader’s inference]</li>
+</ul>
+<h3 id="cited-by-later-appearances">Cited by / later appearances</h3><h3 id="errata-found-by-reading">Errata found by reading</h3>
+<ul>
+<li>None.</li>
+</ul>
+</section><section class="connections" aria-labelledby="connections"><h2 id="connections">Connections</h2><p class="muted">No recorded links to other papers in the corpus.</p></section><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Hubs <span class="muted">2</span></h3><ul><li><a class="wl wl-H" href="../zk/H-combinatorial-probability.html">Combinatorial identities behind probability theorems</a></li><li><a class="wl wl-H" href="../zk/H-erdos-conjectures.html">Conjectures and questions of Erdős taken up by Graham</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-erdos-nathanson-logarithmic-condition-is-sharp-by-random-matchings.html">R-erdos-nathanson-logarithmic-condition-is-sharp-by-random-matchings</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-erdos-nathanson-conjecture-unbounded-disjoint-representations-allow-splitting-a-basis.html">Q-erdos-nathanson-conjecture-unbounded-disjoint-representations-allow-splitting-a-basis</a></li><li><a class="wl wl-Q" href="../zk/Q-erdos-newman-splitting-a-set-with-bounded-representation-function.html">Q-erdos-newman-splitting-a-set-with-bounded-representation-function</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">2</span></h3><ul><li><a class="wl wl-A" href="../zk/A-erdos.html">Paul Erdős</a></li><li><a class="wl wl-A" href="../zk/A-nathanson.html">Melvyn B. Nathanson</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-26.html">Batch 26</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

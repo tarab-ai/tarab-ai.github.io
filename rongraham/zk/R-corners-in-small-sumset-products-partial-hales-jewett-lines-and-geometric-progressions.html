@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corners in small sumset products partial hales jewett lines and geometric progressions · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-corners-in-small-sumset-products-partial-hales-jewett-lines-and-geometric-progressions</span></p><h1>Corners in small sumset products partial hales jewett lines and geometric progressions</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2010_01_cube.html">P-2010_01_cube</a></dd></dl><p><strong>Statement.</strong> (Graham–Solymosi 2010, §3.)</p>
+<ul>
+<li><strong>Theorem 2</strong> (p.193 [pdf 5]). For every <span class="math inline">r</span> there are <span class="math inline">\delta(r)</span> and <span class="math inline">n_0(r)</span> such that if <span class="math inline">A,B\subset\mathbb R</span>, <span class="math inline">|A|=|B|=n\ge n_0</span>, <span class="math inline">|A+B|\le n^{1+\delta}</span>, then every <span class="math inline">r</span>-colouring of <span class="math inline">A\times B</span> has a monochromatic corner <span class="math inline">(a,b),(a+d,b),(a,b+d)</span>, <span class="math inline">d&gt;0</span>. One may take <span class="math inline">\delta=2^{-r-1}</span>. By iteration (p.194), with <span class="math inline">\delta=\delta(r,m)</span>, each of <span class="math inline">A</span> and <span class="math inline">B</span> contains a monochromatic translate of a Hilbert cube <span class="math inline">H_m</span>.</li>
+<li><strong>Corollary 2</strong> (p.194 [pdf 6]). For <span class="math inline">n&gt;n_0(r)</span>, <span class="math inline">n_0(r)\le c\,6^r</span>, every <span class="math inline">r</span>-colouring of <span class="math inline">\{0,1,2,3\}^n</span> has a monochromatic triple in which every column is constant, or <span class="math inline">0,1,2</span>, or <span class="math inline">3,2,1</span> (a “partial Hales–Jewett line”).</li>
+<li><strong>Corollary 3</strong> (p.194). The same in <span class="math inline">\{0,1,2\}^n</span>, with columns constant, <span class="math inline">0,1,2</span> or <span class="math inline">0,2,1</span>.</li>
+<li><strong>§3.4</strong> (p.195 [pdf 7]). If <span class="math inline">r(N)</span> is the largest <span class="math inline">r</span> such that every <span class="math inline">r</span>-colouring of <span class="math inline">[N]</span> has a monochromatic 3-term geometric progression, then <span class="math inline">r(N)\ge c\log\log N</span>. The proof uses Corollary 2 on prime-exponent vectors, not Bourgain’s bound for <span class="math inline">W(r)</span>.</li>
+</ul>
+<p><strong>Proof idea.</strong> Theorem 2: cover <span class="math inline">A\times B</span> by <span class="math inline">\le n^{1+\delta}</span> lines of slope <span class="math inline">-1</span> and run the popular-colour iteration. Corollaries 2–3: encode <span class="math inline">x_k\in\{0,1,2,3\}</span> as the bit pair <span class="math inline">(a_k,b_k)</span>; a corner of <span class="math inline">D(n)</span> becomes the stated triple.</p>
+<p>[reader-computation <code>check_10_01</code>] The encoding was checked on 300 random corners, including the GP map <span class="math inline">\prod p_k^{x_k}</span>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2010_01_cube.html" title="Some Ramsey-type results for the n-cube">P-2010_01_cube</a> pp.193–195 [pdf 5–7] — proved</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-monochromatic-binary-trees-and-self-crossing-paths-in-coloured-cube-diagonals.html" title="Monochromatic binary trees and self crossing paths in coloured cube diagonals">R-monochromatic-binary-trees-and-self-crossing-paths-in-coloured-cube-diagonals</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-density-version-of-the-hales-jewett-theorem.html" title="Density version of the hales jewett theorem">Q-density-version-of-the-hales-jewett-theorem</a> — a 3-point fragment of a HJ line with a single-exponential colour bound; the paper asks for density versions.</li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-lower-bounds-for-the-hilbert-cube-function-for-m-above-two.html" title="Lower bounds for the hilbert cube function for m above two">Q-lower-bounds-for-the-hilbert-cube-function-for-m-above-two</a> — Hilbert cubes inside sets with small sumset.</li>
+<li><code>generalizes</code> → <a class="wl wl-R" href="../zk/R-monochromatic-corner-with-loglog-n-colours.html" title="Monochromatic corner with loglog n colours">R-monochromatic-corner-with-loglog-n-colours</a> — Theorem 2 with <span class="math inline">A=B=[N]</span> recovers <span class="math inline">c\log\log N</span> colours.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2010_01_cube.html">Some Ramsey-type results for the n-cube</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-density-version-of-the-hales-jewett-theorem.html">Q-density-version-of-the-hales-jewett-theorem</a></li><li><a class="wl wl-Q" href="../zk/Q-lower-bounds-for-the-hilbert-cube-function-for-m-above-two.html">Q-lower-bounds-for-the-hilbert-cube-function-for-m-above-two</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-34.html">Batch 34</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

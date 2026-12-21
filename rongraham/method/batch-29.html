@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch 29 log — 2002–2003: Ramsey families, hypercube colouring, sparse quasi-randomness, hitting {x,2x,3x}, the Erdős–Ramsey survey (2002), interconnects, circles in rectangles, Apollonian packings · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a class="here" href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#papers-read">Papers read</a></li><li class="l2"><a href="#notes-created-44">Notes created (44)</a></li><li class="l2"><a href="#notes-extended-append-only-lines-tagged-batch-29">Notes extended (append-only; lines tagged “(batch 29)”)</a></li><li class="l2"><a href="#candidate-links">Candidate links</a></li><li class="l3"><a href="#priority-high-three-could-apply-to"><code>priority: high</code> (three <code>could-apply-to</code>)</a></li><li class="l3"><a href="#answers-refutes"><code>answers</code> / <code>refutes</code></a></li><li class="l3"><a href="#uncited-precedent"><code>uncited-precedent</code></a></li><li class="l3"><a href="#could-apply-to-other"><code>could-apply-to</code> (other)</a></li><li class="l3"><a href="#same-object-analogous-to"><code>same-object</code> / <code>analogous-to</code></a></li><li class="l3"><a href="#threads-checked">Threads checked</a></li><li class="l2"><a href="#errata-found-by-reading">Errata found by reading</a></li><li class="l2"><a href="#problems-hit">Problems hit</a></li><li class="l2"><a href="#most-interesting-thing-in-this-batch">Most interesting thing in this batch</a></li></ol></details></nav><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Method</a> · <span class="mono">zk/_log/batch-29.md</span></p><h1>Batch 29 log — 2002–2003: Ramsey families, hypercube colouring, sparse quasi-randomness, hitting {x,2x,3x}, the Erdős–Ramsey survey (2002), interconnects, circles in rectangles, Apollonian packings</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p>
+<p>reader_model: opus-5.5</p>
+<p>Computations are in <code><a class="ref" href="../code/batch-29-checks.html">_log/batch-29-checks.py</a></code>. It needs only plain <code>python3</code> and the standard library, and runs in about 7 s.</p>
+<ul>
+<li>Blocks: <code>check_02_01</code>, <code>check_02_02</code>, <code>check_02_03</code>, <code>check_02_04</code>, <code>check_02_05</code>, <code>check_02_06</code>, <code>check_03_01</code>, <code>check_03_02</code>.</li>
+<li>The optional block <code>apo100k</code> (about 8 s) checks all curvatures up to 10^6 against Table 3 of <a class="ref wl-P" href="../papers/P-2003_02_appolonian.html" title="Apollonian Circle Packings: Number Theory">2003_02</a>.</li>
+<li>To run a single block: <code>python3 <a class="ref" href="../code/batch-29-checks.html">batch-29-checks.py</a> 02_04</code>.</li>
+<li>Scratch scripts used the <code>b29_</code> prefix and live outside the repo:
+<ul>
+<li>tabu search for the 14-colouring;</li>
+<li>the exhaustive rectangle class;</li>
+<li>root-quadruple counts up to T=3200.</li>
+</ul></li>
+</ul>
+<p>Batch 28 (1999–2001) ran concurrently.</p>
+<ul>
+<li>I only appended to notes I did not create, and tagged each such line “(batch 29)”.</li>
+<li>Each note was created with exclusive-create (<code>open(..., "x")</code>), so an existing note could not be overwritten.</li>
+<li>None of my planned notes already existed.</li>
+</ul>
+<h2 id="papers-read">Papers read</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>id</th>
+<th>title</th>
+<th>authors</th>
+<th>kind</th>
+<th>pages read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2002_01_ramsey_families.html" title="Ramsey Properties of Families of Graphs">2002_01_ramsey_families</a></td>
+<td>Ramsey Properties of Families of Graphs</td>
+<td>Graham, Łuczak, Rödl, Ruciński</td>
+<td>research</td>
+<td>all (text)</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2002_02_hypercube_coloring.html" title="New Bounds on a Hypercube Coloring Problem">2002_02_hypercube_coloring</a></td>
+<td>New Bounds on a Hypercube Coloring Problem</td>
+<td>Ngo, Du, Graham</td>
+<td>research</td>
+<td>all (text)</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2002_03_quasi_sparse.html" title="Sparse Quasi-Random Graphs">2002_03_quasi_sparse</a></td>
+<td>Sparse Quasi-Random Graphs</td>
+<td>Chung, Graham</td>
+<td>research</td>
+<td>all (text)</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2002_04_linear_forms.html" title="On Sparse Sets Hitting Linear Forms">2002_04_linear_forms</a></td>
+<td>On Sparse Sets Hitting Linear Forms</td>
+<td>Chung, Erdős, Graham</td>
+<td>research (preprint)</td>
+<td>all (text)</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2002_05_ramsey_and_erdos.html" title="Ramsey Theory in the Work of Paul Erdős (2002 version)">2002_05_ramsey_and_erdos</a></td>
+<td>Ramsey Theory in the Work of Paul Erdős (2002)</td>
+<td>Graham, Nešetřil</td>
+<td>survey</td>
+<td>all (OCR; key pages from images)</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2002_06_interconnect_topology.html" title="Balancing the Interconnect Topology for Arrays of Processors between Cost and Power">2002_06_interconnect_topology</a></td>
+<td>Balancing the Interconnect Topology for Arrays of Processors between Cost and Power</td>
+<td>E. Cheng, Zhou, Yao, C.-K. Cheng, Graham</td>
+<td>research</td>
+<td>all (pdftotext; two columns)</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2003_01_circles_in_rectangles.html" title="Dense Packings of Congruent Circles in Rectangles with a Variable Aspect Ratio">2003_01_circles_in_rectangles</a></td>
+<td>Dense Packings of Congruent Circles in Rectangles with a Variable Aspect Ratio</td>
+<td>Lubachevsky, Graham</td>
+<td>research</td>
+<td>all (text)</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2003_02_appolonian.html" title="Apollonian Circle Packings: Number Theory">2003_02_appolonian</a></td>
+<td>Apollonian Circle Packings: Number Theory</td>
+<td>Graham, Lagarias, Mallows, Wilks, Yan</td>
+<td>research</td>
+<td>all (text; Thm 7.2 and §8 from images)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Duplicates (skimmed, recorded in the P-note frontmatter as <code>duplicates:</code>):</strong></p>
+<ul>
+<li><code>2001_09_hypercube_coloring</code> is the Dec 2000 preprint of <a class="ref wl-P" href="../papers/P-2002_02_hypercube_coloring.html" title="New Bounds on a Hypercube Coloring Problem">2002_02</a>.
+<ul>
+<li>It has extra material: exact values from perfect and nearly perfect codes, and the Golay cases <span class="math inline">\chi_{\bar7}(24)=2^{12}</span> and <span class="math inline">\chi_{\bar6}(23)=2^{11}</span>.</li>
+</ul></li>
+<li><code>2013_04_Ramsey</code> is the April 2013 update of <a class="ref wl-P" href="../papers/P-2002_05_ramsey_and_erdos.html" title="Ramsey Theory in the Work of Paul Erdős (2002 version)">2002_05</a>. Its differences are listed in the P-2002_05 note.</li>
+</ul>
+<h2 id="notes-created-44">Notes created (44)</h2>
+<ul>
+<li><strong>Papers (8):</strong>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2002_01_ramsey_families.html" title="Ramsey Properties of Families of Graphs">P-2002_01_ramsey_families</a></li>
+<li><a class="ref wl-P" href="../papers/P-2002_02_hypercube_coloring.html" title="New Bounds on a Hypercube Coloring Problem">P-2002_02_hypercube_coloring</a></li>
+<li><a class="ref wl-P" href="../papers/P-2002_03_quasi_sparse.html" title="Sparse Quasi-Random Graphs">P-2002_03_quasi_sparse</a></li>
+<li><a class="ref wl-P" href="../papers/P-2002_04_linear_forms.html" title="On Sparse Sets Hitting Linear Forms">P-2002_04_linear_forms</a></li>
+<li><a class="ref wl-P" href="../papers/P-2002_05_ramsey_and_erdos.html" title="Ramsey Theory in the Work of Paul Erdős (2002 version)">P-2002_05_ramsey_and_erdos</a></li>
+<li><a class="ref wl-P" href="../papers/P-2002_06_interconnect_topology.html" title="Balancing the Interconnect Topology for Arrays of Processors between Cost and Power">P-2002_06_interconnect_topology</a></li>
+<li><a class="ref wl-P" href="../papers/P-2003_01_circles_in_rectangles.html" title="Dense Packings of Congruent Circles in Rectangles with a Variable Aspect Ratio">P-2003_01_circles_in_rectangles</a></li>
+<li><a class="ref wl-P" href="../papers/P-2003_02_appolonian.html" title="Apollonian Circle Packings: Number Theory">P-2003_02_appolonian</a></li>
+</ul></li>
+<li><strong>Results (9):</strong>
+<ul>
+<li><a class="ref wl-R" href="../zk/R-ramsey-arrow-between-multisets-of-cliques-holds-iff-it-decomposes.html" title="Ramsey arrow between multisets of cliques holds iff it decomposes">R-ramsey-arrow-between-multisets-of-cliques-holds-iff-it-decomposes</a></li>
+<li><a class="ref wl-R" href="../zk/R-hypercube-distance-k-colouring-bounds-from-codes.html" title="Hypercube distance k colouring bounds from codes">R-hypercube-distance-k-colouring-bounds-from-codes</a></li>
+<li><a class="ref wl-R" href="../zk/R-equivalence-of-sparse-quasi-random-properties-under-degree-and-walk-conditions.html" title="Equivalence of sparse quasi random properties under degree and walk conditions">R-equivalence-of-sparse-quasi-random-properties-under-degree-and-walk-conditions</a></li>
+<li><a class="ref wl-R" href="../zk/R-continuous-density-one-fifth-but-integer-density-below-one-fifth-for-x-2x-3x.html" title="Continuous density one fifth but integer density below one fifth for x 2x 3x">R-continuous-density-one-fifth-but-integer-density-below-one-fifth-for-x-2x-3x</a></li>
+<li><a class="ref wl-R" href="../zk/R-critical-density-is-exact-when-the-exponent-configuration-tiles-the-orthant.html" title="Critical density is exact when the exponent configuration tiles the orthant">R-critical-density-is-exact-when-the-exponent-configuration-tiles-the-orthant</a></li>
+<li><a class="ref wl-R" href="../zk/R-best-level-to-bridge-in-an-h-tree-interconnect.html" title="Best level to bridge in an h tree interconnect">R-best-level-to-bridge-in-an-h-tree-interconnect</a></li>
+<li><a class="ref wl-R" href="../zk/R-least-area-rectangles-for-n-congruent-circles-and-irregular-n.html" title="Least area rectangles for n congruent circles and irregular n">R-least-area-rectangles-for-n-congruent-circles-and-irregular-n</a></li>
+<li><a class="ref wl-R" href="../zk/R-root-quadruples-of-an-integral-apollonian-packing-are-counted-by-a-class-number.html" title="Root quadruples of an integral apollonian packing are counted by a class number">R-root-quadruples-of-an-integral-apollonian-packing-are-counted-by-a-class-number</a></li>
+<li><a class="ref wl-R" href="../zk/R-curvatures-of-an-integral-apollonian-packing-obey-congruences-mod-12-and-24-only.html" title="Curvatures of an integral apollonian packing obey congruences mod 12 and 24 only">R-curvatures-of-an-integral-apollonian-packing-obey-congruences-mod-12-and-24-only</a></li>
+</ul></li>
+<li><strong>Techniques (1):</strong>
+<ul>
+<li><a class="ref wl-T" href="../zk/T-one-gadget-per-colour-pattern-glued-by-a-clique-preserving-ramsey-structure.html" title="One gadget per colour pattern glued by a clique preserving ramsey structure">T-one-gadget-per-colour-pattern-glued-by-a-clique-preserving-ramsey-structure</a></li>
+</ul></li>
+<li><strong>Objects (3):</strong>
+<ul>
+<li><a class="ref wl-O" href="../zk/O-distance-k-chromatic-number-of-the-hypercube.html" title="Distance k chromatic number of the hypercube">O-distance-k-chromatic-number-of-the-hypercube</a></li>
+<li><a class="ref wl-O" href="../zk/O-t-quasi-random-sparse-graph-families.html" title="T quasi random sparse graph families">O-t-quasi-random-sparse-graph-families</a></li>
+<li><a class="ref wl-O" href="../zk/O-integral-apollonian-circle-packing.html" title="Integral apollonian circle packing">O-integral-apollonian-circle-packing</a></li>
+</ul></li>
+<li><strong>Questions (15):</strong>
+<ul>
+<li>From <a class="ref wl-P" href="../papers/P-2002_01_ramsey_families.html" title="Ramsey Properties of Families of Graphs">2002_01</a>:
+<ul>
+<li><a class="ref wl-Q" href="../zk/Q-when-does-a-ramsey-implication-between-graph-families-decompose.html" title="When does a ramsey implication between graph families decompose">Q-when-does-a-ramsey-implication-between-graph-families-decompose</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-are-ramsey-equivalent-families-of-graphs-identical.html" title="Are ramsey equivalent families of graphs identical">Q-are-ramsey-equivalent-families-of-graphs-identical</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-when-does-g-g-arrowing-h-h-force-g-to-contain-h.html" title="When does g g arrowing h h force g to contain h">Q-when-does-g-g-arrowing-h-h-force-g-to-contain-h</a></li>
+</ul></li>
+<li>From <a class="ref wl-P" href="../papers/P-2002_02_hypercube_coloring.html" title="New Bounds on a Hypercube Coloring Problem">2002_02</a>:
+<ul>
+<li><a class="ref wl-Q" href="../zk/Q-wan-conjecture-chromatic-number-of-the-square-of-the-cube-is-a-power-of-two.html" title="Wan conjecture chromatic number of the square of the cube is a power of two">Q-wan-conjecture-chromatic-number-of-the-square-of-the-cube-is-a-power-of-two</a></li>
+</ul></li>
+<li>From <a class="ref wl-P" href="../papers/P-2002_03_quasi_sparse.html" title="Sparse Quasi-Random Graphs">2002_03</a>:
+<ul>
+<li><a class="ref wl-Q" href="../zk/Q-does-discrepancy-imply-the-eigenvalue-property-for-sparse-graphs.html" title="Does discrepancy imply the eigenvalue property for sparse graphs">Q-does-discrepancy-imply-the-eigenvalue-property-for-sparse-graphs</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-sparse-quasi-random-graphs-count-every-subgraph-of-girth-at-least-2t.html" title="Sparse quasi random graphs count every subgraph of girth at least 2t">Q-sparse-quasi-random-graphs-count-every-subgraph-of-girth-at-least-2t</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-sparse-quasi-randomness-from-induced-subgraph-counts-and-a-quantitative-deviation.html" title="Sparse quasi randomness from induced subgraph counts and a quantitative deviation">Q-sparse-quasi-randomness-from-induced-subgraph-counts-and-a-quantitative-deviation</a></li>
+</ul></li>
+<li>From <a class="ref wl-P" href="../papers/P-2002_04_linear_forms.html" title="On Sparse Sets Hitting Linear Forms">2002_04</a>:
+<ul>
+<li><a class="ref wl-Q" href="../zk/Q-is-sigma-rational-iff-the-exponent-configuration-tiles-the-orthant.html" title="Is sigma rational iff the exponent configuration tiles the orthant">Q-is-sigma-rational-iff-the-exponent-configuration-tiles-the-orthant</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-is-the-continuous-hitting-density-rho-rational-for-rational-coefficients.html" title="Is the continuous hitting density rho rational for rational coefficients">Q-is-the-continuous-hitting-density-rho-rational-for-rational-coefficients</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-continuous-hitting-density-of-x-plus-y-equals-alpha-z.html" title="Continuous hitting density of x plus y equals alpha z">Q-continuous-hitting-density-of-x-plus-y-equals-alpha-z</a></li>
+</ul></li>
+<li>From <a class="ref wl-P" href="../papers/P-2003_01_circles_in_rectangles.html" title="Dense Packings of Congruent Circles in Rectangles with a Variable Aspect Ratio">2003_01</a>:
+<ul>
+<li><a class="ref wl-Q" href="../zk/Q-infinitely-many-n-with-a-perfectly-hexagonal-optimal-rectangle-packing.html" title="Infinitely many n with a perfectly hexagonal optimal rectangle packing">Q-infinitely-many-n-with-a-perfectly-hexagonal-optimal-rectangle-packing</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-frequency-of-irregular-n-in-optimal-rectangle-packings-and-limiting-aspect-ratio.html" title="Frequency of irregular n in optimal rectangle packings and limiting aspect ratio">Q-frequency-of-irregular-n-in-optimal-rectangle-packings-and-limiting-aspect-ratio</a></li>
+</ul></li>
+<li>From <a class="ref wl-P" href="../papers/P-2003_02_appolonian.html" title="Apollonian Circle Packings: Number Theory">2003_02</a>:
+<ul>
+<li><a class="ref wl-Q" href="../zk/Q-positive-and-strong-density-conjectures-for-integral-apollonian-packings.html" title="Positive and strong density conjectures for integral apollonian packings">Q-positive-and-strong-density-conjectures-for-integral-apollonian-packings</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-open-questions-on-integral-apollonian-packings.html" title="Open questions on integral apollonian packings">Q-open-questions-on-integral-apollonian-packings</a></li>
+</ul></li>
+</ul></li>
+<li><strong>People (8):</strong>
+<ul>
+<li><a class="ref wl-A" href="../zk/A-ngo.html" title="Hung Quang Ngo">A-ngo</a></li>
+<li><a class="ref wl-A" href="../zk/A-luczak.html" title="Tomasz Łuczak">A-luczak</a></li>
+<li><a class="ref wl-A" href="../zk/A-gowers.html" title="W. Timothy Gowers">A-gowers</a></li>
+<li><a class="ref wl-A" href="../zk/A-wilks.html" title="Allan R. Wilks">A-wilks</a></li>
+<li><a class="ref wl-A" href="../zk/A-cheng-ey.html" title="Esther Y. Cheng">A-cheng-ey</a></li>
+<li><a class="ref wl-A" href="../zk/A-cheng-ck.html" title="Chung-Kuan Cheng">A-cheng-ck</a></li>
+<li><a class="ref wl-A" href="../zk/A-zhou-f.html" title="Feng Zhou">A-zhou-f</a></li>
+<li><a class="ref wl-A" href="../zk/A-yao-b.html" title="Bo Yao">A-yao-b</a></li>
+</ul></li>
+</ul>
+<p><strong>Monograph check.</strong> Before creating each Q note I searched <code><a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a></code> and the existing Q notes, using these keywords:</p>
+<ul>
+<li>hypercube, cube, colour;</li>
+<li>quasi;</li>
+<li>Ramsey, families;</li>
+<li>x,2x,3x, critical, tiling, rational;</li>
+<li>circle, packing, rectangle;</li>
+<li>Apollonius, Descartes, class number.</li>
+</ul>
+<p>Only {x,2x,3x} appears in the monograph (p.20). Its existing Q note was extended rather than duplicated.</p>
+<h2 id="notes-extended-append-only-lines-tagged-batch-29">Notes extended (append-only; lines tagged “(batch 29)”)</h2>
+<p><strong>Critical density, {x,2x,3x}, van der Waerden:</strong></p>
+<ul>
+<li><a class="ref wl-Q" href="../zk/Q-is-the-critical-density-of-x-2x-3x-irrational.html" title="Is the critical density of x 2x 3x irrational">Q-is-the-critical-density-of-x-2x-3x-irrational</a>: restated in 2002. I give the true value interval and correct batch 10’s external remark: the paper’s conjectural δ is 0.80032, not 0.800965.</li>
+<li><a class="ref wl-Q" href="../zk/Q-largest-x-2x-3x-free-subset-of-the-first-k-three-smooth-numbers.html" title="Largest x 2x 3x free subset of the first k three smooth numbers">Q-largest-x-2x-3x-free-subset-of-the-first-k-three-smooth-numbers</a>: the same one-class conjecture, written <span class="math inline">f=g</span>, fails at <span class="math inline">k=45</span>.</li>
+<li><a class="ref wl-O" href="../zk/O-critical-density-of-a-system-of-linear-forms.html" title="Critical density of a system of linear forms">O-critical-density-of-a-system-of-linear-forms</a></li>
+<li><a class="ref wl-R" href="../zk/R-critical-density-of-one-variable-systems-via-initial-segments-of-smooth-numbers.html" title="Critical density of one variable systems via initial segments of smooth numbers">R-critical-density-of-one-variable-systems-via-initial-segments-of-smooth-numbers</a>: quoted as “Theorem (Graham, Spencer, Witsenhausen)”.</li>
+<li><a class="ref wl-P" href="../papers/P-1977_05_extremal_density.html" title="On extremal density theorems for linear forms">P-1977_05_extremal_density</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-van-der-waerden-number-w-of-m-is-at-most-two-to-the-m-squared.html" title="Van der waerden number w of m is at most two to the m squared">Q-van-der-waerden-number-w-of-m-is-at-most-two-to-the-m-squared</a>: the earliest statement of this $1000 prize in the corpus, in <a class="ref wl-P" href="../papers/P-2002_04_linear_forms.html" title="On Sparse Sets Hitting Linear Forms">2002_04</a>.</li>
+<li><a class="ref wl-Q" href="../zk/Q-van-der-waerden-number-w-of-k-is-at-most-a-tower-of-k-twos.html" title="Van der waerden number w of k is at most a tower of k twos">Q-van-der-waerden-number-w-of-k-is-at-most-a-tower-of-k-twos</a>: reported paid in <a class="ref wl-P" href="../papers/P-2002_04_linear_forms.html" title="On Sparse Sets Hitting Linear Forms">2002_04</a> and <a class="ref wl-P" href="../papers/P-2002_05_ramsey_and_erdos.html" title="Ramsey Theory in the Work of Paul Erdős (2002 version)">2002_05</a>. The 2013 version says Gowers’s bound misses for n=7,8 but was “close enough”.</li>
+</ul>
+<p><strong>Quasi-randomness, Sidon-type sets, codes:</strong></p>
+<ul>
+<li><a class="ref wl-O" href="../zk/O-quasi-random-graph-properties.html" title="Quasi random graph properties">O-quasi-random-graph-properties</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-which-families-of-graphs-are-forcing-for-quasi-randomness.html" title="Which families of graphs are forcing for quasi randomness">Q-which-families-of-graphs-are-forcing-for-quasi-randomness</a>: the conjecture is restated in induced-count form.</li>
+<li><a class="ref wl-R" href="../zk/R-equivalence-of-the-quasi-random-properties-of-graphs.html" title="Equivalence of the quasi random properties of graphs">R-equivalence-of-the-quasi-random-properties-of-graphs</a></li>
+<li><a class="ref wl-T" href="../zk/T-blowing-up-a-small-example-and-padding-with-a-clique.html" title="Blowing up a small example and padding with a clique">T-blowing-up-a-small-example-and-padding-with-a-clique</a>: Gowers’s Fact 10.</li>
+<li><a class="ref wl-O" href="../zk/O-singer-difference-set.html" title="Singer difference set">O-singer-difference-set</a></li>
+<li><a class="ref wl-O" href="../zk/O-s-t-set.html" title="S t set">O-s-t-set</a></li>
+<li><a class="ref wl-T" href="../zk/T-partitioning-all-words-into-codes-by-a-sum-map.html" title="Partitioning all words into codes by a sum map">T-partitioning-all-words-into-codes-by-a-sum-map</a></li>
+<li><a class="ref wl-R" href="../zk/R-shell-and-ball-transforms-on-the-cube-are-injective-iff-a-krawtchouk-polynomial-has-no-integer-zero.html" title="Shell and ball transforms on the cube are injective iff a krawtchouk polynomial has no integer zero">R-shell-and-ball-transforms-on-the-cube-are-injective-iff-a-krawtchouk-polynomial-has-no-integer-zero</a></li>
+</ul>
+<p><strong>Surveys and the Erdős–Ramsey thread:</strong></p>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-1996_01_ramsey_and_erdos.html" title="Ramsey Theory in the Work of Paul Erdős">P-1996_01_ramsey_and_erdos</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-open-problems-quoted-in-the-1996-graham-nesetril-survey.html" title="Open problems quoted in the 1996 graham nesetril survey">Q-open-problems-quoted-in-the-1996-graham-nesetril-survey</a>: by 2013 the empty hexagon is solved, with <span class="math inline">30\le N^*(6)\le463</span>. The Folkman row has new records.</li>
+<li><a class="ref wl-Q" href="../zk/Q-erdos-szekeres-happy-end-conjecture.html" title="Erdos szekeres happy end conjecture">Q-erdos-szekeres-happy-end-conjecture</a></li>
+</ul>
+<p><strong>Packings:</strong></p>
+<ul>
+<li><a class="ref wl-R" href="../zk/R-repeated-patterns-of-dense-disk-packings-in-a-square.html" title="Repeated patterns of dense disk packings in a square">R-repeated-patterns-of-dense-disk-packings-in-a-square</a></li>
+<li><a class="ref wl-R" href="../zk/R-oler-packing-inequality.html" title="Oler packing inequality">R-oler-packing-inequality</a></li>
+<li><a class="ref wl-P" href="../papers/P-1969_08_packing.html" title="A Packing Inequality for Compact Convex Subsets of the Plane">P-1969_08_packing</a></li>
+</ul>
+<p><strong>Hubs and people:</strong></p>
+<ul>
+<li>Hubs, each under “## Batch 29 additions”:
+<ul>
+<li><a class="ref wl-H" href="../zk/H-ramsey-theory.html" title="Ramsey theory">H-ramsey-theory</a></li>
+<li><a class="ref wl-H" href="../zk/H-coding-theory.html" title="Coding theory and finite geometry">H-coding-theory</a></li>
+<li><a class="ref wl-H" href="../zk/H-combinatorial-probability.html" title="Combinatorial identities behind probability theorems">H-combinatorial-probability</a></li>
+<li><a class="ref wl-H" href="../zk/H-extremal-and-structural-graph-theory.html" title="Extremal and structural graph theory">H-extremal-and-structural-graph-theory</a></li>
+<li><a class="ref wl-H" href="../zk/H-erdos-conjectures.html" title="Conjectures and questions of Erdős taken up by Graham">H-erdos-conjectures</a></li>
+<li><a class="ref wl-H" href="../zk/H-discrete-geometry.html" title="Discrete and extremal geometry">H-discrete-geometry</a></li>
+<li><a class="ref wl-H" href="../zk/H-power-residues-and-characters.html" title="Power residues and characters">H-power-residues-and-characters</a></li>
+<li><a class="ref wl-H" href="../zk/H-bell-labs-applied-origins.html" title="Problems that walked in: Bell Labs origins">H-bell-labs-applied-origins</a></li>
+<li><a class="ref wl-H" href="../zk/H-combinatorial-algorithms.html" title="Combinatorial algorithms and generation">H-combinatorial-algorithms</a></li>
+<li><a class="ref wl-H" href="../zk/H-graph-distance-matrices-and-addressing.html" title="Graph distance matrices and addressing">H-graph-distance-matrices-and-addressing</a></li>
+</ul></li>
+<li>People:
+<ul>
+<li><a class="ref wl-A" href="../zk/A-du.html" title="Ding-Zhu Du">A-du</a></li>
+<li><a class="ref wl-A" href="../zk/A-wan-pj.html" title="Peng-Jun Wan">A-wan-pj</a></li>
+<li><a class="ref wl-A" href="../zk/A-rodl.html" title="Vojtěch Rödl">A-rodl</a></li>
+<li><a class="ref wl-A" href="../zk/A-rucinski.html" title="Andrzej Ruciński">A-rucinski</a></li>
+<li><a class="ref wl-A" href="../zk/A-nesetril.html" title="Jaroslav Nešetřil">A-nesetril</a></li>
+<li><a class="ref wl-A" href="../zk/A-chung.html" title="Fan R. K. Chung">A-chung</a></li>
+<li><a class="ref wl-A" href="../zk/A-erdos.html" title="Paul Erdős">A-erdos</a></li>
+<li><a class="ref wl-A" href="../zk/A-berlekamp.html" title="Elwyn R. Berlekamp">A-berlekamp</a></li>
+<li><a class="ref wl-A" href="../zk/A-spencer.html" title="Joel H. Spencer">A-spencer</a></li>
+<li><a class="ref wl-A" href="../zk/A-ruzsa.html" title="Imre Z. Ruzsa">A-ruzsa</a></li>
+<li><a class="ref wl-A" href="../zk/A-lubachevsky.html" title="Boris D. Lubachevsky">A-lubachevsky</a></li>
+<li><a class="ref wl-A" href="../zk/A-nurmela.html" title="Kari J. Nurmela">A-nurmela</a></li>
+<li><a class="ref wl-A" href="../zk/A-lagarias.html" title="Jeffrey C. Lagarias">A-lagarias</a></li>
+<li><a class="ref wl-A" href="../zk/A-mallows.html" title="Colin L. Mallows">A-mallows</a></li>
+<li><a class="ref wl-A" href="../zk/A-yan-ch.html" title="Catherine H. Yan">A-yan-ch</a></li>
+</ul></li>
+</ul>
+<h2 id="candidate-links">Candidate links</h2>
+<h3 id="priority-high-three-could-apply-to"><code>priority: high</code> (three <code>could-apply-to</code>)</h3>
+<ol type="1">
+<li><strong><a class="ref wl-R" href="../zk/R-root-quadruples-of-an-integral-apollonian-packing-are-counted-by-a-class-number.html" title="Root quadruples of an integral apollonian packing are counted by a class number">R-root-quadruples-of-an-integral-apollonian-packing-are-counted-by-a-class-number</a> → <a class="ref wl-Q" href="../zk/Q-open-questions-on-integral-apollonian-packings.html" title="Open questions on integral apollonian packings">Q-open-questions-on-integral-apollonian-packings</a>, question (3)</strong> (asymptotics of root quadruples by Euclidean height).
+<ul>
+<li><code>could-apply-to</code>, <code>priority: high</code>.</li>
+<li>Why plausibly decisive: Theorem 4.2’s bijection with reduced forms makes root quadruples into lattice points on the cone <span class="math inline">AC-B^2=n^2</span>, inside a region cut out by linear inequalities.</li>
+<li>That is exactly the setting of the paper’s own Theorem 2.2 (a lattice-point count for the Lorentz form). My counts up to T=3200 already fit <span class="math inline">\sim0.0052\,T^2</span>.</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2002_01_ramsey_families.html" title="Ramsey Properties of Families of Graphs">P-2002_01_ramsey_families</a> → <a class="ref wl-Q" href="../zk/Q-are-ramsey-equivalent-families-of-graphs-identical.html" title="Are ramsey equivalent families of graphs identical">Q-are-ramsey-equivalent-families-of-graphs-identical</a> and <a class="ref wl-Q" href="../zk/Q-when-does-g-g-arrowing-h-h-force-g-to-contain-h.html" title="When does g g arrowing h h force g to contain h">Q-when-does-g-g-arrowing-h-h-force-g-to-contain-h</a>.</strong>
+<ul>
+<li><code>could-apply-to</code>, <code>priority: high</code>; the evidence is [external — verify].</li>
+<li>Why plausibly decisive: the clique-plus-pendant-edge pair <span class="math inline">K_k</span>, <span class="math inline">K_k\cdot K_2</span> (<span class="math inline">k\ge4</span>, Szabó–Zumstein–Zürcher) is Ramsey equivalent. If so, it settles Problem 2 negatively for one graph against one graph. It also shows that (7) fails with <span class="math inline">G</span> complete and <span class="math inline">H</span> connected. So the “both complete” hypothesis of Problem 3 cannot be weakened to “<span class="math inline">G</span> complete”.</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2002_04_linear_forms.html" title="On Sparse Sets Hitting Linear Forms">P-2002_04_linear_forms</a> (tiling mechanism plus my exact <span class="math inline">f(k)</span>, <span class="math inline">k\le200</span>) → <a class="ref wl-Q" href="../zk/Q-is-the-critical-density-of-x-2x-3x-irrational.html" title="Is the critical density of x 2x 3x irrational">Q-is-the-critical-density-of-x-2x-3x-irrational</a>.</strong>
+<ul>
+<li><code>could-apply-to</code>, <code>priority: high</code>.</li>
+<li>Why plausibly decisive: Theorem 4 shows that rational cases come from tilings, which make the jump set <span class="math inline">K</span> a finite union of exponent progressions.</li>
+<li>The places where <span class="math inline">f\ne g</span> (45, 61, 70, 138, …) are exactly where the non-tiling “L” boundary matters. A proof that this defect recurs aperiodically would give irrationality.</li>
+<li>The same data also pin down <span class="math inline">\sigma</span> to 7 digits.</li>
+</ul></li>
+</ol>
+<h3 id="answers-refutes"><code>answers</code> / <code>refutes</code></h3>
+<ul>
+<li><strong>batch-29 reader-computation → <a class="ref wl-Q" href="../zk/Q-wan-conjecture-chromatic-number-of-the-square-of-the-cube-is-a-power-of-two.html" title="Wan conjecture chromatic number of the square of the cube is a power of two">Q-wan-conjecture-chromatic-number-of-the-square-of-the-cube-is-a-power-of-two</a>: refutes.</strong>
+<ul>
+<li>An explicit 14-colouring of <span class="math inline">Q_8^2</span> is embedded in <code>check_02_02</code>, so <span class="math inline">13\le\chi_{\bar2}(8)\le14&lt;16</span>.</li>
+<li>[external — verify] This was known: Hougardy 1991. Status set to <code>solved-externally</code>.</li>
+</ul></li>
+<li><a class="ref wl-P" href="../papers/P-2002_04_linear_forms.html" title="On Sparse Sets Hitting Linear Forms">P-2002_04_linear_forms</a> and <a class="ref wl-P" href="../papers/P-2002_05_ramsey_and_erdos.html" title="Ramsey Theory in the Work of Paul Erdős (2002 version)">P-2002_05_ramsey_and_erdos</a> → <a class="ref wl-Q" href="../zk/Q-van-der-waerden-number-w-of-k-is-at-most-a-tower-of-k-twos.html" title="Van der waerden number w of k is at most a tower of k twos">Q-van-der-waerden-number-w-of-k-is-at-most-a-tower-of-k-twos</a>: report Gowers’s solution.</li>
+<li>2013_04 (duplicate) → empty-hexagon row of <a class="ref wl-Q" href="../zk/Q-open-problems-quoted-in-the-1996-graham-nesetril-survey.html" title="Open problems quoted in the 1996 graham nesetril survey">Q-open-problems-quoted-in-the-1996-graham-nesetril-survey</a>: <span class="math inline">N^*(6)</span> exists.</li>
+</ul>
+<h3 id="uncited-precedent"><code>uncited-precedent</code></h3>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2002_02_hypercube_coloring.html" title="New Bounds on a Hypercube Coloring Problem">P-2002_02_hypercube_coloring</a> → <a class="ref wl-T" href="../zk/T-partitioning-all-words-into-codes-by-a-sum-map.html" title="Partitioning all words into codes by a sum map">T-partitioning-all-words-into-codes-by-a-sum-map</a>.
+<ul>
+<li>Graham–Sloane 1980 already partitions all words into codes by a syndrome. The 2002 colouring is that partition.</li>
+</ul></li>
+<li><a class="ref wl-P" href="../papers/P-2002_01_ramsey_families.html" title="Ramsey Properties of Families of Graphs">P-2002_01_ramsey_families</a> → <a class="ref wl-O" href="../zk/O-clique-free-graphs-arrowing-triangles.html" title="Clique free graphs arrowing triangles">O-clique-free-graphs-arrowing-triangles</a> and <a class="ref wl-R" href="../zk/R-k8-minus-c5-arrows-triangle-without-k6.html" title="K8 minus c5 arrows triangle without k6">R-k8-minus-c5-arrows-triangle-without-k6</a>.
+<ul>
+<li>The pentagon-split <span class="math inline">K_5</span> gadget versus Graham’s 1968 <span class="math inline">K_3+C_5</span>.</li>
+</ul></li>
+</ul>
+<h3 id="could-apply-to-other"><code>could-apply-to</code> (other)</h3>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2002_03_quasi_sparse.html" title="Sparse Quasi-Random Graphs">P-2002_03_quasi_sparse</a> → <a class="ref wl-Q" href="../zk/Q-thin-sidon-sequences-triple-sums-and-embedding-in-perfect-difference-sets.html" title="Thin sidon sequences triple sums and embedding in perfect difference sets">Q-thin-sidon-sequences-triple-sums-and-embedding-in-perfect-difference-sets</a>.
+<ul>
+<li>Sum graphs of <span class="math inline">B_t</span> sets as sparse quasi-random graphs; walk counts are additive energies.</li>
+</ul></li>
+<li><a class="ref wl-P" href="../papers/P-2003_01_circles_in_rectangles.html" title="Dense Packings of Congruent Circles in Rectangles with a Variable Aspect Ratio">P-2003_01_circles_in_rectangles</a> → <a class="ref wl-Q" href="../zk/Q-are-there-infinitely-many-tight-classes-of-triangle-disk-packings.html" title="Are there infinitely many tight classes of triangle disk packings">Q-are-there-infinitely-many-tight-classes-of-triangle-disk-packings</a>.
+<ul>
+<li>Convergent-based regular families of sizes.</li>
+</ul></li>
+</ul>
+<h3 id="same-object-analogous-to"><code>same-object</code> / <code>analogous-to</code></h3>
+<ul>
+<li><a class="ref wl-O" href="../zk/O-t-quasi-random-sparse-graph-families.html" title="T quasi random sparse graph families">O-t-quasi-random-sparse-graph-families</a> <code>same-object</code> <a class="ref wl-O" href="../zk/O-singer-difference-set.html" title="Singer difference set">O-singer-difference-set</a> / <a class="ref wl-O" href="../zk/O-s-t-set.html" title="S t set">O-s-t-set</a>.
+<ul>
+<li>The Erdős–Rényi polarity graph is the sum graph of a Singer set.</li>
+<li><span class="math inline">C_{P,t}</span> is the sum graph of a Bose–Chowla <span class="math inline">B_t</span> set.</li>
+</ul></li>
+<li>P-2002_02 <code>same-object</code> R-shell-and-ball-transforms…: the spectrum of <span class="math inline">Q_n^2</span> is the radius-2 ball transform. Its Hoffman bound is exactly <span class="math inline">n+1</span>.</li>
+<li>P-2003_01 <code>extends</code> <a class="ref wl-R" href="../zk/R-repeated-patterns-of-dense-disk-packings-in-a-square.html" title="Repeated patterns of dense disk packings in a square">R-repeated-patterns-of-dense-disk-packings-in-a-square</a>.
+<ul>
+<li>The NOR square sequence 12, 120, 1512 is mirrored by the rectangle sequence 208, 2910.</li>
+</ul></li>
+<li>P-2003_02 <code>analogous-to</code> <a class="ref wl-R" href="../zk/R-best-known-packings-of-up-to-65-circles-in-a-circle.html" title="Best known packings of up to 65 circles in a circle">R-best-known-packings-of-up-to-65-circles-in-a-circle</a>: congruent versus Apollonian circle packing.</li>
+<li>P-2002_05 <code>extends</code> <a class="ref wl-P" href="../papers/P-1996_01_ramsey_and_erdos.html" title="Ramsey Theory in the Work of Paul Erdős">P-1996_01_ramsey_and_erdos</a>.</li>
+</ul>
+<h3 id="threads-checked">Threads checked</h3>
+<ul>
+<li><strong><a class="ref wl-P" href="../papers/P-2002_05_ramsey_and_erdos.html" title="Ramsey Theory in the Work of Paul Erdős (2002 version)">2002_05</a> and <a class="ref wl-P" href="../papers/P-2002_01_ramsey_families.html" title="Ramsey Properties of Families of Graphs">2002_01</a> versus <a class="ref wl-P" href="../papers/P-1996_01_ramsey_and_erdos.html" title="Ramsey Theory in the Work of Paul Erdős">1996_01</a>.</strong>
+<ul>
+<li>Moved from open to solved: the $1000 tower problem (Gowers), and, by 2013, the existence of <span class="math inline">N^*(6)</span>.</li>
+<li>New prizes:
+<ul>
+<li>$1000 for <span class="math inline">W(n)\le2^{n^2}</span>, first stated in <a class="ref wl-P" href="../papers/P-2002_04_linear_forms.html" title="On Sparse Sets Hitting Linear Forms">2002_04</a> with “This problem is turning out to be rather expensive!”;</li>
+<li>US$100 for a <span class="math inline">K_4</span>-free graph arrowing <span class="math inline">K_3</span> on fewer than 100 vertices (2013).</li>
+</ul></li>
+<li>The Folkman guess wobbles: 100 vertices (1996), then 1000 (2002), then fewer than 100 (2013).</li>
+<li><a class="ref wl-P" href="../papers/P-2002_01_ramsey_families.html" title="Ramsey Properties of Families of Graphs">2002_01</a> is not in the survey. Its Theorem 1.1 is the “Ramsey classes” side of the same Nešetřil–Rödl machinery.</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2002_03_quasi_sparse.html" title="Sparse Quasi-Random Graphs">2002_03</a> versus the quasi-random series.</strong>
+<ul>
+<li>It is the sparse generalisation: the dense theory is the case <span class="math inline">t=2</span>.</li>
+<li>The forcing conjecture (Q-which-families…) is restated in induced-count form.</li>
+<li>The coset-graph example is off by one in <span class="math inline">t</span> (see Errata). With that fix it sits naturally beside <a class="ref wl-P" href="../papers/P-1992_03_quasi_Z_n.html" title="Quasi-Random Subsets of Z_n">1992_03</a>’s sum graphs.</li>
+<li>The promised “subsequent paper” on sparse deviation: watch.</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2002_02_hypercube_coloring.html" title="New Bounds on a Hypercube Coloring Problem">2002_02</a> versus the hypercube notes</strong> (<a class="ref wl-P" href="../papers/P-1990_02_hypercube_random_walk.html" title="Asymptotic Analysis of a Random Walk on a Hypercube with Many Dimensions">1990_02</a>, <a class="ref wl-P" href="../papers/P-1992_01_hypercube_walk.html" title="An Affine Walk on the Hypercube">1992_01</a>, <a class="ref" href="../method/batch-27.html">batch-27</a> Aldous walk).
+<ul>
+<li>The shared object is the Krawtchouk spectrum. It gives the Hoffman bound <span class="math inline">n+1</span> and no more.</li>
+<li>Nothing from the walk papers (cutoff, saddle points) bears on colouring. This is a negative result.</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2003_01_circles_in_rectangles.html" title="Dense Packings of Congruent Circles in Rectangles with a Variable Aspect Ratio">2003_01</a> versus the disk-packing thread and batch 25’s triangle duality.</strong>
+<ul>
+<li>It is the same billiards programme.</li>
+<li>There is no rectangle analogue of the 1967 partition numbers in the corpus, so the partition/packing duality has nothing to act on.</li>
+<li>Instead I checked the Oler/Folkman–Graham inequality as a rigorous area bound. At n=2, 11, 49, 100 and 300 it is 1.3–6.7% below the best class packings, so it is never sharp there.</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2003_02_appolonian.html" title="Apollonian Circle Packings: Number Theory">2003_02</a> as the first Apollonian paper.</strong>
+<ul>
+<li>No Descartes or Apollonian notes existed, so <a class="ref wl-O" href="../zk/O-integral-apollonian-circle-packing.html" title="Integral apollonian circle packing">O-integral-apollonian-circle-packing</a> starts the thread.</li>
+<li>The only corpus circle notes are congruent-circle packings, linked as <code>analogous-to</code>.</li>
+<li>The companion papers on geometry and group theory are on the watch list.</li>
+</ul></li>
+</ul>
+<h2 id="errata-found-by-reading">Errata found by reading</h2>
+<p><strong><a class="ref wl-P" href="../papers/P-2002_02_hypercube_coloring.html" title="New Bounds on a Hypercube Coloring Problem">2002_02</a></strong></p>
+<ul>
+<li>The conjecture <span class="math inline">\chi_{\bar2}(n)=2^{\lceil\log_2(n+1)\rceil}</span> is restated as open, but it is false at <span class="math inline">n=8</span>. This may be known.</li>
+</ul>
+<p><strong><a class="ref wl-P" href="../papers/P-2002_03_quasi_sparse.html" title="Sparse Quasi-Random Graphs">2002_03</a></strong></p>
+<ul>
+<li>Example 1: “<span class="math inline">=o(\lambda_1^4)</span>” should be “not <span class="math inline">o</span>”. Both sides are <span class="math inline">n^{18/5}</span>.</li>
+<li>Example 3: “<span class="math inline">|X||Y|=o(p^2n^3)</span>” is reversed.</li>
+<li>§8: the coset graphs <span class="math inline">C_{P,t}</span> do not satisfy EIG(2t) or W(t).
+<ul>
+<li>The number of closed 4-walks in <span class="math inline">C_{31,2}</span> is <span class="math inline">n(2P^2-P)\approx1.97(pn)^4</span>.</li>
+<li>The paper’s own Theorem 6 needs <span class="math inline">p&gt;cn^{-1+1/(t-1)}</span>, which fails for <span class="math inline">C_{P,t}</span>.</li>
+<li>So the graphs are <span class="math inline">(t+1)</span>-quasi-random, not <span class="math inline">t</span>-quasi-random.</li>
+</ul></li>
+</ul>
+<p><strong><a class="ref wl-P" href="../papers/P-2002_04_linear_forms.html" title="On Sparse Sets Hitting Linear Forms">2002_04</a></strong></p>
+<ul>
+<li>Theorem 3’s lower bound <span class="math inline">\sigma(1,2,3)&gt;0.1990389</span> is false. The true value lies in <span class="math inline">[0.1990340731,0.1990342609]</span>, by exact <span class="math inline">f(k)</span> for <span class="math inline">k\le200</span>.</li>
+<li>The conjectural value <span class="math inline">0.199680516</span> is wrong. Its premise <span class="math inline">f=g</span> fails at <span class="math inline">k=45</span>, and even with <span class="math inline">f=g</span> the sum is <span class="math inline">\approx0.199064</span>.</li>
+<li>Table 2: <span class="math inline">f(24)</span> is 7, not the printed 8.</li>
+<li>p.12: the configuration printed for <span class="math inline">\{1,2,12,24\}</span> is actually that of <span class="math inline">\{1,2,12,36\}</span>, which does not tile.</li>
+<li>p.13: “σ rational iff tiles” fails for one-prime sets. Example: <span class="math inline">\sigma(1,2,8)=5/62</span>, but <span class="math inline">\{0,1,3\}</span> does not tile <span class="math inline">\mathbb N</span>.</li>
+</ul>
+<p><strong><a class="ref wl-P" href="../papers/P-2002_05_ramsey_and_erdos.html" title="Ramsey Theory in the Work of Paul Erdős (2002 version)">2002_05</a> / 2013_04</strong></p>
+<ul>
+<li>2013_04 says “2 Fields Medals (Gowers 2002, …)”. Gowers’s medal was 1998, as the 2002 text itself says.</li>
+<li>2013_04: Gowers and Green–Tao share reference [64].</li>
+<li>2013_04 describes Green–Tao as being about sets of “positive upper density” of the integers. It is about the primes.</li>
+</ul>
+<p><strong><a class="ref wl-P" href="../papers/P-2002_06_interconnect_topology.html" title="Balancing the Interconnect Topology for Arrays of Processors between Cost and Power">2002_06</a></strong></p>
+<ul>
+<li>The continuous-variable remark quotes the even-<span class="math inline">m</span> branch, while the maximiser <span class="math inline">m=n-3</span> comes from the odd-<span class="math inline">m</span> branch. This is my inference.</li>
+</ul>
+<p><strong><a class="ref wl-P" href="../papers/P-2003_01_circles_in_rectangles.html" title="Dense Packings of Congruent Circles in Rectangles with a Variable Aspect Ratio">2003_01</a></strong></p>
+<ul>
+<li>Table 4.1, <span class="math inline">n=11</span>: printed <span class="math inline">(6,2,1,0)</span>, which has density <span class="math inline">0.7716&lt;\pi/4</span>. It should be <span class="math inline">(4,3,1,0)</span>.</li>
+<li>Table 4.1, <span class="math inline">n=12</span>: <span class="math inline">s=12</span> should be <span class="math inline">s=1</span>.</li>
+<li>Table 4.1, <span class="math inline">n=14</span>: <span class="math inline">(5,3,1,1)</span> should be <span class="math inline">(5,3,1,0)</span>.</li>
+</ul>
+<p><strong><a class="ref wl-P" href="../papers/P-2003_02_appolonian.html" title="Apollonian Circle Packings: Number Theory">2003_02</a></strong></p>
+<ul>
+<li>Theorem 7.2: the characteristic polynomial of <span class="math inline">S_4S_3S_2S_1</span> is <span class="math inline">X^4-68X^3-122X^2-68X+1</span>, not <span class="math inline">X^4-2X^3-2X^2-2X+1</span>. Its trace is 68.
+<ul>
+<li>The spectral radius is <span class="math inline">\theta^4=69.76</span>.</li>
+<li>So the joint spectral radius is <span class="math inline">\theta\approx2.890</span>, not <span class="math inline">\theta^{1/4}</span>.</li>
+</ul></li>
+<li>(7.8): the correct formula is <span class="math inline">m(m+1)(a+b)-mc+(m+1)d</span> with <span class="math inline">m=2n</span>. As printed, it gives 0 instead of 11 for <span class="math inline">(-1,2,2,3)</span> at <span class="math inline">n=1</span>.</li>
+<li>Table 3: in the class <span class="math inline">6\pmod{12}</span>, 13154 should be 13806.</li>
+</ul>
+<h2 id="problems-hit">Problems hit</h2>
+<ul>
+<li>Two long background jobs were killed (exit 144) and had to be rerun:
+<ul>
+<li>The first Apollonian DFS never terminated on <span class="math inline">(0,0,1,1)</span>. The strip packing has infinitely many unit circles.</li>
+<li>I fixed it by following only curvature-increasing reflections and deduplicating quadruples as multisets. Up to <span class="math inline">10^6</span> now takes 8 s.</li>
+</ul></li>
+<li>Three first-draft checks were wrong and were fixed:
+<ul>
+<li>My first version of the Johnson-bound check expected the wrong range. Theorem 1 gives 10 for <span class="math inline">n=8</span>; the exact <span class="math inline">A(8,3)=20</span> gives 13.</li>
+<li>The first Theorem 7.2 check assumed the printed polynomial. The disagreement is what exposed the erratum.</li>
+<li>The first (7.8) check used the formula as printed.</li>
+</ul></li>
+<li>numpy was unavailable, so all linear algebra is in pure Python.</li>
+<li>Mishaps while editing notes, all repaired:
+<ul>
+<li>One shell edit dropped my <a class="ref wl-A" href="../zk/A-rucinski.html" title="Andrzej Ruciński">A-rucinski</a> line, which I re-appended.</li>
+<li>An append to P-1969_08 duplicated a line, which I removed.</li>
+<li>I mistook a “Cited by” section in P-1969_08 for the target section. No content of others was altered.</li>
+</ul></li>
+<li><a class="ref wl-P" href="../papers/P-2002_05_ramsey_and_erdos.html" title="Ramsey Theory in the Work of Paul Erdős (2002 version)">2002_05</a> has no text layer. I used the corpus OCR (<code>brain/corpus/text</code>) and checked key passages against it and the page images.</li>
+</ul>
+<h2 id="most-interesting-thing-in-this-batch">Most interesting thing in this batch</h2>
+<p>The {x,2x,3x} problem now has a 25-year arc in the corpus, and the 2002 paper repeats the 1977 mistake.</p>
+<ul>
+<li><strong>1977:</strong> Graham–Spencer–Witsenhausen reduce the density to the hitting numbers <span class="math inline">f(k)</span> of initial segments of the 3-smooth numbers. They guess that one residue class of <span class="math inline">i-j \bmod 3</span> is always optimal.</li>
+<li><strong>1980:</strong> the monograph asks for the density to be proved irrational.</li>
+<li><strong>2002:</strong> Chung–Erdős–Graham:
+<ul>
+<li>win against Erdős’s $20 bet that <span class="math inline">\sigma=1/5</span>;</li>
+<li>assert the same one-class guess as “<span class="math inline">f(k)=g(k)</span> as far as we can tell”;</li>
+<li>print a lower bound, <span class="math inline">0.1990389</span>, that lies above the true value.</li>
+</ul></li>
+</ul>
+<p>An exact transfer computation to <span class="math inline">k=200</span> shows:</p>
+<ul>
+<li>the guess fails first at <span class="math inline">k=45</span>, the same point batch 10 found;</li>
+<li><span class="math inline">\sigma(1,2,3)\in[0.19903407,0.19903426]</span>.</li>
+</ul>
+<p>The same paper’s tiling theorem explains why every known rational case is rational. That makes the irrationality question a question about how the non-tiling “L” defects recur.</p>
+<p>Runner-up: a two-second tabu search refutes Wan’s conjecture, which the 2002 paper restates as open. It finds a 14-colouring of the square of the 8-cube, although the conjecture predicts 16. This was known since Hougardy 1991 [external — verify].</p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

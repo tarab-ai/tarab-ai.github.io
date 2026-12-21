@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Competitive ratios of dynamic location with memory and look ahead on two points · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-competitive-ratios-of-dynamic-location-with-memory-and-look-ahead-on-two-points</span></p><h1>Competitive ratios of dynamic location with memory and look ahead on two points</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2001_04_dynamic_location.html">P-2001_04_dynamic_location</a></dd></dl><p><strong>Statement.</strong> (Chung–Graham 2001, Table 1 and Theorems 1–4, pp.215–217 [pdf 3–5].) One server on two points 0 and 1, with <span class="math inline">d(0,1)=1</span>. Moving costs <span class="math inline">c=2</span>; an unserved request costs its distance. A deterministic algorithm remembers <span class="math inline">u</span> past requests and sees <span class="math inline">w</span> future ones. Its best competitive ratio <span class="math inline">\rho(u,w)</span> is:</p>
+<ul>
+<li><span class="math inline">u=0</span>: <span class="math inline">\rho(0,1)=4</span>, <span class="math inline">\rho(0,2)=\rho(0,3)=2</span>, <span class="math inline">\rho(0,4)=\frac32</span>;</li>
+<li><span class="math inline">u=1</span>: <span class="math inline">\rho(1,0)=6</span>, <span class="math inline">\rho(1,1)=3</span>, <span class="math inline">\rho(1,2)=2</span>;</li>
+<li><span class="math inline">u\ge2</span>: <span class="math inline">\rho(2,0)=4</span>, <span class="math inline">\rho(2,1)=\frac83</span>, <span class="math inline">\rho(3,0)=\frac{10}3</span>, <span class="math inline">\rho(t,0)=3</span> for <span class="math inline">t\ge4</span>.</li>
+</ul>
+<p>For move cost <span class="math inline">\gamma\ge2</span>: <span class="math inline">1+\frac2{w+2}\le\rho(0,w)\le1+\frac{4\gamma^2}w</span>. Without option (ii), in the classical <span class="math inline">k</span>-server model, finite look-ahead never helps (Fact 1).</p>
+<p>[reader-computation <code>check_01_04</code>] The nine entries with <span class="math inline">u+w\le3</span> are confirmed by an exact maximum-cycle-ratio computation over all strategies.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2001_04_dynamic_location.html" title="Dynamic location problems with limited look-ahead">P-2001_04_dynamic_location</a> pp.215–217 [pdf 3–5] — introduced</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-finite-windex-graphs-are-the-weak-retracts-of-products-of-cliques.html" title="Finite windex graphs are the weak retracts of products of cliques">R-finite-windex-graphs-are-the-weak-retracts-of-products-of-cliques</a> — “<span class="math inline">\rho(t,0)=3</span> for all <span class="math inline">t\ge4</span>” is a windex phenomenon in the memory direction: beyond 4, more memory does not help.</li>
+<li><code>could-apply-to</code> → <a class="wl wl-Q" href="../zk/Q-windex-phenomenon-for-k-servers-and-computing-the-look-ahead-ratios.html" title="Windex phenomenon for k servers and computing the look ahead ratios">Q-windex-phenomenon-for-k-servers-and-computing-the-look-ahead-ratios</a> — <strong>priority: high</strong>. The reader’s exact procedure (strategies × work-function difference, maximum cycle ratio) decides each <span class="math inline">\rho(u,w)</span>; with symmetry reduction and policy iteration in place of brute force it should reach <span class="math inline">u+w=4,5</span> and test the memory-windex claim <span class="math inline">\rho(t,0)=3</span> for <span class="math inline">t\ge4</span> and its analogue for <span class="math inline">w</span>. [reader’s inference]</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>contributes</code> ← <a class="wl wl-P" href="../papers/P-2001_04_dynamic_location.html" title="Dynamic location problems with limited look-ahead">P-2001_04_dynamic_location</a></li>
+<li><code>uses</code> ← <a class="wl wl-Q" href="../zk/Q-windex-phenomenon-for-k-servers-and-computing-the-look-ahead-ratios.html" title="Windex phenomenon for k servers and computing the look ahead ratios">Q-windex-phenomenon-for-k-servers-and-computing-the-look-ahead-ratios</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2001_04_dynamic_location.html">Dynamic location problems with limited look-ahead</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-combinatorial-algorithms.html">Combinatorial algorithms and generation</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-windex-phenomenon-for-k-servers-and-computing-the-look-ahead-ratios.html">Q-windex-phenomenon-for-k-servers-and-computing-the-look-ahead-ratios</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-28.html">Batch 28</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

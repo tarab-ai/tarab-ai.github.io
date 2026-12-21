@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On the Growth of a van der Waerden-like Function · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="paper has-findings">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a class="here" href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#commentary">Commentary</a></li><li class="l3"><a href="#precis">Precis</a></li><li class="l3"><a href="#contributes">Contributes</a></li><li class="l3"><a href="#uses">Uses</a></li><li class="l3"><a href="#cites-own-earlier-work">Cites own earlier work</a></li><li class="l3"><a href="#links-typed-with-why">Links (typed, with why)</a></li><li class="l3"><a href="#fingerprints">Fingerprints</a></li><li class="l3"><a href="#readers-notes">Reader’s notes</a></li><li class="l3"><a href="#errata-found-by-reading">Errata found by reading</a></li><li class="l2"><a href="#findings">Findings</a></li><li class="l2"><a href="#connections">Connections</a></li><li class="l2"><a href="#backlinks">Linked from</a></li></ol></details></nav><article class="prose"><header class="bib"><p class="kicker"><a href="index.html">Papers</a> · <span class="mono">P-2006_04_vdw</span> · research</p><h1><span class="tex-auto">On the Growth of a van der Waerden-like Function</span></h1><p class="authors">R. L. Graham</p><p class="venue">INTEGERS 6 (2006), #A29 · 2006</p><p class="hubs"><a class="hub" href="../zk/H-ramsey-theory.html">Ramsey theory</a></p><p class="pdf"><a class="pdf-link" href="https://mathweb.ucsd.edu/~ronspubs/06_04_vdw.pdf" rel="noopener">Original paper (PDF, UCSD)</a> <span class="muted small">on Graham’s publication page at UC San Diego</span></p></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><section class="commentary" aria-labelledby="commentary"><h2 id="commentary">Commentary</h2><p class="small muted">The project’s reading note on this paper, as written by the reader and extended by later batches.</p><dl class="meta"><dt>received</dt><dd>Received 8/7/06, accepted 10/1/06, published 10/13/06 (p.1 [pdf 1])</dd><dt>promises</dt><dd>p.4 [pdf 4]: whether W(3,k) itself is non-polynomial 'we leave for the reader to decide' (the Landman–Robertson–Culver question whether W(3,k) is polynomial, perhaps quadratic)</dd><dt>kind</dt><dd>research</dd><dt>source</dt><dd>2006_04_vdw.pdf</dd><dt>text quality</dt><dd>text <span class="meta-c">journal page = pdf page; the bar over W is lost in the text layer</span></dd></dl><h3 id="precis">Precis</h3>
+<p>A five-page note on off-diagonal van der Waerden numbers. <span class="math inline">W(3,k)</span> is the least <span class="math inline">w</span> such that every red/blue colouring of <span class="math inline">[w]</span> has a red 3-AP or a blue <span class="math inline">k</span>-AP. Landman–Robertson–Culver computed it for <span class="math inline">k=3..13</span> (table, p.2) and suggested it might be polynomial, “perhaps even a quadratic!”. Graham does not settle this. He studies instead <span class="math inline">\overline W(3,k)</span>, the least <span class="math inline">w</span> such that every colouring has a red 3-AP or a <strong>block of <span class="math inline">k</span> consecutive blues</strong>. Since a block is a <span class="math inline">k</span>-AP, <span class="math inline">\overline W(3,k)\ge W(3,k)</span>.</p>
+<p><strong>Theorem</strong> (p.2 [pdf 2]): <span class="math inline">\overline W(3,3m)\ge2m\,(W_{r_3(m)}(3)-1)</span>. Here <span class="math inline">r_3(m)</span> is the largest 3-AP-free subset of <span class="math inline">[m]</span>, and <span class="math inline">W_r(3)</span> is the <span class="math inline">r</span>-colour van der Waerden number.</p>
+<p><strong>Construction.</strong> Take a 3-AP-free <span class="math inline">S=\{s_1,\dots,s_r\}\subseteq[m]</span> and an <span class="math inline">r</span>-colouring <span class="math inline">\chi</span> of <span class="math inline">[W_r(3)-1]</span> with no monochromatic 3-AP. Put one red point <span class="math inline">x_k=2(k-1)m+s_{\chi(k)}</span> in the <span class="math inline">k</span>-th block of length <span class="math inline">m</span>, with blocks spaced <span class="math inline">2m</span> apart. The red set has no 3-AP, and the blue gaps are shorter than <span class="math inline">3m</span>.</p>
+<p><strong>Corollary</strong> (p.3): <span class="math inline">\overline W(3,k)&gt;k^{c\log k}</span>. This uses Behrend’s <span class="math inline">r_3(m)&gt;m e^{-c\sqrt{\log m}}</span> and the lower bound <span class="math inline">W_r(3)&gt;r^{c&#39;\log r}</span> from Graham–Rothschild–Spencer. So <span class="math inline">\overline W(3,k)</span> grows faster than any polynomial.</p>
+<p><strong>Upper bound</strong> (p.4): Bourgain’s <span class="math inline">r_3</span> estimate gives <span class="math inline">\overline W(3,k)&lt;k^{ck^2}</span>. The relation <span class="math inline">\overline W(3,k)\le k\,\Gamma_k(3)</span> (Nathanson; Landman–Robertson) transfers non-polynomial growth to <span class="math inline">\Gamma_k(3)</span>.</p>
+<p>The note also recalls Gowers’s bound <span class="math inline">W(k)&lt;2^{2^{2^{2^{2^{k+9}}}}}</span> and Berlekamp’s <span class="math inline">W(p+1)\ge p2^p</span>.</p>
+<h3 id="contributes">Contributes</h3>
+<ul>
+<li><a class="wl wl-R" href="../zk/R-wbar-3-k-grows-faster-than-any-polynomial.html" title="Wbar 3 k grows faster than any polynomial">R-wbar-3-k-grows-faster-than-any-polynomial</a>: the Theorem and the Corollary.</li>
+<li><a class="wl wl-T" href="../zk/T-blowing-up-a-progression-free-colouring-into-spaced-blocks.html" title="Blowing up a progression free colouring into spaced blocks">T-blowing-up-a-progression-free-colouring-into-spaced-blocks</a>: the construction.</li>
+<li><a class="wl wl-Q" href="../zk/Q-is-the-off-diagonal-van-der-waerden-number-w-3-k-polynomial-in-k.html" title="Is the off diagonal van der waerden number w 3 k polynomial in k">Q-is-the-off-diagonal-van-der-waerden-number-w-3-k-polynomial-in-k</a>: the Landman–Robertson–Culver question (p.2) that the note sets aside.</li>
+</ul>
+<h3 id="uses">Uses</h3>
+<ul>
+<li><a class="wl wl-R" href="../zk/R-van-der-waerden-theorem.html" title="Van der waerden theorem">R-van-der-waerden-theorem</a> and <a class="wl wl-O" href="../zk/O-van-der-waerden-numbers.html" title="Van der waerden numbers">O-van-der-waerden-numbers</a>.</li>
+<li>Behrend’s construction.</li>
+<li>Bourgain 1999 on <span class="math inline">r_3(N)</span>.</li>
+<li>Gowers 2001 and Berlekamp 1968.</li>
+<li>Landman–Robertson–Culver’s table.</li>
+<li>The function <span class="math inline">\Gamma_k(3)</span> of Nathanson and of Landman–Robertson.</li>
+</ul>
+<h3 id="cites-own-earlier-work">Cites own earlier work</h3>
+<ul>
+<li>Graham–Rothschild–Spencer, <em>Ramsey Theory</em> [8], for <span class="math inline">W_r(3)&gt;r^{c\log r}</span>. The book itself is not a corpus item.</li>
+</ul>
+<h3 id="links-typed-with-why">Links (typed, with why)</h3>
+<ul>
+<li><code>could-apply-to</code> → <a class="wl wl-Q" href="../zk/Q-is-the-off-diagonal-van-der-waerden-number-w-3-k-polynomial-in-k.html" title="Is the off diagonal van der waerden number w 3 k polynomial in k">Q-is-the-off-diagonal-van-der-waerden-number-w-3-k-polynomial-in-k</a>
+<ul>
+<li>The construction blows up an <span class="math inline">r</span>-colouring with no monochromatic 3-AP into a red set. Run with a 3-AP-free red set <em>whose blue complement also has no long AP</em>, rather than merely no long block, it would answer the question.</li>
+<li>[external — verify] Green (2021) proved <span class="math inline">W(3,k)\ge\exp(c(\log k)^{4/3}/(\log\log k)^{1/3})</span> by a random-quadric construction, not by this block method. The answer to the question is therefore “no”: <span class="math inline">W(3,k)</span> is not polynomial.</li>
+</ul></li>
+<li><code>could-apply-to</code> → <a class="wl wl-Q" href="../zk/Q-growth-of-van-der-waerden-numbers.html" title="Growth of van der waerden numbers">Q-growth-of-van-der-waerden-numbers</a>
+<ul>
+<li>Together with <a class="ref wl-P" href="../papers/P-2006_03_righttriangles.html" title="Monochromatic Equilateral Right Triangles on the Integer Grid">2006_03</a>’s Cor. 2, the <span class="math inline">r</span>-colour 3-AP numbers now satisfy <span class="math inline">r^{c\log r}&lt;W_r(3)&lt;2^{2^{cr}}</span> in the corpus.</li>
+<li>[external — verify] Kelley–Meka (2023) give <span class="math inline">r_3(N)\le N\exp(-c(\log N)^{1/12})</span>, and Bloom–Sisask improved the exponent to <span class="math inline">1/9</span>. Fed into this note’s upper-bound argument, this makes <span class="math inline">\overline W(3,k)\le\exp((\log k)^{C})</span>, which is quasi-polynomial and matches the lower bound’s shape up to the exponent.</li>
+</ul></li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-van-der-waerden-number-w-of-m-is-at-most-two-to-the-m-squared.html" title="Van der waerden number w of m is at most two to the m squared">Q-van-der-waerden-number-w-of-m-is-at-most-two-to-the-m-squared</a>
+<ul>
+<li>The same author’s $1000 conjecture concerns the diagonal <span class="math inline">W(m)</span>. This note attacks the opposite, off-diagonal corner, and the prize is not mentioned.</li>
+</ul></li>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-szemeredi-theorem-on-arithmetic-progressions.html" title="Szemeredi theorem on arithmetic progressions">R-szemeredi-theorem-on-arithmetic-progressions</a>
+<ul>
+<li>Only its <span class="math inline">k=3</span> quantitative form, through Bourgain.</li>
+</ul></li>
+</ul>
+<h3 id="fingerprints">Fingerprints</h3>
+<ul>
+<li><span class="math inline">\overline W(3,k)</span>, “a block of <span class="math inline">k</span> consecutive blue integers”, <span class="math inline">x_k=2(k-1)m+s_{\chi(k)}</span></li>
+<li><span class="math inline">\overline W(3,3m)\ge2m(W_{r_3(m)}(3)-1)</span>; <span class="math inline">k^{c\log k}</span>; <span class="math inline">k^{ck^2}</span></li>
+<li>The table <span class="math inline">6,18,22,32,46,58,77,97,114,135,160</span> for <span class="math inline">k=3..13</span>.</li>
+</ul>
+<h3 id="readers-notes">Reader’s notes</h3>
+<ul>
+<li>[reader-computation <code>check_06_04</code>] Exhaustive search gives <span class="math inline">W(3,3)=9</span>, <span class="math inline">W(3,4)=18</span>, <span class="math inline">W(3,5)=22</span>.</li>
+<li>[reader-computation <code>check_06_04</code>] <strong>New values:</strong> <span class="math inline">\overline W(3,k)=3,9,23,34,73,113</span> for <span class="math inline">k=1..6</span>. These are not in the paper.
+<ul>
+<li>The Theorem’s bounds at <span class="math inline">m=1,2</span> are <span class="math inline">4</span> and <span class="math inline">32</span>, against the true <span class="math inline">23</span> and <span class="math inline">113</span>.</li>
+<li><span class="math inline">r_3(m)</span> for <span class="math inline">m=1..9</span> is <span class="math inline">1,2,2,3,4,4,4,4,5</span>.</li>
+<li>The construction for <span class="math inline">m=2</span>, <span class="math inline">X=\{1,5,10,14,17,21,26,30\}\subseteq[32]</span>, is 3-AP-free with blue runs of length at most 4.</li>
+</ul></li>
+<li>[reader’s inference] The gap between the lower bound <span class="math inline">k^{c\log k}</span> and the upper bound <span class="math inline">k^{ck^2}</span> in 2006 came entirely from the gap in <span class="math inline">r_3</span> and in <span class="math inline">W_r(3)</span>. The block method converts any improvement on either directly.</li>
+</ul>
+<h3 id="errata-found-by-reading">Errata found by reading</h3>
+<ul>
+<li>p.2 [pdf 2], table: <span class="math inline">W(3,3)</span> is printed as <strong>6</strong>; the correct value is <strong>9</strong>, the classical <span class="math inline">W(3)=9</span>. [reader-computation <code>check_06_04</code>]
+<ul>
+<li>The other values checked (<span class="math inline">k=4,5</span>) agree.</li>
+</ul></li>
+<li>p.1 [pdf 1], abstract versus p.2: the abstract defines <span class="math inline">\overline W(3,k)</span> as “the largest integer <span class="math inline">w</span> such that there is a red/blue coloring of <span class="math inline">\{1,\dots,w\}</span> which has no red 3-AP and no block of <span class="math inline">k</span> consecutive blue integers”. §1 defines it as the <em>least</em> <span class="math inline">w</span> such that every colouring has one. The two differ by 1, which is harmless for growth rates.</li>
+</ul></section><section class="findings" aria-labelledby="findings"><h2 id="findings">Findings <span class="muted">1</span></h2><p class="small muted">Rows of the <a href="../method/findings.html">findings ledger</a> that concern this paper, with their verification (V-NN) and literature (L-NN) verdicts.</p><ol class="findings-list"><li><a class="fnum" href="../method/findings.html#f-161">#161</a><div class="fbody"><p class="claim">errata: 2006_04 table W(3,3)=6 → 9; <a class="ref wl-P" href="../papers/P-2005_03_apollonian.html" title="Apollonian Circle Packings: Geometry and Group Theory I. The Apollonian Group">2005_03</a> Thm 6.1 index slips; <a class="ref wl-P" href="../papers/P-2006_02_apollonian.html" title="Apollonian Circle Packings: Geometry and Group Theory III. Higher Dimensions">2006_02</a> "even k"; <a class="ref wl-P" href="../papers/P-2006_07_noc.html" title="Communication Latency Aware Low Power NoC Synthesis">2006_07</a> two inconsistencies; <a class="ref wl-P" href="../papers/P-2006_03_righttriangles.html" title="Monochromatic Equilateral Right Triangles on the Integer Grid">2006_03</a> [EG80] priority claim vs monograph; <a class="ref wl-P" href="../papers/P-2003_02_appolonian.html" title="Apollonian Circle Packings: Number Theory">2003_02</a> errata unfixed in Parts I–III <span class="fkind">errata</span></p><p class="fstatus"><span class="sl">reported</span></p></div></li></ol></section><section class="connections" aria-labelledby="connections"><h2 id="connections">Connections</h2><p class="muted">No recorded links to other papers in the corpus.</p></section><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-ramsey-theory.html">Ramsey theory</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-wbar-3-k-grows-faster-than-any-polynomial.html">R-wbar-3-k-grows-faster-than-any-polynomial</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-blowing-up-a-progression-free-colouring-into-spaced-blocks.html">T-blowing-up-a-progression-free-colouring-into-spaced-blocks</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-growth-of-van-der-waerden-numbers.html">Q-growth-of-van-der-waerden-numbers</a></li><li><a class="wl wl-Q" href="../zk/Q-is-the-off-diagonal-van-der-waerden-number-w-3-k-polynomial-in-k.html">Q-is-the-off-diagonal-van-der-waerden-number-w-3-k-polynomial-in-k</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-van-der-waerden-numbers.html">O-van-der-waerden-numbers</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">5</span></h3><ul><li><a class="wl wl-A" href="../zk/A-bourgain.html">Jean Bourgain</a></li><li><a class="wl wl-A" href="../zk/A-butler-s.html">Steve Butler</a></li><li><a class="wl wl-A" href="../zk/A-chung.html">Fan R. K. Chung</a></li><li><a class="wl wl-A" href="../zk/A-landman.html">Bruce M. Landman</a></li><li><a class="wl wl-A" href="../zk/A-nathanson.html">Melvyn B. Nathanson</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/V-11.html">V-11</a> · <a href="../method/batch-31.html">Batch 31</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

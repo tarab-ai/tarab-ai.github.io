@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mcnaughton wrap around rule with at most m minus one preemptions · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-mcnaughton-wrap-around-rule-with-at-most-m-minus-one-preemptions</span></p><h1>Mcnaughton wrap around rule with at most m minus one preemptions</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1979_03_scheduling_survey.html">P-1979_03_scheduling_survey</a></dd></dl><p><strong>Statement.</strong> (McNaughton 1959, as recorded in Graham–Lawler–Lenstra–Rinnooy Kan 1979, §4.4.4, p.308 [pdf 22].) For <span class="math inline">P|pmtn|C_{\max}</span> the lower bound <span class="math inline">\max\{\max_jp_j,\frac1m\sum_jp_j\}</span> is attained in <span class="math inline">O(n)</span> time. “Just fill the machines successively, scheduling the jobs in any order and splitting a job whenever the above time bound is met. The number of preemptions occurring in this schedule is at most <span class="math inline">m-1</span>. … the general problem of minimizing the number of preemptions is easily seen to be NP-hard.”</p>
+<p><strong>Context.</strong> Recorded in batch 31 because two 2006 Chung–Graham papers rebuild this rule, under other names and without citing it:</p>
+<ul>
+<li><strong><a class="ref wl-P" href="../papers/P-2006_08_parallelism.html" title="Parallelism versus Memory Allocation in Pipelined Router Forwarding Engines">2006_08</a>:</strong> Algorithm A is the wrap-around rule with unit bins as machines. Every bin then holds at most 2 types.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2006_06_localitymaximizing.html" title="Maximizing data locality in distributed systems">2006_06</a>:</strong> the “canonical packing” is the wrap-around rule with unequal machines. The number of bins an item hits is 1 + its number of preemptions, and §2.1’s NP-hardness is the survey’s “easily seen” remark.</li>
+</ul>
+<p>[reader’s inference] In both papers the rule is the starting point, and the work lies in repairing its incidence forest. See <a class="wl wl-T" href="../zk/T-item-bin-incidence-forest-and-cycle-elimination.html" title="Item bin incidence forest and cycle elimination">T-item-bin-incidence-forest-and-cycle-elimination</a>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1979_03_scheduling_survey.html" title="Optimization and approximation in deterministic sequencing and scheduling: a survey">P-1979_03_scheduling_survey</a> p.308 [pdf 22]: stated (recorded batch 31).</li>
+<li><a class="wl wl-P" href="../papers/P-2006_06_localitymaximizing.html" title="Maximizing data locality in distributed systems">P-2006_06_localitymaximizing</a> p.1311 [pdf 3]: rebuilt as the canonical packing, uncited (batch 31).</li>
+<li><a class="wl wl-P" href="../papers/P-2006_08_parallelism.html" title="Parallelism versus Memory Allocation in Pipelined Router Forwarding Engines">P-2006_08_parallelism</a> p.838 [pdf 10]: rebuilt as Algorithm A, uncited (batch 31).</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-preemption-gain-at-most-two-minus-one-over-m.html" title="Preemption gain at most two minus one over m">R-preemption-gain-at-most-two-minus-one-over-m</a>
+<ul>
+<li>The other classical preemptive fact in the same survey.</li>
+</ul></li>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-three-field-classification-of-scheduling-problems.html" title="Three field classification of scheduling problems">O-three-field-classification-of-scheduling-problems</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">3</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1979_03_scheduling_survey.html">Optimization and approximation in deterministic sequencing and scheduling: a survey</a></li><li><a class="wl wl-P" href="../papers/P-2006_06_localitymaximizing.html">Maximizing data locality in distributed systems</a></li><li><a class="wl wl-P" href="../papers/P-2006_08_parallelism.html">Parallelism versus Memory Allocation in Pipelined Router Forwarding Engines</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-scheduling-and-worst-case-analysis.html">Scheduling and worst-case analysis of heuristics</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">3</span></h3><ul><li><a class="wl wl-R" href="../zk/R-locality-maximizing-placement-within-tau-plus-two.html">R-locality-maximizing-placement-within-tau-plus-two</a></li><li><a class="wl wl-R" href="../zk/R-preemption-gain-at-most-two-minus-one-over-m.html">R-preemption-gain-at-most-two-minus-one-over-m</a></li><li><a class="wl wl-R" href="../zk/R-two-types-per-bin-packing-np-complete-and-three-halves-approximation.html">R-two-types-per-bin-packing-np-complete-and-three-halves-approximation</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-item-bin-incidence-forest-and-cycle-elimination.html">T-item-bin-incidence-forest-and-cycle-elimination</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-three-field-classification-of-scheduling-problems.html">O-three-field-classification-of-scheduling-problems</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-31.html">Batch 31</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

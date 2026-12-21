@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shortest horseshoe route to the top is an elmsley problem in the doubled faro deck · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-shortest-horseshoe-route-to-the-top-is-an-elmsley-problem-in-the-doubled-faro-deck</span></p><h1>Shortest horseshoe route to the top is an elmsley problem in the doubled faro deck</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2016_06_horseshoe.html">P-2016_06_horseshoe</a></dd></dl><p><strong>Statement</strong> (reader’s result, from <a class="ref wl-P" href="../papers/P-2016_06_horseshoe.html" title="The Mathematics of the Flip and Horseshoe Shuffles">2016_06</a> Theorem 2 + <a class="ref wl-P" href="../papers/P-2007_01_elmsley.html" title="The Solutions to Elmsley&#x27;s Problem">2007_01</a>). In a deck of <span class="math inline">2n</span> cards the following hold.</p>
+<ul>
+<li>A word in in/out horseshoe shuffles brings the card at position <span class="math inline">i</span> to the top iff the same word in in/out faro shuffles of a <span class="math inline">4n</span>-card deck brings faro card <span class="math inline">i</span>, or faro card <span class="math inline">4n-1-i</span>, to the top.</li>
+<li>Hence the minimum number of horseshoe shuffles is <span class="math inline">\min(\ell(i),\ell(4n-1-i))</span>. Here <span class="math inline">\ell(p)</span> is the length of the Diaconis–Graham 2007 word for <span class="math inline">p\to0</span> in a <span class="math inline">4n</span>-card deck (<a class="wl wl-R" href="../zk/R-optimal-in-out-shuffle-word-bringing-card-p-to-position-q.html" title="Optimal in out shuffle word bringing card p to position q">R-optimal-in-out-shuffle-word-bringing-card-p-to-position-q</a>):
+<ul>
+<li>take <span class="math inline">2^{r-1}&lt;4n\le2^r</span> and <span class="math inline">t=\lceil p2^r/4n\rceil</span> (or the other admissible <span class="math inline">t</span>);</li>
+<li>set <span class="math inline">s=4nt-2^rp</span> and <span class="math inline">u=t\oplus s</span>;</li>
+<li>read the bits of <span class="math inline">u</span> from the top as in = 1, out = 0, dropping trailing outs.</li>
+</ul></li>
+<li>The optimal word is the corresponding Elmsley word.</li>
+</ul>
+<p><strong>Proof.</strong> The stay-stack bijection of <a class="ref wl-P" href="../papers/P-2016_06_horseshoe.html" title="The Mathematics of the Flip and Horseshoe Shuffles">2016_06</a> Theorem 2 intertwines flips with faros. A face-up or face-down card sits at the top of the flip deck iff its faro image is at position 0, and the horseshoe forgets the orientation. The rest is <a class="ref wl-P" href="../papers/P-2007_01_elmsley.html" title="The Solutions to Elmsley&#x27;s Problem">2007_01</a>.</p>
+<p><strong>Verification.</strong> [reader-computation <code>check_16_06</code>] For every even <span class="math inline">2n\le40</span> and every <span class="math inline">i</span>:</p>
+<ul>
+<li>breadth-first horseshoe distance <span class="math inline">=\min</span> of the faro distances of <span class="math inline">i</span> and <span class="math inline">4n-1-i</span>;</li>
+<li>each faro distance equals the 2007 formula’s word length, so the formula is optimal there as well;</li>
+<li>for <span class="math inline">2n=10</span> this reproduces <a class="ref wl-P" href="../papers/P-2016_06_horseshoe.html" title="The Mathematics of the Flip and Horseshoe Shuffles">2016_06</a>’s Table 2 exactly (all listed words, and only those, are shortest).</li>
+</ul>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2016_06_horseshoe.html" title="The Mathematics of the Flip and Horseshoe Shuffles">P-2016_06_horseshoe</a> p.555 — the open Problem it answers (by the reader, not the paper)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>answers</code> → <a class="wl wl-Q" href="../zk/Q-moving-the-ith-card-to-the-top-with-horseshoe-shuffles.html" title="Moving the ith card to the top with horseshoe shuffles">Q-moving-the-ith-card-to-the-top-with-horseshoe-shuffles</a> (candidate; needs a human check of the bit-reading convention for in/out horseshoes)</li>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-horseshoe-and-flip-shuffle-groups-via-faro-shuffles-of-twice-the-deck.html" title="Horseshoe and flip shuffle groups via faro shuffles of twice the deck">R-horseshoe-and-flip-shuffle-groups-via-faro-shuffles-of-twice-the-deck</a>, <a class="wl wl-R" href="../zk/R-optimal-in-out-shuffle-word-bringing-card-p-to-position-q.html" title="Optimal in out shuffle word bringing card p to position q">R-optimal-in-out-shuffle-word-bringing-card-p-to-position-q</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2007_01_elmsley.html">The Solutions to Elmsley's Problem</a></li><li><a class="wl wl-P" href="../papers/P-2016_06_horseshoe.html">The Mathematics of the Flip and Horseshoe Shuffles</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-combinatorial-probability.html">Combinatorial identities behind probability theorems</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-horseshoe-and-flip-shuffle-groups-via-faro-shuffles-of-twice-the-deck.html">R-horseshoe-and-flip-shuffle-groups-via-faro-shuffles-of-twice-the-deck</a></li><li><a class="wl wl-R" href="../zk/R-optimal-in-out-shuffle-word-bringing-card-p-to-position-q.html">R-optimal-in-out-shuffle-word-bringing-card-p-to-position-q</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-moving-the-ith-card-to-the-top-with-horseshoe-shuffles.html">Q-moving-the-ith-card-to-the-top-with-horseshoe-shuffles</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-38.html">Batch 38</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

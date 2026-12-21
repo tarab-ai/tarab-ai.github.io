@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does discrepancy imply the eigenvalue property for sparse graphs · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-does-discrepancy-imply-the-eigenvalue-property-for-sparse-graphs</span></p><h1>Does discrepancy imply the eigenvalue property for sparse graphs</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2002_03_quasi_sparse.html">P-2002_03_quasi_sparse</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus; [external — verify] false in general, true for Cayley graphs (Conlon–Zhao 2017)</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-2002_03_quasi_sparse.html" title="Sparse Quasi-Random Graphs">2002_03</a>, p.230 [pdf 14]: “At present, we do not know the answer to the following: Question: Is it true that ‘DISC ⇒ EIG’?”; repeated p.243 [pdf 27]: “does DISC imply EIG for every family in <span class="math inline">\mathcal G_p</span>?”) Here DISC: <span class="math inline">e(X)=p\binom{|X|}2+o(pn^2)</span> for all <span class="math inline">X</span>; EIG: <span class="math inline">\lambda_1\sim pn</span>, <span class="math inline">\max_{i&gt;1}|\lambda_i|=o(pn)</span>. For constant <span class="math inline">p</span> both are among the equivalent quasi-random properties.</p>
+<p><strong>Context.</strong> [reader’s inference] Without regularity the answer is no: add to a <span class="math inline">p</span>-random graph a disjoint clique on <span class="math inline">pn+1</span> vertices; its <span class="math inline">\binom{pn+1}2=o(pn^2)</span> edges do not disturb DISC, but it has eigenvalue <span class="math inline">pn</span>. (Arithmetic in <code>check_02_03</code>.) The real question is under DEG/regularity. [external — verify] Bilu–Linial (2006) proved a converse of the expander mixing lemma for regular graphs (strong discrepancy bounds <span class="math inline">\lambda_2</span> up to a logarithmic factor), which does not reach the <span class="math inline">o(pn)</span> form; Conlon–Zhao (2017) proved DISC ⇔ EIG for Cayley graphs (vertex-transitive regular case), via Grothendieck’s inequality.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2002_03_quasi_sparse.html" title="Sparse Quasi-Random Graphs">P-2002_03_quasi_sparse</a> pp.230, 243 [pdf 14, 27] — posed twice</li>
+<li><a class="wl wl-P" href="../papers/P-2008_01_quasi_degrees.html" title="Quasi-random graphs with given degree sequences">P-2008_01_quasi_degrees</a> p.11 — asked again for given degree sequences (“does DISC ⇒ EIG?”), with Bilu–Linial’s partial converse for regular graphs now quoted in the corpus. Reader’s sketch (batch 32): in the additive normalised form of <a class="ref wl-P" href="../papers/P-2008_01_quasi_degrees.html" title="Quasi-random graphs with given degree sequences">2008_01</a>, a <em>regular</em> counterexample exists — random <span class="math inline">d</span>-regular <span class="math inline">H</span> plus a disjoint <span class="math inline">K_{d+1}</span> (<span class="math inline">d\to\infty</span>, <span class="math inline">d=o(n)</span>) has DISC error <span class="math inline">\to0</span> and <span class="math inline">\rho_1=1</span>. So regularity alone does not rescue the implication; connectivity/expansion or the multiplicative discrepancy is needed (batch 32)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>generalizes</code> → <a class="wl wl-R" href="../zk/R-equivalence-of-the-quasi-random-properties-of-graphs.html" title="Equivalence of the quasi random properties of graphs">R-equivalence-of-the-quasi-random-properties-of-graphs</a> — where the implication holds for constant <span class="math inline">p</span>.</li>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-t-quasi-random-sparse-graph-families.html" title="T quasi random sparse graph families">O-t-quasi-random-sparse-graph-families</a></li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-2002_03_quasi_sparse.html" title="Sparse Quasi-Random Graphs">P-2002_03_quasi_sparse</a>, <a class="wl wl-R" href="../zk/R-equivalence-of-sparse-quasi-random-properties-under-degree-and-walk-conditions.html" title="Equivalence of sparse quasi random properties under degree and walk conditions">R-equivalence-of-sparse-quasi-random-properties-under-degree-and-walk-conditions</a></li>
+<li><code>poses</code> (again) ← <a class="wl wl-P" href="../papers/P-2008_01_quasi_degrees.html" title="Quasi-random graphs with given degree sequences">P-2008_01_quasi_degrees</a>; <code>answers</code> (negatively, for the additive form; reader’s sketch) ← <a class="wl wl-P" href="../papers/P-2008_01_quasi_degrees.html" title="Quasi-random graphs with given degree sequences">P-2008_01_quasi_degrees</a> note (batch 32)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2002_03_quasi_sparse.html">Sparse Quasi-Random Graphs</a></li><li><a class="wl wl-P" href="../papers/P-2008_01_quasi_degrees.html">Quasi-random graphs with given degree sequences</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-equivalence-of-sparse-quasi-random-properties-under-degree-and-walk-conditions.html">R-equivalence-of-sparse-quasi-random-properties-under-degree-and-walk-conditions</a></li><li><a class="wl wl-R" href="../zk/R-quasi-random-properties-for-given-degree-sequences-with-explicit-epsilon-implications.html">R-quasi-random-properties-for-given-degree-sequences-with-explicit-epsilon-implications</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-weaker-condition-than-walk-regularity-for-disc-implies-circuit.html">Q-weaker-condition-than-walk-regularity-for-disc-implies-circuit</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-29.html">Batch 29</a> · <a href="../method/batch-32.html">Batch 32</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

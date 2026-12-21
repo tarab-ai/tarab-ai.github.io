@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maximizing data locality in distributed systems · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="paper has-findings">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a class="here" href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#commentary">Commentary</a></li><li class="l3"><a href="#precis">Précis</a></li><li class="l3"><a href="#contributes">Contributes</a></li><li class="l3"><a href="#uses">Uses</a></li><li class="l3"><a href="#cites-own-earlier-work">Cites own earlier work</a></li><li class="l3"><a href="#links-typed-with-why">Links (typed, with why)</a></li><li class="l3"><a href="#fingerprints">Fingerprints</a></li><li class="l3"><a href="#readers-notes">Reader’s notes</a></li><li class="l3"><a href="#errata-found-by-reading">Errata found by reading</a></li><li class="l2"><a href="#findings">Findings</a></li><li class="l2"><a href="#connections">Connections</a></li><li class="l2"><a href="#backlinks">Linked from</a></li></ol></details></nav><article class="prose"><header class="bib"><p class="kicker"><a href="index.html">Papers</a> · <span class="mono">P-2006_06_localitymaximizing</span> · research</p><h1><span class="tex-auto">Maximizing data locality in distributed systems</span></h1><p class="authors">F. Chung, R. Graham, R. Bhagwan, S. Savage, G. M. Voelker</p><p class="venue">J. Computer and System Sciences 72 (2006), 1309–1316 · 2006</p><p class="hubs"><a class="hub" href="../zk/H-scheduling-and-worst-case-analysis.html">Scheduling and worst-case analysis of heuristics</a><a class="hub" href="../zk/H-combinatorial-algorithms.html">Combinatorial algorithms and generation</a><a class="hub" href="../zk/H-bell-labs-applied-origins.html">Problems that walked in: Bell Labs origins</a></p><p class="pdf"><a class="pdf-link" href="https://mathweb.ucsd.edu/~ronspubs/06_06_localitymaximizing.pdf" rel="noopener">Original paper (PDF, UCSD)</a> <span class="muted small">on Graham’s publication page at UC San Diego</span></p></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><section class="commentary" aria-labelledby="commentary"><h2 id="commentary">Commentary</h2><p class="small muted">The project’s reading note on this paper, as written by the reader and extended by later batches.</p><dl class="meta"><dt>received</dt><dd>Received 21 May 2004; revised 1 June 2006 (p.1309 [pdf 1])</dd><dt>promises</dt><dd><span class="muted">—</span></dd><dt>kind</dt><dd>research</dd><dt>source</dt><dd>2006_06_localitymaximizing.pdf</dd><dt>text quality</dt><dd>text <span class="meta-c">journal page = pdf page + 1308</span></dd></dl><h3 id="precis">Précis</h3>
+<p>A peer-to-peer storage problem. Items (files) of sizes <span class="math inline">s_1\ge\dots\ge s_m</span> must be split across bins (hosts) of capacities <span class="math inline">b_1\ge\dots\ge b_n</span> with total capacity equal to total size. The aim is to minimise the largest number of bins any one item hits, <span class="math inline">OPT(I,B)=\min_P\max_ih_P(I_i)</span>.</p>
+<p><strong>§2.1 NP-hardness</strong> (p.1311 [pdf 3]). The reduction is from bin packing: <span class="math inline">OPT=1</span> iff the items can be packed whole.</p>
+<p><strong>§3 Lower bound τ.</strong> The <em>canonical packing</em> <span class="math inline">C</span> sorts both lists and fills the bins in order, McNaughton-style wrap-around. Define <span class="math inline">\tau=\max_k\lceil h_C(I_1\cup\dots\cup I_k)/k\rceil</span>. Fig. 1 (p.1311) has <span class="math inline">h=3,3,4,6</span>, cumulative <span class="math inline">3,5,8,13</span>, so <span class="math inline">\tau=4</span>.</p>
+<p><strong>Claims 1–4</strong> (p.1312 [pdf 4]):</p>
+<ul>
+<li>Claim 1: <span class="math inline">OPT\ge\tau</span>.</li>
+<li>Claims 2–3: the canonical packing over-uses bins by at most <span class="math inline">k-1</span> on the first <span class="math inline">k</span> items.</li>
+<li>Claim 4: a majorisation statement on demand sequences.</li>
+</ul>
+<p><strong>§4 Cross-splicing</strong> (pp.1313–1314 [pdf 5–6]). The algorithm lines up an over-full item <span class="math inline">I_i</span> against an under-full <span class="math inline">I_j</span> and swaps their initial segments at a point <span class="math inline">x_0</span> chosen by a discrete intermediate-value argument (Figs. 2–3). Iterating, every item ends with at most <span class="math inline">\tau+2</span> bins (Claim 5). So <span class="math inline">OPT\le\tau+2\le OPT+2</span>, in time <span class="math inline">O(n(m+\log n))</span>.</p>
+<p><strong>§4.4 Experiments</strong> (p.1315 [pdf 7], Table 1). Setup: 100 items, 6000 bins, 100,000 random systems.</p>
+<ul>
+<li>No cross-splicing was needed in 237 + 7474 + 25,296 systems (finishing at <span class="math inline">\tau</span>, <span class="math inline">\tau+1</span>, <span class="math inline">\tau+2</span> respectively).</li>
+<li>The other 66,993 systems needed cross-splicing, and all of them ended at exactly <span class="math inline">\tau+2</span>. The reason given: “each iteration of cross-splicing always creates at least one item that hits τ+2 bins”.</li>
+</ul>
+<h3 id="contributes">Contributes</h3>
+<ul>
+<li><a class="wl wl-R" href="../zk/R-locality-maximizing-placement-within-tau-plus-two.html" title="Locality maximizing placement within tau plus two">R-locality-maximizing-placement-within-tau-plus-two</a>: Claims 1–5, NP-hardness, Table 1.</li>
+<li><a class="wl wl-T" href="../zk/T-item-bin-incidence-forest-and-cycle-elimination.html" title="Item bin incidence forest and cycle elimination">T-item-bin-incidence-forest-and-cycle-elimination</a>: cross-splicing is one instance of this technique.</li>
+</ul>
+<h3 id="uses">Uses</h3>
+<ul>
+<li>Bin packing NP-hardness (Garey–Johnson [14, p.223]).</li>
+<li>Applications: OceanStore, CFS, PAST and Total Recall (Bhagwan–Savage–Voelker’s systems).</li>
+</ul>
+<h3 id="cites-own-earlier-work">Cites own earlier work</h3>
+<ul>
+<li>None. The paper cites no Graham scheduling or packing paper.</li>
+</ul>
+<h3 id="links-typed-with-why">Links (typed, with why)</h3>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-two-types-per-bin-packing-np-complete-and-three-halves-approximation.html" title="Two types per bin packing np complete and three halves approximation">R-two-types-per-bin-packing-np-complete-and-three-halves-approximation</a>
+<ul>
+<li>The same year, Chung and Graham study the dual cardinality constraint for splittable packing. Here the number of bins <em>per item</em> is minimised; in <a class="ref wl-P" href="../papers/P-2006_08_parallelism.html" title="Parallelism versus Memory Allocation in Pipelined Router Forwarding Engines">2006_08</a> the number of items <em>per bin</em> is fixed at 2 and the number of bins is minimised.</li>
+<li>Both start from a canonical wrap-around packing and repair it by local exchanges on the item–bin incidence graph. Neither paper cites the other.</li>
+</ul></li>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-mcnaughton-wrap-around-rule-with-at-most-m-minus-one-preemptions.html" title="Mcnaughton wrap around rule with at most m minus one preemptions">R-mcnaughton-wrap-around-rule-with-at-most-m-minus-one-preemptions</a>
+<ul>
+<li><strong>Uncited precedent.</strong> The canonical packing is McNaughton’s wrap-around rule for <span class="math inline">P|pmtn|C_{\max}</span>, in which each job is split over consecutive machines.</li>
+<li>The 1979 survey (<a class="wl wl-P" href="../papers/P-1979_03_scheduling_survey.html" title="Optimization and approximation in deterministic sequencing and scheduling: a survey">P-1979_03_scheduling_survey</a> p.308 [pdf 22]) records that the rule uses at most <span class="math inline">m-1</span> preemptions and that “minimizing the number of preemptions is easily seen to be NP-hard”. That is this paper’s §2.1 with machines as bins: the number of bins hit by an item is 1 + its number of preemptions, for unequal machine “capacities”.</li>
+</ul></li>
+<li><code>could-apply-to</code> → <a class="wl wl-Q" href="../zk/Q-borderline-open-problems-of-the-1979-scheduling-classification.html" title="Borderline open problems of the 1979 scheduling classification">Q-borderline-open-problems-of-the-1979-scheduling-classification</a>
+<ul>
+<li>The <span class="math inline">\tau+2</span> algorithm is an additive-constant approximation for the min–max-fragmentation version of preemptive scheduling on uniform-capacity-limited machines. That variant is not in the 1979 classification [reader’s inference].</li>
+</ul></li>
+</ul>
+<h3 id="fingerprints">Fingerprints</h3>
+<ul>
+<li>“locality-maximizing placement”; “canonical packing”; “cross-splicing”; <span class="math inline">\tau=\max_k\lceil h(I_1\cup\dots\cup I_k)/k\rceil</span></li>
+<li>100 items / 6000 bins / Zipf bins; Table 1: 237, 7474, 25,296, 66,993</li>
+</ul>
+<h3 id="readers-notes">Reader’s notes</h3>
+<ul>
+<li>[reader-computation <code>check_06_06</code>] Fig. 1’s <span class="math inline">\tau=4</span> is confirmed.</li>
+<li>[reader-computation <code>check_06_06</code>] Brute force over 300 random small instances (2–3 items, 3–5 bins) computes <span class="math inline">OPT</span> exactly, using Hall/Gale supply–demand feasibility over all item subsets.
+<ul>
+<li><span class="math inline">\tau\le OPT\le\tau+2</span> held in every instance.</li>
+<li><span class="math inline">OPT-\tau</span> was <span class="math inline">0</span> in 276 instances and <span class="math inline">1</span> in 24; it was never 2.</li>
+<li>Example with <span class="math inline">OPT=\tau+1</span>: items <span class="math inline">(3,2,2)</span>, bins <span class="math inline">(4,2,1)</span>.</li>
+<li>Simplest gap: items <span class="math inline">(2,2,2)</span>, bins <span class="math inline">(3,3)</span> give <span class="math inline">\tau=1</span> but <span class="math inline">OPT=2</span>.</li>
+</ul></li>
+<li>[reader’s inference] So the experiments measure the algorithm against <span class="math inline">\tau</span>, not against <span class="math inline">OPT</span>. If, as in the small cases, <span class="math inline">OPT=\tau</span> is typical, then the 66,993 systems that ended at <span class="math inline">\tau+2</span> show cross-splicing usually giving away the full additive 2. A final local-improvement pass would likely help.</li>
+<li>[reader’s sketch] A cleaner proof of Claim 1 exists. In any packing <span class="math inline">P</span>, the first <span class="math inline">k</span> items occupy total size <span class="math inline">S_k</span>. They therefore hit at least as many bins as the <span class="math inline">S_k</span>-prefix of the sorted bins needs, which is <span class="math inline">h_C(I_1\cup\dots\cup I_k)</span>. So <span class="math inline">\sum_{i\le k}h_P(I_i)\ge h_C(I_1\cup\dots\cup I_k)</span>, and <span class="math inline">\max_ih_P(I_i)\ge\lceil h_C/k\rceil</span>. The printed proof runs the same argument less directly.</li>
+</ul>
+<h3 id="errata-found-by-reading">Errata found by reading</h3>
+<ul>
+<li>None of substance.</li>
+</ul></section><section class="findings" aria-labelledby="findings"><h2 id="findings">Findings <span class="muted">1</span></h2><p class="small muted">Rows of the <a href="../method/findings.html">findings ledger</a> that concern this paper, with their verification (V-NN) and literature (L-NN) verdicts.</p><ol class="findings-list"><li><a class="fnum" href="../method/findings.html#f-160">#160</a><div class="fbody"><p class="claim">2006_06 and <a class="ref wl-P" href="../papers/P-2006_08_parallelism.html" title="Parallelism versus Memory Allocation in Pipelined Router Forwarding Engines">2006_08</a> both rebuild McNaughton's wrap-around rule; Graham's 1979 survey p.308 records it (and NP-hardness of min splits); neither cites it or each other <span class="fkind">connection/gem</span></p><p class="fstatus"><span class="sl">reported</span></p></div></li></ol></section><section class="connections" aria-labelledby="connections"><h2 id="connections">Connections</h2><figure class="minitl"><svg viewBox="0 0 640 90" role="img" aria-label="Connected papers by year"><line class="axis" x1="20" x2="620" y1="44" y2="44"/><line class="tick" x1="96.7" x2="96.7" y1="40" y2="48"/><text x="96.7" y="62">1970</text><line class="tick" x1="200.6" x2="200.6" y1="40" y2="48"/><text x="200.6" y="62">1980</text><line class="tick" x1="304.4" x2="304.4" y1="40" y2="48"/><text x="304.4" y="62">1990</text><line class="tick" x1="408.3" x2="408.3" y1="40" y2="48"/><text x="408.3" y="62">2000</text><line class="tick" x1="512.1" x2="512.1" y1="40" y2="48"/><text x="512.1" y="62">2010</text><line class="tick" x1="616.0" x2="616.0" y1="40" y2="48"/><text x="616.0" y="62">2020</text><a href="P-1979_03_scheduling_survey.html"><circle class="dot-m" cx="190.2" cy="34" r="3.2"><title>1979 · Optimization and approximation in deterministic sequencing and scheduling: a survey</title></circle></a><line class="self" x1="470.6" x2="470.6" y1="26" y2="62"/></svg><figcaption><span class="k k-m"></span>cited (Graham’s own references) <span class="k k-f"></span>found by the readers <span class="k k-ab"></span>strict uncited precedent (A/B)</figcaption></figure><div class="conn-group conn-cites"><h3>Cites (earlier papers it mentions) <span class="muted">1</span></h3><ul><li><a class="plink" href="P-1979_03_scheduling_survey.html"><span class="py">1979</span> <span class="tex-auto">Optimization and approximation in deterministic sequencing and scheduling: a survey</span></a> — <span class="why tex-auto">, [[<a class="ref wl-P" href="../papers/P-2006_08_parallelism.html" title="Parallelism versus Memory Allocation in Pipelined Router Forwarding Engines">P-2006_08_parallelism</a>]] — not cited, but both rebuild McNaughton's wrap-around rule (p.308) and its "minimizing the number of preemptions is … NP-hard" remark. (batch 31)</span></li></ul></div></section><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1979_03_scheduling_survey.html">Optimization and approximation in deterministic sequencing and scheduling: a survey</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">3</span></h3><ul><li><a class="wl wl-H" href="../zk/H-bell-labs-applied-origins.html">Problems that walked in: Bell Labs origins</a></li><li><a class="wl wl-H" href="../zk/H-combinatorial-algorithms.html">Combinatorial algorithms and generation</a></li><li><a class="wl wl-H" href="../zk/H-scheduling-and-worst-case-analysis.html">Scheduling and worst-case analysis of heuristics</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-locality-maximizing-placement-within-tau-plus-two.html">R-locality-maximizing-placement-within-tau-plus-two</a></li><li><a class="wl wl-R" href="../zk/R-mcnaughton-wrap-around-rule-with-at-most-m-minus-one-preemptions.html">R-mcnaughton-wrap-around-rule-with-at-most-m-minus-one-preemptions</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-item-bin-incidence-forest-and-cycle-elimination.html">T-item-bin-incidence-forest-and-cycle-elimination</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-borderline-open-problems-of-the-1979-scheduling-classification.html">Q-borderline-open-problems-of-the-1979-scheduling-classification</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">4</span></h3><ul><li><a class="wl wl-A" href="../zk/A-bhagwan.html">Ranjita Bhagwan</a></li><li><a class="wl wl-A" href="../zk/A-chung.html">Fan R. K. Chung</a></li><li><a class="wl wl-A" href="../zk/A-savage-s.html">Stefan Savage</a></li><li><a class="wl wl-A" href="../zk/A-voelker.html">Geoffrey M. Voelker</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-31.html">Batch 31</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

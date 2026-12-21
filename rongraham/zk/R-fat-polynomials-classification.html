@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fat polynomials classification · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-fat-polynomials-classification</span></p><h1>Fat polynomials classification</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1969_04_irreducibility.html">P-1969_04_irreducibility</a></dd></dl><p><strong>Statement.</strong> (Brown–Graham, Theorem 1.) For <span class="math inline">P\in\mathbb Z[x]</span> of degree <span class="math inline">d\ge1</span> let <span class="math inline">u_\pm</span> be the number of integers <span class="math inline">n</span> with <span class="math inline">P(n)=\pm1</span>, <span class="math inline">u=u_++u_-</span>, and <span class="math inline">f(P)=u-d</span> (the <em>fatness</em>). All polynomials in <span class="math inline">\mathfrak T(P)=\{\pm P(\pm x+b):b\in\mathbb Z\}</span> have the same fatness. If <span class="math inline">f(P)&gt;0</span> then <span class="math inline">u\le4</span>, <span class="math inline">d\le3</span>, <span class="math inline">f\le2</span>, and <span class="math inline">P</span> lies in exactly one of</p>
+<ul>
+<li><span class="math inline">\mathfrak T(x)</span>: <span class="math inline">u_+=u_-=1</span>, <span class="math inline">d=1</span>, <span class="math inline">f=1</span>;</li>
+<li><span class="math inline">\mathfrak T(x^2+x-1)</span>: <span class="math inline">u_+=u_-=2</span>, <span class="math inline">d=2</span>, <span class="math inline">f=2</span>;</li>
+<li><span class="math inline">\mathfrak T(x^3+2x^2-x-1)</span>: <span class="math inline">\{u_+,u_-\}=\{3,1\}</span>, <span class="math inline">d=3</span>, <span class="math inline">f=1</span>;</li>
+<li><span class="math inline">\mathfrak T(2x-1)</span>: <span class="math inline">u_+=u_-=1</span>, <span class="math inline">d=1</span>, <span class="math inline">f=1</span>;</li>
+<li><span class="math inline">\mathfrak T(2x^2-1)</span>: <span class="math inline">\{u_+,u_-\}=\{2,1\}</span>, <span class="math inline">d=2</span>, <span class="math inline">f=1</span>.</li>
+</ul>
+<p>(Corollary 1) A fat polynomial of degree 1 or 2 satisfies <span class="math inline">P(-x)=(-1)^dP(x-b)</span> for some integer <span class="math inline">b</span>.</p>
+<p><strong>Context.</strong> A polynomial cannot take the values <span class="math inline">\pm1</span> much more often than its degree; “<span class="math inline">(x-a_1)\cdots(x-a_d)+\varepsilon</span> has fatness at least 0”, and positive fatness is a finite list. [reader-computation] Confirmed by exhaustive search in coefficient boxes up to degree 5.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1969_04_irreducibility.html" title="An Irreducibility Criterion for Polynomials over the Integers">P-1969_04_irreducibility</a> pp.796–797 [pdf 2–3] — introduced, with proof</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>generalizes</code> → <a class="wl wl-R" href="../zk/R-irreducibility-from-prime-and-unit-values.html" title="Irreducibility from prime and unit values">R-irreducibility-from-prime-and-unit-values</a> — the classification is what turns the counting inequality into a criterion (<span class="math inline">f(Q)+f(R)\le4</span>).</li>
+<li><code>analogous-to</code> → <a class="wl wl-O" href="../zk/O-fibonacci-numbers.html" title="Fibonacci numbers">O-fibonacci-numbers</a> — the extremal polynomial <span class="math inline">x^2+x-1</span> is the characteristic polynomial of the Fibonacci recurrence read backwards (<span class="math inline">x\mapsto-x</span> gives <span class="math inline">x^2-x-1</span>); whether the unit values <span class="math inline">Q(-2),\dots,Q(1)</span> have a Fibonacci explanation is not known to the reader.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1969_04_irreducibility.html">An Irreducibility Criterion for Polynomials over the Integers</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">2</span></h3><ul><li><a class="wl wl-H" href="../zk/H-fibonacci-and-linear-recurrences.html">Fibonacci numbers and linear recurrences</a></li><li><a class="wl wl-H" href="../zk/H-polynomials-over-the-integers.html">Integer polynomials through their value sequences</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-irreducibility-from-prime-and-unit-values.html">R-irreducibility-from-prime-and-unit-values</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-counting-unit-values-of-factors.html">T-counting-unit-values-of-factors</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-brown-ws.html">W. S. Brown</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-03.html">Batch 03</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ramsey theorem as parameter set corollary · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-ramsey-theorem-as-parameter-set-corollary</span></p><h1>Ramsey theorem as parameter set corollary</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1971_04_n_ramsey.html">P-1971_04_n_ramsey</a></dd></dl><p><strong>Statement.</strong> (Graham–Rothschild 1971, Cor. 11.) Ramsey’s theorem for <span class="math inline">k</span>-subsets of a finite set follows from the parameter-set theorem with <span class="math inline">A=\{0,1\}</span>, <span class="math inline">B=\{0\}</span>, <span class="math inline">H=\{e\}</span>.</p>
+<p><strong>Proof idea</strong> (pp.287–288 [pdf 31–32]). With these choices a <span class="math inline">k</span>-parameter set of <span class="math inline">A^n</span> is a family of <span class="math inline">k</span> disjoint nonempty subsets <span class="math inline">S_1,\dots,S_k</span> of <span class="math inline">[n]</span>. Given an <span class="math inline">r</span>-colouring of the <span class="math inline">k</span>-subsets of <span class="math inline">[n]</span>, colour the parameter set by the colour of <span class="math inline">\{\min S_1,\dots,\min S_k\}</span>. A monochromatic <span class="math inline">l</span>-parameter set with blocks <span class="math inline">T_1,\dots,T_l</span> gives the <span class="math inline">l</span>-set <span class="math inline">\{\min T_1,\dots,\min T_l\}</span>: each of its <span class="math inline">k</span>-subsets is the set of minima of some <span class="math inline">k</span>-parameter subset (choose single blocks), so it is monochromatic.</p>
+<p><strong>Context.</strong> In the outline <a class="ref wl-P" href="../papers/P-1970_07_ramsey_sets.html" title="Ramsey&#x27;s Theorem for n-Parameter Sets: an Outline">1970_07</a> this was an open question (“the original theorem of Ramsey … does not appear as a corollary”); the announcement <a class="ref wl-P" href="../papers/P-1969_03_ramsey_arrays.html" title="Ramsey&#x27;s Theorem for n-Dimensional Arrays">1969_03</a> noted only that the unions corollary is its nearest relative. So the paper titled “Ramsey’s theorem for <span class="math inline">n</span>-parameter sets” contains Ramsey’s theorem only in its final version.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1971_04_n_ramsey.html" title="Ramsey&#x27;s Theorem for n-Parameter Sets">P-1971_04_n_ramsey</a> Cor. 11, pp.287–288 [pdf 31–32] — proved</li>
+<li><a class="wl wl-P" href="../papers/P-1971_06_finite_ramsey.html" title="A Survey of Finite Ramsey Theorems">P-1971_06_finite_ramsey</a> p.26 [pdf 6] — the arrow (KPS) → (S) of Diagram 1; drawn separately from (GLR) → (S) because the two derivations “are essentially different”</li>
+<li><a class="wl wl-P" href="../papers/P-1972_09_ramsey_categories.html" title="Ramsey&#x27;s Theorem for a Class of Categories">P-1972_09_ramsey_categories</a> Corollary 1, pp.427–428 [pdf 11–12] — Ramsey’s theorem as the simplest instance of the category theorem (<span class="math inline">A=B</span>, <span class="math inline">P</span> identity, <span class="math inline">M</span> adjoins a top element, <span class="math inline">t=1</span>); “the usual proof of Ramsey’s Theorem emerges” (batch 06)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>answers</code> → <a class="wl wl-Q" href="../zk/Q-is-ramseys-theorem-a-parameter-set-corollary.html" title="Is ramseys theorem a parameter set corollary">Q-is-ramseys-theorem-a-parameter-set-corollary</a> — yes, without any enlargement of the theorem.</li>
+<li><code>special-case-of</code> → <a class="wl wl-R" href="../zk/R-ramsey-theorem-for-parameter-sets.html" title="Ramsey theorem for parameter sets">R-ramsey-theorem-for-parameter-sets</a> — the specialization above.</li>
+<li><code>analogous-to</code> ← <a class="wl wl-R" href="../zk/R-affine-and-projective-forms-of-rota-conjecture-are-equivalent.html" title="Affine and projective forms of rota conjecture are equivalent">R-affine-and-projective-forms-of-rota-conjecture-are-equivalent</a> — two different derivations of classical Ramsey from the new machinery: there as a corollary of the parameter-set theorem, here as the same induction scheme (Theorem 3′) run on subset lattices. (batch 04)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1971_04_n_ramsey.html">Ramsey's Theorem for n-Parameter Sets</a></li><li><a class="wl wl-P" href="../papers/P-1972_09_ramsey_categories.html">Ramsey's Theorem for a Class of Categories</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-ramsey-theory.html">Ramsey theory</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">3</span></h3><ul><li><a class="wl wl-R" href="../zk/R-affine-and-projective-forms-of-rota-conjecture-are-equivalent.html">R-affine-and-projective-forms-of-rota-conjecture-are-equivalent</a></li><li><a class="wl wl-R" href="../zk/R-dual-ramsey-theorem-for-partitions.html">R-dual-ramsey-theorem-for-partitions</a></li><li><a class="wl wl-R" href="../zk/R-ramsey-theorem-for-parameter-sets.html">R-ramsey-theorem-for-parameter-sets</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-is-ramseys-theorem-a-parameter-set-corollary.html">Q-is-ramseys-theorem-a-parameter-set-corollary</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-implication-diagram-of-finite-ramsey-theorems.html">O-implication-diagram-of-finite-ramsey-theorems</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-04.html">Batch 04</a> · <a href="../method/batch-06.html">Batch 06</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

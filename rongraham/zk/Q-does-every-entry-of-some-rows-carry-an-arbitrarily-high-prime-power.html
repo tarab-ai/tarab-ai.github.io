@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does every entry of some rows carry an arbitrarily high prime power · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-does-every-entry-of-some-rows-carry-an-arbitrarily-high-prime-power</span></p><h1>Does every entry of some rows carry an arbitrarily high prime power</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1976_09_prime_factors.html">P-1976_09_prime_factors</a></dd><dt>status</dt><dd>open</dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1976_09_prime_factors.html" title="On the prime factors of $\binom nk$">1976_09</a> p.351 [pdf 4].) “Similarly, if <span class="math inline">F(n)</span> denotes the largest integer so that for all <span class="math inline">k</span>, <span class="math inline">1\le k&lt;n</span>, <span class="math inline">\binom nk</span> is divisible by the <span class="math inline">F(n)</span>-th power of some prime, then it is quite likely that <span class="math inline">\overline{\lim}\,F(n)=\infty</span>, but we have not proved this.”</p>
+<p><strong>Context.</strong> <span class="math inline">F(n)\ge2</span> means no entry of row <span class="math inline">n</span> (other than the ends) is squarefree. For <span class="math inline">n=p^m</span> the prime <span class="math inline">p</span> takes care of every <span class="math inline">k</span> except multiples of <span class="math inline">p^{m-1}</span>, where another prime must help; that needs many carries of <span class="math inline">k=jp^{m-1}</span> in a second base — the simultaneous-digits difficulty of <a class="ref wl-P" href="../papers/P-1975_03_prime_factors.html" title="On the prime factors of $\binom{2n}{n}$">1975_03</a>.</p>
+<p>[reader-computation <code>check_76_09</code>] For <span class="math inline">n\le3000</span>: <span class="math inline">F(n)=1</span> for 2441 values of <span class="math inline">n</span>, <span class="math inline">2</span> for 538, <span class="math inline">3</span> for 20; records <span class="math inline">F(9)=2</span>, <span class="math inline">F(256)=3</span>; <span class="math inline">F(2^m)=1,1,2,2,2,2,3,2,2,3,3</span> for <span class="math inline">m=2,\dots,12</span>. No <span class="math inline">n\le3000</span> has <span class="math inline">F(n)\ge4</span>.</p>
+<p>[external — verify] This is listed among Erdős’s problems (the function is usually called <span class="math inline">S(n)</span> there); the reader does not know its current status.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1976_09_prime_factors.html" title="On the prime factors of $\binom nk$">P-1976_09_prime_factors</a> p.351 [pdf 4] — posed</li>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> p.72 [pdf 68] — restated with <span class="math inline">S(n)</span> for the 1976 <span class="math inline">F(n)</span>: “if <span class="math inline">S(n)</span> denotes the largest integer so that for all <span class="math inline">k</span>, <span class="math inline">1\le k&lt;n</span>, <span class="math inline">\binom nk</span> is divisible by the <span class="math inline">S(n)</span>th power of some prime, then it is quite likely that <span class="math inline">\limsup S(n)=\infty</span> although this is not known at present.” [reader-computation <code>check_80_11_squarefree_rows</code>] extends the <a class="ref" href="../method/batch-10.html">batch-10</a> table: <span class="math inline">S(n)\ge4</span> first at <span class="math inline">n=4375=5^4\cdot7</span> (then, one-off, <span class="math inline">6561,8192,13122,13125,15625</span>), and <span class="math inline">S(n)\ge5</span> holds at <span class="math inline">n=177152=2^{10}\cdot173</span> (one-off search to <span class="math inline">2\cdot10^6</span>: this is the first, then <span class="math inline">354304,524288,531456,1048576</span>). So <span class="math inline">S</span> does grow: first values <span class="math inline">256</span>, <span class="math inline">4375</span>, <span class="math inline">177152</span> for <span class="math inline">S\ge3,4,5</span> (batch 14)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-small-prime-and-large-prime-parts-of-a-binomial-coefficient.html" title="Small prime and large prime parts of a binomial coefficient">O-small-prime-and-large-prime-parts-of-a-binomial-coefficient</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-integers-with-small-digits-in-three-or-more-bases.html" title="Integers with small digits in three or more bases">Q-integers-with-small-digits-in-three-or-more-bases</a> — both ask for control of the digits of one integer in several bases at once.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1976_09_prime_factors.html" title="On the prime factors of $\binom nk$">P-1976_09_prime_factors</a></li>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> — restated in the Erdős–Graham problem book, p.72 [pdf 68] (batch 14)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1976_09_prime_factors.html">On the prime factors of $\binom nk$</a></li><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

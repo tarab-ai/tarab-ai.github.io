@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V-07: verification of FINDINGS #151 (+#171†, #209†), #152/#165, #153, #162, #163, #164, #169/#186, #182 (+#183†), #184, #185 · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a class="here" href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#151-with-171-209-a-juggling-reading-of-the-poset-drop-polyno">#151 (with #171†, #209†): a juggling reading of the poset drop polynomial</a></li><li class="l2"><a href="#152-165-finding-favorites-i-and-the-sakswerman-connection">#152 / #165: finding favorites (i), and the Saks–Werman connection</a></li><li class="l2"><a href="#185-2010-04-theorem-6-is-false-for-odd-n">#185: 2010_04 Theorem 6 is false for odd n</a></li><li class="l2"><a href="#153-ap-index-sets-and-equal-length-closed-trail-decompositio">#153: AP index sets and equal-length closed-trail decompositions (Balister)</a></li><li class="l2"><a href="#162-2007-01s-double-transitivity-and-1983-05">#162: 2007_01’s double transitivity and 1983_05</a></li><li class="l2"><a href="#163-is-16-best">#163: “Is 16 best?”</a></li><li class="l2"><a href="#164-chungerdosspencer-g-and-the-2006-09-biclique-star-reduct">#164: Chung–Erdős–Spencer α(G) and the 2006_09 biclique-star reduction</a></li><li class="l2"><a href="#169-186-optimal-jumping-and-2009-01s-optimal-n-progressions">#169 / #186: optimal jumping and 2009_01’s optimal n-progressions</a></li><li class="l2"><a href="#182-with-183-2010-01-and-the-smallest-cube-forcing-a-monochr">#182 (with #183†): 2010_01 and the smallest cube forcing a monochromatic planar K₄</a></li><li class="l2"><a href="#184-with-183-1983-05-lemma-4-necklaces-and-the-2010-08-fixed">#184 (with #183†): 1983_05 Lemma 4 / necklaces and the 2010_08 fixed stacks</a></li><li class="l2"><a href="#slow-run-slow">Slow run (<code>--slow</code>)</a></li><li class="l2"><a href="#what-did-not-complete">What did not complete</a></li><li class="l2"><a href="#background-processes">Background processes</a></li></ol></details></nav><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Method</a> · <span class="mono">zk/_verify/V-07.md</span></p><h1>V-07: verification of FINDINGS #151 (+#171†, #209†), #152/#165, #153, #162, #163, #164, #169/#186, #182 (+#183†), #184, #185</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p>
+<p>Verifier V-07. Checks: <code><a class="ref" href="../code/V-07-checks.html">_verify/V-07-checks.py</a></code> (stdlib only). The default run takes about 3 s and ends with <code>PASS: V-07 checks completed (...)</code>. <code>--slow</code> adds f₁ up to n = 19, de Bruijn AP searches for (q,n) = (2,7) and (5,3), and a 300 s local search for the self-crossing 4-cycle on Q₆ (results at the end). Scratch files (page renders) use the prefix <code>v07_</code> in the session scratchpad.</p>
+<p>Page images checked:</p>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2004_05_juggling.html" title="Juggling Patterns, Passing, and Posets">2004_05</a>: pp.113 and 115 [pdf 15, 17] (OCR paper);</li>
+<li><a class="ref wl-P" href="../papers/P-2010_01_cube.html" title="Some Ramsey-type results for the n-cube">2010_01</a>: p.193 [pdf 5];</li>
+<li><a class="ref wl-P" href="../papers/P-2010_04_liar.html" title="How to play the majority game with a liar">2010_04</a> (preprint): p.12 [pdf 12].</li>
+</ul>
+<p>Everything else was checked in born-digital text layers. All computations are my own code, written from the papers’ definitions. None of the readers’ scripts were imported or re-run.</p>
+<hr />
+<h2 id="151-with-171-209-a-juggling-reading-of-the-poset-drop-polyno">#151 (with #171†, #209†): a juggling reading of the poset drop polynomial</h2>
+<p><strong>Restatement.</strong></p>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2004_05_juggling.html" title="Juggling Patterns, Passing, and Posets">2004_05</a> p.113 [pdf 15], image checked: “we don’t as yet have a juggling interpretation for permutations on posets.”</li>
+<li>Theorem 12, p.115 [pdf 17], image checked: Σ_k δ_P(k) C(b+k, n) = χ_{G_P}(b). Here a drop of π means π(x) &lt; x in P (p.114).</li>
+<li><a class="ref wl-P" href="../papers/P-1994_02_poset.html" title="A Note on the Binomial Drop Polynomial of a Poset">1994_02</a> remark 4, p.325 [pdf 5]: “we can give a natural interpretation of (1) as counting ‘site swap’ juggling patterns for certain ‘time’ posets … we are still not able to do this for an arbitrary poset.”</li>
+<li>The reader’s claim:
+<ul>
+<li>Order P×ℤ lexicographically (period index first, then P).</li>
+<li>Patterns are bijections f(x,i) = (σ(x), i+ℓ(x)) with f(z) &gt; z for every z.</li>
+<li>Balls = Σℓ.</li>
+<li>The number of patterns with at most b balls is χ_{G_P}(b).</li>
+</ul></li>
+</ul>
+<p><strong>Premise.</strong> Correct. <a class="ref wl-P" href="../papers/P-2004_05_juggling.html" title="Juggling Patterns, Passing, and Posets">2004_05</a> states the question as open, and so do <a class="ref wl-P" href="../papers/P-1994_01_juggling.html" title="Juggling Drops and Descents">1994_01</a> pp.518–519 and <a class="ref wl-P" href="../papers/P-1994_02_poset.html" title="A Note on the Binomial Drop Polynomial of a Poset">1994_02</a>. No later corpus paper (<a class="ref wl-P" href="../papers/P-2008_03_primitive_juggling.html" title="Primitive Juggling Sequences">2008_03</a>, <a class="ref wl-P" href="../papers/P-2010_03_multiplex.html" title="Enumerating (multiplex) juggling sequences">2010_03</a>, <a class="ref wl-P" href="../papers/P-2010_05_euler.html" title="A symmetrical Eulerian identity">2010_05</a>, <a class="ref wl-P" href="../papers/P-2010_06_bubble.html" title="Descent polynomials for permutations with bounded drop size">2010_06</a>, <a class="ref wl-P" href="../papers/P-2017_02_drop_poly.html" title="The drop polynomial of a weighted digraph">2017_02</a>) gives a poset juggling reading. <a class="ref wl-P" href="../papers/P-2017_02_drop_poly.html" title="The drop polynomial of a weighted digraph">2017_02</a> only recalls the juggling motivation.</p>
+<p><strong>Independent derivation.</strong></p>
+<ul>
+<li><em>Proof check.</em> Fix σ, and let r = #{x : x &lt;_P σ(x)}. Exactly n−r points need ℓ ≥ 1. Stars and bars gives C(b+r, n) lap vectors with Σℓ ≤ b (this is also 0 when b+r &lt; n). Then r(σ) = drops(σ⁻¹), and summing over σ gives Theorem 12. All steps are correct.</li>
+<li><em>Computation by a different algorithm</em> (<code>c151</code>).
+<ul>
+<li>P×ℤ is linearised as a timeline t = x + n·i along a linear extension.</li>
+<li>I enumerate height vectors h_x ≥ 1 site-swap style, test landing-residue bijectivity and the order condition f(z) &gt; z directly, and count balls as Σh/n.</li>
+<li>χ is computed by brute-force colouring.</li>
+<li>Result: equality in all 160 (poset, b) cases (random posets with n ≤ 5, b ≤ 3, including the antichain and the chain).</li>
+<li>The double chain gives b<sup>n(b−1)</sup>n for n ≤ 3 and b ≤ 4.</li>
+</ul></li>
+<li><em>Is “balls” well defined?</em> For any down-set cut of P×ℤ, the number of arrows crossing it equals Σℓ. This is proved by f(z) &gt; z, f bijective, and finite symmetric difference of cuts, and checked on 200 random patterns × all down-sets. So “number of balls” is intrinsic, as it must be for a juggling reading.</li>
+</ul>
+<p><strong>Attacks.</strong></p>
+<ol type="1">
+<li><em>Trivial or tautological?</em> It is exactly the 1994 chain argument (“add n at each drop”, <a class="ref wl-P" href="../papers/P-2004_05_juggling.html" title="Juggling Patterns, Passing, and Posets">2004_05</a> Thm 5) transplanted to P×ℤ. That is a point in its favour as the “natural” generalisation, and the chain and double chain are recovered. The only convention change is no zero throws with ≤ b balls (instead of zeros allowed with &lt; b balls). For a chain the two are equivalent via h ↦ h−1, but for a general P a “zero throw” has no meaning.</li>
+<li><em>Is it what the authors wanted?</em> <a class="ref wl-P" href="../papers/P-1994_02_poset.html" title="A Note on the Binomial Drop Polynomial of a Poset">1994_02</a> says “for certain ‘time’ posets”. So they had readings when the time poset itself is nice. The reader’s move is to take P×ℤ as the time poset for every P. Whether this is “natural” is a judgement call, but it does satisfy the literal request, and the double-chain example of <a class="ref wl-P" href="../papers/P-2004_05_juggling.html" title="Juggling Patterns, Passing, and Posets">2004_05</a> p.113 is literally the case P = double chain.</li>
+<li><em><a class="ref wl-P" href="../papers/P-2004_05_juggling.html" title="Juggling Patterns, Passing, and Posets">2004_05</a>’s count.</em> It says “b<sup>n(b−1)</sup>n patterns with b objects”. Under this model the count is for <strong>at most</strong> b balls with no empty hands, so the reader’s erratum stands as a precision fix.</li>
+</ol>
+<p><strong>Verdict: CONFIRMED.</strong></p>
+<ul>
+<li>The statement holds for every finite poset, and the proof is two lines from Theorem 12 (or directly from the <a class="ref wl-P" href="../papers/P-1994_02_poset.html" title="A Note on the Binomial Drop Polynomial of a Poset">1994_02</a> colouring proof).</li>
+<li>The judgement element is only whether “juggling on P×ℤ” counts as the interpretation the authors had in mind.</li>
+</ul>
+<p><strong><a class="ref" href="../method/findings.html#f-171">#171</a>† (Ferrers permanents, <a class="ref wl-P" href="../papers/P-2008_03_primitive_juggling.html" title="Primitive Juggling Sequences">2008_03</a>).</strong></p>
+<ul>
+<li>The drop board {(x,y) : y &lt;_P x} is a Ferrers board (up to row/column order) iff the strict down-sets are nested, i.e. iff P is an <strong>interval order</strong> (2+2-free).</li>
+<li><code>c171</code> confirms this equivalence on 300 random posets; 23 of them are not interval orders.</li>
+<li>So the Ferrers/rook route reaches only interval orders. This is the Goldman–Joichi–White territory already cited in <a class="ref wl-P" href="../papers/P-1994_02_poset.html" title="A Note on the Binomial Drop Polynomial of a Poset">1994_02</a>’s note added in proof.</li>
+<li><a class="ref" href="../method/findings.html#f-151">#151</a> supersedes it for arbitrary P. Feasibility: <strong>not needed; limited to interval orders.</strong></li>
+</ul>
+<p><strong><a class="ref" href="../method/findings.html#f-209">#209</a>† (inflated Eulerian / lecture-hall).</strong> This concerns the chain with bounded maxdrop (<a class="ref wl-P" href="../papers/P-2010_06_bubble.html" title="Descent polynomials for permutations with bounded drop size">2010_06</a>’s “why” question). It has no bearing on the arbitrary-poset question. Its own merits are left to <a class="ref" href="../method/V-08.html">V-08</a>, which has <a class="ref" href="../method/findings.html#f-209">#209</a> in its list.</p>
+<p><strong>Novelty hint:</strong> possibly-new. It is the obvious generalisation, so it may appear in the juggling-and-posets literature after 1994 (Ehrenborg–Readdy, Steingrímsson) [external — verify].</p>
+<p><strong>Evidence:</strong> <code>c151</code>, <code>c171</code>; <a class="ref wl-P" href="../papers/P-2004_05_juggling.html" title="Juggling Patterns, Passing, and Posets">2004_05</a> pp.113, 115 images.</p>
+<hr />
+<h2 id="152-165-finding-favorites-i-and-the-sakswerman-connection">#152 / #165: finding favorites (i), and the Saks–Werman connection</h2>
+<p><strong>Restatement.</strong></p>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2003_05_favorites.html" title="Finding Favorites">2003_05</a> p.13, question (i): “Is it true that for all odd n ≥ 1, f₁(n) = f(n) = n − w₂(n)? Computation shows this is true for n ≤ 45.”</li>
+<li>Theorem 1 (p.2) gives n − 2√n ≤ f₁(n) ≤ f(n) ≤ n − w₂(n) for odd n.</li>
+<li>Here f allows any number of bad values, f₁ allows one, and a strict majority holds the good value.</li>
+<li><a class="ref wl-P" href="../papers/P-2007_09_oblivious.html" title="Oblivious and Adaptive Strategies for the Majority and Plurality Problems">2007_09</a> p.147 (same four authors): for k = 2 colours, “n − w₂(n) color comparisons are necessary and sufficient in the worst case” to find a ball of the majority colour or decide there is none. It cites Alonso–Reingold–Schott 1993 [5], Saks–Werman 1991 [19] and Wiener 2002 [22].</li>
+</ul>
+<p><strong>Premise and the exact connection.</strong> The two problems coincide exactly for odd n:</p>
+<ul>
+<li>The query is the same (“same colour?”).</li>
+<li>The goal is the same (exhibit a majority-colour ball).</li>
+<li>With two colours and odd n a strict majority always exists, so the promise costs nothing and the “no majority” branch never arises.</li>
+<li>So the Saks–Werman lower bound gives f₁(n) ≥ n − w₂(n), and with Theorem 1, f₁(n) = f(n) = n − w₂(n) for every odd n.</li>
+<li><a class="ref wl-P" href="../papers/P-2003_05_favorites.html" title="Finding Favorites">2003_05</a> does not cite Saks–Werman (its refs are Alon, Chung, Du–Hwang, Floyd–Knuth, Knuth ×2, LPS, Prachar, Taylor–Zwicker). <a class="ref wl-P" href="../papers/P-2007_09_oblivious.html" title="Oblivious and Adaptive Strategies for the Majority and Plurality Problems">2007_09</a> quotes the theorem without remarking that it closes 2003 (i).</li>
+<li>Roles:
+<ul>
+<li>Saks–Werman: the lower bound (Combinatorica 1991).</li>
+<li>Alonso–Reingold–Schott: a short proof (IPL 1993).</li>
+<li>Wiener: another proof.</li>
+<li>The upper bound is the same binary-carry merging as <a class="ref wl-P" href="../papers/P-2003_05_favorites.html" title="Finding Favorites">2003_05</a> / Taylor–Zwicker [external — verify for attributions].</li>
+</ul></li>
+</ul>
+<p><strong>Independent derivation</strong> (<code>c152</code>).</p>
+<ul>
+<li>Exact game on states = multisets of components (a, b), the two colour classes of each comparison component. This is a different encoding from the reader’s discrepancy game.</li>
+<li>The closed-form win test was checked against brute force over orientations (3000 random states).</li>
+<li>Result: f₁(n) = n − w₂(n) for all odd n ≤ 15 (≤ 19 with <code>--slow</code>).</li>
+</ul>
+<p><strong>Attacks.</strong></p>
+<ul>
+<li><em>Does f’s “many bad values” break the equivalence?</em> No: f ≥ f₁ ≥ n − w₂(n) ≥ f.</li>
+<li><em>Even n.</em> The authors also “believe” f(n+1) = f(n) for odd n (after Lemma 5). The promise matters here.
+<ul>
+<li>My game gives f₁(n+1) = n − w₂(n) for every odd n with n+1 ≤ 14 (≤ 18 with <code>--slow</code>).</li>
+<li>Together with f(n+1) ≤ f(n) (Lemma 5) and f(n) = n − w₂(n), this settles the even-n belief for n+1 ≤ 14, computationally. A general proof is not given here.</li>
+</ul></li>
+</ul>
+<p><strong>Verdict: CONFIRMED</strong> (for odd n, the whole of question (i)). The even-n companion belief is verified only up to 14 (18 slow).</p>
+<p><strong>Novelty hint:</strong> likely-known. The theorem is classical and quoted in the corpus. Only the remark “this closes 2003 (i)” is unrecorded in the corpus.</p>
+<p><strong>Evidence:</strong> <code>c152</code>; <a class="ref wl-P" href="../papers/P-2003_05_favorites.html" title="Finding Favorites">2003_05</a> pp.2, 13; <a class="ref wl-P" href="../papers/P-2007_09_oblivious.html" title="Oblivious and Adaptive Strategies for the Majority and Plurality Problems">2007_09</a> p.147.</p>
+<hr />
+<h2 id="185-2010-04-theorem-6-is-false-for-odd-n">#185: 2010_04 Theorem 6 is false for odd n</h2>
+<p><strong>Restatement.</strong> <a class="ref wl-P" href="../papers/P-2010_04_liar.html" title="How to play the majority game with a liar">2010_04</a> (preprint p.12 [pdf 12], image checked; the same statement is in 2007_06) states:</p>
+<blockquote>
+<p>Theorem 6: in the oblivious Majority game with binary labels and ≤ t lies, q* = ⌈(t+½)n⌉, for both parities.</p>
+</blockquote>
+<p>The reader says this is false for odd n. For n = 3, asking one pair 2t+1 times wins, against the paper’s 3t+2.</p>
+<p><strong>Independent derivation</strong> (<code>c185</code>). Brute force: a query multigraph wins iff, for every answer vector, all labellings within t lies share a majority element (or all tie, for even n).</p>
+<ul>
+<li>n = 3: q* = 2t+1 exactly for t = 1, 2. The single pair repeated 2t+1 times wins, and every multigraph with 2t edges loses. The paper gives 5 and 8.</li>
+<li>n = 5, t = 1: q* = 6 exactly. K₄ on four elements plus one element aside wins, and all 2002 five-edge multigraphs lose. The paper gives 8.</li>
+<li>n = 4, t = 1: q* = 6 = Theorem 6. Even n is fine.</li>
+<li>General odd n: setting one element aside and using the paper’s own even construction gives ≤ (t+½)(n−1). If the n−1 are balanced, the aside element is the majority; otherwise their majority is.</li>
+</ul>
+<p><strong>Where the proof fails.</strong> In the lower bound A picks v of degree ≤ 2t and splits the rest “as equally as possible”. For odd n, the rest are exactly balanced, so v is a majority element whatever its label, and Q just names v. Equivalently, for n = 3, v is any vertex not in the repeated pair.</p>
+<p><strong>Verdict: CONFIRMED.</strong></p>
+<ul>
+<li>Theorem 6 is false for every odd n ≥ 3 and every t ≥ 1.</li>
+<li>Corrected statements:
+<ul>
+<li>q*(3) = 2t+1;</li>
+<li>q*(5) = 6 at t = 1;</li>
+<li>q*(odd n) ≤ ⌈(t+½)(n−1)⌉;</li>
+<li>the exact odd-n value in general is open.</li>
+</ul></li>
+</ul>
+<p><strong>Novelty hint:</strong> possibly-new erratum (the paper and its conference version both carry it; I found no corpus correction).</p>
+<p><strong>Evidence:</strong> <code>c185</code>; <a class="ref wl-P" href="../papers/P-2010_04_liar.html" title="How to play the majority game with a liar">2010_04</a> p.12–13.</p>
+<hr />
+<h2 id="153-ap-index-sets-and-equal-length-closed-trail-decompositio">#153: AP index sets and equal-length closed-trail decompositions (Balister)</h2>
+<p><strong>Restatement.</strong></p>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2004_01_de_bruijn.html" title="Generalized de Bruijn Cycles">2004_01</a> §6 p.24 asks which index sets are valid: “A simpler problem is the case of index sets which are arithmetic progressions: the question of decomposing de Bruijn graphs into cycles is a natural one.”</li>
+<li>The reader’s claims:
+<ul>
+<li>For I = AP(n,d) and g = gcd(d, qⁿ), an I-cycle is exactly a decomposition of the arcs of B(q, n−1) into g closed trails of length L = qⁿ/g.</li>
+<li>Balister’s closed-trail theorems might reduce this to the loop obstruction.</li>
+</ul></li>
+</ul>
+<p><strong>Premise.</strong></p>
+<ul>
+<li>The equivalence is right, and <a class="ref wl-P" href="../papers/P-2004_01_de_bruijn.html" title="Generalized de Bruijn Cycles">2004_01</a>’s own sentence already points at it.</li>
+<li>It is stated explicitly in the corpus. <a class="ref wl-P" href="../papers/P-2014_03_combs.html" title="De Bruijn sequences with varying combs">2014_03</a> (Alhakim–Butler–Graham), Observation 2 and 3, pp.4–5, gives the equivalence and the count (2<sup>k−1)!·2</sup>{(n−k)(2^k−1)} of sequences per decomposition, for q = 2 and step 2^k. Their “circuits” are closed trails, as their Figure 1 uses the loop at 00.</li>
+<li>Theorem 4 there constructs decompositions only for n &lt; L ≤ 2n (q = 2).</li>
+</ul>
+<p><strong>Independent derivation</strong> (<code>c153</code>).</p>
+<ul>
+<li><ol type="a">
+<li>Direct brute force of I-cycles agrees with a closed-trail decomposition search on every AP for (q,n) = (2,2), (2,3), (3,2).</li>
+</ol></li>
+<li>(b) The constructive direction: interleaving any decomposition found gives a valid I-cycle (asserted for every positive case).</li>
+<li>(c) The obstruction is <strong>L ≤ n</strong>, not just “the loop”.
+<ul>
+<li>A closed trail of length L ≤ n whose cyclic word contains aⁿ is constant, so it repeats an arc.</li>
+<li>Every valid case found has L &gt; n, and every L &gt; n case tested is valid:
+<ul>
+<li>q = 2, n ≤ 6;</li>
+<li>(3,3);</li>
+<li>(4,2);</li>
+<li>(4,3);</li>
+<li>with <code>--slow</code>, also (2,7) and (5,3); see the end of this file.</li>
+</ul></li>
+<li>This matches all printed results: Thm 2.1 (n = 2: L ≠ 2), Prop 2.2 (L = n invalid), Prop 2.4 (L = 8r³ &gt; 3), and <a class="ref wl-P" href="../papers/P-2014_03_combs.html" title="De Bruijn sequences with varying combs">2014_03</a>’s table.</li>
+</ul></li>
+</ul>
+<p><strong>Attacks.</strong></p>
+<ol type="1">
+<li><em>Balister.</em> The cited use in <a class="ref wl-P" href="../papers/P-2004_01_de_bruijn.html" title="Generalized de Bruijn Cycles">2004_01</a> §5 is for the complete digraph with loops. Balister’s packing theorems are for complete (symmetric) digraphs [external — verify]. The de Bruijn graph has out-degree q, so nothing transfers as stated. The “reduction to the loop obstruction” is a hypothesis, not a consequence.</li>
+<li><em>Is it new?</em> No. The equivalence is in the corpus (<a class="ref wl-P" href="../papers/P-2014_03_combs.html" title="De Bruijn sequences with varying combs">2014_03</a> Obs. 2). Only the conjecture “AP(n,d) is q-valid iff qⁿ/gcd(d,qⁿ) &gt; n” goes beyond it, and it is supported by computation.</li>
+</ol>
+<p><strong>Verdict: WEAKER.</strong></p>
+<ul>
+<li>The equivalence holds, but it is already <a class="ref wl-P" href="../papers/P-2014_03_combs.html" title="De Bruijn sequences with varying combs">2014_03</a> Observation 2 (and implicit in <a class="ref wl-P" href="../papers/P-2004_01_de_bruijn.html" title="Generalized de Bruijn Cycles">2004_01</a> p.24).</li>
+<li>The Balister route is unsupported.</li>
+<li>What survives as new is the data-backed conjecture: AP valid iff L &gt; n, where L ≤ n is exactly the loop obstruction. It is proved necessary here and verified sufficient in all cases tested. <a class="ref wl-P" href="../papers/P-2014_03_combs.html" title="De Bruijn sequences with varying combs">2014_03</a> Thm 4 covers only n &lt; L ≤ 2n, q = 2.</li>
+</ul>
+<p><strong>Novelty hint:</strong> the equivalence is likely-known (in the corpus). For the iff-conjecture, can’t-tell.</p>
+<p><strong>Evidence:</strong> <code>c153</code>; <a class="ref wl-P" href="../papers/P-2004_01_de_bruijn.html" title="Generalized de Bruijn Cycles">2004_01</a> p.24; <a class="ref wl-P" href="../papers/P-2014_03_combs.html" title="De Bruijn sequences with varying combs">2014_03</a> pp.3–5.</p>
+<hr />
+<h2 id="162-2007-01s-double-transitivity-and-1983-05">#162: 2007_01’s double transitivity and 1983_05</h2>
+<p><strong>Restatement.</strong></p>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2007_01_elmsley.html" title="The Solutions to Elmsley&#x27;s Problem">2007_01</a> p.26 (Math Horizons): “We believe the group is doubly transitive on the pairs {0,2n−1}, {1,2n−2}, …, {n−1,n}.” The group is ⟨I,O⟩, generated by the perfect in and out shuffles of 2n cards, positions 0..2n−1.
+<ul>
+<li>O: x ↦ 2x mod (2n−1), with 2n−1 fixed.</li>
+<li>I: x ↦ 2x+1 mod (2n+1).</li>
+<li>Both commute with x ↦ 2n−1−x, so they act on the n central pairs.</li>
+</ul></li>
+<li>The reader’s claims:
+<ul>
+<li>The belief follows from DGK 1983 (image on pairs S_n, A_n, PGL(2,5) at 12, M₁₂ at 24) except at powers of 2.</li>
+<li>It fails at 16, 32 and 64.</li>
+</ul></li>
+</ul>
+<p><strong>Independent derivation</strong> (<code>c162</code>, orbit computation on ordered pairs).</p>
+<ul>
+<li>The action on pairs is 2-transitive for every 2n in [4, 100] except 16, 32, 64. It is 2-transitive at 4 and 8.</li>
+<li>For 2n = 2^k: |G| = k·2^k. The complement x ↦ 2n−1−x lies in G and fixes every pair, so |Ḡ| = k·2^{k−1} (computed for k = 3..7).</li>
+<li>k·2^{k−1} &lt; n(n−1) = 2<sup>{k−1}(2</sup>{k−1}−1) iff k ≥ 4. So the belief <strong>fails at every power of two ≥ 16</strong>, not only at 16, 32 and 64.</li>
+<li>For non-powers of 2 the DGK images are S_n, A_n (n ≥ 4), PGL(2,5) on 6 points and M₁₂ on 12. All are 2-transitive. The 6-card case (n = 3) is also 2-transitive by computation.</li>
+</ul>
+<p><strong>Attacks.</strong> The next sentence of <a class="ref wl-P" href="../papers/P-2007_01_elmsley.html" title="The Solutions to Elmsley&#x27;s Problem">2007_01</a> (“bringing two cards to two given positions”) suggests a card-level reading: transitivity on ordered card pairs (a,b) with b ∉ {a, ā}. That version fails at 8, 16, 32, 64 in [4, 100] (2n = 8: |G| = 24 &lt; 48), and holds elsewhere.</p>
+<p><strong>Verdict: CONFIRMED-WITH-CORRECTION.</strong></p>
+<ul>
+<li>The belief is true for every 2n not a power of 2, by DGK’s theorem.</li>
+<li>It is false for all 2n = 2^k with k ≥ 4, by an order count, not just 16/32/64. It is true at 4 and 8.</li>
+<li>Under the card-level reading, 8 also fails.</li>
+</ul>
+<p><strong>Novelty hint:</strong> the group facts are known (DGK 1983). The remark that <a class="ref wl-P" href="../papers/P-2007_01_elmsley.html" title="The Solutions to Elmsley&#x27;s Problem">2007_01</a>’s belief is (mostly) the authors’ own theorem is possibly-new as an observation.</p>
+<p><strong>Evidence:</strong> <code>c162</code>; <a class="ref wl-P" href="../papers/P-2007_01_elmsley.html" title="The Solutions to Elmsley&#x27;s Problem">2007_01</a> p.26; <a class="ref wl-P" href="../papers/P-1983_05_shuffles.html" title="The Mathematics of Perfect Shuffles">1983_05</a> p.176 (via R-note).</p>
+<hr />
+<h2 id="163-is-16-best">#163: “Is 16 best?”</h2>
+<p><strong>Restatement.</strong></p>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2007_04_favorite_problems.html" title="Some of My Favorite Problems in Ramsey Theory">2007_04</a> p.6: “Fact. For any set L of 3 collinear points, there is a 16-coloring of Eⁿ which contains no monochromatic copy of L. Question. Is 16 the best possible constant here? Perhaps the right answer is 4 (or even 3!).”</li>
+<li><a class="ref wl-P" href="../papers/P-2004_04_openproblems.html" title="Open problems in Euclidean Ramsey Theory">2004_04</a> p.4 (Conjecture 4) makes the meaning explicit: “there is some minimum value r &lt; 16 such that <strong>any</strong> degenerate (a,b,a+b) triangle can be prevented … by an appropriate r-coloring of Eⁿ.”</li>
+<li>So the 16 is a <strong>uniform</strong> constant over all collinear triples. The same reading appears in <a class="ref wl-P" href="../papers/P-1997_04_euclidean_ramsey.html" title="Euclidean Ramsey Theory (Handbook of Discrete and Computational Geometry, Chapter 11)">1997_04</a> p.241(i) and <a class="ref wl-P" href="../papers/P-2010_14_euclid.html" title="Open problems in Euclidean Ramsey Theory">2010_14</a> p.2 (Straus).</li>
+<li>The reader’s claim: for ratio a:b = p:r, the shell colouring ⌊‖x‖²/h⌋ mod 2(p+r) works, so “beats 16 when p+r ≤ 7”.</li>
+</ul>
+<p><strong>Independent derivation.</strong></p>
+<ul>
+<li>Identity: r‖v₀‖² + p‖v₂‖² − (p+r)‖v₁‖² = rp(p+r)s². With h = rps², this equals (p+r)h.</li>
+<li>A monochromatic triple would need m·N + (rθ₀ + pθ₂ − (p+r)θ₁) = p+r, with the bracket in (−(p+r), p+r) and m = 2(p+r). No integer N works.</li>
+<li>So the colouring is correct. <code>c163</code> gives 21,000 exact rational trials in E³ (rational unit directions, Fraction arithmetic) with no monochromatic triple, for seven ratios.</li>
+</ul>
+<p><strong>Attack (decisive).</strong></p>
+<ul>
+<li>The bound depends on the ratio and is unbounded in p+r. It is void for irrational ratios.</li>
+<li>The question asks whether one r &lt; 16 serves <strong>all</strong> triples. Handling the finitely many ratio classes with p+r ≤ 7 leaves the supremum untouched.</li>
+<li>So nothing about “is 16 best” follows. The (1,1,2) value 4 is already in the Handbook (h).</li>
+</ul>
+<p><strong>Verdict: WEAKER.</strong></p>
+<ul>
+<li>True: for each rational ratio p:r, 2(p+r) colours avoid the triple in every Eⁿ.</li>
+<li>But this neither answers nor improves the uniform constant 16, so the “beats 16” framing is wrong.</li>
+</ul>
+<p><strong>Novelty hint:</strong> likely-known. It is the standard EGMRSS shell-colouring argument [external — verify].</p>
+<p><strong>Evidence:</strong> <code>c163</code>; <a class="ref wl-P" href="../papers/P-2004_04_openproblems.html" title="Open problems in Euclidean Ramsey Theory">2004_04</a> p.4; <a class="ref wl-P" href="../papers/P-2007_04_favorite_problems.html" title="Some of My Favorite Problems in Ramsey Theory">2007_04</a> p.6.</p>
+<hr />
+<h2 id="164-chungerdosspencer-g-and-the-2006-09-biclique-star-reduct">#164: Chung–Erdős–Spencer α(G) and the 2006_09 biclique-star reduction</h2>
+<p><strong>Restatement.</strong></p>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2006_09_reduction.html" title="Timing Model Reduction for Hierarchical Timing Analysis">2006_09</a> (ICCAD’06) replaces bicliques of a bipartite timing model by stars through a Steiner vertex, to minimise the number of edges. It allows don’t-cares and keeps direct edges otherwise.</li>
+<li>The reader’s claims:
+<ul>
+<li>With unit or rank-one delays, the edge count is exactly Σ(r_i+s_i) over a biclique decomposition, i.e. α(G).</li>
+<li>So CES’s Θ(n²/log n) is “the exact worst-case limit”.</li>
+</ul></li>
+</ul>
+<p><strong>Independent derivation</strong> (<code>c164</code>). On small bipartite graphs I computed two quantities:</p>
+<ul>
+<li>α (biclique partitions, cost r+s each);</li>
+<li>the model cost (stars cost r+s; edges may stay direct at cost 1; overlaps are allowed, since path delays are max/min).</li>
+</ul>
+<p>They differ:</p>
+<ul>
+<li>single edge: 1 vs 2;</li>
+<li>K_{1,4}: 4 vs 5;</li>
+<li>model &lt; α on 59 of 60 random 3×4 graphs.</li>
+</ul>
+<p>The correct quantity is min over biclique covers of Σ min(r_i s_i, r_i+s_i), plus iteration in the paper.</p>
+<p><strong>Attacks.</strong></p>
+<ol type="1">
+<li><em>“Exactly α(G)”.</em> False, by the above.</li>
+<li><em>“Exact worst-case limit”.</em> CES determine α(n) only up to the factor e (n²/(2e log n) ≲ α(n) ≲ n²/(2 log n)). That is the order, not an exact limit.</li>
+<li><em>What does survive?</em> The order Θ(n²/log n) for the worst case. The CES-type first-moment lower bound works for covers and for cost-1 direct edges, and the information-theoretic count also gives Ω(n²/log n) even for iterated or multilevel replacement.</li>
+<li><em>Uncited?</em> CES is uncited. But <a class="ref wl-P" href="../papers/P-2006_09_reduction.html" title="Timing Model Reduction for Hierarchical Timing Analysis">2006_09</a> cites Feder–Motwani “Clique partitions, graph compression and speeding up algorithms” [6], whose main theorem is a compression to O(n²/log n) edges via biclique partitions [external — verify]. So the worst-case order is essentially in a cited reference.</li>
+</ol>
+<p><strong>Verdict: WEAKER.</strong></p>
+<ul>
+<li>True: the unit-delay reduction is a biclique-cover problem whose worst case over n×n bipartite graphs is Θ(n²/log n), with CES-type constants between 1/(2e) and 1/2 for single-level replacement (up to bipartite normalisation).</li>
+<li>Not true: the cost is not α(G), and the limit is not exact.</li>
+<li>The order is likely already available through the cited Feder–Motwani.</li>
+</ul>
+<p><strong>Novelty hint:</strong> likely-known.</p>
+<p><strong>Evidence:</strong> <code>c164</code>; <a class="ref wl-P" href="../papers/P-2006_09_reduction.html" title="Timing Model Reduction for Hierarchical Timing Analysis">2006_09</a> pp.416–418 and refs [5], [6].</p>
+<hr />
+<h2 id="169-186-optimal-jumping-and-2009-01s-optimal-n-progressions">#169 / #186: optimal jumping and 2009_01’s optimal n-progressions</h2>
+<p><strong>Restatement.</strong></p>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2009_01_group_key.html" title="Approximately optimal trees for group key management with batch updates">2009_01</a> (Li–Feng–Zang–Graham–Yao), Definition 1: F(p,n) = min Σ_{i=1}^k (1−q^{a_i})/a_{i−1} over <strong>integer</strong> progressions 1 = a₀ &lt; … &lt; a_k = n.</li>
+<li>§7 asks for “the mathematical structure of the optimal n-progression S_n that achieves the value F(p,n) for arbitrary p and n”.</li>
+<li>The reader (<a class="ref" href="../method/findings.html#f-169">#169</a>) says optimal jumping (<a class="ref wl-P" href="../papers/P-2008_07_jumping.html" title="Jumping Sequences">2008_07</a>, <a class="ref wl-P" href="../papers/P-2009_04_opt_jump.html" title="Optimal jumping patterns">2009_04</a>) is “literally the same problem; … no cross-citation”.</li>
+</ul>
+<p><strong>Premise and the exact objectives.</strong></p>
+<ul>
+<li><strong><a class="ref wl-P" href="../papers/P-2008_07_jumping.html" title="Jumping Sequences">2008_07</a></strong> (Butler–Graham–Zang, JIS) works with integer jump sequences and homogeneous weights.
+<ul>
+<li>For w(i,j) = j/i it gives b(n) ≤ e ln n + α (Thm 6, quoted from [1] = <a class="ref wl-P" href="../papers/P-2009_04_opt_jump.html" title="Optimal jumping patterns">2009_04</a>).</li>
+<li>j/i is the <strong>slope at p = 0</strong> of <a class="ref wl-P" href="../papers/P-2009_01_group_key.html" title="Approximately optimal trees for group key management with batch updates">2009_01</a>’s cost, λ_S = Σ a_{i+1}/a_i (<a class="ref wl-P" href="../papers/P-2009_01_group_key.html" title="Approximately optimal trees for group key management with batch updates">2009_01</a> defines exactly this λ before Lemma 3).</li>
+<li><a class="ref wl-P" href="../papers/P-2009_01_group_key.html" title="Approximately optimal trees for group key management with batch updates">2009_01</a> Lemma 3’s constant 0.995 is e·ln3/3 = 0.99544. That is the AM–GM bound of <a class="ref wl-P" href="../papers/P-2008_07_jumping.html" title="Jumping Sequences">2008_07</a> compared with powers of 3 (<code>c169</code>).</li>
+<li>So <a class="ref wl-P" href="../papers/P-2008_07_jumping.html" title="Jumping Sequences">2008_07</a> solves only the p → 0 linearisation, which <a class="ref wl-P" href="../papers/P-2009_01_group_key.html" title="Approximately optimal trees for group key management with batch updates">2009_01</a> had essentially handled.</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2009_04_opt_jump.html" title="Optimal jumping patterns">2009_04</a></strong> (Butler–Graham–Zang) uses literally <a class="ref wl-P" href="../papers/P-2009_01_group_key.html" title="Approximately optimal trees for group key management with batch updates">2009_01</a>’s cost (1−q^b)/a, but <strong>“we will remove the integer restriction”</strong> (p.3).
+<ul>
+<li>Its theorems (ratios in [√2, 19/4) except the last; Θ(min(ln N, −ln ln(1/q))) jumps) are for real progressions and give lower bounds for the integer problem.</li>
+<li>Its integer result, Thm 8 (= <a class="ref wl-P" href="../papers/P-2008_07_jumping.html" title="Jumping Sequences">2008_07</a> Thm 6), is again for j/i.</li>
+</ul></li>
+<li><strong>Cross-citations exist.</strong>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2009_04_opt_jump.html" title="Optimal jumping patterns">2009_04</a> cites <a class="ref wl-P" href="../papers/P-2009_01_group_key.html" title="Approximately optimal trees for group key management with batch updates">2009_01</a> as [2] (Li et al., “to appear”) and opens by re-deriving <a class="ref wl-P" href="../papers/P-2009_01_group_key.html" title="Approximately optimal trees for group key management with batch updates">2009_01</a>’s c(p,u).</li>
+<li><a class="ref wl-P" href="../papers/P-2008_07_jumping.html" title="Jumping Sequences">2008_07</a> p.12 cites <a class="ref wl-P" href="../papers/P-2009_04_opt_jump.html" title="Optimal jumping patterns">2009_04</a> for the weight (1−q^j)/i.</li>
+<li>So “no cross-citation” is false for the pair <a class="ref wl-P" href="../papers/P-2009_04_opt_jump.html" title="Optimal jumping patterns">2009_04</a> ↔︎ <a class="ref wl-P" href="../papers/P-2009_01_group_key.html" title="Approximately optimal trees for group key management with batch updates">2009_01</a>. It is true only for <a class="ref wl-P" href="../papers/P-2008_07_jumping.html" title="Jumping Sequences">2008_07</a> ↔︎ <a class="ref wl-P" href="../papers/P-2009_01_group_key.html" title="Approximately optimal trees for group key management with batch updates">2009_01</a> directly.</li>
+</ul></li>
+</ul>
+<p><strong>Independent derivation</strong> (<code>c169</code>).</p>
+<ul>
+<li>The slope identity was checked numerically.</li>
+<li>An integer dynamic program for F(p,n) (n ≤ 3000, p = 0.01, 0.1, 0.3): optimal integer progressions have all non-final ratios in [2.67, 3.00]. This is inside <a class="ref wl-P" href="../papers/P-2009_04_opt_jump.html" title="Optimal jumping patterns">2009_04</a>’s real window and consistent with ternary GLR.</li>
+<li>That is evidence, not a proof, that the real structure transfers.</li>
+</ul>
+<p><strong>Verdict: WEAKER.</strong></p>
+<ul>
+<li>The problems are not literally identical.</li>
+<li><a class="ref wl-P" href="../papers/P-2009_04_opt_jump.html" title="Optimal jumping patterns">2009_04</a> is the real relaxation of exactly <a class="ref wl-P" href="../papers/P-2009_01_group_key.html" title="Approximately optimal trees for group key management with batch updates">2009_01</a>’s objective. It is cited both ways in substance, and it settles the structure only over the reals.</li>
+<li><a class="ref wl-P" href="../papers/P-2008_07_jumping.html" title="Jumping Sequences">2008_07</a> is the p→0 linearisation.</li>
+<li><a class="ref wl-P" href="../papers/P-2009_01_group_key.html" title="Approximately optimal trees for group key management with batch updates">2009_01</a>’s open problem (integer progressions, arbitrary p) remains open.</li>
+<li><strong><a class="ref" href="../method/findings.html#f-186">#186</a>:</strong>
+<ul>
+<li>“<a class="ref wl-P" href="../papers/P-2009_04_opt_jump.html" title="Optimal jumping patterns">2009_04</a> = <a class="ref wl-P" href="../papers/P-2008_07_jumping.html" title="Jumping Sequences">2008_07</a> same object”: confirmed (<a class="ref wl-P" href="../papers/P-2008_07_jumping.html" title="Jumping Sequences">2008_07</a> Thm 6 = <a class="ref wl-P" href="../papers/P-2009_04_opt_jump.html" title="Optimal jumping patterns">2009_04</a> Thm 8, attributed to [1]).</li>
+<li>“<a class="ref wl-P" href="../papers/P-2010_03_multiplex.html" title="Enumerating (multiplex) juggling sequences">2010_03</a> ground-state count = |B_{n,k}|”: confirmed (<code>c186</code>: k!(k+1)^{n−k} = ground-state count = |B_{n,k}| for n ≤ 7). But <a class="ref wl-P" href="../papers/P-2010_06_bubble.html" title="Descent polynomials for permutations with bounded drop size">2010_06</a> itself states this correspondence (p.2, lines 37–38: “juggling sequences … containing the ground state corresponds to the set B_{n,k}”), so it is not a hidden identity.</li>
+</ul></li>
+</ul>
+<p><strong>Novelty hint:</strong> not a novelty question (it is a cross-reading inside the corpus); “no cross-citation” is wrong.</p>
+<p><strong>Evidence:</strong> <code>c169</code>, <code>c186</code>; <a class="ref wl-P" href="../papers/P-2009_01_group_key.html" title="Approximately optimal trees for group key management with batch updates">2009_01</a> Def. 1, Lemma 3; <a class="ref wl-P" href="../papers/P-2009_04_opt_jump.html" title="Optimal jumping patterns">2009_04</a> pp.2–3, 12; <a class="ref wl-P" href="../papers/P-2008_07_jumping.html" title="Jumping Sequences">2008_07</a> pp.11–13.</p>
+<hr />
+<h2 id="182-with-183-2010-01-and-the-smallest-cube-forcing-a-monochr">#182 (with #183†): 2010_01 and the smallest cube forcing a monochromatic planar K₄</h2>
+<p><strong>Restatement.</strong></p>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2010_01_cube.html" title="Some Ramsey-type results for the n-cube">2010_01</a> p.193 [pdf 5], image checked: a self-crossing path {x,y},{y,z},{z,w} has {x,y} and {z,w} main diagonals of the same affine subcube.</li>
+<li>The printed subcube definition is garbled (“y_i = 0 or 1 iff i ∈ I”). I used the evident reading: coordinates free on I, fixed elsewhere, |I| ≥ 2.</li>
+<li>Corollary 1: a monochromatic self-crossing path is forced for r colours when n &gt; c·6^r.</li>
+<li>p.195 asks about the self-crossing 4-cycle.</li>
+<li>The reader’s claims:
+<ul>
+<li>For 2 colours, the path threshold is exactly 4.</li>
+<li>The 4-cycle threshold is ≥ 6.</li>
+<li>These form a “ladder” toward the planar-K₄ number N* (<a class="ref wl-P" href="../papers/P-1971_04_n_ramsey.html" title="Ramsey&#x27;s Theorem for n-Parameter Sets">1971_04</a>).</li>
+</ul></li>
+</ul>
+<p><strong>Independent derivation</strong> (<code>c182</code>).</p>
+<ul>
+<li>I wrote my own exact NAE solver (DPLL with propagation, self-tested against brute force on 200 random instances) and a WalkSAT.</li>
+<li>My constraint generator gives 400 path triples on Q₄, which matches the reader’s count independently.</li>
+<li>Q₃ has an avoiding colouring (validated). Q₄ is UNSAT. <strong>The path threshold is exactly 4.</strong></li>
+<li>The 4-cycle is avoidable on Q₄ (200 constraints) and on Q₅ (496 segments, 1440 4-cycles; colouring validated). <strong>The 4-cycle threshold is ≥ 6.</strong></li>
+<li>Q₆ under <code>--slow</code>: see the end of this file.</li>
+<li>The four endpoints of two crossing main diagonals form a parallelogram (their midpoints coincide). So both configurations are sub-configurations (3 and 4 of 6 segments) of a planar K₄.</li>
+</ul>
+<p><strong>Attacks.</strong></p>
+<ul>
+<li>The numerical claims survive. The definition ambiguity does not matter, because I reproduce the reader’s 400 constraints independently.</li>
+<li>The “answer (partial)” label is generous. Nothing here bounds N* itself: 3- and 4-segment sub-configurations bound N* from below only trivially (N* ≥ 6 is older). The ladder is a heuristic.</li>
+</ul>
+<p><strong>Verdict: CONFIRMED</strong> for the two thresholds: path = 4 exactly; 4-cycle ≥ 6 (two colours). The link to N* is suggestive only.</p>
+<p><strong><a class="ref" href="../method/findings.html#f-183">#183</a>† (<a class="ref wl-P" href="../papers/P-2010_09_beatty.html" title="Can You Hear the Shape of a Beatty Sequence?">2010_09</a> jump-frequency polynomial → irrational perfect multiple Beatty coverings, <a class="ref wl-P" href="../papers/P-2005_02_fraenkel_tiling.html" title="A discrete Fourier kernel and Fraenkel&#x27;s tiling conjecture">2005_02</a>).</strong></p>
+<ul>
+<li>The increments of the sequences ⌊(x−β_k)/α_k⌋ are Bernoulli(1/α_k). On a rationally independent family they are asymptotically independent (Kronecker–Weyl), so their sum cannot be constant. Hence any perfect covering lives on the subtorus cut out by the relation lattice of {1, 1/α_k}.</li>
+<li>That is plain Kronecker–Weyl. The root-recovery device of <a class="ref wl-P" href="../papers/P-2010_09_beatty.html" title="Can You Hear the Shape of a Beatty Sequence?">2010_09</a> adds nothing decisive, and the amended (minimal-family) question is untouched.</li>
+<li><code>c183</code> re-checks the reader’s two-Rayleigh-pair 2-cover (four distinct irrational moduli; two relations).</li>
+<li>Feasibility: <strong>applicable only as a framing; not decisive.</strong></li>
+</ul>
+<p><strong>Novelty hint (<a class="ref" href="../method/findings.html#f-182">#182</a>):</strong> can’t-tell. These are small computations on a 2010 question; they are likely unpublished, but minor.</p>
+<p><strong>Evidence:</strong> <code>c182</code>, <code>c183</code>; <a class="ref wl-P" href="../papers/P-2010_01_cube.html" title="Some Ramsey-type results for the n-cube">2010_01</a> pp.193, 195.</p>
+<hr />
+<h2 id="184-with-183-1983-05-lemma-4-necklaces-and-the-2010-08-fixed">#184 (with #183†): 1983_05 Lemma 4 / necklaces and the 2010_08 fixed stacks</h2>
+<p><strong>Restatement.</strong></p>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2010_08_shuffling.html" title="Shuffling with ordered cards">2010_08</a> (Butler–Graham), §4 pp.133–135 [pdf 13–15]:
+<ul>
+<li>fixed stacks are monotone labellings of the fixed poset;</li>
+<li>for N = 2^t there are “at least 2^{cN/(ln N)^{3/2}}”;</li>
+<li>“292,592,830 for N = 1024”.</li>
+</ul></li>
+<li>§5 asks questions on gaps, settling time and the lcm, for gcd(q,k) &gt; 1.</li>
+<li>The reader’s claims:
+<ul>
+<li>For N = k^t (q = 1), map (1), A ↦ kA + A_{t−1} mod N, is base-k digit rotation, i.e. the k-handed out-shuffle (DGK Lemma 4 for k = 2).</li>
+<li>So the fixed poset is a necklace poset.</li>
+<li>This “answers the fixed-stack count and its open questions”.</li>
+</ul></li>
+</ul>
+<p><strong>Independent derivation</strong> (<code>c184</code>).</p>
+<ul>
+<li>Map (1) for q = 1 equals x ↦ kx mod (N−1) (N−1 fixed) for k = 2, 3, 4 and t ≤ 4.</li>
+<li>From the shuffle definition (k×n matrix, columns sorted, heaviest first; the paper’s two examples reproduced), a 2-label deck on N = 2^t is fixed iff d(s0) = max(d(0s), d(1s)) and d(s1) = min(d(0s), d(1s)).</li>
+<li>Labels constant on necklaces turn this into “f(necklace of 0s) ≥ f(necklace of 1s)”. So fixed stacks are the down-sets of the binary-necklace poset generated by single 0→1 flips.</li>
+<li>My down-set counter gives 3, 4, 5, 8, 11, 44, 101, 2364, 97830, <strong>292,592,830</strong> for t = 1..10. Brute force from the definition agrees for t ≤ 4, and t = 10 equals the printed value exactly. So the identification is right.</li>
+<li>I also computed t = 11 (exploratory, not in the checks file): 33,388,212,861,123, log₂ ≈ 44.9, against 42 necklaces on the middle level. t = 12 did not complete within its 300 s timeout; I stopped it at that point.</li>
+</ul>
+<p><strong>Attacks.</strong></p>
+<ol type="1">
+<li><em>Already in the paper?</em> Largely yes.
+<ul>
+<li>Lemma 2 gives φ = sum of the low t base-k digits, and map (1) is printed.</li>
+<li>p.135’s lower bound counts “(1/t)·C(t, t/2) cycles on the t/2 level”. That is the necklace count.</li>
+<li>DGK is cited only for definitions, so “uncited reuse of Lemma 4” is a fair naming point, but the structure is used.</li>
+</ul></li>
+<li><em>Does it answer the count?</em> No. It gives the poset, not a formula or asymptotics. The data (log₂ count ≈ middle-level width + 2–3) suggest log₂ #fixed ~ (1+o(1))·(1/t)C(t, t/2), but that is not proved.</li>
+<li><em>Does it answer the open questions?</em> §5 items 2–3 (gaps, lcm) concern gcd(q,k) &gt; 1. The necklace picture is q = 1, the coprime case the paper says it already understands. It does not touch them.</li>
+</ol>
+<p><strong>Verdict: WEAKER.</strong></p>
+<ul>
+<li>True: for N = k^t the shuffling map is the k-handed out-shuffle (digit rotation), and for k = 2 the fixed poset is the binary-necklace flip poset. Verified, including the printed 292,592,830.</li>
+<li>But it answers neither the fixed-stack count (no closed form or asymptotics) nor the §5 open questions, and the paper already uses the necklace count implicitly.</li>
+</ul>
+<p><strong>Novelty hint:</strong> likely-known (Lévy/DGK necklaces; implicit in <a class="ref wl-P" href="../papers/P-2010_08_shuffling.html" title="Shuffling with ordered cards">2010_08</a> p.135).</p>
+<p><strong>Evidence:</strong> <code>c184</code>; <a class="ref wl-P" href="../papers/P-2010_08_shuffling.html" title="Shuffling with ordered cards">2010_08</a> pp.121–123, 133–135.</p>
+<hr />
+<h2 id="slow-run-slow">Slow run (<code>--slow</code>)</h2>
+<p>The slow run exited 0 (about 305 s, of which 300 s were the Q₆ search).</p>
+<ul>
+<li><a class="ref" href="../method/findings.html#f-152">#152</a>:
+<ul>
+<li>f₁(n) = n − w₂(n) for all odd n ≤ 19.</li>
+<li>For even n+1 with the strict-majority promise, f₁(n+1) = n − w₂(n) up to 18, so f(n+1) = f(n) for every even value ≤ 18.</li>
+</ul></li>
+<li><a class="ref" href="../method/findings.html#f-153">#153</a>: “valid iff L &gt; n” also holds for (q,n) = (2,7) at L = 2, 4, 8, 16, 64, 128 and (5,3) at L = 5, 25, 125.
+<ul>
+<li>(2,7) with L = 32 hit the search limit of 2·10⁶ calls. That case is <strong>undecided</strong>, not a counterexample.</li>
+</ul></li>
+<li><a class="ref" href="../method/findings.html#f-182">#182</a>: no avoiding colouring was found for the self-crossing 4-cycle on Q₆ in 300 s of WalkSAT. The best assignment left 5 of 9632 constraints violated.
+<ul>
+<li>This is inconclusive, like the reader’s run (best 21 violated). The threshold is ≥ 6, and whether it equals 6 is <strong>not determined</strong>.</li>
+</ul></li>
+</ul>
+<h2 id="what-did-not-complete">What did not complete</h2>
+<ul>
+<li><a class="ref" href="../method/findings.html#f-153">#153</a> (2,7), L = 32: search limit reached; undecided.</li>
+<li><a class="ref" href="../method/findings.html#f-182">#182</a>, Q₆ 4-cycle: local search inconclusive. No UNSAT proof was attempted.</li>
+<li><a class="ref" href="../method/findings.html#f-184">#184</a>: the exploratory necklace down-set count for t = 12, 13 (outside the checks file). It hit its 300 s timeout while still on t = 12, and I then killed it; t = 11 had completed.</li>
+</ul>
+<h2 id="background-processes">Background processes</h2>
+<p>No V-07 process is left running (checked with <code>pgrep</code> at the end).</p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

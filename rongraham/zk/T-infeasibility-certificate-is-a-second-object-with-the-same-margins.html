@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infeasibility certificate is a second object with the same margins · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-T">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="techniques.html">Techniques</a> · <span class="mono">T-infeasibility-certificate-is-a-second-object-with-the-same-margins</span></p><h1>Infeasibility certificate is a second object with the same margins</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_01_shortest_distance.html">P-1980_01_shortest_distance</a></dd></dl><p><strong>Statement.</strong> To decide which combinatorial “answers” <span class="math inline">M</span> of an optimization problem can actually occur for some real input: write “answer <span class="math inline">M</span> occurs” as a system of strict linear inequalities in the input, one for each alternative choice. (1) If two answers <span class="math inline">M\ne M&#39;</span> use every input variable equally often (equal <em>margins</em> / signatures), adding the inequalities for <span class="math inline">M</span> against <span class="math inline">M&#39;</span> gives <span class="math inline">0&lt;0</span>: <span class="math inline">M</span> cannot occur. (2) Conversely, by LP duality (Farkas, Kuhn–Fourier) an infeasible system has a nonnegative combination summing to zero; if the multipliers can be read as a flow in a network with a totally unimodular constraint matrix, an integral extreme point of that flow polytope is a genuine second answer <span class="math inline">M&#39;</span> with the same margins. Hence: <strong>realizable ⇔ determined by its margins</strong>, and the number of realizable answers is at most the number of margin vectors.</p>
+<p><strong>Context.</strong> Step (2) is where combinatorics enters: fractional certificates always exist; the integrality of the transportation polytope converts them into objects. The counting corollary is what makes the information bound small: there are <span class="math inline">2^{n^3}</span> candidate matrices but only <span class="math inline">\le4^{2n^2}</span> signatures.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_01_shortest_distance.html" title="Information bounds are weak in the shortest distance problem">P-1980_01_shortest_distance</a> — Theorem 4 (pp.433–437 [pdf 6–10]), Theorem 9, Theorem 11 (§7, Fredman’s subset-minima problem, where the “network” is a cycle in a digraph).</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> ← <a class="wl wl-R" href="../zk/R-connection-matrix-is-realizable-iff-its-signature-is-unique.html" title="Connection matrix is realizable iff its signature is unique">R-connection-matrix-is-realizable-iff-its-signature-is-unique</a>, <a class="wl wl-R" href="../zk/R-list-of-subset-minima-is-realizable-iff-no-other-list-has-the-same-multiplicities.html" title="List of subset minima is realizable iff no other list has the same multiplicities">R-list-of-subset-minima-is-realizable-iff-no-other-list-has-the-same-multiplicities</a>, <a class="wl wl-R" href="../zk/R-number-of-connection-matrices-is-exponential-in-n-squared.html" title="Number of connection matrices is exponential in n squared">R-number-of-connection-matrices-is-exponential-in-n-squared</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-zero-one-matrix-with-prescribed-line-sums.html" title="Zero one matrix with prescribed line sums">T-zero-one-matrix-with-prescribed-line-sums</a> — same integrality of flows, used there for existence.</li>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-quotient-graph-reduction-of-hall-condition.html" title="Quotient graph reduction of hall condition">T-quotient-graph-reduction-of-hall-condition</a> — <a class="ref wl-P" href="../papers/P-1969_07_bipartite.html" title="Some Results on Matching in Bipartite Graphs">1969_07</a>: Hall’s condition certified by a violating set; here infeasibility certified by a twin object.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_01_shortest_distance.html">Information bounds are weak in the shortest distance problem</a></li><li><a class="wl wl-P" href="../papers/P-1982-TM_deadlock.html">A Characterization of Deadlock Free Resource Contentions</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">3</span></h3><ul><li><a class="wl wl-R" href="../zk/R-connection-matrix-is-realizable-iff-its-signature-is-unique.html">R-connection-matrix-is-realizable-iff-its-signature-is-unique</a></li><li><a class="wl wl-R" href="../zk/R-list-of-subset-minima-is-realizable-iff-no-other-list-has-the-same-multiplicities.html">R-list-of-subset-minima-is-realizable-iff-no-other-list-has-the-same-multiplicities</a></li><li><a class="wl wl-R" href="../zk/R-number-of-connection-matrices-is-exponential-in-n-squared.html">R-number-of-connection-matrices-is-exponential-in-n-squared</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">2</span></h3><ul><li><a class="wl wl-T" href="../zk/T-quotient-graph-reduction-of-hall-condition.html">T-quotient-graph-reduction-of-hall-condition</a></li><li><a class="wl wl-T" href="../zk/T-zero-one-matrix-with-prescribed-line-sums.html">T-zero-one-matrix-with-prescribed-line-sums</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

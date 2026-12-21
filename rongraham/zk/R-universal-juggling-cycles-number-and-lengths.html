@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universal juggling cycles number and lengths · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-universal-juggling-cycles-number-and-lengths</span></p><h1>Universal juggling cycles number and lengths</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2007_03_ujc.html">P-2007_03_ujc</a></dd></dl><p><strong>Statement.</strong> (Chung–Graham 2007, Theorems 1–3, pp.4–9.) Call a cyclic sequence a <em>universal juggling cycle</em> (UJC) for period <span class="math inline">n</span> and at most <span class="math inline">b</span> balls if its width-<span class="math inline">n</span> windows are distinct juggling sequences with at most <span class="math inline">b</span> balls. Then:</p>
+<ul>
+<li>The juggling sequences of period <span class="math inline">n</span> with at most <span class="math inline">b</span> balls can be partitioned into UJCs. The minimum number needed is the number of rotation classes of basic juggling sequences with at most <span class="math inline">b</span> balls. Basic means of minimal sum for its permutation <span class="math inline">\pi(i)\equiv i+t_i\pmod n</span>.</li>
+<li>For <span class="math inline">b\ge n-1</span> this number is <span class="math inline">g(n)=\frac1n\sum_{\delta\mid n}\delta!\,(n/\delta)^\delta\varphi(n/\delta)</span>, which is <span class="math inline">(n-1)!+n-1</span> for prime <span class="math inline">n</span>.</li>
+<li>The UJC of a class <span class="math inline">C</span> whose permutations have <span class="math inline">d</span> drops has length <span class="math inline">|C|\binom{n+b-d}{n}</span>, and <span class="math inline">\sum_C|C|\binom{n+b-d}n=(b+1)^n</span>.</li>
+</ul>
+<p><strong>Proof idea.</strong> Windows of a cycle satisfy <span class="math inline">s_{i+n}\equiv s_i\pmod n</span>, so their basic sequences are rotations of each other. On <span class="math inline">(n-1)</span>-tuples, the digraph with an edge for each juggling sequence has in-degree equal to out-degree, and each class is connected. So each component has an Euler circuit. <span class="math inline">g(n)</span> is a Burnside count over the rotations of permutations’ basic sequences.</p>
+<p>[reader-computation <code>check_07_03</code>] verified for <span class="math inline">n\le4</span>, <span class="math inline">b\le3</span> and <span class="math inline">g(n)</span> for <span class="math inline">n\le8</span>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2007_03_ujc.html" title="Universal Juggling Cycles">P-2007_03_ujc</a> pp.4–9 — proved</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-number-of-period-n-juggling-patterns-with-fewer-than-b-balls-is-b-to-the-n.html" title="Number of period n juggling patterns with fewer than b balls is b to the n">R-number-of-period-n-juggling-patterns-with-fewer-than-b-balls-is-b-to-the-n</a> — the stars-and-bars and Worpitzky step.</li>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-universal-cycles-for-permutations-partitions-and-k-sets.html" title="Universal cycles for permutations partitions and k sets">R-universal-cycles-for-permutations-partitions-and-k-sets</a> — the Euler-circuit construction.</li>
+<li><code>poses</code> → <a class="wl wl-Q" href="../zk/Q-universal-juggling-cycles-with-small-ball-changes-multiplex-and-space-versions.html" title="Universal juggling cycles with small ball changes multiplex and space versions">Q-universal-juggling-cycles-with-small-ball-changes-multiplex-and-space-versions</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">3</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2007_03_ujc.html">Universal Juggling Cycles</a></li><li><a class="wl wl-P" href="../papers/P-2008_03_primitive_juggling.html">Primitive Juggling Sequences</a></li><li><a class="wl wl-P" href="../papers/P-2008_05_products.html">Products of Universal Cycles</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-universal-juggling-cycles-with-small-ball-changes-multiplex-and-space-versions.html">Q-universal-juggling-cycles-with-small-ball-changes-multiplex-and-space-versions</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-universal-cycle.html">O-universal-cycle</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-32.html">Batch 32</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

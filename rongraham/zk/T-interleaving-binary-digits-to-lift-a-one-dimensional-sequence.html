@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interleaving binary digits to lift a one dimensional sequence · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-T">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="techniques.html">Techniques</a> · <span class="mono">T-interleaving-binary-digits-to-lift-a-one-dimensional-sequence</span></p><h1>Interleaving binary digits to lift a one dimensional sequence</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2018_02_2D.html">P-2018_02_2D</a></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-2018_02_2D.html" title="Well dispersed sequences in [0,1]^d">2018_02</a> Theorems 2, 3, 5, pp.3–14.) Split the binary expansion of <span class="math inline">m</span> into <span class="math inline">d</span> integers <span class="math inline">m^{(0)},\dots,m^{(d-1)}</span>, where <span class="math inline">m^{(i)}</span> takes the digits in positions <span class="math inline">\equiv i\pmod d</span>. For every <span class="math inline">m\ge0</span>, <span class="math inline">n\ge1</span> and <span class="math inline">s=m+n</span>, there is an <span class="math inline">i</span> with <span class="math display">0&lt;s^{(i)}-m^{(i)}\le(\beta_dn)^{1/d},\qquad\beta_d=2^{d-1}(2^d-1)\quad(\beta_2=6,\ \beta_3=28),</span> and <span class="math inline">\beta_d</span> is best possible. One may take <span class="math inline">i\equiv r\pmod d</span>, where <span class="math inline">r</span> is the top position with <span class="math inline">m_r=0</span>, <span class="math inline">s_r=1</span>.</p>
+<p><strong>Proof.</strong> Encode <span class="math inline">m+n=s</span> as a “diagram” of carry columns (eight column types <span class="math inline">c_0..c_7</span>). Normalise (drop columns above <span class="math inline">r</span>, replace <span class="math inline">\binom{1}{0}{}_{1}</span>-type columns by zero columns without changing the score <span class="math inline">\Delta^d/n</span>), then do a case analysis on the leading block. Subcase 2.2 is an induction on <span class="math inline">m-2^t</span>, <span class="math inline">n-2^t</span>. An easy version gives 9 instead of 6 (side remark, p.6). The extremal diagrams <span class="math inline">D_r</span> repeat the column pair <span class="math inline">\binom{0}{0}{}_{1},\binom{1}{1}{}_{0}</span> and give <span class="math inline">\Delta^2/n=\frac{3(2^{r+2}-1)^2}{2(4^{r+1}-1)}\to6</span>.</p>
+<p><strong>Use.</strong> A sequence that is good in one dimension, <span class="math inline">|f(a)-f(a+b)|\ge c/b</span>, lifts to <span class="math inline">d</span> dimensions: <span class="math inline">z_k=(f(k^{(i)}))_i</span> satisfies <span class="math inline">n^{1/d}\|z_m-z_{m+n}\|\ge c/\beta_d^{1/d}</span>.</p>
+<p>[reader-computation <code>check_18_02_scores</code>] Max score <span class="math inline">\Delta^2/n</span> over <span class="math inline">m,n&lt;512</span> is <span class="math inline">5.62</span>; for <span class="math inline">d=3</span>, <span class="math inline">\Delta^3/n\le22.96&lt;28</span> in the same range.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2018_02_2D.html" title="Well dispersed sequences in [0,1]^d">P-2018_02_2D</a> pp.3–14 — introduced</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-dyadic-denominators-force-every-sign-pattern-of-integer-multiples.html" title="Dyadic denominators force every sign pattern of integer multiples">T-dyadic-denominators-force-every-sign-pattern-of-integer-multiples</a> — the same year’s other use of independent binary scales (<a class="ref wl-P" href="../papers/P-2018_01_nontransitive.html" title="Maximally Nontransitive Dice">2018_01</a>).</li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-even-fibonacci-numeration-with-digits-0-1-2.html" title="Even fibonacci numeration with digits 0 1 2">R-even-fibonacci-numeration-with-digits-0-1-2</a> — digit manipulation in a numeration system as the source of a well-spread sequence (van der Corput / radical-inverse type).</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2018_02_2D.html">Well dispersed sequences in [0,1]^d</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-interleaved-even-fibonacci-sequence-gives-dispersion-alpha-one-over-root-six-in-the-square.html">R-interleaved-even-fibonacci-sequence-gives-dispersion-alpha-one-over-root-six-in-the-square</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-dyadic-denominators-force-every-sign-pattern-of-integer-multiples.html">T-dyadic-denominators-force-every-sign-pattern-of-integer-multiples</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-39.html">Batch 39</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

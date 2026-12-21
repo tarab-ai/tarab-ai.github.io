@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Block colourings give exact counts of monochromatic constellations · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-block-colourings-give-exact-counts-of-monochromatic-constellations</span></p><h1>Block colourings give exact counts of monochromatic constellations</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2010_13_constellations.html">P-2010_13_constellations</a></dd></dl><p><strong>Statement.</strong> (Butler–Costello–Graham, <a class="ref wl-P" href="../papers/P-2010_13_constellations.html" title="Finding patterns avoiding many monochromatic constellations">2010_13</a> Theorem 1, p.3 [pdf 3].) Let <span class="math inline">Q=[0,q_1,\dots,q_{k-1},1]</span> and let <span class="math inline">D</span> be the lcm of the denominators of the <span class="math inline">q_i</span>. Colour <span class="math inline">[n]</span> by a block pattern: consecutive blocks of relative lengths <span class="math inline">\langle b_1,\dots,b_m\rangle</span> with alternating colours, with breakpoints <span class="math inline">\beta_j</span>. Then the number of monochromatic constellations <span class="math inline">\{p+q_id\}</span> is <span class="math inline">\gamma n^2+O(n)</span> with <span class="math display">\gamma=\frac1{D}\cdot\operatorname{area}\{(x,y)\in[0,1]^2:\ q_ix+(1-q_i)y\text{ all lie in blocks of one colour}\},</span> halved if <span class="math inline">Q</span> is symmetric. A random colouring gives <span class="math inline">\gamma=1/(2^kD)</span> (or <span class="math inline">1/(2^{k+1}D)</span> for symmetric <span class="math inline">Q</span>).</p>
+<p>Best patterns found (local optima, not proved optimal):</p>
+<ul>
+<li>3-AP: <span class="math inline">117/2192\approx0.0534</span> (12 blocks, Parrilo–Robertson–Saracino), against random <span class="math inline">1/16</span>; lower bound <span class="math inline">1675/32768</span>.</li>
+<li><span class="math inline">[0,\frac13,1]</span>: <span class="math inline">16040191/211735908\approx0.0758&lt;1/12</span>.</li>
+<li>4-AP: <span class="math inline">\approx0.0172203&lt;1/48</span> (36 blocks).</li>
+<li><span class="math inline">[0,\frac25,1]</span>: <span class="math inline">18447862/399410175\approx0.0462&lt;1/20</span>.</li>
+<li><span class="math inline">x+y=z</span>: <span class="math inline">1/22</span>. <span class="math inline">x+ky=z</span>, <span class="math inline">k\ge2</span>: <span class="math inline">1/(2k(k^2+2k+3))</span>. <span class="math inline">ax+by=az</span>, <span class="math inline">a&gt;b</span>: <span class="math inline">(2a-b)/(2a^4)</span>.</li>
+</ul>
+<p><strong>Context.</strong> Fact 2 (p.10) uses Theorem 1 to show that <strong>every 3-point constellation <span class="math inline">[0,q,1]</span> can beat random</strong>: perturb the <span class="math inline">2b</span> equal blocks, which match random exactly. The printed first-order coefficient is wrong except for <span class="math inline">a=2</span>, but its sign is right ([reader-computation <code>check_10_13</code>]; see <a class="wl wl-P" href="../papers/P-2010_13_constellations.html" title="Finding patterns avoiding many monochromatic constellations">P-2010_13_constellations</a>).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2010_13_constellations.html" title="Finding patterns avoiding many monochromatic constellations">P-2010_13_constellations</a> p.3 (Theorem 1), pp.2–13 (values) — introduced</li>
+<li><a class="wl wl-P" href="../papers/P-2014_01_unrolling.html" title="Unrolling residues to avoid progressions">P-2014_01_unrolling</a> pp.4–5 — the <span class="math inline">3/56</span> and <span class="math inline">117/2192</span> blow-ups re-explained; contrasted with unrolling (batch 36)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-positive-fraction-of-the-solutions-of-a-partition-regular-system-is-monochromatic.html" title="Positive fraction of the solutions of a partition regular system is monochromatic">R-positive-fraction-of-the-solutions-of-a-partition-regular-system-is-monochromatic</a> — Fact 1 of <a class="ref wl-P" href="../papers/P-1988_05_systems.html" title="Quantitative Theorems for Regular Systems of Equations">1988_05</a> gives <span class="math inline">\gamma\ge c(Q)&gt;0</span>, the lower side of the problem.</li>
+<li><code>partially-answers</code> → <a class="wl wl-Q" href="../zk/Q-can-every-constellation-beat-random-two-colourings.html" title="Can every constellation beat random two colourings">Q-can-every-constellation-beat-random-two-colourings</a> — all 3-point constellations, and 4-APs numerically.</li>
+<li><code>special-case-of</code> → <a class="wl wl-Q" href="../zk/Q-is-the-schur-triple-constant-exponential-in-the-number-of-colours.html" title="Is the schur triple constant exponential in the number of colours">Q-is-the-schur-triple-constant-exponential-in-the-number-of-colours</a> — the two-colour Schur-type constants.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2010_13_constellations.html">Finding patterns avoiding many monochromatic constellations</a></li><li><a class="wl wl-P" href="../papers/P-2014_01_unrolling.html">Unrolling residues to avoid progressions</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-ramsey-theory.html">Ramsey theory</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-positive-fraction-of-the-solutions-of-a-partition-regular-system-is-monochromatic.html">R-positive-fraction-of-the-solutions-of-a-partition-regular-system-is-monochromatic</a></li><li><a class="wl wl-R" href="../zk/R-unrolling-progression-free-colourings-of-z-m-beats-random-for-k-aps-with-k-at-least-four.html">R-unrolling-progression-free-colourings-of-z-m-beats-random-for-k-aps-with-k-at-least-four</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-can-every-constellation-beat-random-two-colourings.html">Q-can-every-constellation-beat-random-two-colourings</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-35.html">Batch 35</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

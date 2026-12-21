@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single processor scheduling with time restrictions · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="paper has-findings">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a class="here" href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#commentary">Commentary</a></li><li class="l3"><a href="#precis">Précis</a></li><li class="l3"><a href="#differences-from-2016-05-what-is-new-in-each">Differences from 2016_05 (what is new in each)</a></li><li class="l3"><a href="#contributes">Contributes</a></li><li class="l3"><a href="#uses">Uses</a></li><li class="l3"><a href="#cites-own-earlier-work">Cites own earlier work</a></li><li class="l3"><a href="#links-typed-with-why">Links (typed, with why)</a></li><li class="l3"><a href="#fingerprints">Fingerprints</a></li><li class="l3"><a href="#readers-notes">Reader’s notes</a></li><li class="l3"><a href="#errata-found-by-reading">Errata found by reading</a></li><li class="l2"><a href="#findings">Findings</a></li><li class="l2"><a href="#connections">Connections</a></li><li class="l2"><a href="#backlinks">Linked from</a></li></ol></details></nav><article class="prose"><header class="bib"><p class="kicker"><a href="index.html">Papers</a> · <span class="mono">P-2014_04_bradley</span> · research</p><h1><span class="tex-auto">Single processor scheduling with time restrictions</span></h1><p class="authors">O. Braun, F. Chung, R. Graham</p><p class="venue">J. Scheduling 17 (2014) 399–403 [external — verify; our copy is the "J Sched manuscript" preprint, 6 pp., no dates] · 2014</p><p class="hubs"><a class="hub" href="../zk/H-scheduling-and-worst-case-analysis.html">Scheduling and worst-case analysis of heuristics</a></p><p class="pdf"><a class="pdf-link" href="https://mathweb.ucsd.edu/~ronspubs/14_04_bradley.pdf" rel="noopener">Original paper (PDF, UCSD)</a> <span class="muted small">on Graham’s publication page at UC San Diego</span></p></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><section class="commentary" aria-labelledby="commentary"><h2 id="commentary">Commentary</h2><p class="small muted">The project’s reading note on this paper, as written by the reader and extended by later batches.</p><dl class="meta"><dt>received</dt><dd>not printed in the preprint</dd><dt>promises</dt><dd><span class="muted">—</span></dd><dt>kind</dt><dd>research</dd><dt>source</dt><dd>2014_04_bradley.pdf</dd><dt>text quality</dt><dd>text</dd></dl><h3 id="precis">Précis</h3>
+<p>This is “2014a” of <a class="wl wl-P" href="../papers/P-2016_05_worst_case.html" title="Worst-case analysis of the LPT algorithm for single processor scheduling with time restrictions">P-2016_05_worst_case</a>. The catalog file name <code>bradley</code> and the old <code>duplicate_of</code> flag are both wrong. It is the <strong>predecessor</strong> of <a class="ref wl-P" href="../papers/P-2016_05_worst_case.html" title="Worst-case analysis of the LPT algorithm for single processor scheduling with time restrictions">2016_05</a>, not a version of it.</p>
+<p><strong>Model (p.1–2).</strong></p>
+<ul>
+<li>Jobs <span class="math inline">S_i</span> of length <span class="math inline">s_i\ge0</span> run back to back on one processor, in a given order, each as early as possible.</li>
+<li>Constraint (1): no unit window <span class="math inline">[x,x+1)</span> may meet more than <span class="math inline">B</span> jobs. Zero-jobs are points, and several may sit at one instant.</li>
+<li>Motivation: each job also needs one of <span class="math inline">B</span> subprocessors, which takes one unit of time to reset.</li>
+<li><span class="math inline">\tau_w(S)</span> is the worst finishing time over all orders, and <span class="math inline">\tau_o(S)</span> the best.</li>
+</ul>
+<p><strong>Results.</strong></p>
+<ul>
+<li><strong>Theorem 1</strong> (<span class="math inline">B=2</span>, §2): <span class="math inline">\tau_w\le\frac43\tau_o+1</span>. The proof has two cases on <span class="math inline">\sum s_i\gtrless\frac{n+1}2</span>, using <span class="math inline">2\tau_o\ge s_1+s_n+\sum s_i+(n-2)</span>.
+<ul>
+<li>Tight: <span class="math inline">2t+1</span> unit jobs and <span class="math inline">2t</span> zero-jobs, with <span class="math inline">\tau_o=3t</span> and <span class="math inline">\tau_w=4t+1</span>.</li>
+</ul></li>
+<li><strong>Theorem 2</strong> (<span class="math inline">B\ge3</span>, §3): <span class="math inline">\tau_w\le(2-\frac1{B-1})\tau_o+3</span>. The proof is a <strong>weighting argument</strong>:
+<ul>
+<li>jobs of length <span class="math inline">\le\theta=\frac1{B-1}</span> become point masses of weight <span class="math inline">\theta</span>;</li>
+<li>unit blocks <span class="math inline">U_i</span> are cut into <span class="math inline">B-1</span> subblocks;</li>
+<li>a block is “bad” if its content exceeds <span class="math inline">2-\theta</span>;</li>
+<li>a “rank” bookkeeping shows the total excess is at most <span class="math inline">B\theta</span>.</li>
+<li>Example <span class="math inline">0^{B-1}[1\,0^{B-2}]^{(B-1)t+1}0</span> against <span class="math inline">[1\,0^{B-1}]^{(B-2)t+2}1^{t-1}</span> shows the factor is best possible, with additive gap <span class="math inline">\frac B{B-1}</span>.</li>
+<li><strong>Conjecture (p.5):</strong> the constant 3 can be replaced by <span class="math inline">\frac B{B-1}</span>. This is proved in <a class="ref wl-P" href="../papers/P-2016_05_worst_case.html" title="Worst-case analysis of the LPT algorithm for single processor scheduling with time restrictions">2016_05</a> Theorem 1.</li>
+</ul></li>
+<li><strong>§4:</strong> deciding whether a “perfect” schedule (no idle time) exists is NP-hard when <span class="math inline">B</span> is part of the input. The reduction is from PARTITION:
+<ul>
+<li><span class="math inline">2r</span> long jobs <span class="math inline">10X</span> and <span class="math inline">10(X+t_i)</span>, plus four unit jobs, with <span class="math inline">B=r+2</span>;</li>
+<li>the window length is rescaled to <span class="math inline">L=\frac12\sum s_i</span>.</li>
+</ul></li>
+<li><strong>§5 questions:</strong>
+<ul>
+<li>polynomial algorithms beating the worst-order bounds (taken up in <a class="ref wl-P" href="../papers/P-2016_05_worst_case.html" title="Worst-case analysis of the LPT algorithm for single processor scheduling with time restrictions">2016_05</a> via LPT);</li>
+<li>more processors and/or more constraint types, e.g. a “resource (such as power)” cap;</li>
+<li>NP-hardness for fixed <span class="math inline">B</span>.</li>
+</ul></li>
+</ul>
+<h3 id="differences-from-2016-05-what-is-new-in-each">Differences from 2016_05 (what is new in each)</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>2014_04 (J. Sched.)</th>
+<th><a class="ref wl-P" href="../papers/P-2016_05_worst_case.html" title="Worst-case analysis of the LPT algorithm for single processor scheduling with time restrictions">2016_05</a> (OR Spectrum)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Algorithm analysed</td>
+<td>arbitrary order (worst permutation)</td>
+<td>LPT, plus the worst order</td>
+</tr>
+<tr>
+<td><span class="math inline">B=2</span></td>
+<td><span class="math inline">\frac43\tau_o+1</span>, tight</td>
+<td>LPT: <span class="math inline">\tau_{LPT}-\tau_o\le\frac12(\dots)</span> (Thm 3)</td>
+</tr>
+<tr>
+<td><span class="math inline">B\ge3</span></td>
+<td><span class="math inline">(2-\frac1{B-1})\tau_o+3</span>, constant conjectured <span class="math inline">\frac B{B-1}</span></td>
+<td>conjecture proved (Thm 1); LPT <span class="math inline">(2-\frac2B)\tau_o+1</span> (Thm 2)</td>
+</tr>
+<tr>
+<td>Complexity</td>
+<td>NP-hard for variable <span class="math inline">B</span> (§4)</td>
+<td>refers back; fixed <span class="math inline">B</span> still open</td>
+</tr>
+<tr>
+<td>Model reading</td>
+<td><span class="math inline">B</span> subprocessors with reset time</td>
+<td>adds “<span class="math inline">B</span> processors + one resource”</td>
+</tr>
+<tr>
+<td>References</td>
+<td>4: Garey–Johnson, Graham 1966, Graham 1969, Leung’s Handbook</td>
+<td>adds 2014a</td>
+</tr>
+</tbody>
+</table>
+<h3 id="contributes">Contributes</h3>
+<ul>
+<li><a class="wl wl-R" href="../zk/R-unit-window-capacity-scheduling-list-and-lpt-worst-case-bounds.html" title="Unit window capacity scheduling list and lpt worst case bounds">R-unit-window-capacity-scheduling-list-and-lpt-worst-case-bounds</a>: the <span class="math inline">B=2</span> bound, the constant-3 bound, and the NP-hardness are first proved here.</li>
+<li><a class="wl wl-Q" href="../zk/Q-is-single-processor-scheduling-with-time-restrictions-np-hard-for-fixed-b.html" title="Is single processor scheduling with time restrictions np hard for fixed b">Q-is-single-processor-scheduling-with-time-restrictions-np-hard-for-fixed-b</a>: first asked here (p.6).</li>
+<li><a class="wl wl-Q" href="../zk/Q-multiprocessor-and-resource-variants-of-time-restricted-scheduling.html" title="Multiprocessor and resource variants of time restricted scheduling">Q-multiprocessor-and-resource-variants-of-time-restricted-scheduling</a>: first asked here (p.6).</li>
+<li><a class="wl wl-Q" href="../zk/Q-heuristics-beating-lpt-for-time-restricted-scheduling.html" title="Heuristics beating lpt for time restricted scheduling">Q-heuristics-beating-lpt-for-time-restricted-scheduling</a>: its precursor, “polynomial-time algorithms with which one can improve the bounds” (p.6).</li>
+</ul>
+<h3 id="uses">Uses</h3>
+<ul>
+<li>Graham 1966, 1969 (cited as “similar in spirit”); Garey–Johnson (PARTITION); Leung (ed.), <em>Handbook of Scheduling</em>.</li>
+</ul>
+<h3 id="cites-own-earlier-work">Cites own earlier work</h3>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1966_04_multiprocessing.html" title="Bounds for Certain Multiprocessing Anomalies">P-1966_04_multiprocessing</a> ([2]) and <a class="wl wl-P" href="../papers/P-1969_02_multiprocessing.html" title="Bounds on Multiprocessing Timing Anomalies">P-1969_02_multiprocessing</a> ([3]), and nothing else.</li>
+<li><strong>It does not cite</strong> Graham’s weighting-function proofs for bin packing (1972–74), although §3 is such a proof.</li>
+<li><strong>It does not cite</strong> the Garey–Graham resource-constrained scheduling model (<a class="ref wl-P" href="../papers/P-1973_07_scheduling.html" title="Bounds on scheduling with limited resources">1973_07</a>, <a class="ref wl-P" href="../papers/P-1975_04_multiprocessor.html" title="Bounds for multiprocessor scheduling with resource constraints">1975_04</a>), although §5 asks for exactly that variant.</li>
+<li>Batch 38 observed the same two omissions in <a class="ref wl-P" href="../papers/P-2016_05_worst_case.html" title="Worst-case analysis of the LPT algorithm for single processor scheduling with time restrictions">2016_05</a>. Both papers repeat them, so this is not a one-off oversight.</li>
+</ul>
+<h3 id="links-typed-with-why">Links (typed, with why)</h3>
+<ul>
+<li><code>uncited-precedent</code> → <a class="wl wl-T" href="../zk/T-weighting-function-and-conservation-of-payments.html" title="Weighting function and conservation of payments">T-weighting-function-and-conservation-of-payments</a>: Theorem 2’s proof (point masses of weight <span class="math inline">\frac1{B-1}</span>, block capacity <span class="math inline">2-\theta</span>, amortised excess <span class="math inline">\le B\theta</span>) is the 1972–74 weighting-function / amortisation method.</li>
+<li><code>uncited-precedent</code> → <a class="wl wl-O" href="../zk/O-scheduling-with-limited-resources.html" title="Scheduling with limited resources">O-scheduling-with-limited-resources</a> / <a class="wl wl-R" href="../zk/R-resource-constrained-list-scheduling-bounds.html" title="Resource constrained list scheduling bounds">R-resource-constrained-list-scheduling-bounds</a>: the §5 “resource (such as power)” variant on several processors is Garey–Graham’s model, which has list-scheduling bounds <span class="math inline">s+1</span> and <span class="math inline">3-\frac1n</span>.</li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-list-scheduling-anomaly-bound.html" title="List scheduling anomaly bound">R-list-scheduling-anomaly-bound</a>: <span class="math inline">2-\frac1{B-1}</span> mirrors <span class="math inline">2-\frac1m</span>. The paper itself says only “similar in spirit”.</li>
+<li><code>could-apply-to</code> (weak) → <a class="wl wl-R" href="../zk/R-interchange-stable-schedules-within-two-minus-two-over-n-plus-one.html" title="Interchange stable schedules within two minus two over n plus one">R-interchange-stable-schedules-within-two-minus-two-over-n-plus-one</a>: no swap-stability analysis here either. The <a class="ref" href="../method/batch-37.html">batch-37</a> thread is not reused. [reader’s inference]</li>
+</ul>
+<h3 id="fingerprints">Fingerprints</h3>
+<ul>
+<li>“Single processor scheduling with time restrictions”; <span class="math inline">\frac43\tau_o+1</span>; “<span class="math inline">2-\frac1{B-1}</span> … plus 3”; “bad block”, “rank”, <span class="math inline">\theta:=\frac1{B-1}</span>; PARTITION with <span class="math inline">10X</span>, <span class="math inline">B=r+2</span>; “ressource” (sic).</li>
+</ul>
+<h3 id="readers-notes">Reader’s notes</h3>
+<p>[reader-computation <code>check_14_04</code>] Simulator <span class="math inline">s_i=\max(f_{i-1},f_{i-B}+W)</span>, as in batch 38’s <code>check_16_05</code>.</p>
+<ul>
+<li>Both tight examples are reproduced: <span class="math inline">3t</span> against <span class="math inline">4t+1</span>, and <span class="math inline">(B-1)t+1</span> against <span class="math inline">(2B-3)t+3</span> with exact gap <span class="math inline">\frac B{B-1}</span>.</li>
+<li>On 400 random <span class="math inline">B=2</span> job sets (lengths in <span class="math inline">\{0,\frac14,\frac13,\frac12,\frac23,\frac34,1\}</span>, <span class="math inline">n\le7</span>, all orders), Theorem 1 holds and the intermediate bound (5), <span class="math inline">\tau_w\le\sum s_i+\frac{n-1}2</span> when <span class="math inline">\sum s_i&lt;\frac{n+1}2</span>, holds.</li>
+<li>For <span class="math inline">B=3,4</span>, the excess over <span class="math inline">(2-\frac1{B-1})\tau_o</span> never exceeded <span class="math inline">\frac B{B-1}</span>.</li>
+<li><strong>The §4 reduction checks out</strong> on seven small PARTITION instances (all orders, window length <span class="math inline">L</span>, <span class="math inline">B=r+2</span>): a perfect schedule exists exactly when PARTITION has a solution.</li>
+</ul>
+<h3 id="errata-found-by-reading">Errata found by reading</h3>
+<ul>
+<li>p.3, Case 2: “there are <strong>at least</strong> <span class="math inline">\frac{n-1}2</span> jumps” is used to derive an <strong>upper</strong> bound (5) on the makespan. The argument needs “at most <span class="math inline">\frac{n-1}2</span> idle unit gaps”. The bound (5) itself is true [reader-computation].</li>
+<li>§4 silently changes the window length from 1 to <span class="math inline">L</span>. This is harmless by rescaling all lengths by <span class="math inline">1/L</span>, but it is not stated.</li>
+<li>“ressource” (twice, p.2).</li>
+<li>The catalog file name <code>bradley</code> matches no author. The catalog note has been corrected (“distinct 2014 predecessor”).</li>
+</ul>
+<p>No published erratum is filed.</p></section><section class="findings" aria-labelledby="findings"><h2 id="findings">Findings <span class="muted">1</span></h2><p class="small muted">Rows of the <a href="../method/findings.html">findings ledger</a> that concern this paper, with their verification (V-NN) and literature (L-NN) verdicts.</p><ol class="findings-list"><li><a class="fnum" href="../method/findings.html#f-214">#214</a><div class="fbody"><p class="claim">2014_04 (like <a class="ref wl-P" href="../papers/P-2016_05_worst_case.html" title="Worst-case analysis of the LPT algorithm for single processor scheduling with time restrictions">2016_05</a>) cites neither the weighting-function proofs nor Garey–Graham resource model <span class="fkind">connection</span></p><p class="fstatus"><span class="sl">reported</span></p></div></li></ol></section><section class="connections" aria-labelledby="connections"><h2 id="connections">Connections</h2><figure class="minitl"><svg viewBox="0 0 640 90" role="img" aria-label="Connected papers by year"><line class="axis" x1="20" x2="620" y1="44" y2="44"/><line class="tick" x1="96.7" x2="96.7" y1="40" y2="48"/><text x="96.7" y="62">1970</text><line class="tick" x1="200.6" x2="200.6" y1="40" y2="48"/><text x="200.6" y="62">1980</text><line class="tick" x1="304.4" x2="304.4" y1="40" y2="48"/><text x="304.4" y="62">1990</text><line class="tick" x1="408.3" x2="408.3" y1="40" y2="48"/><text x="408.3" y="62">2000</text><line class="tick" x1="512.1" x2="512.1" y1="40" y2="48"/><text x="512.1" y="62">2010</text><line class="tick" x1="616.0" x2="616.0" y1="40" y2="48"/><text x="616.0" y="62">2020</text><a href="P-1966_04_multiprocessing.html"><circle class="dot-m" cx="55.2" cy="34" r="3.2"><title>1966 · Bounds for Certain Multiprocessing Anomalies</title></circle></a><a href="P-1969_02_multiprocessing.html"><circle class="dot-m" cx="86.3" cy="34" r="3.2"><title>1969 · Bounds on Multiprocessing Timing Anomalies</title></circle></a><a href="P-2016_05_worst_case.html"><circle class="dot-f" cx="574.5" cy="54" r="3.2"><title>2016 · Worst-case analysis of the LPT algorithm for single processor scheduling with time restrictions</title></circle></a><line class="self" x1="553.7" x2="553.7" y1="26" y2="62"/></svg><figcaption><span class="k k-m"></span>cited (Graham’s own references) <span class="k k-f"></span>found by the readers <span class="k k-ab"></span>strict uncited precedent (A/B)</figcaption></figure><div class="conn-group conn-cites"><h3>Cites (earlier papers it mentions) <span class="muted">2</span></h3><ul><li><a class="plink" href="P-1966_04_multiprocessing.html"><span class="py">1966</span> <span class="tex-auto">Bounds for Certain Multiprocessing Anomalies</span></a> — <span class="why tex-auto">([2]) and [[<a class="ref wl-P" href="../papers/P-1969_02_multiprocessing.html" title="Bounds on Multiprocessing Timing Anomalies">P-1969_02_multiprocessing</a>]] ([3]), and nothing else.</span></li><li><a class="plink" href="P-1969_02_multiprocessing.html"><span class="py">1969</span> <span class="tex-auto">Bounds on Multiprocessing Timing Anomalies</span></a> — <span class="why tex-auto">([2]) and [[<a class="ref wl-P" href="../papers/P-1969_02_multiprocessing.html" title="Bounds on Multiprocessing Timing Anomalies">P-1969_02_multiprocessing</a>]] ([3]), and nothing else.</span></li></ul></div><div class="conn-group conn-fin"><h3>Found links from later papers <span class="muted">1</span></h3><ul><li><span class="lt lt-other">predecessor</span> <a class="plink" href="P-2016_05_worst_case.html"><span class="py">2016</span> <span class="tex-auto">Worst-case analysis of the LPT algorithm for single processor scheduling with time restrictions</span></a> — <span class="why tex-auto">now has its own note, with a table of differences. (batch 40)</span></li></ul></div></section><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2016_05_worst_case.html">Worst-case analysis of the LPT algorithm for single processor scheduling with time restrictions</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-scheduling-and-worst-case-analysis.html">Scheduling and worst-case analysis of heuristics</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-unit-window-capacity-scheduling-list-and-lpt-worst-case-bounds.html">R-unit-window-capacity-scheduling-list-and-lpt-worst-case-bounds</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-weighting-function-and-conservation-of-payments.html">T-weighting-function-and-conservation-of-payments</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">3</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-heuristics-beating-lpt-for-time-restricted-scheduling.html">Q-heuristics-beating-lpt-for-time-restricted-scheduling</a></li><li><a class="wl wl-Q" href="../zk/Q-is-single-processor-scheduling-with-time-restrictions-np-hard-for-fixed-b.html">Q-is-single-processor-scheduling-with-time-restrictions-np-hard-for-fixed-b</a></li><li><a class="wl wl-Q" href="../zk/Q-multiprocessor-and-resource-variants-of-time-restricted-scheduling.html">Q-multiprocessor-and-resource-variants-of-time-restricted-scheduling</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-scheduling-with-limited-resources.html">O-scheduling-with-limited-resources</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">2</span></h3><ul><li><a class="wl wl-A" href="../zk/A-braun-o.html">Oliver Braun</a></li><li><a class="wl wl-A" href="../zk/A-chung.html">Fan R. K. Chung</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-38.html">Batch 38</a> · <a href="../method/batch-40.html">Batch 40</a> · <a href="../writings/method.html">Method</a> · <a href="../writings/portrait.html">Portrait</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

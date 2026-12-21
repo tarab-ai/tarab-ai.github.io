@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Density of monochromatic l sets is monotone and has a limit · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-density-of-monochromatic-l-sets-is-monotone-and-has-a-limit</span></p><h1>Density of monochromatic l sets is monotone and has a limit</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1990_07_partitions.html">P-1990_07_partitions</a></dd></dl><p><strong>Statement.</strong> (Frankl–Graham–Rödl, <a class="ref wl-P" href="../papers/P-1990_07_partitions.html" title="Quantitative Versionen von kombinatorischen Partitionssätzen">1990_07</a> Section 6, pp.141–143 [pdf 12–14].) Let <span class="math inline">f(m,k,l,r)</span> be the minimum, over all <span class="math inline">r</span>-colourings of <span class="math inline">\binom{[m]}k</span>, of the number of <span class="math inline">l</span>-subsets <span class="math inline">Y</span> with <span class="math inline">\binom Yk</span> monochromatic.</p>
+<ul>
+<li><strong>Satz 6.1.</strong> <span class="math inline">f(m,k,l,r)/\binom ml</span> is nondecreasing in <span class="math inline">m</span>.</li>
+<li><strong>Korollar 6.1.</strong> <span class="math inline">\varphi(k,l,r)=\lim_{m\to\infty}f(m,k,l,r)/\binom ml</span> exists and <span class="math inline">\varphi(k,l,r)&gt;1/\binom{R(k,l,r)}l</span>.</li>
+</ul>
+<p><strong>Proof.</strong> Each <span class="math inline">l</span>-subset of <span class="math inline">[m+1]</span> lies in <span class="math inline">m+1-l</span> of the <span class="math inline">m+1</span> subsets of size <span class="math inline">m</span>; restricting an optimal colouring of <span class="math inline">[m+1]</span> to each of them gives <span class="math inline">(m+1-l)f(m+1)\ge(m+1)f(m)</span>, which is the monotonicity (the argument of Katona–Nemetz–Simonovits for Turán densities). The lower bound is the case <span class="math inline">m=R</span>.</p>
+<p><strong>Known values quoted.</strong> <span class="math inline">\varphi(2,3,2)=\frac14</span> (Goodman). Erdős conjectured <span class="math inline">\varphi(2,l,2)=2^{1-\binom l2}</span> (the random colouring); Thomason showed <span class="math inline">\varphi(2,l,2)&lt;2^{1-\binom l2}</span> for every <span class="math inline">l\ge4</span>. Giraud’s lower bounds for <span class="math inline">\varphi(2,4,2)</span> and <span class="math inline">\varphi(2,3,3)</span>. “Die Bestimmung von <span class="math inline">\varphi(k,l,r)</span> ist im allgemeinen ein äußerst schweres Problem.”</p>
+<p><strong>Reader’s check</strong> [reader-computation <code>check_90_07</code>(c)]. With Goodman’s exact formula, <span class="math inline">f(m,2,3,2)/\binom m3</span> is nondecreasing for <span class="math inline">3\le m&lt;400</span> and tends to <span class="math inline">\frac14</span> (brute force agrees for <span class="math inline">m\le6</span>).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1990_07_partitions.html" title="Quantitative Versionen von kombinatorischen Partitionssätzen">P-1990_07_partitions</a> pp.141–143 [pdf 12–14] — proved</li>
+<li><a class="wl wl-P" href="../papers/P-1989_09_monochromatic_configurations.html" title="On the Distribution of Monochromatic Configurations">P-1989_09_monochromatic_configurations</a> pp.79–80 [pdf 9–10] — the positive proportion <span class="math inline">\binom Rl^{-1}</span> only (Theorem 3)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>generalizes</code> → <a class="wl wl-R" href="../zk/R-positive-fraction-of-monochromatic-sets-in-ramsey-theorem-and-its-failure-for-unions.html" title="Positive fraction of monochromatic sets in ramsey theorem and its failure for unions">R-positive-fraction-of-monochromatic-sets-in-ramsey-theorem-and-its-failure-for-unions</a></li>
+<li><code>uses</code> → <a class="wl wl-T" href="../zk/T-supersaturation-by-counting-embedded-ramsey-configurations.html" title="Supersaturation by counting embedded ramsey configurations">T-supersaturation-by-counting-embedded-ramsey-configurations</a></li>
+<li><code>poses</code> → <a class="wl wl-Q" href="../zk/Q-limit-density-of-monochromatic-complete-subgraphs-and-the-erdos-conjecture.html" title="Limit density of monochromatic complete subgraphs and the erdos conjecture">Q-limit-density-of-monochromatic-complete-subgraphs-and-the-erdos-conjecture</a></li>
+<li><code>uses</code> → <a class="wl wl-T" href="../zk/T-goodman-triangle-count-gain-in-the-erdos-szekeres-recursion.html" title="Goodman triangle count gain in the erdos szekeres recursion">T-goodman-triangle-count-gain-in-the-erdos-szekeres-recursion</a> — Goodman’s count is the one exactly known value.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1990_07_partitions.html">Quantitative Versionen von kombinatorischen Partitionssätzen</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-ramsey-theory.html">Ramsey theory</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-positive-fraction-of-monochromatic-sets-in-ramsey-theorem-and-its-failure-for-unions.html">R-positive-fraction-of-monochromatic-sets-in-ramsey-theorem-and-its-failure-for-unions</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-limit-density-of-monochromatic-complete-subgraphs-and-the-erdos-conjecture.html">Q-limit-density-of-monochromatic-complete-subgraphs-and-the-erdos-conjecture</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-22.html">Batch 22</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

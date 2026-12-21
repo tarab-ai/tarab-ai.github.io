@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V-08 — adversarial verification of FINDINGS #194 #195 #196 #199 #200 #201 #204 #205 #206 #208 #210 · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a class="here" href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#194-1972-interchange-bound-22-n-1-pure-price-of-anarchy-on-i">#194 — 1972 interchange bound 2−2/(n+1) = pure price of anarchy on identical machines</a></li><li class="l2"><a href="#195-spectrum-of-edge-flipping-on-k-n">#195 — spectrum of edge flipping on K_n</a></li><li class="l2"><a href="#196-1964-01-product-sequence-criterion-squarefree-rational-t">#196† — 1964_01 product-sequence criterion → squarefree-rational three-prime claim (feasibility)</a></li><li class="l2"><a href="#199-2018-03-simple-sum-sequences-grahamsloane-k-n-harmonious">#199 — 2018_03 simple sum sequences = Graham–Sloane “K_n harmonious iff n ≤ 4”</a></li><li class="l2"><a href="#200-2018-02-2-plastic-number-kronecker-sequence-0-503-for-n-">#200 — 2018_02 α₂: plastic-number Kronecker sequence ≥ 0.503 for n ≤ 10⁷</a></li><li class="l2"><a href="#201-2018-04-n-n-s-k-lah-laguerre-closed-form-and-a-direct-pr">#201 — 2018_04 N_n(s,k): Lah/Laguerre closed form, and a direct proof of Cor 2</a></li><li class="l2"><a href="#204-2016-06-open-problem-horseshoe-card-i-to-the-top-solved-">#204 — 2016_06 open Problem (horseshoe card i to the top) solved by its Thm 2 and 2007_01</a></li><li class="l2"><a href="#205-horse-2n-the-1983-dgk-faro-action-on-pairs-so-2016-thm-3">#205 — Horse(2n) = the 1983 DGK faro action on pairs, so 2016 Thm 3 is in 1983_05</a></li><li class="l2"><a href="#206-2017-02-b-d-x-1995-04-c-d-x-1-b-d-0-is-a-permanent-so-p-">#206 — 2017_02 B_D(x) = 1995_04 C(D;x,1); B_D(0) is a permanent, so #P-hard</a></li><li class="l2"><a href="#208-2020-02-example-1-is-an-ideal-pte-pair-of-degree-11-the-">#208 — 2020_02 Example 1 is an ideal PTE pair of degree 11; the gap is predicted to 1%</a></li><li class="l2"><a href="#210-pre-sequential-cycles-of-a-uniform-f-1-n-are-distributed">#210 — pre_sequential: cycles of a uniform σ ∈ F_{∞,1}(n) are distributed as 1 + Bin(n−1, ½)</a></li></ol></details></nav><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Method</a> · <span class="mono">zk/_verify/V-08.md</span></p><h1>V-08 — adversarial verification of FINDINGS #194 #195 #196 #199 #200 #201 #204 #205 #206 #208 #210</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p>
+<p>Script: <code><a class="ref" href="../code/V-08-checks.html">_verify/V-08-checks.py</a></code> (stdlib only; default ≈1 s, <code>--slow</code> ≈10 s; both end <code>V-08 checks: ALL PASSED</code>). Page images checked: <a class="ref wl-P" href="../papers/P-1972_05_packing_bounds.html" title="Bounds on multiprocessing anomalies and related packing algorithms">1972_05</a> p.210 [pdf 6], <a class="ref wl-P" href="../papers/P-1979_03_scheduling_survey.html" title="Optimization and approximation in deterministic sequencing and scheduling: a survey">1979_03</a> p.303 [pdf 17], <a class="ref wl-P" href="../papers/P-2012_01_flipping.html" title="Edge flipping in graphs">2012_01</a> p.43 [pdf 7], <a class="ref wl-P" href="../papers/P-2015_02_flipping.html" title="Edge flipping in the complete graph">2015_02</a> p.17, <a class="ref wl-P" href="../papers/P-2018_04_Vancouver.html" title="The digraph drop polynomial">2018_04</a> p.21 [pdf 21], <a class="ref wl-P" href="../papers/P-2020_02_favorite.html" title="Some of my favorite problems (I)">2020_02</a> p.137 [pdf 11]. Background processes: one <code>--slow</code> run. It completed with exit 0. Nothing was left running, and every planned part completed.</p>
+<hr />
+<h2 id="194-1972-interchange-bound-22-n-1-pure-price-of-anarchy-on-i">#194 — 1972 interchange bound 2−2/(n+1) = pure price of anarchy on identical machines</h2>
+<p><strong>Restatement.</strong> <a class="ref wl-P" href="../papers/P-1972_05_packing_bounds.html" title="Bounds on multiprocessing anomalies and related packing algorithms">1972_05</a> p.210 [pdf 6], eq. (8), citing ref. 18 (Graham, unpublished): start from a list schedule and “make <em>pairwise interchanges</em> between tasks executed by pairs of processors which decrease the finishing time, until this can no longer be done … ω′/ω₀ ≤ 2−2/(n+1) and, furthermore, this bound cannot be improved.” <a class="ref wl-P" href="../papers/P-1979_03_scheduling_survey.html" title="Optimization and approximation in deterministic sequencing and scheduling: a survey">1979_03</a> p.303 [pdf 17] restates it as the “local interchange (LI) algorithm”: “assign jobs to machines arbitrarily, then move individual jobs and interchange pairs of jobs as long as C_max can be decreased by any such change … [Graham —]”. This survey and the 1972 paper are the only places the bound appears in the corpus, and neither gives a proof. The reader’s claim is that this is the pure-Nash price of anarchy (PoA) of load balancing on identical machines.</p>
+<p><strong>Premise.</strong> The model is P||C_max with no precedence constraints, and both texts were checked on the page images. The 1979 wording is “C_max can be decreased”, which is a <strong>global</strong> criterion.</p>
+<p><strong>Independent derivation.</strong> My own enumeration uses DP for OPT and machine-symmetry-reduced schedules, which is a different method from the reader’s. Results:</p>
+<ul>
+<li>Pure Nash, where no job strictly lowers its own completion time by moving: worst ratio = 4/3 for m=2 and 3/2 for m=3. Both equal 2−2/(m+1).</li>
+<li>The family {m,m} plus m(m−1) unit jobs is a Nash equilibrium with ratio 2m/(m+1) for m=2..6, so the bound is tight.</li>
+<li>If a move counts as improving when it lowers the larger of the two loads involved (the 1972 “pairs of processors” reading), then a single-job move improves exactly when it is a Nash improvement. So move-stable under that reading is the same as a pure NE, and the bound is the pure PoA.</li>
+</ul>
+<p><strong>Attacks.</strong></p>
+<ol type="1">
+<li><em>Tie loophole under the literal 1979 reading.</em> Take m=4, two machines each holding 4 unit jobs, and two empty machines. No move and no swap lowers C_max, because the other loaded machine stays at 4. The ratio is 4/2 = 2, above 8/5. The same holds for m=5 and 6 (checked), and in general the ratio approaches m/2. That exceeds even the list-scheduling bound 2−1/m. Read literally, the survey statement is false for m ≥ 4. The bound holds only under the pairwise or Nash reading. For m ≤ 3 the literal reading still gives 6/5 and 3/2 on the small instances checked.</li>
+<li><em>Swaps added (moves plus pair-improving swaps).</em> On small instances the worst ratio is 6/5 for m=2 and 4/3 for m=3, below 2−2/(m+1). So the “cannot be improved” half is not witnessed once interchanges are included; the extremal example above is not swap-stable. The equality with the PoA is clean only for <strong>single-job moves</strong>. That matches the reader’s own <a class="ref" href="../method/batch-05.html">batch-05</a> note.</li>
+<li><em>Uncited-precedent angle.</em> <a class="ref wl-P" href="../papers/P-2016_03_network-game.html" title="Anarchy Is Free in Network Creation">2016_03</a> is about network-creation games and credits the term to Koutsoupias–Papadimitriou 1999 (p.15:2). A scheduling bound is off-topic there, so the omission is not a real citation gap. No corpus paper links PoA to scheduling: grep for “anarchy”, “Nash” and “coordination ratio” finds only 2013_10/2016_03.</li>
+</ol>
+<p><strong>Verdict.</strong> CONFIRMED-WITH-CORRECTION. The statement that holds: under the 1972 pairwise reading with single-task moves, interchange-stable schedules are exactly pure Nash equilibria, and 2−2/(m+1) is their tight worst case (this is the pure PoA). Two corrections:</p>
+<ul>
+<li><ol type="a">
+<li>With the 1979 global “C_max decreases” wording, the bound fails for m ≥ 4 because of ties.</li>
+</ol></li>
+<li>(b) With swaps included, tightness is not attained on small cases.</li>
+</ul>
+<p>The “<a class="ref wl-P" href="../papers/P-2016_03_network-game.html" title="Anarchy Is Free in Network Creation">2016_03</a> doesn’t cite it” part is true but carries little weight.</p>
+<p><strong>Novelty hint.</strong> likely-known. The 2−2/(m+1) bound for “jump-optimal” schedules and for pure NE on identical machines is standard, attributed to Finn–Horowitz 1979 and Schuurman–Vredeveld 2007 [external — verify]. The coined term “price of anarchy” is from Papadimitriou 2001; KP99 called it the “coordination ratio” [external — verify]. What may be new is only the attribution back to Graham 1972.</p>
+<p><strong>Evidence.</strong> <code>check_194</code>; <a class="ref wl-P" href="../papers/P-1972_05_packing_bounds.html" title="Bounds on multiprocessing anomalies and related packing algorithms">1972_05</a> p.210; <a class="ref wl-P" href="../papers/P-1979_03_scheduling_survey.html" title="Optimization and approximation in deterministic sequencing and scheduling: a survey">1979_03</a> p.303.</p>
+<hr />
+<h2 id="195-spectrum-of-edge-flipping-on-k-n">#195 — spectrum of edge flipping on K_n</h2>
+<p><strong>Restatement.</strong> <a class="ref wl-P" href="../papers/P-2015_02_flipping.html" title="Edge flipping in the complete graph">2015_02</a> p.17 (Conclusion): “Our work does not show how to establish the spectrum. We remark that the spectrum for the path and cycle were determined in … [2].” <a class="ref wl-P" href="../papers/P-2012_01_flipping.html" title="Edge flipping in graphs">2012_01</a> Thm 1, p.43 [pdf 7], states this for <strong>every</strong> graph G: there is an eigenvalue λ_T = Σ_{supp x⊆T} w_x of multiplicity 1 for each T ⊆ V, and λ_T = e(T)/m when w_x = 1/(2m). The remark on p.44 adds that the eigenvalues do not depend on p.</p>
+<p><strong>Premise.</strong> Correct. <a class="ref wl-P" href="../papers/P-2015_02_flipping.html" title="Edge flipping in the complete graph">2015_02</a> does not literally say “open”, but it presents the spectrum as not obtained and describes [2] as covering only paths and cycles. That is a misdescription.</p>
+<p><strong>Independent derivation.</strong> I built the full 2ⁿ-state chain on K_n with p = 1/3, deliberately ≠ ½ to test p-independence, using the integer matrix Q = 3m·P. For n = 3, 4, 5 I checked tr(Qᵏ) = Σ_T (3e(T))ᵏ exactly for k = 1..2ⁿ. By Newton’s identities this determines the whole spectrum: {C(k,2)/C(n,2) with multiplicity C(n,k)}.</p>
+<p><strong>Attacks.</strong> The edge selection and recolouring rules in 2015 match those in 2012. Lumping by symmetry does not create new eigenvalues. I found no counterexample.</p>
+<p><strong>Verdict.</strong> CONFIRMED. The spectrum is {C(k,2)/C(n,2) : k = 0..n} with multiplicity C(n,k), for every p. 2012 Thm 2 also already gives the 2m log n mixing bound that 2015 lists as a direction.</p>
+<p><strong>Novelty hint.</strong> likely-known. It is an immediate specialisation of the cited theorem.</p>
+<p><strong>Evidence.</strong> <code>check_195</code>; <a class="ref wl-P" href="../papers/P-2012_01_flipping.html" title="Edge flipping in graphs">2012_01</a> p.43; <a class="ref wl-P" href="../papers/P-2015_02_flipping.html" title="Edge flipping in the complete graph">2015_02</a> p.17.</p>
+<hr />
+<h2 id="196-1964-01-product-sequence-criterion-squarefree-rational-t">#196† — 1964_01 product-sequence criterion → squarefree-rational three-prime claim (feasibility)</h2>
+<p><strong>Restatement.</strong> <a class="ref wl-P" href="../papers/P-1964_01_unit_fractions.html" title="On Finite Sums of Unit Fractions">1964_01</a> Thm 5 (p.205): if M(S), the set of products of <em>distinct</em> terms of S, is complete and s_{n+1}/s_n is bounded, then p/q ∈ P(M(S)⁻¹) if and only if p/q is accessible and q divides some term of M(S). The reader suggests that this criterion settles the Erdős–Graham claim (<a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> p.38) for squarefree denominators, which <a class="ref wl-P" href="../papers/P-2015_04_egyptian.html" title="Egyptian fractions with each denominator having three distinct prime divisors">2015_04</a> p.8 leaves open (“main challenge … recovering very small rational numbers”).</p>
+<p><strong>Premise / attack.</strong> The criterion <strong>does not apply</strong>. D3, the products of exactly three distinct primes, is not of the form M(S): every element of S lies in M(S), and a product of two distinct elements of D3 has at least four prime factors (for example 30·1001). The proof of Thm 1 (pp.196–198) works by building the formal products L_v of fresh factors s_{u+1}, …, s_w, so it uses multiplicative closure in an essential way. What does transfer is the <em>method</em> (clearing denominators, then completeness of a block). That is exactly <a class="ref wl-P" href="../papers/P-2015_04_egyptian.html" title="Egyptian fractions with each denominator having three distinct prime divisors">2015_04</a>’s Lemma 1 route, and it is where 2015 got stuck. The 1964 §4 item (5), for primes and squares, shows that Graham had non-M(S) variants, but their proofs were “left to a later paper”.</p>
+<p><strong>Small evidence.</strong> The 2015 example 1/7 (12 terms) checks out. Using only denominators from the first 8 primes, 1/b is representable for b ∈ {5, 6, 7, 10, 11, …}, but 1/2 and 1/3 are not with those primes alone. The total is only Σ1/d ≈ 0.25, which illustrates the “small/large rational” window problem.</p>
+<p><strong>Cross-citation.</strong> <a class="ref wl-P" href="../papers/P-2015_04_egyptian.html" title="Egyptian fractions with each denominator having three distinct prime divisors">2015_04</a> does not cite <a class="ref wl-P" href="../papers/P-1964_01_unit_fractions.html" title="On Finite Sums of Unit Fractions">1964_01</a> directly. Its ref. [1] is <a class="ref wl-P" href="../papers/P-2013_03_Egyptian.html" title="Paul Erdős and Egyptian fractions">2013_03</a>, which cites <a class="ref wl-P" href="../papers/P-1964_01_unit_fractions.html" title="On Finite Sums of Unit Fractions">1964_01</a> as [36] and discusses M(T) (<a class="ref wl-P" href="../papers/P-2013_03_Egyptian.html" title="Paul Erdős and Egyptian fractions">2013_03</a> l.438). The link is therefore indirect, not absent.</p>
+<p><strong>Verdict.</strong> UNDECIDED, and the claim as phrased is too strong. Missing: an analogue of Thm 5 for non-multiplicative denominator sets such as D3, that is, a proof of the “small rationals” step. The 1964 theorem itself gives nothing beyond what <a class="ref wl-P" href="../papers/P-2015_04_egyptian.html" title="Egyptian fractions with each denominator having three distinct prime divisors">2015_04</a> already uses.</p>
+<p><strong>Novelty hint.</strong> can’t-tell.</p>
+<p><strong>Evidence.</strong> <code>check_196</code>; <a class="ref wl-P" href="../papers/P-1964_01_unit_fractions.html" title="On Finite Sums of Unit Fractions">1964_01</a> pp.196–207; <a class="ref wl-P" href="../papers/P-2015_04_egyptian.html" title="Egyptian fractions with each denominator having three distinct prime divisors">2015_04</a> pp.7–8.</p>
+<hr />
+<h2 id="199-2018-03-simple-sum-sequences-grahamsloane-k-n-harmonious">#199 — 2018_03 simple sum sequences = Graham–Sloane “K_n harmonious iff n ≤ 4”</h2>
+<p><strong>Restatement.</strong> <a class="ref wl-P" href="../papers/P-2018_03_balanced.html" title="Sum Sequences Modulo n">2018_03</a> p.29 makes two separate statements:</p>
+<ul>
+<li><ol type="a">
+<li>The <em>simple</em> sum sequences (λ = 1) are only {0,1,2} mod 3 and {0,1,2,4} mod 6, “together with the constraint that … n must be an even triangular number”.</li>
+</ol></li>
+<li>(b) The sum sequences with no repeated elements are Z_n for odd n, plus {0,1,2,4} mod 6.</li>
+</ul>
+<p><a class="ref wl-P" href="../papers/P-1980_07_harmonious.html" title="On additive bases and harmonious graphs">1980_07</a> Thm 5 (p.386) says n_v(k) = C(k,2) = v_v(k) holds only for k = 2, 3, 4. The proof uses a parity count: c odd and ℓ even elements give cℓ = ½C(k,2), hence (c−ℓ)² = k. Thm 7: K_v is harmonious if and only if v ≤ 4.</p>
+<p><strong>Premise.</strong> A harmonious labelling of K_k is exactly a k-subset of Z_{C(k,2)} whose pairwise sums (i&lt;j) are all distinct, that is, a repetition-free sum sequence with λ = 1. For d ≥ 3, a repeated entry duplicates sums (x+z = y+z when x = y), so λ = 1 forces a set. Statement (a) is therefore literally G–S Thm 5/7.</p>
+<p><strong>Independent derivation.</strong> I ran an exhaustive search of repetition-free sum sequences mod n for n ≤ 20. The only ones are Z_n for odd n and translates of {0,1,2,4} mod 6, which confirms (b). The λ = 1 cases are only (n,k) = (3,3) and (6,4). I also searched perfect sum sets mod C(k,2) directly for k ≤ 8: they exist only for k = 3, 4. The parity test rules out even n whenever k is not a square.</p>
+<p><strong>Attacks / corrections.</strong></p>
+<ul>
+<li>Only (a), and the λ = 1 part of (b), is G–S. Statement (b) for general λ (all of Z_n, n odd) is <em>not</em> in 1980.</li>
+<li>“Same parity count in Thm 6” needs correcting. 2018 Thm 6 (p.26) counts parity for <strong>augmented</strong> sequences, where sums s_i+s_i are included, and gets (N₀−N₁)² + N₀ + N₁ = 0. The G–S count is for ordinary pair sums and gets (c−ℓ)² = k. It is the same technique with a different equation, and 2018 never writes the G–S one.</li>
+<li>New small erratum: 2018 p.29 says n must be an even triangular number, but its own {0,1,2} mod 3 has n = 3, which is odd.</li>
+<li><a class="ref wl-P" href="../papers/P-1980_07_harmonious.html" title="On additive bases and harmonious graphs">1980_07</a> is not among <a class="ref wl-P" href="../papers/P-2018_03_balanced.html" title="Sum Sequences Modulo n">2018_03</a>’s 12 references. Both papers, however, cite Isbell 1978 and Lam (addition sets), so the shared literature was visible.</li>
+</ul>
+<p><strong>Verdict.</strong> CONFIRMED-WITH-CORRECTION. The λ = 1 classification is G–S Thm 5/7 (uncited). The “no repeats” classification with general λ goes beyond it, and the parity counts are analogous, not identical.</p>
+<p><strong>Novelty hint.</strong> possibly-new as an observation about the uncited overlap; the mathematics itself is known (1980).</p>
+<p><strong>Evidence.</strong> <code>check_199</code>; <a class="ref wl-P" href="../papers/P-1980_07_harmonious.html" title="On additive bases and harmonious graphs">1980_07</a> pp.385–388; <a class="ref wl-P" href="../papers/P-2018_03_balanced.html" title="Sum Sequences Modulo n">2018_03</a> pp.26, 29–30.</p>
+<hr />
+<h2 id="200-2018-02-2-plastic-number-kronecker-sequence-0-503-for-n-">#200 — 2018_02 α₂: plastic-number Kronecker sequence ≥ 0.503 for n ≤ 10⁷</h2>
+<p><strong>Definition check.</strong> <a class="ref wl-P" href="../papers/P-2018_02_2D.html" title="Well dispersed sequences in [0,1]^d">2018_02</a> (5): μ₂(z̄) = inf_{n≥1} inf_{m≥1} n^{1/2} ‖z_m − z_{m+n}‖₁ is an infimum over <strong>all</strong> n and m. It is not a lim inf; §6, p.19, uses the weaker lim inf and says so. α₂ = sup μ₂. Thm 1 gives α₂ ≥ 0.16102, and p.19 gives α₂ &lt; 1.557.</p>
+<p><strong>Independent derivation.</strong> I used exact 40-digit fixed-point integers, not floats. θ is the real root of θ³ = θ + 1 and z_m = ({mθ}, {mθ²}). Since |{a}−{b}| ≥ ‖a−b‖, μ₂ ≥ inf_n √n (‖nθ‖ + ‖nθ²‖).</p>
+<ul>
+<li>Minimum over n ≤ 10⁷: <strong>0.50312, at n = 3</strong>. The only other record is n = 1 (0.5698).</li>
+<li>Minimum over 10 ≤ n ≤ 10⁷: 0.50844. This is reached already below 10⁵ and recurs for 10⁵ ≤ n ≤ 10⁷, which looks like the lim inf.</li>
+<li>The bound is attained: m = 2 makes both coordinates wrap the short way. So μ₂ restricted to n ≤ 10⁷ is exactly 0.50312.</li>
+</ul>
+<p><strong>Attacks.</strong></p>
+<ol type="1">
+<li>This is numerics, not a proof. An infimum over n ≤ 10⁷ is an <em>upper</em> bound for the true μ₂ of the sequence. A proof would need a tail bound for n &gt; 10⁷. Cubic-field bad approximability gives a positive constant [external — verify], but not explicitly ≥ 0.503. Because the binding value sits at n = 3 and the tail level is ≈ 0.508, an explicit tail bound of about 0.503 would turn this into a proof.</li>
+<li>The “counter-evidence” framing is overstated. The paper says “No doubt, the truth is much closer to the lower bound” (p.19). The value 0.503 is closer to 0.161 (distance 0.34) than to 1.557 (distance 1.05), and it is the geometric mean of the two. The same page also says that the authors tried {an}, {bn} sequences and that “for some choices … computations are encouraging.” Section 6 names Q(φ) with φ³ = φ + 1.</li>
+</ol>
+<p><strong>Verdict.</strong> CONFIRMED-WITH-CORRECTION. The numbers are right: 0.50312, binding at n = 3, for n ≤ 10⁷. But they are not a proof that α₂ ≥ 0.503, and they do not contradict the authors’ guess.</p>
+<p><strong>Novelty hint.</strong> can’t-tell; the authors report similar unpublished computations.</p>
+<p><strong>Evidence.</strong> <code>check_200</code> (with <code>--slow</code> for 10⁷); <a class="ref wl-P" href="../papers/P-2018_02_2D.html" title="Well dispersed sequences in [0,1]^d">2018_02</a> pp.3, 18–20.</p>
+<hr />
+<h2 id="201-2018-04-n-n-s-k-lah-laguerre-closed-form-and-a-direct-pr">#201 — 2018_04 N_n(s,k): Lah/Laguerre closed form, and a direct proof of Cor 2</h2>
+<p><strong>Restatement.</strong> <a class="ref wl-P" href="../papers/P-2018_04_Vancouver.html" title="The digraph drop polynomial">2018_04</a> p.20 asks: “Is there a nice way of expressing N_n(s,k) in general?” Cor 2 (p.11) is Σ_{S∈PP} (1−y)^{n−|S|} y^{cyc S} = n!, with the remark “It doesn’t appear obvious (to us) how to prove this directly.” The page image (p.21) shows that (1−y)^{} is a <strong>falling factorial</strong>; the text layer drops the underline.</p>
+<p><strong>Independent derivation.</strong> I enumerated all partial permutations for n ≤ 5 (n ≤ 6 with <code>--slow</code>) and checked:</p>
+<ul>
+<li>N_n(s,c) = Σ_j C(n,j)·[j,c]·L(n−j, n−s), with L the Lah numbers.</li>
+<li>The paper’s own s = 0 and s = 1 formulas.</li>
+<li>Σ N u^c v^{n−s} = n! L_n^{(u−1)}(−v), for u ∈ {1,2,3} and v ∈ {1,2,5}.</li>
+<li>Cor 2 with the falling factorial at y ∈ {0, 1/3, 5/2, −2}. With an ordinary power it fails: n = 2, y = 0 gives 3.</li>
+</ul>
+<p>The proof is short. The exponential formula gives EGF = exp(v·x/(1−x))·(1−x)^{−u}, since cycles have EGF −log(1−x) and paths have EGF x/(1−x). Weighting j paths by (1−y)^{} gives Σ_j C(1−y, j)(x/(1−x))^j = (1−x)^{−(1−y)}, so the total EGF is (1−x)^{−1}, whose n-th coefficient times n! is n!. That is Cor 2.</p>
+<p><strong>Attacks.</strong> I looked for a different definition of N_n or of cycles: loops count as 1-cycles, which matches p.9. The formula holds as stated. Whether a convolution sum counts as “nice” is subjective; the Laguerre form is a genuine closed form.</p>
+<p><strong>Verdict.</strong> CONFIRMED.</p>
+<p><strong>Novelty hint.</strong> likely-known. Partial permutations counted by cycles and paths are Gessel’s cycle-rook / Laguerre setting (<a class="ref wl-P" href="../papers/P-1995_04_cover_polynomial.html" title="On the Cover Polynomial of a Digraph">1995_04</a> p.287 mentions Gessel), and <a class="ref wl-P" href="../papers/P-1981_09_permanents.html" title="On the Permanents of Complements of the Direct Sum of Identity Matrices">1981_09</a> represents counts through Laguerre polynomials (Even–Gillis) [external — verify].</p>
+<p><strong>Evidence.</strong> <code>check_201</code>; <a class="ref wl-P" href="../papers/P-2018_04_Vancouver.html" title="The digraph drop polynomial">2018_04</a> pp.9–11, 20–21 (images).</p>
+<hr />
+<h2 id="204-2016-06-open-problem-horseshoe-card-i-to-the-top-solved-">#204 — 2016_06 open Problem (horseshoe card i to the top) solved by its Thm 2 and 2007_01</h2>
+<p><strong>Restatement.</strong> <a class="ref wl-P" href="../papers/P-2016_06_horseshoe.html" title="The Mathematics of the Flip and Horseshoe Shuffles">2016_06</a> p.553: “Problem. Determine a general method for a deck of 2n cards that moves the card in the ith position to the top using in- and out-horseshoe shuffles”, with the footnote “A complete solution is still not known.”</p>
+<p><strong>Independent derivation.</strong></p>
+<ul>
+<li>The horseshoe maps were taken from Fig. 7 and reproduced exactly. Faro on 4n cards preserves the stay-stack, so horseshoe position j corresponds to the faro pair {j, 4n−1−j} (checked generator by generator, 2n ≤ 60).</li>
+<li>By BFS, for every i and every 2n ≤ 40: (shortest horseshoe route of i to the top) = min(faro distance of i, faro distance of 4n−1−i) in a 4n-card deck.</li>
+<li>I implemented the <a class="ref wl-P" href="../papers/P-2007_01_elmsley.html" title="The Solutions to Elmsley&#x27;s Problem">2007_01</a> binary formula with the erratum’s choice of t: t ∈ [2^r p/D, 2^r(p+1)/D), s = Dt − 2^r p, u = t XOR s, read MSB first with 1 = in, and trailing outs dropped. It gives an <strong>optimal</strong> sequence for every p in every faro deck D = 4n ≤ 80.</li>
+<li>Table 2 of the paper (10 cards) is reproduced as the complete list of shortest sequences.</li>
+</ul>
+<p><strong>Attacks.</strong> Elmsley’s formula covers all deck sizes, not just powers of 2; verified up to 80. The reduction needs both cards of the pair, and taking the min handles that. The paper’s own p.553 remark (“will need different techniques”) is contradicted by this reduction.</p>
+<p><strong>Verdict.</strong> CONFIRMED. Solution: apply the 2007 formula to positions i and 4n−1−i in a 4n deck and take the shorter result.</p>
+<p><strong>Novelty hint.</strong> possibly-new. The paper calls it open and cites UQAM progress [external — verify whether Nadeau–Schank or later work already did this].</p>
+<p><strong>Evidence.</strong> <code>check_204_205</code>; <a class="ref wl-P" href="../papers/P-2016_06_horseshoe.html" title="The Mathematics of the Flip and Horseshoe Shuffles">2016_06</a> pp.545–547, 553; <a class="ref wl-P" href="../papers/P-2007_01_elmsley.html" title="The Solutions to Elmsley&#x27;s Problem">2007_01</a> p.23 and its erratum.</p>
+<hr />
+<h2 id="205-horse-2n-the-1983-dgk-faro-action-on-pairs-so-2016-thm-3">#205 — Horse(2n) = the 1983 DGK faro action on pairs, so 2016 Thm 3 is in 1983_05</h2>
+<p><strong>Restatement.</strong> <a class="ref wl-P" href="../papers/P-2016_06_horseshoe.html" title="The Mathematics of the Flip and Horseshoe Shuffles">2016_06</a> Thm 3 (p.548) gives |Horse(2n)|, with the 6 and 12 cases “verified by computer” (PGL(2,5) and M12). <a class="ref wl-P" href="../papers/P-1983_05_shuffles.html" title="The Mathematics of Perfect Shuffles">1983_05</a> defines Ḡ, the image of ⟨I,O⟩ on the n centrally symmetric pairs, with kernel K. Lemma 5 gives Ḡ ≅ M12 for 24 cards, the next paragraph gives Ḡ ≅ PGL(2,5) for 12 cards, and the Theorem gives the rest. Here sgn‾ is the sign on pairs, so for n ≡ 0 mod 4 we get Ḡ = A_n, and for n ≡ 2 mod 4 we get Ḡ = S_n.</p>
+<p><strong>Independent derivation.</strong></p>
+<ul>
+<li>The pointwise identity was checked as above.</li>
+<li>Orders by closure: |Horse(4)| = 12, |Horse(6)| = 120 (= |PGL(2,5)|), |Horse(8)| = 32, |Horse(12)| = 95040 (= |M12|). These match 2016 Thm 3 and the 1983 Ḡ for decks of 8, 12, 16 and 24.</li>
+<li>The general cases follow from the 1983 Theorem: (2n)! when 2n ≡ 2 mod 4, (2n)!/2 when 2n ≡ 0 mod 4, and (k+1)2^k for powers of 2, the last from |G| = (k+1)2^{k+1} with the central flip in the kernel.</li>
+</ul>
+<p><strong>Attacks.</strong> 2016 itself notes that Horse is a quotient of Flip = Faro(4n) (p.547). It does not identify this quotient with DGK’s Ḡ, and it re-proves the cases from scratch. The groups coincide as permutation groups, not merely in order.</p>
+<p><strong>Verdict.</strong> CONFIRMED. Thm 3, including both computer-checked exceptional cases, is the Ḡ column of <a class="ref wl-P" href="../papers/P-1983_05_shuffles.html" title="The Mathematics of Perfect Shuffles">1983_05</a>, which 2016 cites as [3].</p>
+<p><strong>Novelty hint.</strong> likely-known to specialists, since the identification is one line, but it is unstated in 2016.</p>
+<p><strong>Evidence.</strong> <code>check_204_205</code>; <a class="ref wl-P" href="../papers/P-1983_05_shuffles.html" title="The Mathematics of Perfect Shuffles">1983_05</a> pp.175–180; <a class="ref wl-P" href="../papers/P-2016_06_horseshoe.html" title="The Mathematics of the Flip and Horseshoe Shuffles">2016_06</a> pp.545–548.</p>
+<hr />
+<h2 id="206-2017-02-b-d-x-1995-04-c-d-x-1-b-d-0-is-a-permanent-so-p-">#206 — 2017_02 B_D(x) = 1995_04 C(D;x,1); B_D(0) is a permanent, so #P-hard</h2>
+<p><strong>Restatement.</strong> <a class="ref wl-P" href="../papers/P-2017_02_drop_poly.html" title="The drop polynomial of a weighted digraph">2017_02</a> p.81: “it would be interesting to know what the complexity of evaluating B_D(x) is … For example, B_D(0) is the number of cycle covers of D.”</p>
+<p><strong>Premise.</strong></p>
+<ul>
+<li>D₂ means “simple digraphs <strong>with loops allowed</strong>” (p.64). The adjacency matrix can therefore be any 0/1 matrix, so B_D(0) = drop_n = per(M_D) is the <strong>general</strong> 0/1 permanent.</li>
+<li>Even the loopless case loses nothing: per [[0,A],[I,0]] = per A, and that matrix has a zero diagonal (checked).</li>
+<li>Valiant 1979: the 0/1 permanent is #P-complete [external — verify].</li>
+</ul>
+<p><strong>Already in the corpus.</strong></p>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-1995_04_cover_polynomial.html" title="On the Cover Polynomial of a Digraph">1995_04</a> eqs. (7)–(8), p.280, <em>defines</em> the “binomial drop polynomial” A(D;x) = Σ_k δ_k C(x+k, n) and proves A(D;x) = C(D;x,1). This is the same name and definition as in 2017; 2017 cites 1995 as [9] without restating the identity.</li>
+<li><a class="ref wl-P" href="../papers/P-2016_04_cover.html" title="The matrix cover polynomial">2016_04</a> p.1 says “C(D;0,1) is the permanent of the adjacency matrix of D.”</li>
+<li><a class="ref wl-P" href="../papers/P-2018_04_Vancouver.html" title="The digraph drop polynomial">2018_04</a> p.5 says B_D(x,y) at y = 1 is B_D(x) and that B_D = C_D for simple D (§6). In its §8 it already uses Hamiltonian-cycle hardness for a coefficient.</li>
+</ul>
+<p><strong>Independent derivation.</strong> I checked B_D(x) = C(D;x,1) at integer x ∈ [−2, n+2] and B_D(0) = per(M) on 60 random 0/1 matrices with n ≤ 5.</p>
+<p><strong>Verdict.</strong> CONFIRMED-WITH-CORRECTION. The identity is not “unsaid”: it is explicit in <a class="ref wl-P" href="../papers/P-1995_04_cover_polynomial.html" title="On the Cover Polynomial of a Digraph">1995_04</a> under the same name, and implicit in <a class="ref wl-P" href="../papers/P-2018_04_Vancouver.html" title="The digraph drop polynomial">2018_04</a>. The hardness at x = 0 holds with no restriction on the class. It is one citation (Valiant) away from the authors’ own remark.</p>
+<p><strong>Novelty hint.</strong> likely-known.</p>
+<p><strong>Evidence.</strong> <code>check_206</code>; <a class="ref wl-P" href="../papers/P-2017_02_drop_poly.html" title="The drop polynomial of a weighted digraph">2017_02</a> pp.64, 81; <a class="ref wl-P" href="../papers/P-1995_04_cover_polynomial.html" title="On the Cover Polynomial of a Digraph">1995_04</a> p.280; <a class="ref wl-P" href="../papers/P-2016_04_cover.html" title="The matrix cover polynomial">2016_04</a> p.1; <a class="ref wl-P" href="../papers/P-2018_04_Vancouver.html" title="The digraph drop polynomial">2018_04</a> pp.5, 19.</p>
+<hr />
+<h2 id="208-2020-02-example-1-is-an-ideal-pte-pair-of-degree-11-the-">#208 — 2020_02 Example 1 is an ideal PTE pair of degree 11; the gap is predicted to 1%</h2>
+<p><strong>Restatement.</strong> <a class="ref wl-P" href="../papers/P-2020_02_favorite.html" title="Some of my favorite problems (I)">2020_02</a> p.137 [pdf 11]: A = {0, 11, 24, …, 302} and B = {3, 5, 30, …, 299}. Both Σ√(10⁶ + ·) are printed as 12000.9059…8194090, with the question “Which sum is larger?”</p>
+<p><strong>Independent derivation.</strong></p>
+<ul>
+<li>Σaʲ = Σbʲ for j = 0..11, and the sums differ at j = 12: an ideal Prouhet–Tarry–Escott (PTE) pair of size 12.</li>
+<li>At 140-digit precision, ΣA − ΣB = −5.6615×10⁻⁴⁸, so <strong>B is larger</strong>.</li>
+<li>The first surviving binomial term, C(½,12)·N^{½−12}·(S₁₂A − S₁₂B), predicts −5.6713×10⁻⁴⁸, a ratio of 0.99827.</li>
+<li>The sums agree to 46 decimals. The printed 55-decimal value is the A sum, printed again for B; B’s printed digits are wrong from the 47th decimal. The reader had noted this.</li>
+</ul>
+<p><strong>Attacks.</strong> The digits were checked against the page image. Since PTE pairs give agreement only linear in size, this example is no evidence against Challenge 8.18. Calling it “bears on Challenge 8.18” is interpretation, not a result.</p>
+<p><strong>Verdict.</strong> CONFIRMED.</p>
+<p><strong>Novelty hint.</strong> likely-known. This looks like the known size-12 ideal PTE solution (Kuosa–Meyrignac–Shuwen, 1999) [external — verify]. Graham presumably took the example from that literature.</p>
+<p><strong>Evidence.</strong> <code>check_208</code>; <a class="ref wl-P" href="../papers/P-2020_02_favorite.html" title="Some of my favorite problems (I)">2020_02</a> p.137 image.</p>
+<hr />
+<h2 id="210-pre-sequential-cycles-of-a-uniform-f-1-n-are-distributed">#210 — pre_sequential: cycles of a uniform σ ∈ F_{∞,1}(n) are distributed as 1 + Bin(n−1, ½)</h2>
+<p><strong>Restatement.</strong> <a class="ref wl-P" href="../papers/P-2019-pre_sequential.html" title="Permanental generating functions and sequential importance sampling">pre_sequential</a> p.4: “Pick σ consistent with M uniformly … How many cycles …? Ozel [15] proves central limit theorems for the number of cycles of σ uniform in F_{∞,1}(n).”</p>
+<p><strong>Independent derivation.</strong> I enumerated F_{∞,1}(n) = {σ(i) ≤ i+1} for n ≤ 9:</p>
+<ul>
+<li>There are 2^{n−1} permutations.</li>
+<li>Every cycle is (i, i+1, …, j) on a consecutive block, so σ corresponds to a composition of n.</li>
+<li>#cycles = c occurs exactly C(n−1, c−1) times, so the count is 1 + Bin(n−1, ½) exactly.</li>
+</ul>
+<p><strong>Attacks / already printed.</strong></p>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2001_07_permutations.html" title="Statistical Problems Involving Permutations with Restricted Positions">2001_07</a> Cor 3.1(3) (Ferrers board, b_i = min(i+1, n)) gives Σ x^{C(σ)} = Π(x + b_i − i) = x(1+x)^{n−1}, and Cor 3.2(2) gives the sum of independent Bernoullis. <a class="ref wl-P" href="../papers/P-2019-pre_sequential.html" title="Permanental generating functions and sequential importance sampling">pre_sequential</a> cites <a class="ref wl-P" href="../papers/P-2001_07_permutations.html" title="Statistical Problems Involving Permutations with Restricted Positions">2001_07</a>, but not for this.</li>
+<li>Its own Thm 1, with x_i = x and t = ∞, also gives x(1+x)^{n−1}.</li>
+<li>Side erratum: Thm 1 as printed, 1/(1 − x₁z − … − x_t z^t), is off by one. For t = 1, 2, 3 the brute force shows that cycle types are compositions into parts ≤ t+1. The reader had already flagged this as “corrected Thm 1”.</li>
+</ul>
+<p><strong>Verdict.</strong> CONFIRMED. The answer is a direct consequence of results already printed in <a class="ref wl-P" href="../papers/P-2001_07_permutations.html" title="Statistical Problems Involving Permutations with Restricted Positions">2001_07</a> and of the paper’s own (corrected) Thm 1, which makes the cited Ozel CLT for the total number of cycles immediate.</p>
+<p><strong>Novelty hint.</strong> likely-known: it is a classical Ferrers-board corollary, as <a class="ref wl-P" href="../papers/P-2001_07_permutations.html" title="Statistical Problems Involving Permutations with Restricted Positions">2001_07</a> itself notes (“well known … often rediscovered”).</p>
+<p><strong>Evidence.</strong> <code>check_210</code>; <a class="ref wl-P" href="../papers/P-2019-pre_sequential.html" title="Permanental generating functions and sequential importance sampling">pre_sequential</a> pp.1, 4, 9, §6; <a class="ref wl-P" href="../papers/P-2001_07_permutations.html" title="Statistical Problems Involving Permutations with Restricted Positions">2001_07</a> pp.11–12.</p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

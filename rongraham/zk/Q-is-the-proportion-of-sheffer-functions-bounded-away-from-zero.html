@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is the proportion of sheffer functions bounded away from zero · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-is-the-proportion-of-sheffer-functions-bounded-away-from-zero</span></p><h1>Is the proportion of sheffer functions bounded away from zero</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1967_02_truth.html">P-1967_02_truth</a></dd><dt>status</dt><dd>open</dd></dl><p><strong>Statement.</strong> Let <span class="math inline">T(n)</span> be the number of functionally complete <span class="math inline">n</span>-valued truth functions of two variables (<a class="wl wl-O" href="../zk/O-n-valued-sheffer-function.html" title="N valued sheffer function">O-n-valued-sheffer-function</a>). Is <span class="math inline">T(n)/n^{n^2}</span> bounded away from 0? What is its asymptotic behaviour?</p>
+<blockquote>
+<p>“The lower bound given for <span class="math inline">T(n)</span> is almost certainly quite far from best possible and, in fact, it may be true that <span class="math inline">T(n)/n^{n^2}</span> is bounded away from 0.” (<a class="ref wl-P" href="../papers/P-1967_02_truth.html" title="On n-Valued Functionally Complete Truth Functions">1967_02</a>, p.194 [pdf 5])</p>
+</blockquote>
+<p><strong>Context.</strong> Known in the paper: <span class="math inline">n^{n^2-2n}n!\le T(n)\le(1-\frac1n)^nn^{n^2}</span>, so <span class="math inline">\limsup T(n)/n^{n^2}\le1/e</span>; <span class="math inline">T(2)/2^4=0.125</span>, <span class="math inline">T(3)/3^9=0.1917</span>.</p>
+<p><strong>Reader’s observations.</strong></p>
+<ul>
+<li>[reader-computation] For <span class="math inline">n=3</span>, 3774 of the 5832 functions with <span class="math inline">F(a,a)\ne a</span> for all <span class="math inline">a</span> are complete (64.7%); for <span class="math inline">n=4</span>, 706 of 3000 random functions (23.5%) have no subalgebra/automorphism/congruence obstruction, against <span class="math inline">(3/4)^4=31.6\%</span> with no fixed diagonal entry. So the obvious necessary condition already accounts for most of the loss, increasingly so.</li>
+<li>[external — verify] I recall that the limit is exactly <span class="math inline">1/e</span> (R. O. Davies, late 1960s), proved through Rousseau’s criterion: for large <span class="math inline">n</span> almost every operation without a one-element subalgebra has no other obstruction. If confirmed: status <code>solved-externally</code>.</li>
+</ul>
+<p><strong>Status note.</strong> Open in the corpus so far; not a claim about today.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1967_02_truth.html" title="On n-Valued Functionally Complete Truth Functions">P-1967_02_truth</a> p.194 [pdf 5] — posed</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-graham-family-of-functionally-complete-functions.html" title="Graham family of functionally complete functions">R-graham-family-of-functionally-complete-functions</a> — the bounds.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1967_02_truth.html" title="On n-Valued Functionally Complete Truth Functions">P-1967_02_truth</a>, <a class="wl wl-R" href="../zk/R-graham-family-of-functionally-complete-functions.html" title="Graham family of functionally complete functions">R-graham-family-of-functionally-complete-functions</a></li>
+<li><code>analogous-to</code> ← <a class="wl wl-P" href="../papers/P-1970_03_magnetic.html" title="A Mathematical Study of a Model of Magnetic Domain Interactions">P-1970_03_magnetic</a> — <a class="ref wl-P" href="../papers/P-1967_02_truth.html" title="On n-Valued Functionally Complete Truth Functions">1967_02</a> asked what fraction of two-place functions are complete; here the fraction of representable functions is shown to tend to 0, with the threshold of the counting argument at <span class="math inline">m=11</span>. (batch 04)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1967_02_truth.html">On n-Valued Functionally Complete Truth Functions</a></li><li><a class="wl wl-P" href="../papers/P-1970_03_magnetic.html">A Mathematical Study of a Model of Magnetic Domain Interactions</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-logic-and-finite-algebras.html">Many-valued logic and finite algebras</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-graham-family-of-functionally-complete-functions.html">R-graham-family-of-functionally-complete-functions</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-n-valued-sheffer-function.html">O-n-valued-sheffer-function</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-02.html">Batch 02</a> · <a href="../method/batch-04.html">Batch 04</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

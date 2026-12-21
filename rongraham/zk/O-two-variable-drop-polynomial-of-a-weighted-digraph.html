@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two variable drop polynomial of a weighted digraph · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-O">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="objects.html">Objects</a> · <span class="mono">O-two-variable-drop-polynomial-of-a-weighted-digraph</span></p><h1>Two variable drop polynomial of a weighted digraph</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2018_04_Vancouver.html">P-2018_04_Vancouver</a></dd></dl><p><strong>Definition.</strong> (Chung–Graham <a class="ref wl-P" href="../papers/P-2018_04_Vancouver.html" title="The digraph drop polynomial">2018_04</a>, eq.(9), p.5; equivalent form (13), p.10.) <span class="math inline">D=(V,E,w)</span> is a weighted digraph on <span class="math inline">n</span> vertices; loops are allowed and weights lie in any commutative ring. Then <span class="math display">B_D(x,y)=\sum_{S\in PP(V)}\binom{x+w(S)}{n}(1-y)^{\underline{n-|S|}}\,y^{cyc(S)},</span> summed over all partial permutations <span class="math inline">S</span> (injective maps <span class="math inline">U\to V</span>, viewed as edge sets of disjoint paths and cycles). Here <span class="math inline">w(S)</span> is the total weight, with non-edges weighing 0, and <span class="math inline">\binom zn=z^{\underline n}/n!</span>. Equivalently, <span class="math inline">B_D</span> is the alternating sum (9) over permutations <span class="math inline">\pi</span> and edge sets between the path part and the full edge set of <span class="math inline">\pi</span>.</p>
+<p><strong>Specialisations.</strong></p>
+<ul>
+<li><span class="math inline">y=1</span>: the binomial drop polynomial <span class="math inline">B_D(x)=\sum_\pi\binom{x+\mathrm{drop}(\pi)}n</span> (<a class="ref wl-P" href="../papers/P-2017_02_drop_poly.html" title="The drop polynomial of a weighted digraph">2017_02</a>), and for posets the 1994 drop polynomial.</li>
+<li>Simple <span class="math inline">D</span>: the cover polynomial <span class="math inline">C_D(x,y)</span> (1995).</li>
+<li><span class="math inline">B_{I(n)}=x^{\underline n}</span> and <span class="math inline">B_{J(n)}=(x+y)^{\overline n}</span>.</li>
+<li>The coefficient of <span class="math inline">x^0y^1</span> for simple <span class="math inline">D</span> is the number of Hamiltonian cycles.</li>
+</ul>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2018_04_Vancouver.html" title="The digraph drop polynomial">P-2018_04_Vancouver</a> — introduced</li>
+<li><a class="wl wl-P" href="../papers/P-2017_02_drop_poly.html" title="The drop polynomial of a weighted digraph">P-2017_02_drop_poly</a> p.81 — promised there; the <span class="math inline">y=1</span> case is that paper’s <span class="math inline">B_D(x)</span> (batch 38)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>generalizes</code> → <a class="wl wl-O" href="../zk/O-cover-polynomial-of-a-digraph.html" title="Cover polynomial of a digraph">O-cover-polynomial-of-a-digraph</a></li>
+<li><code>generalizes</code> → <a class="wl wl-R" href="../zk/R-binomial-drop-polynomial-of-a-poset-is-the-chromatic-polynomial-of-its-incomparability-graph.html" title="Binomial drop polynomial of a poset is the chromatic polynomial of its incomparability graph">R-binomial-drop-polynomial-of-a-poset-is-the-chromatic-polynomial-of-its-incomparability-graph</a></li>
+<li><code>generalizes</code> → <a class="wl wl-R" href="../zk/R-binomial-drop-polynomial-of-a-digraph-deletion-contraction-acyclic-orientations-and-reciprocity.html" title="Binomial drop polynomial of a digraph deletion contraction acyclic orientations and reciprocity">R-binomial-drop-polynomial-of-a-digraph-deletion-contraction-acyclic-orientations-and-reciprocity</a> — confirmed: at <span class="math inline">y=1</span> the partial-permutation sum collapses to <span class="math inline">\sum_\pi\binom{x+w(\pi)}n</span> for any real weights, and Theorems 3 and 5 of <a class="ref wl-P" href="../papers/P-2018_04_Vancouver.html" title="The digraph drop polynomial">2018_04</a> become Theorems 7 and 9 of <a class="ref wl-P" href="../papers/P-2017_02_drop_poly.html" title="The drop polynomial of a weighted digraph">2017_02</a>. For 0/1 matrices <span class="math inline">B_D(x,y)=C(D;x,y)</span>. [reader-computation <code>check_17_02</code>] The reverse <code>same-object?</code> link from batch 39 is answered yes. (batch 38)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">3</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2016_04_cover.html">The matrix cover polynomial</a></li><li><a class="wl wl-P" href="../papers/P-2017_02_drop_poly.html">The drop polynomial of a weighted digraph</a></li><li><a class="wl wl-P" href="../papers/P-2018_04_Vancouver.html">The digraph drop polynomial</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-binomial-drop-polynomial-of-a-digraph-deletion-contraction-acyclic-orientations-and-reciprocity.html">R-binomial-drop-polynomial-of-a-digraph-deletion-contraction-acyclic-orientations-and-reciprocity</a></li><li><a class="wl wl-R" href="../zk/R-drop-polynomial-partial-permutation-expansion-reduction-contraction-and-reciprocity.html">R-drop-polynomial-partial-permutation-expansion-reduction-contraction-and-reciprocity</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-count-partial-permutations-by-size-and-number-of-cycles.html">Q-count-partial-permutations-by-size-and-number-of-cycles</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-cover-polynomial-of-a-digraph.html">O-cover-polynomial-of-a-digraph</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-38.html">Batch 38</a> · <a href="../method/batch-39.html">Batch 39</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does sigma of m equal phi of n infinitely often · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-does-sigma-of-m-equal-phi-of-n-infinitely-often</span></p><h1>Does sigma of m equal phi of n infinitely often</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">P-1980_11_number_theory</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus (as of 1980_11)</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> pp.82–83 [pdf 78–79], §9.) “It was shown [Er (73)] several years ago that the density of integers not of the form <span class="math inline">\sigma(n)-n</span> is positive. It is very annoying that we cannot show that <span class="math inline">\sigma(m)=\phi(n)</span> has infinitely many solutions, especially since <span class="math inline">\sigma(m)=T</span> and <span class="math inline">\phi(n)=T</span> are both likely to be solvable when <span class="math inline">T</span> has many prime factors.”</p>
+<p><strong>Context.</strong> (If there are infinitely many twin primes <span class="math inline">p,p+2</span>, or Mersenne primes, then <span class="math inline">\sigma(p)=\phi(p+2)</span>, resp. <span class="math inline">\sigma(2^k-1)=\phi(2^{k+1})</span>, gives infinitely many solutions.) [reader-computation <code>check_80_11_sigma_phi_common</code>] Of the 180184 totients <span class="math inline">T\le10^6</span>, 95145 are also values of <span class="math inline">\sigma</span> (189511 values of <span class="math inline">\sigma</span> below <span class="math inline">10^6</span>); below <span class="math inline">10^3,10^4,10^5</span> the common values number <span class="math inline">178,\ 1368,\ 11116</span>. The integers <span class="math inline">\le1000</span> not of the form <span class="math inline">\sigma(n)-n</span> number 89 (<span class="math inline">2,5,52,88,96,120,\dots</span>).</p>
+<p><strong>Later history.</strong> [external — verify] Proved by Ford, Luca and Pomerance (2010, “Common values of the arithmetic functions <span class="math inline">\phi</span> and <span class="math inline">\sigma</span>”): there are infinitely many common values, indeed more than <span class="math inline">\exp((\log\log x)^c)</span> below <span class="math inline">x</span>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> pp.82–83 [pdf 78–79] — stated (§9)</li>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> pp.103–104 [pdf 99–100] — restated under Problem 48 of [Er (63)*]: “As we mentioned earlier, one of the most annoying problems here is to show that <span class="math inline">\sigma(m)=\phi(n)</span> has infinitely many solutions. It must be true but at present we have no idea how to prove it.” (batch 14)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-counting-the-values-of-euler-phi-ratio-and-multiplicity-questions.html" title="Counting the values of euler phi ratio and multiplicity questions">Q-counting-the-values-of-euler-phi-ratio-and-multiplicity-questions</a> — the ranges of <span class="math inline">\phi</span> and <span class="math inline">\sigma</span> are both thin sets of density about <span class="math inline">x^{1-o(1)}</span>.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-infinitely-many-integers-not-of-the-form-n-minus-phi-of-n.html">Q-infinitely-many-integers-not-of-the-form-n-minus-phi-of-n</a></li><li><a class="wl wl-Q" href="../zk/Q-lehmer-totient-problem-and-equal-consecutive-totients.html">Q-lehmer-totient-problem-and-equal-consecutive-totients</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

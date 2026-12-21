@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimal unavoidable sets and reachable configurations in chessboard pebbling grow like 4 148 and 2 322 · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-minimal-unavoidable-sets-and-reachable-configurations-in-chessboard-pebbling-grow-like-4-148-and-2-322</span></p><h1>Minimal unavoidable sets and reachable configurations in chessboard pebbling grow like 4 148 and 2 322</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1995_03_pebbling.html">P-1995_03_pebbling</a></dd></dl><p><strong>Statement.</strong> (Chung–Graham–Morrison–Odlyzko 1995.) Pebbling the quadrant from one pebble at <span class="math inline">(0,0)</span>, a move replacing a pebble at <span class="math inline">(i,j)</span> by pebbles at <span class="math inline">(i+1,j),(i,j+1)</span> when both are free:</p>
+<ol type="1">
+<li>The six cells <span class="math inline">i+j\le2</span> can never be cleared (Khodulev; Reiter’s weight proof, Lemma 2, p.115 [pdf 3]); the ten cells <span class="math inline">i+j\le3</span> by weight alone (Lemma 1).</li>
+<li><strong>Theorem 1</strong> (p.115): a finite <span class="math inline">X</span> is unavoidable iff the canonical level-by-level move set <span class="math inline">M(X)</span> fails to clear it — one run decides.</li>
+<li>The number <span class="math inline">f(k)</span> of minimal unavoidable sets of the staircase type satisfies <span class="math inline">f(k)\sim c\gamma^{k-1}</span>, <span class="math inline">\gamma=4.147899036\ldots</span> (root of <span class="math inline">\gamma^3-7\gamma^2+14\gamma-9</span>), <span class="math inline">c=0.016762199\ldots</span> (p.117 [pdf 5]).</li>
+<li>The number <span class="math inline">g(k)</span> of reachable configurations with <span class="math inline">k</span> pebbles: <span class="math inline">1,1,2,4,9,20,46,105,243,561,1301,\dots</span>; generating function via the kernel curve <span class="math inline">y=x(1+y)^2</span> and the continued fraction (24); <span class="math inline">g(k)\sim c_1\alpha^k</span>, <span class="math inline">\alpha=2.321642199499\ldots</span>, <span class="math inline">c_1=0.12268707</span> (p.121 [pdf 9]).</li>
+</ol>
+<p>[reader-computation <code>check_95_03</code>] All values reproduced by brute force and from the printed equations (with the corrected denominator <span class="math inline">1-2x^2-x^4</span> in (24)).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1995_03_pebbling.html" title="Pebbling a Chessboard">P-1995_03_pebbling</a> pp.113–123 [pdf 1–11] — introduced</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-T" href="../zk/T-weighting-function-and-conservation-of-payments.html" title="Weighting function and conservation of payments">T-weighting-function-and-conservation-of-payments</a> — the <span class="math inline">2^{-(i+j)}</span> weight.</li>
+<li><code>uses</code> → <a class="wl wl-T" href="../zk/T-solving-a-recurrence-by-a-kernel-on-its-free-diagonal.html" title="Solving a recurrence by a kernel on its free diagonal">T-solving-a-recurrence-by-a-kernel-on-its-free-diagonal</a> — the kernel substitution for <span class="math inline">g</span>.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>contributes</code> ← <a class="wl wl-P" href="../papers/P-1995_03_pebbling.html" title="Pebbling a Chessboard">P-1995_03_pebbling</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1995_03_pebbling.html">Pebbling a Chessboard</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-enumeration-and-binomial-identities.html">Enumeration and binomial identities</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-is-the-growth-constant-of-reachable-pebbling-configurations-transcendental.html">Q-is-the-growth-constant-of-reachable-pebbling-configurations-transcendental</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">2</span></h3><ul><li><a class="wl wl-A" href="../zk/A-chung.html">Fan R. K. Chung</a></li><li><a class="wl wl-A" href="../zk/A-odlyzko.html">Andrew M. Odlyzko</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-26.html">Batch 26</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

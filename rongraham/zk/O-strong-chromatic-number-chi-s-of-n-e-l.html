@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strong chromatic number chi s of n e l · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-O">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="objects.html">Objects</a> · <span class="mono">O-strong-chromatic-number-chi-s-of-n-e-l</span></p><h1>Strong chromatic number chi s of n e l</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1989_04_maximal_antiramsey.html">P-1989_04_maximal_antiramsey</a></dd></dl><p><strong>Definition.</strong> (Burr–Erdős–Graham–Sós 1989, p.264 [pdf 2].) For a graph <span class="math inline">G</span> and a graph <span class="math inline">L</span>, an edge colouring of <span class="math inline">G</span> is <em>antiramsey for <span class="math inline">L</span></em> if every copy of <span class="math inline">L</span> in <span class="math inline">G</span> is totally multicoloured (TMC). Let <span class="math inline">\chi_S(G,L)</span> be the least number of colours in such a colouring, and <span class="math display">\chi_S(n,e,L)=\min\{\chi_S(G,L):G\text{ has }n\text{ vertices and }e\text{ edges}\}.</span> A graph attaining the minimum is a <em>maximal antiramsey graph</em>.</p>
+<p><strong>Basic facts.</strong> <span class="math inline">\chi_S(n,e,L)=1</span> iff <span class="math inline">e\le\mathrm{ex}(n,L)</span>. <span class="math inline">\chi_S(G,L)</span> is the chromatic number of the <em>conflict graph</em> on <span class="math inline">E(G)</span> (two edges adjacent if some copy of <span class="math inline">L</span> contains both). <span class="math inline">\chi_S(G,P_3)</span> is the chromatic index; <span class="math inline">\chi_S(G,P_4)</span> is the strong chromatic index (colour classes are induced matchings) [reader’s inference]. “<span class="math inline">\chi_S(n,\binom n2,L)\le n</span>” holds for <span class="math inline">L=K_3</span>, and “the only other such graphs are stars and matchings” (Remark, p.267 [pdf 5]).</p>
+<p><strong>Orders of magnitude</strong> (Table 1, p.280 [pdf 18], abridged).</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th><span class="math inline">L</span></th>
+<th>just above <span class="math inline">\mathrm{ex}(n,L)</span></th>
+<th><span class="math inline">e=\varepsilon n^2</span> / <span class="math inline">t_2(n)+\varepsilon n^2</span></th>
+<th>near <span class="math inline">\binom n2</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">K_k</span>, <span class="math inline">k&gt;3</span></td>
+<td><span class="math inline">\binom k2</span></td>
+<td><span class="math inline">\binom x2</span> on <span class="math inline">(t_{x-1},t_x]</span></td>
+<td><span class="math inline">\binom n2</span></td>
+</tr>
+<tr>
+<td><span class="math inline">K_3</span></td>
+<td>3</td>
+<td><span class="math inline">x</span> or <span class="math inline">x-1</span></td>
+<td><span class="math inline">n</span> or <span class="math inline">n-1</span></td>
+</tr>
+<tr>
+<td><span class="math inline">C_5</span></td>
+<td><span class="math inline">\Theta(n)</span></td>
+<td><span class="math inline">\gg n</span>, <span class="math inline">O(n^2/\log n)</span> up to <span class="math inline">(\frac12-\varepsilon)n^2</span></td>
+<td><span class="math inline">\binom n2-o(n^2)</span> only for <span class="math inline">e&gt;\binom n2-cn^{3/2}</span></td>
+</tr>
+<tr>
+<td><span class="math inline">C_{2k+1}</span>, <span class="math inline">k\ge3</span></td>
+<td><span class="math inline">\ge cn^2</span></td>
+<td></td>
+<td><span class="math inline">e-o(n^2)</span> iff <span class="math inline">e=\binom n2-o(n^2)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">P_3</span></td>
+<td></td>
+<td><span class="math inline">2e/n+O(1)</span></td>
+<td></td>
+</tr>
+<tr>
+<td><span class="math inline">P_4</span></td>
+<td></td>
+<td><span class="math inline">\gg n</span> at <span class="math inline">\varepsilon n^2</span>; <span class="math inline">\le n</span> at <span class="math inline">cn\,r_3(n)</span></td>
+<td></td>
+</tr>
+<tr>
+<td><span class="math inline">P_k</span>, <span class="math inline">k\ge5</span></td>
+<td></td>
+<td><span class="math inline">(2+o(1))t^2</span> at <span class="math inline">e=tn</span></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1989_04_maximal_antiramsey.html" title="Maximal Antiramsey Graphs and the Strong Chromatic Number">P-1989_04_maximal_antiramsey</a> — defined and studied</li>
+<li><a class="wl wl-P" href="../papers/P-1991_02_anti_ramsey.html" title="Further Results on Maximal Anti-Ramsey Graphs">P-1991_02_anti_ramsey</a> — the dichotomy for dense hosts: <span class="math inline">\Theta(n^2)</span> colours if <span class="math inline">L</span> (bipartite, <span class="math inline">\Delta\ge2</span>) has two strongly independent edges (an induced <span class="math inline">2K_2</span>), <span class="math inline">O(n^2/\log n)</span> if it has none (<a class="wl wl-R" href="../zk/R-quadratically-many-colours-when-l-is-bipartite-with-two-strongly-independent-edges.html" title="Quadratically many colours when l is bipartite with two strongly independent edges">R-quadratically-many-colours-when-l-is-bipartite-with-two-strongly-independent-edges</a>, <a class="wl wl-R" href="../zk/R-n-squared-over-log-n-colours-suffice-when-l-has-no-two-strongly-independent-edges.html" title="N squared over log n colours suffice when l has no two strongly independent edges">R-n-squared-over-log-n-colours-suffice-when-l-has-no-two-strongly-independent-edges</a>). Reader’s refinement of the basic fact above: <span class="math inline">\chi_S(G,P_4)\le</span> strong chromatic index, with equality when every two adjacent edges lie on a common <span class="math inline">P_4</span> (triangle: <span class="math inline">1&lt;3</span>) [<code>check_91_02</code>(c) of batch 23]; and <span class="math inline">\chi_S(G,L)\le</span> strong chromatic index for every <span class="math inline">L</span> without an induced <span class="math inline">2K_2</span> (batch 23)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-O" href="../zk/O-f-of-s-t-k-largest-complete-graph-with-every-s-clique-spanning-exactly-t-colours.html" title="F of s t k largest complete graph with every s clique spanning exactly t colours">O-f-of-s-t-k-largest-complete-graph-with-every-s-clique-spanning-exactly-t-colours</a> — colourings constrained on every copy of a small graph; there the host is complete and the number of colours per copy is prescribed, here the host is free and every copy is rainbow.</li>
+<li><code>uses</code> → Turán numbers; see <a class="wl wl-T" href="../zk/T-majority-colour-plus-extremal-number.html" title="Majority colour plus extremal number">T-majority-colour-plus-extremal-number</a> for the Ramsey-side counterpart.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1989_04_maximal_antiramsey.html">Maximal Antiramsey Graphs and the Strong Chromatic Number</a></li><li><a class="wl wl-P" href="../papers/P-1991_02_anti_ramsey.html">Further Results on Maximal Anti-Ramsey Graphs</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">4</span></h3><ul><li><a class="wl wl-R" href="../zk/R-n-squared-over-log-n-colours-suffice-when-l-has-no-two-strongly-independent-edges.html">R-n-squared-over-log-n-colours-suffice-when-l-has-no-two-strongly-independent-edges</a></li><li><a class="wl wl-R" href="../zk/R-quadratically-many-colours-when-l-is-bipartite-with-two-strongly-independent-edges.html">R-quadratically-many-colours-when-l-is-bipartite-with-two-strongly-independent-edges</a></li><li><a class="wl wl-R" href="../zk/R-strong-chromatic-number-for-complete-graphs-and-odd-cycles.html">R-strong-chromatic-number-for-complete-graphs-and-odd-cycles</a></li><li><a class="wl wl-R" href="../zk/R-strong-chromatic-number-for-paths-is-the-ruzsa-szemeredi-induced-matching-problem.html">R-strong-chromatic-number-for-paths-is-the-ruzsa-szemeredi-induced-matching-problem</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-strong-chromatic-number-of-odd-cycles-just-above-the-turan-threshold.html">Q-strong-chromatic-number-of-odd-cycles-just-above-the-turan-threshold</a></li><li><a class="wl wl-Q" href="../zk/Q-strong-chromatic-number-of-the-path-p4-and-of-bipartite-graphs.html">Q-strong-chromatic-number-of-the-path-p4-and-of-bipartite-graphs</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-21.html">Batch 21</a> · <a href="../method/batch-23.html">Batch 23</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch 25 log — 1993–95: lexicographic Ramsey theory, evenly distributed subhypergraphs, graceful line configurations, Sperner capacity of the cyclic triangle, Steiner trees in normed planes, juggling, the drop polynomial of a poset, routing via matchings, the third Euclidean Ramsey survey, disk packings in a triangle · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a class="here" href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#papers-read">Papers read</a></li><li class="l2"><a href="#notes-created-69">Notes created (69)</a></li><li class="l2"><a href="#notes-extended-append-only-appended-lines-are-tagged-batch-2">Notes extended (append-only; appended lines are tagged “(batch 25)”; 66 notes)</a></li><li class="l2"><a href="#candidate-links">Candidate links</a></li><li class="l3"><a href="#priority-high-three"><code>priority: high</code> (three)</a></li><li class="l3"><a href="#uncited-precedent"><code>uncited-precedent</code></a></li><li class="l3"><a href="#could-apply-to"><code>could-apply-to</code></a></li><li class="l3"><a href="#same-object"><code>same-object?</code></a></li><li class="l3"><a href="#threads-the-launcher-asked-to-watch">Threads the launcher asked to watch</a></li><li class="l2"><a href="#errata-found-may-be-known">Errata found (may be known)</a></li><li class="l2"><a href="#readers-results-beyond-the-papers">Reader’s results beyond the papers</a></li><li class="l2"><a href="#problems-hit">Problems hit</a></li><li class="l2"><a href="#most-interesting-thing-in-this-batch">Most interesting thing in this batch</a></li></ol></details></nav><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Method</a> · <span class="mono">zk/_log/batch-25.md</span></p><h1>Batch 25 log — 1993–95: lexicographic Ramsey theory, evenly distributed subhypergraphs, graceful line configurations, Sperner capacity of the cyclic triangle, Steiner trees in normed planes, juggling, the drop polynomial of a poset, routing via matchings, the third Euclidean Ramsey survey, disk packings in a triangle</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p>
+<p>reader_model: opus-5.5</p>
+<p>Computations: <code><a class="ref" href="../code/batch-25-checks.html">_log/batch-25-checks.py</a></code> (plain <code>python3</code>, standard library only; blocks <code>check_93_01</code> … <code>check_95_01</code>, one per paper except <a class="ref wl-P" href="../papers/P-1994_02_poset.html" title="A Note on the Binomial Drop Polynomial of a Poset">1994_02</a> has <code>check_94_02</code>; the whole default run takes about 12 s and prints “all requested checks passed”; <code>python3 <a class="ref" href="../code/batch-25-checks.html">batch-25-checks.py</a> 94_04</code> runs one block). Two long runs are not in the default set: <code>python3 <a class="ref" href="../code/batch-25-checks.html">batch-25-checks.py</a> graceful9</code> (exhaustive search for <span class="math inline">C_9</span>, 796 s) and <code>python3 <a class="ref" href="../code/batch-25-checks.html">batch-25-checks.py</a> sperner5</code> (<span class="math inline">N(T,5)</span> by maximum clique, 621 s). Both were run once in this batch, with the results quoted below.</p>
+<p>Batch 24 (1991–92) ran at the same time. Shared notes were only appended to. Every append is tagged “(batch 25)”. Batch 24 had already appended a <a class="ref wl-P" href="../papers/P-1992_07_cohomological.html" title="Cohomological Aspects of Hypergraphs">1992_07</a> line to R-k-graphs-with-all-counts-right…; the <a class="ref wl-P" href="../papers/P-1993_02_subhypergraphs.html" title="On Hypergraphs Having Evenly Distributed Subhypergraphs">1993_02</a> line went after it. Before each creation I re-checked that the note did not exist and searched the monograph index <a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a>. None of the new questions is in the monograph: these topics are not number theory, and searches for spherical, graceful, poset, packing, Steiner and routing found no matching Q notes there.</p>
+<h2 id="papers-read">Papers read</h2>
+<ol type="1">
+<li><code><a class="ref wl-P" href="../papers/P-1993_01_lexicographic.html" title="Lexicographic Ramsey Theory">1993_01_lexicographic</a></code> — Fishburn, Graham, <em>J. Combin. Theory A</em> 62 (1993).</li>
+<li><code><a class="ref wl-P" href="../papers/P-1993_02_subhypergraphs.html" title="On Hypergraphs Having Evenly Distributed Subhypergraphs">1993_02_subhypergraphs</a></code> — Chung, Graham, <em>Discrete Math.</em> 111 (1993).</li>
+<li><code><a class="ref wl-P" href="../papers/P-1993_03_plane.html" title="Graceful Configurations in the Plane">1993_03_plane</a></code> — Dean Chung, Graham, H. Taylor, <em>Math. Mag.</em> 66 (1993). OCR text.</li>
+<li><code><a class="ref wl-P" href="../papers/P-1993_04_sperner.html" title="The Sperner Capacity of Linear and Nonlinear Codes for the Cyclic Triangle">1993_04_sperner</a></code> — Calderbank, Frankl, Graham, Li, Shepp, <em>J. Algebraic Combin.</em> 2 (1993).</li>
+<li><code><a class="ref wl-P" href="../papers/P-1993_05_steiner.html" title="Minimum Steiner Trees in Normed Planes">1993_05_steiner</a></code> — Du, Gao, Graham, Liu, Wan, <em>Discrete Comput. Geom.</em> 9 (1993). OCR text.</li>
+<li><code><a class="ref wl-P" href="../papers/P-1994_01_juggling.html" title="Juggling Drops and Descents">1994_01_juggling</a></code> — Buhler, Eisenbud, Graham, Wright, <em>Amer. Math. Monthly</em> 101 (1994). OCR text.
+<ul>
+<li>The duplicate <code>1994_01a_juggling</code> (CMS Conf. Proc. 20, 1997) was read as well. It adds an Appendix on pp.148–152, recorded in the <a class="ref wl-P" href="../papers/P-1994_01_juggling.html" title="Juggling Drops and Descents">1994_01</a> paper note: throw sequences, Corollary 2 (<span class="math inline">b^n-(b-1)^n</span>), Rickard’s bijection and the infinitely-many-balls question.</li>
+</ul></li>
+<li><code><a class="ref wl-P" href="../papers/P-1994_02_poset.html" title="A Note on the Binomial Drop Polynomial of a Poset">1994_02_poset</a></code> — Buhler, Graham, <em>J. Combin. Theory A</em> 66 (1994).</li>
+<li><code><a class="ref wl-P" href="../papers/P-1994_04_routing.html" title="Routing Permutations on Graphs via Matchings">1994_04_routing</a></code> — Alon, Chung, Graham, <em>SIAM J. Discrete Math.</em> 7 (1994).
+<ul>
+<li>The duplicate <code>1993_07_routing</code> is the STOC version. Its results are the same, so it has no separate note.</li>
+</ul></li>
+<li><code><a class="ref wl-P" href="../papers/P-1994_05_euclidean_ramsey.html" title="Recent Trends in Euclidean Ramsey Theory">1994_05_euclidean_ramsey</a></code> — Graham, <em>Discrete Math.</em> 136 (1994).</li>
+<li><code><a class="ref wl-P" href="../papers/P-1995_01_equilateral.html" title="Dense Packings of Equal Disks in an Equilateral Triangle: From 22 to 34 and Beyond">1995_01_equilateral</a></code> — Graham, Lubachevsky, <em>Electron. J. Combin.</em> 2 (1995) #A1.</li>
+</ol>
+<h2 id="notes-created-69">Notes created (69)</h2>
+<ul>
+<li><strong>Papers (10):</strong> <a class="ref wl-P" href="../papers/P-1993_01_lexicographic.html" title="Lexicographic Ramsey Theory">P-1993_01_lexicographic</a>, <a class="ref wl-P" href="../papers/P-1993_02_subhypergraphs.html" title="On Hypergraphs Having Evenly Distributed Subhypergraphs">P-1993_02_subhypergraphs</a>, <a class="ref wl-P" href="../papers/P-1993_03_plane.html" title="Graceful Configurations in the Plane">P-1993_03_plane</a>, <a class="ref wl-P" href="../papers/P-1993_04_sperner.html" title="The Sperner Capacity of Linear and Nonlinear Codes for the Cyclic Triangle">P-1993_04_sperner</a>, <a class="ref wl-P" href="../papers/P-1993_05_steiner.html" title="Minimum Steiner Trees in Normed Planes">P-1993_05_steiner</a>, <a class="ref wl-P" href="../papers/P-1994_01_juggling.html" title="Juggling Drops and Descents">P-1994_01_juggling</a>, <a class="ref wl-P" href="../papers/P-1994_02_poset.html" title="A Note on the Binomial Drop Polynomial of a Poset">P-1994_02_poset</a>, <a class="ref wl-P" href="../papers/P-1994_04_routing.html" title="Routing Permutations on Graphs via Matchings">P-1994_04_routing</a>, <a class="ref wl-P" href="../papers/P-1994_05_euclidean_ramsey.html" title="Recent Trends in Euclidean Ramsey Theory">P-1994_05_euclidean_ramsey</a>, <a class="ref wl-P" href="../papers/P-1995_01_equilateral.html" title="Dense Packings of Equal Disks in an Equilateral Triangle: From 22 to 34 and Beyond">P-1995_01_equilateral</a>.</li>
+<li><strong>Results (17):</strong>
+<ul>
+<li><a class="ref wl-R" href="../zk/R-every-linear-order-of-a-large-grid-is-monotone-and-lexicographic-on-an-n-subgrid.html" title="Every linear order of a large grid is monotone and lexicographic on an n subgrid">R-every-linear-order-of-a-large-grid-is-monotone-and-lexicographic-on-an-n-subgrid</a></li>
+<li><a class="ref wl-R" href="../zk/R-bounds-for-the-monotone-and-lexicographic-subgrid-numbers.html" title="Bounds for the monotone and lexicographic subgrid numbers">R-bounds-for-the-monotone-and-lexicographic-subgrid-numbers</a></li>
+<li><a class="ref wl-R" href="../zk/R-twisted-graceful-labellings-need-a-point-on-four-lines.html" title="Twisted graceful labellings need a point on four lines">R-twisted-graceful-labellings-need-a-point-on-four-lines</a></li>
+<li><a class="ref wl-R" href="../zk/R-extended-edges-of-regular-odd-polygons-are-not-graceful-for-n-16t-plus-13.html" title="Extended edges of regular odd polygons are not graceful for n 16t plus 13">R-extended-edges-of-regular-odd-polygons-are-not-graceful-for-n-16t-plus-13</a></li>
+<li><a class="ref wl-R" href="../zk/R-sperner-capacity-of-the-cyclic-triangle-is-one.html" title="Sperner capacity of the cyclic triangle is one">R-sperner-capacity-of-the-cyclic-triangle-is-one</a></li>
+<li><a class="ref wl-R" href="../zk/R-group-codes-for-the-cyclic-triangle-have-at-most-three-to-the-n-over-two-words.html" title="Group codes for the cyclic triangle have at most three to the n over two words">R-group-codes-for-the-cyclic-triangle-have-at-most-three-to-the-n-over-two-words</a></li>
+<li><a class="ref wl-R" href="../zk/R-haemers-rank-bound-for-codes-in-digraph-powers.html" title="Haemers rank bound for codes in digraph powers">R-haemers-rank-bound-for-codes-in-digraph-powers</a></li>
+<li><a class="ref wl-R" href="../zk/R-full-minimum-steiner-trees-in-smooth-strictly-convex-normed-planes-use-three-directions.html" title="Full minimum steiner trees in smooth strictly convex normed planes use three directions">R-full-minimum-steiner-trees-in-smooth-strictly-convex-normed-planes-use-three-directions</a></li>
+<li><a class="ref wl-R" href="../zk/R-steiner-ratio-of-every-normed-plane-is-between-0-623-and-0-8686.html" title="Steiner ratio of every normed plane is between 0 623 and 0 8686">R-steiner-ratio-of-every-normed-plane-is-between-0-623-and-0-8686</a></li>
+<li><a class="ref wl-R" href="../zk/R-number-of-period-n-juggling-patterns-with-fewer-than-b-balls-is-b-to-the-n.html" title="Number of period n juggling patterns with fewer than b balls is b to the n">R-number-of-period-n-juggling-patterns-with-fewer-than-b-balls-is-b-to-the-n</a></li>
+<li><a class="ref wl-R" href="../zk/R-drops-and-descents-of-permutations-are-equidistributed.html" title="Drops and descents of permutations are equidistributed">R-drops-and-descents-of-permutations-are-equidistributed</a></li>
+<li><a class="ref wl-R" href="../zk/R-binomial-drop-polynomial-of-a-poset-is-the-chromatic-polynomial-of-its-incomparability-graph.html" title="Binomial drop polynomial of a poset is the chromatic polynomial of its incomparability graph">R-binomial-drop-polynomial-of-a-poset-is-the-chromatic-polynomial-of-its-incomparability-graph</a></li>
+<li><a class="ref wl-R" href="../zk/R-routing-numbers-of-trees-complete-graphs-bipartite-graphs-and-products.html" title="Routing numbers of trees complete graphs bipartite graphs and products">R-routing-numbers-of-trees-complete-graphs-bipartite-graphs-and-products</a></li>
+<li><a class="ref wl-R" href="../zk/R-routing-number-of-expanders-is-polylogarithmic.html" title="Routing number of expanders is polylogarithmic">R-routing-number-of-expanders-is-polylogarithmic</a></li>
+<li><a class="ref wl-R" href="../zk/R-routing-number-of-the-product-of-two-joined-cliques-with-itself-via-balanced-circulations.html" title="Routing number of the product of two joined cliques with itself via balanced circulations">R-routing-number-of-the-product-of-two-joined-cliques-with-itself-via-balanced-circulations</a></li>
+<li><a class="ref wl-R" href="../zk/R-nonspherical-sets-avoid-a-positive-density-set-at-a-positive-density-of-scales.html" title="Nonspherical sets avoid a positive density set at a positive density of scales">R-nonspherical-sets-avoid-a-positive-density-set-at-a-positive-density-of-scales</a></li>
+<li><a class="ref wl-R" href="../zk/R-conjectured-optimal-packings-of-equal-disks-in-a-triangle-from-billiards-simulation.html" title="Conjectured optimal packings of equal disks in a triangle from billiards simulation">R-conjectured-optimal-packings-of-equal-disks-in-a-triangle-from-billiards-simulation</a></li>
+</ul></li>
+<li><strong>Objects (4):</strong> <a class="ref wl-O" href="../zk/O-graceful-line-configuration.html" title="Graceful line configuration">O-graceful-line-configuration</a>, <a class="ref wl-O" href="../zk/O-sperner-capacity-of-a-digraph.html" title="Sperner capacity of a digraph">O-sperner-capacity-of-a-digraph</a>, <a class="ref wl-O" href="../zk/O-site-swap-juggling-pattern.html" title="Site swap juggling pattern">O-site-swap-juggling-pattern</a>, <a class="ref wl-O" href="../zk/O-routing-number-of-a-graph.html" title="Routing number of a graph">O-routing-number-of-a-graph</a>.</li>
+<li><strong>Questions (27):</strong>
+<ul>
+<li><a class="ref wl-Q" href="../zk/Q-is-every-finite-three-dimensional-poset-a-circle-order.html" title="Is every finite three dimensional poset a circle order">Q-is-every-finite-three-dimensional-poset-a-circle-order</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-true-size-of-the-monotone-and-lexicographic-subgrid-numbers.html" title="True size of the monotone and lexicographic subgrid numbers">Q-true-size-of-the-monotone-and-lexicographic-subgrid-numbers</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-for-k-a-power-of-two-can-a-u-2k-minus-1-family-of-k-graphs-miss-a-2k-vertex-k-graph.html" title="For k a power of two can a u 2k minus 1 family of k graphs miss a 2k vertex k graph">Q-for-k-a-power-of-two-can-a-u-2k-minus-1-family-of-k-graphs-miss-a-2k-vertex-k-graph</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-is-any-configuration-of-five-or-more-lines-in-general-position-graceful.html" title="Is any configuration of five or more lines in general position graceful">Q-is-any-configuration-of-five-or-more-lines-in-general-position-graceful</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-are-almost-all-line-configurations-non-graceful.html" title="Are almost all line configurations non graceful">Q-are-almost-all-line-configurations-non-graceful</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-does-a-twisted-graceful-labelling-imply-a-strict-one.html" title="Does a twisted graceful labelling imply a strict one">Q-does-a-twisted-graceful-labelling-imply-a-strict-one</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-exact-size-of-largest-codes-for-the-cyclic-triangle.html" title="Exact size of largest codes for the cyclic triangle">Q-exact-size-of-largest-codes-for-the-cyclic-triangle</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-which-digraph-transformations-preserve-sperner-capacity.html" title="Which digraph transformations preserve sperner capacity">Q-which-digraph-transformations-preserve-sperner-capacity</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-quantify-the-power-of-group-codes-by-the-symmetry-group-of-the-difference-notion.html" title="Quantify the power of group codes by the symmetry group of the difference notion">Q-quantify-the-power-of-group-codes-by-the-symmetry-group-of-the-difference-notion</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-do-linear-codes-achieve-the-lovasz-bound-for-q-equal-seven.html" title="Do linear codes achieve the lovasz bound for q equal seven">Q-do-linear-codes-achieve-the-lovasz-bound-for-q-equal-seven</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-steiner-ratio-of-normed-planes-between-two-thirds-and-root-three-over-two.html" title="Steiner ratio of normed planes between two thirds and root three over two">Q-steiner-ratio-of-normed-planes-between-two-thirds-and-root-three-over-two</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-regular-2n-gon-maximizes-the-steiner-ratio-among-centrally-symmetric-2n-gons.html" title="Regular 2n gon maximizes the steiner ratio among centrally symmetric 2n gons">Q-regular-2n-gon-maximizes-the-steiner-ratio-among-centrally-symmetric-2n-gons</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-steiner-ratio-of-a-norm-equals-that-of-its-dual.html" title="Steiner ratio of a norm equals that of its dual">Q-steiner-ratio-of-a-norm-equals-that-of-its-dual</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-steiner-ratio-of-a-normed-plane-is-attained-by-at-most-four-points.html" title="Steiner ratio of a normed plane is attained by at most four points">Q-steiner-ratio-of-a-normed-plane-is-attained-by-at-most-four-points</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-how-to-name-juggling-patterns-with-infinitely-many-balls.html" title="How to name juggling patterns with infinitely many balls">Q-how-to-name-juggling-patterns-with-infinitely-many-balls</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-juggling-interpretation-of-the-binomial-drop-polynomial-of-an-arbitrary-poset.html" title="Juggling interpretation of the binomial drop polynomial of an arbitrary poset">Q-juggling-interpretation-of-the-binomial-drop-polynomial-of-an-arbitrary-poset</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-what-other-poset-functions-depend-only-on-the-incomparability-graph.html" title="What other poset functions depend only on the incomparability graph">Q-what-other-poset-functions-depend-only-on-the-incomparability-graph</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-routing-number-of-trees-at-most-three-halves-n.html" title="Routing number of trees at most three halves n">Q-routing-number-of-trees-at-most-three-halves-n</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-routing-number-of-the-n-cube.html" title="Routing number of the n cube">Q-routing-number-of-the-n-cube</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-is-the-routing-number-of-g-times-g-at-least-that-of-g.html" title="Is the routing number of g times g at least that of g">Q-is-the-routing-number-of-g-times-g-at-least-that-of-g</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-routing-number-of-bounded-degree-expanders-is-order-log-n.html" title="Routing number of bounded degree expanders is order log n">Q-routing-number-of-bounded-degree-expanders-is-order-log-n</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-circulation-and-resistance-parameters-of-graphs-and-spanning-tree-circulations.html" title="Circulation and resistance parameters of graphs and spanning tree circulations">Q-circulation-and-resistance-parameters-of-graphs-and-spanning-tree-circulations</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-computational-complexity-of-the-routing-number.html" title="Computational complexity of the routing number">Q-computational-complexity-of-the-routing-number</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-does-every-nonspherical-set-have-a-finite-colouring-avoiding-an-infinite-arithmetic-family-of-its-dilates.html" title="Does every nonspherical set have a finite colouring avoiding an infinite arithmetic family of its dilates">Q-does-every-nonspherical-set-have-a-finite-colouring-avoiding-an-infinite-arithmetic-family-of-its-dilates</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-erdos-oler-newman-conjecture-removing-one-disk-from-a-triangular-packing.html" title="Erdos oler newman conjecture removing one disk from a triangular packing">Q-erdos-oler-newman-conjecture-removing-one-disk-from-a-triangular-packing</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-are-there-infinitely-many-tight-classes-of-triangle-disk-packings.html" title="Are there infinitely many tight classes of triangle disk packings">Q-are-there-infinitely-many-tight-classes-of-triangle-disk-packings</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-do-hesitations-between-packing-patterns-always-resolve.html" title="Do hesitations between packing patterns always resolve">Q-do-hesitations-between-packing-patterns-always-resolve</a></li>
+</ul></li>
+<li><strong>People (11):</strong> <a class="ref wl-A" href="../zk/A-dean-chung.html" title="Dean Chung">A-dean-chung</a>, <a class="ref wl-A" href="../zk/A-gao-b.html" title="Biao Gao">A-gao-b</a>, <a class="ref wl-A" href="../zk/A-liu-zc.html" title="Zi-Cheng Liu">A-liu-zc</a>, <a class="ref wl-A" href="../zk/A-wan-pj.html" title="Peng-Jun Wan">A-wan-pj</a>, <a class="ref wl-A" href="../zk/A-eisenbud.html" title="David Eisenbud">A-eisenbud</a>, <a class="ref wl-A" href="../zk/A-wright-c.html" title="Colin Wright">A-wright-c</a>, <a class="ref wl-A" href="../zk/A-lubachevsky.html" title="Boris D. Lubachevsky">A-lubachevsky</a>, <a class="ref wl-A" href="../zk/A-goddard.html" title="Wayne Goddard">A-goddard</a>, <a class="ref wl-A" href="../zk/A-bourgain.html" title="Jean Bourgain">A-bourgain</a>, <a class="ref wl-A" href="../zk/A-matousek.html" title="Jiří Matoušek">A-matousek</a>, <a class="ref wl-A" href="../zk/A-newman-dj.html" title="Donald J. Newman">A-newman-dj</a>.</li>
+</ul>
+<h2 id="notes-extended-append-only-appended-lines-are-tagged-batch-2">Notes extended (append-only; appended lines are tagged “(batch 25)”; 66 notes)</h2>
+<ul>
+<li><strong>Status changes and threads:</strong>
+<ul>
+<li><a class="ref wl-Q" href="../zk/Q-gilbert-pollak-conjecture-steiner-ratio-root-three-over-two.html" title="Gilbert pollak conjecture steiner ratio root three over two">Q-gilbert-pollak-conjecture-steiner-ratio-root-three-over-two</a>:
+<ul>
+<li>New Appearances line: “reported proved” (Du–Hwang, via <a class="ref wl-P" href="../papers/P-1993_05_steiner.html" title="Minimum Steiner Trees in Normed Planes">1993_05</a>).</li>
+<li>The frontmatter comment was extended. The status stays <code>open</code> because of the known gaps.</li>
+<li>Two incoming links.</li>
+</ul></li>
+<li><a class="ref wl-Q" href="../zk/Q-is-every-spherical-set-ramsey.html" title="Is every spherical set ramsey">Q-is-every-spherical-set-ramsey</a> — the $1000 prize appears for the first time.</li>
+<li><a class="ref wl-Q" href="../zk/Q-which-subsets-of-the-unit-sphere-are-sphere-ramsey.html" title="Which subsets of the unit sphere are sphere ramsey">Q-which-subsets-of-the-unit-sphere-are-sphere-ramsey</a> (Matoušek–Rödl).</li>
+<li><a class="ref wl-Q" href="../zk/Q-van-der-waerden-number-w-of-k-is-at-most-a-tower-of-k-twos.html" title="Van der waerden number w of k is at most a tower of k twos">Q-van-der-waerden-number-w-of-k-is-at-most-a-tower-of-k-twos</a>.</li>
+<li><a class="ref wl-Q" href="../zk/Q-chromatic-number-of-euclidean-n-space.html" title="Chromatic number of euclidean n space">Q-chromatic-number-of-euclidean-n-space</a>.</li>
+<li><a class="ref wl-Q" href="../zk/Q-growth-of-the-forced-triangle-area-t-of-r.html" title="Growth of the forced triangle area t of r">Q-growth-of-the-forced-triangle-area-t-of-r</a>.</li>
+<li><a class="ref wl-R" href="../zk/R-k-graphs-with-all-counts-right-on-2k-minus-1-vertices-and-wrong-on-2k.html" title="K graphs with all counts right on 2k minus 1 vertices and wrong on 2k">R-k-graphs-with-all-counts-right-on-2k-minus-1-vertices-and-wrong-on-2k</a> (the direct proof).</li>
+<li><a class="ref wl-R" href="../zk/R-unit-spaced-collinear-points-avoided-in-every-dimension.html" title="Unit spaced collinear points avoided in every dimension">R-unit-spaced-collinear-points-avoided-in-every-dimension</a> (all odd dilates at once).</li>
+</ul></li>
+<li><strong>Other results and techniques:</strong>
+<ul>
+<li><a class="ref wl-R" href="../zk/R-non-spherical-sets-are-not-ramsey.html" title="Non spherical sets are not ramsey">R-non-spherical-sets-are-not-ramsey</a></li>
+<li><a class="ref wl-R" href="../zk/R-sphere-ramsey-sets-have-a-zero-subsum-in-every-linear-dependence.html" title="Sphere ramsey sets have a zero subsum in every linear dependence">R-sphere-ramsey-sets-have-a-zero-subsum-in-every-linear-dependence</a></li>
+<li><a class="ref wl-R" href="../zk/R-monochromatic-right-triangle-of-prescribed-area-in-every-finite-colouring-of-the-lattice.html" title="Monochromatic right triangle of prescribed area in every finite colouring of the lattice">R-monochromatic-right-triangle-of-prescribed-area-in-every-finite-colouring-of-the-lattice</a></li>
+<li><a class="ref wl-R" href="../zk/R-kunen-countable-colouring-of-the-plane-with-every-monochromatic-triangle-of-irrational-area.html" title="Kunen countable colouring of the plane with every monochromatic triangle of irrational area">R-kunen-countable-colouring-of-the-plane-with-every-monochromatic-triangle-of-irrational-area</a></li>
+<li><a class="ref wl-T" href="../zk/T-spherical-shell-colouring-by-squared-norm.html" title="Spherical shell colouring by squared norm">T-spherical-shell-colouring-by-squared-norm</a></li>
+<li><a class="ref wl-R" href="../zk/R-oler-packing-inequality.html" title="Oler packing inequality">R-oler-packing-inequality</a></li>
+<li><a class="ref wl-R" href="../zk/R-values-of-d-n-for-the-equilateral-triangle.html" title="Values of d n for the equilateral triangle">R-values-of-d-n-for-the-equilateral-triangle</a> (same-object? link)</li>
+<li><a class="ref wl-R" href="../zk/R-planar-steiner-ratio-is-at-least-0-82416874.html" title="Planar steiner ratio is at least 0 82416874">R-planar-steiner-ratio-is-at-least-0-82416874</a> (uncited-precedent)</li>
+<li><a class="ref wl-T" href="../zk/T-equilateral-point-replacement-for-full-steiner-trees.html" title="Equilateral point replacement for full steiner trees">T-equilateral-point-replacement-for-full-steiner-trees</a></li>
+<li><a class="ref wl-R" href="../zk/R-almost-all-graphs-are-neither-harmonious-nor-graceful.html" title="Almost all graphs are neither harmonious nor graceful">R-almost-all-graphs-are-neither-harmonious-nor-graceful</a></li>
+<li><a class="ref wl-R" href="../zk/R-largest-harmonious-and-graceful-graphs-on-n-vertices.html" title="Largest harmonious and graceful graphs on n vertices">R-largest-harmonious-and-graceful-graphs-on-n-vertices</a></li>
+<li><a class="ref wl-R" href="../zk/R-cycle-lemma-ballot-theorem.html" title="Cycle lemma ballot theorem">R-cycle-lemma-ballot-theorem</a> — its batch-0x prediction “juggling” is now fulfilled.</li>
+<li><a class="ref wl-R" href="../zk/R-adjacent-transposition-cycle-goldstein-graham.html" title="Adjacent transposition cycle goldstein graham">R-adjacent-transposition-cycle-goldstein-graham</a></li>
+</ul></li>
+<li><strong>Objects:</strong> <a class="ref wl-O" href="../zk/O-steiner-ratio.html" title="Steiner ratio">O-steiner-ratio</a>, <a class="ref wl-O" href="../zk/O-coboundary-operators-on-k-graphs.html" title="Coboundary operators on k graphs">O-coboundary-operators-on-k-graphs</a>, <a class="ref wl-O" href="../zk/O-harmonious-graph.html" title="Harmonious graph">O-harmonious-graph</a>, <a class="ref wl-O" href="../zk/O-packing-number.html" title="Packing number">O-packing-number</a>, <a class="ref wl-O" href="../zk/O-perfect-shuffles-in-and-out-and-the-shuffle-group.html" title="Perfect shuffles in and out and the shuffle group">O-perfect-shuffles-in-and-out-and-the-shuffle-group</a>.</li>
+<li><strong>Questions:</strong>
+<ul>
+<li><a class="ref wl-Q" href="../zk/Q-least-s-such-that-all-s-vertex-counts-force-quasi-randomness-of-k-graphs.html" title="Least s such that all s vertex counts force quasi randomness of k graphs">Q-least-s-such-that-all-s-vertex-counts-force-quasi-randomness-of-k-graphs</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-rectilinear-steiner-ratio-in-n-dimensions-is-n-over-two-n-minus-one.html" title="Rectilinear steiner ratio in n dimensions is n over two n minus one">Q-rectilinear-steiner-ratio-in-n-dimensions-is-n-over-two-n-minus-one</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-value-of-d-14.html" title="Value of d 14">Q-value-of-d-14</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-packing-number-of-regular-simplex.html" title="Packing number of regular simplex">Q-packing-number-of-regular-simplex</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-are-optimal-penny-packings-subsets-of-the-hexagonal-lattice.html" title="Are optimal penny packings subsets of the hexagonal lattice">Q-are-optimal-penny-packings-subsets-of-the-hexagonal-lattice</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-density-version-of-the-hales-jewett-theorem.html" title="Density version of the hales jewett theorem">Q-density-version-of-the-hales-jewett-theorem</a></li>
+</ul></li>
+<li><strong>Papers:</strong> <a class="ref wl-P" href="../papers/P-1969_08_packing.html" title="A Packing Inequality for Compact Convex Subsets of the Plane">P-1969_08_packing</a> (a new “Cited by” section).</li>
+<li><strong>People (24):</strong> <a class="ref wl-A" href="../zk/A-alon.html" title="Noga Alon">A-alon</a>, <a class="ref wl-A" href="../zk/A-buhler.html" title="Joe P. Buhler">A-buhler</a>, <a class="ref wl-A" href="../zk/A-calderbank.html" title="A. Robert Calderbank">A-calderbank</a>, <a class="ref wl-A" href="../zk/A-chung.html" title="Fan R. K. Chung">A-chung</a>, <a class="ref wl-A" href="../zk/A-diaconis.html" title="Persi Diaconis">A-diaconis</a>, <a class="ref wl-A" href="../zk/A-du.html" title="Ding-Zhu Du">A-du</a>, <a class="ref wl-A" href="../zk/A-fishburn.html" title="Peter C. Fishburn">A-fishburn</a>, <a class="ref wl-A" href="../zk/A-folkman.html" title="Jon Folkman">A-folkman</a>, <a class="ref wl-A" href="../zk/A-frankl.html" title="Péter Frankl">A-frankl</a>, <a class="ref wl-A" href="../zk/A-furstenberg.html" title="Hillel Furstenberg">A-furstenberg</a>, <a class="ref wl-A" href="../zk/A-hurlbert.html" title="Glenn Hurlbert">A-hurlbert</a>, <a class="ref wl-A" href="../zk/A-hwang.html" title="Frank K. Hwang">A-hwang</a>, <a class="ref wl-A" href="../zk/A-knuth.html" title="Donald E. Knuth">A-knuth</a>, <a class="ref wl-A" href="../zk/A-kriz.html" title="Igor Kříž">A-kriz</a>, <a class="ref wl-A" href="../zk/A-kunen.html" title="Kenneth Kunen">A-kunen</a>, <a class="ref wl-A" href="../zk/A-li-wcw.html" title="Wen-Ch&#x27;ing Winnie Li">A-li-wcw</a>, <a class="ref wl-A" href="../zk/A-lovasz.html" title="László Lovász">A-lovasz</a>, <a class="ref wl-A" href="../zk/A-oler.html" title="Norman Oler">A-oler</a>, <a class="ref wl-A" href="../zk/A-rodl.html" title="Vojtěch Rödl">A-rodl</a>, <a class="ref wl-A" href="../zk/A-shepp.html" title="Lawrence A. Shepp">A-shepp</a>, <a class="ref wl-A" href="../zk/A-stanley.html" title="Richard P. Stanley">A-stanley</a>, <a class="ref wl-A" href="../zk/A-taylor-h.html" title="Herbert Taylor">A-taylor-h</a>, <a class="ref wl-A" href="../zk/A-trotter.html" title="William T. Trotter">A-trotter</a>, <a class="ref wl-A" href="../zk/A-wilson-rm.html" title="Richard M. Wilson">A-wilson-rm</a>.</li>
+<li><strong>Hubs (9, each with a “## Batch 25 additions” section):</strong> <a class="ref wl-H" href="../zk/H-ramsey-theory.html" title="Ramsey theory">H-ramsey-theory</a>, <a class="ref wl-H" href="../zk/H-discrete-geometry.html" title="Discrete and extremal geometry">H-discrete-geometry</a>, <a class="ref wl-H" href="../zk/H-combinatorial-algorithms.html" title="Combinatorial algorithms and generation">H-combinatorial-algorithms</a>, <a class="ref wl-H" href="../zk/H-combinatorial-probability.html" title="Combinatorial identities behind probability theorems">H-combinatorial-probability</a>, <a class="ref wl-H" href="../zk/H-enumeration-and-binomial-identities.html" title="Enumeration and binomial identities">H-enumeration-and-binomial-identities</a>, <a class="ref wl-H" href="../zk/H-matchings-and-ordered-sets.html" title="Matchings, Hall-type conditions and ranked posets">H-matchings-and-ordered-sets</a>, <a class="ref wl-H" href="../zk/H-extremal-and-structural-graph-theory.html" title="Extremal and structural graph theory">H-extremal-and-structural-graph-theory</a>, <a class="ref wl-H" href="../zk/H-bell-labs-applied-origins.html" title="Problems that walked in: Bell Labs origins">H-bell-labs-applied-origins</a>, <a class="ref wl-H" href="../zk/H-coding-theory.html" title="Coding theory and finite geometry">H-coding-theory</a>.</li>
+</ul>
+<h2 id="candidate-links">Candidate links</h2>
+<h3 id="priority-high-three"><code>priority: high</code> (three)</h3>
+<ol type="1">
+<li><strong><span class="math inline">\mathrm{rt}(Q_3)=4</span> exactly, and the “equality only for the star” suspicion is false.</strong>
+<ul>
+<li>Links:
+<ul>
+<li><code>could-apply-to</code> from <a class="ref wl-R" href="../zk/R-routing-numbers-of-trees-complete-graphs-bipartite-graphs-and-products.html" title="Routing numbers of trees complete graphs bipartite graphs and products">R-routing-numbers-of-trees-complete-graphs-bipartite-graphs-and-products</a> (reader computation, <code>check_94_04</code>) to <a class="ref wl-Q" href="../zk/Q-routing-number-of-the-n-cube.html" title="Routing number of the n cube">Q-routing-number-of-the-n-cube</a>.</li>
+<li>The same computation applied to <a class="ref wl-Q" href="../zk/Q-routing-number-of-trees-at-most-three-halves-n.html" title="Routing number of trees at most three halves n">Q-routing-number-of-trees-at-most-three-halves-n</a>.</li>
+</ul></li>
+<li>What the paper says:
+<ul>
+<li><a class="ref wl-P" href="../papers/P-1994_04_routing.html" title="Routing Permutations on Graphs via Matchings">1994_04</a> p.520: “The exact value of <span class="math inline">\mathrm{rt}(Q_n)</span> is still unknown”, with <span class="math inline">4\le\mathrm{rt}(Q_3)\le5</span>.</li>
+<li>p.517: “we suspect that the equality can only be achieved when the tree is the star.”</li>
+</ul></li>
+<li>What the reader found:
+<ul>
+<li>A breadth-first search over all <span class="math inline">8!</span> permutations, with all matchings of <span class="math inline">Q_3</span> as moves, gives <span class="math inline">\mathrm{rt}(Q_3)=4</span>. So <span class="math inline">\mathrm{rt}(Q_n)=n+1</span> for <span class="math inline">n=2,3</span>.</li>
+<li>A search over all trees with <span class="math inline">n\le8</span> vertices confirms the bound <span class="math inline">\lfloor3(n-1)/2\rfloor</span>.</li>
+<li>Other trees also reach the bound: <span class="math inline">P_4</span> at <span class="math inline">n=4</span>, and two trees at <span class="math inline">n=6</span>.</li>
+</ul></li>
+<li>Why plausibly decisive: these are exact finite computations that a second program can re-check. They settle the one open small value the paper names and refute a stated suspicion.</li>
+</ul></li>
+<li><strong>The counting argument against graceful polygons is exhausted, and <span class="math inline">C_7</span>, <span class="math inline">C_9</span> are not graceful.</strong>
+<ul>
+<li>Links: <code>could-apply-to</code> from <a class="ref wl-R" href="../zk/R-extended-edges-of-regular-odd-polygons-are-not-graceful-for-n-16t-plus-13.html" title="Extended edges of regular odd polygons are not graceful for n 16t plus 13">R-extended-edges-of-regular-odd-polygons-are-not-graceful-for-n-16t-plus-13</a> (reader extension) to <a class="ref wl-Q" href="../zk/Q-is-any-configuration-of-five-or-more-lines-in-general-position-graceful.html" title="Is any configuration of five or more lines in general position graceful">Q-is-any-configuration-of-five-or-more-lines-in-general-position-graceful</a>.</li>
+<li>What the reader found:
+<ul>
+<li>The integrality obstruction behind Theorem 2 occurs exactly for <span class="math inline">r\equiv6\pmod 8</span>. So no other <span class="math inline">C_n</span> can be excluded by counting.</li>
+<li>Exhaustive searches over strict labellings show that <span class="math inline">C_7</span> and <span class="math inline">C_9</span> are not graceful. Theorem 1 rules out twisted labellings, since these configurations are in general position.</li>
+</ul></li>
+<li>Why plausibly decisive: this answers the paper’s example question (i) for the two smallest open cases. It also shows that the paper’s method cannot reach <span class="math inline">C_{11}</span>, so a proof of “we suspect that there are not” needs a new invariant.</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-1967_01_triangle.html" title="On Partitions of an Equilateral Triangle">1967_01</a>’s partition numbers and <a class="ref wl-P" href="../papers/P-1995_01_equilateral.html" title="Dense Packings of Equal Disks in an Equilateral Triangle: From 22 to 34 and Beyond">1995_01</a>’s disk packings are the two sides of one box principle.</strong>
+<ul>
+<li>Links: <code>same-object?</code> between <a class="ref wl-P" href="../papers/P-1995_01_equilateral.html" title="Dense Packings of Equal Disks in an Equilateral Triangle: From 22 to 34 and Beyond">P-1995_01_equilateral</a> / <a class="ref wl-R" href="../zk/R-conjectured-optimal-packings-of-equal-disks-in-a-triangle-from-billiards-simulation.html" title="Conjectured optimal packings of equal disks in a triangle from billiards simulation">R-conjectured-optimal-packings-of-equal-disks-in-a-triangle-from-billiards-simulation</a> and <a class="ref wl-R" href="../zk/R-values-of-d-n-for-the-equilateral-triangle.html" title="Values of d n for the equilateral triangle">R-values-of-d-n-for-the-equilateral-triangle</a> (also <a class="ref wl-Q" href="../zk/Q-value-of-d-14.html" title="Value of d 14">Q-value-of-d-14</a>).</li>
+<li>The relation: <span class="math inline">d^{\text{partition}}_n\ge d^{\text{pack}}(n+1)</span>.
+<ul>
+<li>The small values coincide: <span class="math inline">1/\sqrt3</span> at <span class="math inline">n=3</span> and <span class="math inline">1/(1+\sqrt3)</span> at <span class="math inline">n=6</span>.</li>
+<li>Every exact partition value bounds a packing value from above.</li>
+<li>Asymptotically the two differ by the factor <span class="math inline">2/\sqrt3</span>, the ratio of a hexagon’s circumradius to its inradius.</li>
+</ul></li>
+<li>Why plausibly decisive: neither paper cites the other. The duality turns each exact 1967 value into a rigorous upper bound for the 1995 conjectured optima. The 1995 paper’s only bound is Oler’s, so for <span class="math inline">n=11,12,13,16</span> the 1967 values may give the first non-Oler upper bounds on <span class="math inline">d(n)</span> to compare with its 15-digit conjectured values.</li>
+</ul></li>
+</ol>
+<h3 id="uncited-precedent"><code>uncited-precedent</code></h3>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-1993_05_steiner.html" title="Minimum Steiner Trees in Normed Planes">P-1993_05_steiner</a> → <a class="ref wl-R" href="../zk/R-planar-steiner-ratio-is-at-least-0-82416874.html" title="Planar steiner ratio is at least 0 82416874">R-planar-steiner-ratio-is-at-least-0-82416874</a>.
+<ul>
+<li>Graham’s own 1985 bound <span class="math inline">\rho(E^2)\ge0.8241</span> is not cited.</li>
+<li>The normed-plane lower bound rests on Du–Hwang instead. With 0.8241 in the sandwich lemma it would be unconditional.</li>
+</ul></li>
+<li><a class="ref wl-P" href="../papers/P-1993_05_steiner.html" title="Minimum Steiner Trees in Normed Planes">P-1993_05_steiner</a> → <a class="ref wl-P" href="../papers/P-1972_12_minkowski.html" title="On Tightest Packings in the Minkowski Plane">P-1972_12_minkowski</a>: Graham’s earlier Minkowski-plane geometry. The setting is the same and the problem different. Weak.</li>
+<li><a class="ref wl-P" href="../papers/P-1994_02_poset.html" title="A Note on the Binomial Drop Polynomial of a Poset">P-1994_02_poset</a> → Goldman–Joichi–White, <em>Rook theory III</em> (1978). The authors acknowledge it in a note added in proof. External, so it has no note.</li>
+</ul>
+<h3 id="could-apply-to"><code>could-apply-to</code></h3>
+<ul>
+<li><a class="ref wl-R" href="../zk/R-every-linear-order-of-a-large-grid-is-monotone-and-lexicographic-on-an-n-subgrid.html" title="Every linear order of a large grid is monotone and lexicographic on an n subgrid">R-every-linear-order-of-a-large-grid-is-monotone-and-lexicographic-on-an-n-subgrid</a> → <a class="ref wl-Q" href="../zk/Q-is-every-finite-three-dimensional-poset-a-circle-order.html" title="Is every finite three dimensional poset a circle order">Q-is-every-finite-three-dimensional-poset-a-circle-order</a>.
+<ul>
+<li>This is the paper’s own programme.</li>
+<li>[external — verify] Felsner–Fishburn–Trotter (1999) answered no.</li>
+</ul></li>
+<li><a class="ref wl-P" href="../papers/P-1995_01_equilateral.html" title="Dense Packings of Equal Disks in an Equilateral Triangle: From 22 to 34 and Beyond">P-1995_01_equilateral</a> → <a class="ref wl-Q" href="../zk/Q-are-optimal-penny-packings-subsets-of-the-hexagonal-lattice.html" title="Are optimal penny packings subsets of the hexagonal lattice">Q-are-optimal-penny-packings-subsets-of-the-hexagonal-lattice</a>: billiards simulation as a source of conjectural optima. Weak.</li>
+<li><a class="ref wl-R" href="../zk/R-almost-all-graphs-are-neither-harmonious-nor-graceful.html" title="Almost all graphs are neither harmonious nor graceful">R-almost-all-graphs-are-neither-harmonious-nor-graceful</a> ↔︎ <a class="ref wl-Q" href="../zk/Q-are-almost-all-line-configurations-non-graceful.html" title="Are almost all line configurations non graceful">Q-are-almost-all-line-configurations-non-graceful</a> (<code>analogous-to</code>).
+<ul>
+<li>The reader notes that the naive count fails for line arrangements, because there are only <span class="math inline">n^{\Theta(n^2)}</span> types.</li>
+</ul></li>
+<li><a class="ref wl-R" href="../zk/R-k-graphs-with-all-counts-right-on-2k-minus-1-vertices-and-wrong-on-2k.html" title="K graphs with all counts right on 2k minus 1 vertices and wrong on 2k">R-k-graphs-with-all-counts-right-on-2k-minus-1-vertices-and-wrong-on-2k</a> → <a class="ref wl-Q" href="../zk/Q-for-k-a-power-of-two-can-a-u-2k-minus-1-family-of-k-graphs-miss-a-2k-vertex-k-graph.html" title="For k a power of two can a u 2k minus 1 family of k graphs miss a 2k vertex k graph">Q-for-k-a-power-of-two-can-a-u-2k-minus-1-family-of-k-graphs-miss-a-2k-vertex-k-graph</a>.
+<ul>
+<li>For <span class="math inline">k=1</span> the answer is trivially no.</li>
+<li>For <span class="math inline">k=2</span> a small graphon search was inconclusive.</li>
+</ul></li>
+<li>Reader computation → <a class="ref wl-Q" href="../zk/Q-exact-size-of-largest-codes-for-the-cyclic-triangle.html" title="Exact size of largest codes for the cyclic triangle">Q-exact-size-of-largest-codes-for-the-cyclic-triangle</a>.
+<ul>
+<li>Exact <span class="math inline">N(T,n)=1,3,4,10,15</span> for <span class="math inline">n\le5</span>.</li>
+<li>So the LP bound is not tight from <span class="math inline">n=3</span> on, and the Sperner lower bound is not tight from <span class="math inline">n=2</span> on.</li>
+<li>Runner-up for priority: it is decisive for small cases only.</li>
+</ul></li>
+</ul>
+<h3 id="same-object"><code>same-object?</code></h3>
+<ul>
+<li>R-conjectured-optimal-packings… / <a class="ref wl-P" href="../papers/P-1995_01_equilateral.html" title="Dense Packings of Equal Disks in an Equilateral Triangle: From 22 to 34 and Beyond">P-1995_01_equilateral</a> ↔︎ <a class="ref wl-R" href="../zk/R-values-of-d-n-for-the-equilateral-triangle.html" title="Values of d n for the equilateral triangle">R-values-of-d-n-for-the-equilateral-triangle</a> and <a class="ref wl-Q" href="../zk/Q-value-of-d-14.html" title="Value of d 14">Q-value-of-d-14</a> (high 3).</li>
+<li><a class="ref wl-P" href="../papers/P-1994_01_juggling.html" title="Juggling Drops and Descents">P-1994_01_juggling</a> (the chain case) ↔︎ R-binomial-drop-polynomial…. This is a <code>specializes</code> link, stated by the authors.</li>
+</ul>
+<h3 id="threads-the-launcher-asked-to-watch">Threads the launcher asked to watch</h3>
+<ul>
+<li><strong><a class="ref wl-P" href="../papers/P-1993_05_steiner.html" title="Minimum Steiner Trees in Normed Planes">1993_05</a> and the Steiner-ratio thread (Claim 2 of <a class="ref wl-P" href="../papers/P-1985_09_euclidean_steiner.html" title="A New Bound for Euclidean Steiner Minimal Trees">1985_09</a>).</strong> Claim 2 is neither repaired nor reused.
+<ul>
+<li><a class="ref wl-P" href="../papers/P-1993_05_steiner.html" title="Minimum Steiner Trees in Normed Planes">1993_05</a> does not cite <a class="ref wl-P" href="../papers/P-1985_09_euclidean_steiner.html" title="A New Bound for Euclidean Steiner Minimal Trees">1985_09</a>, <a class="ref wl-P" href="../papers/P-1976_10_steiner_trees.html" title="A remark on Steiner minimal trees">1976_10</a> or <a class="ref wl-P" href="../papers/P-1978_05_steiner_ladders.html" title="Steiner trees for ladders">1978_05</a>.</li>
+<li>It quotes Du–Hwang as having proved <span class="math inline">\rho(E^2)=\sqrt3/2</span> and uses that as a lemma (Lemma 5 sandwich, eq. (1), the <span class="math inline">2n</span>-gon bound). Its lower bound <span class="math inline">0.623</span> is therefore conditional on Du–Hwang.</li>
+<li>The Gilbert–Pollak Q note now records “reported proved (Du–Hwang)” in the corpus. Its status stays open because of the external caveat.</li>
+<li>Watch <code><a class="ref wl-P" href="../papers/P-1995_05_steiner_minkowski.html" title="A Tight Lower Bound for the Steiner Ratio in Minkowski Planes">1995_05_steiner_minkowski</a></code> (tight <span class="math inline">\frac23</span>) and <code><a class="ref wl-P" href="../papers/P-1997_01_steiner_ratio.html" title="The Steiner Ratio for the Dual Normed Plane">1997_01_steiner_ratio</a></code> (dual norm). They should settle Conjecture 1 (lower half) and Conjecture 3.</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-1994_05_euclidean_ramsey.html" title="Recent Trends in Euclidean Ramsey Theory">1994_05</a> and the sphere-Ramsey/bricks thread (<a class="ref" href="../method/findings.html#f-86">#86</a>, <a class="ref" href="../method/findings.html#f-110">#110</a>) and the unit square.</strong>
+<ul>
+<li>The unit square is not mentioned anywhere in <a class="ref wl-P" href="../papers/P-1994_05_euclidean_ramsey.html" title="Recent Trends in Euclidean Ramsey Theory">1994_05</a>. Neither is the brick-diagonal-<span class="math inline">&lt;2</span> question, so footnote 4 of <a class="ref wl-P" href="../papers/P-1990_12_euclidean_ramsey.html" title="Topics in Euclidean Ramsey Theory">1990_12</a> is not repeated.</li>
+<li><span class="math inline">E^6</span> stays Graham’s last printed dimension, and the reader’s <span class="math inline">E^5</span> is unaffected.</li>
+<li>New in <a class="ref wl-P" href="../papers/P-1994_05_euclidean_ramsey.html" title="Recent Trends in Euclidean Ramsey Theory">1994_05</a>:
+<ul>
+<li>the $1000 prize on “spherical ⇒ Ramsey”;</li>
+<li>Matoušek–Rödl, sphere-Ramsey on <span class="math inline">S^N(1+\epsilon)</span>;</li>
+<li>“no plausible conjecture characterizing the sphere-Ramsey sets”;</li>
+<li>a density theorem answering Furstenberg;</li>
+<li>the <span class="math inline">\lfloor x\cdot x\rfloor</span> mod 4 colouring for all odd dilates of <span class="math inline">L_3</span>.</li>
+</ul></li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-1995_01_equilateral.html" title="Dense Packings of Equal Disks in an Equilateral Triangle: From 22 to 34 and Beyond">1995_01</a> and the Euclidean Ramsey/distance notes.</strong> There is no Ramsey content. The real link is to Graham’s own triangle papers: the 1967 partitions (high 3) and the 1969 Oler inequality, which is cited.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-1994_01_juggling.html" title="Juggling Drops and Descents">1994_01</a> juggling and the permutation/shuffle notes.</strong>
+<ul>
+<li>The only contact with <a class="ref wl-P" href="../papers/P-1983_05_shuffles.html" title="The Mathematics of Perfect Shuffles">1983_05</a> perfect shuffles is through the Eulerian numbers: Bayer–Diaconis riffle shuffles are cited for them. This is <code>analogous-to</code> only.</li>
+<li>A better fit is <a class="ref wl-R" href="../zk/R-cycle-lemma-ballot-theorem.html" title="Cycle lemma ballot theorem">R-cycle-lemma-ballot-theorem</a>, whose batch-0x anchor explicitly predicted juggling. The CMS appendix’s Rickard bijection and the Möbius shift count are exactly of that kind.</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-1993_04_sperner.html" title="The Sperner Capacity of Linear and Nonlinear Codes for the Cyclic Triangle">1993_04</a> and EKR/Chvátal (<a class="ref" href="../method/findings.html#f-102">#102</a>).</strong> No contact beyond the Sperner-theorem framing. The codes are not intersecting families. No link was made.</li>
+<li><strong>Density Hales–Jewett.</strong> It is not mentioned in this batch. <a class="ref wl-P" href="../papers/P-1994_05_euclidean_ramsey.html" title="Recent Trends in Euclidean Ramsey Theory">1994_05</a>’s density-vs-partition frame gets an <code>analogous-to</code> link.</li>
+</ul>
+<h2 id="errata-found-may-be-known">Errata found (may be known)</h2>
+<ul>
+<li><strong><a class="ref wl-P" href="../papers/P-1993_03_plane.html" title="Graceful Configurations in the Plane">1993_03</a>:</strong>
+<ul>
+<li>p.102, chain (5): <span class="math inline">R=1+(r+1)(2r+1)</span> at <span class="math inline">r=8t+6</span> is <span class="math inline">128t^2+216t+92</span>, printed as <span class="math inline">64t^2+108t+46</span> (half). A summation limit should be <span class="math inline">2r</span>, not <span class="math inline">r</span>. The conclusion is unaffected.</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-1993_04_sperner.html" title="The Sperner Capacity of Linear and Nonlinear Codes for the Cyclic Triangle">1993_04</a>:</strong>
+<ul>
+<li>p.39: the <span class="math inline">q=7</span> bound is printed <span class="math inline">(3.17667207394095)^n</span>; the formula gives <span class="math inline">3.317667207394095</span>, so a digit was dropped.</li>
+<li>Theorem 4.2: <span class="math inline">\cos(\pi/q)</span> in the statement vs <span class="math inline">q&#39;</span> in the proof. The bound is valid but weak.</li>
+<li>Proof of Theorem 3.3: the roles of Lemmas 3.1 and 3.3 are swapped.</li>
+</ul></li>
+<li><strong>1994_01a (CMS):</strong> the Figure 9 caption reads “31213121…”, but the labels and definition give <span class="math inline">3,2,1,2,\ldots</span> for 3162.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-1994_05_euclidean_ramsey.html" title="Recent Trends in Euclidean Ramsey Theory">1994_05</a> §6:</strong> “<span class="math inline">4\le\chi(n)\le7</span>” should be <span class="math inline">\chi(2)</span>.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-1994_04_routing.html" title="Routing Permutations on Graphs via Matchings">1994_04</a>:</strong> the suspicion that only the star attains <span class="math inline">\lfloor3(n-1)/2\rfloor</span> is false for <span class="math inline">n=4,6</span>. This is a refuted guess, not a misprint.</li>
+</ul>
+<h2 id="readers-results-beyond-the-papers">Reader’s results beyond the papers</h2>
+<p>All are in <code><a class="ref" href="../code/batch-25-checks.html">batch-25-checks.py</a></code> unless marked.</p>
+<ul>
+<li><strong>Routing:</strong>
+<ul>
+<li><span class="math inline">\mathrm{rt}(Q_3)=4</span>, <span class="math inline">\mathrm{rt}(Q_2)=3</span>, <span class="math inline">\mathrm{rt}(K_{3,3})=4</span>, and <span class="math inline">\mathrm{rt}(K_n)=2</span> for <span class="math inline">n\le6</span>.</li>
+<li>All trees with <span class="math inline">n\le8</span> were checked; the bound holds and the extremal trees are listed. The <span class="math inline">n=8</span> run was separate (16 s).</li>
+</ul></li>
+<li><strong>Graceful configurations:</strong>
+<ul>
+<li>The counting obstruction occurs exactly at <span class="math inline">r\equiv6\pmod8</span>.</li>
+<li><span class="math inline">C_7</span> and <span class="math inline">C_9</span> are not graceful.</li>
+<li>The region structure of <span class="math inline">C_{2r+1}</span> was verified for <span class="math inline">r\le6</span>.</li>
+</ul></li>
+<li><strong>Sperner capacity:</strong> <span class="math inline">N(T,n)=1,3,4,10,15</span> for <span class="math inline">n\le5</span>. The paper’s LP solutions for <span class="math inline">n=3,4,5</span> were re-verified as feasible.</li>
+<li><strong>Lexicographic Ramsey:</strong>
+<ul>
+<li>The Theorem 4 lower-bound construction was verified for <span class="math inline">n=3..7</span>.</li>
+<li><span class="math inline">N_2(2,3)=6</span> was <strong>not</strong> reproduced, because brute force over linear extensions of <span class="math inline">[6]^2</span> is too large.</li>
+</ul></li>
+<li><strong>Hypergraphs:</strong>
+<ul>
+<li>Wilson’s mod-2 ranks for <span class="math inline">k\le6</span>, and the transversal parity behind the zero-count graph <span class="math inline">H(2k)</span>.</li>
+<li>[reader’s inference] The <span class="math inline">k=1</span> case of the new question.</li>
+</ul></li>
+<li><strong>Juggling and posets:</strong>
+<ul>
+<li><span class="math inline">b^n</span>, <span class="math inline">M(3,3)=12</span> and <span class="math inline">b^n-(b-1)^n</span> by brute force.</li>
+<li>Drops and descents are equidistributed for <span class="math inline">n\le6</span>.</li>
+<li>The drop-polynomial theorem, its weak companion and the inversion were checked on 40 random posets.</li>
+</ul></li>
+<li><strong>Steiner:</strong>
+<ul>
+<li>Exact Fig. 9 determinant: <span class="math inline">L=3</span>.</li>
+<li><span class="math inline">\rho_0</span> and <span class="math inline">(\sqrt{13}-1)/3</span>.</li>
+<li>The Appendix length functions are <span class="math inline">\ge\frac23L_M</span> on samples.</li>
+</ul></li>
+<li><strong>Packings:</strong>
+<ul>
+<li>The closed forms match the 15-digit values.</li>
+<li>Formula (3) and its list for <span class="math inline">n\le300</span>.</li>
+<li>[reader’s inference] The partition/packing duality and the <span class="math inline">2/\sqrt3</span> asymptotic gap.</li>
+</ul></li>
+</ul>
+<h2 id="problems-hit">Problems hit</h2>
+<ul>
+<li><strong>OCR damage:</strong>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-1993_03_plane.html" title="Graceful Configurations in the Plane">1993_03</a>, <a class="ref wl-P" href="../papers/P-1993_05_steiner.html" title="Minimum Steiner Trees in Normed Planes">1993_05</a> and <a class="ref wl-P" href="../papers/P-1994_01_juggling.html" title="Juggling Drops and Descents">1994_01</a> are OCR texts with damaged formulas. Constants were re-derived; reconstructed spots are tagged [ocr-reconstructed].</li>
+<li>In particular, <a class="ref wl-P" href="../papers/P-1993_05_steiner.html" title="Minimum Steiner Trees in Normed Planes">1993_05</a> Conjecture 4 reads “at most four points” from a garbled line.</li>
+<li><a class="ref wl-P" href="../papers/P-1994_04_routing.html" title="Routing Permutations on Graphs via Matchings">1994_04</a> question (3) has a garbled inequality and was read as <span class="math inline">\mathrm{rt}(G\times G)\ge\mathrm{rt}(G)</span>.</li>
+</ul></li>
+<li><strong>Lost text in <a class="ref wl-P" href="../papers/P-1993_01_lexicographic.html" title="Lexicographic Ramsey Theory">1993_01</a>:</strong> the text layer lost the parameter values of Lemma 1 and the general-<span class="math inline">d</span> exponent of Theorem 3. Only the <span class="math inline">d=2</span> form (<span class="math inline">N_1&#39;(2,n)&gt;(n/e)^{1+n/2}</span>) is recorded as certain.</li>
+<li><strong>Inconclusive search:</strong> a search for a graph family with <span class="math inline">U(3)</span> that misses a 4-vertex graph (the <span class="math inline">k=2</span> case of the <a class="ref wl-P" href="../papers/P-1993_02_subhypergraphs.html" title="On Hypergraphs Having Evenly Distributed Subhypergraphs">1993_02</a> question) was inconclusive.
+<ul>
+<li>It covered looped blow-ups with <span class="math inline">\le8</span> parts.</li>
+<li>The only <span class="math inline">U(3)</span> ones found had 4 parts, and they contain every 4-vertex graph.</li>
+<li>It was not put in the checks file.</li>
+</ul></li>
+<li><strong>Tooling:</strong>
+<ul>
+<li>zsh rejected <code>grep --include=*.md</code> (glob).</li>
+<li><code>sleep</code> polling was blocked, so background jobs were awaited via completion notifications.</li>
+<li>A first region-sampling routine for line arrangements missed thin sectors. It was fixed by offsetting along <span class="math inline">\pm d_1\pm d_2</span>.</li>
+</ul></li>
+<li><strong>Concurrency:</strong> batch 24 was appending to R-k-graphs-with-all-counts-right… at the same time. The insertion was re-read and placed after their line.</li>
+</ul>
+<h2 id="most-interesting-thing-in-this-batch">Most interesting thing in this batch</h2>
+<p>Graham’s two equilateral-triangle problems, 28 years apart, are the two halves of one inequality, and neither paper knows it:</p>
+<ul>
+<li>In 1967 he asked for the smallest <span class="math inline">d_n</span> such that the triangle splits into <span class="math inline">n</span> pieces of diameter <span class="math inline">\le d_n</span>.</li>
+<li>In 1995, with Lubachevsky, he asked for the largest <span class="math inline">d(n)</span> such that <span class="math inline">n</span> points in it have pairwise distances <span class="math inline">\ge d(n)</span>.</li>
+</ul>
+<p>The box principle gives <span class="math inline">d_n\ge d(n+1)</span>. The 1967 lower bounds for <span class="math inline">n\le5</span> and <span class="math inline">n=9</span> <em>are</em> optimal point configurations of the 1995 problem. The heuristics <span class="math inline">d_n\sim2/\sqrt{6n}</span> (1967) and <span class="math inline">d(n)\sim1/\sqrt{2n}</span> (hexagonal packing) differ by exactly <span class="math inline">2/\sqrt3</span>, the circumradius-to-inradius ratio of the regular hexagon. That explains why the 1967 paper had to invent its cycling and inscribed-polygon methods from <span class="math inline">n=7</span> on. It also means every exact 1967 value is a rigorous upper bound for a 1995 conjectured optimum.</p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constants and cutoff for the aldous cube walk · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#appearances">Appearances</a></li><li class="l2"><a href="#links">Links</a></li><li class="l2"><a href="#incoming-links">Incoming links</a></li><li class="l2"><a href="#verification-v-06">Verification (V-06)</a></li><li class="l2"><a href="#backlinks">Linked from</a></li></ol></details></nav><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-constants-and-cutoff-for-the-aldous-cube-walk</span></p><h1>Constants and cutoff for the aldous cube walk</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1997_06_stratified.html">P-1997_06_stratified</a></dd><dt>status</dt><dd>open</dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1997_06_stratified.html" title="Stratified Random Walks on the n-Cube">1997_06</a> §9, p.219 [pdf 21].) For Aldous’s walk on <span class="math inline">Q_n\setminus\{0\}</span> (<span class="math inline">p_k=k/(n-1)</span>): “It may in fact be true that <span class="math inline">D_{TV}(s)\to0</span> for <span class="math inline">s\ge c_0n\log n</span>” for an appropriate <span class="math inline">c_0</span>; “it would be interesting to know the correct coefficient of <span class="math inline">n^2</span>” in the relative pointwise mixing time, “and whether this walk exhibits a cut-off”.</p>
+<p><strong>Reader’s data</strong> [reader-computation <code>check_97_06</code>]: exact spectral gap <span class="math inline">\lambda_1</span> satisfies <span class="math inline">n\lambda_1\to1</span> (<span class="math inline">0.94</span> at <span class="math inline">n=40</span>, <span class="math inline">0.987</span> at <span class="math inline">n=160</span>); the tops of the blocks satisfy <span class="math inline">n(1-\lambda(P_j))\to j</span>. [reader’s inference] By the usual <span class="math inline">\ell^2</span> bound with multiplicities <span class="math inline">\binom nj</span> this suggests a total-variation cutoff at <span class="math inline">\frac12n\log n</span> (if the stationary-measure effects at weight 1 are negligible in TV), and relative pointwise mixing of order <span class="math inline">n^2</span> governed by the escape from low weights.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1997_06_stratified.html" title="Stratified Random Walks on the n-Cube">P-1997_06_stratified</a> p.219 [pdf 21] — posed</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>special-case-of</code> → <a class="wl wl-Q" href="../zk/Q-product-replacement-walk-mixes-in-order-n-log-n.html" title="Product replacement walk mixes in order n log n">Q-product-replacement-walk-mixes-in-order-n-log-n</a> — <span class="math inline">G=\mathbb Z_2</span> with constants.</li>
+<li><code>analogous-to</code> → <a class="wl wl-O" href="../zk/O-cutoff-phenomenon-for-random-walks-on-groups.html" title="Cutoff phenomenon for random walks on groups">O-cutoff-phenomenon-for-random-walks-on-groups</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-cutoff-profile-of-the-random-walk-on-the-hypercube-is-an-error-function.html" title="Cutoff profile of the random walk on the hypercube is an error function">R-cutoff-profile-of-the-random-walk-on-the-hypercube-is-an-error-function</a> — the homogeneous walk’s cutoff at <span class="math inline">\frac14n\log n</span> (no laziness).</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1997_06_stratified.html" title="Stratified Random Walks on the n-Cube">P-1997_06_stratified</a>, <a class="wl wl-R" href="../zk/R-aldous-cube-walk-mixes-in-order-n-log-n.html" title="Aldous cube walk mixes in order n log n">R-aldous-cube-walk-mixes-in-order-n-log-n</a></li>
+<li><code>could-apply-to</code> ← <a class="wl wl-P" href="../papers/P-1997_06_stratified.html" title="Stratified Random Walks on the n-Cube">P-1997_06_stratified</a> (reader’s spectrum)</li>
+<li><code>could-apply-to</code> ← <a class="wl wl-T" href="../zk/T-stationary-law-of-a-left-regular-band-walk-by-drawing-cards-without-replacement.html" title="Stationary law of a left regular band walk by drawing cards without replacement">T-stationary-law-of-a-left-regular-band-walk-by-drawing-cards-without-replacement</a> — LRB “set” walks on the cube have exact spectra <span class="math inline">|T|/n</span> and coupon-collector cutoff; a comparison walk [reader’s inference] (batch 35)</li>
+</ul>
+<h2 id="verification-v-06">Verification (V-06)</h2>
+<p>CONFIRMED-WITH-CORRECTION: n<em>gap -&gt; 1 (numerical to n=1280; rigorous n</em>gap &lt;= 1+4n/2^n); worst-start TV cutoff is ~(3/2) n log n, not 1/2 (exact TV to n=1600) [external — verify: Ben-Hamou–Peres 2018]; n^2 coefficient &gt;= log 2 (= log 2 if n*gap -&gt; 1). p.207 is not an erratum under the reading “this” = bound (13). #177 LRB route REFUTED. See _verify/<a class="ref" href="../method/V-06.html">V-06</a>.md.</p><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1997_06_stratified.html">Stratified Random Walks on the n-Cube</a></li><li><a class="wl wl-P" href="../papers/P-2012_01_flipping.html">Edge flipping in graphs</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-aldous-cube-walk-mixes-in-order-n-log-n.html">R-aldous-cube-walk-mixes-in-order-n-log-n</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-stationary-law-of-a-left-regular-band-walk-by-drawing-cards-without-replacement.html">T-stationary-law-of-a-left-regular-band-walk-by-drawing-cards-without-replacement</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-limit-shape-distributions-of-iterated-triangle-subdivisions.html">Q-limit-shape-distributions-of-iterated-triangle-subdivisions</a></li><li><a class="wl wl-Q" href="../zk/Q-product-replacement-walk-mixes-in-order-n-log-n.html">Q-product-replacement-walk-mixes-in-order-n-log-n</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-cutoff-phenomenon-for-random-walks-on-groups.html">O-cutoff-phenomenon-for-random-walks-on-groups</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-27.html">Batch 27</a> · <a href="../method/batch-35.html">Batch 35</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

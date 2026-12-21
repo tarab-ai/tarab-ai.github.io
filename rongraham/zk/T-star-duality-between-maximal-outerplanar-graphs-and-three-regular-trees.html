@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Star duality between maximal outerplanar graphs and three regular trees · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-T">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="techniques.html">Techniques</a> · <span class="mono">T-star-duality-between-maximal-outerplanar-graphs-and-three-regular-trees</span></p><h1>Star duality between maximal outerplanar graphs and three regular trees</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1997_01_steiner_ratio.html">P-1997_01_steiner_ratio</a></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1997_01_steiner_ratio.html" title="The Steiner Ratio for the Dual Normed Plane">1997_01</a> §3, pp.265–268 [pdf 5–8].) Orient a maximal outerplanar graph <span class="math inline">G</span> so each inner face is cyclically oriented, and a 3-regular tree <span class="math inline">T</span> so each internal vertex is a source or a sink. The <strong><span class="math inline">*</span>-dual</strong> <span class="math inline">G^*</span> is the 3-regular tree with one internal vertex per inner face and one leaf per boundary edge (orientation: source iff the face is counterclockwise); <span class="math inline">T^*</span> is the dual of <span class="math inline">T</span> plus a star on its leaves. Then <span class="math inline">G^{**}\cong G</span>, <span class="math inline">T^{**}\cong T</span>, edges correspond bijectively by crossing (<span class="math inline">\pi</span>), and #vertices of <span class="math inline">G</span> = #leaves of <span class="math inline">G^*</span>. For <span class="math inline">x_1,\dots,x_n</span> the vertices of <span class="math inline">G</span> in clockwise order and <span class="math inline">y_1,\dots,y_n</span> the leaves of <span class="math inline">T</span> (edge at <span class="math inline">y_i</span> crossing <span class="math inline">x_ix_{i+1}</span>), any placement satisfies the <strong>telescoping identity</strong> <span class="math display">\sum_{e\in E(G)}e^T\pi(e)=\sum_{i=1}^ny_i^T(x_i-x_{i+1}),</span> (proved by induction, removing a degree-2 vertex of <span class="math inline">G</span>), and hence (Lemma 3.1) <span class="math inline">G*T:=\sum_e\|e\|\,\|\pi(e)\|_*\ge\sum_iy_i^T(x_i-x_{i+1})</span> with equality iff every <span class="math inline">e</span> and <span class="math inline">\pi(e)</span> are in conjugate directions (Hölder for a norm and its dual).</p>
+<p><strong>Use.</strong> Turns a comparison of Steiner-tree length in <span class="math inline">D</span> with spanning-tree length in <span class="math inline">D^*</span> into one bilinear quantity that is symmetric in the two roles, so the inequality can be run in both directions.</p>
+<p>[reader’s inference] This is a planar-duality version of “length of a full Steiner tree = a single pairing of boundary data”: in the Euclidean case the analogous statement is the Melzak/equilateral-point formula (<a class="wl wl-T" href="../zk/T-equilateral-point-replacement-for-full-steiner-trees.html" title="Equilateral point replacement for full steiner trees">T-equilateral-point-replacement-for-full-steiner-trees</a>).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1997_01_steiner_ratio.html" title="The Steiner Ratio for the Dual Normed Plane">P-1997_01_steiner_ratio</a> pp.265–268 [pdf 5–8] — introduced; used in Lemma 4.3</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-equilateral-point-replacement-for-full-steiner-trees.html" title="Equilateral point replacement for full steiner trees">T-equilateral-point-replacement-for-full-steiner-trees</a> — both express a full tree’s length through boundary data.</li>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-steiner-minimal-tree.html" title="Steiner minimal tree">O-steiner-minimal-tree</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1997_01_steiner_ratio.html">The Steiner Ratio for the Dual Normed Plane</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-steiner-ratio-of-a-normed-plane-and-its-dual-agree-for-at-most-five-points.html">R-steiner-ratio-of-a-normed-plane-and-its-dual-agree-for-at-most-five-points</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-dual-critical-structure-conjecture-for-steiner-ratio-duality.html">Q-dual-critical-structure-conjecture-for-steiner-ratio-duality</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-27.html">Batch 27</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Primitive juggling sequences counted by ferrers permanents · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-primitive-juggling-sequences-counted-by-ferrers-permanents</span></p><h1>Primitive juggling sequences counted by ferrers permanents</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2008_03_primitive_juggling.html">P-2008_03_primitive_juggling</a></dd></dl><p><strong>Statement.</strong> (Chung–Graham 2008, Thms 1–2, pp.188–191 [pdf 4–7].) For a juggling state <span class="math inline">\sigma</span> (0–1 vector of future landings) let <span class="math inline">J(\sigma,n)</span> be the number of period-<span class="math inline">n</span> juggling sequences that start and end in <span class="math inline">\sigma</span>, and <span class="math inline">P(\sigma,n)</span> the number that do not visit <span class="math inline">\sigma</span> in between. Then</p>
+<ol type="1">
+<li><span class="math inline">J(1^b,n)=(b+1)^{n-b}\,b!</span> for <span class="math inline">n\ge b</span> (ground state).</li>
+<li>In general <span class="math inline">J(\sigma,n)=\mathrm{Per}(M_{\sigma,n})</span> for an explicit 0–1 matrix of Ferrers shape; it equals <span class="math inline">\prod_j(v_j-j)</span> where the <span class="math inline">v_j</span> are the sorted “first free landing” positions determined by <span class="math inline">\sigma</span> (Lemma 2), and is 0 unless Lemma 1’s condition holds.</li>
+<li><span class="math inline">\sum_nP(\sigma,n)x^n=1-1/\sum_{n\ge0}J(\sigma,n)x^n</span>. For <span class="math inline">b=2,3</span> the primitive ground-state counts are A001333 and A084519; as <span class="math inline">b\to\infty</span> they tend to A003319.</li>
+</ol>
+<p>[reader-computation <code>check_08_03</code>] all verified by state-graph walks.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2008_03_primitive_juggling.html" title="Primitive Juggling Sequences">P-2008_03_primitive_juggling</a> pp.188–192 — proved</li>
+<li><a class="wl wl-P" href="../papers/P-2010_03_multiplex.html" title="Enumerating (multiplex) juggling sequences">P-2010_03_multiplex</a> p.7 [pdf 7] (Remark 2) — the <span class="math inline">m=1</span> case of a multiplex matrix-selection lemma; <span class="math inline">F/(1+F)</span> reused for Table 2. <a class="wl wl-P" href="../papers/P-2010_06_bubble.html" title="Descent polynomials for permutations with bounded drop size">P-2010_06_bubble</a> p.4 — the ground-state count <span class="math inline">(b+1)^{n-b}b!</span> is <span class="math inline">|B_{n,b}|</span> via <span class="math inline">t_i=b-i+\pi_i</span>. (batch 34)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>generalizes</code> → <a class="wl wl-R" href="../zk/R-number-of-period-n-juggling-patterns-with-fewer-than-b-balls-is-b-to-the-n.html" title="Number of period n juggling patterns with fewer than b balls is b to the n">R-number-of-period-n-juggling-patterns-with-fewer-than-b-balls-is-b-to-the-n</a> — state-refined version of the BEGW count.</li>
+<li><code>poses</code> → <a class="wl wl-Q" href="../zk/Q-is-the-ground-state-the-maximizer-of-primitive-juggling-counts.html" title="Is the ground state the maximizer of primitive juggling counts">Q-is-the-ground-state-the-maximizer-of-primitive-juggling-counts</a></li>
+<li><code>poses</code> → <a class="wl wl-Q" href="../zk/Q-enumerating-prime-height-bounded-and-multiplex-juggling-sequences-by-state.html" title="Enumerating prime height bounded and multiplex juggling sequences by state">Q-enumerating-prime-height-bounded-and-multiplex-juggling-sequences-by-state</a></li>
+<li><code>analogous-to</code> ← <a class="wl wl-P" href="../papers/P-2017_01_cards.html" title="Juggling card sequences">P-2017_01_cards</a> — “primitive” juggling card sequences (no trivial card <span class="math inline">C_1</span>) in the crossing counts <span class="math inline">P_d</span> (batch 38)</li>
+<li><code>could-apply-to</code> ← <a class="wl wl-P" href="../papers/P-2019-pre_sequential.html" title="Permanental generating functions and sequential importance sampling">P-2019-pre_sequential</a> — sequential importance sampling on a Ferrers board is exact (Fact 2 = <a class="ref wl-P" href="../papers/P-2001_07_permutations.html" title="Statistical Problems Involving Permutations with Restricted Positions">2001_07</a> Lemma 3.2). That gives an exact uniform sampler for the juggling sequences through a given state. [reader’s inference] (batch 40)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">5</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2008_03_primitive_juggling.html">Primitive Juggling Sequences</a></li><li><a class="wl wl-P" href="../papers/P-2010_03_multiplex.html">Enumerating (multiplex) juggling sequences</a></li><li><a class="wl wl-P" href="../papers/P-2010_06_bubble.html">Descent polynomials for permutations with bounded drop size</a></li><li><a class="wl wl-P" href="../papers/P-2017_01_cards.html">Juggling card sequences</a></li><li><a class="wl wl-P" href="../papers/P-2019-pre_sequential.html">Permanental generating functions and sequential importance sampling</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">3</span></h3><ul><li><a class="wl wl-R" href="../zk/R-descent-polynomials-of-permutations-with-bounded-maxdrop.html">R-descent-polynomials-of-permutations-with-bounded-maxdrop</a></li><li><a class="wl wl-R" href="../zk/R-multiplex-juggling-sequences-counted-by-a-transfer-matrix-over-partitions.html">R-multiplex-juggling-sequences-counted-by-a-transfer-matrix-over-partitions</a></li><li><a class="wl wl-R" href="../zk/R-number-of-period-n-juggling-patterns-with-fewer-than-b-balls-is-b-to-the-n.html">R-number-of-period-n-juggling-patterns-with-fewer-than-b-balls-is-b-to-the-n</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-enumerating-prime-height-bounded-and-multiplex-juggling-sequences-by-state.html">Q-enumerating-prime-height-bounded-and-multiplex-juggling-sequences-by-state</a></li><li><a class="wl wl-Q" href="../zk/Q-is-the-ground-state-the-maximizer-of-primitive-juggling-counts.html">Q-is-the-ground-state-the-maximizer-of-primitive-juggling-counts</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-chung.html">Fan R. K. Chung</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-33.html">Batch 33</a> · <a href="../method/batch-34.html">Batch 34</a> · <a href="../method/batch-38.html">Batch 38</a> · <a href="../method/batch-40.html">Batch 40</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

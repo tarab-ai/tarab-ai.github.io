@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gilbert bound for constant weight codes · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-gilbert-bound-for-constant-weight-codes</span></p><h1>Gilbert bound for constant weight codes</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_05_constant_weight.html">P-1980_05_constant_weight</a></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1980_05_constant_weight.html" title="Lower bounds for constant weight codes">1980_05</a> Theorem 7, “The Gilbert bound”, p.38 [pdf 2]; the application to constant weight codes is credited to a remark of A. M. Odlyzko.) <span class="math display">A(n,2\delta,w)\ \ge\ \binom nw\Big/\sum_{i=0}^{\delta-1}\binom wi\binom{n-w}i.</span></p>
+<p><strong>Proof.</strong> Greedy: the denominator is the number of words of weight <span class="math inline">w</span> within distance <span class="math inline">2\delta-2</span> of a given one; keep choosing words outside the union of the balls already used.</p>
+<p><strong>Context.</strong> For large <span class="math inline">n</span> this is stronger than Theorem 6’s <span class="math inline">n^{w-\delta+1}/w!</span> exactly when <span class="math inline">\binom w{\delta-1}&lt;(\delta-1)!</span>, i.e. when <span class="math inline">w</span> is small compared with <span class="math inline">\delta</span>; otherwise the algebraic partitions win. [reader-computation <code>check_80_05</code>] at <span class="math inline">n=24</span> the Gilbert bound exceeds <span class="math inline">25^{-(\delta-1)}\binom{24}w</span> for <span class="math inline">(\delta,w)=(4,5)</span> and for <span class="math inline">\delta=5</span>, <span class="math inline">6\le w\le12</span>, and for no pair with <span class="math inline">\delta=3</span>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_05_constant_weight.html" title="Lower bounds for constant weight codes">P-1980_05_constant_weight</a> p.38 [pdf 2]</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-random-separating-system-bound.html" title="Random separating system bound">R-random-separating-system-bound</a> — <a class="ref wl-P" href="../papers/P-1969_05_state_assignments.html" title="Universal Single Transition Time Asynchronous State Assignments">1969_05</a>: the same greedy/union-bound benchmark for separating systems.</li>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-random-array-union-bound.html" title="Random array union bound">T-random-array-union-bound</a></li>
+<li><code>uses</code> ← <a class="wl wl-R" href="../zk/R-asymptotics-of-constant-weight-codes-of-fixed-weight-and-distance.html" title="Asymptotics of constant weight codes of fixed weight and distance">R-asymptotics-of-constant-weight-codes-of-fixed-weight-and-distance</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_05_constant_weight.html">Lower bounds for constant weight codes</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-coding-theory.html">Coding theory and finite geometry</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-asymptotics-of-constant-weight-codes-of-fixed-weight-and-distance.html">R-asymptotics-of-constant-weight-codes-of-fixed-weight-and-distance</a></li><li><a class="wl wl-R" href="../zk/R-random-separating-system-bound.html">R-random-separating-system-bound</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-random-array-union-bound.html">T-random-array-union-bound</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-asymptotic-size-of-constant-weight-codes.html">Q-asymptotic-size-of-constant-weight-codes</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">2</span></h3><ul><li><a class="wl wl-A" href="../zk/A-odlyzko.html">Andrew M. Odlyzko</a></li><li><a class="wl wl-A" href="../zk/A-sloane.html">Neil J. A. Sloane</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tree structures and algorithms for physical design · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="paper">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a class="here" href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#commentary">Commentary</a></li><li class="l3"><a href="#precis">Précis</a></li><li class="l3"><a href="#contributes">Contributes</a></li><li class="l3"><a href="#uses">Uses</a></li><li class="l3"><a href="#cites-own-earlier-work">Cites own earlier work</a></li><li class="l3"><a href="#links-typed-with-why">Links (typed, with why)</a></li><li class="l3"><a href="#fingerprints">Fingerprints</a></li><li class="l3"><a href="#readers-notes">Reader’s notes</a></li><li class="l3"><a href="#errata-found-by-reading">Errata found by reading</a></li><li class="l2"><a href="#connections">Connections</a></li><li class="l2"><a href="#backlinks">Linked from</a></li></ol></details></nav><article class="prose"><header class="bib"><p class="kicker"><a href="index.html">Papers</a> · <span class="mono">P-2018_09_tree_structures</span> · research</p><h1><span class="tex-auto">Tree structures and algorithms for physical design</span></h1><p class="authors">C. K. Cheng, R. Graham, I. Kang, D. Park, X. Wang</p><p class="venue">Proc. ISPD '18 (Int. Symp. on Physical Design), ACM, 2018 · 2018</p><p class="hubs"><a class="hub" href="../zk/H-combinatorial-algorithms.html">Combinatorial algorithms and generation</a></p><p class="pdf"><a class="pdf-link" href="https://mathweb.ucsd.edu/~ronspubs/18_09_tree_structures.pdf" rel="noopener">Original paper (PDF, UCSD)</a> <span class="muted small">on Graham’s publication page at UC San Diego</span></p></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><section class="commentary" aria-labelledby="commentary"><h2 id="commentary">Commentary</h2><p class="small muted">The project’s reading note on this paper, as written by the reader and extended by later batches.</p><dl class="meta"><dt>received</dt><dd>not printed</dd><dt>promises</dt><dd><span class="muted">—</span></dd><dt>kind</dt><dd>survey</dd><dt>source</dt><dd>2018_09_tree_structures.pdf</dd><dt>text quality</dt><dd>text</dd></dl><h3 id="precis">Précis</h3>
+<p>A tribute to T. C. Hu. It is a tutorial survey of three tree algorithms Hu introduced or championed, with their uses in VLSI physical design.</p>
+<ol type="1">
+<li><strong>Gomory–Hu cut trees and ancestor trees.</strong>
+<ul>
+<li>All-pairs max-flow values are realised by a tree built from <span class="math inline">n-1</span> max-flow computations.</li>
+<li>Key condition: <span class="math inline">f_{ik}\ge\min(f_{ij},f_{jk})</span>, an ultrametric-type (min-max) inequality, so only <span class="math inline">n-1</span> distinct values exist.</li>
+<li>Ancestor trees extend this to more general cut functions (Cheng–Hu).</li>
+<li>Open remark: extend ancestor trees to directed graphs.</li>
+</ul></li>
+<li><strong>Column generation and decomposition for linear programs.</strong>
+<ul>
+<li>A worked multicommodity-flow / cutting-stock style example with reduced costs and optimal value 4000. [reader-computation <code>check_18_09</code>: reproduced]</li>
+</ul></li>
+<li><strong>Hu–Tucker optimal alphabetic trees.</strong>
+<ul>
+<li>Fig. 8, credited to Hu–Shing [22], works the combination phase on 8 weights.</li>
+<li>Applications: prefix adders and fan-in trees (Liu–Zhou–Zhu–Cheng [33]), floorplans [41].</li>
+</ul></li>
+</ol>
+<h3 id="contributes">Contributes</h3>
+<ul>
+<li>None new (expository). Restates Gomory–Hu, Hu–Tucker and Dantzig–Wolfe/column generation.</li>
+</ul>
+<h3 id="uses">Uses</h3>
+<ul>
+<li>Gomory–Hu 1961; Hu–Tucker 1971; Hu–Shing, <em>Combinatorial Algorithms</em> [22]; Cheng–Hu ancestor trees; [33] Liu–Zhou–Zhu–Cheng (generic parallel adders); [41] Yao–Chen–Cheng–Graham (floorplan representations).</li>
+</ul>
+<h3 id="cites-own-earlier-work">Cites own earlier work</h3>
+<ul>
+<li>[41] = <a class="wl wl-P" href="../papers/P-2003_03_floorplan.html" title="Floorplan Representations: Complexity and Connections">P-2003_03_floorplan</a>.</li>
+</ul>
+<h3 id="links-typed-with-why">Links (typed, with why)</h3>
+<ul>
+<li><code>uncited-precedent</code> → <a class="wl wl-P" href="../papers/P-2006_10_parallel.html" title="On the Construction of Zero-Deficiency Parallel Prefix Circuits with Minimum Depth">P-2006_10_parallel</a>: Zhu–Cheng–Graham built zero-deficiency prefix circuits from an alphabetic binary fan-in tree plus a fan-out tree, with Fibonacci widths. H. Zhu is also an author of [33]. The present survey cites [33] (Cheng’s group) for that use, but not the Graham–Cheng paper.</li>
+<li><code>analogous-to</code> → ultrametric / min-max path structure: Gomory–Hu’s <span class="math inline">f_{ik}\ge\min(f_{ij},f_{jk})</span> is the same inequality that makes max-bottleneck distances ultrametric. [reader’s inference]</li>
+</ul>
+<h3 id="fingerprints">Fingerprints</h3>
+<ul>
+<li>Fig. 8 weights and merges; “optimal value 4000”; <span class="math inline">f_{ik}\ge\min(f_{ij},f_{jk})</span>; Hu tribute.</li>
+</ul>
+<h3 id="readers-notes">Reader’s notes</h3>
+<p>[reader-computation <code>check_18_09</code>]</p>
+<ul>
+<li>On Fig. 8’s weights, the Hu–Tucker combination phase merges the minimum compatible pair <strong>12+15=27</strong>. The figure merges 12+19=31.</li>
+<li>The figure’s final tree has weighted path length <strong>136</strong>. The true optimum alphabetic tree costs <strong>132</strong>, with levels [3,3,3,3,2,3,4,4] (verified by exact dynamic programming).</li>
+<li>Because the figure is credited to Hu–Shing [22], the slip may be inherited from there. [external — verify]</li>
+</ul>
+<h3 id="errata-found-by-reading">Errata found by reading</h3>
+<ul>
+<li>Fig. 8: wrong merge (31 instead of 27), so the tree shown is not optimal (136 against 132). [reader-computation]</li>
+</ul>
+<p>No published erratum is filed.</p></section><section class="connections" aria-labelledby="connections"><h2 id="connections">Connections</h2><figure class="minitl"><svg viewBox="0 0 640 90" role="img" aria-label="Connected papers by year"><line class="axis" x1="20" x2="620" y1="44" y2="44"/><line class="tick" x1="96.7" x2="96.7" y1="40" y2="48"/><text x="96.7" y="62">1970</text><line class="tick" x1="200.6" x2="200.6" y1="40" y2="48"/><text x="200.6" y="62">1980</text><line class="tick" x1="304.4" x2="304.4" y1="40" y2="48"/><text x="304.4" y="62">1990</text><line class="tick" x1="408.3" x2="408.3" y1="40" y2="48"/><text x="408.3" y="62">2000</text><line class="tick" x1="512.1" x2="512.1" y1="40" y2="48"/><text x="512.1" y="62">2010</text><line class="tick" x1="616.0" x2="616.0" y1="40" y2="48"/><text x="616.0" y="62">2020</text><a href="P-2003_03_floorplan.html"><circle class="dot-m" cx="439.4" cy="34" r="3.2"><title>2003 · Floorplan Representations: Complexity and Connections</title></circle></a><a href="P-2006_10_parallel.html"><circle class="dot-f" cx="470.6" cy="54" r="3.2"><title>2006 · On the Construction of Zero-Deficiency Parallel Prefix Circuits with Minimum Depth</title></circle></a><line class="self" x1="595.2" x2="595.2" y1="26" y2="62"/></svg><figcaption><span class="k k-m"></span>cited (Graham’s own references) <span class="k k-f"></span>found by the readers <span class="k k-ab"></span>strict uncited precedent (A/B)</figcaption></figure><div class="conn-group conn-cites"><h3>Cites (earlier papers it mentions) <span class="muted">1</span></h3><ul><li><a class="plink" href="P-2003_03_floorplan.html"><span class="py">2003</span> <span class="tex-auto">Floorplan Representations: Complexity and Connections</span></a> — <span class="why tex-auto">.</span></li></ul></div><div class="conn-group conn-fout"><h3>Found links to earlier papers <span class="muted">1</span></h3><ul><li><span class="lt lt-precedent">uncited-precedent</span> <span class="strict strict-C" title="strict class in Graham returning to Graham">C</span> <a class="plink" href="P-2006_10_parallel.html"><span class="py">2006</span> <span class="tex-auto">On the Construction of Zero-Deficiency Parallel Prefix Circuits with Minimum Depth</span></a> — <span class="why tex-auto">Zhu–Cheng–Graham built zero-deficiency prefix circuits from an alphabetic binary fan-in tree plus a fan-out tree, with Fibonacci widths. H. Zhu is also an author of [33]. The present survey cites [33] (Cheng's group) for that use, but not the Graham–Cheng paper.</span></li></ul></div></section><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2003_03_floorplan.html">Floorplan Representations: Complexity and Connections</a></li><li><a class="wl wl-P" href="../papers/P-2006_10_parallel.html">On the Construction of Zero-Deficiency Parallel Prefix Circuits with Minimum Depth</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-combinatorial-algorithms.html">Combinatorial algorithms and generation</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">6</span></h3><ul><li><a class="wl wl-A" href="../zk/A-cheng-ck.html">Chung-Kuan Cheng</a></li><li><a class="wl wl-A" href="../zk/A-hu-tc.html">T. C. (Te Chiang) Hu</a></li><li><a class="wl wl-A" href="../zk/A-kang-i.html">Ilgweon Kang</a></li><li><a class="wl wl-A" href="../zk/A-park-d.html">Dongwon Park</a></li><li><a class="wl wl-A" href="../zk/A-wang-x.html">Xinyuan Wang</a></li><li><a class="wl wl-A" href="../zk/A-zhu-h.html">Haikun Zhu</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-40.html">Batch 40</a> · <a href="../writings/returns.html">Graham returning to Graham</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

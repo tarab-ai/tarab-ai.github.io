@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does the distance polynomial determine the tree · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-does-the-distance-polynomial-determine-the-tree</span></p><h1>Does the distance polynomial determine the tree</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1976_04_distance_matrix.html">P-1976_04_distance_matrix</a></dd><dt>status</dt><dd>solved (negative) — in the corpus by 1978_12 p.83, which reports McKay's 17-vertex pair (1977); batch 09 reader-computation found the same pair, none smaller</dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1976_04_distance_matrix.html" title="On the distance matrix of a tree">1976_04</a> §6 (1), p.35 [pdf 13].) “Does <span class="math inline">\Delta_T(x)</span> determine <span class="math inline">T</span>? No examples are currently known of two nonisomorphic trees <span class="math inline">T_1</span> and <span class="math inline">T_2</span> for which <span class="math inline">\Delta_{T_1}(x)=\Delta_{T_2}(x)</span>. It is conjectured that this cannot occur.” The authors add that “there is presently not much evidence on which to base the conjecture” (trees on <span class="math inline">\le8</span> vertices).</p>
+<p><strong>Context.</strong> For the adjacency polynomial the answer is strongly no (the pair with <span class="math inline">x^8-7x^6+9x^4</span>; Schwenk: almost every tree has a cospectral mate). For general graphs <span class="math inline">\Delta_G</span> does not determine <span class="math inline">G</span> (Shrikhande’s 16-vertex pair, <span class="math inline">(x-24)(x+4)^6x^9</span>).</p>
+<p>[reader-computation <code><a class="ref wl-P" href="../papers/P-1976_04_distance_matrix.html" title="On the distance matrix of a tree">1976_04</a></code>] <strong>The conjecture is false.</strong> Exhaustively: no two of the 32,000-odd trees on at most 16 vertices share <span class="math inline">\Delta_T</span>; among the 48,629 trees on 17 vertices exactly one pair does. Edge lists (vertices <span class="math inline">0,\dots,16</span>):</p>
+<ul>
+<li><span class="math inline">T_1</span>: 0–1, 0–2, 0–3, 1–4, 1–5, 2–6, 3–7, 4–8, 6–9, 7–10, 8–11, 8–12, 9–13, 9–14, 13–15, 14–16;</li>
+<li><span class="math inline">T_2</span>: 0–1, 0–2, 0–3, 1–4, 1–5, 2–6, 3–7, 4–8, 8–9, 8–10, 9–11, 10–12, 11–13, 12–14, 13–15, 13–16.</li>
+</ul>
+<p>Note the misprinted appendix of <a class="ref wl-P" href="../papers/P-1976_04_distance_matrix.html" title="On the distance matrix of a tree">1976_04</a>, in which two rows for <span class="math inline">n=7</span> coincide; the true values differ.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1976_04_distance_matrix.html" title="On the distance matrix of a tree">P-1976_04_distance_matrix</a> pp.35–36 [pdf 13–14] — posed, conjectured yes</li>
+<li><a class="wl wl-P" href="../papers/P-1978_12_matrix_polynomials.html" title="Distance matrix polynomials of trees">P-1978_12_matrix_polynomials</a> pp.63, 83 [pdf 4, 24] — <strong>answered no</strong>: “it has recently been shown that nonisomorphic trees can have the same distance matrix polynomial. The smallest such pair, due to McKay [15], is shown in Fig. 18”; “almost all large trees <span class="math inline">T</span> have (exponentially) many distance cospectral mates”. The announcements 1978_09/1978_09b (1976) still say “It is still not known”. Fig. 18 is the pair <span class="math inline">T_1,T_2</span> above [reader-computation <code>check_78_12</code>: equal polynomials; shapes compared with the figure]. (batch 11)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-distance-characteristic-polynomial-of-a-tree.html" title="Distance characteristic polynomial of a tree">O-distance-characteristic-polynomial-of-a-tree</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-reconstruction-of-infinite-trees.html" title="Reconstruction of infinite trees">Q-reconstruction-of-infinite-trees</a> — both ask whether an algebraic or local invariant determines a tree. (weak)</li>
+<li>watch <code><a class="ref wl-P" href="../papers/P-1977_01_distance_matrix.html" title="On the distance matrix of a directed graph">1977_01_distance_matrix</a></code>, <code><a class="ref wl-P" href="../papers/P-1978_12_matrix_polynomials.html" title="Distance matrix polynomials of trees">1978_12_matrix_polynomials</a></code>: do they mention the counterexample?</li>
+<li><code>answers</code> ← <a class="wl wl-P" href="../papers/P-1978_12_matrix_polynomials.html" title="Distance matrix polynomials of trees">P-1978_12_matrix_polynomials</a> (reporting <a class="wl wl-A" href="../zk/A-mckay.html" title="Brendan D. McKay">A-mckay</a>) — the watch item is resolved: <a class="ref wl-P" href="../papers/P-1978_12_matrix_polynomials.html" title="Distance matrix polynomials of trees">1978_12</a> does mention the counterexample; <a class="ref wl-P" href="../papers/P-1977_01_distance_matrix.html" title="On the distance matrix of a directed graph">1977_01</a> does not. (batch 11)</li>
+<li><code>could-apply-to</code> ← <a class="wl wl-R" href="../zk/R-subforest-expansion-of-the-tree-distance-polynomial.html" title="Subforest expansion of the tree distance polynomial">R-subforest-expansion-of-the-tree-distance-polynomial</a> — cospectral pairs = pairs with equal weighted forest counts; see there. (batch 11)</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1976_04_distance_matrix.html" title="On the distance matrix of a tree">P-1976_04_distance_matrix</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">4</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1976_04_distance_matrix.html">On the distance matrix of a tree</a></li><li><a class="wl wl-P" href="../papers/P-1977_01_distance_matrix.html">On the distance matrix of a directed graph</a></li><li><a class="wl wl-P" href="../papers/P-1978_12_matrix_polynomials.html">Distance matrix polynomials of trees</a></li><li><a class="wl wl-P" href="../papers/P-1978_13_subgraph_independence.html">On subgraph number independence in trees</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-graph-distance-matrices-and-addressing.html">Graph distance matrices and addressing</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-subforest-expansion-of-the-tree-distance-polynomial.html">R-subforest-expansion-of-the-tree-distance-polynomial</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-reconstruction-of-infinite-trees.html">Q-reconstruction-of-infinite-trees</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-distance-characteristic-polynomial-of-a-tree.html">O-distance-characteristic-polynomial-of-a-tree</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-mckay.html">Brendan D. McKay</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-11.html">Batch 11</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

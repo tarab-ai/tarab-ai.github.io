@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greedy embedding into a bi dense pair in place of the regularity lemma · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-T">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="techniques.html">Techniques</a> · <span class="mono">T-greedy-embedding-into-a-bi-dense-pair-in-place-of-the-regularity-lemma</span></p><h1>Greedy embedding into a bi dense pair in place of the regularity lemma</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2000_02_linear_ramsey.html">P-2000_02_linear_ramsey</a></dd></dl><p><strong>Idea.</strong> To embed a graph <span class="math inline">H</span> of maximum degree <span class="math inline">\Delta</span> in one colour class of a 2-coloured <span class="math inline">K_N</span>, one does not need a regular partition. It is enough to have two large sets <span class="math inline">V_1,V_2</span> such that every pair of subsets of relative size <span class="math inline">\epsilon</span> spans density at least <span class="math inline">d</span> in the colour (a bi-<span class="math inline">(\epsilon,d)</span>-dense pair). Then embed <span class="math inline">H</span> vertex by vertex. Each unembedded vertex keeps a candidate set: the common neighbourhood of its already-embedded neighbours. Each candidate set shrinks by a factor of about <span class="math inline">d</span> per neighbour, so it stays of size at least <span class="math inline">d^\Delta|V_i|</span> as long as <span class="math inline">\epsilon&lt;d^\Delta</span>. Such a pair is found directly by a density increment or averaging argument (Lemma 1, a weak Komlós-type statement). This costs <span class="math inline">2^{O(\Delta\log\Delta)}</span> instead of a tower.</p>
+<p><strong>Where used.</strong></p>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2000_02_linear_ramsey.html" title="On Graphs with Linear Ramsey Numbers">P-2000_02_linear_ramsey</a> — Lemmas 1–2 (with a packing Lemma 3 for non-bipartite <span class="math inline">H</span>).</li>
+<li><a class="wl wl-P" href="../papers/P-2001_05_linear_ramsey.html" title="On Bipartite Graphs with Linear Ramsey Numbers">P-2001_05_linear_ramsey</a> — a one-lemma bipartite version with the explicit constant <span class="math inline">8(8\Delta)^\Delta</span>.</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-second-moment-induction-on-vertices-from-codegree-regularity-to-subgraph-counts.html" title="Second moment induction on vertices from codegree regularity to subgraph counts">T-second-moment-induction-on-vertices-from-codegree-regularity-to-subgraph-counts</a> — the quasi-random side of the same idea: a density condition on pairs gives embeddings or counts of bounded-degree subgraphs, without a full regular partition.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>contributes</code> ← <a class="wl wl-P" href="../papers/P-2000_02_linear_ramsey.html" title="On Graphs with Linear Ramsey Numbers">P-2000_02_linear_ramsey</a></li>
+<li><code>uses</code> ← <a class="wl wl-R" href="../zk/R-ramsey-numbers-of-bounded-degree-graphs-without-the-regularity-lemma.html" title="Ramsey numbers of bounded degree graphs without the regularity lemma">R-ramsey-numbers-of-bounded-degree-graphs-without-the-regularity-lemma</a>, <a class="wl wl-P" href="../papers/P-2001_05_linear_ramsey.html" title="On Bipartite Graphs with Linear Ramsey Numbers">P-2001_05_linear_ramsey</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2000_02_linear_ramsey.html">On Graphs with Linear Ramsey Numbers</a></li><li><a class="wl wl-P" href="../papers/P-2001_05_linear_ramsey.html">On Bipartite Graphs with Linear Ramsey Numbers</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-ramsey-theory.html">Ramsey theory</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-ramsey-numbers-of-bounded-degree-graphs-without-the-regularity-lemma.html">R-ramsey-numbers-of-bounded-degree-graphs-without-the-regularity-lemma</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-second-moment-induction-on-vertices-from-codegree-regularity-to-subgraph-counts.html">T-second-moment-induction-on-vertices-from-codegree-regularity-to-subgraph-counts</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-28.html">Batch 28</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

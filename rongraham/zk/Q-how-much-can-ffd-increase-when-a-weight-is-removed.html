@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much can ffd increase when a weight is removed · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-how-much-can-ffd-increase-when-a-weight-is-removed</span></p><h1>How much can ffd increase when a weight is removed</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1978_07_scheduling.html">P-1978_07_scheduling</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1978_07_scheduling.html" title="The combinatorial mathematics of scheduling">1978_07</a> p.132 [pdf 9].) “Within their established bounds the first-fit and first-fit decreasing packing algorithms, like other scheduling procedures, are subject to unexpected behavior as the parameters of the model are varied. For example, removing a weight from a list for the first-fit decreasing packing algorithm can increase the number of bins needed. If the reduced list is denoted by <span class="math inline">L&#39;</span>, it is still not known how large the ratio <span class="math inline">FFD(L&#39;)/FFD(L)</span> can be and whether <span class="math inline">FFD(L)</span> can increase when the largest element of <span class="math inline">L</span> is removed.”</p>
+<p><strong>Context.</strong> Two questions: (a) the worst ratio <span class="math inline">FFD(L&#39;)/FFD(L)</span> over sublists <span class="math inline">L&#39;</span> obtained by removing one weight (or any sublist); (b) whether removing the <em>largest</em> weight can ever cost a bin. The example in the text (capacity 524, 33 weights, <span class="math inline">7\to8</span> bins when 46 is removed) gives ratio <span class="math inline">\frac87</span> for (a). For first-fit without sorting, and for decreasing all weights, anomalies were already in <a class="ref wl-P" href="../papers/P-1972_05_packing_bounds.html" title="Bounds on multiprocessing anomalies and related packing algorithms">1972_05</a> (<a class="wl wl-R" href="../zk/R-packing-rules-are-not-monotone.html" title="Packing rules are not monotone">R-packing-rules-are-not-monotone</a>).</p>
+<p>[reader-computation <code>check_78_07</code>] (b) Exhaustive: no list with capacity <span class="math inline">\le13</span> and at most 9 weights (1,143,953 lists) uses more FFD bins after its largest weight is removed. Random: none among <span class="math inline">7.5\times10^6</span> random lists with 6–16 weights and capacity 10–60. (a) Single-removal anomalies of FFD are themselves rare: there is none with capacity <span class="math inline">\le10</span> and at most 8 weights, and none turned up in the same <span class="math inline">7.5\times10^6</span> random lists; the printed example needs 33 weights. [reader’s inference] For (b): after the largest weight <span class="math inline">a_1</span> is removed the remaining weights are packed in the same order, and bin 1 has more room at every moment than it had with <span class="math inline">a_1</span> in it — but first-fit is not monotone in the room available (that is the anomaly), so no simple induction is available; the question is whether the anomaly can be triggered by the <em>first</em> weight.</p>
+<p><strong>Later history.</strong> [external — verify] Murgolo (1988, “Anomalous behavior in bin packing algorithms”) is reported to bound the FFD anomaly: <span class="math inline">FFD(L&#39;)\le\frac{71}{60}FFD(L)+5</span> for sublists <span class="math inline">L&#39;</span>. Not checked; nothing found on (b).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1978_07_scheduling.html" title="The combinatorial mathematics of scheduling">P-1978_07_scheduling</a> p.132 [pdf 9] — posed (absent from the parallel text <a class="ref wl-P" href="../papers/P-1978_15_combinatorial_scheduling.html" title="Combinatorial scheduling theory">1978_15</a>)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-packing-rules-are-not-monotone.html" title="Packing rules are not monotone">R-packing-rules-are-not-monotone</a> — the phenomenon; this asks for its size.</li>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-ffd-eleven-ninths-theorem.html" title="Ffd eleven ninths theorem">R-ffd-eleven-ninths-theorem</a> — gives the trivial bound <span class="math inline">FFD(L&#39;)\le\frac{11}9OPT(L&#39;)+4\le\frac{11}9FFD(L)+4</span> for (a).</li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-list-scheduling-anomaly-bound.html" title="List scheduling anomaly bound">R-list-scheduling-anomaly-bound</a> — for list scheduling the corresponding question (how much can relaxing the parameters hurt) has the exact answer <span class="math inline">1+\frac{m-1}{m&#39;}</span>; for FFD under deletion the exact constant is not known.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1978_07_scheduling.html" title="The combinatorial mathematics of scheduling">P-1978_07_scheduling</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1978_07_scheduling.html">The combinatorial mathematics of scheduling</a></li><li><a class="wl wl-P" href="../papers/P-1978_15_combinatorial_scheduling.html">Combinatorial scheduling theory</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">2</span></h3><ul><li><a class="wl wl-H" href="../zk/H-combinatorial-algorithms.html">Combinatorial algorithms and generation</a></li><li><a class="wl wl-H" href="../zk/H-scheduling-and-worst-case-analysis.html">Scheduling and worst-case analysis of heuristics</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-packing-rules-are-not-monotone.html">R-packing-rules-are-not-monotone</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

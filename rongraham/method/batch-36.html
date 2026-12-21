@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch 36 log — 2012–14: collapsing numbers, a hat game, inversion–descent polynomials, Erdős and Egyptian fractions, bisector subdivision, irregularities of distribution, folding, four-petal flowers, few m-tuple sums, unrolling residues · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a class="here" href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#papers-read">Papers read</a></li><li class="l2"><a href="#notes-created-37">Notes created (37)</a></li><li class="l2"><a href="#notes-extended-append-only-lines-tagged-batch-36">Notes extended (append-only; lines tagged “(batch 36)”)</a></li><li class="l3"><a href="#for-the-orchestrator-status-lines-not-changed-these-notes-ar">For the orchestrator (status lines not changed: these notes are not batch 36’s)</a></li><li class="l2"><a href="#candidate-links">Candidate links</a></li><li class="l3"><a href="#priority-high-three-could-apply-to"><code>priority: high</code> (three <code>could-apply-to</code>)</a></li><li class="l3"><a href="#other-links">Other links</a></li><li class="l3"><a href="#threads-checked-as-asked">Threads checked (as asked)</a></li><li class="l2"><a href="#problems-hit">Problems hit</a></li><li class="l2"><a href="#errata-found-by-reading-may-be-known">Errata found by reading (may be known)</a></li><li class="l2"><a href="#published-errata">Published errata</a></li><li class="l2"><a href="#most-interesting-thing-in-this-batch">Most interesting thing in this batch</a></li></ol></details></nav><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Method</a> · <span class="mono">zk/_log/batch-36.md</span></p><h1>Batch 36 log — 2012–14: collapsing numbers, a hat game, inversion–descent polynomials, Erdős and Egyptian fractions, bisector subdivision, irregularities of distribution, folding, four-petal flowers, few m-tuple sums, unrolling residues</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p>
+<p>reader_model: opus-5.5</p>
+<p><strong>Checks file.</strong> Computations are in <code><a class="ref" href="../code/batch-36-checks.html">_log/batch-36-checks.py</a></code>.</p>
+<ul>
+<li>Plain <code>python3</code> and the standard library only. It runs clean (exit 0) in about a minute and ends with <code>ALL BATCH-36 CHECKS PASSED (...)</code>.</li>
+<li>Blocks: <code>bases</code>, <code>hat</code>, <code>13_01</code>, <code>13_03</code>, <code>13_06</code>, <code>13_07</code>, <code>13_08</code>, <code>13_09</code>, <code>digits</code>, <code>14_01</code>. Run one with e.g. <code>python3 <a class="ref" href="../code/batch-36-checks.html">batch-36-checks.py</a> 13_01</code>.</li>
+<li><code>bases</code> is the slow block (about 50 s; exhaustive base 3 below <span class="math inline">3^{12}</span>).</li>
+</ul>
+<p><strong>Scratch scripts.</strong> These use the <code>b36_</code> prefix in the session scratchpad, outside the repo:</p>
+<ul>
+<li><code>b36_papers.py</code>, <code>b36_atoms.py</code>: exclusive-create installers; each re-checks existence immediately before writing.</li>
+<li><code>b36_append.py</code>: append-in-section editor.</li>
+<li><code>b36_sd.py</code>: abandoned <span class="math inline">s(1)</span> search.</li>
+</ul>
+<h2 id="papers-read">Papers read</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>id</th>
+<th>depth</th>
+<th>notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2012-mis_17_bases.html" title="Collapsing numbers in bases 2, 3, and beyond">mis_17_bases</a> → <a class="ref wl-P" href="../papers/P-2012-mis_17_bases.html" title="Collapsing numbers in bases 2, 3, and beyond">P-2012-mis_17_bases</a></td>
+<td>deep</td>
+<td>Butler–Graham–Stong (G4G10): collapsing numbers, ≤2 steps base 2, 11 base-3 exceptions, ≤3 steps base ≥4</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2012-pre_hat_game.html" title="Computing optimal strategies for a cooperative hat game">pre_hat_game</a> → <a class="ref wl-P" href="../papers/P-2012-pre_hat_game.html" title="Computing optimal strategies for a cooperative hat game">P-2012-pre_hat_game</a></td>
+<td>deep</td>
+<td>Buhler–Freiling–Graham–Kariv–van Alten–Yeroshkin: Levine’s hat-stack game, <span class="math inline">0.35\le V(\frac12)\le81/224</span></td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2013_01_descent.html" title="Inversion-descent polynomials for restricted permutations">2013_01_descent</a></td>
+<td>deep</td>
+<td>Chung–Graham: inv/des/maxdrop; coefficients of <span class="math inline">Q_k</span> = restricted Eulerian numbers</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2013_03_Egyptian.html" title="Paul Erdős and Egyptian fractions">2013_03_Egyptian</a></td>
+<td>deep</td>
+<td>Graham: Erdős and Egyptian fractions (centennial survey)</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2013_06_bisectors.html" title="Subdivision using angle bisectors is dense in the space of triangles">2013_06_bisectors</a></td>
+<td>deep</td>
+<td>Butler–Graham: incentre subdivision is dense</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2013_07_irregularities.html" title="A note on irregularities of distribution">2013_07_irregularities</a></td>
+<td>deep</td>
+<td>Graham: correction of <a class="ref wl-P" href="../papers/P-1970_01_irregularities.html" title="Irregularities in the Distributions of Finite Sequences">1970_01</a>; <span class="math inline">s(d)&lt;16000d^3</span></td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2013_08_folding.html" title="Constructing points through folding and intersection">2013_08_folding</a></td>
+<td>deep</td>
+<td>Butler–Demaine–Graham–Tachi: constructible points, <span class="math inline">n\le24</span></td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2013_09_petals.html" title="An interstice relationship for flowers with four petals">2013_09_petals</a></td>
+<td>deep</td>
+<td>Butler–Graham–Guettler–Mallows: four-petal interstice relations, G-packings</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2013-mis_18_digits.html" title="Sets of reals with few m-tuple sums">mis_18_digits</a> → <a class="ref wl-P" href="../papers/P-2013-mis_18_digits.html" title="Sets of reals with few m-tuple sums">P-2013-mis_18_digits</a></td>
+<td>deep</td>
+<td>“Tom Odda”: few <span class="math inline">m</span>-tuple sums via Peck posets</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2014_01_unrolling.html" title="Unrolling residues to avoid progressions">2014_01_unrolling</a></td>
+<td>deep</td>
+<td>Butler–Graham–Lu: unrolling <span class="math inline">\mathbb Z_m</span> colourings to avoid <span class="math inline">k</span>-APs</td>
+</tr>
+</tbody>
+</table>
+<p><strong>IDs and catalogue.</strong></p>
+<ul>
+<li>Non-year files follow <code>P-&lt;YYYY&gt;-&lt;stem&gt;</code> with the catalogue year: <a class="ref wl-P" href="../papers/P-2012-mis_17_bases.html" title="Collapsing numbers in bases 2, 3, and beyond">P-2012-mis_17_bases</a>, <a class="ref wl-P" href="../papers/P-2012-pre_hat_game.html" title="Computing optimal strategies for a cooperative hat game">P-2012-pre_hat_game</a>, <a class="ref wl-P" href="../papers/P-2013-mis_18_digits.html" title="Sets of reals with few m-tuple sums">P-2013-mis_18_digits</a>.</li>
+<li><code><a class="ref wl-P" href="../papers/P-2012-pre_hat_game.html" title="Computing optimal strategies for a cooperative hat game">pre_hat_game</a></code> cites [Win14] and [FL13], so the text is a 2014 (or later) version, although the catalogue says 2012.</li>
+<li>Duplicates: the only <code>duplicate_of</code> pointing to these papers is <code><a class="ref wl-P" href="../papers/P-2013_01_descent.html" title="Inversion-descent polynomials for restricted permutations">2013_01_erratum</a></code> (→ <a class="ref wl-P" href="../papers/P-2013_01_descent.html" title="Inversion-descent polynomials for restricted permutations">2013_01_descent</a>), recorded as published errata.</li>
+</ul>
+<h2 id="notes-created-37">Notes created (37)</h2>
+<ul>
+<li><strong>papers (10):</strong> <a class="ref wl-P" href="../papers/P-2012-mis_17_bases.html" title="Collapsing numbers in bases 2, 3, and beyond">P-2012-mis_17_bases</a>, <a class="ref wl-P" href="../papers/P-2012-pre_hat_game.html" title="Computing optimal strategies for a cooperative hat game">P-2012-pre_hat_game</a>, <a class="ref wl-P" href="../papers/P-2013_01_descent.html" title="Inversion-descent polynomials for restricted permutations">P-2013_01_descent</a>, <a class="ref wl-P" href="../papers/P-2013_03_Egyptian.html" title="Paul Erdős and Egyptian fractions">P-2013_03_Egyptian</a>, <a class="ref wl-P" href="../papers/P-2013_06_bisectors.html" title="Subdivision using angle bisectors is dense in the space of triangles">P-2013_06_bisectors</a>, <a class="ref wl-P" href="../papers/P-2013_07_irregularities.html" title="A note on irregularities of distribution">P-2013_07_irregularities</a>, <a class="ref wl-P" href="../papers/P-2013_08_folding.html" title="Constructing points through folding and intersection">P-2013_08_folding</a>, <a class="ref wl-P" href="../papers/P-2013_09_petals.html" title="An interstice relationship for flowers with four petals">P-2013_09_petals</a>, <a class="ref wl-P" href="../papers/P-2013-mis_18_digits.html" title="Sets of reals with few m-tuple sums">P-2013-mis_18_digits</a>, <a class="ref wl-P" href="../papers/P-2014_01_unrolling.html" title="Unrolling residues to avoid progressions">P-2014_01_unrolling</a></li>
+<li><strong>results (9):</strong>
+<ul>
+<li><a class="ref wl-R" href="../zk/R-collapsing-a-number-to-one-digit-takes-at-most-two-steps-in-base-two-and-three-in-any-base.html" title="Collapsing a number to one digit takes at most two steps in base two and three in any base">R-collapsing-a-number-to-one-digit-takes-at-most-two-steps-in-base-two-and-three-in-any-base</a></li>
+<li><a class="ref wl-R" href="../zk/R-two-player-hat-stack-game-value-at-one-half-lies-between-seven-twentieths-and-eighty-one-over-224.html" title="Two player hat stack game value at one half lies between seven twentieths and eighty one over 224">R-two-player-hat-stack-game-value-at-one-half-lies-between-seven-twentieths-and-eighty-one-over-224</a></li>
+<li><a class="ref wl-R" href="../zk/R-inversion-descent-generating-function-for-bounded-maxdrop-and-restricted-eulerian-coefficients.html" title="Inversion descent generating function for bounded maxdrop and restricted eulerian coefficients">R-inversion-descent-generating-function-for-bounded-maxdrop-and-restricted-eulerian-coefficients</a></li>
+<li><a class="ref wl-R" href="../zk/R-incentre-subdivision-is-dense-in-the-space-of-triangles.html" title="Incentre subdivision is dense in the space of triangles">R-incentre-subdivision-is-dense-in-the-space-of-triangles</a></li>
+<li><a class="ref wl-R" href="../zk/R-s-d-is-less-than-sixteen-thousand-d-cubed.html" title="S d is less than sixteen thousand d cubed">R-s-d-is-less-than-sixteen-thousand-d-cubed</a></li>
+<li><a class="ref wl-R" href="../zk/R-folding-at-multiples-of-pi-over-n-constructs-explicit-point-sets-for-n-up-to-24.html" title="Folding at multiples of pi over n constructs explicit point sets for n up to 24">R-folding-at-multiples-of-pi-over-n-constructs-explicit-point-sets-for-n-up-to-24</a></li>
+<li><a class="ref wl-R" href="../zk/R-four-petal-flowers-satisfy-one-of-two-interstice-square-root-relations.html" title="Four petal flowers satisfy one of two interstice square root relations">R-four-petal-flowers-satisfy-one-of-two-interstice-square-root-relations</a></li>
+<li><a class="ref wl-R" href="../zk/R-n-set-of-reals-has-at-most-the-k-largest-ranks-of-n-to-the-m-tuples-with-k-sums.html" title="N set of reals has at most the k largest ranks of n to the m tuples with k sums">R-n-set-of-reals-has-at-most-the-k-largest-ranks-of-n-to-the-m-tuples-with-k-sums</a></li>
+<li><a class="ref wl-R" href="../zk/R-unrolling-progression-free-colourings-of-z-m-beats-random-for-k-aps-with-k-at-least-four.html" title="Unrolling progression free colourings of z m beats random for k aps with k at least four">R-unrolling-progression-free-colourings-of-z-m-beats-random-for-k-aps-with-k-at-least-four</a></li>
+</ul></li>
+<li><strong>techniques (1):</strong> <a class="ref wl-T" href="../zk/T-unrolling-a-colouring-of-z-m-with-only-trivial-monochromatic-progressions.html" title="Unrolling a colouring of z m with only trivial monochromatic progressions">T-unrolling-a-colouring-of-z-m-with-only-trivial-monochromatic-progressions</a></li>
+<li><strong>questions (4):</strong> Each was checked first against the monograph’s Q notes. The <a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> unit-fraction Q notes were searched, and the monograph has no hat, permutation-statistics, origami or packing questions. Existing Q notes were checked too.
+<ul>
+<li><a class="ref wl-Q" href="../zk/Q-optimal-value-of-the-two-player-hat-stack-game.html" title="Optimal value of the two player hat stack game">Q-optimal-value-of-the-two-player-hat-stack-game</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-bijections-for-restricted-eulerian-coefficient-symmetries-and-other-max-statistics.html" title="Bijections for restricted eulerian coefficient symmetries and other max statistics">Q-bijections-for-restricted-eulerian-coefficient-symmetries-and-other-max-statistics</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-how-many-points-are-constructible-with-at-most-m-folds.html" title="How many points are constructible with at most m folds">Q-how-many-points-are-constructible-with-at-most-m-folds</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-g-packings-four-cycle-reflection-and-further-interstice-relations.html" title="G packings four cycle reflection and further interstice relations">Q-g-packings-four-cycle-reflection-and-further-interstice-relations</a></li>
+<li>No new Q was created for <a class="ref wl-P" href="../papers/P-2013_03_Egyptian.html" title="Paul Erdős and Egyptian fractions">2013_03</a>, <a class="ref wl-P" href="../papers/P-2013_06_bisectors.html" title="Subdivision using angle bisectors is dense in the space of triangles">2013_06</a>, <a class="ref wl-P" href="../papers/P-2013_07_irregularities.html" title="A note on irregularities of distribution">2013_07</a> or <a class="ref wl-P" href="../papers/P-2014_01_unrolling.html" title="Unrolling residues to avoid progressions">2014_01</a>. Every problem they pose already had a note, and those notes were appended to.</li>
+</ul></li>
+<li><strong>people (12):</strong> <a class="ref wl-A" href="../zk/A-stong.html" title="Richard Stong">A-stong</a>, <a class="ref wl-A" href="../zk/A-freiling.html" title="Chris Freiling">A-freiling</a>, <a class="ref wl-A" href="../zk/A-kariv.html" title="J. Kariv">A-kariv</a>, <a class="ref wl-A" href="../zk/A-van-alten.html" title="C. van Alten">A-van-alten</a>, <a class="ref wl-A" href="../zk/A-yeroshkin.html" title="D. Yeroshkin">A-yeroshkin</a>, <a class="ref wl-A" href="../zk/A-levine-l.html" title="Lionel Levine">A-levine-l</a> (Lionel; distinct from <a class="ref wl-A" href="../zk/A-levine.html" title="E. Levine">A-levine</a> = E. Levine), <a class="ref wl-A" href="../zk/A-tachi.html" title="Tomohiro Tachi">A-tachi</a>, <a class="ref wl-A" href="../zk/A-odda.html" title="Tom Odda&quot; (pseudonym)">A-odda</a> (pseudonym), <a class="ref wl-A" href="../zk/A-galperin.html" title="Gregory Galperin">A-galperin</a>, <a class="ref wl-A" href="../zk/A-shparlinski.html" title="Igor Shparlinski">A-shparlinski</a>, <a class="ref wl-A" href="../zk/A-croot.html" title="Ernest S. Croot III">A-croot</a>, <a class="ref wl-A" href="../zk/A-guo-s.html" title="S. Guo">A-guo-s</a></li>
+</ul>
+<h2 id="notes-extended-append-only-lines-tagged-batch-36">Notes extended (append-only; lines tagged “(batch 36)”)</h2>
+<ul>
+<li><strong>Monograph unit-fraction notes (from <a class="ref wl-P" href="../papers/P-2013_03_Egyptian.html" title="Paul Erdős and Egyptian fractions">2013_03</a>):</strong>
+<ul>
+<li><a class="ref wl-Q" href="../zk/Q-erdos-straus-conjecture-four-over-n-and-schinzel-sierpinski.html" title="Erdos straus conjecture four over n and schinzel sierpinski">Q-erdos-straus-conjecture-four-over-n-and-schinzel-sierpinski</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-number-of-representations-of-one-as-a-sum-of-n-distinct-unit-fractions.html" title="Number of representations of one as a sum of n distinct unit fractions">Q-number-of-representations-of-one-as-a-sum-of-n-distinct-unit-fractions</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-closest-underapproximation-by-n-unit-fractions-is-eventually-greedy.html" title="Closest underapproximation by n unit fractions is eventually greedy">Q-closest-underapproximation-by-n-unit-fractions-is-eventually-greedy</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-does-the-greedy-algorithm-terminate-for-restricted-denominators.html" title="Does the greedy algorithm terminate for restricted denominators">Q-does-the-greedy-algorithm-terminate-for-restricted-denominators</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-can-bounded-ratio-be-dropped-in-unit-fraction-criterion.html" title="Can bounded ratio be dropped in unit fraction criterion">Q-can-bounded-ratio-be-dropped-in-unit-fraction-criterion</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-wilf-reciprocal-bases-questions.html" title="Wilf reciprocal bases questions">Q-wilf-reciprocal-bases-questions</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-partition-into-polynomial-values-with-reciprocal-sum.html" title="Partition into polynomial values with reciprocal sum">Q-partition-into-polynomial-values-with-reciprocal-sum</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-how-many-disjoint-or-equal-sum-sets-of-unit-fractions-below-n.html" title="How many disjoint or equal sum sets of unit fractions below n">Q-how-many-disjoint-or-equal-sum-sets-of-unit-fractions-below-n</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-which-integers-occur-as-denominators-in-representations-of-one.html" title="Which integers occur as denominators in representations of one">Q-which-integers-occur-as-denominators-in-representations-of-one</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-does-every-colouring-or-dense-set-of-integers-contain-unit-fractions-summing-to-one.html" title="Does every colouring or dense set of integers contain unit fractions summing to one">Q-does-every-colouring-or-dense-set-of-integers-contain-unit-fractions-summing-to-one</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-largest-subset-of-one-to-n-containing-no-unit-fractions-summing-to-one.html" title="Largest subset of one to n containing no unit fractions summing to one">Q-largest-subset-of-one-to-n-containing-no-unit-fractions-summing-to-one</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-unit-fractions-with-denominators-products-of-two-primes.html" title="Unit fractions with denominators products of two primes">Q-unit-fractions-with-denominators-products-of-two-primes</a></li>
+<li><a class="ref wl-R" href="../zk/R-erdos-graham-unit-fractions-with-denominators-products-of-three-distinct-primes.html" title="Erdos graham unit fractions with denominators products of three distinct primes">R-erdos-graham-unit-fractions-with-denominators-products-of-three-distinct-primes</a></li>
+<li><strong><a class="ref wl-Q" href="../zk/Q-is-every-residue-mod-p-a-bounded-sum-of-reciprocals-of-integers-up-to-p-to-the-epsilon.html" title="Is every residue mod p a bounded sum of reciprocals of integers up to p to the epsilon">Q-is-every-residue-mod-p-a-bounded-sum-of-reciprocals-of-integers-up-to-p-to-the-epsilon</a></strong> (answered)</li>
+<li><strong><a class="ref wl-Q" href="../zk/Q-splitting-unit-fractions-into-parts-with-reciprocal-sum-at-most-one.html" title="Splitting unit fractions into parts with reciprocal sum at most one">Q-splitting-unit-fractions-into-parts-with-reciprocal-sum-at-most-one</a></strong> (disproved part)</li>
+<li><a class="ref wl-Q" href="../zk/Q-how-many-unit-fractions-are-needed-for-a-fraction-with-denominator-b.html" title="How many unit fractions are needed for a fraction with denominator b">Q-how-many-unit-fractions-are-needed-for-a-fraction-with-denominator-b</a></li>
+</ul></li>
+<li><strong><span class="math inline">s(d)</span>:</strong> <a class="ref wl-Q" href="../zk/Q-values-and-growth-of-s-d.html" title="Values and growth of s d">Q-values-and-growth-of-s-d</a>; <a class="ref wl-R" href="../zk/R-bound-on-s-d-for-finite-sequences-hitting-all-r-th-intervals.html" title="Bound on s d for finite sequences hitting all r th intervals">R-bound-on-s-d-for-finite-sequences-hitting-all-r-th-intervals</a> (<code>corrected-by</code>); <a class="ref wl-P" href="../papers/P-1970_01_irregularities.html" title="Irregularities in the Distributions of Finite Sequences">P-1970_01_irregularities</a>.</li>
+<li><strong>Triangles:</strong> <a class="ref wl-R" href="../zk/R-incentre-subdivision-maps-contract-by-root-three-over-two-so-shapes-have-a-limit-law.html" title="Incentre subdivision maps contract by root three over two so shapes have a limit law">R-incentre-subdivision-maps-contract-by-root-three-over-two-so-shapes-have-a-limit-law</a>; <a class="ref wl-Q" href="../zk/Q-limit-shape-distributions-of-iterated-triangle-subdivisions.html" title="Limit shape distributions of iterated triangle subdivisions">Q-limit-shape-distributions-of-iterated-triangle-subdivisions</a>.</li>
+<li><strong>Origami:</strong> R-origami-constructible-points-…; <a class="ref wl-Q" href="../zk/Q-which-subrings-of-the-complex-plane-are-origami-rings.html" title="Which subrings of the complex plane are origami rings">Q-which-subrings-of-the-complex-plane-are-origami-rings</a>; <a class="ref wl-P" href="../papers/P-2012_04_origami.html" title="Origami rings">P-2012_04_origami</a> (<code>promise-fulfilled-by</code>).</li>
+<li><strong>Eulerian:</strong> <a class="ref wl-P" href="../papers/P-2012_03_euler_sum.html" title="Generalized Eulerian sums">P-2012_03_euler_sum</a>; R-restricted-eulerian-numbers-and-shareshian-wachs-…; <a class="ref wl-R" href="../zk/R-descent-polynomials-of-permutations-with-bounded-maxdrop.html" title="Descent polynomials of permutations with bounded maxdrop">R-descent-polynomials-of-permutations-with-bounded-maxdrop</a>; <a class="ref wl-P" href="../papers/P-2010_06_bubble.html" title="Descent polynomials for permutations with bounded drop size">P-2010_06_bubble</a>; Q-why-do-k-bubble-sortable-…; Q-bijective-proof-of-the-alternating-eulerian-identity-….</li>
+<li><strong>Colourings:</strong> <a class="ref wl-Q" href="../zk/Q-can-every-constellation-beat-random-two-colourings.html" title="Can every constellation beat random two colourings">Q-can-every-constellation-beat-random-two-colourings</a>; R-block-colourings-give-exact-counts-…; <a class="ref wl-Q" href="../zk/Q-is-the-schur-triple-constant-exponential-in-the-number-of-colours.html" title="Is the schur triple constant exponential in the number of colours">Q-is-the-schur-triple-constant-exponential-in-the-number-of-colours</a>.</li>
+<li><strong>Packings:</strong> Q-which-q-and-which-fields-occur-…; R-q-packings-of-irreducible-apollonian-configurations-….</li>
+<li><strong>Thread checks:</strong> Q-two-value-line-markings-… (hat thread); R-elmsley-binary-rule-… (Elmsley thread); <a class="ref wl-P" href="../papers/P-1979_07_antichains.html" title="Maximum antichains of rectangular arrays">P-1979_07_antichains</a>.</li>
+<li><strong>People:</strong> <a class="ref wl-A" href="../zk/A-butler-s.html" title="Steve Butler">A-butler-s</a>, <a class="ref wl-A" href="../zk/A-chung.html" title="Fan R. K. Chung">A-chung</a>, <a class="ref wl-A" href="../zk/A-buhler.html" title="Joe P. Buhler">A-buhler</a>, <a class="ref wl-A" href="../zk/A-demaine.html" title="Erik D. Demaine">A-demaine</a>, <a class="ref wl-A" href="../zk/A-guettler-g.html" title="Gerhard Guettler">A-guettler-g</a>, <a class="ref wl-A" href="../zk/A-mallows.html" title="Colin L. Mallows">A-mallows</a>, <a class="ref wl-A" href="../zk/A-lu-l.html" title="Linyuan Lu">A-lu-l</a>, <a class="ref wl-A" href="../zk/A-warmus.html" title="M. Warmus">A-warmus</a>, <a class="ref wl-A" href="../zk/A-martin-g.html" title="Greg Martin">A-martin-g</a>, <a class="ref wl-A" href="../zk/A-diaconis.html" title="Persi Diaconis">A-diaconis</a>, <a class="ref wl-A" href="../zk/A-peck-gw.html" title="G. W. Peck (pseudonym)">A-peck-gw</a>, <a class="ref wl-A" href="../zk/A-erdos.html" title="Paul Erdős">A-erdos</a>, <a class="ref wl-A" href="../zk/A-winkler.html" title="Peter Winkler">A-winkler</a>, <a class="ref wl-A" href="../zk/A-alon.html" title="Noga Alon">A-alon</a>, <a class="ref wl-A" href="../zk/A-spencer.html" title="Joel H. Spencer">A-spencer</a>, <a class="ref wl-A" href="../zk/A-straus.html" title="Ernst G. Straus">A-straus</a>, <a class="ref wl-A" href="../zk/A-levine.html" title="E. Levine">A-levine</a> (disambiguation line).</li>
+<li><strong>Hubs (“Batch 36 additions”):</strong> <a class="ref wl-H" href="../zk/H-egyptian-fractions.html" title="Egyptian fractions (finite sums of distinct unit fractions)">H-egyptian-fractions</a>, <a class="ref wl-H" href="../zk/H-discrete-geometry.html" title="Discrete and extremal geometry">H-discrete-geometry</a>, <a class="ref wl-H" href="../zk/H-enumeration-and-binomial-identities.html" title="Enumeration and binomial identities">H-enumeration-and-binomial-identities</a>, <a class="ref wl-H" href="../zk/H-ramsey-theory.html" title="Ramsey theory">H-ramsey-theory</a>, <a class="ref wl-H" href="../zk/H-power-residues-and-characters.html" title="Power residues and characters">H-power-residues-and-characters</a>, <a class="ref wl-H" href="../zk/H-distribution-modulo-one.html" title="Distribution modulo one and Diophantine approximation">H-distribution-modulo-one</a>, <a class="ref wl-H" href="../zk/H-matchings-and-ordered-sets.html" title="Matchings, Hall-type conditions and ranked posets">H-matchings-and-ordered-sets</a>, <a class="ref wl-H" href="../zk/H-combinatorial-probability.html" title="Combinatorial identities behind probability theorems">H-combinatorial-probability</a>, <a class="ref wl-H" href="../zk/H-polynomials-over-the-integers.html" title="Integer polynomials through their value sequences">H-polynomials-over-the-integers</a>. <a class="ref wl-P" href="../papers/P-2012-mis_17_bases.html" title="Collapsing numbers in bases 2, 3, and beyond">mis_17_bases</a> has no fitting hub (<code>hubs: []</code>); a “digit recreations” hub may be worth creating if more G4G papers come.</li>
+</ul>
+<h3 id="for-the-orchestrator-status-lines-not-changed-these-notes-ar">For the orchestrator (status lines not changed: these notes are not batch 36’s)</h3>
+<ul>
+<li><strong><a class="ref wl-Q" href="../zk/Q-is-every-residue-mod-p-a-bounded-sum-of-reciprocals-of-integers-up-to-p-to-the-epsilon.html" title="Is every residue mod p a bounded sum of reciprocals of integers up to p to the epsilon">Q-is-every-residue-mod-p-a-bounded-sum-of-reciprocals-of-integers-up-to-p-to-the-epsilon</a>.</strong> Status <code>open</code> should become solved (reported in <a class="ref wl-P" href="../papers/P-2013_03_Egyptian.html" title="Paul Erdős and Egyptian fractions">2013_03</a>, Theorem 3, p.12; Shparlinski 2002).</li>
+<li><strong><a class="ref wl-Q" href="../zk/Q-splitting-unit-fractions-into-parts-with-reciprocal-sum-at-most-one.html" title="Splitting unit fractions into parts with reciprocal sum at most one">Q-splitting-unit-fractions-into-parts-with-reciprocal-sum-at-most-one</a>.</strong> The <span class="math inline">N-\frac1{30}</span> conjecture is disproved (Guo, reported in <a class="ref wl-P" href="../papers/P-2013_03_Egyptian.html" title="Paul Erdős and Egyptian fractions">2013_03</a>, p.13). The note’s first question (distinct, sum <span class="math inline">&lt;2</span>) is not addressed. The status should probably become <code>partially:<a class="ref wl-P" href="../papers/P-2013_03_Egyptian.html" title="Paul Erdős and Egyptian fractions">P-2013_03_Egyptian</a></code>.</li>
+<li><strong><a class="ref wl-R" href="../zk/R-bound-on-s-d-for-finite-sequences-hitting-all-r-th-intervals.html" title="Bound on s d for finite sequences hitting all r th intervals">R-bound-on-s-d-for-finite-sequences-hitting-all-r-th-intervals</a>.</strong> Its proof is reported incomplete. Consider flagging the statement itself as unproved in the corpus, since the 2013 bound supersedes it.</li>
+</ul>
+<h2 id="candidate-links">Candidate links</h2>
+<h3 id="priority-high-three-could-apply-to"><code>priority: high</code> (three <code>could-apply-to</code>)</h3>
+<ol type="1">
+<li><strong><a class="wl wl-R" href="../zk/R-inversion-descent-generating-function-for-bounded-maxdrop-and-restricted-eulerian-coefficients.html" title="Inversion descent generating function for bounded maxdrop and restricted eulerian coefficients">R-inversion-descent-generating-function-for-bounded-maxdrop-and-restricted-eulerian-coefficients</a> → <a class="wl wl-Q" href="../zk/Q-why-do-k-bubble-sortable-permutations-define-ground-state-juggling-sequences.html" title="Why do k bubble sortable permutations define ground state juggling sequences">Q-why-do-k-bubble-sortable-permutations-define-ground-state-juggling-sequences</a></strong> — <code>could-apply-to</code>, <code>priority: high</code>.
+<ul>
+<li>Reason: Theorem 4.2 indexes every coefficient of the descent polynomial by the last value <span class="math inline">\pi(m)=j</span>, which under the <a class="ref wl-P" href="../papers/P-2010_06_bubble.html" title="Descent polynomials for permutations with bounded drop size">2010_06</a> bijection <span class="math inline">t_i=k-i+\pi_i</span> is the last throw. That is a concrete combinatorial handle on the juggling “why”.</li>
+</ul></li>
+<li><strong><a class="wl wl-P" href="../papers/P-2013_08_folding.html" title="Constructing points through folding and intersection">P-2013_08_folding</a> (Theorem 4) → <a class="wl wl-Q" href="../zk/Q-which-subrings-of-the-complex-plane-are-origami-rings.html" title="Which subrings of the complex plane are origami rings">Q-which-subrings-of-the-complex-plane-are-origami-rings</a></strong> — <code>could-apply-to</code>, <code>priority: high</code>.
+<ul>
+<li>Reason: the closure criterion (additive <span class="math inline">X,Y</span> stable under the multipliers <span class="math inline">CC,CS,SS</span>) gives the missing upper-bound half for any finite angle set, not only <span class="math inline">\pi/n</span>.</li>
+</ul></li>
+<li><strong><a class="wl wl-T" href="../zk/T-unrolling-a-colouring-of-z-m-with-only-trivial-monochromatic-progressions.html" title="Unrolling a colouring of z m with only trivial monochromatic progressions">T-unrolling-a-colouring-of-z-m-with-only-trivial-monochromatic-progressions</a> → <a class="wl wl-Q" href="../zk/Q-is-the-schur-triple-constant-exponential-in-the-number-of-colours.html" title="Is the schur triple constant exponential in the number of colours">Q-is-the-schur-triple-constant-exponential-in-the-number-of-colours</a></strong> — <code>could-apply-to</code>, <code>priority: high</code>.
+<ul>
+<li>Reason: an <span class="math inline">r</span>-colouring of <span class="math inline">\mathbb Z_m</span> without non-trivial monochromatic <span class="math inline">x+y\equiv z</span> unrolls to <span class="math inline">O(n^2/m)</span> monochromatic Schur triples. Long sum-free colourings would bound the <span class="math inline">r</span>-colour Schur constant from above, the direction the question needs.</li>
+</ul></li>
+</ol>
+<h3 id="other-links">Other links</h3>
+<ul>
+<li><code>could-apply-to</code> <a class="wl wl-P" href="../papers/P-2013_09_petals.html" title="An interstice relationship for flowers with four petals">P-2013_09_petals</a> → <a class="wl wl-Q" href="../zk/Q-which-q-and-which-fields-occur-for-irreducible-apollonian-q-packings.html" title="Which q and which fields occur for irreducible apollonian q packings">Q-which-q-and-which-fields-occur-for-irreducible-apollonian-q-packings</a> — the four-petal relations are linear relations among square roots, so they constrain the fields. Weak.</li>
+<li><code>same-name-different-object</code> <a class="wl wl-P" href="../papers/P-2013_01_descent.html" title="Inversion-descent polynomials for restricted permutations">P-2013_01_descent</a> ↔︎ <a class="wl wl-P" href="../papers/P-2012_03_euler_sum.html" title="Generalized Eulerian sums">P-2012_03_euler_sum</a> (see Most interesting).</li>
+<li><code>promise-fulfilled-by</code> <a class="wl wl-P" href="../papers/P-2012_04_origami.html" title="Origami rings">P-2012_04_origami</a> ← <a class="wl wl-P" href="../papers/P-2013_08_folding.html" title="Constructing points through folding and intersection">P-2013_08_folding</a>. <a class="ref wl-P" href="../papers/P-2012_04_origami.html" title="Origami rings">2012_04</a>’s promise is closed.</li>
+<li><code>corrects</code> <a class="wl wl-P" href="../papers/P-2013_07_irregularities.html" title="A note on irregularities of distribution">P-2013_07_irregularities</a> → <a class="wl wl-P" href="../papers/P-1970_01_irregularities.html" title="Irregularities in the Distributions of Finite Sequences">P-1970_01_irregularities</a>. A 43-year-old proof gap, reported by David and Moshe Newman.</li>
+<li><code>answers</code> <a class="wl wl-P" href="../papers/P-2013_03_Egyptian.html" title="Paul Erdős and Egyptian fractions">P-2013_03_Egyptian</a> → two monograph Qs (above).</li>
+<li><code>partially-answers</code> <a class="wl wl-R" href="../zk/R-unrolling-progression-free-colourings-of-z-m-beats-random-for-k-aps-with-k-at-least-four.html" title="Unrolling progression free colourings of z m beats random for k aps with k at least four">R-unrolling-progression-free-colourings-of-z-m-beats-random-for-k-aps-with-k-at-least-four</a> → <a class="wl wl-Q" href="../zk/Q-can-every-constellation-beat-random-two-colourings.html" title="Can every constellation beat random two colourings">Q-can-every-constellation-beat-random-two-colourings</a>.</li>
+<li><code>partially-answers</code> <a class="wl wl-R" href="../zk/R-incentre-subdivision-is-dense-in-the-space-of-triangles.html" title="Incentre subdivision is dense in the space of triangles">R-incentre-subdivision-is-dense-in-the-space-of-triangles</a> → <a class="wl wl-Q" href="../zk/Q-limit-shape-distributions-of-iterated-triangle-subdivisions.html" title="Limit shape distributions of iterated triangle subdivisions">Q-limit-shape-distributions-of-iterated-triangle-subdivisions</a>.</li>
+<li><code>partially-answers</code> <a class="wl wl-R" href="../zk/R-s-d-is-less-than-sixteen-thousand-d-cubed.html" title="S d is less than sixteen thousand d cubed">R-s-d-is-less-than-sixteen-thousand-d-cubed</a> → <a class="wl wl-Q" href="../zk/Q-values-and-growth-of-s-d.html" title="Values and growth of s d">Q-values-and-growth-of-s-d</a>.</li>
+</ul>
+<h3 id="threads-checked-as-asked">Threads checked (as asked)</h3>
+<ul>
+<li><strong>Hat preprint vs <a class="ref wl-P" href="../papers/P-2012_02_lines.html" title="A note on marking lines in [k]^n">2012_02</a> lines.</strong> No logical link. Different game: two players, infinite stacks, choose a position. Nothing about <span class="math inline">[0,5]^6_5</span>. Recorded as <code>analogous-to</code> only.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2013_01_descent.html" title="Inversion-descent polynomials for restricted permutations">2013_01</a> vs <a class="ref wl-P" href="../papers/P-2010_06_bubble.html" title="Descent polynomials for permutations with bounded drop size">2010_06</a> / <a class="ref wl-P" href="../papers/P-2010_05_euler.html" title="A symmetrical Eulerian identity">2010_05</a> / <a class="ref wl-P" href="../papers/P-2012_03_euler_sum.html" title="Generalized Eulerian sums">2012_03</a> / <a class="ref" href="../method/batch-35.html">batch-35</a> zigzag.</strong>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2013_01_descent.html" title="Inversion-descent polynomials for restricted permutations">2013_01</a> continues <a class="ref wl-P" href="../papers/P-2010_06_bubble.html" title="Descent polynomials for permutations with bounded drop size">2010_06</a> explicitly.</li>
+<li>It cites neither <a class="ref wl-P" href="../papers/P-2010_05_euler.html" title="A symmetrical Eulerian identity">2010_05</a> nor <a class="ref wl-P" href="../papers/P-2012_03_euler_sum.html" title="Generalized Eulerian sums">2012_03</a>.</li>
+<li>It shares the name “restricted Eulerian numbers” with <a class="ref wl-P" href="../papers/P-2012_03_euler_sum.html" title="Generalized Eulerian sums">2012_03</a> but not the numbers.</li>
+<li>No zigzag/tangent numbers appear (<span class="math inline">k=1</span> gives <span class="math inline">\binom n{2i}</span>, <span class="math inline">\binom{n-1}j</span>).</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2013_03_Egyptian.html" title="Paul Erdős and Egyptian fractions">2013_03</a> vs <a class="ref wl-P" href="../papers/P-2007_01_elmsley.html" title="The Solutions to Elmsley&#x27;s Problem">2007_01</a> Elmsley and the monograph unit-fraction Qs.</strong> Elmsley: no link. Monograph: 16 notes appended, two questions settled (above).</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2013_08_folding.html" title="Constructing points through folding and intersection">2013_08</a> vs <a class="ref wl-P" href="../papers/P-2012_04_origami.html" title="Origami rings">2012_04</a> origami.</strong> It is the promised paper, and its Theorem 1 table is consistent with <a class="ref wl-P" href="../papers/P-2012_04_origami.html" title="Origami rings">2012_04</a> (<span class="math inline">n=5</span> checked in coordinates).</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2013_07_irregularities.html" title="A note on irregularities of distribution">2013_07</a> vs the discrepancy notes.</strong> It is a correction of <a class="ref wl-P" href="../papers/P-1970_01_irregularities.html" title="Irregularities in the Distributions of Finite Sequences">1970_01</a>; the discrepancy hub is not involved. Roth is cited only as background.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2012-mis_17_bases.html" title="Collapsing numbers in bases 2, 3, and beyond">mis_17</a> / <a class="ref wl-P" href="../papers/P-2013-mis_18_digits.html" title="Sets of reals with few m-tuple sums">mis_18</a> vs digit and base problems.</strong>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2012-mis_17_bases.html" title="Collapsing numbers in bases 2, 3, and beyond">mis_17</a> vs Elmsley’s binary rule, and vs integers with small digits in several bases: analogies only.</li>
+<li><a class="ref wl-P" href="../papers/P-2013-mis_18_digits.html" title="Sets of reals with few m-tuple sums">mis_18</a> is a Peck-poset paper, not a digit paper, despite its file name.</li>
+<li>The base-11 colouring of <a class="ref wl-P" href="../papers/P-2014_01_unrolling.html" title="Unrolling residues to avoid progressions">2014_01</a> is the only other digit-game appearance.</li>
+</ul></li>
+<li><strong>Same-author pairs posing the same problem without citing each other.</strong> Chung–Graham <a class="ref wl-P" href="../papers/P-2012_03_euler_sum.html" title="Generalized Eulerian sums">2012_03</a> / <a class="ref wl-P" href="../papers/P-2013_01_descent.html" title="Inversion-descent polynomials for restricted permutations">2013_01</a> (same name, different object, mutual non-citation). Also Butler–Graham <a class="ref wl-P" href="../papers/P-2013_06_bisectors.html" title="Subdivision using angle bisectors is dense in the space of triangles">2013_06</a> repeats <a class="ref wl-P" href="../papers/P-2010_12_iterated_triangles.html" title="Iterated triangle partitions">2010_12</a>’s misprint while citing it.</li>
+</ul>
+<h2 id="problems-hit">Problems hit</h2>
+<ul>
+<li><strong><span class="math inline">s(1)</span> search</strong> (scratch <code>b36_sd.py</code>): too slow (34 s just to confirm <span class="math inline">S=15</span> at <span class="math inline">d=0</span> with a naive DFS). Abandoned. Recorded only as a hypothesis on <a class="wl wl-Q" href="../zk/Q-values-and-growth-of-s-d.html" title="Values and growth of s d">Q-values-and-growth-of-s-d</a>.</li>
+<li><strong>13_06 self-similarity.</strong>
+<ul>
+<li>A first version aggregated over vertex orderings and reported all six daughters as similar.</li>
+<li>Fixed to count, per ordered triangle, the daughters with the same angle multiset.</li>
+</ul></li>
+<li><strong>13_07 Warmus intervals.</strong>
+<ul>
+<li>The printed intervals fail for almost every choice. Diagnosis: the only bad interval is <span class="math inline">x_{13}</span>. It fails at <span class="math inline">n=13</span> unless <span class="math inline">x_{13}\in[\frac6{13},\frac7{13})</span>, and at <span class="math inline">n=14</span> unless <span class="math inline">x_{13}\ge\frac12</span>.</li>
+<li>With <span class="math inline">[\frac12,\frac9{17})</span>, all random choices and the left endpoints work.</li>
+</ul></li>
+<li><strong>13_01.</strong>
+<ul>
+<li>The “without <span class="math inline">\binom sj</span> the formula is wrong” check fails at <span class="math inline">k=1</span>, where all binomials are 1. It is now asserted for <span class="math inline">k\ge2</span>.</li>
+<li>The suspected identity between <a class="ref wl-P" href="../papers/P-2012_03_euler_sum.html" title="Generalized Eulerian sums">2012_03</a>’s and <a class="ref wl-P" href="../papers/P-2013_01_descent.html" title="Inversion-descent polynomials for restricted permutations">2013_01</a>’s restricted Eulerian numbers was <strong>tested and refuted</strong>; see below.</li>
+</ul></li>
+<li><strong>14_01.</strong> The first <span class="math inline">\mathbb Z_{12}</span> search allowed <span class="math inline">d=6</span> (a degenerate “3-AP” <span class="math inline">a,a+6,a</span> that unrolls to genuine 3-APs). After excluding it, the five classes match the paper’s Figure 4.</li>
+<li><strong>13_08.</strong> The double-exponential bound erratum needed care. The printed bound is the exact solution of the recursion from <span class="math inline">a(0)=1</span>, so the error is a starting-value slip (a factor <span class="math inline">2^{2^k}</span>), not an algebra error.</li>
+<li><strong>Text layer.</strong> <a class="ref wl-P" href="../papers/P-2013_03_Egyptian.html" title="Paul Erdős and Egyptian fractions">2013_03</a> has 3 OCR pages: exponents in the <span class="math inline">|\mathcal X_n|</span> bounds are uncertain, marked [external — verify]. <a class="ref wl-P" href="../papers/P-2012-pre_hat_game.html" title="Computing optimal strategies for a cooperative hat game">pre_hat_game</a>’s <span class="math inline">V_{S_2}</span> simplification is garbled in the text layer only.</li>
+</ul>
+<h2 id="errata-found-by-reading-may-be-known">Errata found by reading (may be known)</h2>
+<ul>
+<li><strong><a class="ref wl-P" href="../papers/P-2012-mis_17_bases.html" title="Collapsing numbers in bases 2, 3, and beyond">mis_17_bases</a></strong>
+<ul>
+<li>Observation 7: “two steps” should be three.</li>
+<li>“by Lemma 1” should be Lemma 2.</li>
+<li>§4 cites “Theorem 4” (base 2) for a base-3 fact.</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2013_01_descent.html" title="Inversion-descent polynomials for restricted permutations">2013_01_descent</a></strong> (five items):
+<ul>
+<li>the descent definition is reversed on p.2;</li>
+<li>(3.1): <span class="math inline">z^3\to z^4</span> and <span class="math inline">y^j\to y^i</span>;</li>
+<li><span class="math inline">i/j</span> are swapped in the explicit <span class="math inline">Q_k</span>;</li>
+<li>proof of Theorem 4.2: <span class="math inline">k+1\to i+1</span>, and the lower limit <span class="math inline">j+1\to j=1</span>;</li>
+<li>Theorem 4.3 is missing the exponent <span class="math inline">n-k</span> and has lower index <span class="math inline">k\to i</span> (verified corrected form).</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2013_03_Egyptian.html" title="Paul Erdős and Egyptian fractions">2013_03_Egyptian</a></strong>
+<ul>
+<li>p.7: <span class="math inline">1/16^2\to1/18^2</span>.</li>
+<li>p.11: Johnson’s 114 → 115.</li>
+<li>p.13: Guo’s sequence omits <span class="math inline">a_3=3</span>.</li>
+<li>All verified.</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2013_06_bisectors.html" title="Subdivision using angle bisectors is dense in the space of triangles">2013_06_bisectors</a>.</strong> <span class="math inline">(\pi/5,\pi/5,2\pi/5)\to(\pi/5,2\pi/5,2\pi/5)</span>, the same slip as <a class="ref wl-P" href="../papers/P-2010_12_iterated_triangles.html" title="Iterated triangle partitions">2010_12</a>.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2013_07_irregularities.html" title="A note on irregularities of distribution">2013_07_irregularities</a>.</strong> Warmus’s <span class="math inline">x_{13}\in[\frac1{12},\frac9{17})\to[\frac12,\frac9{17})</span>.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2013_08_folding.html" title="Constructing points through folding and intersection">2013_08_folding</a>.</strong> The bound <span class="math inline">a_n(k)\le n^{2^{k+1}-2}/2^{2^k-1}</span> is false (violated by the paper’s own counts). From <span class="math inline">a_n(0)=2</span> the recursion gives <span class="math inline">2n^{2^{k+1}-2}</span>.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2013-mis_18_digits.html" title="Sets of reals with few m-tuple sums">mis_18_digits</a></strong>
+<ul>
+<li>“lexicographic” should be the product order.</li>
+<li>Rank generating function: <span class="math inline">1-x^{n+1}\to1-x^n</span>.</li>
+<li>“equal to” should be “at most”.</li>
+<li>“<span class="math inline">x_r</span> and <span class="math inline">x_r</span>” should be “<span class="math inline">x_r</span> and <span class="math inline">x_s</span>”.</li>
+<li><strong>The uniqueness claim is false.</strong> <span class="math inline">\{0,1,3,4\}</span> attains the bound for <span class="math inline">m=2</span>, <span class="math inline">k=1</span>.</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2014_01_unrolling.html" title="Unrolling residues to avoid progressions">2014_01_unrolling</a>.</strong> Unrolling the 28-colouring gives <span class="math inline">n^2/16</span>, not <span class="math inline">n^2/4</span>; <span class="math inline">n^2/4</span> is the total number of 3-APs.</li>
+</ul>
+<h2 id="published-errata">Published errata</h2>
+<ul>
+<li><strong><a class="ref wl-P" href="../papers/P-2013_01_descent.html" title="Inversion-descent polynomials for restricted permutations">2013_01_descent</a></strong> (<code>sources/other/2013_01_erratum.pdf</code>): “In the last sum in line −3 of page 10, insert the term <span class="math inline">\binom sj</span> before <span class="math inline">u^{k+1-s}</span>.”
+<ul>
+<li>Verified in <code>check_13_01</code>: correct with the factor; wrong without it for <span class="math inline">k=2,3,4</span>.</li>
+<li>It does not cover any of the five reader errata above.</li>
+</ul></li>
+<li>No other paper in this batch has a filed erratum.</li>
+</ul>
+<h2 id="most-interesting-thing-in-this-batch">Most interesting thing in this batch</h2>
+<p><strong>The same name for two different number families, from the same authors, in the same year, with no cross-citation.</strong></p>
+<ul>
+<li>Chung–Graham’s <a class="ref wl-P" href="../papers/P-2012_03_euler_sum.html" title="Generalized Eulerian sums">2012_03</a> defines restricted Eulerian numbers as <span class="math inline">b(n,k,i)=\#\{\pi\in S_n:\pi(k)=n,\ \operatorname{des}\pi=i\}</span> (where the maximum sits).</li>
+<li>It promises a preprint “<em>Restricted Eulerian numbers and descent polynomials</em>”.</li>
+<li>Their <a class="ref wl-P" href="../papers/P-2013_01_descent.html" title="Inversion-descent polynomials for restricted permutations">2013_01</a> (manuscript dated April 2012, a JCTA paper about descent polynomials) is the only candidate for that preprint. It defines restricted Eulerian numbers as <span class="math inline">\#\{\pi\in S_m:\pi(m)=j,\ \operatorname{des}\pi=i\}</span> (what sits last).</li>
+<li>The two families agree only at the ends. At <span class="math inline">n=4</span>, <span class="math inline">k=2</span> the vectors are <span class="math inline">(0,3,3,0)</span> against <span class="math inline">(0,2,4,0)</span>, and only the first family is palindromic.</li>
+<li>Neither paper cites the other.</li>
+<li>A reader of <a class="ref wl-P" href="../papers/P-2012_03_euler_sum.html" title="Generalized Eulerian sums">2012_03</a> who follows “[2]” will find the right title-words and the wrong numbers.</li>
+</ul>
+<p>Runners-up:</p>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2013-mis_18_digits.html" title="Sets of reals with few m-tuple sums">mis_18</a>’s uniqueness claim fails already for four points: <span class="math inline">\{0,1,3,4\}</span>.</li>
+<li>With the misprinted <span class="math inline">x_{13}</span> corrected, Warmus’s 1970s 17-point example in <a class="ref wl-P" href="../papers/P-2013_07_irregularities.html" title="A note on irregularities of distribution">2013_07</a> checks out.</li>
+<li>For <span class="math inline">r=2</span>, Table 1 of <a class="ref wl-P" href="../papers/P-2014_01_unrolling.html" title="Unrolling residues to avoid progressions">2014_01</a> cannot be improved by quadratic residues for <span class="math inline">k=4,5,6</span> (Weil threshold plus exhaustive search).</li>
+</ul></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

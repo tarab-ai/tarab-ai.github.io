@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Least area rectangles for n congruent circles and irregular n · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-least-area-rectangles-for-n-congruent-circles-and-irregular-n</span></p><h1>Least area rectangles for n congruent circles and irregular n</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2003_01_circles_in_rectangles.html">P-2003_01_circles_in_rectangles</a></dd></dl><p><strong>Statement.</strong> (Lubachevsky–Graham 2003/04; computational, with proofs within a class.) Among packings of <span class="math inline">n</span> unit circles in a rectangle obtained from square-grid or hexagonal carvings (parameters <span class="math inline">w,h,h^-,s</span>) with <span class="math inline">d</span> holes:</p>
+<ol type="1">
+<li><span class="math inline">n=11</span> is the least <span class="math inline">n</span> for which a hexagonal packing beats every square-grid packing; for <span class="math inline">n\ge14</span> the best density exceeds <span class="math inline">\pi/4</span>.</li>
+<li>For <span class="math inline">n=15,19,31</span> (and in the class for every <span class="math inline">n=15+4k</span>) two different rectangle shapes have the same least area.</li>
+<li>For exactly 1495 values <span class="math inline">n\le5000</span> (first <span class="math inline">49,61,79,97,107</span>) the least area in the class is attained only with holes — “irregular” <span class="math inline">n</span>; so for these <span class="math inline">n</span> no perfect carving is optimal. The first <span class="math inline">n</span> needing 1, 2, 3, 4, 5 holes are 317, 393, 717, 2732, 2776.</li>
+<li>Conjecturally, optimal aspect ratios tend to <span class="math inline">2-\sqrt3</span>, and <span class="math inline">N(k)=a_kb_k</span> with <span class="math inline">(a_k,b_k)=(7,2),(26,8),(97,30),\dots</span> (<span class="math inline">a_k=2v_{k+1}-v_k</span>, <span class="math inline">b_k=2v_k</span>, <span class="math inline">v_{k+2}=4v_{k+1}-v_k</span>) are perfectly hexagonal optima.</li>
+</ol>
+<p>[reader-computation <code>check_03_01</code>] Items 1–3 and the regularity in 4 reproduced by an exact exhaustive search over the class (three misprints in Table 4.1 found; see <a class="wl wl-P" href="../papers/P-2003_01_circles_in_rectangles.html" title="Dense Packings of Congruent Circles in Rectangles with a Variable Aspect Ratio">P-2003_01_circles_in_rectangles</a>).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2003_01_circles_in_rectangles.html" title="Dense Packings of Congruent Circles in Rectangles with a Variable Aspect Ratio">P-2003_01_circles_in_rectangles</a> pp.1–20 [pdf 1–20]</li>
+<li><a class="wl wl-P" href="../papers/P-2009_02_minimum_perimeter.html" title="Minimum perimeter rectangles that enclose congruent non-overlapping circles">P-2009_02_minimum_perimeter</a> — the same class and search with perimeter as objective; dimorphism/hybrids end at 31 for area against 541 for perimeter (p.1960). (batch 33)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-repeated-patterns-of-dense-disk-packings-in-a-square.html" title="Repeated patterns of dense disk packings in a square">R-repeated-patterns-of-dense-disk-packings-in-a-square</a> — square container, same competition of patterns.</li>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-oler-packing-inequality.html" title="Oler packing inequality">R-oler-packing-inequality</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">3</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2003_01_circles_in_rectangles.html">Dense Packings of Congruent Circles in Rectangles with a Variable Aspect Ratio</a></li><li><a class="wl wl-P" href="../papers/P-2003_02_appolonian.html">Apollonian Circle Packings: Number Theory</a></li><li><a class="wl wl-P" href="../papers/P-2009_02_minimum_perimeter.html">Minimum perimeter rectangles that enclose congruent non-overlapping circles</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-minimum-perimeter-rectangles-for-congruent-circles-are-asymptotically-square.html">R-minimum-perimeter-rectangles-for-congruent-circles-are-asymptotically-square</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-double-optimal-circle-packings-and-local-optimality-of-perimeter-optima.html">Q-double-optimal-circle-packings-and-local-optimality-of-perimeter-optima</a></li><li><a class="wl wl-Q" href="../zk/Q-frequency-of-irregular-n-in-optimal-rectangle-packings-and-limiting-aspect-ratio.html">Q-frequency-of-irregular-n-in-optimal-rectangle-packings-and-limiting-aspect-ratio</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-29.html">Batch 29</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

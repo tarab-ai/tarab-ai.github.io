@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Burr erdos graham li conjecture powers complete iff reciprocal sum at least one · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#appearances">Appearances</a></li><li class="l2"><a href="#links">Links</a></li><li class="l2"><a href="#incoming-links">Incoming links</a></li><li class="l2"><a href="#verification-v-05">Verification (V-05)</a></li><li class="l2"><a href="#backlinks">Linked from</a></li></ol></details></nav><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-burr-erdos-graham-li-conjecture-powers-complete-iff-reciprocal-sum-at-least-one</span></p><h1>Burr erdos graham li conjecture powers complete iff reciprocal sum at least one</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1996_05_integer_powers.html">P-1996_05_integer_powers</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus; reader: the case sum &gt; 1 is decidable set by set</span></dd></dl><p><strong>Statement.</strong> (Burr–Erdős–Graham–Li 1996, p.133 [pdf 1].) For a set <span class="math inline">A</span> of integers <span class="math inline">&gt;1</span> and any <span class="math inline">s\ge1</span>, <span class="math inline">\mathrm{Pow}(A;s)=(a^k:a\in A,k\ge s)</span> is complete iff (i) <span class="math inline">\sum_{a\in A}1/(a-1)\ge1</span> and (ii) <span class="math inline">\gcd A=1</span>. Necessity of (ii) is trivial; if (i) fails the subset sums have upper density <span class="math inline">&lt;1</span> (Pomerance). “We are still fairly far from being able to prove the conjecture” (p.137).</p>
+<p><strong>Reader’s notes.</strong></p>
+<ul>
+<li>[reader’s sketch + computation <code>check_96_05</code>] For any <em>given</em> finite <span class="math inline">A</span> with <span class="math inline">\sum1/(a-1)&gt;1</span> and <span class="math inline">\gcd1</span>, completeness reduces to a finite computation: if the sweep (each next term <span class="math inline">\le</span> the length of the interval covered so far) survives up to <span class="math inline">T_0=(S_k+C-L)/\delta</span>, <span class="math inline">\delta=\sum1/(a-1)-1</span>, it survives forever, because the terms below <span class="math inline">t</span> sum to at least <span class="math inline">t(1+\delta)-C</span>. Done for <span class="math inline">\{3,4,5\}</span> (<span class="math inline">s=1</span>: beyond 79; <span class="math inline">s=2</span>: beyond 77613) and <span class="math inline">\{2,3,5\}</span>, <span class="math inline">s=2</span> (beyond 30). The remaining difficulty is (a) the boundary case <span class="math inline">\sum=1</span> (e.g. <span class="math inline">\{3,4,7\}</span>), where the margin is zero and linear forms in logarithms are needed, and (b) infinite <span class="math inline">A</span> / the uniformity over all <span class="math inline">A</span>.</li>
+<li>Sufficiency is not even known for all <em>finite</em> <span class="math inline">A</span> with <span class="math inline">\sum&gt;1</span>, since the sweep can in principle fail at small <span class="math inline">t</span> (it does not in any example tried).</li>
+</ul>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1996_05_integer_powers.html" title="Complete Sequences of Sets of Integer Powers">P-1996_05_integer_powers</a> p.133 [pdf 1] — posed; p.137 [pdf 5] — examples</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-complete-sequence.html" title="Complete sequence">O-complete-sequence</a></li>
+<li><code>uses</code> → <a class="wl wl-T" href="../zk/T-completeness-via-residues-progressions-and-sigma-sweep.html" title="Completeness via residues progressions and sigma sweep">T-completeness-via-residues-progressions-and-sigma-sweep</a> — the reader’s certificate.</li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-threshold-of-completeness-of-polynomial-values.html" title="Threshold of completeness of polynomial values">Q-threshold-of-completeness-of-polynomial-values</a> — thresholds of completeness again (581, 112, 17, 79 here).</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1996_05_integer_powers.html" title="Complete Sequences of Sets of Integer Powers">P-1996_05_integer_powers</a></li>
+<li><code>could-apply-to</code> ← <a class="wl wl-P" href="../papers/P-1996_05_integer_powers.html" title="Complete Sequences of Sets of Integer Powers">P-1996_05_integer_powers</a> — the sweep certificate.</li>
+</ul>
+<h2 id="verification-v-05">Verification (V-05)</h2>
+<p>CONFIRMED-WITH-CORRECTION (#129, #133): the sweep certificate is valid (re-derived with the symmetric invariant [L, S_j-L]); {3,4,5} s=1,2 and {2,3,5} s=2 are complete (largest missing 79, 77613, 30). This is a semi-decision (certifies completeness when true), not a reduction of the conjecture. The printed 111, 16, 78 (p.137, image checked) are representable; the correct values are 112, 17, 79. See <code>_verify/<a class="ref" href="../method/V-05.html">V-05</a>.md</code>.</p><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1996_05_integer_powers.html">Complete Sequences of Sets of Integer Powers</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-erdos-conjectures.html">Conjectures and questions of Erdős taken up by Graham</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-completeness-via-residues-progressions-and-sigma-sweep.html">T-completeness-via-residues-progressions-and-sigma-sweep</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-density-of-sums-of-distinct-powers-when-the-reciprocal-log-sum-exceeds-one-over-log-two.html">Q-density-of-sums-of-distinct-powers-when-the-reciprocal-log-sum-exceeds-one-over-log-two</a></li><li><a class="wl wl-Q" href="../zk/Q-threshold-of-completeness-of-polynomial-values.html">Q-threshold-of-completeness-of-polynomial-values</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-burr.html">Stefan A. Burr</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-26.html">Batch 26</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

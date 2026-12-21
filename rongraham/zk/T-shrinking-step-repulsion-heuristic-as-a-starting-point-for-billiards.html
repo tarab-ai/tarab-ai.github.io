@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shrinking step repulsion heuristic as a starting point for billiards · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-T">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="techniques.html">Techniques</a> · <span class="mono">T-shrinking-step-repulsion-heuristic-as-a-starting-point-for-billiards</span></p><h1>Shrinking step repulsion heuristic as a starting point for billiards</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2000_01_dense_disks.html">P-2000_01_dense_disks</a></dd></dl><p><strong>Idea.</strong> (<a class="ref wl-P" href="../papers/P-2000_01_dense_disks.html" title="Improving Dense Packings of Equal Disks in a Square">2000_01</a> §5, pp.6–8.)</p>
+<ol type="1">
+<li>Scatter unit disks in a large container, each aimed at the centre.</li>
+<li>Repeatedly try to move every disk a step <span class="math inline">s</span> along its direction. If the move collides, re-aim the disk along the sum of “repelling” vectors from the obstacles within reach, with lengths <span class="math inline">d^\alpha</span>, and try once more. Shrink the container to the bounding square after each sweep.</li>
+<li>Multiply <span class="math inline">s</span> by <span class="math inline">q=0.43</span> when the container stops shrinking for “tolerance” sweeps (1000), or when all moves fail. Stop when <span class="math inline">s&lt;10^{-10}</span>.</li>
+</ol>
+<p>The result is a configuration accurate to about 10 digits in the right jammed basin. The event-driven billiards simulation, started from it, then converges in a few runs and identifies the bonds (distances <span class="math inline">&lt;10^{-11}</span> against <span class="math inline">&gt;10^{-5}</span>).</p>
+<p><strong>Where used.</strong> <a class="wl wl-P" href="../papers/P-2000_01_dense_disks.html" title="Improving Dense Packings of Equal Disks in a Square">P-2000_01_dense_disks</a> — 32 disks in under 30 attempts (billiards alone: more than 1000), 37 disks in under 100 (more than 5000). “Months of computing to just a few hours.”</p>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-pattern-sequences-and-frustrated-packings-from-billiards-simulation.html" title="Pattern sequences and frustrated packings from billiards simulation">R-pattern-sequences-and-frustrated-packings-from-billiards-simulation</a> — the frustrated jammed states that make pure billiards restart thousands of times are what Phase 1 avoids.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>contributes</code> ← <a class="wl wl-P" href="../papers/P-2000_01_dense_disks.html" title="Improving Dense Packings of Equal Disks in a Square">P-2000_01_dense_disks</a></li>
+<li><code>uses</code> ← <a class="wl wl-R" href="../zk/R-improved-packings-of-32-37-48-and-50-disks-in-a-square.html" title="Improved packings of 32 37 48 and 50 disks in a square">R-improved-packings-of-32-37-48-and-50-disks-in-a-square</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2000_01_dense_disks.html">Improving Dense Packings of Equal Disks in a Square</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-discrete-geometry.html">Discrete and extremal geometry</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-improved-packings-of-32-37-48-and-50-disks-in-a-square.html">R-improved-packings-of-32-37-48-and-50-disks-in-a-square</a></li><li><a class="wl wl-R" href="../zk/R-pattern-sequences-and-frustrated-packings-from-billiards-simulation.html">R-pattern-sequences-and-frustrated-packings-from-billiards-simulation</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-28.html">Batch 28</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

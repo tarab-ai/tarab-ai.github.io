@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch 37 log — 2014–16: Steiner-tree history, de Bruijn combs, successions and fixed points, edge flipping on K_n, three-prime Egyptian fractions, paperclip graphs, circular discrepancy, insert-and-add, network creation · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a class="here" href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#papers-read">Papers read</a></li><li class="l2"><a href="#notes-created-47">Notes created (47)</a></li><li class="l2"><a href="#notes-extended-append-only">Notes extended (append-only)</a></li><li class="l2"><a href="#candidate-links">Candidate links</a></li><li class="l2"><a href="#answers-partial-answers-found">Answers / partial answers found</a></li><li class="l2"><a href="#uncited-precedents">Uncited precedents</a></li><li class="l2"><a href="#same-problem-pairs">Same-problem pairs</a></li><li class="l2"><a href="#problems-hit">Problems hit</a></li><li class="l2"><a href="#errata-found-by-reading">Errata found by reading</a></li><li class="l2"><a href="#most-interesting">Most interesting</a></li></ol></details></nav><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Method</a> · <span class="mono">zk/_log/batch-37.md</span></p><h1>Batch 37 log — 2014–16: Steiner-tree history, de Bruijn combs, successions and fixed points, edge flipping on <span class="math inline">K_n</span>, three-prime Egyptian fractions, paperclip graphs, circular discrepancy, insert-and-add, network creation</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p>
+<p>reader_model: opus-5.5</p>
+<p><strong>Checks file.</strong> Computations are in <code><a class="ref" href="../code/batch-37-checks.html">_log/batch-37-checks.py</a></code>. It needs only plain <code>python3</code> and the standard library, runs clean in about 28 s, exits 0, and ends with <code>ALL BATCH-37 CHECKS PASSED</code>.</p>
+<ul>
+<li>Blocks: <code>14_02</code>, <code>14_03</code>, <code>14_05</code>, <code>15_02</code>, <code>15_04</code>, <code>paperclip</code>, <code>16_01</code>, <code>16_02</code>, <code>16_03</code>.</li>
+<li>To run a single block: <code>python3 <a class="ref" href="../code/batch-37-checks.html">batch-37-checks.py</a> 15_04</code>.</li>
+</ul>
+<p><strong>Scratch scripts.</strong> These use the <code>b37_</code> prefix in the session scratchpad, outside the repo:</p>
+<ul>
+<li><code>b37_explore1-3.py</code>: calibration for the triangulation classes, the Burnside comb count, and the exact-cover decompositions.</li>
+<li><code>b37_notes1.py</code>, <code>b37_people.py</code>: exclusive-create installers.</li>
+<li><code>b37_append.py</code>, <code>b37_appends1.py</code>, <code>b37_hubs.py</code>: an append-in-section editor and its inputs.</li>
+<li><code>b37_loc.py</code>: page locator over <code>pdftotext</code> output.</li>
+</ul>
+<h2 id="papers-read">Papers read</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>id</th>
+<th>depth</th>
+<th>notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2014_02_Steiner.html" title="On the History of the Euclidean Steiner Tree Problem">2014_02_Steiner</a></td>
+<td>deep</td>
+<td>Brazil–Graham–Thomas–Zachariasen: history of the Euclidean Steiner tree problem (Gergonne 1811 → GeoSteiner)</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2014_03_combs.html" title="De Bruijn sequences with varying combs">2014_03_combs</a></td>
+<td>deep</td>
+<td>Alhakim–Butler–Graham: de Bruijn sequences for combs (= Cooper–Graham <span class="math inline">I</span>-cycles)</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2014_05_pairs.html" title="Unseparated pairs and fixed points in random permutations">2014_05_pairs</a></td>
+<td>deep</td>
+<td>Diaconis–Evans–Graham: successions ≡ fixed points (Pitman); Foata bijection; circular case; commutators</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2015_02_flipping.html" title="Edge flipping in the complete graph">2015_02_flipping</a></td>
+<td>deep</td>
+<td>Butler–Chung–Cummings–Graham: edge flipping on <span class="math inline">K_n</span>, exact and asymptotic</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2015_04_egyptian.html" title="Egyptian fractions with each denominator having three distinct prime divisors">2015_04_egyptian</a></td>
+<td>deep</td>
+<td>Butler–Erdős–Graham: integers as sums of unit fractions with three-prime denominators</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2015-pre_paperclip.html" title="Paperclip Graphs">pre_paperclip</a> → <a class="ref wl-P" href="../papers/P-2015-pre_paperclip.html" title="Paperclip Graphs">P-2015-pre_paperclip</a></td>
+<td>deep</td>
+<td>Butler–Demaine–Demaine–Graham–Hesterberg–Ku–Lynch–Tokieda: paperclip graphs</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2016_01_discrepancy.html" title="On the discrepancy of circular sequences of reals">2016_01_discrepancy</a></td>
+<td>deep</td>
+<td>Chung–Graham: circular discrepancy <span class="math inline">\sup D=\frac{3-\sqrt5}2</span></td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2016_02_insert_and_add.html" title="Inserting Plus Signs and Adding">2016_02_insert_and_add</a></td>
+<td>deep</td>
+<td>Butler–Graham–Stong (Monthly): journal version of the G4G10 paper <code><a class="ref wl-P" href="../papers/P-2012-mis_17_bases.html" title="Collapsing numbers in bases 2, 3, and beyond">mis_17_bases</a></code>, which batch 36 read concurrently</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2016_03_network-game.html" title="Anarchy Is Free in Network Creation">2016_03_network</a>-game</td>
+<td>deep</td>
+<td>Graham–Hamilton–Levavi–Loh: anarchy is free in network creation</td>
+</tr>
+<tr>
+<td>2013_10_network_games</td>
+<td>skim (dup)</td>
+<td>conference version of <a class="ref wl-P" href="../papers/P-2016_03_network-game.html" title="Anarchy Is Free in Network Creation">2016_03</a>. Constant 150 (journal 200); includes Lemma 8, a convexity proof that the integral-<span class="math inline">\alpha</span> construction is an equilibrium, which the journal version drops</td>
+</tr>
+</tbody>
+</table>
+<p>Published errata: none exist for these papers. <code>sources/other/</code> holds only 2015_01 and 2015_03 errata, which are not in this batch.</p>
+<h2 id="notes-created-47">Notes created (47)</h2>
+<ul>
+<li><strong>papers (9):</strong> <a class="ref wl-P" href="../papers/P-2014_02_Steiner.html" title="On the History of the Euclidean Steiner Tree Problem">P-2014_02_Steiner</a>, <a class="ref wl-P" href="../papers/P-2014_03_combs.html" title="De Bruijn sequences with varying combs">P-2014_03_combs</a>, <a class="ref wl-P" href="../papers/P-2014_05_pairs.html" title="Unseparated pairs and fixed points in random permutations">P-2014_05_pairs</a>, <a class="ref wl-P" href="../papers/P-2015_02_flipping.html" title="Edge flipping in the complete graph">P-2015_02_flipping</a>, <a class="ref wl-P" href="../papers/P-2015_04_egyptian.html" title="Egyptian fractions with each denominator having three distinct prime divisors">P-2015_04_egyptian</a>, <a class="ref wl-P" href="../papers/P-2015-pre_paperclip.html" title="Paperclip Graphs">P-2015-pre_paperclip</a>, <a class="ref wl-P" href="../papers/P-2016_01_discrepancy.html" title="On the discrepancy of circular sequences of reals">P-2016_01_discrepancy</a>, <a class="ref wl-P" href="../papers/P-2016_02_insert_and_add.html" title="Inserting Plus Signs and Adding">P-2016_02_insert_and_add</a>, <a class="ref wl-P" href="../papers/P-2016_03_network-game.html" title="Anarchy Is Free in Network Creation">P-2016_03_network-game</a></li>
+<li><strong>results (11):</strong>
+<ul>
+<li><a class="ref wl-R" href="../zk/R-gergonne-1811-solution-of-the-steiner-tree-problem-degree-three-120-degrees-and-equilateral-reduction.html" title="Gergonne 1811 solution of the steiner tree problem degree three 120 degrees and equilateral reduction">R-gergonne-1811-solution-of-the-steiner-tree-problem-degree-three-120-degrees-and-equilateral-reduction</a></li>
+<li><a class="ref wl-R" href="../zk/R-bopp-1879-full-steiner-topologies-number-double-factorial-and-the-diagonal-angle-criterion.html" title="Bopp 1879 full steiner topologies number double factorial and the diagonal angle criterion">R-bopp-1879-full-steiner-topologies-number-double-factorial-and-the-diagonal-angle-criterion</a></li>
+<li><a class="ref wl-R" href="../zk/R-arithmetic-progression-combs-and-equal-circuit-decompositions-of-the-de-bruijn-graph.html" title="Arithmetic progression combs and equal circuit decompositions of the de bruijn graph">R-arithmetic-progression-combs-and-equal-circuit-decompositions-of-the-de-bruijn-graph</a></li>
+<li><a class="ref wl-R" href="../zk/R-lfsr-de-bruijn-sequence-works-for-the-comb-o-star-oo-o-star-o-iff-exactly-one-of-x-and-x-to-the-n-minus-1-occurs.html" title="Lfsr de bruijn sequence works for the comb o star oo o star o iff exactly one of x and x to the n minus 1 occurs">R-lfsr-de-bruijn-sequence-works-for-the-comb-o-star-oo-o-star-o-iff-exactly-one-of-x-and-x-to-the-n-minus-1-occurs</a></li>
+<li><a class="ref wl-R" href="../zk/R-successions-of-a-random-permutation-are-distributed-as-its-fixed-points.html" title="Successions of a random permutation are distributed as its fixed points">R-successions-of-a-random-permutation-are-distributed-as-its-fixed-points</a></li>
+<li><a class="ref wl-R" href="../zk/R-fixed-points-of-a-random-commutator-are-asymptotically-poisson.html" title="Fixed points of a random commutator are asymptotically poisson">R-fixed-points-of-a-random-commutator-are-asymptotically-poisson</a></li>
+<li><a class="ref wl-R" href="../zk/R-edge-flipping-on-the-complete-graph-stationary-law-and-asymptotics.html" title="Edge flipping on the complete graph stationary law and asymptotics">R-edge-flipping-on-the-complete-graph-stationary-law-and-asymptotics</a></li>
+<li><a class="ref wl-R" href="../zk/R-every-natural-number-is-a-sum-of-unit-fractions-with-three-prime-denominators.html" title="Every natural number is a sum of unit fractions with three prime denominators">R-every-natural-number-is-a-sum-of-unit-fractions-with-three-prime-denominators</a></li>
+<li><a class="ref wl-R" href="../zk/R-paperclip-graphs-are-the-bipartite-circle-graphs-and-contain-all-trees-and-bipartite-outerplanar-graphs.html" title="Paperclip graphs are the bipartite circle graphs and contain all trees and bipartite outerplanar graphs">R-paperclip-graphs-are-the-bipartite-circle-graphs-and-contain-all-trees-and-bipartite-outerplanar-graphs</a></li>
+<li><a class="ref wl-R" href="../zk/R-circular-sequences-have-discrepancy-at-most-three-minus-root-five-over-two.html" title="Circular sequences have discrepancy at most three minus root five over two">R-circular-sequences-have-discrepancy-at-most-three-minus-root-five-over-two</a></li>
+<li><a class="ref wl-R" href="../zk/R-network-creation-price-of-anarchy-tends-to-one-for-non-integral-alpha.html" title="Network creation price of anarchy tends to one for non integral alpha">R-network-creation-price-of-anarchy-tends-to-one-for-non-integral-alpha</a></li>
+</ul></li>
+<li><strong>questions (6):</strong> Each was checked against P-1980_11 and the existing Q notes first. The only monograph overlap is the three-prime / two-prime unit-fraction pair, which was extended, not duplicated.
+<ul>
+<li><a class="ref wl-Q" href="../zk/Q-gergonne-systems-of-steiner-trees-and-trivially-fully-gated-graphs.html" title="Gergonne systems of steiner trees and trivially fully gated graphs">Q-gergonne-systems-of-steiner-trees-and-trivially-fully-gated-graphs</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-are-almost-all-combs-invalid-and-is-the-comb-index-unbounded.html" title="Are almost all combs invalid and is the comb index unbounded">Q-are-almost-all-combs-invalid-and-is-the-comb-index-unbounded</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-edge-flipping-on-complete-graphs-combinatorial-proof-of-f-n-k-and-extensions.html" title="Edge flipping on complete graphs combinatorial proof of f n k and extensions">Q-edge-flipping-on-complete-graphs-combinatorial-proof-of-f-n-k-and-extensions</a> (status <code>partially:<a class="ref wl-P" href="../papers/P-2012_01_flipping.html" title="Edge flipping in graphs">P-2012_01_flipping</a></code>)</li>
+<li><a class="ref wl-Q" href="../zk/Q-growth-constant-and-fold-number-of-paperclip-graphs.html" title="Growth constant and fold number of paperclip graphs">Q-growth-constant-and-fold-number-of-paperclip-graphs</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-insert-and-add-base-three-without-computer-several-numbers-and-least-number-of-plus-signs.html" title="Insert and add base three without computer several numbers and least number of plus signs">Q-insert-and-add-base-three-without-computer-several-numbers-and-least-number-of-plus-signs</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-uniform-rate-for-the-network-creation-price-of-anarchy.html" title="Uniform rate for the network creation price of anarchy">Q-uniform-rate-for-the-network-creation-price-of-anarchy</a></li>
+</ul></li>
+<li><strong>objects (3):</strong> <a class="ref wl-O" href="../zk/O-a-of-k-largest-integer-not-a-sum-of-distinct-k-prime-products.html" title="A of k largest integer not a sum of distinct k prime products">O-a-of-k-largest-integer-not-a-sum-of-distinct-k-prime-products</a>, <a class="ref wl-O" href="../zk/O-paperclip-graph.html" title="Paperclip graph">O-paperclip-graph</a>, <a class="ref wl-O" href="../zk/O-price-of-anarchy.html" title="Price of anarchy">O-price-of-anarchy</a></li>
+<li><strong>people (18):</strong> <a class="ref wl-A" href="../zk/A-brazil.html" title="Marcus Brazil">A-brazil</a>, <a class="ref wl-A" href="../zk/A-thomas-da.html" title="Doreen A. Thomas">A-thomas-da</a>, <a class="ref wl-A" href="../zk/A-zachariasen.html" title="Martin Zachariasen">A-zachariasen</a>, <a class="ref wl-A" href="../zk/A-gergonne.html" title="Joseph Diaz Gergonne">A-gergonne</a>, <a class="ref wl-A" href="../zk/A-bopp.html" title="Karl Bopp">A-bopp</a>, <a class="ref wl-A" href="../zk/A-alhakim.html" title="Abbas Alhakim">A-alhakim</a>, <a class="ref wl-A" href="../zk/A-evans-sn.html" title="Steven N. Evans">A-evans-sn</a>, <a class="ref wl-A" href="../zk/A-pitman.html" title="Jim Pitman">A-pitman</a>, <a class="ref wl-A" href="../zk/A-cummings-j.html" title="Jay Cummings">A-cummings-j</a>, <a class="ref wl-A" href="../zk/A-johnson-aw.html" title="A. W. Johnson">A-johnson-aw</a>, <a class="ref wl-A" href="../zk/A-demaine-m.html" title="Martin L. Demaine">A-demaine-m</a>, <a class="ref wl-A" href="../zk/A-hesterberg.html" title="Adam Hesterberg">A-hesterberg</a>, <a class="ref wl-A" href="../zk/A-ku-j.html" title="Jason Ku">A-ku-j</a>, <a class="ref wl-A" href="../zk/A-lynch-j.html" title="Jayson Lynch">A-lynch-j</a>, <a class="ref wl-A" href="../zk/A-tokieda.html" title="Tadashi Tokieda">A-tokieda</a>, <a class="ref wl-A" href="../zk/A-hamilton-l.html" title="Linus Hamilton">A-hamilton-l</a>, <a class="ref wl-A" href="../zk/A-levavi.html" title="Ariel Levavi">A-levavi</a>, <a class="ref wl-A" href="../zk/A-loh.html" title="Po-Shen Loh">A-loh</a></li>
+</ul>
+<p><strong>Concurrency.</strong> Batch 36 created <code><a class="ref wl-P" href="../papers/P-2012-mis_17_bases.html" title="Collapsing numbers in bases 2, 3, and beyond">P-2012-mis_17_bases</a></code> and <code>R-collapsing-a-number-to-one-digit-…</code> (the G4G10 version of <a class="ref wl-P" href="../papers/P-2016_02_insert_and_add.html" title="Inserting Plus Signs and Adding">2016_02</a>) while I was working. I had created a duplicate result note, <code>R-insert-plus-signs-and-add-…</code>, in this batch. I deleted it, repointed my two references to batch 36’s note, and appended to that note instead. All other shared notes were append-only.</p>
+<h2 id="notes-extended-append-only">Notes extended (append-only)</h2>
+<ul>
+<li><strong>Steiner:</strong>
+<ul>
+<li><a class="ref wl-O" href="../zk/O-steiner-minimal-tree.html" title="Steiner minimal tree">O-steiner-minimal-tree</a>, <a class="ref wl-T" href="../zk/T-equilateral-point-replacement-for-full-steiner-trees.html" title="Equilateral point replacement for full steiner trees">T-equilateral-point-replacement-for-full-steiner-trees</a></li>
+<li><a class="ref wl-P" href="../papers/P-1985_09_euclidean_steiner.html" title="A New Bound for Euclidean Steiner Minimal Trees">P-1985_09_euclidean_steiner</a>, <a class="ref wl-P" href="../papers/P-1985_07_minimum_spanning_tree.html" title="On the History of the Minimum Spanning Tree Problem">P-1985_07_minimum_spanning_tree</a>, <a class="ref wl-P" href="../papers/P-1978_05_steiner_ladders.html" title="Steiner trees for ladders">P-1978_05_steiner_ladders</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-gilbert-pollak-conjecture-steiner-ratio-root-three-over-two.html" title="Gilbert pollak conjecture steiner ratio root three over two">Q-gilbert-pollak-conjecture-steiner-ratio-root-three-over-two</a></li>
+</ul></li>
+<li><strong>de Bruijn:</strong>
+<ul>
+<li><a class="ref wl-R" href="../zk/R-validity-of-index-sets-for-generalized-de-bruijn-cycles.html" title="Validity of index sets for generalized de bruijn cycles">R-validity-of-index-sets-for-generalized-de-bruijn-cycles</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-which-index-sets-admit-generalized-de-bruijn-cycles.html" title="Which index sets admit generalized de bruijn cycles">Q-which-index-sets-admit-generalized-de-bruijn-cycles</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-bounds-for-approximate-generalized-de-bruijn-cycles.html" title="Bounds for approximate generalized de bruijn cycles">Q-bounds-for-approximate-generalized-de-bruijn-cycles</a></li>
+<li><a class="ref wl-T" href="../zk/T-cutting-down-a-de-bruijn-cycle-by-a-finite-field-logarithm.html" title="Cutting down a de bruijn cycle by a finite field logarithm">T-cutting-down-a-de-bruijn-cycle-by-a-finite-field-logarithm</a></li>
+<li><a class="ref wl-P" href="../papers/P-2004_01_de_bruijn.html" title="Generalized de Bruijn Cycles">P-2004_01_de_bruijn</a></li>
+</ul></li>
+<li><strong>Permutations:</strong> <a class="ref wl-R" href="../zk/R-drops-and-descents-of-permutations-are-equidistributed.html" title="Drops and descents of permutations are equidistributed">R-drops-and-descents-of-permutations-are-equidistributed</a>, <a class="ref wl-T" href="../zk/T-generating-tree-by-inserting-the-largest-element.html" title="Generating tree by inserting the largest element">T-generating-tree-by-inserting-the-largest-element</a></li>
+<li><strong>Flipping:</strong>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2012_01_flipping.html" title="Edge flipping in graphs">P-2012_01_flipping</a>, <a class="ref wl-R" href="../zk/R-edge-flipping-walk-has-eigenvalues-e-of-t-over-m.html" title="Edge flipping walk has eigenvalues e of t over m">R-edge-flipping-walk-has-eigenvalues-e-of-t-over-m</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-concentration-and-extremal-patterns-of-the-edge-flipping-stationary-distribution.html" title="Concentration and extremal patterns of the edge flipping stationary distribution">Q-concentration-and-extremal-patterns-of-the-edge-flipping-stationary-distribution</a></li>
+<li><a class="ref wl-T" href="../zk/T-stationary-law-of-a-left-regular-band-walk-by-drawing-cards-without-replacement.html" title="Stationary law of a left regular band walk by drawing cards without replacement">T-stationary-law-of-a-left-regular-band-walk-by-drawing-cards-without-replacement</a></li>
+</ul></li>
+<li><strong>Egyptian:</strong>
+<ul>
+<li><a class="ref wl-R" href="../zk/R-erdos-graham-unit-fractions-with-denominators-products-of-three-distinct-primes.html" title="Erdos graham unit fractions with denominators products of three distinct primes">R-erdos-graham-unit-fractions-with-denominators-products-of-three-distinct-primes</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-unit-fractions-with-denominators-products-of-two-primes.html" title="Unit fractions with denominators products of two primes">Q-unit-fractions-with-denominators-products-of-two-primes</a></li>
+<li><a class="ref wl-T" href="../zk/T-clearing-denominators-reduces-unit-fractions-to-completeness.html" title="Clearing denominators reduces unit fractions to completeness">T-clearing-denominators-reduces-unit-fractions-to-completeness</a>, <a class="ref wl-R" href="../zk/R-unit-fractions-from-product-sequence-criterion.html" title="Unit fractions from product sequence criterion">R-unit-fractions-from-product-sequence-criterion</a>, <a class="ref wl-T" href="../zk/T-doubling-condition.html" title="Doubling condition">T-doubling-condition</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-largest-set-of-distinct-residues-mod-n-with-no-zero-subset-sum.html" title="Largest set of distinct residues mod n with no zero subset sum">Q-largest-set-of-distinct-residues-mod-n-with-no-zero-subset-sum</a></li>
+<li><a class="ref wl-O" href="../zk/O-threshold-of-completeness.html" title="Threshold of completeness">O-threshold-of-completeness</a></li>
+<li><a class="ref wl-P" href="../papers/P-1964_01_unit_fractions.html" title="On Finite Sums of Unit Fractions">P-1964_01_unit_fractions</a>, <a class="ref wl-P" href="../papers/P-2013_03_Egyptian.html" title="Paul Erdős and Egyptian fractions">P-2013_03_Egyptian</a></li>
+</ul></li>
+<li><strong>Discrepancy:</strong>
+<ul>
+<li><a class="ref wl-Q" href="../zk/Q-newman-conjecture-on-x-m-plus-n-minus-x-m-below-one-over-n-root-five.html" title="Newman conjecture on x m plus n minus x m below one over n root five">Q-newman-conjecture-on-x-m-plus-n-minus-x-m-below-one-over-n-root-five</a></li>
+<li><a class="ref wl-O" href="../zk/O-the-constant-c-of-x-measuring-the-separation-of-all-blocks-of-a-sequence.html" title="The constant c of x measuring the separation of all blocks of a sequence">O-the-constant-c-of-x-measuring-the-separation-of-all-blocks-of-a-sequence</a></li>
+<li><a class="ref wl-R" href="../zk/R-every-sequence-has-c-of-x-at-most-0-3944-with-equality-for-an-even-fibonacci-sequence.html" title="Every sequence has c of x at most 0 3944 with equality for an even fibonacci sequence">R-every-sequence-has-c-of-x-at-most-0-3944-with-equality-for-an-even-fibonacci-sequence</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-the-two-dimensional-analogue-of-the-constant-alpha-for-sequences-in-the-unit-square.html" title="The two dimensional analogue of the constant alpha for sequences in the unit square">Q-the-two-dimensional-analogue-of-the-constant-alpha-for-sequences-in-the-unit-square</a></li>
+<li><a class="ref wl-P" href="../papers/P-1981_12_irregularities.html" title="On Irregularities of Distribution">P-1981_12_irregularities</a>, <a class="ref wl-R" href="../zk/R-three-gap-theorem.html" title="Three gap theorem">R-three-gap-theorem</a></li>
+</ul></li>
+<li><strong>Digits:</strong> <a class="ref wl-R" href="../zk/R-collapsing-a-number-to-one-digit-takes-at-most-two-steps-in-base-two-and-three-in-any-base.html" title="Collapsing a number to one digit takes at most two steps in base two and three in any base">R-collapsing-a-number-to-one-digit-takes-at-most-two-steps-in-base-two-and-three-in-any-base</a>, <a class="ref wl-P" href="../papers/P-2012-mis_17_bases.html" title="Collapsing numbers in bases 2, 3, and beyond">P-2012-mis_17_bases</a></li>
+<li><strong>PoA:</strong> <a class="ref wl-R" href="../zk/R-interchange-stable-schedules-within-two-minus-two-over-n-plus-one.html" title="Interchange stable schedules within two minus two over n plus one">R-interchange-stable-schedules-within-two-minus-two-over-n-plus-one</a>, <a class="ref wl-P" href="../papers/P-1972_05_packing_bounds.html" title="Bounds on multiprocessing anomalies and related packing algorithms">P-1972_05_packing_bounds</a></li>
+<li><strong>Hubs (a “Batch 37 additions” section in each):</strong> discrete-geometry, combinatorial-algorithms, power-residues-and-characters, combinatorial-probability, enumeration-and-binomial-identities, egyptian-fractions, complete-sequences, erdos-conjectures, extremal-and-structural-graph-theory, distribution-modulo-one, fibonacci-and-linear-recurrences, scheduling-and-worst-case-analysis</li>
+<li><strong>People:</strong> <a class="ref wl-A" href="../zk/A-butler-s.html" title="Steve Butler">A-butler-s</a>, <a class="ref wl-A" href="../zk/A-chung.html" title="Fan R. K. Chung">A-chung</a>, <a class="ref wl-A" href="../zk/A-diaconis.html" title="Persi Diaconis">A-diaconis</a>, <a class="ref wl-A" href="../zk/A-erdos.html" title="Paul Erdős">A-erdos</a>, <a class="ref wl-A" href="../zk/A-demaine.html" title="Erik D. Demaine">A-demaine</a>, <a class="ref wl-A" href="../zk/A-newman-dj.html" title="Donald J. Newman">A-newman-dj</a>, <a class="ref wl-A" href="../zk/A-hell.html" title="Pavol Hell">A-hell</a>, <a class="ref wl-A" href="../zk/A-guy.html" title="Richard K. Guy">A-guy</a>, <a class="ref wl-A" href="../zk/A-cooper-jn.html" title="Joshua N. Cooper">A-cooper-jn</a>, <a class="ref wl-A" href="../zk/A-galperin.html" title="Gregory Galperin">A-galperin</a>, <a class="ref wl-A" href="../zk/A-stong.html" title="Richard Stong">A-stong</a>, <a class="ref wl-A" href="../zk/A-melzak.html" title="Z. A. Melzak">A-melzak</a>, <a class="ref wl-A" href="../zk/A-gilbert-en.html" title="Edgar N. Gilbert">A-gilbert-en</a>, <a class="ref wl-A" href="../zk/A-pollak.html" title="Henry O. Pollak">A-pollak</a>, <a class="ref wl-A" href="../zk/A-jarnik.html" title="Vojtěch Jarník">A-jarnik</a>, <a class="ref wl-A" href="../zk/A-choquet.html" title="Gustave Choquet">A-choquet</a></li>
+</ul>
+<h2 id="candidate-links">Candidate links</h2>
+<p><strong>priority: high</strong></p>
+<ol type="1">
+<li><code>same-object</code> <a class="wl wl-R" href="../zk/R-interchange-stable-schedules-within-two-minus-two-over-n-plus-one.html" title="Interchange stable schedules within two minus two over n plus one">R-interchange-stable-schedules-within-two-minus-two-over-n-plus-one</a> ↔︎ <a class="wl wl-O" href="../zk/O-price-of-anarchy.html" title="Price of anarchy">O-price-of-anarchy</a>, plus <code>uncited-precedent</code> ← <a class="wl wl-P" href="../papers/P-2016_03_network-game.html" title="Anarchy Is Free in Network Creation">P-2016_03_network-game</a>.
+<ul>
+<li>Why it is plausibly decisive: a schedule that no single-task move improves is, by definition, a pure Nash equilibrium of the Koutsoupias–Papadimitriou load-balancing game.</li>
+<li>So Graham’s unpublished 1972 bound <span class="math inline">2-\frac2{n+1}</span> is exactly that game’s pure price of anarchy. The exhaustive checks give <span class="math inline">\frac43,\frac32</span> for <span class="math inline">m=2,3</span>.</li>
+<li>This is a 27-year priority point that only a literature check of Finn–Horowitz 1979 and Schuurman–Vredeveld can confirm or refute.</li>
+</ul></li>
+<li><code>answers</code> <a class="wl wl-R" href="../zk/R-edge-flipping-walk-has-eigenvalues-e-of-t-over-m.html" title="Edge flipping walk has eigenvalues e of t over m">R-edge-flipping-walk-has-eigenvalues-e-of-t-over-m</a> → <a class="wl wl-Q" href="../zk/Q-edge-flipping-on-complete-graphs-combinatorial-proof-of-f-n-k-and-extensions.html" title="Edge flipping on complete graphs combinatorial proof of f n k and extensions">Q-edge-flipping-on-complete-graphs-combinatorial-proof-of-f-n-k-and-extensions</a> (the spectrum).
+<ul>
+<li>Why it is plausibly decisive: <a class="ref wl-P" href="../papers/P-2015_02_flipping.html" title="Edge flipping in the complete graph">2015_02</a> lists the spectrum of edge flipping on <span class="math inline">K_n</span> as open. The 2012 theorem it cites gives eigenvalues <span class="math inline">e(T)/m</span> for every graph, and the traces of <span class="math inline">P^k</span> match for <span class="math inline">K_3</span>, <span class="math inline">K_4</span>.</li>
+<li>The open item is closed outright by the predecessor.</li>
+</ul></li>
+<li><code>could-apply-to</code> <a class="wl wl-R" href="../zk/R-unit-fractions-from-product-sequence-criterion.html" title="Unit fractions from product sequence criterion">R-unit-fractions-from-product-sequence-criterion</a> (<a class="ref wl-P" href="../papers/P-1964_01_unit_fractions.html" title="On Finite Sums of Unit Fractions">1964_01</a>) → <a class="wl wl-R" href="../zk/R-erdos-graham-unit-fractions-with-denominators-products-of-three-distinct-primes.html" title="Erdos graham unit fractions with denominators products of three distinct primes">R-erdos-graham-unit-fractions-with-denominators-products-of-three-distinct-primes</a> (squarefree rational case).
+<ul>
+<li>Why it is plausibly decisive: <a class="ref wl-P" href="../papers/P-2015_04_egyptian.html" title="Egyptian fractions with each denominator having three distinct prime divisors">2015_04</a> is 1964’s method specialised to integers, and it stops exactly at “very small rationals”. The 1964 criterion was built to handle every admissible rational at once, so checking its hypotheses for the multiplicative set of three-prime products is the natural route to the full 1980 claim.</li>
+</ul></li>
+</ol>
+<p><strong>other</strong></p>
+<ul>
+<li><code>corrects</code> (implicit) <a class="wl wl-P" href="../papers/P-2014_02_Steiner.html" title="On the History of the Euclidean Steiner Tree Problem">P-2014_02_Steiner</a> → <a class="wl wl-P" href="../papers/P-1985_09_euclidean_steiner.html" title="A New Bound for Euclidean Steiner Minimal Trees">P-1985_09_euclidean_steiner</a> — 2014 p.11 states the <span class="math inline">&lt;120°</span> condition missing from Claim 2 in 1985. A Graham paper names the caveat but does not apply it to Graham’s own proof.</li>
+<li><code>could-apply-to</code> <a class="wl wl-T" href="../zk/T-cutting-down-a-de-bruijn-cycle-by-a-finite-field-logarithm.html" title="Cutting down a de bruijn cycle by a finite field logarithm">T-cutting-down-a-de-bruijn-cycle-by-a-finite-field-logarithm</a> → <a class="wl wl-Q" href="../zk/Q-are-almost-all-combs-invalid-and-is-the-comb-index-unbounded.html" title="Are almost all combs invalid and is the comb index unbounded">Q-are-almost-all-combs-invalid-and-is-the-comb-index-unbounded</a> — through LFSRs, comb validity is a rank condition (probability ≈ 0.29) plus a local condition. That could refute the “almost all invalid” conjecture.</li>
+<li><code>partially-answers</code> <a class="wl wl-R" href="../zk/R-arithmetic-progression-combs-and-equal-circuit-decompositions-of-the-de-bruijn-graph.html" title="Arithmetic progression combs and equal circuit decompositions of the de bruijn graph">R-arithmetic-progression-combs-and-equal-circuit-decompositions-of-the-de-bruijn-graph</a> → <a class="wl wl-Q" href="../zk/Q-which-index-sets-admit-generalized-de-bruijn-cycles.html" title="Which index sets admit generalized de bruijn cycles">Q-which-index-sets-admit-generalized-de-bruijn-cycles</a>.</li>
+<li><code>special-case-of</code> <a class="ref wl-P" href="../papers/P-2014_03_combs.html" title="De Bruijn sequences with varying combs">2014_03</a> Theorem 8 step 1 → Cooper–Graham §3 ordinary index sets (rank criterion confirmed for all primitive polynomials of degree ≤8).</li>
+<li><code>partially-answers</code> <a class="wl wl-R" href="../zk/R-edge-flipping-on-the-complete-graph-stationary-law-and-asymptotics.html" title="Edge flipping on the complete graph stationary law and asymptotics">R-edge-flipping-on-the-complete-graph-stationary-law-and-asymptotics</a> → <a class="wl wl-Q" href="../zk/Q-concentration-and-extremal-patterns-of-the-edge-flipping-stationary-distribution.html" title="Concentration and extremal patterns of the edge flipping stationary distribution">Q-concentration-and-extremal-patterns-of-the-edge-flipping-stationary-distribution</a>.</li>
+<li><code>analogous-to</code> <a class="ref wl-P" href="../papers/P-2014_05_pairs.html" title="Unseparated pairs and fixed points in random permutations">2014_05</a> Foata bijection ↔︎ <a class="wl wl-R" href="../zk/R-drops-and-descents-of-permutations-are-equidistributed.html" title="Drops and descents of permutations are equidistributed">R-drops-and-descents-of-permutations-are-equidistributed</a> (same transformation, 1994 juggling papers).</li>
+<li><code>answers</code> (in part) <a class="wl wl-P" href="../papers/P-2015_04_egyptian.html" title="Egyptian fractions with each denominator having three distinct prime divisors">P-2015_04_egyptian</a> → <a class="wl wl-P" href="../papers/P-2013_03_Egyptian.html" title="Paul Erdős and Egyptian fractions">P-2013_03_Egyptian</a>’s “I’m still working on it!”.</li>
+<li><code>uses</code> <a class="ref wl-P" href="../papers/P-2015_04_egyptian.html" title="Egyptian fractions with each denominator having three distinct prime divisors">2015_04</a> → Olson 1968 (<a class="wl wl-Q" href="../zk/Q-largest-set-of-distinct-residues-mod-n-with-no-zero-subset-sum.html" title="Largest set of distinct residues mod n with no zero subset sum">Q-largest-set-of-distinct-residues-mod-n-with-no-zero-subset-sum</a>).</li>
+<li><code>partially-answers</code> <a class="wl wl-P" href="../papers/P-2016_01_discrepancy.html" title="On the discrepancy of circular sequences of reals">P-2016_01_discrepancy</a> → <a class="wl wl-Q" href="../zk/Q-the-two-dimensional-analogue-of-the-constant-alpha-for-sequences-in-the-unit-square.html" title="The two dimensional analogue of the constant alpha for sequences in the unit square">Q-the-two-dimensional-analogue-of-the-constant-alpha-for-sequences-in-the-unit-square</a> (Cassels <span class="math inline">2/7</span>).</li>
+<li><code>same-object</code> <a class="wl wl-P" href="../papers/P-2016_02_insert_and_add.html" title="Inserting Plus Signs and Adding">P-2016_02_insert_and_add</a> ↔︎ <a class="wl wl-P" href="../papers/P-2012-mis_17_bases.html" title="Collapsing numbers in bases 2, 3, and beyond">P-2012-mis_17_bases</a>.</li>
+</ul>
+<h2 id="answers-partial-answers-found">Answers / partial answers found</h2>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2015_04_egyptian.html" title="Egyptian fractions with each denominator having three distinct prime divisors">2015_04</a> proves the integer case of the 1980 announced three-prime theorem (R-erdos-graham-…). The rational case is still unpublished.</li>
+<li><a class="ref wl-P" href="../papers/P-2015_02_flipping.html" title="Edge flipping in the complete graph">2015_02</a> answers, for <span class="math inline">K_n</span>, the concentration question of <a class="ref wl-P" href="../papers/P-2012_01_flipping.html" title="Edge flipping in graphs">2012_01</a>. The spectrum it asks for was already in <a class="ref wl-P" href="../papers/P-2012_01_flipping.html" title="Edge flipping in graphs">2012_01</a>.</li>
+<li><a class="ref wl-P" href="../papers/P-2014_03_combs.html" title="De Bruijn sequences with varying combs">2014_03</a> answers the AP case of Cooper–Graham’s 2004 question in a range of parameters.</li>
+<li><a class="ref wl-P" href="../papers/P-2016_01_discrepancy.html" title="On the discrepancy of circular sequences of reals">2016_01</a> gives a lower bound <span class="math inline">2/7</span> (Cassels) for the 2-D analogue. Newman’s conjecture was already solved by <a class="ref wl-P" href="../papers/P-1981_12_irregularities.html" title="On Irregularities of Distribution">1981_12</a>, and 2016 restates that as its Theorem 2.</li>
+</ul>
+<h2 id="uncited-precedents">Uncited precedents</h2>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2014_02_Steiner.html" title="On the History of the Euclidean Steiner Tree Problem">2014_02</a> does not cite <a class="ref wl-P" href="../papers/P-1985_07_minimum_spanning_tree.html" title="On the History of the Minimum Spanning Tree Problem">1985_07</a> (the Graham–Hell MST history covers the same Jarník, Jarník–Kössler and Choquet sources, and Hell is thanked) or <a class="ref wl-P" href="../papers/P-1978_05_steiner_ladders.html" title="Steiner trees for ladders">1978_05</a>.</li>
+<li><a class="ref wl-P" href="../papers/P-2015_04_egyptian.html" title="Egyptian fractions with each denominator having three distinct prime divisors">2015_04</a> does not cite <a class="ref wl-P" href="../papers/P-1964_01_unit_fractions.html" title="On Finite Sums of Unit Fractions">1964_01</a> (the same clearing-denominators/completeness method) or <a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> (where the claim was printed).</li>
+<li><a class="ref wl-P" href="../papers/P-2016_03_network-game.html" title="Anarchy Is Free in Network Creation">2016_03</a> does not cite Graham’s own 1972 interchange bound, the earliest PoA-type bound in the corpus.</li>
+<li><a class="ref wl-P" href="../papers/P-2014_05_pairs.html" title="Unseparated pairs and fixed points in random permutations">2014_05</a> does not cite the 1994 juggling papers’ use of the Foata transformation.</li>
+<li><a class="ref wl-P" href="../papers/P-2014_03_combs.html" title="De Bruijn sequences with varying combs">2014_03</a> cites <a class="ref wl-P" href="../papers/P-2004_01_de_bruijn.html" title="Generalized de Bruijn Cycles">2004_01</a> but not its §3, of which its Theorem 8 step 1 is a special case.</li>
+</ul>
+<h2 id="same-problem-pairs">Same-problem pairs</h2>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2016_02_insert_and_add.html" title="Inserting Plus Signs and Adding">2016_02</a> = <a class="ref wl-P" href="../papers/P-2012-mis_17_bases.html" title="Collapsing numbers in bases 2, 3, and beyond">2012-mis_17</a> (journal vs G4G10). It cites it, and the G4G10 slips are fixed.</li>
+<li><a class="ref wl-P" href="../papers/P-2016_03_network-game.html" title="Anarchy Is Free in Network Creation">2016_03</a> = 2013_10 (journal vs conference). Lemma 8 dropped; constant 150 → 200.</li>
+<li><a class="ref wl-P" href="../papers/P-2016_01_discrepancy.html" title="On the discrepancy of circular sequences of reals">2016_01</a> and <a class="ref wl-P" href="../papers/P-2013_07_irregularities.html" title="A note on irregularities of distribution">2013_07</a> both revisit an old irregularities-of-distribution problem but are not the same problem (block separation vs. Warmus cells). Neither cites the other.</li>
+<li><a class="ref wl-P" href="../papers/P-2015_02_flipping.html" title="Edge flipping in the complete graph">2015_02</a> vs <a class="ref wl-P" href="../papers/P-2012_01_flipping.html" title="Edge flipping in graphs">2012_01</a>: the sequel asks for what the predecessor proved.</li>
+<li><a class="ref wl-P" href="../papers/P-2014_05_pairs.html" title="Unseparated pairs and fixed points in random permutations">2014_05</a> vs <a class="ref wl-P" href="../papers/P-2008_02_split_pairs.html" title="Enumerating split-pair arrangements">2008_02</a>: no connection; “pairs” in different senses.</li>
+</ul>
+<h2 id="problems-hit">Problems hit</h2>
+<ul>
+<li><code>contiguous_middle</code> (a bit-by-bit scan) and <span class="math inline">a(k)</span> with unmasked shifts were far too slow (minutes). I rewrote them with string search and masked shifts; the 15_04 block now takes 0.9 s.</li>
+<li>15_02 used integer <code>2**(negative)</code>, which produced a float and broke exact equality; fixed with <code>Fraction</code>. Theorem 6 at <span class="math inline">n=3000</span> underflowed, so it now uses log-sum-exp.</li>
+<li>The 16_02 exhaustive ranges were reduced (base 2 below <span class="math inline">2^{11}</span>, base 3 below <span class="math inline">3^8</span>) to keep the run under 30 s. Batch 36 covers larger ranges for the same theorem.</li>
+<li>A load-balancing search with job sizes up to 4 for <span class="math inline">m=3</span> did not reach <span class="math inline">\frac32</span> within its job-count limit; sizes <span class="math inline">\le3</span> with up to 6 jobs do (<span class="math inline">1,1,1,3,3,3</span>).</li>
+</ul>
+<h2 id="errata-found-by-reading">Errata found by reading</h2>
+<ul>
+<li><strong><a class="ref wl-P" href="../papers/P-2014_02_Steiner.html" title="On the History of the Euclidean Steiner Tree Problem">2014_02</a></strong>: Gergonne’s “thirteen” systems for eight points (an 1811 error reproduced without comment) should be 12 (dihedral classes of triangulations of the octagon). [reader-computation]</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2014_03_combs.html" title="De Bruijn sequences with varying combs">2014_03</a></strong>:
+<ul>
+<li>The number of comb classes for <span class="math inline">n=7</span> is 11763991, not 3136831 (Burnside). [reader-computation]</li>
+<li>Theorem 8 says “irreducible” where “primitive” is needed (<span class="math inline">x^4+x^3+x^2+x+1</span> has period 5). [reader-computation]</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2014_05_pairs.html" title="Unseparated pairs and fixed points in random permutations">2014_05</a></strong>:
+<ul>
+<li>Example 5.3 prints <span class="math inline">(3,4,1,9,8,10,3,5,6)</span> for <span class="math inline">(\ldots,10,2,5,6)</span>. [reader-computation]</li>
+<li>Remark 5.2 has <span class="math inline">P\{U_n=m\}</span> for <span class="math inline">P\{\#U_n=m\}</span>.</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2015_02_flipping.html" title="Edge flipping in the complete graph">2015_02</a></strong>: Corollary 3’s constant should be <span class="math inline">\sqrt{4-2\sqrt2}</span>, not <span class="math inline">4-2\sqrt2</span>. [reader-computation]</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2015_04_egyptian.html" title="Egyptian fractions with each denominator having three distinct prime divisors">2015_04</a></strong>:
+<ul>
+<li>p.6: “<span class="math inline">2\sigma_{n+3}(n+1)</span>” should be <span class="math inline">2\sigma_{n+2}(n+1)</span>.</li>
+<li>The “begin soon enough” step omits <span class="math inline">u_1</span>. It needs <span class="math inline">\sigma_{n+2}(n+1)\le\sigma_{n+3}(n+1)/6</span>, which holds, checked for <span class="math inline">5\le n&lt;120</span>.</li>
+<li><span class="math inline">\sigma&#39;_7(4)=340419</span> is the sum for <span class="math inline">p_2..p_8</span>; the printed definition gives 79891.</li>
+<li>“over one hundred million” terms for <span class="math inline">m=1</span> is the asymptotic formula; the proof itself uses at most 266916.</li>
+<li>The definition of <span class="math inline">a(k)</span> needs “squarefree”. [reader-computation]</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2015-pre_paperclip.html" title="Paperclip Graphs">pre_paperclip</a></strong>: the upper-bound chain uses <span class="math inline">C_{n+1}\le4^n/n^{3/2}</span>, which is false for <span class="math inline">n\ge3</span>. The conclusion holds via the exact count <span class="math inline">C_nC_{n+1}</span>. [reader-computation]</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2016_01_discrepancy.html" title="On the discrepancy of circular sequences of reals">2016_01</a></strong>:
+<ul>
+<li>The Claim’s “<span class="math inline">\le</span>” should be “<span class="math inline">\ge</span>”.</li>
+<li>“0.3801966” should be 0.381966.</li>
+<li>Theorem 2 has <span class="math inline">x_n</span> for <span class="math inline">x_m</span>.</li>
+<li>(13) “<span class="math inline">F_mF_{n-m}\ge F_{n-1}</span>” is false (<span class="math inline">F_2F_2&lt;F_3</span>); <span class="math inline">F_{n-2}</span> is meant. [reader-computation]</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2016_02_insert_and_add.html" title="Inserting Plus Signs and Adding">2016_02</a></strong>: none. The G4G10 errata recorded by batch 36 are corrected in this version.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2016_03_network-game.html" title="Anarchy Is Free in Network Creation">2016_03</a></strong>: none found.</li>
+</ul>
+<h2 id="most-interesting">Most interesting</h2>
+<ul>
+<li><strong>Graham proved a price-of-anarchy bound before the concept had a name.</strong> In 1972 he announced, unpublished, that a schedule no single move can improve is within <span class="math inline">2-\frac2{n+1}</span> of optimal, tight. Read with today’s vocabulary, that is the pure price of anarchy of load balancing on identical machines. In 2016 Graham published a price-of-anarchy paper (network creation), crediting Koutsoupias–Papadimitriou 1999 for the notion, with no link back to his own 1972 bound.</li>
+<li><strong>Two more cases where a paper misses its own lineage.</strong>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2015_02_flipping.html" title="Edge flipping in the complete graph">2015_02</a> lists the spectrum of edge flipping on <span class="math inline">K_n</span> as unknown, though the paper it cites as [2] computed it for all graphs.</li>
+<li>The 2014 Steiner history states, for Gergonne, the exact <span class="math inline">&lt;120°</span> condition that is missing from Claim 2 of the 1985 Steiner-ratio proof, written by one of its own authors.</li>
+</ul></li>
+<li><strong>The best footnote of the batch</strong> is in <a class="ref wl-P" href="../papers/P-2015_04_egyptian.html" title="Egyptian fractions with each denominator having three distinct prime divisors">2015_04</a>, on whether every squarefree rational has a three-prime representation: “One of the authors believes …, another author has doubts …, and the third author, already having looked in The BOOK at the answer, remains silent on this issue.” The third author is Erdős, deceased.</li>
+</ul></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

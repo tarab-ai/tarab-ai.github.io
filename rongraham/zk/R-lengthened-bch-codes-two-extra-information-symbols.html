@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lengthened bch codes two extra information symbols · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-lengthened-bch-codes-two-extra-information-symbols</span></p><h1>Lengthened bch codes two extra information symbols</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1969_06_BCH_codes.html">P-1969_06_BCH_codes</a></dd></dl><p><strong>Statement.</strong> (J. K. Wolf — not Graham’s.) Let <span class="math inline">H</span> be the parity-check matrix of a maximally redundant BCH code of length <span class="math inline">n=q^m-1</span> over <span class="math inline">GF(q)</span> with designed distance <span class="math inline">d</span> (<span class="math inline">d-1</span> rows of consecutive powers of a primitive element). Adjoining the two columns <span class="math inline">(1,0,\dots,0)^T</span> and <span class="math inline">(0,\dots,0,1)^T</span> gives a code of length <span class="math inline">n+2</span> with two more information symbols and minimum distance still at least <span class="math inline">d</span>. For <span class="math inline">m=1</span>: Reed–Solomon-type codes of length <span class="math inline">q+1</span> which are maximum-distance-separable; for <span class="math inline">d=3</span> they are perfect. Applications: §VII builds from the <span class="math inline">2\times(p+1)</span> matrix <span class="math inline">H&#39;</span> perfect single-error-correcting codes over <span class="math inline">GF(p)</span> for errors <span class="math inline">\pm1</span> (length <span class="math inline">(p^2-1)/2</span>, check matrix <span class="math inline">[H&#39;\ 2H&#39;\ \cdots\ \tfrac{p-1}2H&#39;]</span>) and for errors <span class="math inline">\pm1,\pm2</span> (length <span class="math inline">(p^2-1)/4</span>) when <span class="math inline">2^{2t}\equiv-1\pmod p</span> for some <span class="math inline">t</span>.</p>
+<p><strong>Context.</strong> Recorded so that the Appendix has its setting. [reader-computation] For <span class="math inline">p=5,7,11</span> and every <span class="math inline">d</span>, every <span class="math inline">d-1</span> columns of the lengthened matrix are independent; the <span class="math inline">\pm1</span> code for <span class="math inline">p=5</span> and the <span class="math inline">\pm1,\pm2</span> codes for eight primes <span class="math inline">p\le97</span> are perfect (every nonzero syndrome arises exactly once).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1969_06_BCH_codes.html" title="Adding Two Information Symbols to Certain Nonbinary BCH Codes and Some Applications">P-1969_06_BCH_codes</a> pp.2405–2418 [pdf 1–14] — introduced (main text, Wolf)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-partition-of-nonzero-residues-into-cosets-of-plus-minus-one-beta.html" title="Partition of nonzero residues into cosets of plus minus one beta">R-partition-of-nonzero-residues-into-cosets-of-plus-minus-one-beta</a> — the multipliers of the <span class="math inline">\pm1,\pm2</span> code are the representatives <span class="math inline">x_i</span>.</li>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-lee-metric.html" title="Lee metric">O-lee-metric</a> — the “other metric” of §VII.</li>
+<li><code>uncited-precedent</code> ← <a class="wl wl-P" href="../papers/P-1980_05_constant_weight.html" title="Lower bounds for constant weight codes">P-1980_05_constant_weight</a> — (batch 13) <a class="ref wl-P" href="../papers/P-1969_06_BCH_codes.html" title="Adding Two Information Symbols to Certain Nonbinary BCH Codes and Some Applications">1969_06</a> (Wolf, with the Graham–Wolf appendix) defines codes by power-sum parity checks <span class="math inline">\sum x_i\beta_i^j=0</span>; <a class="ref wl-P" href="../papers/P-1980_05_constant_weight.html" title="Lower bounds for constant weight codes">1980_05</a> Theorems 4 and 9 partition the words of weight <span class="math inline">w</span> by the values of <span class="math inline">\sum\beta_i</span>, <span class="math inline">\sum\beta_i^2</span> or of elementary symmetric functions of the support — the same checks, used to <em>partition</em> rather than to define one code. Not cited.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1969_06_BCH_codes.html">Adding Two Information Symbols to Certain Nonbinary BCH Codes and Some Applications</a></li><li><a class="wl wl-P" href="../papers/P-1980_05_constant_weight.html">Lower bounds for constant weight codes</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-coding-theory.html">Coding theory and finite geometry</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-03.html">Batch 03</a> · <a href="../method/batch-13.html">Batch 13</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ramsey p ideal · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-O">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="objects.html">Objects</a> · <span class="mono">O-ramsey-p-ideal</span></p><h1>Ramsey p ideal</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1979_05_ramsey_product.html">P-1979_05_ramsey_product</a></dd></dl><p><strong>Statement.</strong> (Graham–Spencer, <a class="ref wl-P" href="../papers/P-1979_05_ramsey_product.html" title="A general Ramsey product theorem">1979_05</a> p.137 [pdf 1].) Let <span class="math inline">U</span> be a set. A family <span class="math inline">\mathcal F</span> of finite subsets of <span class="math inline">U</span> is <strong>Ramsey</strong> if for every <span class="math inline">r&lt;\infty</span> and every <span class="math inline">\chi:U\to[1,r]</span> some <span class="math inline">F\in\mathcal F</span> is homogeneous (<span class="math inline">F\subseteq\chi^{-1}(i)</span> for some <span class="math inline">i</span>) — “no partition of <span class="math inline">U</span> into finitely many parts can split every <span class="math inline">F\in\mathcal F</span>”. Given an arbitrary map <span class="math inline">P:U\times U\to U</span>, extended to subsets by <span class="math inline">P(X,Y)=\{P(x,y)\}</span>, <span class="math inline">\mathcal F</span> is a <strong><span class="math inline">P</span>-ideal</strong> of <span class="math inline">U</span> if <span class="math display">F\in\mathcal F\ \Longrightarrow\ P(F,u)\in\mathcal F\ \text{and}\ P(u,F)\in\mathcal F\quad\text{for all }u\in U.</span></p>
+<p><strong>Examples.</strong> <span class="math inline">U=E^n</span>, <span class="math inline">P=+</span>: the sets similar (or homothetic) to a fixed finite <span class="math inline">C</span> — Ramsey by Gallai’s theorem. <span class="math inline">U=\mathbb Z^+</span>, <span class="math inline">P=\times</span>: the solution sets of a fixed homogeneous linear system that is regular in Rado’s sense. [reader’s inference] <span class="math inline">U=\bigcup_nE^n</span>, <span class="math inline">P=+</span>: the congruent copies of a fixed Ramsey configuration (<a class="wl wl-O" href="../zk/O-euclidean-ramsey-property.html" title="Euclidean ramsey property">O-euclidean-ramsey-property</a>). <span class="math inline">U</span> = words over an alphabet, <span class="math inline">P</span> = concatenation: the combinatorial lines of a fixed dimension (Hales–Jewett).</p>
+<p><strong>Remark.</strong> The notion strips a Ramsey theorem down to two properties — partition-regularity and invariance under a “translation” structure — and is thus the minimal setting of the product argument. Compare the far heavier axiomatics of <a class="wl wl-O" href="../zk/O-ramsey-property-of-a-category-with-ranked-subobjects.html" title="Ramsey property of a category with ranked subobjects">O-ramsey-property-of-a-category-with-ranked-subobjects</a> (<a class="ref wl-P" href="../papers/P-1972_09_ramsey_categories.html" title="Ramsey&#x27;s Theorem for a Class of Categories">1972_09</a>), built for the <em>induction</em> that proves Ramsey theorems; this one is built for <em>combining</em> them.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1979_05_ramsey_product.html" title="A general Ramsey product theorem">P-1979_05_ramsey_product</a> p.137 [pdf 1] — defined</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> ← <a class="wl wl-R" href="../zk/R-ramsey-product-theorem-one-class-meets-every-ramsey-ideal.html" title="Ramsey product theorem one class meets every ramsey ideal">R-ramsey-product-theorem-one-class-meets-every-ramsey-ideal</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-O" href="../zk/O-ramsey-property-of-a-category-with-ranked-subobjects.html" title="Ramsey property of a category with ranked subobjects">O-ramsey-property-of-a-category-with-ranked-subobjects</a> — two abstractions of “Ramsey” by Graham, seven years apart, of opposite weight.</li>
+<li><code>generalizes</code> → <a class="wl wl-O" href="../zk/O-euclidean-ramsey-property.html" title="Euclidean ramsey property">O-euclidean-ramsey-property</a> — a Ramsey configuration gives a Ramsey ideal under translation.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1979_05_ramsey_product.html">A general Ramsey product theorem</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-ramsey-theory.html">Ramsey theory</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-ramsey-product-theorem-one-class-meets-every-ramsey-ideal.html">R-ramsey-product-theorem-one-class-meets-every-ramsey-ideal</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">2</span></h3><ul><li><a class="wl wl-O" href="../zk/O-euclidean-ramsey-property.html">O-euclidean-ramsey-property</a></li><li><a class="wl wl-O" href="../zk/O-ramsey-property-of-a-category-with-ranked-subobjects.html">O-ramsey-property-of-a-category-with-ranked-subobjects</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

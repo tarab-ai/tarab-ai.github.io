@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charging unit squares to their pinwheel neighbours · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-T">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="techniques.html">Techniques</a> · <span class="mono">T-charging-unit-squares-to-their-pinwheel-neighbours</span></p><h1>Charging unit squares to their pinwheel neighbours</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1982_04_tiling.html">P-1982_04_tiling</a></dd></dl><p><strong>Statement.</strong> To bound the number of small tiles in a constrained tiling, let each smallest tile (unit square <span class="math inline">U</span>) send “influence” to its neighbours by a local rule, and bound (i) from below what each <span class="math inline">U</span> sends in total, (ii) from above what each tile <span class="math inline">A</span> can receive as a function of its area. Summing over the tiling gives a linear inequality among the numbers <span class="math inline">n_i</span> of tiles of area <span class="math inline">i</span>.</p>
+<p><strong>In <a class="ref wl-P" href="../papers/P-1982_04_tiling.html" title="Tiling Rectangles with Rectangles">1982_04</a></strong> (p.289 [pdf 4]). In a simple tiling the four neighbours <span class="math inline">A,B,C,D</span> of a unit square form a pinwheel; <span class="math inline">B</span> is the <em>next neighbour</em> of <span class="math inline">A</span>, etc. Rules:</p>
+<ul>
+<li>area <span class="math inline">A=2</span>: <span class="math inline">\nu_U(A)=\frac12</span>;</li>
+<li>area <span class="math inline">A&gt;2</span> and area <span class="math inline">B=2</span>: <span class="math inline">\nu_U(A)=\frac72</span>;</li>
+<li>area <span class="math inline">A&gt;2</span> and area <span class="math inline">B&gt;2</span>: <span class="math inline">\nu_U(A)=\frac54</span>.</li>
+</ul>
+<p><span class="math inline">\nu(A)=\sum_U\nu_U(A)</span>. Since not all four neighbours are dominoes (that would be the <span class="math inline">3\times3</span> pinwheel), <span class="math inline">\nu_U(A)+\nu_U(B)+\nu_U(C)+\nu_U(D)\ge5</span> (the cases: one large neighbour <span class="math inline">\frac32+\frac72</span>; four large <span class="math inline">4\cdot\frac54</span>). <strong>Lemma</strong>: <span class="math inline">\nu(A)\le1,\ 7,\ 7,\ 14</span> for area <span class="math inline">A=2,\ 3,\ 4,\ {&gt;}4</span> — because a domino has at most two unit neighbours, unit neighbours sit at the corners of <span class="math inline">A</span> (“two neighbors of <span class="math inline">A</span> which are unit squares cannot have a corner of <span class="math inline">A</span> in common”), hence at most four. The constants are chosen so that <span class="math inline">1,7,7,14\le6i-11</span> with equality at <span class="math inline">i=2,3</span>.</p>
+<p><strong>Why it works.</strong> The weights are tuned so that the extremal local picture (a unit square with three dominoes and one <span class="math inline">1\times3</span>) is tight in both inequalities at once; the rule’s dependence on the <em>next</em> neighbour is what lets a <span class="math inline">1\times3</span> pay <span class="math inline">\frac72</span> only when the configuration around it is the extremal one. [reader’s inference] This is a discharging argument in the sense later standard in graph colouring, and the same “pay / be paid” bookkeeping as the bin-packing weighting functions.</p>
+<p>[reader-computation <code>check_82_04</code>] Rules, inequality (1) and the Lemma verified on all simple tilings of small integer rectangles; maximal <span class="math inline">\nu(A)</span> observed <span class="math inline">1,7,7,\frac{29}4</span>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1982_04_tiling.html" title="Tiling Rectangles with Rectangles">P-1982_04_tiling</a> pp.288–290 [pdf 3–5]</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-weighting-function-and-conservation-of-payments.html" title="Weighting function and conservation of payments">T-weighting-function-and-conservation-of-payments</a> — weights with a lower bound per “demand” and an upper bound per “supplier”, constants fitted to the extremal configuration.</li>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-golomb-jewett-fault-line-counting-argument.html" title="Golomb jewett fault line counting argument">T-golomb-jewett-fault-line-counting-argument</a> — the fault-free chapter’s double count (lines must be cut, each tile cuts one line) is the degenerate case with all weights 1.</li>
+<li><code>could-apply-to</code> → <a class="wl wl-Q" href="../zk/Q-simple-tilings-in-three-or-more-dimensions.html" title="Simple tilings in three or more dimensions">Q-simple-tilings-in-three-or-more-dimensions</a> — the same local accounting around unit cubes is the obvious first attempt; untested.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1982_04_tiling.html">Tiling Rectangles with Rectangles</a></li><li><a class="wl wl-P" href="../papers/P-2008_08_floorplanning.html">3-D Floorplanning Using Labeled Tree and Dual Sequences</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-discrete-geometry.html">Discrete and extremal geometry</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-average-area-of-the-elements-of-a-simple-tiling-exceeds-eleven-sixths.html">R-average-area-of-the-elements-of-a-simple-tiling-exceeds-eleven-sixths</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-weighting-function-and-conservation-of-payments.html">T-weighting-function-and-conservation-of-payments</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-simple-tilings-in-three-or-more-dimensions.html">Q-simple-tilings-in-three-or-more-dimensions</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-16.html">Batch 16</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

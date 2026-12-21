@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Largest excess g k n in integral ratios n factorial over a product of k factorials · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-largest-excess-g-k-n-in-integral-ratios-n-factorial-over-a-product-of-k-factorials</span></p><h1>Largest excess g k n in integral ratios n factorial over a product of k factorials</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">P-1980_11_number_theory</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus (as of 1980_11)</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> pp.77–78 [pdf 73–74], §8.) “It is easy to show that if <span class="math inline">\frac{n!}{a_1!a_2!}</span> is an integer then we must have <span class="math display">a_1+a_2&lt;n+c\log n</span> (although the best value of <span class="math inline">c</span> is not known). For a fixed <span class="math inline">k</span>, define <span class="math inline">g_k(n)</span> to be the largest integer so that for some <span class="math inline">a_i</span> with <span class="math inline">n+g_k(n)=a_1+\dots+a_k</span>, <span class="math inline">n!/(a_1!\cdots a_k!)</span> is an integer. Again, it is easy to show that <span class="math display">g_k(n)&lt;c_k\log n</span> although the best value of <span class="math inline">c_k</span> is unknown. Can one show that <span class="math display">\sum_{n=1}^xg_k(n)/x\log x\to c_k\ ?</span> In fact, it is no doubt true that <span class="math inline">g_k(n)=c_k\log x+o(\log x)</span> for almost all <span class="math inline">n&lt;x</span> but we have not proved this.</p>
+<p>If we disregard the small primes then the situation probably changes. For example, is it true that we can find <span class="math display">a_1+a_2&gt;n+d_r\log n</span> with <span class="math inline">d_r\to\infty</span> as <span class="math inline">r\to\infty</span> so that <span class="math display">\frac{n!\,2^n\cdot3^n\cdots p_r^n}{a_1!\,a_2!}</span> is an integer?”</p>
+<p><strong>Context.</strong> The last question is question 1 of <a class="wl wl-Q" href="../zk/Q-integral-factorial-ratios-with-large-excess.html" title="Integral factorial ratios with large excess">Q-integral-factorial-ratios-with-large-excess</a> (<a class="ref wl-P" href="../papers/P-1975_03_prime_factors.html" title="On the prime factors of $\binom{2n}{n}$">1975_03</a>, pp.90–91) in a sharper form: multiplying by <span class="math inline">(2\cdot3\cdots p_r)^n</span> removes the constraint at the first <span class="math inline">r</span> primes. The questions about <span class="math inline">g_k</span>, its average and its normal order are new here.</p>
+<p>[reader-computation <code>check_80_11_g2</code>] With <span class="math inline">1\le a_1\le a_2&lt;n</span>: the mean of <span class="math inline">g_2(n)/\log n</span> is <span class="math inline">0.903</span> over <span class="math inline">100\le n\le200</span> and <span class="math inline">0.963</span> over <span class="math inline">200\le n\le400</span> (one-off: <span class="math inline">0.797</span> over <span class="math inline">50..100</span>, <span class="math inline">1.010</span> over <span class="math inline">400..700</span>; largest value <span class="math inline">g_2=10</span> at <span class="math inline">n=416,652</span>). The ratio is still drifting upward at this range, so the data do not yet show the constant <span class="math inline">c_2</span>.</p>
+<p><strong>Origin in the corpus.</strong> <a class="wl wl-P" href="../papers/P-1975_03_prime_factors.html" title="On the prime factors of $\binom{2n}{n}$">P-1975_03_prime_factors</a> pp.90–91: “an old result of P. Erdős” <span class="math inline">a+b&lt;n+c\log n</span>, and the small-primes question. The monograph cites no source here.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> pp.77–78 [pdf 73–74] — stated (§8)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>generalizes</code> → <a class="wl wl-Q" href="../zk/Q-integral-factorial-ratios-with-large-excess.html" title="Integral factorial ratios with large excess">Q-integral-factorial-ratios-with-large-excess</a> — <span class="math inline">k</span> factorials in the denominator, average and normal order of the excess; the small-primes question restated with <span class="math inline">d_r\to\infty</span>.</li>
+<li><code>uses</code> → <a class="wl wl-T" href="../zk/T-carry-free-addition-criterion-for-binomials-mod-p.html" title="Carry free addition criterion for binomials mod p">T-carry-free-addition-criterion-for-binomials-mod-p</a> — Legendre: <span class="math inline">v_p(n!)=(n-s_p(n))/(p-1)</span>; the excess is bounded by digit sums in each base.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-integral-factorial-ratios-with-large-excess.html">Q-integral-factorial-ratios-with-large-excess</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

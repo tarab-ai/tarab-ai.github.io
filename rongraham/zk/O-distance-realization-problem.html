@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distance realization problem · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-O">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="objects.html">Objects</a> · <span class="mono">O-distance-realization-problem</span></p><h1>Distance realization problem</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2001_03_internet_tomography.html">P-2001_03_internet_tomography</a></dd></dl><p><strong>Definition.</strong> (Hakimi–Yau 1965; Chung–Garrett–Graham–Shallcross 2001.) Given a distance matrix <span class="math inline">D</span> on a terminal set <span class="math inline">S</span>, a <em>realization</em> is a weighted graph <span class="math inline">G\supseteq S</span>, possibly with extra (Steiner) nodes, with <span class="math inline">d_G(u,v)=D(u,v)</span> on <span class="math inline">S</span>. Its <em>length</em> is the total edge weight. Variants:</p>
+<ul>
+<li><em>weak</em> realization: <span class="math inline">d_G\ge D</span> on <span class="math inline">S</span>; the optimum is a tree with at most <span class="math inline">|S|-2</span> Steiner nodes;</li>
+<li><em>rooted weak</em>: exact distances from a root <span class="math inline">v^*</span>, lower bounds elsewhere;</li>
+<li><em>strong tree realization</em>: <span class="math inline">D</span> is a tree metric.</li>
+</ul>
+<p><strong>Facts.</strong> Optimal realization is unstable under perturbation (factor <span class="math inline">|S|/8</span>). Weak and rooted weak realization are NP-complete. The MST is a <span class="math inline">(2-2/n)</span>-approximation for weak realization. A tree metric has a unique minimal weak realization (<a class="ref wl-P" href="../papers/P-2001_03_internet_tomography.html" title="Distance Realization Problems with Applications to Internet Tomography">2001_03</a>).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2001_03_internet_tomography.html" title="Distance Realization Problems with Applications to Internet Tomography">P-2001_03_internet_tomography</a> pp.432–448 — introduced</li>
+<li><a class="wl wl-P" href="../papers/P-2006_09_reduction.html" title="Timing Model Reduction for Hierarchical Timing Analysis">P-2006_09_reduction</a> — cited ([4]) for distance-matrix realization; the timing model is a max-plus realization with Steiner vertices, minimizing edges (batch 32)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-O" href="../zk/O-steiner-minimal-tree.html" title="Steiner minimal tree">O-steiner-minimal-tree</a> — a shortest network through given terminals with free Steiner points. Here the constraint is on distances, not connectivity.</li>
+<li><code>analogous-to</code> → <a class="wl wl-O" href="../zk/O-addressing-number-of-a-graph.html" title="Addressing number of a graph">O-addressing-number-of-a-graph</a> — the other Bell Labs–Telcordia question in the corpus that starts from a network’s distance matrix.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>contributes</code> ← <a class="wl wl-P" href="../papers/P-2001_03_internet_tomography.html" title="Distance Realization Problems with Applications to Internet Tomography">P-2001_03_internet_tomography</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2001_03_internet_tomography.html">Distance Realization Problems with Applications to Internet Tomography</a></li><li><a class="wl wl-P" href="../papers/P-2006_09_reduction.html">Timing Model Reduction for Hierarchical Timing Analysis</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">2</span></h3><ul><li><a class="wl wl-H" href="../zk/H-combinatorial-algorithms.html">Combinatorial algorithms and generation</a></li><li><a class="wl wl-H" href="../zk/H-graph-distance-matrices-and-addressing.html">Graph distance matrices and addressing</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-weak-distance-realization-is-np-complete-and-the-mst-is-a-two-approximation.html">R-weak-distance-realization-is-np-complete-and-the-mst-is-a-two-approximation</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-replacing-a-biclique-by-a-star-through-a-steiner-vertex.html">T-replacing-a-biclique-by-a-star-through-a-steiner-vertex</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">2</span></h3><ul><li><a class="wl wl-O" href="../zk/O-addressing-number-of-a-graph.html">O-addressing-number-of-a-graph</a></li><li><a class="wl wl-O" href="../zk/O-steiner-minimal-tree.html">O-steiner-minimal-tree</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-28.html">Batch 28</a> · <a href="../method/batch-32.html">Batch 32</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

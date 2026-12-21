@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Splitting algorithm can be worse by log over loglog · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-splitting-algorithm-can-be-worse-by-log-over-loglog</span></p><h1>Splitting algorithm can be worse by log over loglog</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1974_03_splitting.html">P-1974_03_splitting</a></dd></dl><p><strong>Statement.</strong> (Garey–Graham 1974, Theorem 1, p.350 [pdf 4].) Let <span class="math inline">R^*(M)</span> be the maximum of <span class="math inline">K^*/K_0</span> over all <a class="wl wl-O" href="../zk/O-binary-identification-problem.html" title="Binary identification problem">O-binary-identification-problem</a>s with at most <span class="math inline">M</span> equiprobable objects (<span class="math inline">K^*</span> = cost of the <em>best</em> splitting procedure). For <span class="math inline">M&gt;2</span>, <span class="math display">R^*(M)&gt;\frac1{10}\left[\frac{\log_2M}{\log_2\log_2M}\right].</span> Moreover (p.352 [pdf 6]) for infinitely many <span class="math inline">M</span> there are problems with <span class="math inline">K^*=K_0=\log_2M</span> and worst splitting cost <span class="math inline">K&#39;</span> with <span class="math inline">K&#39;/K_0&gt;\frac14\frac{\log_2M}{\log_2\log_2M}</span>.</p>
+<p><strong>The problem <span class="math inline">P(m,n)</span></strong>, <span class="math inline">m&lt;n</span>. Objects: all binary <span class="math inline">n</span>-tuples <span class="math inline">(b_1,\dots,b_n)</span>, <span class="math inline">M&#39;=2^n</span>.</p>
+<ul>
+<li>Type <span class="math inline">A</span> tests <span class="math inline">T_A(d_1,\dots,d_j)</span>, for <span class="math inline">j\in\{0,m,2m,\dots,[n/m]m,n\}</span> and all <span class="math inline">d</span>: the <span class="math inline">2^{n-j}</span> objects with <span class="math inline">b_i=d_i</span>, <span class="math inline">i\le j</span>.</li>
+<li>Type <span class="math inline">B</span> tests <span class="math inline">T_B(d_k,\dots,d_n)</span>, <span class="math inline">1\le k\le n-m</span>: the <span class="math inline">2^{k-1}</span> objects with <span class="math inline">b_i=d_i</span>, <span class="math inline">k\le i\le n</span>. The procedure using only <span class="math inline">B</span> tests costs <span class="math inline">K_B=2^m+n-m-\frac12-\frac1{2^{m+1}}</span>. The splitting algorithm uses only <span class="math inline">A</span> tests and costs <span class="math display">K_A=s\cdot\frac{(2^m-1)(2^{m-1}+1)}{2^m}+\frac{(2^u-1)(2^{u-1}+1)}{2^u},\qquad n=sm+u,\ 0\le u&lt;m.</span> With <span class="math inline">n=[\log_2M]</span>, <span class="math inline">m=[\log_2n]-1</span>: <span class="math inline">R^*(M)\ge K_A/K_B\ge\frac{s}{2(1+n2^{-m})}&gt;\frac s{10}</span>.</li>
+</ul>
+<p>[reader-computation] <span class="math inline">K_A</span> equals the cost of the splitting algorithm under all tie-breakings, and <span class="math inline">K_B</span> the cost of the <span class="math inline">B</span>-procedure, for <span class="math inline">(m,n)=(1,3),(1,4),(2,3),(2,4),(2,5),(3,4),(2,6),(3,6),(3,7)</span>; for <span class="math inline">n\le4</span> the optimum is <span class="math inline">K_A</span> itself. <span class="math inline">K_A&gt;K_B</span> first at <span class="math inline">n=12</span>. Asymptotically <span class="math inline">K_A/K_B</span> is between <span class="math inline">0.117</span> and <span class="math inline">0.182</span> times <span class="math inline">n/\log_2n</span>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1974_03_splitting.html" title="Performance bounds on the splitting algorithm for binary testing">P-1974_03_splitting</a> pp.350–352 [pdf 4–6] — proved (proof simplified by R. L. Rivest)</li>
+<li><a class="wl wl-P" href="../papers/P-1972_05_packing_bounds.html" title="Bounds on multiprocessing anomalies and related packing algorithms">P-1972_05_packing_bounds</a> — announced in advance as reference [14] (batch 05 note)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-binary-identification-problem.html" title="Binary identification problem">O-binary-identification-problem</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-critical-path-rule-can-approach-two-minus-one-over-n.html" title="Critical path rule can approach two minus one over n">R-critical-path-rule-can-approach-two-minus-one-over-n</a> — a natural priority rule that does no better than the trivial bound; here the “information gain” rule has no constant bound at all.</li>
+<li><code>partially-answers</code> → <a class="wl wl-Q" href="../zk/Q-how-bad-can-the-splitting-algorithm-be.html" title="How bad can the splitting algorithm be">Q-how-bad-can-the-splitting-algorithm-be</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1974_03_splitting.html">Performance bounds on the splitting algorithm for binary testing</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">2</span></h3><ul><li><a class="wl wl-H" href="../zk/H-combinatorial-algorithms.html">Combinatorial algorithms and generation</a></li><li><a class="wl wl-H" href="../zk/H-scheduling-and-worst-case-analysis.html">Scheduling and worst-case analysis of heuristics</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-how-bad-can-the-splitting-algorithm-be.html">Q-how-bad-can-the-splitting-algorithm-be</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-binary-identification-problem.html">O-binary-identification-problem</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">2</span></h3><ul><li><a class="wl wl-A" href="../zk/A-garey.html">Michael R. Garey</a></li><li><a class="wl wl-A" href="../zk/A-rivest.html">Ronald L. Rivest</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

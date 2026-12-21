@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch 34 log — 2009–2010: optimal jumping, Ramsey on the n-cube, multiplex juggling, majority with liars, a symmetrical Eulerian identity, bounded-drop descents, irreducible Apollonian configurations, ordered-card shuffling, Beatty inverse problems, lattice-triangle tilings · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a class="here" href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#papers-read">Papers read</a></li><li class="l2"><a href="#notes-created-45">Notes created (45)</a></li><li class="l2"><a href="#notes-extended-append-only-lines-tagged-batch-34">Notes extended (append-only; lines tagged “(batch 34)”)</a></li><li class="l2"><a href="#candidate-links">Candidate links</a></li><li class="l3"><a href="#priority-high-three-could-apply-to"><code>priority: high</code> (three <code>could-apply-to</code>)</a></li><li class="l3"><a href="#uncited-precedent"><code>uncited-precedent</code></a></li><li class="l3"><a href="#other-could-apply-to">Other <code>could-apply-to</code></a></li><li class="l3"><a href="#same-object-same-object-partially-answers"><code>same-object</code> / <code>same-object?</code> / <code>partially-answers</code></a></li><li class="l2"><a href="#confirmations-of-earlier-readers-findings">Confirmations of earlier readers’ findings</a></li><li class="l2"><a href="#errata-found-by-reading-readers-own-may-be-known">Errata found by reading (reader’s own; may be known)</a></li><li class="l2"><a href="#published-errata">Published errata</a></li><li class="l2"><a href="#problems-hit">Problems hit</a></li><li class="l2"><a href="#most-interesting-thing-in-this-batch">Most interesting thing in this batch</a></li></ol></details></nav><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Method</a> · <span class="mono">zk/_log/batch-34.md</span></p><h1>Batch 34 log — 2009–2010: optimal jumping, Ramsey on the n-cube, multiplex juggling, majority with liars, a symmetrical Eulerian identity, bounded-drop descents, irreducible Apollonian configurations, ordered-card shuffling, Beatty inverse problems, lattice-triangle tilings</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p>
+<p>reader_model: opus-5.5</p>
+<p><strong>Checks file.</strong> Computations are in <code><a class="ref" href="../code/batch-34-checks.html">_log/batch-34-checks.py</a></code>. It needs only plain <code>python3</code> and the standard library, and runs clean in about 21 s.</p>
+<ul>
+<li>Blocks: <code>09_04</code>, <code>10_01</code>, <code>10_03</code>, <code>10_04</code>, <code>10_05</code>, <code>10_06</code>, <code>10_07</code>, <code>10_08</code>, <code>10_09</code>, <code>10_10</code>.</li>
+<li>To run one block: <code>python3 <a class="ref" href="../code/batch-34-checks.html">batch-34-checks.py</a> 10_08</code>.</li>
+</ul>
+<p><strong>Scratch scripts</strong> (session scratchpad, outside the repo; cited in notes where used): <code>b34_jump2d.py</code> (finite-<span class="math inline">N</span> jump DP), <code>b34_interlace.py</code> (<a class="ref wl-P" href="../papers/P-2009_04_opt_jump.html" title="Optimal jumping patterns">2009_04</a> Conjecture 1), <code>b34_cube_sat.py</code> / <code>b34_cube4.py</code> / <code>b34_cube4b.py</code> (<a class="ref wl-P" href="../papers/P-2010_01_cube.html" title="Some Ramsey-type results for the n-cube">2010_01</a> colourings; the <span class="math inline">Q_6</span> 4-cycle WalkSAT), <code>b34_mult2.py</code> (multiplex maximising states), <code>b34_liar.py</code> (adaptive liar game to <span class="math inline">n=7</span>), <code>b34_beatty.py</code> (Problem 1 search), <code>b34_zk.py</code> (append-only note helper).</p>
+<h2 id="papers-read">Papers read</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>id</th>
+<th>depth</th>
+<th>notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2009_04_opt_jump.html" title="Optimal jumping patterns">2009_04_opt_jump</a></td>
+<td>deep</td>
+<td>preprint; the jump-ratio window <span class="math inline">[\sqrt2,\frac{19}4)</span>; earliest of the key-tree/jumping trio</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2010_01_cube.html" title="Some Ramsey-type results for the n-cube">2010_01_cube</a></td>
+<td>deep</td>
+<td>JCTA note; popular-colour iteration on <span class="math inline">D(n)</span>; self-crossing paths</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2010_03_multiplex.html" title="Enumerating (multiplex) juggling sequences">2010_03_multiplex</a></td>
+<td>deep</td>
+<td>multiplex juggling transfer matrix; open list</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2010_04_liar.html" title="How to play the majority game with a liar">2010_04_liar</a></td>
+<td>deep</td>
+<td>our copy = 2007 Elsevier preprint; conference version <code>2007_06_liars</code> skimmed (<code>duplicate_of</code>)</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2010_05_euler.html" title="A symmetrical Eulerian identity">2010_05_euler</a></td>
+<td>deep</td>
+<td>Chung–Graham–Knuth; three proofs</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2010_06_bubble.html" title="Descent polynomials for permutations with bounded drop size">2010_06_bubble</a></td>
+<td>deep</td>
+<td>plus the authors’ errata sheet <code><a class="ref wl-P" href="../papers/P-2010_06_bubble.html" title="Descent polynomials for permutations with bounded drop size">2010_06_errata</a></code> (sources/other/)</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2010_07_irreducible.html" title="Irreducible Apollonian configurations and packings">2010_07_irreducible</a></td>
+<td>deep</td>
+<td>formulas checked against the PDF and by computation</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2010_08_shuffling.html" title="Shuffling with ordered cards">2010_08_shuffling</a></td>
+<td>deep</td>
+<td>Appendix (p.138) is OCR; Figures not in text</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2010_09_beatty.html" title="Can You Hear the Shape of a Beatty Sequence?">2010_09_beatty</a></td>
+<td>deep</td>
+<td>arXiv 0809.0004</td>
+</tr>
+<tr>
+<td><a class="ref wl-P" href="../papers/P-2010_10_lattice.html" title="Tiling polygons with lattice triangles">2010_10_lattice</a></td>
+<td>deep</td>
+<td>preprint dated July 17, 2009</td>
+</tr>
+</tbody>
+</table>
+<h2 id="notes-created-45">Notes created (45)</h2>
+<ul>
+<li><strong>papers (10):</strong> <a class="ref wl-P" href="../papers/P-2009_04_opt_jump.html" title="Optimal jumping patterns">P-2009_04_opt_jump</a>, <a class="ref wl-P" href="../papers/P-2010_01_cube.html" title="Some Ramsey-type results for the n-cube">P-2010_01_cube</a>, <a class="ref wl-P" href="../papers/P-2010_03_multiplex.html" title="Enumerating (multiplex) juggling sequences">P-2010_03_multiplex</a>, <a class="ref wl-P" href="../papers/P-2010_04_liar.html" title="How to play the majority game with a liar">P-2010_04_liar</a>, <a class="ref wl-P" href="../papers/P-2010_05_euler.html" title="A symmetrical Eulerian identity">P-2010_05_euler</a>, <a class="ref wl-P" href="../papers/P-2010_06_bubble.html" title="Descent polynomials for permutations with bounded drop size">P-2010_06_bubble</a>, <a class="ref wl-P" href="../papers/P-2010_07_irreducible.html" title="Irreducible Apollonian configurations and packings">P-2010_07_irreducible</a>, <a class="ref wl-P" href="../papers/P-2010_08_shuffling.html" title="Shuffling with ordered cards">P-2010_08_shuffling</a>, <a class="ref wl-P" href="../papers/P-2010_09_beatty.html" title="Can You Hear the Shape of a Beatty Sequence?">P-2010_09_beatty</a>, <a class="ref wl-P" href="../papers/P-2010_10_lattice.html" title="Tiling polygons with lattice triangles">P-2010_10_lattice</a></li>
+<li><strong>results (11):</strong>
+<ul>
+<li><a class="ref wl-R" href="../zk/R-optimal-jump-ratios-for-the-rekeying-cost-lie-between-root-two-and-nineteen-quarters.html" title="Optimal jump ratios for the rekeying cost lie between root two and nineteen quarters">R-optimal-jump-ratios-for-the-rekeying-cost-lie-between-root-two-and-nineteen-quarters</a></li>
+<li><a class="ref wl-R" href="../zk/R-monochromatic-binary-trees-and-self-crossing-paths-in-coloured-cube-diagonals.html" title="Monochromatic binary trees and self crossing paths in coloured cube diagonals">R-monochromatic-binary-trees-and-self-crossing-paths-in-coloured-cube-diagonals</a></li>
+<li><a class="ref wl-R" href="../zk/R-corners-in-small-sumset-products-partial-hales-jewett-lines-and-geometric-progressions.html" title="Corners in small sumset products partial hales jewett lines and geometric progressions">R-corners-in-small-sumset-products-partial-hales-jewett-lines-and-geometric-progressions</a></li>
+<li><a class="ref wl-R" href="../zk/R-multiplex-juggling-sequences-counted-by-a-transfer-matrix-over-partitions.html" title="Multiplex juggling sequences counted by a transfer matrix over partitions">R-multiplex-juggling-sequences-counted-by-a-transfer-matrix-over-partitions</a></li>
+<li><a class="ref wl-R" href="../zk/R-majority-game-with-t-liars-adaptive-and-oblivious-bounds.html" title="Majority game with t liars adaptive and oblivious bounds">R-majority-game-with-t-liars-adaptive-and-oblivious-bounds</a></li>
+<li><a class="ref wl-R" href="../zk/R-symmetrical-eulerian-identity-and-its-r-fold-generalisations.html" title="Symmetrical eulerian identity and its r fold generalisations">R-symmetrical-eulerian-identity-and-its-r-fold-generalisations</a></li>
+<li><a class="ref wl-R" href="../zk/R-descent-polynomials-of-permutations-with-bounded-maxdrop.html" title="Descent polynomials of permutations with bounded maxdrop">R-descent-polynomials-of-permutations-with-bounded-maxdrop</a></li>
+<li><a class="ref wl-R" href="../zk/R-q-packings-of-irreducible-apollonian-configurations-standard-packings-eulerian-criterion-and-subdivision-bends.html" title="Q packings of irreducible apollonian configurations standard packings eulerian criterion and subdivision bends">R-q-packings-of-irreducible-apollonian-configurations-standard-packings-eulerian-criterion-and-subdivision-bends</a></li>
+<li><a class="ref wl-R" href="../zk/R-ordered-card-shuffling-poset-cycle-lengths-divide-the-order-of-k-modulo-n-minus-q.html" title="Ordered card shuffling poset cycle lengths divide the order of k modulo n minus q">R-ordered-card-shuffling-poset-cycle-lengths-divide-the-order-of-k-modulo-n-minus-q</a></li>
+<li><a class="ref wl-R" href="../zk/R-beatty-parameters-recovered-from-sums-products-symmetric-polynomials-and-iterated-floors.html" title="Beatty parameters recovered from sums products symmetric polynomials and iterated floors">R-beatty-parameters-recovered-from-sums-products-symmetric-polynomials-and-iterated-floors</a></li>
+<li><a class="ref wl-R" href="../zk/R-vertices-of-lattice-triangle-tilings-have-denominators-built-from-sums-of-two-squares.html" title="Vertices of lattice triangle tilings have denominators built from sums of two squares">R-vertices-of-lattice-triangle-tilings-have-denominators-built-from-sums-of-two-squares</a></li>
+</ul></li>
+<li><strong>techniques (2):</strong> <a class="ref wl-T" href="../zk/T-locating-lies-by-edge-disjoint-cycles-through-a-query-edge.html" title="Locating lies by edge disjoint cycles through a query edge">T-locating-lies-by-edge-disjoint-cycles-through-a-query-edge</a>, <a class="ref wl-T" href="../zk/T-recovering-parameters-as-roots-of-a-jump-frequency-polynomial.html" title="Recovering parameters as roots of a jump frequency polynomial">T-recovering-parameters-as-roots-of-a-jump-frequency-polynomial</a></li>
+<li><strong>questions (14):</strong> before creating each one, the <a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> monograph index and <code>questions/</code> were searched; none was there. Two <a class="ref wl-P" href="../papers/P-2010_03_multiplex.html" title="Enumerating (multiplex) juggling sequences">2010_03</a> questions were <em>appended</em> to existing <a class="ref" href="../method/batch-33.html">batch-33</a> notes instead.
+<ul>
+<li><a class="ref wl-Q" href="../zk/Q-best-constants-for-optimal-jump-ratios-and-other-cost-functions.html" title="Best constants for optimal jump ratios and other cost functions">Q-best-constants-for-optimal-jump-ratios-and-other-cost-functions</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-do-optimal-jump-patterns-with-m-and-m-plus-one-intermediate-jumps-interlace.html" title="Do optimal jump patterns with m and m plus one intermediate jumps interlace">Q-do-optimal-jump-patterns-with-m-and-m-plus-one-intermediate-jumps-interlace</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-complete-the-square-fourth-point-of-a-monochromatic-or-dense-corner.html" title="Complete the square fourth point of a monochromatic or dense corner">Q-complete-the-square-fourth-point-of-a-monochromatic-or-dense-corner</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-monochromatic-self-crossing-four-cycle-in-coloured-cube-diagonals.html" title="Monochromatic self crossing four cycle in coloured cube diagonals">Q-monochromatic-self-crossing-four-cycle-in-coloured-cube-diagonals</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-multiplex-juggling-with-bounded-throw-height-or-distinguishable-balls.html" title="Multiplex juggling with bounded throw height or distinguishable balls">Q-multiplex-juggling-with-bounded-throw-height-or-distinguishable-balls</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-exact-query-complexity-of-the-majority-game-with-liars.html" title="Exact query complexity of the majority game with liars">Q-exact-query-complexity-of-the-majority-game-with-liars</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-bijective-proofs-q-analogues-and-poset-versions-of-the-symmetrical-eulerian-identity.html" title="Bijective proofs q analogues and poset versions of the symmetrical eulerian identity">Q-bijective-proofs-q-analogues-and-poset-versions-of-the-symmetrical-eulerian-identity</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-why-do-k-bubble-sortable-permutations-define-ground-state-juggling-sequences.html" title="Why do k bubble sortable permutations define ground state juggling sequences">Q-why-do-k-bubble-sortable-permutations-define-ground-state-juggling-sequences</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-which-q-and-which-fields-occur-for-irreducible-apollonian-q-packings.html" title="Which q and which fields occur for irreducible apollonian q packings">Q-which-q-and-which-fields-occur-for-irreducible-apollonian-q-packings</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-is-the-algorithmic-shuffling-weight-function-symmetric.html" title="Is the algorithmic shuffling weight function symmetric">Q-is-the-algorithmic-shuffling-weight-function-symmetric</a> — <strong>refuted by the reader</strong></li>
+<li><a class="ref wl-Q" href="../zk/Q-cycle-lengths-weight-gaps-and-magic-tricks-for-ordered-card-shuffling.html" title="Cycle lengths weight gaps and magic tricks for ordered card shuffling">Q-cycle-lengths-weight-gaps-and-magic-tricks-for-ordered-card-shuffling</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-do-iterated-beatty-floors-determine-their-multipliers-rasmussen-conjecture.html" title="Do iterated beatty floors determine their multipliers rasmussen conjecture">Q-do-iterated-beatty-floors-determine-their-multipliers-rasmussen-conjecture</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-when-do-sums-or-iterated-floors-of-beatty-sequences-coincide.html" title="When do sums or iterated floors of beatty sequences coincide">Q-when-do-sums-or-iterated-floors-of-beatty-sequences-coincide</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-can-a-power-of-seventeen-divide-a-vertex-denominator-in-a-stomachion-dissection.html" title="Can a power of seventeen divide a vertex denominator in a stomachion dissection">Q-can-a-power-of-seventeen-divide-a-vertex-denominator-in-a-stomachion-dissection</a></li>
+</ul></li>
+<li><strong>people (8):</strong> <a class="ref wl-A" href="../zk/A-claesson-a.html" title="Anders Claesson">A-claesson-a</a>, <a class="ref wl-A" href="../zk/A-dukes-m.html" title="Mark Dukes">A-dukes-m</a>, <a class="ref wl-A" href="../zk/A-guettler-g.html" title="Gerhard Guettler">A-guettler-g</a>, <a class="ref wl-A" href="../zk/A-laczkovich-m.html" title="Miklós Laczkovich">A-laczkovich-m</a>, <a class="ref wl-A" href="../zk/A-carter-l.html" title="Larry Carter">A-carter-l</a>, <a class="ref wl-A" href="../zk/A-reyes-jc.html" title="J.-C. Reyes">A-reyes-jc</a>, <a class="ref wl-A" href="../zk/A-rasmussen-kv.html" title="Kenneth Valbjørn Rasmussen">A-rasmussen-kv</a>, <a class="ref wl-A" href="../zk/A-haland-knutson-i.html" title="Inger Johanne Håland Knutson">A-haland-knutson-i</a></li>
+</ul>
+<h2 id="notes-extended-append-only-lines-tagged-batch-34">Notes extended (append-only; lines tagged “(batch 34)”)</h2>
+<ul>
+<li><strong>Jumping / key trees:</strong>
+<ul>
+<li><a class="ref wl-Q" href="../zk/Q-structure-of-optimal-n-progressions-for-batch-rekeying.html" title="Structure of optimal n progressions for batch rekeying">Q-structure-of-optimal-n-progressions-for-batch-rekeying</a> (status → partially:<a class="ref wl-P" href="../papers/P-2009_04_opt_jump.html" title="Optimal jumping patterns">P-2009_04_opt_jump</a>)</li>
+<li><a class="ref wl-Q" href="../zk/Q-limit-sets-of-optimal-jumping-for-general-weights.html" title="Limit sets of optimal jumping for general weights">Q-limit-sets-of-optimal-jumping-for-general-weights</a>, <a class="ref wl-Q" href="../zk/Q-is-the-jump-limit-set-for-weight-j-over-i-the-e-rounding-sequence.html" title="Is the jump limit set for weight j over i the e rounding sequence">Q-is-the-jump-limit-set-for-weight-j-over-i-the-e-rounding-sequence</a></li>
+<li><a class="ref wl-R" href="../zk/R-optimal-jumping-limit-sets-pell-fibonacci-and-e-rounding.html" title="Optimal jumping limit sets pell fibonacci and e rounding">R-optimal-jumping-limit-sets-pell-fibonacci-and-e-rounding</a></li>
+<li><a class="ref wl-P" href="../papers/P-2008_07_jumping.html" title="Jumping Sequences">P-2008_07_jumping</a>, <a class="ref wl-P" href="../papers/P-2009_01_group_key.html" title="Approximately optimal trees for group key management with batch updates">P-2009_01_group_key</a>, <a class="ref wl-P" href="../papers/P-2007_07_key_trees.html" title="Optimal Tree Structures for Group Key Management with Batch Updates">P-2007_07_key_trees</a></li>
+<li><a class="ref wl-A" href="../zk/A-zang-n.html" title="Nan Zang">A-zang-n</a></li>
+</ul></li>
+<li><strong>Cube Ramsey:</strong>
+<ul>
+<li><a class="ref wl-Q" href="../zk/Q-smallest-cube-forcing-monochromatic-planar-k4.html" title="Smallest cube forcing monochromatic planar k4">Q-smallest-cube-forcing-monochromatic-planar-k4</a> (Appearances + Incoming)</li>
+<li><a class="ref wl-R" href="../zk/R-monochromatic-corner-with-loglog-n-colours.html" title="Monochromatic corner with loglog n colours">R-monochromatic-corner-with-loglog-n-colours</a>, <a class="ref wl-T" href="../zk/T-popular-colour-on-an-antidiagonal-and-its-lower-triangular-product.html" title="Popular colour on an antidiagonal and its lower triangular product">T-popular-colour-on-an-antidiagonal-and-its-lower-triangular-product</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-squares-in-sets-of-lattice-points-with-divergent-sum-of-reciprocal-squared-norms.html" title="Squares in sets of lattice points with divergent sum of reciprocal squared norms">Q-squares-in-sets-of-lattice-points-with-divergent-sum-of-reciprocal-squared-norms</a>, <a class="ref wl-Q" href="../zk/Q-density-version-of-the-hales-jewett-theorem.html" title="Density version of the hales jewett theorem">Q-density-version-of-the-hales-jewett-theorem</a>, <a class="ref wl-Q" href="../zk/Q-lower-bounds-for-the-hilbert-cube-function-for-m-above-two.html" title="Lower bounds for the hilbert cube function for m above two">Q-lower-bounds-for-the-hilbert-cube-function-for-m-above-two</a></li>
+<li><a class="ref wl-A" href="../zk/A-solymosi.html" title="József Solymosi">A-solymosi</a></li>
+</ul></li>
+<li><strong>Juggling / drops:</strong>
+<ul>
+<li><a class="ref wl-Q" href="../zk/Q-enumerating-prime-height-bounded-and-multiplex-juggling-sequences-by-state.html" title="Enumerating prime height bounded and multiplex juggling sequences by state">Q-enumerating-prime-height-bounded-and-multiplex-juggling-sequences-by-state</a> (status → partially:<a class="ref wl-P" href="../papers/P-2010_03_multiplex.html" title="Enumerating (multiplex) juggling sequences">P-2010_03_multiplex</a>)</li>
+<li><a class="ref wl-Q" href="../zk/Q-is-the-ground-state-the-maximizer-of-primitive-juggling-counts.html" title="Is the ground state the maximizer of primitive juggling counts">Q-is-the-ground-state-the-maximizer-of-primitive-juggling-counts</a></li>
+<li><a class="ref wl-P" href="../papers/P-2008_03_primitive_juggling.html" title="Primitive Juggling Sequences">P-2008_03_primitive_juggling</a>, <a class="ref wl-R" href="../zk/R-primitive-juggling-sequences-counted-by-ferrers-permanents.html" title="Primitive juggling sequences counted by ferrers permanents">R-primitive-juggling-sequences-counted-by-ferrers-permanents</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-what-other-poset-functions-depend-only-on-the-incomparability-graph.html" title="What other poset functions depend only on the incomparability graph">Q-what-other-poset-functions-depend-only-on-the-incomparability-graph</a>, <a class="ref wl-Q" href="../zk/Q-juggling-interpretation-of-the-binomial-drop-polynomial-of-an-arbitrary-poset.html" title="Juggling interpretation of the binomial drop polynomial of an arbitrary poset">Q-juggling-interpretation-of-the-binomial-drop-polynomial-of-an-arbitrary-poset</a></li>
+<li><a class="ref wl-R" href="../zk/R-binomial-drop-polynomial-of-a-poset-is-the-chromatic-polynomial-of-its-incomparability-graph.html" title="Binomial drop polynomial of a poset is the chromatic polynomial of its incomparability graph">R-binomial-drop-polynomial-of-a-poset-is-the-chromatic-polynomial-of-its-incomparability-graph</a>, <a class="ref wl-R" href="../zk/R-drops-and-descents-of-permutations-are-equidistributed.html" title="Drops and descents of permutations are equidistributed">R-drops-and-descents-of-permutations-are-equidistributed</a></li>
+</ul></li>
+<li><strong>Majority / favorites:</strong>
+<ul>
+<li><a class="ref wl-R" href="../zk/R-finding-a-favorite-adaptively-takes-at-most-n-minus-binary-weight-queries.html" title="Finding a favorite adaptively takes at most n minus binary weight queries">R-finding-a-favorite-adaptively-takes-at-most-n-minus-binary-weight-queries</a></li>
+<li><a class="ref wl-R" href="../zk/R-majority-and-plurality-by-equality-queries-21n-oblivious-quadratic-plurality-and-adaptive-plurality.html" title="Majority and plurality by equality queries 21n oblivious quadratic plurality and adaptive plurality">R-majority-and-plurality-by-equality-queries-21n-oblivious-quadratic-plurality-and-adaptive-plurality</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-is-the-adaptive-finding-favorites-number-n-minus-binary-weight.html" title="Is the adaptive finding favorites number n minus binary weight">Q-is-the-adaptive-finding-favorites-number-n-minus-binary-weight</a></li>
+<li><a class="ref wl-A" href="../zk/A-mao-j.html" title="Jia Mao">A-mao-j</a>, <a class="ref wl-A" href="../zk/A-saks.html" title="Michael E. Saks">A-saks</a>, <a class="ref wl-A" href="../zk/A-spencer.html" title="Joel H. Spencer">A-spencer</a>, <a class="ref wl-A" href="../zk/A-ulam.html" title="Stanisław M. Ulam">A-ulam</a></li>
+</ul></li>
+<li><strong>Apollonian:</strong> <a class="ref wl-O" href="../zk/O-integral-apollonian-circle-packing.html" title="Integral apollonian circle packing">O-integral-apollonian-circle-packing</a>, <a class="ref wl-Q" href="../zk/Q-open-questions-on-integral-apollonian-packings.html" title="Open questions on integral apollonian packings">Q-open-questions-on-integral-apollonian-packings</a>, <a class="ref wl-A" href="../zk/A-mallows.html" title="Colin L. Mallows">A-mallows</a>, <a class="ref wl-A" href="../zk/A-stephenson-k.html" title="Kenneth Stephenson">A-stephenson-k</a></li>
+<li><strong>Shuffles:</strong>
+<ul>
+<li><a class="ref wl-R" href="../zk/R-shuffles-of-a-deck-of-size-a-power-of-two-are-cyclic-shifts-of-binary-digits.html" title="Shuffles of a deck of size a power of two are cyclic shifts of binary digits">R-shuffles-of-a-deck-of-size-a-power-of-two-are-cyclic-shifts-of-binary-digits</a></li>
+<li><a class="ref wl-P" href="../papers/P-1983_05_shuffles.html" title="The Mathematics of Perfect Shuffles">P-1983_05_shuffles</a>, <a class="ref wl-O" href="../zk/O-perfect-shuffles-in-and-out-and-the-shuffle-group.html" title="Perfect shuffles in and out and the shuffle group">O-perfect-shuffles-in-and-out-and-the-shuffle-group</a></li>
+<li><a class="ref wl-Q" href="../zk/Q-what-groups-do-generalized-in-and-out-shuffles-generate.html" title="What groups do generalized in and out shuffles generate">Q-what-groups-do-generalized-in-and-out-shuffles-generate</a></li>
+</ul></li>
+<li><strong>Beatty:</strong> <a class="ref wl-O" href="../zk/O-beatty-sequence.html" title="Beatty sequence">O-beatty-sequence</a>, <a class="ref wl-Q" href="../zk/Q-irrational-perfect-multiple-coverings-by-beatty-sequences-repeat-a-modulus.html" title="Irrational perfect multiple coverings by beatty sequences repeat a modulus">Q-irrational-perfect-multiple-coverings-by-beatty-sequences-repeat-a-modulus</a>, <a class="ref wl-R" href="../zk/R-nearly-linear-sequences-are-initial-segments-of-spectra.html" title="Nearly linear sequences are initial segments of spectra">R-nearly-linear-sequences-are-initial-segments-of-spectra</a>, <a class="ref wl-A" href="../zk/A-obryant.html" title="Kevin O&#x27;Bryant">A-obryant</a></li>
+<li><strong>Tiling:</strong> <a class="ref wl-R" href="../zk/R-no-odd-equilateral-polygon-in-the-integer-lattice.html" title="No odd equilateral polygon in the integer lattice">R-no-odd-equilateral-polygon-in-the-integer-lattice</a></li>
+<li><strong>People:</strong> <a class="ref wl-A" href="../zk/A-butler-s.html" title="Steve Butler">A-butler-s</a>, <a class="ref wl-A" href="../zk/A-chung.html" title="Fan R. K. Chung">A-chung</a>, <a class="ref wl-A" href="../zk/A-knuth.html" title="Donald E. Knuth">A-knuth</a></li>
+<li><strong>Hubs</strong> (each gets “## Batch 34 additions”): <a class="ref wl-H" href="../zk/H-combinatorial-algorithms.html" title="Combinatorial algorithms and generation">H-combinatorial-algorithms</a>, <a class="ref wl-H" href="../zk/H-ramsey-theory.html" title="Ramsey theory">H-ramsey-theory</a>, <a class="ref wl-H" href="../zk/H-enumeration-and-binomial-identities.html" title="Enumeration and binomial identities">H-enumeration-and-binomial-identities</a>, <a class="ref wl-H" href="../zk/H-fibonacci-and-linear-recurrences.html" title="Fibonacci numbers and linear recurrences">H-fibonacci-and-linear-recurrences</a>, <a class="ref wl-H" href="../zk/H-discrete-geometry.html" title="Discrete and extremal geometry">H-discrete-geometry</a>, <a class="ref wl-H" href="../zk/H-distribution-modulo-one.html" title="Distribution modulo one and Diophantine approximation">H-distribution-modulo-one</a>, <a class="ref wl-H" href="../zk/H-covering-the-integers.html" title="Covering the integers by structured sequences">H-covering-the-integers</a>.</li>
+</ul>
+<p>All <code>[[links]]</code> in new and touched notes resolve (checked by script).</p>
+<p><strong>Status changes</strong></p>
+<ul>
+<li><a class="ref wl-Q" href="../zk/Q-structure-of-optimal-n-progressions-for-batch-rekeying.html" title="Structure of optimal n progressions for batch rekeying">Q-structure-of-optimal-n-progressions-for-batch-rekeying</a>: open → <strong>partially:<a class="ref wl-P" href="../papers/P-2009_04_opt_jump.html" title="Optimal jumping patterns">P-2009_04_opt_jump</a></strong> (real-number version).</li>
+<li><a class="ref wl-Q" href="../zk/Q-enumerating-prime-height-bounded-and-multiplex-juggling-sequences-by-state.html" title="Enumerating prime height bounded and multiplex juggling sequences by state">Q-enumerating-prime-height-bounded-and-multiplex-juggling-sequences-by-state</a>: open → <strong>partially:<a class="ref wl-P" href="../papers/P-2010_03_multiplex.html" title="Enumerating (multiplex) juggling sequences">P-2010_03_multiplex</a></strong> (item 4, multiplex).</li>
+<li><a class="ref wl-Q" href="../zk/Q-is-the-algorithmic-shuffling-weight-function-symmetric.html" title="Is the algorithmic shuffling weight function symmetric">Q-is-the-algorithmic-shuffling-weight-function-symmetric</a>: created as <strong>solved-by:reader (negative)</strong>.</li>
+<li><a class="ref wl-Q" href="../zk/Q-do-iterated-beatty-floors-determine-their-multipliers-rasmussen-conjecture.html" title="Do iterated beatty floors determine their multipliers rasmussen conjecture">Q-do-iterated-beatty-floors-determine-their-multipliers-rasmussen-conjecture</a>: created as <strong>partially:<a class="ref wl-P" href="../papers/P-2010_09_beatty.html" title="Can You Hear the Shape of a Beatty Sequence?">P-2010_09_beatty</a></strong> (<span class="math inline">d=2,3</span>).</li>
+</ul>
+<h2 id="candidate-links">Candidate links</h2>
+<h3 id="priority-high-three-could-apply-to"><code>priority: high</code> (three <code>could-apply-to</code>)</h3>
+<ol type="1">
+<li><strong><a class="wl wl-P" href="../papers/P-2010_01_cube.html" title="Some Ramsey-type results for the n-cube">P-2010_01_cube</a> / <a class="wl wl-R" href="../zk/R-monochromatic-binary-trees-and-self-crossing-paths-in-coloured-cube-diagonals.html" title="Monochromatic binary trees and self crossing paths in coloured cube diagonals">R-monochromatic-binary-trees-and-self-crossing-paths-in-coloured-cube-diagonals</a> → <a class="wl wl-Q" href="../zk/Q-smallest-cube-forcing-monochromatic-planar-k4.html" title="Smallest cube forcing monochromatic planar k4">Q-smallest-cube-forcing-monochromatic-planar-k4</a></strong>
+<ul>
+<li><code>could-apply-to</code>, <code>priority: high</code>.</li>
+<li>Why plausibly decisive: the self-crossing path and the self-crossing 4-cycle are 3 and 4 of the 6 segments of a planar <span class="math inline">K_4</span> (the two diagonals bisect each other). The popular-colour iteration forces them at single-exponential <span class="math inline">n</span>, against the tower bounds for the full <span class="math inline">K_4</span>. The reader’s 2-colour thresholds (path exactly 4; 4-cycle <span class="math inline">\ge6</span>; <span class="math inline">K_4</span> <span class="math inline">\ge13</span> externally) give a ladder on which to locate where the cost explodes.</li>
+</ul></li>
+<li><strong><a class="wl wl-T" href="../zk/T-recovering-parameters-as-roots-of-a-jump-frequency-polynomial.html" title="Recovering parameters as roots of a jump frequency polynomial">T-recovering-parameters-as-roots-of-a-jump-frequency-polynomial</a> (<a class="ref wl-P" href="../papers/P-2010_09_beatty.html" title="Can You Hear the Shape of a Beatty Sequence?">2010_09</a>) → <a class="wl wl-Q" href="../zk/Q-irrational-perfect-multiple-coverings-by-beatty-sequences-repeat-a-modulus.html" title="Irrational perfect multiple coverings by beatty sequences repeat a modulus">Q-irrational-perfect-multiple-coverings-by-beatty-sequences-repeat-a-modulus</a> (<a class="ref wl-P" href="../papers/P-2005_02_fraenkel_tiling.html" title="A discrete Fourier kernel and Fraenkel&#x27;s tiling conjecture">2005_02</a>, same authors)</strong>
+<ul>
+<li><code>could-apply-to</code>, <code>priority: high</code>.</li>
+<li>Why plausibly decisive: a perfect <span class="math inline">m</span>-fold covering is an identity <span class="math inline">\sum_k\lfloor(n-\beta_k)/\alpha_k\rfloor=mn+c</span>. On every rationally independent subfamily the jump-frequency polynomial would have to be a monomial, which is impossible. So the covering is governed by the lattice of rational relations among the <span class="math inline">1/\alpha_k</span>, which is exactly what the reader’s <a class="ref wl-P" href="../papers/P-2005_02_fraenkel_tiling.html" title="A discrete Fourier kernel and Fraenkel&#x27;s tiling conjecture">2005_02</a> counterexample exploits (<span class="math inline">1/\sqrt2+1/(2+\sqrt2)=1</span>).</li>
+</ul></li>
+<li><strong><a class="wl wl-R" href="../zk/R-shuffles-of-a-deck-of-size-a-power-of-two-are-cyclic-shifts-of-binary-digits.html" title="Shuffles of a deck of size a power of two are cyclic shifts of binary digits">R-shuffles-of-a-deck-of-size-a-power-of-two-are-cyclic-shifts-of-binary-digits</a> (<a class="ref wl-P" href="../papers/P-1983_05_shuffles.html" title="The Mathematics of Perfect Shuffles">1983_05</a> Lemma 4, Lévy’s necklaces) → <a class="wl wl-Q" href="../zk/Q-cycle-lengths-weight-gaps-and-magic-tricks-for-ordered-card-shuffling.html" title="Cycle lengths weight gaps and magic tricks for ordered card shuffling">Q-cycle-lengths-weight-gaps-and-magic-tricks-for-ordered-card-shuffling</a> and the fixed-stack count of <a class="wl wl-P" href="../papers/P-2010_08_shuffling.html" title="Shuffling with ordered cards">P-2010_08_shuffling</a></strong>
+<ul>
+<li><code>could-apply-to</code>, <code>priority: high</code>.</li>
+<li>Why plausibly decisive: for <span class="math inline">N=k^t</span> the <a class="ref wl-P" href="../papers/P-2010_08_shuffling.html" title="Shuffling with ordered cards">2010_08</a> shuffling poset <em>is</em> the base-<span class="math inline">k</span> necklace poset graded by digit sum. Map (1) is the <span class="math inline">k</span>-handed out-shuffle [reader-computation <code>check_10_08</code>]. So fixed stacks are order ideals of an explicit necklace poset, which should give exact asymptotics where the paper has only <span class="math inline">2^{cN/(\ln N)^{3/2}}</span>. The same identification explains Theorem 3 in the coprime case.</li>
+</ul></li>
+</ol>
+<h3 id="uncited-precedent"><code>uncited-precedent</code></h3>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2010_08_shuffling.html" title="Shuffling with ordered cards">P-2010_08_shuffling</a> → <a class="wl wl-R" href="../zk/R-shuffles-of-a-deck-of-size-a-power-of-two-are-cyclic-shifts-of-binary-digits.html" title="Shuffles of a deck of size a power of two are cyclic shifts of binary digits">R-shuffles-of-a-deck-of-size-a-power-of-two-are-cyclic-shifts-of-binary-digits</a> (<a class="ref wl-P" href="../papers/P-1983_05_shuffles.html" title="The Mathematics of Perfect Shuffles">1983_05</a>): map (1) is DGK’s digit-rotation lemma in base <span class="math inline">k</span>; DGK is cited only for definitions. This confirms the <code>precursor-of</code> entry in P-1983_05.</li>
+</ul>
+<h3 id="other-could-apply-to">Other <code>could-apply-to</code></h3>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2010_05_euler.html" title="A symmetrical Eulerian identity">P-2010_05_euler</a> (question 4) → <a class="wl wl-Q" href="../zk/Q-what-other-poset-functions-depend-only-on-the-incomparability-graph.html" title="What other poset functions depend only on the incomparability graph">Q-what-other-poset-functions-depend-only-on-the-incomparability-graph</a>: a poset version of the symmetrical identity would be a new incomparability-graph invariant relation.</li>
+<li><a class="wl wl-P" href="../papers/P-2010_07_irreducible.html" title="Irreducible Apollonian configurations and packings">P-2010_07_irreducible</a> → <a class="wl wl-Q" href="../zk/Q-open-questions-on-integral-apollonian-packings.html" title="Open questions on integral apollonian packings">Q-open-questions-on-integral-apollonian-packings</a>: subdivision rules for <span class="math inline">q=2,3</span> give new integral packings to which each 2003 question applies.</li>
+<li><a class="wl wl-T" href="../zk/T-locating-lies-by-edge-disjoint-cycles-through-a-query-edge.html" title="Locating lies by edge disjoint cycles through a query edge">T-locating-lies-by-edge-disjoint-cycles-through-a-query-edge</a> → <a class="wl wl-Q" href="../zk/Q-exact-query-complexity-of-the-majority-game-with-liars.html" title="Exact query complexity of the majority game with liars">Q-exact-query-complexity-of-the-majority-game-with-liars</a>: the cut-code view (decode only the majority bit for odd <span class="math inline">n</span>).</li>
+</ul>
+<h3 id="same-object-same-object-partially-answers"><code>same-object</code> / <code>same-object?</code> / <code>partially-answers</code></h3>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2009_04_opt_jump.html" title="Optimal jumping patterns">P-2009_04_opt_jump</a> <code>same-object</code> <a class="wl wl-P" href="../papers/P-2008_07_jumping.html" title="Jumping Sequences">P-2008_07_jumping</a>: <a class="ref wl-P" href="../papers/P-2008_07_jumping.html" title="Jumping Sequences">2008_07</a>’s Thm 6 is <a class="ref wl-P" href="../papers/P-2009_04_opt_jump.html" title="Optimal jumping patterns">2009_04</a>’s Thm 8; <a class="ref wl-P" href="../papers/P-2009_04_opt_jump.html" title="Optimal jumping patterns">2009_04</a> is the earlier paper.</li>
+<li><a class="wl wl-P" href="../papers/P-2009_04_opt_jump.html" title="Optimal jumping patterns">P-2009_04_opt_jump</a> <code>partially-answers</code> <a class="wl wl-Q" href="../zk/Q-structure-of-optimal-n-progressions-for-batch-rekeying.html" title="Structure of optimal n progressions for batch rekeying">Q-structure-of-optimal-n-progressions-for-batch-rekeying</a>: literally the <a class="ref wl-P" href="../papers/P-2009_01_group_key.html" title="Approximately optimal trees for group key management with batch updates">2009_01</a> cost over the reals.</li>
+<li><a class="wl wl-Q" href="../zk/Q-best-constants-for-optimal-jump-ratios-and-other-cost-functions.html" title="Best constants for optimal jump ratios and other cost functions">Q-best-constants-for-optimal-jump-ratios-and-other-cost-functions</a> <code>same-object?</code> <a class="wl wl-Q" href="../zk/Q-limit-sets-of-optimal-jumping-for-general-weights.html" title="Limit sets of optimal jumping for general weights">Q-limit-sets-of-optimal-jumping-for-general-weights</a>: “other cost functions”, posed in both.</li>
+<li><a class="wl wl-R" href="../zk/R-multiplex-juggling-sequences-counted-by-a-transfer-matrix-over-partitions.html" title="Multiplex juggling sequences counted by a transfer matrix over partitions">R-multiplex-juggling-sequences-counted-by-a-transfer-matrix-over-partitions</a> <code>same-object</code> <a class="wl wl-R" href="../zk/R-descent-polynomials-of-permutations-with-bounded-maxdrop.html" title="Descent polynomials of permutations with bounded maxdrop">R-descent-polynomials-of-permutations-with-bounded-maxdrop</a>: <span class="math inline">|B_{n,k}|=J(\langle1^k\rangle,n)=k!(k+1)^{n-k}</span>.</li>
+<li><a class="wl wl-P" href="../papers/P-2010_03_multiplex.html" title="Enumerating (multiplex) juggling sequences">P-2010_03_multiplex</a> <code>partially-answers</code> <a class="wl wl-Q" href="../zk/Q-enumerating-prime-height-bounded-and-multiplex-juggling-sequences-by-state.html" title="Enumerating prime height bounded and multiplex juggling sequences by state">Q-enumerating-prime-height-bounded-and-multiplex-juggling-sequences-by-state</a> (item 4).</li>
+<li><a class="wl wl-R" href="../zk/R-symmetrical-eulerian-identity-and-its-r-fold-generalisations.html" title="Symmetrical eulerian identity and its r fold generalisations">R-symmetrical-eulerian-identity-and-its-r-fold-generalisations</a> <code>same-object</code> (origin) <a class="ref wl-P" href="../papers/P-2010_06_bubble.html" title="Descent polynomials for permutations with bounded drop size">2010_06</a> §4.1.</li>
+</ul>
+<h2 id="confirmations-of-earlier-readers-findings">Confirmations of earlier readers’ findings</h2>
+<ol type="1">
+<li><strong>Batch 33, priority-high 1 (<a class="ref wl-P" href="../papers/P-2009_01_group_key.html" title="Approximately optimal trees for group key management with batch updates">2009_01</a>’s open progression problem = optimal jumping with weight <span class="math inline">(1-q^j)/i</span>): confirmed.</strong> <a class="ref wl-P" href="../papers/P-2009_04_opt_jump.html" title="Optimal jumping patterns">2009_04</a> states the cost <span class="math inline">F(q,N)</span> verbatim (p.3) and cites <a class="ref wl-P" href="../papers/P-2009_01_group_key.html" title="Approximately optimal trees for group key management with batch updates">2009_01</a> as [2]; its Theorem 1 is the structural information <a class="ref wl-P" href="../papers/P-2009_01_group_key.html" title="Approximately optimal trees for group key management with batch updates">2009_01</a> asks for, over the reals.</li>
+<li><strong>Batch 33 refutation of the ground-state maximiser (primitive counts): confirmed</strong> with new data. <a class="ref wl-P" href="../papers/P-2010_03_multiplex.html" title="Enumerating (multiplex) juggling sequences">2010_03</a> restates the guess for <span class="math inline">m=1</span> (“it would seem that the ground state … does”). Batch 33 left unchecked whether the ground state maximises <em>closed</em> walks; it does (<span class="math inline">b=2,3</span>, small <span class="math inline">n</span>).</li>
+<li><strong>P-1983_05’s <code>precursor-of <a class="ref wl-P" href="../papers/P-2010_08_shuffling.html" title="Shuffling with ordered cards">2010_08_shuffling</a></code>: confirmed</strong>, and sharpened to an uncited reuse of Lemma 4.</li>
+<li><strong>Batch 19/24 remark</strong> that the out-shuffle of <span class="math inline">2^t</span> cards is <span class="math inline">x\mapsto2x\bmod(2^t-1)</span>: reappears in <a class="ref wl-P" href="../papers/P-2010_08_shuffling.html" title="Shuffling with ordered cards">2010_08</a> as the <span class="math inline">q=1</span> case of map (1).</li>
+</ol>
+<h2 id="errata-found-by-reading-readers-own-may-be-known">Errata found by reading (reader’s own; may be known)</h2>
+<ul>
+<li><strong><a class="ref wl-P" href="../papers/P-2010_04_liar.html" title="How to play the majority game with a liar">2010_04</a>, Theorem 6 (oblivious majority with <span class="math inline">t</span> lies) is false for odd <span class="math inline">n</span>.</strong>
+<ul>
+<li><span class="math inline">n=3</span>: asking one pair <span class="math inline">2t+1</span> times wins (paper: <span class="math inline">3t+2</span>).</li>
+<li><span class="math inline">n=5</span>: 6 queries for <span class="math inline">t=1</span> (paper 8); 9 suffice for <span class="math inline">t=2</span> (paper 13).</li>
+<li>In general, setting one element aside gives <span class="math inline">(t+\frac12)(n-1)</span>.</li>
+<li>The lower-bound argument fails because the balanced split makes the low-degree vertex a majority element. Even <span class="math inline">n</span> is fine (<span class="math inline">n=4</span> checked). [reader-computation <code>check_10_04</code>]</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2010_04_liar.html" title="How to play the majority game with a liar">2010_04</a>, Theorem 5 (<span class="math inline">n</span> odd):</strong> the count assumes the odd component’s majority label is 0; this needs all-0 initial labels. A minor repair. [reader’s inference]</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2010_06_bubble.html" title="Descent polynomials for permutations with bounded drop size">2010_06</a>, p.4:</strong> “primitive juggling sequences” should be all closed ground-state sequences. [reader-computation <code>check_10_06</code>]</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2010_06_bubble.html" title="Descent polynomials for permutations with bounded drop size">2010_06</a>, §4.1 (p.17):</strong> the last term <span class="math inline">\binom b{a+b}(1-x)</span> should be <span class="math inline">\binom b{a+b}(1-x)^{a+b+1}</span>. As printed it fails for <span class="math inline">(a,b)=(0,1)</span> and <span class="math inline">(2,-1)</span>; corrected, it holds for all <span class="math inline">a+b\ge0</span>. Not in the published errata. [reader-computation <code>check_10_06</code>]</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2010_07_irreducible.html" title="Irreducible Apollonian configurations and packings">2010_07</a>, formula (4), first displayed line:</strong> “<span class="math inline">a(\dots)^2</span>” should be “<span class="math inline">q(\dots)^2</span>”. The final formula is right. [reader-computation <code>check_10_07</code>]</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2010_08_shuffling.html" title="Shuffling with ordered cards">2010_08</a>, p.135:</strong> <span class="math inline">4\cdot2^t\le cN^{0.405}</span> should have exponent <span class="math inline">\log_32\approx0.631</span>. <strong>p.137:</strong> <span class="math inline">3\ln^2N</span> should be <span class="math inline">3\log_2^2N\approx6.24\ln^2N</span>.</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2010_08_shuffling.html" title="Shuffling with ordered cards">2010_08</a>, Conjecture 1:</strong> false at <span class="math inline">N=192</span>, <span class="math inline">k=6</span> (also 384, 768, 960 with <span class="math inline">k=6</span>). [reader-computation <code>check_10_08</code>]</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2010_09_beatty.html" title="Can You Hear the Shape of a Beatty Sequence?">2010_09</a>:</strong>
+<ul>
+<li>p.5: “<span class="math inline">\lfloor15n/2+3\rfloor</span> contains only one prime” — it contains none for <span class="math inline">n\ge1</span>.</li>
+<li>p.3, Theorem 3: the type <span class="math inline">\sum_{i,j}x_ix_j</span> must be <span class="math inline">\sum_{i\le j}</span>.</li>
+<li>p.9: the worked “<span class="math inline">T_{3,1}</span>” example is labelled <span class="math inline">T_{3,2}</span>, its integrand lacks the square, and its result is the second moment.</li>
+<li>p.5, Theorem 2 proof: “any prime factor <span class="math inline">\ge P_n^{1/d}</span> comes from <span class="math inline">\lfloor n\alpha_1\rfloor</span>” is false for <span class="math inline">d\ge3</span> (<span class="math inline">\bar\alpha=(10.5,10.3,1.1)</span>). Repair via the largest prime factor [reader’s sketch]. [reader-computation <code>check_10_09</code>]</li>
+</ul></li>
+<li><strong><a class="ref wl-P" href="../papers/P-2010_01_cube.html" title="Some Ramsey-type results for the n-cube">2010_01</a>:</strong> Theorem 2’s exponent <span class="math inline">2^{r+1}-1</span> can be <span class="math inline">2^r-1</span> (conservative, harmless). [reader’s inference]</li>
+<li><strong><a class="ref wl-P" href="../papers/P-2009_04_opt_jump.html" title="Optimal jumping patterns">2009_04</a>:</strong> none found. The constants and “first approximately 211 terms” check out; the true jump-ratio window is about <span class="math inline">[2,3.6]</span>, inside the proven <span class="math inline">[\sqrt2,4.75)</span>.</li>
+</ul>
+<h2 id="published-errata">Published errata</h2>
+<ul>
+<li><strong><a class="ref wl-P" href="../papers/P-2010_06_bubble.html" title="Descent polynomials for permutations with bounded drop size">2010_06_bubble</a></strong> — the authors’ errata sheet (<code>sources/other/2010_06_errata.pdf</code>, last updated March 9, 2010; recorded in <a class="ref wl-P" href="../papers/P-2010_06_bubble.html" title="Descent polynomials for permutations with bounded drop size">P-2010_06_bubble</a> under “Published errata”):
+<ol type="1">
+<li>p.8 l.1: <span class="math inline">(1+t)^{n-1}\to(1+t+t^2)^{n-1}</span> (published errata);</li>
+<li>p.9 l.2: <span class="math inline">(1+t)^{n-2}\to(1+t+t^2+t^3)^{n-2}</span> (published errata);</li>
+<li>p.9 l.7 and p.12 l.9: <span class="math inline">y^{(k+1)d}\to y^d</span> (published errata);</li>
+<li>p.12 tables: left columns <span class="math inline">1..5\to0..4</span> (published errata);</li>
+<li>p.12: corrected definition of <span class="math inline">PP_k(u)</span> (published errata).</li>
+</ol></li>
+<li>In our copy (pagination +1), items 1–3 are present uncorrected; items 4–5 already appear correct. All five were verified computationally (<code>check_10_06</code>). They are <strong>not</strong> counted among the reader’s errata above.</li>
+</ul>
+<h2 id="problems-hit">Problems hit</h2>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2010_08_shuffling.html" title="Shuffling with ordered cards">2010_08</a>: the shuffling-poset figures (N=12, N=24) are not in the text, and the Appendix (p.138) is garbled OCR. Conjecture 1’s refutation rests on reading “lowest cell not crossed out” as the smallest row index. That reading reproduces the Appendix level sets exactly.</li>
+<li><a class="ref wl-P" href="../papers/P-2010_04_liar.html" title="How to play the majority game with a liar">2010_04</a>: our file is the 2007 Elsevier preprint, not the DAM version; page numbers are the preprint’s.</li>
+<li><a class="ref wl-P" href="../papers/P-2010_05_euler.html" title="A symmetrical Eulerian identity">2010_05</a>: the page header prints “Journal of Combinatorics, Volume 17, Number 1, 29–38, 2010”, and the catalog copies “17”. The journal began in 2010, so volume 1 is likely meant [external — verify]. Both are recorded in the paper note.</li>
+<li><a class="ref wl-P" href="../papers/P-2010_06_bubble.html" title="Descent polynomials for permutations with bounded drop size">2010_06</a>: pagination differs by one from the errata sheet (arXiv v2 vs our copy).</li>
+<li><a class="ref wl-P" href="../papers/P-2010_01_cube.html" title="Some Ramsey-type results for the n-cube">2010_01</a>: the <span class="math inline">Q_6</span> 2-colour search for the self-crossing 4-cycle is inconclusive (WalkSAT best: 21 violated of 9632).</li>
+<li><a class="ref wl-P" href="../papers/P-2010_09_beatty.html" title="Can You Hear the Shape of a Beatty Sequence?">2010_09</a>: the identity <span class="math inline">G(\frac37,\frac29,n)=G(\frac13,\frac27,n)</span> and Håland Knutson’s identity were checked only on finite ranges.</li>
+<li>Concurrency: batches 33 and 35 ran at the same time; all edits to their notes were appends.</li>
+</ul>
+<h2 id="most-interesting-thing-in-this-batch">Most interesting thing in this batch</h2>
+<p>Several papers in this batch fail at exactly the place where they flag a subtlety themselves:</p>
+<ul>
+<li><a class="ref wl-P" href="../papers/P-2010_04_liar.html" title="How to play the majority game with a liar">2010_04</a> remarks that odd <span class="math inline">n</span> differs from even <span class="math inline">n</span> “due to the fact that when <span class="math inline">n</span> is odd there must be a majority element”, then states a single oblivious formula <span class="math inline">\lceil(t+\frac12)n\rceil</span> for both parities. Its lower-bound proof is defeated by precisely that fact: three elements and <span class="math inline">2t+1</span> repetitions of one question beat the theorem.</li>
+<li>The underlying structure is a code. The oblivious query graph must be <span class="math inline">(2t+1)</span>-edge-connected to decode every label, but the majority bit is cheaper to decode than the labelling.</li>
+<li><a class="ref wl-P" href="../papers/P-2010_08_shuffling.html" title="Shuffling with ordered cards">2010_08</a>’s conjecture about its own algorithm survives every case below <span class="math inline">N=192</span> and then fails for <span class="math inline">k=6</span>, just outside both of its lemmas.</li>
+<li>The batch also shows Graham’s 1980s–2000s threads converging in Butler’s hands: DGK’s 1983 out-shuffle lemma, the 1994 drop/juggling bijection and the 2008 key-tree problem each reappear, uncited or nearly so, as the hidden structure of a 2010 paper.</li>
+</ul></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bins classified by dominant resource with cancellation rules · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-T">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="techniques.html">Techniques</a> · <span class="mono">T-bins-classified-by-dominant-resource-with-cancellation-rules</span></p><h1>Bins classified by dominant resource with cancellation rules</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1976_08_bin_packing.html">P-1976_08_bin_packing</a></dd></dl><p><strong>Statement.</strong> To extend a one-dimensional weighting argument to <span class="math inline">s</span> resources (<a class="ref wl-P" href="../papers/P-1976_08_bin_packing.html" title="Resource constrained scheduling as generalized bin packing">1976_08</a>, proof of Theorem 2):</p>
+<ol type="1">
+<li>Induct on <span class="math inline">s</span> and take a minimal counterexample.</li>
+<li>Classify the bins of the algorithm by <em>which</em> resource is more than half used and how: <span class="math inline">\Delta</span> (two resources <span class="math inline">&gt;\frac12</span>), <span class="math inline">S_i(1)</span> (a single task with <span class="math inline">R_i&gt;\frac12</span>), <span class="math inline">S_i(2)</span> (<span class="math inline">\ge2</span> tasks, <span class="math inline">R_i&gt;\frac23</span>), <span class="math inline">X_i</span> (<span class="math inline">\ge2</span> tasks, <span class="math inline">\frac12&lt;R_i\le\frac23</span>), <span class="math inline">X_0</span> (every resource <span class="math inline">\le\frac12</span>). Draw them as a diagram with one column per resource.</li>
+<li>Use the weight <span class="math inline">w(x)=W(R_1(x))+\sum_{i\ge2}R_i(x)</span>: the one-dimensional weighting function in one distinguished resource and plain size in the others, so that a legal bin weighs at most <span class="math inline">\frac{17}{10}+(s-1)</span>.</li>
+<li>A <em>column lemma</em> (Claim 5): among bins <span class="math inline">B_i\in S_i</span>, <span class="math inline">i\in I</span>, some <span class="math inline">r</span> has <span class="math inline">\sum_i\sum_{j\in I-\{r\}}R_j(B_i)\ge|I|-1</span> — bins dominant in different resources cannot all be nearly empty in the others, because first fit would have merged them.</li>
+<li>Five <em>cancellation rules</em> pair a selected underweight bin of each column with bins of the distinguished column so that the average weight per bin is at least 1 up to a constant.</li>
+</ol>
+<p><strong>Context.</strong> The first multi-dimensional weighting argument in the corpus. Its shape — one resource treated with the sharp function, the rest linearly — is what makes the constant <span class="math inline">s+\frac7{10}</span> rather than <span class="math inline">\frac{17}{10}s</span>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1976_08_bin_packing.html" title="Resource constrained scheduling as generalized bin packing">P-1976_08_bin_packing</a> pp.264–279 — used (Theorem 2)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>refines</code> → <a class="wl wl-T" href="../zk/T-weighting-function-and-conservation-of-payments.html" title="Weighting function and conservation of payments">T-weighting-function-and-conservation-of-payments</a></li>
+<li><code>gives</code> → <a class="wl wl-R" href="../zk/R-generalized-first-fit-bounds-with-resources-and-precedence.html" title="Generalized first fit bounds with resources and precedence">R-generalized-first-fit-bounds-with-resources-and-precedence</a> (Theorem 2)</li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-distance-graph-split-into-s-parts-has-a-part-of-score-m.html" title="Distance graph split into s parts has a part of score m">R-distance-graph-split-into-s-parts-has-a-part-of-score-m</a> — the general-times proof (<a class="ref wl-P" href="../papers/P-1975_04_multiprocessor.html" title="Bounds for multiprocessor scheduling with resource constraints">1975_04</a>) also needs a lemma saying that <span class="math inline">s</span> resources cannot all be “the reason” too often; there it is a colouring lemma on a distance graph, here a column lemma on bins. [reader’s inference]</li>
+<li><code>could-apply-to</code> → <a class="wl wl-Q" href="../zk/Q-gaps-left-by-garey-graham-johnson-yao-1976.html" title="Gaps left by garey graham johnson yao 1976">Q-gaps-left-by-garey-graham-johnson-yao-1976</a> — for FFD without order the paper abandons weights for counting and leaves a gap; a weight using the FFD function in the distinguished resource is the obvious thing to try. [reader’s inference]</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1976_08_bin_packing.html">Resource constrained scheduling as generalized bin packing</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-scheduling-and-worst-case-analysis.html">Scheduling and worst-case analysis of heuristics</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-distance-graph-split-into-s-parts-has-a-part-of-score-m.html">R-distance-graph-split-into-s-parts-has-a-part-of-score-m</a></li><li><a class="wl wl-R" href="../zk/R-generalized-first-fit-bounds-with-resources-and-precedence.html">R-generalized-first-fit-bounds-with-resources-and-precedence</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-weighting-function-and-conservation-of-payments.html">T-weighting-function-and-conservation-of-payments</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-gaps-left-by-garey-graham-johnson-yao-1976.html">Q-gaps-left-by-garey-graham-johnson-yao-1976</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

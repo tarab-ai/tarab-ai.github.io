@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An interstice relationship for flowers with four petals · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="paper">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a class="here" href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#commentary">Commentary</a></li><li class="l3"><a href="#precis">Précis</a></li><li class="l3"><a href="#contributes">Contributes</a></li><li class="l3"><a href="#uses">Uses</a></li><li class="l3"><a href="#cites-own-earlier-work">Cites own earlier work</a></li><li class="l3"><a href="#links-typed-with-why">Links (typed, with why)</a></li><li class="l3"><a href="#fingerprints">Fingerprints</a></li><li class="l3"><a href="#readers-notes">Reader’s notes</a></li><li class="l3"><a href="#errata-found-by-reading">Errata found by reading</a></li><li class="l2"><a href="#connections">Connections</a></li><li class="l2"><a href="#backlinks">Linked from</a></li></ol></details></nav><article class="prose"><header class="bib"><p class="kicker"><a href="index.html">Papers</a> · <span class="mono">P-2013_09_petals</span> · research</p><h1><span class="tex-auto">An interstice relationship for flowers with four petals</span></h1><p class="authors">S. Butler, R. Graham, G. Guettler, C. Mallows</p><p class="venue">preprint · 2013</p><p class="hubs"><a class="hub" href="../zk/H-discrete-geometry.html">Discrete and extremal geometry</a></p><p class="pdf"><a class="pdf-link" href="https://mathweb.ucsd.edu/~ronspubs/13_09_petals.pdf" rel="noopener">Original paper (PDF, UCSD)</a> <span class="muted small">on Graham’s publication page at UC San Diego</span></p></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><section class="commentary" aria-labelledby="commentary"><h2 id="commentary">Commentary</h2><p class="small muted">The project’s reading note on this paper, as written by the reader and extended by later batches.</p><dl class="meta"><dt>kind</dt><dd>research</dd><dt>source</dt><dd>2013_09_petals.pdf</dd><dt>text quality</dt><dd>text (19 pages; p.N = pdf N)</dd></dl><h3 id="precis">Précis</h3>
+<p>A follow-up to <a class="wl wl-P" href="../papers/P-2010_07_irreducible.html" title="Irreducible Apollonian configurations and packings">P-2010_07_irreducible</a> (cited as [2]). For three mutually tangent circles with bends <span class="math inline">a,b,c</span>, set <span class="math inline">\langle a,b,c\rangle=ab+ac+bc</span>. By Lemma 2.6, <span class="math inline">\sqrt{\langle a,b,c\rangle}</span> is the bend of the circle orthogonal to the three, through the interstice’s tangency points.</p>
+<ul>
+<li><strong>Theorem 1.1</strong> (p.1): a central circle <span class="math inline">b_0</span> with four petals <span class="math inline">b_1,\dots,b_4</span> in cyclic order satisfies one of two relations. Labels are chosen so that <span class="math inline">\langle b_0,b_1,b_2\rangle</span> is maximal.
+<ul>
+<li>(3.1) <span class="math inline">\sqrt{\langle b_0,b_1,b_2\rangle}+\sqrt{\langle b_0,b_3,b_4\rangle}=\sqrt{\langle b_0,b_2,b_3\rangle}+\sqrt{\langle b_0,b_4,b_1\rangle}</span></li>
+<li>(3.2) <span class="math inline">\sqrt{\langle b_0,b_1,b_2\rangle}=\sqrt{\langle b_0,b_2,b_3\rangle}+\sqrt{\langle b_0,b_3,b_4\rangle}+\sqrt{\langle b_0,b_4,b_1\rangle}</span></li>
+</ul></li>
+<li><strong>Application</strong>: packings in <em>standard position</em> (between two parallel lines).
+<ul>
+<li>The interstices of an <strong>Eulerian</strong> packing (every circle tangent to an even number of others) can be 2-coloured.</li>
+<li><strong>G-packing</strong> (named for Guettler, footnote p.13): the red and blue sums of <span class="math inline">\sqrt{\langle\cdot\rangle}</span> agree in every standard packing of the configuration.</li>
+<li><strong>Quasi-G</strong>: they agree in some standard packings but not all.</li>
+<li><strong>Anti-G</strong>: they agree in none.</li>
+<li><strong>Theorem 4.1</strong> (p.14): a sufficient condition for a G-packing (Eulerian, irreducible, built from four-petal flowers).</li>
+</ul></li>
+<li>Count table: G, quasi-G and anti-G configurations by size.</li>
+<li><strong>Conjecture 1</strong> (p.16): reflecting the interior of a four-cycle of the tangency graph preserves being a G-packing.</li>
+<li>Open: are there infinitely many odd G-packings?</li>
+<li>Closing (p.17): the relations are “the tip of a much larger iceberg” of interstice relations in Apollonian-type packings. A six-petal flower (Fig. 10) is shown.</li>
+</ul>
+<h3 id="contributes">Contributes</h3>
+<ul>
+<li><a class="wl wl-R" href="../zk/R-four-petal-flowers-satisfy-one-of-two-interstice-square-root-relations.html" title="Four petal flowers satisfy one of two interstice square root relations">R-four-petal-flowers-satisfy-one-of-two-interstice-square-root-relations</a></li>
+<li><a class="wl wl-Q" href="../zk/Q-g-packings-four-cycle-reflection-and-further-interstice-relations.html" title="G packings four cycle reflection and further interstice relations">Q-g-packings-four-cycle-reflection-and-further-interstice-relations</a></li>
+</ul>
+<h3 id="uses">Uses</h3>
+<ul>
+<li><a class="wl wl-R" href="../zk/R-q-packings-of-irreducible-apollonian-configurations-standard-packings-eulerian-criterion-and-subdivision-bends.html" title="Q packings of irreducible apollonian configurations standard packings eulerian criterion and subdivision bends">R-q-packings-of-irreducible-apollonian-configurations-standard-packings-eulerian-criterion-and-subdivision-bends</a> (<a class="ref wl-P" href="../papers/P-2010_07_irreducible.html" title="Irreducible Apollonian configurations and packings">2010_07</a>: standard packings, the Eulerian criterion).</li>
+</ul>
+<h3 id="cites-own-earlier-work">Cites own earlier work</h3>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2010_07_irreducible.html" title="Irreducible Apollonian configurations and packings">P-2010_07_irreducible</a> [2]; Graham–Lagarias–Mallows–Wilks–Yan Apollonian papers.</li>
+</ul>
+<h3 id="links-typed-with-why">Links (typed, with why)</h3>
+<ul>
+<li><code>generalizes</code> → <a class="wl wl-R" href="../zk/R-q-packings-of-irreducible-apollonian-configurations-standard-packings-eulerian-criterion-and-subdivision-bends.html" title="Q packings of irreducible apollonian configurations standard packings eulerian criterion and subdivision bends">R-q-packings-of-irreducible-apollonian-configurations-standard-packings-eulerian-criterion-and-subdivision-bends</a> — the Eulerian 2-colouring there becomes a signed interstice identity here.</li>
+<li><code>could-apply-to</code> → <a class="wl wl-Q" href="../zk/Q-which-q-and-which-fields-occur-for-irreducible-apollonian-q-packings.html" title="Which q and which fields occur for irreducible apollonian q packings">Q-which-q-and-which-fields-occur-for-irreducible-apollonian-q-packings</a> — in a <span class="math inline">q</span>-packing with four-petal flowers, (3.1) or (3.2) is a linear relation among <span class="math inline">\sqrt{\langle\cdot\rangle}</span>, i.e. among bends of the orthogonal circles. That forces the field generated by the square roots to have small degree. It is a possible constraint on which fields occur. [reader’s inference]</li>
+</ul>
+<h3 id="fingerprints">Fingerprints</h3>
+<ul>
+<li><span class="math inline">\langle a,b,c\rangle=ab+ac+bc</span>; “flower with four petals”; G-packing (GG = Gerhard Guettler); quasi-G, anti-G; standard position; Figure 10: centre 396, petals 84, 693, 777, 196, 525, 441; “tip of a much larger iceberg”</li>
+</ul>
+<h3 id="readers-notes">Reader’s notes</h3>
+<ul>
+<li>[reader-computation <code>check_13_09</code>] Random four-petal flowers in the unit circle (<span class="math inline">b_0=-1</span>): (3.1) held 1630 times, (3.2) 1370 times, never neither. Lemma 2.6 holds for random positive triples.</li>
+<li>[reader-computation <code>check_13_09</code>] Figure 10 (six petals, bends read from the figure): the petals close up exactly around 396. No two-group split of the six <span class="math inline">\sqrt{\langle b_0,b_i,b_{i+1}\rangle}</span> balances (best gap 18.3), so no four-petal-style relation holds for this flower.</li>
+<li>[reader-computation] The count table rows add up: Eulerian = G + quasi-G + anti-G for every listed size.</li>
+</ul>
+<h3 id="errata-found-by-reading">Errata found by reading</h3>
+<ul>
+<li>None found.</li>
+</ul></section><section class="connections" aria-labelledby="connections"><h2 id="connections">Connections</h2><figure class="minitl"><svg viewBox="0 0 640 90" role="img" aria-label="Connected papers by year"><line class="axis" x1="20" x2="620" y1="44" y2="44"/><line class="tick" x1="96.7" x2="96.7" y1="40" y2="48"/><text x="96.7" y="62">1970</text><line class="tick" x1="200.6" x2="200.6" y1="40" y2="48"/><text x="200.6" y="62">1980</text><line class="tick" x1="304.4" x2="304.4" y1="40" y2="48"/><text x="304.4" y="62">1990</text><line class="tick" x1="408.3" x2="408.3" y1="40" y2="48"/><text x="408.3" y="62">2000</text><line class="tick" x1="512.1" x2="512.1" y1="40" y2="48"/><text x="512.1" y="62">2010</text><line class="tick" x1="616.0" x2="616.0" y1="40" y2="48"/><text x="616.0" y="62">2020</text><a href="P-2010_07_irreducible.html"><circle class="dot-m" cx="512.1" cy="34" r="3.2"><title>2010 · Irreducible Apollonian configurations and packings</title></circle></a><line class="self" x1="543.3" x2="543.3" y1="26" y2="62"/></svg><figcaption><span class="k k-m"></span>cited (Graham’s own references) <span class="k k-f"></span>found by the readers <span class="k k-ab"></span>strict uncited precedent (A/B)</figcaption></figure><div class="conn-group conn-cites"><h3>Cites (earlier papers it mentions) <span class="muted">1</span></h3><ul><li><a class="plink" href="P-2010_07_irreducible.html"><span class="py">2010</span> <span class="tex-auto">Irreducible Apollonian configurations and packings</span></a> — <span class="why tex-auto">[2]; Graham–Lagarias–Mallows–Wilks–Yan Apollonian papers.</span></li></ul></div></section><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-discrete-geometry.html">Discrete and extremal geometry</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-four-petal-flowers-satisfy-one-of-two-interstice-square-root-relations.html">R-four-petal-flowers-satisfy-one-of-two-interstice-square-root-relations</a></li><li><a class="wl wl-R" href="../zk/R-q-packings-of-irreducible-apollonian-configurations-standard-packings-eulerian-criterion-and-subdivision-bends.html">R-q-packings-of-irreducible-apollonian-configurations-standard-packings-eulerian-criterion-and-subdivision-bends</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-g-packings-four-cycle-reflection-and-further-interstice-relations.html">Q-g-packings-four-cycle-reflection-and-further-interstice-relations</a></li><li><a class="wl wl-Q" href="../zk/Q-which-q-and-which-fields-occur-for-irreducible-apollonian-q-packings.html">Q-which-q-and-which-fields-occur-for-irreducible-apollonian-q-packings</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">3</span></h3><ul><li><a class="wl wl-A" href="../zk/A-butler-s.html">Steve Butler</a></li><li><a class="wl wl-A" href="../zk/A-guettler-g.html">Gerhard Guettler</a></li><li><a class="wl wl-A" href="../zk/A-mallows.html">Colin L. Mallows</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/V-06.html">V-06</a> · <a href="../method/batch-36.html">Batch 36</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimal batch rekeying key trees star threshold degree bound and ternary limit · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-optimal-batch-rekeying-key-trees-star-threshold-degree-bound-and-ternary-limit</span></p><h1>Optimal batch rekeying key trees star threshold degree bound and ternary limit</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2007_07_key_trees.html">P-2007_07_key_trees</a></dd></dl><p><strong>Statement.</strong> (Graham–Li–Yao 2007.) Over rooted trees <span class="math inline">T</span> with <span class="math inline">n</span> leaves, minimise <span class="math inline">C(T)=\sum_v d_v(1-q^{N_v})</span>, where <span class="math inline">d_v</span> is the number of children and <span class="math inline">N_v</span> the number of leaves below <span class="math inline">v</span>.</p>
+<ol type="1">
+<li>(Thm 1) If <span class="math inline">q\le3^{-1/3}</span> the star is optimal for every <span class="math inline">n</span>; for <span class="math inline">n\le4</span> it is optimal for every <span class="math inline">q</span>.</li>
+<li>(Thm 2) In every optimal tree, every non-root internal node has degree 2, 3 or 4, and the subtrees are of bounded size (in terms of <span class="math inline">q</span>). Optimal trees can be computed in <span class="math inline">O(n)</span> time (Thm 3).</li>
+<li>(§6, Thm 4) As <span class="math inline">q\to1</span>, optimal trees minimise <span class="math inline">\lambda_T=\sum_vd_vN_v</span> and then maximise <span class="math inline">\mu_T=\sum_e\binom{L(e)}2</span>. The minimum is <span class="math inline">\lambda^*(x)=(3t+4)x-4\cdot3^t</span> on <span class="math inline">[3^t,2\cdot3^t]</span> and <span class="math inline">(3t+5)x-6\cdot3^t</span> on <span class="math inline">[2\cdot3^t,3^{t+1}]</span>. The root degree is 3, except 4 at <span class="math inline">n=4\cdot3^t</span> and 2 at <span class="math inline">n=2</span>.</li>
+</ol>
+<p><strong>Key lemma.</strong> <span class="math inline">k/\ln k</span> over integers <span class="math inline">k\ge2</span> is minimised at <span class="math inline">k=3</span>. A node with <span class="math inline">k</span> children each carrying <span class="math inline">m</span> leaves is compared with the star on <span class="math inline">km</span> leaves.</p>
+<p>[reader-computation <code>check_07_07</code>] All of item 3 verified for <span class="math inline">n\le1260</span>. Item 1 is sharp: for <span class="math inline">q</span> slightly above <span class="math inline">3^{-1/3}</span> the star is beaten at <span class="math inline">n=17</span>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2007_07_key_trees.html" title="Optimal Tree Structures for Group Key Management with Batch Updates">P-2007_07_key_trees</a> pp.535–546 — proved</li>
+<li><a class="wl wl-P" href="../papers/P-2009_01_group_key.html" title="Approximately optimal trees for group key management with batch updates">P-2009_01_group_key</a> pp.1014, 1019 — star threshold and <span class="math inline">\lambda^*</span> used; <span class="math inline">\lambda^*</span> is Lemma 13 there, and the LB heuristic attains it (<a class="wl wl-R" href="../zk/R-ternary-heuristics-approximate-optimal-batch-rekeying-trees-as-p-tends-to-zero.html" title="Ternary heuristics approximate optimal batch rekeying trees as p tends to zero">R-ternary-heuristics-approximate-optimal-batch-rekeying-trees-as-p-tends-to-zero</a>). (batch 33)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-digit-counting-in-base-three-for-sums-of-component-sizes-of-a-ternary-tree.html" title="Digit counting in base three for sums of component sizes of a ternary tree">T-digit-counting-in-base-three-for-sums-of-component-sizes-of-a-ternary-tree</a> — ternary optimality (weak).</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">4</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2007_07_key_trees.html">Optimal Tree Structures for Group Key Management with Batch Updates</a></li><li><a class="wl wl-P" href="../papers/P-2008_07_jumping.html">Jumping Sequences</a></li><li><a class="wl wl-P" href="../papers/P-2009_01_group_key.html">Approximately optimal trees for group key management with batch updates</a></li><li><a class="wl wl-P" href="../papers/P-2009_04_opt_jump.html">Optimal jumping patterns</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-optimal-jump-ratios-for-the-rekeying-cost-lie-between-root-two-and-nineteen-quarters.html">R-optimal-jump-ratios-for-the-rekeying-cost-lie-between-root-two-and-nineteen-quarters</a></li><li><a class="wl wl-R" href="../zk/R-ternary-heuristics-approximate-optimal-batch-rekeying-trees-as-p-tends-to-zero.html">R-ternary-heuristics-approximate-optimal-batch-rekeying-trees-as-p-tends-to-zero</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-32.html">Batch 32</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

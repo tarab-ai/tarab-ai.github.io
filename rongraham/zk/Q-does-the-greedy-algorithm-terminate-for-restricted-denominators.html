@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does the greedy algorithm terminate for restricted denominators · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-does-the-greedy-algorithm-terminate-for-restricted-denominators</span></p><h1>Does the greedy algorithm terminate for restricted denominators</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">P-1980_11_number_theory</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus (as of 1980_11)</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> pp.30–31 [pdf 26–27], §4.) “To begin with, we state an old question of Stein [Stei (58)]: In representing <span class="math inline">\frac a{2b+1}</span> as a sum of distinct unit fractions of the form <span class="math inline">\frac1{2m+1}</span>, does the greedy algorithm always terminate? … More generally, it has been shown by the second author [Gr (64) a] that <span class="math inline">\frac ab</span> can be expressed as a sum of distinct unit fractions of the form <span class="math inline">\frac1{pm+q}</span> if and only if <span class="math inline">\bigl(\frac b{(b,(p,q))},\frac p{(p,q)}\bigr)=1</span>. One could also ask whether the greedy algorithm always terminates in any of these cases as well.”</p>
+<p>Perturbed denominators: with <span class="math inline">u_1=1</span>, <span class="math inline">u_{n+1}=u_n(u_n+1)</span> and <span class="math inline">S=\{n&gt;0:n\ne u_k,k\ge1\}</span>, “the set of rationals for which the greedy algorithm does not terminate when using only denominators in <span class="math inline">S</span> is dense in <span class="math inline">\mathbb R^+</span> (although every positive rational has infinitely many representations as a sum of distinct reciprocals from <span class="math inline">S</span>).”</p>
+<p>Squares: “<span class="math inline">\frac ab</span> can be written as a finite sum of reciprocals of distinct squares if and only if <span class="math inline">\frac ab\in[0,\frac{\pi^2}6-1)\cup[1,\frac{\pi^2}6)=I</span>. It seems likely that there are rationals in this range for which the corresponding greedy algorithm does not terminate. Perhaps this is so for almost all the rationals in <span class="math inline">I</span>.”</p>
+<p><strong>Context.</strong> Fibonacci (1202) proved termination when all denominators are allowed — the numerators of the remainders decrease; with restricted denominators they need not. [reader-computation <code>check_80_11_greedy</code>] <em>Odd denominators:</em> the odd greedy algorithm terminates for every <span class="math inline">\frac ab&lt;1</span> with odd <span class="math inline">b&lt;100</span> (longest: 18 terms for <span class="math inline">\frac{84}{85}</span>, last denominator of 3122 digits; <span class="math inline">\frac2{43}</span>: 12 terms, 2473 digits). <span class="math inline">\frac3{179}</span> did not finish within 60 steps / 400000 bits [external — verify: known to stop after 19 terms with a denominator of about 500000 digits]. <em>Squares:</em> of the 631 reduced <span class="math inline">\frac ab\in I</span> with <span class="math inline">b\le40</span> the greedy algorithm stops (within 30 steps, 200000 bits) for 51, e.g. <span class="math inline">\frac25=\frac1{2^2}+\frac1{3^2}+\frac1{6^2}+\frac1{10^2}+\frac1{30^2}</span> and <span class="math inline">\frac18=\frac1{3^2}+\frac1{9^2}+\frac1{26^2}+\frac1{126^2}+\frac1{1036^2}+\frac1{121212^2}</span>; for the other 580 (among them <span class="math inline">\frac12</span>) no termination was seen, in agreement with “almost all”.</p>
+<p><strong>Origin in the corpus.</strong> <a class="wl wl-P" href="../papers/P-1964_01_unit_fractions.html" title="On Finite Sums of Unit Fractions">P-1964_01_unit_fractions</a> ([Gr (64) a]) and <a class="wl wl-P" href="../papers/P-1964_07_reciprocals.html" title="On Finite Sums of Reciprocals of Distinct nth Powers">P-1964_07_reciprocals</a> ([Gr (64) d]) supply the existence theorems; the greedy questions are new here.</p>
+<p><strong>Later history.</strong> [external — verify] Stein’s odd greedy problem is open.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> pp.30–31 [pdf 26–27] — stated (§4)</li>
+<li><a class="wl wl-P" href="../papers/P-2013_03_Egyptian.html" title="Paul Erdős and Egyptian fractions">P-2013_03_Egyptian</a> p.6 — “Stein [53] asks” restated (Stein cited as personal communication). (batch 36)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-unit-fraction-corollaries-special-denominator-sets.html" title="Unit fraction corollaries special denominator sets">R-unit-fraction-corollaries-special-denominator-sets</a> — existence of representations with denominators <span class="math inline">pm+q</span> or squares (<a class="ref wl-P" href="../papers/P-1964_01_unit_fractions.html" title="On Finite Sums of Unit Fractions">1964_01</a> §4).</li>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-finite-sums-of-reciprocal-nth-powers-characterization.html" title="Finite sums of reciprocal nth powers characterization">R-finite-sums-of-reciprocal-nth-powers-characterization</a> — the set <span class="math inline">I</span> for squares.</li>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-sylvester-type-sequence-and-the-constant-1-691.html" title="Sylvester type sequence and the constant 1 691">O-sylvester-type-sequence-and-the-constant-1-691</a> — deleting the <span class="math inline">u_k</span> from the allowed denominators destroys termination on a dense set.</li>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-modified-greedy-decomposition-into-unit-fractions.html" title="Modified greedy decomposition into unit fractions">T-modified-greedy-decomposition-into-unit-fractions</a> — <a class="ref wl-P" href="../papers/P-1976_11_bin_packing.html" title="On a number-theoretic bin packing conjecture">1976_11</a> analysed a modified greedy expansion for the bin-packing constant; here the unmodified greedy algorithm under side conditions is the open problem.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li><li><a class="wl wl-P" href="../papers/P-2013_03_Egyptian.html">Paul Erdős and Egyptian fractions</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-unit-fraction-corollaries-special-denominator-sets.html">R-unit-fraction-corollaries-special-denominator-sets</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-36.html">Batch 36</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

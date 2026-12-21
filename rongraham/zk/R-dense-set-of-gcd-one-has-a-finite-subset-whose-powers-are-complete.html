@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dense set of gcd one has a finite subset whose powers are complete · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-dense-set-of-gcd-one-has-a-finite-subset-whose-powers-are-complete</span></p><h1>Dense set of gcd one has a finite subset whose powers are complete</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1996_05_integer_powers.html">P-1996_05_integer_powers</a></dd></dl><p><strong>Statement.</strong> (Burr–Erdős–Graham–Li 1996.) Let <span class="math inline">\mathrm{Pow}(A;s)=(a^k:a\in A,k\ge s)</span>.</p>
+<ol type="1">
+<li><strong>Theorem 1</strong> (p.134 [pdf 2]): if <span class="math inline">\limsup A(n)/n&gt;0</span> and <span class="math inline">\gcd A=1</span>, then for every <span class="math inline">s</span> some finite <span class="math inline">A&#39;\subseteq A</span> has <span class="math inline">\mathrm{Pow}(A&#39;;s)</span> complete.</li>
+<li><strong>Theorem 2</strong> (p.137 [pdf 5]): <span class="math inline">\mathrm{Pow}(\{n,\dots,N\};1)</span> is complete (indeed contains all integers <span class="math inline">\ge n</span> as sums) when <span class="math inline">N&gt;(e+\epsilon)n</span>, <span class="math inline">n\ge n_0(\epsilon)</span>.</li>
+<li><strong>Theorem 3</strong>: <span class="math inline">\mathrm{Pow}(\{n,\dots,N\};s)</span> is complete when <span class="math inline">N&gt;f(s)n^s</span>, <span class="math inline">f(s)=o(2^{s^3/2+\epsilon})</span>.</li>
+<li>Examples: <span class="math inline">\{3,4,7\}</span>, largest missing integer 581 (via Mignotte–Waldschmidt).</li>
+</ol>
+<p><strong>Key lemma (Claim 2).</strong> The even/odd binary-digit-sum halves <span class="math inline">C(s),D(s)</span> of <span class="math inline">\{0,\dots,2^s-1\}</span> have equal <span class="math inline">j</span>-th power sums for <span class="math inline">j&lt;s</span> and differ by <span class="math inline">s!\,2^{s(s-1)/2}</span> at <span class="math inline">j=s</span> (Prouhet).</p>
+<p>[reader-computation <code>check_96_05</code>] Claim 2 for <span class="math inline">s\le8</span>; the small examples (three printed values are off by one: 112, 17, 79); a sweep certificate for <span class="math inline">\sum1/(a-1)&gt;1</span>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1996_05_integer_powers.html" title="Complete Sequences of Sets of Integer Powers">P-1996_05_integer_powers</a> pp.133–138 [pdf 1–6] — introduced</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-szemeredi-theorem-on-arithmetic-progressions.html" title="Szemeredi theorem on arithmetic progressions">R-szemeredi-theorem-on-arithmetic-progressions</a></li>
+<li><code>uncited-precedent</code> → <a class="wl wl-T" href="../zk/T-completeness-via-residues-progressions-and-sigma-sweep.html" title="Completeness via residues progressions and sigma sweep">T-completeness-via-residues-progressions-and-sigma-sweep</a> — the 1964 architecture.</li>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-complete-sequence.html" title="Complete sequence">O-complete-sequence</a></li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>contributes</code> ← <a class="wl wl-P" href="../papers/P-1996_05_integer_powers.html" title="Complete Sequences of Sets of Integer Powers">P-1996_05_integer_powers</a></li>
+<li><code>analogous-to</code> ← <a class="wl wl-P" href="../papers/P-1996_02_primitive_partition.html" title="Primitive Partition Identities">P-1996_02_primitive_partition</a> — Claim 2 is a multigrade.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1996_02_primitive_partition.html">Primitive Partition Identities</a></li><li><a class="wl wl-P" href="../papers/P-1996_05_integer_powers.html">Complete Sequences of Sets of Integer Powers</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-26.html">Batch 26</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

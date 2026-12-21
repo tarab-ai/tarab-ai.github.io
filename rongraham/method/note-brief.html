@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brief: technical note “Corrections and new values in the papers of R. L. Graham” · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a class="here" href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Method</a> · <span class="mono">writing/NOTE_BRIEF.md</span></p><h1>Brief: technical note “Corrections and new values in the papers of R. L. Graham”</h1></header>
+<p>You write ONE part of a technical note for specialists, meant for arXiv (math.CO / math.NT). A colleague writes the other part in parallel. Everything is in brain.</p>
+<p>For each item assigned to you (numbers refer to rows of <a class="ref" href="../method/findings.html">zk/_log/FINDINGS.md</a> and <a class="ref" href="../writings/report.html">REPORT.md</a> §1):</p>
+<ol type="1">
+<li>Gather the evidence:
+<ul>
+<li>the FINDINGS row;</li>
+<li>the verification file zk/_verify/V-NN.md and its V-NN-checks.py;</li>
+<li>the batch log zk/_log/batch-NN.md where the item arose (grep for “#<n>” or the paper id);</li>
+<li>the paper note zk/papers/P-….md;</li>
+<li>the literature-check verdict in zk/_lit/L-0*.md, if there is one.</li>
+</ul></li>
+<li><strong>Read the original statement in Graham’s paper yourself.</strong> The text is in corpus/text/<id>.txt. If the formulas there are unreliable, render the page with <code>pdftoppm -r 150 -f N -l N &lt;pdf&gt; /tmp-scratch-prefix</code> and Read the image; the PDF path is in corpus/catalog.jsonl. Quote the exact statement with page number. Never quote from memory.</li>
+<li>Write a section with these parts:
+<ul>
+<li><strong>Setting</strong>: definitions, just enough.</li>
+<li><strong>What the paper states</strong>: an exact quote and citation.</li>
+<li><strong>Result</strong>: a theorem or proposition stated precisely, with the scope of the computation written into the statement (e.g. “checked for b ≤ 10¹²”).</li>
+<li><strong>Proof or certificate</strong>:
+<ul>
+<li>A human-readable proof wherever one exists.</li>
+<li>A computational claim needs: the algorithm in prose, the search space, the running time, and the script that reproduces it.</li>
+<li>Counterexamples are given explicitly so a reader can check them by hand.</li>
+</ul></li>
+<li><strong>Relation to the literature</strong>: only what zk/_lit and the notes establish. Otherwise write “we found no reference”.</li>
+<li><strong>Status line</strong>: e.g. “Proof complete” / “Computer-verified, proof of the general case open”.</li>
+</ul></li>
+<li>Scripts:
+<ul>
+<li>Copy or extract the minimal self-contained reproduction into writing/code/<item>-<slug>.py. Use stdlib only (numpy is allowed if already used).</li>
+<li>Each script must print a clear PASS line and exit 0. Add a <code>--quick</code> mode that runs in under 60 s, and run it.</li>
+<li>Do not edit the original V-*/batch scripts.</li>
+</ul></li>
+<li>Re-derive anything you are unsure of. If you find that a claim is wrong or weaker than the ledger says, write it the way you found it and flag it in your reply. Do not soften or strengthen.</li>
+</ol>
+<p>Style:</p>
+<ul>
+<li>Terse and precise, in Markdown with <span class="math inline">…</span> LaTeX math.</li>
+<li>No hype and no “first-ever”. Use “we found no reference” instead of “new”.</li>
+<li>Write as “we”. No personal details of anyone running the project.</li>
+<li>Credit the original authors respectfully: these are corrections to strong papers, not gotchas.</li>
+</ul>
+<p>Output: writing/02<part>-note.md (your part letter is given in your task), plus scripts in writing/code/. Edit nothing else. Reply in ≤250 words: one line of status per item, and any discrepancy with the ledger.</p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

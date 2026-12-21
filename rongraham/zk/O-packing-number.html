@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packing number · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-O">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="objects.html">Objects</a> · <span class="mono">O-packing-number</span></p><h1>Packing number</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1969_08_packing.html">P-1969_08_packing</a></dd></dl><p><strong>Statement.</strong> For a compact metric space <span class="math inline">X</span>, a <em>packing</em> is a subset <span class="math inline">S</span> with <span class="math inline">d(x,y)\ge1</span> for distinct <span class="math inline">x,y\in S</span>; the <em>packing number</em> <span class="math inline">\rho(X)</span> is the maximum of <span class="math inline">|S|</span>. For a region scaled by <span class="math inline">1/x</span> this counts the most points with mutual distances <span class="math inline">\ge x</span>.</p>
+<p><strong>Context.</strong> Equivalent to packing circles of radius <span class="math inline">\frac12</span> with centres in <span class="math inline">X</span>. The dual quantity in the corpus is <span class="math inline">d_k</span> of <a class="ref wl-P" href="../papers/P-1967_01_triangle.html" title="On Partitions of an Equilateral Triangle">1967_01</a> (least diameter in a partition into <span class="math inline">k</span> pieces): a packing of <span class="math inline">k+1</span> points at distance <span class="math inline">\ge x</span> forces <span class="math inline">d_k\ge x</span>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1969_08_packing.html" title="A Packing Inequality for Compact Convex Subsets of the Plane">P-1969_08_packing</a> p.745 [pdf 1] — defined</li>
+<li><a class="wl wl-P" href="../papers/P-1967_01_triangle.html" title="On Partitions of an Equilateral Triangle">P-1967_01_triangle</a> pp.394–395 — used implicitly (points of the triangular grid) [batch 02 paper]</li>
+<li><a class="wl wl-P" href="../papers/P-1995_01_equilateral.html" title="Dense Packings of Equal Disks in an Equilateral Triangle: From 22 to 34 and Beyond">P-1995_01_equilateral</a> — (batch 25) <span class="math inline">p(K)</span> for equilateral triangles, computed by simulation up to <span class="math inline">n=34</span> and for seven infinite classes; Oler’s bound as comparison.</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-oler-packing-inequality.html" title="Oler packing inequality">R-oler-packing-inequality</a> — the basic upper bound in the plane.</li>
+<li><code>analogous-to</code> → <a class="wl wl-O" href="../zk/O-minimal-diameter-partition-number-d-n.html" title="Minimal diameter partition number d n">O-minimal-diameter-partition-number-d-n</a> — packing/partition duality through the box principle (<a class="wl wl-T" href="../zk/T-box-principle-with-spread-points.html" title="Box principle with spread points">T-box-principle-with-spread-points</a>).</li>
+<li><code>analogous-to</code> ← <a class="wl wl-O" href="../zk/O-wasted-area-in-packing-unit-squares-into-a-square.html" title="Wasted area in packing unit squares into a square">O-wasted-area-in-packing-unit-squares-into-a-square</a> (batch 08) — packing a tiling shape: only the boundary loses area, and that loss is sublinear in the perimeter (<a class="ref wl-P" href="../papers/P-1975_06_squares.html" title="On packing squares with equal squares">1975_06</a>).</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">3</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1969_08_packing.html">A Packing Inequality for Compact Convex Subsets of the Plane</a></li><li><a class="wl wl-P" href="../papers/P-1975_06_squares.html">On packing squares with equal squares</a></li><li><a class="wl wl-P" href="../papers/P-1995_01_equilateral.html">Dense Packings of Equal Disks in an Equilateral Triangle: From 22 to 34 and Beyond</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-discrete-geometry.html">Discrete and extremal geometry</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-packing-number-of-regular-simplex.html">Q-packing-number-of-regular-simplex</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">5</span></h3><ul><li><a class="wl wl-O" href="../zk/O-distance-k-chromatic-number-of-the-hypercube.html">O-distance-k-chromatic-number-of-the-hypercube</a></li><li><a class="wl wl-O" href="../zk/O-integral-apollonian-circle-packing.html">O-integral-apollonian-circle-packing</a></li><li><a class="wl wl-O" href="../zk/O-minimal-diameter-partition-number-d-n.html">O-minimal-diameter-partition-number-d-n</a></li><li><a class="wl wl-O" href="../zk/O-second-moment-of-a-penny-packing.html">O-second-moment-of-a-penny-packing</a></li><li><a class="wl wl-O" href="../zk/O-wasted-area-in-packing-unit-squares-into-a-square.html">O-wasted-area-in-packing-unit-squares-into-a-square</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-03.html">Batch 03</a> · <a href="../method/batch-25.html">Batch 25</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

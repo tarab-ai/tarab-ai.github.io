@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Least prime factor sums over short intervals and composites close above n · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-least-prime-factor-sums-over-short-intervals-and-composites-close-above-n</span></p><h1>Least prime factor sums over short intervals and composites close above n</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">P-1980_11_number_theory</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus (as of 1980_11)</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> p.92 [pdf 88], §9.) (a) “With <span class="math inline">p(n)</span> denoting the least prime factor of <span class="math inline">n</span>, it is easy to see that <span class="math display">\sum_{\substack{n&lt;x\\n\ne\text{prime}}}\frac{p(n)}n=(c+o(1))\frac{x^{1/2}}{(\log x)^2}.</span> Is it true that <span class="math inline">\sum\frac{p(n)}n&gt;c&#39;</span>, where <span class="math inline">n</span> ranges over all integers in <span class="math inline">[x,x+cx^{1/2}(\log x)^2]</span>?”</p>
+<ol start="2" type="a">
+<li>“Given <span class="math inline">c</span>, is it true that for <span class="math inline">n&gt;n_0(c)</span> there is always a composite number <span class="math inline">m&gt;n+c</span> for which <span class="math inline">m-p(m)&lt;n</span>?”</li>
+</ol>
+<p><strong>Context.</strong> [reader’s sketch] The constant in (a) is <span class="math inline">c=8</span>: the sum is dominated by <span class="math inline">n=pq</span> with <span class="math inline">p\le q</span> primes near <span class="math inline">\sqrt x</span>, and <span class="math inline">\sum_{p\le\sqrt x}\sum_{p\le q\le x/p}\frac1q\approx\sum_p\log\frac{\log(x/p)}{\log p}\approx8\sqrt x/\log^2x</span>. [reader-computation <code>check_80_11_lpf_sums</code>] <span class="math inline">S(x)\log^2x/\sqrt x=19.0,20.0,18.1,15.6,14.6,13.6</span> for <span class="math inline">x=10^3,10^4,10^5,10^6,3\cdot10^6,10^7</span> (decreasing slowly towards the limit). The sum over <span class="math inline">[x,x+\sqrt x\log^2x]</span>, sampled at 91753 values of <span class="math inline">x</span> between <span class="math inline">10^5</span> and <span class="math inline">9\cdot10^6</span>, stays between <span class="math inline">4.21</span> and <span class="math inline">4.30</span> (mean <span class="math inline">4.24</span>; the limiting value would be <span class="math inline">c/2=4</span>): no sign of small values.</p>
+<ol start="2" type="a">
+<li>asks whether every large <span class="math inline">n</span> lies in an interval <span class="math inline">(m-p(m),m-c)</span> attached to a composite <span class="math inline">m</span> — the mirror image of Selfridge’s question (<a class="wl wl-Q" href="../zk/Q-selfridge-greedy-sequence-with-n-minus-a-k-free-of-small-prime-factors.html" title="Selfridge greedy sequence with n minus a k free of small prime factors">Q-selfridge-greedy-sequence-with-n-minus-a-k-free-of-small-prime-factors</a>). [reader-computation <code>check_80_11_composite_above</code>] The <span class="math inline">n&lt;2\cdot10^6</span> with no composite <span class="math inline">m&gt;n+c</span>, <span class="math inline">m-p(m)&lt;n</span>: for <span class="math inline">c=1,2</span> there are 379, resp. 581, the last being <span class="math inline">n=32488</span>; for <span class="math inline">c=3</span> there are 768 and for <span class="math inline">c=20</span> there are 4491, in each case (<span class="math inline">3\le c\le20</span>) the last one is <span class="math inline">n=267380</span>.</li>
+</ol>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> p.92 [pdf 88] — stated (§9)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-selfridge-greedy-sequence-with-n-minus-a-k-free-of-small-prime-factors.html" title="Selfridge greedy sequence with n minus a k free of small prime factors">Q-selfridge-greedy-sequence-with-n-minus-a-k-free-of-small-prime-factors</a> — covering of the integers by intervals of length <span class="math inline">p(m)</span> next to composites <span class="math inline">m</span>; intervals below <span class="math inline">m</span> here, above <span class="math inline">m</span> there.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a></li>
+<li><code>same-object?</code> ← <a class="wl wl-Q" href="../zk/Q-does-the-maximum-of-m-plus-its-least-prime-factor-over-composites-below-n-exceed-n.html" title="Does the maximum of m plus its least prime factor over composites below n exceed n">Q-does-the-maximum-of-m-plus-its-least-prime-factor-over-composites-below-n-exceed-n</a> — (batch 14, ch.8 fork) p.74 asks the mirror question <span class="math inline">F(n)=\max_{m&lt;n}(m+p(m))&gt;n</span>; its exceptional set ends at <span class="math inline">267672,267680</span>, next to the <span class="math inline">267380</span> found here.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-does-the-maximum-of-m-plus-its-least-prime-factor-over-composites-below-n-exceed-n.html">Q-does-the-maximum-of-m-plus-its-least-prime-factor-over-composites-below-n-exceed-n</a></li><li><a class="wl wl-Q" href="../zk/Q-selfridge-greedy-sequence-with-n-minus-a-k-free-of-small-prime-factors.html">Q-selfridge-greedy-sequence-with-n-minus-a-k-free-of-small-prime-factors</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

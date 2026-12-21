@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edge flipping walk has eigenvalues e of t over m · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-edge-flipping-walk-has-eigenvalues-e-of-t-over-m</span></p><h1>Edge flipping walk has eigenvalues e of t over m</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2012_01_flipping.html">P-2012_01_flipping</a></dd></dl><p><strong>Statement.</strong> (Chung–Graham, <a class="ref wl-P" href="../papers/P-2012_01_flipping.html" title="Edge flipping in graphs">2012_01</a> Theorem 1, p.42 [pdf 6].) Let <span class="math inline">G</span> have <span class="math inline">n</span> vertices and <span class="math inline">m</span> edges. In the edge-flipping chain on <span class="math inline">\{0,1\}^{V}</span>, a uniformly random edge has both endpoints set to 0 (probability <span class="math inline">p</span>) or 1 (probability <span class="math inline">q</span>). Its transition matrix has eigenvalues <span class="math display">\lambda_T=\frac{e(T)}m,\qquad T\subseteq V,</span> one for each vertex subset, where <span class="math inline">e(T)</span> is the number of edges induced by <span class="math inline">T</span>. They do not depend on <span class="math inline">p</span>. <strong>Theorem 2:</strong> for <span class="math inline">p=\tfrac12</span> and connected <span class="math inline">G</span>, total variation distance <span class="math inline">\le e^{-c}</span> after <span class="math inline">2m\log n+cn</span> steps (see erratum in <a class="wl wl-P" href="../papers/P-2012_01_flipping.html" title="Edge flipping in graphs">P-2012_01_flipping</a>).</p>
+<p><strong>Proof.</strong> The chain is a random walk on a left-regular band. Brown’s theory gives eigenvalues indexed by the support lattice (here: sets of vertices covered by a set of edges), with multiplicities by Möbius inversion. These collapse to one eigenvalue per subset.</p>
+<p><strong>Context.</strong> [reader-computation <code>check_12_01</code>] Verified by <span class="math inline">\operatorname{tr}P^k=\sum_T\lambda_T^k</span> on <span class="math inline">P_4,C_4,K_4-e,P_5</span> at <span class="math inline">p=1/3</span>. <span class="math inline">P_5</span>: <span class="math inline">1,\tfrac34^{(2)},\tfrac12^{(6)},\tfrac14^{(10)},0^{(13)}</span>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2012_01_flipping.html" title="Edge flipping in graphs">P-2012_01_flipping</a> p.42 — proved</li>
+<li><a class="wl wl-P" href="../papers/P-2015_02_flipping.html" title="Edge flipping in the complete graph">P-2015_02_flipping</a> p.16 — not used. The sequel asks for the spectrum on <span class="math inline">K_n</span>, which this theorem gives: <span class="math inline">\binom{|T|}2/\binom n2</span> with multiplicity <span class="math inline">\binom n{|T|}</span>. [reader-computation <code>check_15_02</code>: traces of <span class="math inline">P^k</span> for <span class="math inline">K_3</span>, <span class="math inline">K_4</span>] (batch 37)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-T" href="../zk/T-stationary-law-of-a-left-regular-band-walk-by-drawing-cards-without-replacement.html" title="Stationary law of a left regular band walk by drawing cards without replacement">T-stationary-law-of-a-left-regular-band-walk-by-drawing-cards-without-replacement</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-aldous-cube-walk-mixes-in-order-n-log-n.html" title="Aldous cube walk mixes in order n log n">R-aldous-cube-walk-mixes-in-order-n-log-n</a> — an exactly diagonalisable walk on <span class="math inline">\{0,1\}^n</span> with <span class="math inline">n\log n</span>-type mixing. [reader’s inference]</li>
+<li><code>answers</code> → <a class="wl wl-Q" href="../zk/Q-edge-flipping-on-complete-graphs-combinatorial-proof-of-f-n-k-and-extensions.html" title="Edge flipping on complete graphs combinatorial proof of f n k and extensions">Q-edge-flipping-on-complete-graphs-combinatorial-proof-of-f-n-k-and-extensions</a> (item 2, the spectrum) — the 2015 question is answered by the 2012 theorem. (batch 37)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2012_01_flipping.html">Edge flipping in graphs</a></li><li><a class="wl wl-P" href="../papers/P-2015_02_flipping.html">Edge flipping in the complete graph</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-edge-flipping-on-the-complete-graph-stationary-law-and-asymptotics.html">R-edge-flipping-on-the-complete-graph-stationary-law-and-asymptotics</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-edge-flipping-on-complete-graphs-combinatorial-proof-of-f-n-k-and-extensions.html">Q-edge-flipping-on-complete-graphs-combinatorial-proof-of-f-n-k-and-extensions</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-35.html">Batch 35</a> · <a href="../method/batch-37.html">Batch 37</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

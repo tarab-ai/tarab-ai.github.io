@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circulant zero one matrices with an eigenvalue below n two to the minus n over eight · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-circulant-zero-one-matrices-with-an-eigenvalue-below-n-two-to-the-minus-n-over-eight</span></p><h1>Circulant zero one matrices with an eigenvalue below n two to the minus n over eight</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1984_03_anti_hadamard.html">P-1984_03_anti_hadamard</a></dd></dl><p><strong>Statement.</strong> (Graham–Sloane 1984, Theorem 5, pp.118, 133–134 [pdf 6, 21–22].) For circulant (0,1) matrices the general upper bounds hold, and for <span class="math inline">n=2p</span>, <span class="math inline">p</span> prime, <span class="math display">\lambda_c(n),\sigma_c(n)\le\frac{cn}{2^{n/8}},\qquad\chi_c(n)\ge\frac c{n^2}2^{n/8},\qquad\mu_c(n)\ge\frac c{n^2}2^{n/4}.</span> Equivalently (the eigenvalues of <span class="math inline">C(a_0,\dots,a_{n-1})</span> are <span class="math inline">\sum a_j\omega^{jk}</span>): there is a nonvanishing sum of distinct <span class="math inline">n</span>th roots of unity of modulus less than <span class="math inline">cn2^{-n/8}</span>.</p>
+<p><strong>Proof</strong> (“only … by an existence argument”). <span class="math inline">\theta=2\pi/p</span>. The <span class="math inline">2^{r+1}</span> sums <span class="math inline">a_0+2a_1\cos\theta+\dots+2a_r\cos r\theta</span>, <span class="math inline">r=[p/4]</span>, <span class="math inline">a_i\in\{0,1\}</span>, are distinct (independence of <span class="math inline">1,\omega,\dots,\omega^{p-2}</span>) and lie in <span class="math inline">[0,\frac12p+1]</span>; two of them differ by at most <span class="math inline">(\frac12p+1)/(2^{r+1}-1)</span>, and since <span class="math inline">-1</span> is an <span class="math inline">n</span>th root of unity the difference is a sum of distinct <span class="math inline">n</span>th roots of unity. <strong>Explicit</strong> (weaker): <span class="math inline">\sum_k(-1)^{w(k-1)}\cos k\psi</span>, <span class="math inline">\psi=2\pi/n</span>, <span class="math inline">w</span> = binary digit sum, is <span class="math inline">O(n^{-\frac14\log_2n})</span> — “an amusing exercise”.</p>
+<p><strong>Tables 3, 4</strong> (pp.119–120 [pdf 7–8]): <span class="math inline">\mu_c(n)=1,2,3,4,6.25,6,12.25,15.111,20.25,21.111,260.04,35.04,412.03,173.04,267.97,302.15,4660.04,160.31,7878.02</span> for <span class="math inline">n=1..19</span>; <span class="math inline">\lambda_c(11)=0.08816</span>, <span class="math inline">\lambda_c(13)=0.07010</span>, <span class="math inline">\lambda_c(17)=0.02073</span>, <span class="math inline">\lambda_c(19)=0.01594</span>; records at 23 and 29. “We have been less successful in constructing circulant matrices.”</p>
+<p><strong>Reader’s notes.</strong> [reader-computation <code>check_84_03</code>] Table 3 agrees with exhaustive search over all circulants for <span class="math inline">n\le14</span> (to 19 in slow mode) and Table 4’s determinants are right. The explicit sum is small only if the upper limit is a power of two: then it is <span class="math inline">\operatorname{Re}z\prod_{j&lt;m}(1-z^{2^j})</span> with modulus <span class="math inline">\prod_{j&lt;m}2\sin(2^j\pi/n)</span>; with the printed limit <span class="math inline">[n/4]</span> it is about <span class="math inline">10^{-3}</span> for <span class="math inline">p=1031</span>. The existence argument does not check that the circulant is invertible (see the paper note’s errata).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1984_03_anti_hadamard.html" title="Anti-Hadamard Matrices">P-1984_03_anti_hadamard</a> pp.118–120, 125, 133–134 [pdf 6–8, 13, 21–22]</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>poses</code> → <a class="wl wl-Q" href="../zk/Q-smallest-nonvanishing-sum-of-distinct-nth-roots-of-unity.html" title="Smallest nonvanishing sum of distinct nth roots of unity">Q-smallest-nonvanishing-sum-of-distinct-nth-roots-of-unity</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-P" href="../papers/P-1976_07_schurs_matrix.html" title="On the permanent of Schur&#x27;s matrix">P-1976_07_schurs_matrix</a> — the other place in the corpus where sums over subsets of <span class="math inline">n</span>th roots of unity are studied by computation (<span class="math inline">\det</span> and permanent of <span class="math inline">(\omega^{jk})</span>).</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1984_03_anti_hadamard.html">Anti-Hadamard Matrices</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-smallest-nonvanishing-sum-of-distinct-nth-roots-of-unity.html">Q-smallest-nonvanishing-sum-of-distinct-nth-roots-of-unity</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-17.html">Batch 17</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

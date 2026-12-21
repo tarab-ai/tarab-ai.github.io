@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Number of uniform binary trees satisfies a mahler recurrence · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-number-of-uniform-binary-trees-satisfies-a-mahler-recurrence</span></p><h1>Number of uniform binary trees satisfies a mahler recurrence</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1981_04_small_trees.html">P-1981_04_small_trees</a></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1981_04_small_trees.html" title="On Trees Containing All Small Trees">1981_04</a> Lemma 1, p.267 [pdf 3].) “The number <span class="math inline">b(n)</span> of uniform (rooted) binary trees with at most <span class="math inline">n</span> vertices satisfies <span class="math display">b(n)=n^{(\log n-2\log\log n+O(1))/2\log2}.\tag{4}</span>” Proof: a uniform binary tree with <span class="math inline">2k+1</span> vertices “is either formed from two identical uniform binary trees, each with <span class="math inline">k</span> vertices and joined to a common root, or a single uniform binary tree with <span class="math inline">2k</span> vertices joined to [the] root”; one with <span class="math inline">2k</span> vertices only in the second way. “Thus <span class="math inline">b(n)</span> satisfies <span class="math inline">b(1)=1</span>, <span class="math inline">b(2k+1)=b(2k)+b(k)</span>, <span class="math inline">b(2k)=b(2k-1)</span>, <span class="math inline">k\ge1</span> (5). However, straightforward calculations now show that <span class="math inline">b(n)</span> satisfies (4). In fact, from the work of Mahler, de Bruijn and others (see [8], [2], [10]) much more is known about the behavior of <span class="math inline">b(n)</span> and other similarly defined functions.”</p>
+<p><strong>Reader’s remarks</strong> [<code>check_1981_04</code>].</p>
+<ul>
+<li>[reader-computation] (5) counts the uniform binary trees with <em>exactly</em> <span class="math inline">n</span> vertices: <span class="math inline">1,1,2,2,3,3,5,5,7,7,10,10,13,13,18,18</span> (enumeration to <span class="math inline">n=200</span>). The count “with at most <span class="math inline">n</span>” is <span class="math inline">1,2,4,6,9,12,17,22,\dots</span> and does not satisfy <span class="math inline">b(2k)=b(2k-1)</span>. (4) holds for both (they differ by a factor <span class="math inline">\le n</span>). Erratum recorded in the paper note.</li>
+<li>[reader’s inference] The exact count equals the number of partitions of <span class="math inline">n</span> into powers of 2 in which all powers <span class="math inline">1,2,\dots,2^j</span> up to the largest occur (level sizes); compare the number <span class="math inline">p_2(n)</span> of all partitions into powers of 2, with <span class="math inline">p_2(2k+1)=p_2(2k)</span>, <span class="math inline">p_2(2k)=p_2(2k-1)+p_2(k)</span> — a recurrence of the same type (a halved argument at every second step). [external — verify: <span class="math inline">\log p_2(n)\sim\log^2n/(2\log2)</span>, Mahler 1940; de Bruijn 1948 for the oscillating term.]</li>
+<li>[reader-computation] “<span class="math inline">O(1)</span>” numerically: <span class="math inline">c\in[1.0,1.2]</span> for the exact count and <span class="math inline">[1.9,2.3]</span> for the cumulative one, <span class="math inline">n=10^2,\dots,2\cdot10^5</span>.</li>
+</ul>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1981_04_small_trees.html" title="On Trees Containing All Small Trees">P-1981_04_small_trees</a> p.267 [pdf 3] — Lemma 1</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-uniform-rooted-tree.html" title="Uniform rooted tree">O-uniform-rooted-tree</a></li>
+<li><code>uses</code> ← <a class="wl wl-R" href="../zk/R-minimum-universal-tree-has-n-to-the-log-n-over-two-log-two-vertices.html" title="Minimum universal tree has n to the log n over two log two vertices">R-minimum-universal-tree-has-n-to-the-log-n-over-two-log-two-vertices</a> — the lower bound is <span class="math inline">(b(\lfloor\frac{n-1}3\rfloor)-2)</span>.</li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-parity-of-floor-powers-of-three-halves.html" title="Parity of floor powers of three halves">Q-parity-of-floor-powers-of-three-halves</a> — the corpus’s other appearance of Mahler; no mathematical connection claimed.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1981_04_small_trees.html">On Trees Containing All Small Trees</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">2</span></h3><ul><li><a class="wl wl-H" href="../zk/H-enumeration-and-binomial-identities.html">Enumeration and binomial identities</a></li><li><a class="wl wl-H" href="../zk/H-extremal-and-structural-graph-theory.html">Extremal and structural graph theory</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-minimum-universal-tree-has-n-to-the-log-n-over-two-log-two-vertices.html">R-minimum-universal-tree-has-n-to-the-log-n-over-two-log-two-vertices</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-uniform-rooted-tree.html">O-uniform-rooted-tree</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-odlyzko.html">Andrew M. Odlyzko</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

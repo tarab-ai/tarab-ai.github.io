@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floor exponential sequence · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-O">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="objects.html">Objects</a> · <span class="mono">O-floor-exponential-sequence</span></p><h1>Floor exponential sequence</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1964_02_erdos.html">P-1964_02_erdos</a></dd></dl><p><strong>Statement.</strong> For real <span class="math inline">t,\alpha</span>, <span class="math inline">S_t(\alpha)=(s_1,s_2,\dots)</span> with <span class="math inline">s_n=\lfloor t\alpha^n\rfloor</span> (<a class="ref wl-P" href="../papers/P-1964_02_erdos.html" title="On a conjecture of Erdős in additive number theory">1964_02</a>, p.63).</p>
+<p>Elementary properties used (<a class="ref wl-P" href="../papers/P-1964_02_erdos.html" title="On a conjecture of Erdős in additive number theory">1964_02</a>, pp.65–66):</p>
+<ul>
+<li><span class="math inline">S_{t/\alpha}(\alpha)=(\lfloor t\rfloor,\lfloor t\alpha\rfloor,\lfloor t\alpha^2\rfloor,\dots)</span>, so for <span class="math inline">0&lt;t&lt;1</span>, <span class="math inline">P(S_{t/\alpha}(\alpha))=P(S_t(\alpha))</span>: the family is self-similar under <span class="math inline">t\mapsto t\alpha^{\pm1}</span>, and one may normalise to <span class="math inline">1/\alpha\le t&lt;1</span>, where <span class="math inline">s_1=1</span>.</li>
+<li>Lemma 3: <span class="math inline">t&gt;0</span>, <span class="math inline">\alpha\ge(1+\sqrt5)/2</span> ⇒ <span class="math inline">\lfloor t\alpha^{n+2}\rfloor\ge\lfloor t\alpha^{n+1}\rfloor+\lfloor t\alpha^n\rfloor</span> for <span class="math inline">n\ge1</span>.</li>
+<li>Lemma 4: <span class="math inline">t&gt;0</span>, <span class="math inline">1&lt;\alpha&lt;2</span> ⇒ <span class="math inline">\lfloor t\alpha^{n+1}\rfloor\le2\lfloor t\alpha^n\rfloor+1</span> for <span class="math inline">n\ge0</span>, and <span class="math inline">\le2\lfloor t\alpha^n\rfloor</span> once <span class="math inline">\lfloor t\alpha^n\rfloor\ge(\alpha-1)/(2-\alpha)</span>.</li>
+<li>Defects <span class="math inline">d_n=s_{n+1}-2s_n\le1</span>, <span class="math inline">D_n=\sum_{k\le n}d_k</span>, and <span class="math inline">s_{n+1}-\sum_{k\le n}s_k=1+D_n</span>.</li>
+</ul>
+<p><strong>Context.</strong> Erdős conjectured these sequences are complete for all <span class="math inline">t&gt;0</span>, <span class="math inline">1&lt;\alpha&lt;2</span>. Tails of <span class="math inline">S_t(\alpha)</span> are again of the form <span class="math inline">S_{t&#39;}(\alpha)</span> (<span class="math inline">t&#39;=t\alpha^k</span>), which makes the family a natural testing ground for robustness of completeness under deletion of initial segments.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1964_02_erdos.html" title="On a conjecture of Erdős in additive number theory">P-1964_02_erdos</a> pp.63–70 [pdf 1–8] — introduced; completeness decided for <span class="math inline">0&lt;t&lt;1</span></li>
+<li><a class="wl wl-P" href="../papers/P-1970_02_nonlinear.html" title="Note on a Nonlinear Recurrence Related to √2">P-1970_02_nonlinear</a> pp.143–145 [pdf 1–3] — not named: the solution of <span class="math inline">a_{n+1}=\lfloor\sqrt{2a_n(a_n+1)}\rfloor</span> is <span class="math inline">a_n=\lfloor\tau(1+1/\sqrt2)\,2^{(n-1)/2}\rfloor</span> with <span class="math inline">\tau\in\mathbb N\cup\sqrt2\,\mathbb N</span>; for <span class="math inline">a_1=1</span> the defect <span class="math inline">a_{2n+1}-2a_{2n-1}</span> is the <span class="math inline">n</span>-th binary digit of <span class="math inline">\sqrt2</span> (batch 04)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-O" href="../zk/O-beatty-sequence.html" title="Beatty sequence">O-beatty-sequence</a> — floor of a linear vs. an exponential function; notation <span class="math inline">S_\alpha</span> / <span class="math inline">S_t(\alpha)</span> clashes between <a class="ref wl-P" href="../papers/P-1963_01_uspensky.html" title="On a Theorem of Uspensky">1963_01</a> and <a class="ref wl-P" href="../papers/P-1964_02_erdos.html" title="On a conjecture of Erdős in additive number theory">1964_02</a>.</li>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-fibonacci-numbers.html" title="Fibonacci numbers">O-fibonacci-numbers</a> — the golden ratio is the growth threshold at which <span class="math inline">s_n+s_{n+1}\le s_{n+2}</span> sets in (Lemma 3).</li>
+<li><code>uncited-precedent</code> ← <a class="wl wl-P" href="../papers/P-1970_02_nonlinear.html" title="Note on a Nonlinear Recurrence Related to √2">P-1970_02_nonlinear</a> — <a class="ref wl-P" href="../papers/P-1964_02_erdos.html" title="On a conjecture of Erdős in additive number theory">1964_02</a>’s <span class="math inline">S_t(\alpha)</span> with <span class="math inline">\alpha=\sqrt2</span>; the 1970 note does not cite the 1964 paper. See <a class="wl wl-R" href="../zk/R-closed-form-for-the-sqrt-two-recurrence.html" title="Closed form for the sqrt two recurrence">R-closed-form-for-the-sqrt-two-recurrence</a>. (batch 04)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1964_02_erdos.html">On a conjecture of Erdős in additive number theory</a></li><li><a class="wl wl-P" href="../papers/P-1970_02_nonlinear.html">Note on a Nonlinear Recurrence Related to √2</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-complete-sequences.html">Complete sequences (subset sums covering all large integers)</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-closed-form-for-the-sqrt-two-recurrence.html">R-closed-form-for-the-sqrt-two-recurrence</a></li><li><a class="wl wl-R" href="../zk/R-completeness-region-of-floor-t-alpha-n.html">R-completeness-region-of-floor-t-alpha-n</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">3</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-completeness-of-interleaved-floor-doubling-sequences.html">Q-completeness-of-interleaved-floor-doubling-sequences</a></li><li><a class="wl wl-Q" href="../zk/Q-other-sequences-complete-under-exactly-finite-deletions.html">Q-other-sequences-complete-under-exactly-finite-deletions</a></li><li><a class="wl wl-Q" href="../zk/Q-parity-of-floor-powers-of-three-halves.html">Q-parity-of-floor-powers-of-three-halves</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-beatty-sequence.html">O-beatty-sequence</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-01.html">Batch 01</a> · <a href="../method/batch-04.html">Batch 04</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

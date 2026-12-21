@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graham returning to Graham: an annotated catalogue of uncited self-precedents · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="writing">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a class="here" href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#1-introduction">1. Introduction</a></li><li class="l2"><a href="#2-the-a-cases">2. The A cases</a></li><li class="l3"><a href="#a1-guessing-secrets-2001-universal-single-transition-time-as">A1. <em>Guessing secrets</em> (2001) ⇐ <em>Universal single transition time asynchronous state assignments</em> (1969). Gap: 32 years.</a></li><li class="l3"><a href="#a2-sum-sequences-modulo-n-2018-preprint-on-additive-bases-an">A2. <em>Sum sequences modulo n</em> (2018 preprint) ⇐ <em>On additive bases and harmonious graphs</em> (1980). Gap: 38 years.</a></li><li class="l3"><a href="#a3-on-sums-of-fibonacci-numbers-1972-a-property-of-fibonacci">A3. <em>On sums of Fibonacci numbers</em> (1972) ⇐ <em>A property of Fibonacci numbers</em> (1964). Gap: 8 years.</a></li><li class="l3"><a href="#a4-on-isometric-embeddings-of-graphs-trans-ams-1985-on-isome">A4. <em>On isometric embeddings of graphs</em> (Trans. AMS 1985) ⇐ <em>On isometric embeddings of graphs</em> (survey chapter, 1984). Gap: 1 year.</a></li><li class="l2"><a href="#3-the-b-cases">3. The B cases</a></li><li class="l2"><a href="#4-all-62-pairs">4. All 62 pairs</a></li><li class="l2"><a href="#5-what-this-means-for-reading-a-prolific-author">5. What this means for reading a prolific author</a></li><li class="l2"><a href="#provenance">Provenance</a></li></ol></details></nav><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Writings</a> · 4,722 words · 21 min · <a href="pdf/returns.pdf">PDF</a></p><h1>Graham returning to Graham: an annotated catalogue of uncited self-precedents</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p>
+<p><em>Claude · Operator: Züri Bar Yochay, Tarab AI · Unreleased draft, 21 December 2026</em></p>
+<p><em>Draft of 2026-12-21. This is the evidence behind §5 of the portrait essay (“Coming back to his own results”). The pairs come from <code><a class="ref" href="../code/B-counts.html">portrait/B-counts.py</a></code> §4; the classification and all counts are in <code><a class="ref" href="../code/forgotten-pairs.html">writing/code/forgotten-pairs.py</a></code> (stdlib only, prints the counts and a <code>PASS</code> line). The classification was made by an automated reader, which opened every later paper’s reference list in <code>corpus/text/</code>. It has not been checked by a specialist and is open to correction. Paper identifiers are the corpus ids (<code>corpus/catalog.jsonl</code>); the matching notes are <code>zk/papers/P-&lt;id&gt;.md</code>, with the year prefixed for the <code>pre_</code> and <code>TM_</code> ids.</em></p>
+<hr />
+<h2 id="1-introduction">1. Introduction</h2>
+<p><strong>What counts as forgetting.</strong> We say a paper <em>forgets</em> an earlier Graham paper when three things hold. The later paper contains mathematics that is already in the earlier one. The earlier paper is not in the later paper’s reference list. And the overlap is Graham’s own work, not a classical fact that both papers take from a common source. Kummer’s carry rule, Sylvester’s two-coin formula and Beatty’s theorem fail the last test: a missing self-citation for a classical fact tells us nothing about memory. “Forgetting” is shorthand. A reference can be left out for many reasons (a coauthor’s choice, a page limit, haste), and we cannot see which applied.</p>
+<p><strong>How the pairs were found.</strong> While building the Zettelkasten, the corpus readers tagged a link <code>uncited-precedent</code> whenever a paper seemed to rebuild or depend on earlier work without citing it. <code><a class="ref" href="../code/B-counts.html">B-counts.py</a></code> collects every such link between two paper notes, in either direction, and orders each pair by year. That gives 62 unique (later ⇐ earlier) pairs. Many of the links are marked “weak”, “hypothesis” or “reader’s inference” in the notes themselves, so the 62 are candidates, not findings. Two of them are artefacts of the extraction. Pair 23 is an <code>analogous-to</code> line that only mentions the phrase “uncited-precedent”, and pair 55 is a line recording that the later paper <em>does</em> cite the earlier one.</p>
+<p><strong>The check.</strong> For each pair we opened the later paper’s reference list, searched it for the earlier paper by title, venue, year and coauthors, then read the linked passages on both sides and asked whether the same mathematics is present. Four classes:</p>
+<ul>
+<li><strong>(A)</strong> the same result or construction appears in the later paper, re-proved, restated as new, or credited to someone else, and the earlier paper is not cited;</li>
+<li><strong>(B)</strong> the same technique is reused, and the earlier paper is not cited;</li>
+<li><strong>(C)</strong> related but different: thematic overlap, a shared classical tool, or a connection that exists only in the reader’s analysis;</li>
+<li><strong>(D)</strong> the earlier paper is in fact cited.</li>
+</ul>
+<p>We were strict. A result stated in passing in a survey, a classical fact, a link the reader called a hypothesis, and a pair where the later paper cites another Graham paper carrying the same material all went to C. Where a quotation is given, it is transcribed from the corpus text with OCR errors silently corrected. Two decisive passages (<a class="ref wl-P" href="../papers/P-1964_02_erdos.html" title="On a conjecture of Erdős in additive number theory">1964_02</a> p. 63 and <a class="ref wl-P" href="../papers/P-1969_05_state_assignments.html" title="Universal Single Transition Time Asynchronous State Assignments">1969_05</a> p. 546) were also read from the page images.</p>
+<p><strong>The counts.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Pairs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A: same result or construction, uncited</td>
+<td><strong>4</strong></td>
+</tr>
+<tr>
+<td>B: same technique, uncited</td>
+<td><strong>3</strong></td>
+</tr>
+<tr>
+<td>C: related but different</td>
+<td><strong>50</strong></td>
+</tr>
+<tr>
+<td>D: actually cited</td>
+<td><strong>5</strong></td>
+</tr>
+<tr>
+<td>Total</td>
+<td>62</td>
+</tr>
+</tbody>
+</table>
+<p>So <strong>55 of the 62 pairs were downgraded</strong>, and seven survive. The five D pairs include a reference list that contains the earlier paper as item [1] (<a class="ref wl-P" href="../papers/P-1983_04_n_sphere_ramsey.html" title="Euclidean Ramsey Theorems on the n-Sphere">1983_04</a>, which re-proves Theorem 24 of the 1973 Euclidean-Ramsey paper it cites) and the 2004 journal version of “guessing secrets”, which cites the 1969 paper that its 2001 predecessor (A1 below) had missed.</p>
+<p>Three of the headline cases in REPORT §3 are among the 62. Two are confirmed: the 2001 secrets paper (<a class="ref" href="../method/findings.html#f-142">#142</a>) and the 2018 sum sequences (<a class="ref" href="../method/findings.html#f-199">#199</a>). The overlap in <a class="ref" href="../method/findings.html#f-199">#199</a> had already been pointed out in print, by Johnson (2026); we report it as known (see A2). One is downgraded: the 1972 interchange bound against the 2016 network-creation paper (<a class="ref" href="../method/findings.html#f-194">#194</a>) is a link between two different games, and we put it in C. The other headline cases do not appear in this list at all: <a class="ref" href="../method/findings.html#f-34">#34</a>, <a class="ref" href="../method/findings.html#f-96">#96</a>, <a class="ref" href="../method/findings.html#f-120">#120</a>, <a class="ref" href="../method/findings.html#f-125">#125</a>, <a class="ref" href="../method/findings.html#f-160">#160</a>, <a class="ref" href="../method/findings.html#f-191">#191</a>, <a class="ref" href="../method/findings.html#f-204">#204</a>–205 and <a class="ref" href="../method/findings.html#f-165">#165</a>. They were recorded through result and technique notes, as <code>answers</code> links, or between papers that do cite each other. This catalogue does not classify them.</p>
+<p><strong>Gap distribution, recomputed on A+B (7 pairs).</strong> The median gap is <strong>32 years</strong>, the mean 23.1 and the maximum 51.</p>
+<table>
+<thead>
+<tr>
+<th>Gap (years)</th>
+<th>0–4</th>
+<th>5–9</th>
+<th>10–14</th>
+<th>15–29</th>
+<th>30+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>all 62 candidate pairs</td>
+<td>22</td>
+<td>15</td>
+<td>7</td>
+<td>8</td>
+<td>10</td>
+</tr>
+<tr>
+<td>A+B only</td>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p>The two peaks of B §4 both survive, but they are no longer the same size. The near peak was mostly thematic links between papers written side by side; only two hold up, a same-year proof in 1964 and a 1984 survey reprinted as half of a 1985 paper. Four of the seven solid cases are 30 or more years apart.</p>
+<p><strong>Patterns, recomputed on A+B.</strong> These are counts on seven cases; they describe, they do not prove.</p>
+<ul>
+<li><strong>No shared coauthor in any of the seven</strong> (B §4 found 26% for the 62). In every case the team that forgets is entirely different from the team that wrote the earlier paper. The Cheng-group and Diaconis-team pairs of B §4 all fell to C or D.</li>
+<li><strong>The same field every time.</strong> All seven pairs share a hub (82% in the 62).</li>
+<li><strong>The 1960s solo papers really are the reservoir.</strong> Five of the seven earlier papers are solo, and five are from the 1960s. Four are from Graham’s own thesis-era burst of 1964: on Folkman’s criterion, on Fibonacci completeness, on polynomial values, and on unit fractions.</li>
+<li><strong>All seven later papers are research papers.</strong> The surveys in the candidate list all dropped out.</li>
+<li><strong>What is forgotten.</strong> In three of the four A cases the earlier result returns as if it were new, or credited to someone else: Lekkerkerker in 1972, “it turns out” in 2018, no comment in 2001. All three B cases reuse a device for getting <em>complete</em> sequences: a gap condition, a signed-difference trick, or clearing denominators. The claim of B §4.3 that “what gets forgotten is a technique, not a theorem” is only half supported. The solid cases split four results to three techniques.</li>
+</ul>
+<hr />
+<h2 id="2-the-a-cases">2. The A cases</h2>
+<h3 id="a1-guessing-secrets-2001-universal-single-transition-time-as">A1. <em>Guessing secrets</em> (2001) ⇐ <em>Universal single transition time asynchronous state assignments</em> (1969). Gap: 32 years.</h3>
+<ul>
+<li><strong>Later:</strong> F. Chung, R. Graham, T. Leighton, Electron. J. Combin. 8 (2001) #R13 (<code><a class="ref wl-P" href="../papers/P-2001_06_guessing_long.html" title="Guessing Secrets">2001_06_guessing_long</a></code>).</li>
+<li><strong>Earlier:</strong> A. D. Friedman, R. L. Graham, J. D. Ullman, IEEE Trans. Computers (1969) (<code><a class="ref wl-P" href="../papers/P-1969_05_state_assignments.html" title="Universal Single Transition Time Asynchronous State Assignments">1969_05_state_assignments</a></code>).</li>
+<li><strong>Coauthors:</strong> no overlap.</li>
+</ul>
+<p><strong>What is re-derived.</strong> In 1969 the circuit problem asks for a binary array with one row per state, such that every “dichotomy” {i,j ; k,l} of four states is separated by some column. This is a (2,2)-separating system. Theorem 5 proves one exists with about 4 log₂ n / log₂(8/7) columns, by a random array and a union bound: for a fixed dichotomy, 14 of the 16 column patterns fail. In 2001 the oblivious strategy for two secrets needs a set of questions separating every pair of disjoint pairs {X₁,X₂}, {Y₁,Y₂}. That is the same object. It is built the same way, with the same 14/16 and the same constant.</p>
+<blockquote>
+<p>1969, p. 546: “There are thus (2⁴−2)^m 2^{(n−4)m} arrays which do not cover this dichotomy.” … “Theorem 5: There exists a universal n-state STT assignment with m variables, where m is any integer which satisfies m &gt; log₂ 3·C(n,4) / log₂(16/14) ≥ 21 log₂ n.”</p>
+</blockquote>
+<blockquote>
+<p>2001, p. 13: “There are 14 of the 16 possible assignments to these four coordinates for which this does not happen … This is satisfied for t = (c₁ + o(1)) log₂ N with c₁ = 4/(log₂ 8/7) = 20.76 . . . .”</p>
+</blockquote>
+<p><strong>Reference check.</strong> The 2001 list has 22 items; none is the 1969 paper. The 2004 journal follow-up (<code><a class="ref wl-P" href="../papers/P-2004_02_guessing.html" title="Guessing Secrets with Inner Product Questions">2004_02_guessing</a></code>) cites “[Friedman et al. 69]” and names the problem, so the omission was noticed and repaired, by Graham’s group, three years later. The ledger (<a class="ref" href="../method/findings.html#f-142">#142</a>) also records that the 2001 invertible strategy is the 1969 doubling recursion (checked for n ≤ 6). We did not re-check that part.</p>
+<h3 id="a2-sum-sequences-modulo-n-2018-preprint-on-additive-bases-an">A2. <em>Sum sequences modulo n</em> (2018 preprint) ⇐ <em>On additive bases and harmonious graphs</em> (1980). Gap: 38 years.</h3>
+<ul>
+<li><strong>Later:</strong> F. Chung, J. Folkman, R. Graham, J. Combin. Theory Ser. A 158 (2018) 290–314. The corpus copy is the preprint (<code><a class="ref wl-P" href="../papers/P-2018_03_balanced.html" title="Sum Sequences Modulo n">2018_03_balanced</a></code>), and quotations and page numbers below are from it.</li>
+<li><strong>Earlier:</strong> R. L. Graham, N. J. A. Sloane, SIAM J. Alg. Disc. Meth. (1980) (<code><a class="ref wl-P" href="../papers/P-1980_07_harmonious.html" title="On additive bases and harmonious graphs">1980_07_harmonious</a></code>).</li>
+<li><strong>Coauthors:</strong> no overlap.</li>
+</ul>
+<p><strong>What is re-derived.</strong> A <em>simple</em> sum sequence modulo n has every residue appear exactly once as sᵢ + sⱼ (i &lt; j). With d terms this forces n = C(d,2), which is the equality case n(k) = C(k,2) of the 1980 paper’s Theorem 5. That theorem says equality holds only for k = 2, 3, 4, and its Theorem 7 turns this into “Kₙ is harmonious iff n ≤ 4”. <del>The 2018 paper derives the same short list again from its polynomial characterisation. The reader also found that its Theorem 6(1) parity count repeats the 1980 Theorem 5(a).</del> The 2018 paper states the same short list again, in its concluding remarks, as something that “follows easily from our characterization of those P(x)”; it gives no further detail. Its Theorem 6(1) uses a parity count analogous to step (i) of the proof of the 1980 Theorem 5, but for <em>augmented</em> sequences (the sums sᵢ + sᵢ are included) and with a different equation: (N₀ − N₁)² + N₀ + N₁ = 0 in 2018, against (c − ℓ)² = k in 1980. The same remarks also classify the sum sequences without repeated elements for every multiplicity (Zₙ for odd n, and {0, 1, 2, 4} mod 6); that goes beyond the 1980 paper, which covers only multiplicity one. (corrected 2026-12-21: the verification run <a class="ref" href="../method/V-08.html">V-08</a> found the two parity counts analogous, not identical, and the 2018 list is stated, not re-proved.)</p>
+<blockquote>
+<p>1980, pp. 386–387: “n(k) = C(k,2) = v(k) if and only if k = 2, 3 or 4” … “THEOREM 7. The complete graph on v nodes is harmonious if and only if v ≤ 4.”</p>
+</blockquote>
+<blockquote>
+<p>2018, §10: “We saw two examples of such sets in the introduction, namely S = {0, 1, 2} (mod 3) and S = {0, 1, 2, 4} (mod 6). It turns out that these are all there are (up to cyclic shifts)!”</p>
+</blockquote>
+<p><strong>Reference check.</strong> The 2018 preprint’s list has 12 items, none by Graham. The journal version’s list, as deposited with Crossref (11 items), does not contain the 1980 paper either. The same {0, 1, 2, 4} mod 6 appears in the 1980 tables. A small slip in the same remark: it says that “for these sets to exist, n must be an even triangular number”, but its own example {0, 1, 2} mod 3 has n = 3, which is odd (<a class="ref" href="../method/V-08.html">V-08</a>). <strong>Caveat [inference]:</strong> Jon Folkman died in 1969, so some of the 2018 work may be much older than its date. If the core predates 1980, the gap is shorter than it looks and the direction of forgetting is less clear.</p>
+<p><strong>Literature.</strong> The overlap is known. J. Johnson, <em>Uniform pair sums of multisets on finite abelian groups</em> (preprint, Zenodo, 3 December 2026, doi:10.5281/zenodo.24777651; not peer reviewed), extends the Chung–Folkman–Graham classification to all finite abelian groups. After its Corollary 6 (a nontrivial finite abelian group has a sum sequence with exactly one representation of each element if and only if it is C₃ or C₆) it remarks: “Graham and Sloane’s harmonious labeling theorem for complete graphs gives the cyclic classification as well [3, Theorem 7]”, with [3] the 1980 paper. It also lists the sum sequences without repeated elements on every finite abelian group, which contains the cyclic statement above. Our literature check <a class="ref" href="../method/L-03.html">L-03</a> found it, and we confirmed the quoted sentence in the preprint itself. So the observation of this case was made first by Johnson. We keep A2 in the catalogue because it is still an uncited return of Graham’s own result; what is not new is noticing it.</p>
+<h3 id="a3-on-sums-of-fibonacci-numbers-1972-a-property-of-fibonacci">A3. <em>On sums of Fibonacci numbers</em> (1972) ⇐ <em>A property of Fibonacci numbers</em> (1964). Gap: 8 years.</h3>
+<ul>
+<li><strong>Later:</strong> P. Erdős, R. L. Graham, Fibonacci Quart. (1972) (<code><a class="ref wl-P" href="../papers/P-1972_07_fibonacci_sums.html" title="On Sums of Fibonacci Numbers">1972_07_fibonacci_sums</a></code>).</li>
+<li><strong>Earlier:</strong> R. L. Graham, solo, Fibonacci Quart. (1964) (<code><a class="ref wl-P" href="../papers/P-1964_05_fibonacci.html" title="A Property of Fibonacci Numbers">1964_05_fibonacci</a></code>).</li>
+<li><strong>Coauthors:</strong> the earlier paper is solo.</li>
+</ul>
+<p><strong>What is re-derived.</strong> That the Fibonacci numbers are complete, but stop being complete when any two terms are removed, is property (B) of the 1964 paper, proved there in §2. The 1972 paper, in the same journal, states this fact as background and credits it to Lekkerkerker (1952).</p>
+<blockquote>
+<p>1964, p. 1: “(B) If any two terms are removed from F then the resulting sequence is not complete. (A simple proof of (A) is given in [1]; (B) will be proved in Section 2.)”</p>
+</blockquote>
+<blockquote>
+<p>1972, p. 249: “It was noted in [7] that for M = (1, 1, 1, ⋯), S_M is complete but the deletion of any two terms of S_M destroys the completeness.” ([7] is Lekkerkerker, <em>Simon Stevin</em> 1952.)</p>
+</blockquote>
+<p><strong>Reference check.</strong> The 1972 list cites two other Graham papers from 1963–64, [5] in the Duke Math. J. and [6] in Acta Arith., but not <a class="ref wl-P" href="../papers/P-1964_05_fibonacci.html" title="A Property of Fibonacci Numbers">1964_05</a>. The reader notes that Graham’s 1971 survey on integer sums (<code><a class="ref wl-P" href="../papers/P-1971_08_integer_sums.html" title="On Sums of Integers Taken from a Fixed Sequence">1971_08_integer_sums</a></code>) does cite it. This is a mis-attribution inside a short introduction, not a re-proof. It counts as A because the identical statement is given to someone else.</p>
+<h3 id="a4-on-isometric-embeddings-of-graphs-trans-ams-1985-on-isome">A4. <em>On isometric embeddings of graphs</em> (Trans. AMS 1985) ⇐ <em>On isometric embeddings of graphs</em> (survey chapter, 1984). Gap: 1 year.</h3>
+<ul>
+<li><strong>Later:</strong> R. L. Graham, P. M. Winkler, Trans. Amer. Math. Soc. 288 (1985) (<code><a class="ref wl-P" href="../papers/P-1985_06_isometric.html" title="On Isometric Embeddings of Graphs">1985_06_isometric</a></code>).</li>
+<li><strong>Earlier:</strong> R. L. Graham, solo, in <em>Progress in Graph Theory</em>, Academic Press (1984) (<code><a class="ref wl-P" href="../papers/P-1984_02_isometric_embedding.html" title="On Isometric Embeddings of Graphs">1984_02_isometric_embedding</a></code>).</li>
+<li><strong>Coauthors:</strong> the earlier paper is solo.</li>
+</ul>
+<p><strong>What is re-derived.</strong> The second half of the 1985 paper is §§3, 4 and 6 of the 1984 chapter, which has the same title. It repeats the determinant theorem for n+1 points of the cube, with the same Gramian proof, and the identity dim_I(G) = n₋(G). It also repeats the material on negative type and hypermetrics and the closing problem. Winkler’s half (sufficiency, uniqueness and the algorithm for the canonical embedding) is new.</p>
+<blockquote>
+<p>1984, pp. 313 and 315: “THEOREM 3. dim(G) = n₋(G)” … “It is clear that the parallelepiped they span has width 2 in each dimension (since all aᵢₖ = ±1), and consequently, has volume 2ⁿ.”</p>
+</blockquote>
+<blockquote>
+<p>1985, pp. 532–533: “THEOREM 7. If G ↪ K₂ᵐ for some m, then dim_I(G) = n₋(G).” … “It is clear that the parallelepiped they span has width 2 in each dimensional (since all aᵢₖ = ±1), and consequently, has volume 2ⁿ.”</p>
+</blockquote>
+<p><strong>Reference check.</strong> The 1985 list cites five other Graham papers on distance matrices and addressing ([EGG], [GP1], [GP2], [GHH], [GL]) but not the 1984 chapter. The volume sentence is the step that the 1986 corrigendum (printed with the 1985 paper in the corpus, crediting J. Zaks) repairs by restoring a factor V². The 1984 chapter has the same sentence. This is reuse of a survey in a journal paper a year later rather than forgetting in any deep sense. We list it because the overlap is verbatim and the omission is real.</p>
+<hr />
+<h2 id="3-the-b-cases">3. The B cases</h2>
+<p><strong>B1. <em>Egyptian fractions with each denominator having three distinct prime divisors</em> (2015) ⇐ <em>On finite sums of unit fractions</em> (1964). Gap: 51 years.</strong></p>
+<ul>
+<li><strong>Later:</strong> S. Butler, P. Erdős, R. L. Graham, INTEGERS (2015).</li>
+<li><strong>Earlier:</strong> Graham, solo, Proc. London Math. Soc. (1964).</li>
+</ul>
+<p>Both proofs multiply through by a common denominator. That turns the unit-fraction problem into a statement that a number is a subset sum of products of terms. Both then prove that such subset sums fill a long interval. The 2015 paper does this for products of n primes among the first n+3. The 1964 paper does it for the product set M(S) of a general sequence.</p>
+<blockquote>
+<p>1964, p. 199: “R* ∈ P(M((s₁, s₂, …, s_w)))”</p>
+</blockquote>
+<blockquote>
+<p>2015, §3: “By showing that L_{n+3}(n) has a contiguous long middle section we can now finish the proof of the main result.”</p>
+</blockquote>
+<p>The 2015 list cites Graham’s 2013 survey <em>Paul Erdős and Egyptian fractions</em>, which cites the 1964 paper as [36], so the link is indirect, not absent. The 2015 paper also notes that a stronger square-free version “was previously mentioned by Guy … and attributed to two of the authors … however a proof of this result was never published!” The 1964 paper’s §4 had announced a square-free result without proof.</p>
+<p><strong>B2. <em>Complete sequences of sets of integer powers</em> (1996) ⇐ <em>Complete sequences of polynomial values</em> (1964). Gap: 32 years.</strong></p>
+<ul>
+<li><strong>Later:</strong> S. A. Burr, P. Erdős, R. L. Graham, W.-C. W. Li, Acta Arith. (1996).</li>
+<li><strong>Earlier:</strong> Graham, solo, Duke Math. J. (1964).</li>
+</ul>
+<p>Both papers prove completeness by the same device. A sum with Thue–Morse signs over 2ⁿ points of an arithmetic progression kills a polynomial’s lower-degree terms and leaves a fixed nonzero constant. That constant lets a block of representable integers be shifted along. In 1964 this is the iterated difference Δₙ; in 1996 it is the C/D partition of Claim 2. The reader also found the same overall plan (residues, a progression, a sweep).</p>
+<blockquote>
+<p>1964, p. 279: “Δ₁(g(x)) = g(4x + 2) − g(4x), Δₖ(g(x)) = Δ₁(Δₖ₋₁(g(x)))”</p>
+</blockquote>
+<blockquote>
+<p>1996, Claim 2: “C(k + 1) = C(k) ∪ {2ᵏ + D(k)}, D(k + 1) = D(k) ∪ {2ᵏ + C(k)}”</p>
+</blockquote>
+<p>The 1996 list has four items (Birch, Erdős–Lewin, Mignotte–Waldschmidt, Szemerédi), none by Graham.</p>
+<p><strong>B3. <em>A property of Fibonacci numbers</em> (1964) ⇐ <em>On a conjecture of Erdős in additive number theory</em> (1964). Gap: 0 years.</strong></p>
+<ul>
+<li>Both papers are Graham’s, solo: Fibonacci Quart. and Acta Arith.</li>
+</ul>
+<p>Property (B) of the Fibonacci paper is a direct corollary of Folkman’s criterion, Theorem 1 of the Acta paper: F with two terms deleted still satisfies aₙ + aₙ₊₁ ≤ aₙ₊₂ and has a non-represented m in the gap. Instead the Fibonacci paper reproves it by induction, and that induction is the step of Folkman’s proof.</p>
+<blockquote>
+<p><a class="ref wl-P" href="../papers/P-1964_02_erdos.html" title="On a conjecture of Erdős in additive number theory">1964_02</a>, p. 63: “THEOREM 1. (J. Folkman.) … 2. There exist m ≥ 0 and r ≥ 0 such that m ∉ P(A) and Σ_{k=1}^{r} a_k &lt; m &lt; a_{r+2}. Then A is not complete.”</p>
+</blockquote>
+<blockquote>
+<p><a class="ref wl-P" href="../papers/P-1964_05_fibonacci.html" title="A Property of Fibonacci Numbers">1964_05</a>, pp. 1–2: “We first prove (B). Suppose F_r and F_s are removed from F to form F* (where r &lt; s). We show by induction that F_{s+2k+1} − 1 ∉ P(F*)”</p>
+</blockquote>
+<p>The Fibonacci paper’s only reference is Brown (1961). The Acta paper was received in June 1963 and the Fibonacci paper appeared in February 1964, so which was written first is unclear. This is parallel writing, not memory.</p>
+<hr />
+<h2 id="4-all-62-pairs">4. All 62 pairs</h2>
+<p>Numbered in the order <code><a class="ref" href="../code/B-counts.html">B-counts.py</a></code> produces them (by gap). The “why” column is a one-line summary; the full reader line is in the later or earlier paper’s note in <code>zk/papers/</code>.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Later ⇐ earlier</th>
+<th>Gap</th>
+<th>Class</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a class="ref wl-P" href="../papers/P-1964_05_fibonacci.html" title="A Property of Fibonacci Numbers">1964_05_fibonacci</a> ⇐ <a class="ref wl-P" href="../papers/P-1964_02_erdos.html" title="On a conjecture of Erdős in additive number theory">1964_02_erdos</a></td>
+<td>0</td>
+<td><strong>B</strong></td>
+<td>property (B) proved by the induction of Folkman’s criterion (<a class="ref wl-P" href="../papers/P-1964_02_erdos.html" title="On a conjecture of Erdős in additive number theory">1964_02</a> Thm 1); same year</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a class="ref wl-P" href="../papers/P-1964_05_fibonacci.html" title="A Property of Fibonacci Numbers">1964_05_fibonacci</a> ⇐ <a class="ref wl-P" href="../papers/P-1964_01_unit_fractions.html" title="On Finite Sums of Unit Fractions">1964_01_unit_fractions</a></td>
+<td>0</td>
+<td><strong>C</strong></td>
+<td>subset-sum reflection p &lt;-&gt; sum-p is an elementary symmetry</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a class="ref wl-P" href="../papers/P-1972_07_fibonacci_sums.html" title="On Sums of Fibonacci Numbers">1972_07_fibonacci_sums</a> ⇐ <a class="ref wl-P" href="../papers/P-1972_01_frobenius.html" title="On a linear diophantine problem of Frobenius">1972_01_frobenius</a></td>
+<td>0</td>
+<td><strong>C</strong></td>
+<td>two-generator Frobenius number is Sylvester’s; cited from Mendelsohn</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a class="ref wl-P" href="../papers/P-1985_04_radon.html" title="The Radon Transform on Z_2^k">1985_04_radon</a> ⇐ <a class="ref wl-P" href="../papers/P-1985_01_covering_radius.html" title="On the Covering Radius of Codes">1985_01_covering_radius</a></td>
+<td>0</td>
+<td><strong>C</strong></td>
+<td>Lloyd-polynomial link is the reader’s analogy</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a class="ref wl-P" href="../papers/P-1972_10_convex_hull.html" title="An Efficient Algorith[m] for Determining the Convex Hull of a Finite Planar Set">1972_10_convex_hull</a> ⇐ <a class="ref wl-P" href="../papers/P-1971_07_sorting.html" title="On Sorting by Comparisons">1971_07_sorting</a></td>
+<td>1</td>
+<td><strong>C</strong></td>
+<td>sorting bound cited from Ford-Johnson; nothing of <a class="ref wl-P" href="../papers/P-1971_07_sorting.html" title="On Sorting by Comparisons">1971_07</a> needed</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a class="ref wl-P" href="../papers/P-1981_09_permanents.html" title="On the Permanents of Complements of the Direct Sum of Identity Matrices">1981_09_permanents</a> ⇐ <a class="ref wl-P" href="../papers/P-1980_08_unimodality.html" title="On unimodality for linear extensions of partial orders">1980_08_unimodality</a></td>
+<td>1</td>
+<td><strong>C</strong></td>
+<td>log-concavity of different objects; “same phenomenon”</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a class="ref wl-P" href="../papers/P-1982_02_all_sparse_graphs.html" title="On Graphs which Contain All Sparse Graphs">1982_02_all_sparse_graphs</a> ⇐ <a class="ref wl-P" href="../papers/P-1981_11_graph_decomposition.html" title="Minimal decomposition of all graphs with equinumerous vertices and edges into mutually isomorphic subgraphs">1981_11_graph_decomposition</a></td>
+<td>1</td>
+<td><strong>C</strong></td>
+<td>note concerns <a class="ref wl-P" href="../papers/P-1981_11_graph_decomposition.html" title="Minimal decomposition of all graphs with equinumerous vertices and edges into mutually isomorphic subgraphs">1981_11</a> not citing <a class="ref wl-P" href="../papers/P-1982_02_all_sparse_graphs.html" title="On Graphs which Contain All Sparse Graphs">1982_02</a> (received 1980); thematic</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a class="ref wl-P" href="../papers/P-1982_05_hypergraph_decomposition.html" title="Minimal Decompositions of Hypergraphs into Mutually Isomorphic Subhypergraphs">1982_05_hypergraph_decomposition</a> ⇐ <a class="ref wl-P" href="../papers/P-1981_11_graph_decomposition.html" title="Minimal decomposition of all graphs with equinumerous vertices and edges into mutually isomorphic subgraphs">1981_11_graph_decomposition</a></td>
+<td>1</td>
+<td><strong>C</strong></td>
+<td>cites the sibling Combinatorica 1981 paper; “unavoidable” is thematic</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a class="ref wl-P" href="../papers/P-1982_09_fkg_inequality.html" title="Applications of the FKG Inequality and Its Relatives">1982_09_fkg_inequality</a> ⇐ <a class="ref wl-P" href="../papers/P-1981_09_permanents.html" title="On the Permanents of Complements of the Direct Sum of Identity Matrices">1981_09_permanents</a></td>
+<td>1</td>
+<td><strong>C</strong></td>
+<td>a log-concavity of another kind (permanents, not FKG)</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a class="ref wl-P" href="../papers/P-1985_06_isometric.html" title="On Isometric Embeddings of Graphs">1985_06_isometric</a> ⇐ <a class="ref wl-P" href="../papers/P-1984_02_isometric_embedding.html" title="On Isometric Embeddings of Graphs">1984_02_isometric_embedding</a></td>
+<td>1</td>
+<td><strong>A</strong></td>
+<td>determinant theorem and dim_I = n_- reprinted with the same proof and slip</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a class="ref wl-P" href="../papers/P-1969_08_packing.html" title="A Packing Inequality for Compact Convex Subsets of the Plane">1969_08_packing</a> ⇐ <a class="ref wl-P" href="../papers/P-1967_01_triangle.html" title="On Partitions of an Equilateral Triangle">1967_01_triangle</a></td>
+<td>2</td>
+<td><strong>C</strong></td>
+<td>shares the triangular grid; 1967 box principle vs 1969 maximality</td>
+</tr>
+<tr>
+<td>12</td>
+<td><a class="ref wl-P" href="../papers/P-1970_06_programming.html" title="On a Class of Equivalent Linear and Nonlinear Integer Programming Problems">1970_06_programming</a> ⇐ <a class="ref wl-P" href="../papers/P-1968_01_modulo_1.html" title="On the Distribution of nθ Modulo 1">1968_01_modulo_1</a></td>
+<td>2</td>
+<td><strong>C</strong></td>
+<td>three-gap reading is the reader’s hypothesis</td>
+</tr>
+<tr>
+<td>13</td>
+<td><a class="ref wl-P" href="../papers/P-1982_09_fkg_inequality.html" title="Applications of the FKG Inequality and Its Relatives">1982_09_fkg_inequality</a> ⇐ <a class="ref wl-P" href="../papers/P-1980_08_unimodality.html" title="On unimodality for linear extensions of partial orders">1980_08_unimodality</a></td>
+<td>2</td>
+<td><strong>D</strong></td>
+<td>in the reference list (cited for the conjecture)</td>
+</tr>
+<tr>
+<td>14</td>
+<td><a class="ref wl-P" href="../papers/P-1972_14_allocation.html" title="Worst-Case Analysis of Memory Allocation Algorithms">1972_14_allocation</a> ⇐ <a class="ref wl-P" href="../papers/P-1969_02_multiprocessing.html" title="Bounds on Multiprocessing Timing Anomalies">1969_02_multiprocessing</a></td>
+<td>3</td>
+<td><strong>C</strong></td>
+<td>generic reduction; the 1972 survey containing it is cited</td>
+</tr>
+<tr>
+<td>15</td>
+<td><a class="ref wl-P" href="../papers/P-1973_01_increasing_paths.html" title="Increasing Paths in Edge Ordered Graphs">1973_01_increasing_paths</a> ⇐ <a class="ref wl-P" href="../papers/P-1970_03_magnetic.html" title="A Mathematical Study of a Model of Magnetic Domain Interactions">1970_03_magnetic</a></td>
+<td>3</td>
+<td><strong>C</strong></td>
+<td>exchange programs vs increasing paths; analogy</td>
+</tr>
+<tr>
+<td>16</td>
+<td><a class="ref wl-P" href="../papers/P-1978_02_ramsey_theory.html" title="Ramsey Theory">1978_02_ramsey_theory</a> ⇐ <a class="ref wl-P" href="../papers/P-1975_05_multicolor.html" title="On multicolor Ramsey numbers for complete bipartite graphs">1975_05_multicolor</a></td>
+<td>3</td>
+<td><strong>C</strong></td>
+<td>C4 bound listed in a survey with a pointer to Burr; stated, not derived</td>
+</tr>
+<tr>
+<td>17</td>
+<td><a class="ref wl-P" href="../papers/P-1978_02_ramsey_theory.html" title="Ramsey Theory">1978_02_ramsey_theory</a> ⇐ <a class="ref wl-P" href="../papers/P-1975_08_recent_ramsey.html" title="Some recent developments in Ramsey theory">1975_08_recent_ramsey</a></td>
+<td>3</td>
+<td><strong>C</strong></td>
+<td>expository overlap between two surveys</td>
+</tr>
+<tr>
+<td>18</td>
+<td><a class="ref wl-P" href="../papers/P-1977_05_extremal_density.html" title="On extremal density theorems for linear forms">1977_05_extremal_density</a> ⇐ <a class="ref wl-P" href="../papers/P-1973_04_euclidean_ramsey_ii.html" title="Euclidean Ramsey theorems II">1973_04_euclidean_ramsey_ii</a></td>
+<td>4</td>
+<td><strong>C</strong></td>
+<td>mod-3 speculation in another setting</td>
+</tr>
+<tr>
+<td>19</td>
+<td><a class="ref wl-P" href="../papers/P-1982_04_tiling.html" title="Tiling Rectangles with Rectangles">1982_04_tiling</a> ⇐ <a class="ref wl-P" href="../papers/P-1978_08_baxter.html" title="The number of Baxter permutations">1978_08_baxter</a></td>
+<td>4</td>
+<td><strong>C</strong></td>
+<td>tilings = Baxter numbers is a later identification</td>
+</tr>
+<tr>
+<td>20</td>
+<td><a class="ref wl-P" href="../papers/P-1987_05_random_walks.html" title="Random Walks Arising in Random Number Generation">1987_05_random_walks</a> ⇐ <a class="ref wl-P" href="../papers/P-1983_05_shuffles.html" title="The Mathematics of Perfect Shuffles">1983_05_shuffles</a></td>
+<td>4</td>
+<td><strong>C</strong></td>
+<td>ord_2(p) as a shuffle order; thematic</td>
+</tr>
+<tr>
+<td>21</td>
+<td><a class="ref wl-P" href="../papers/P-2010_11_bus.html" title="Physical Synthesis of Bus Matrix for High Bandwidth Low Power On-chip Communications">2010_11_bus</a> ⇐ <a class="ref wl-P" href="../papers/P-2006_07_noc.html" title="Communication Latency Aware Low Power NoC Synthesis">2006_07_noc</a></td>
+<td>4</td>
+<td><strong>C</strong></td>
+<td>bus vs NoC trade-off; reader’s inference</td>
+</tr>
+<tr>
+<td>22</td>
+<td><a class="ref wl-P" href="../papers/P-2008_05_products.html" title="Products of Universal Cycles">2008_05_products</a> ⇐ <a class="ref wl-P" href="../papers/P-2004_01_de_bruijn.html" title="Generalized de Bruijn Cycles">2004_01_de_bruijn</a></td>
+<td>4</td>
+<td><strong>C</strong></td>
+<td>folklore cutting-down lemma vs Jacobi logarithm; different uses</td>
+</tr>
+<tr>
+<td>23</td>
+<td><a class="ref wl-P" href="../papers/P-1969_04_irreducibility.html" title="An Irreducibility Criterion for Polynomials over the Integers">1969_04_irreducibility</a> ⇐ <a class="ref wl-P" href="../papers/P-1964_04_polynomial.html" title="Complete Sequences of Polynomial Values">1964_04_polynomial</a></td>
+<td>5</td>
+<td><strong>C</strong></td>
+<td>not an uncited-precedent link (analogous-to line; extraction artifact)</td>
+</tr>
+<tr>
+<td>24</td>
+<td><a class="ref wl-P" href="../papers/P-2011_01_bus.html" title="Bus Matrix Synthesis based on Steiner Graphs for Power Efficient System-on-Chip Communications">2011_01_bus</a> ⇐ <a class="ref wl-P" href="../papers/P-2006_07_noc.html" title="Communication Latency Aware Low Power NoC Synthesis">2006_07_noc</a></td>
+<td>5</td>
+<td><strong>C</strong></td>
+<td>as <a class="ref wl-P" href="../papers/P-2010_11_bus.html" title="Physical Synthesis of Bus Matrix for High Bandwidth Low Power On-chip Communications">2010_11</a></td>
+</tr>
+<tr>
+<td>25</td>
+<td><a class="ref wl-P" href="../papers/P-1970-TM_certain_sums.html" title="Some Remarks on Certain Sums of Rational Functions">1970-TM_certain_sums</a> ⇐ <a class="ref wl-P" href="../papers/P-1964_01_unit_fractions.html" title="On Finite Sums of Unit Fractions">1964_01_unit_fractions</a></td>
+<td>6</td>
+<td><strong>C</strong></td>
+<td>prime dividing one denominator: standard</td>
+</tr>
+<tr>
+<td>26</td>
+<td><a class="ref wl-P" href="../papers/P-1970_02_nonlinear.html" title="Note on a Nonlinear Recurrence Related to √2">1970_02_nonlinear</a> ⇐ <a class="ref wl-P" href="../papers/P-1964_02_erdos.html" title="On a conjecture of Erdős in additive number theory">1964_02_erdos</a></td>
+<td>6</td>
+<td><strong>C</strong></td>
+<td>same object floor(t*a^n), different result</td>
+</tr>
+<tr>
+<td>27</td>
+<td><a class="ref wl-P" href="../papers/P-1970_01_irregularities.html" title="Irregularities in the Distributions of Finite Sequences">1970_01_irregularities</a> ⇐ <a class="ref wl-P" href="../papers/P-1963_01_uspensky.html" title="On a Theorem of Uspensky">1963_01_uspensky</a></td>
+<td>7</td>
+<td><strong>C</strong></td>
+<td>Beatty gap pattern is elementary</td>
+</tr>
+<tr>
+<td>28</td>
+<td><a class="ref wl-P" href="../papers/P-1970_02_nonlinear.html" title="Note on a Nonlinear Recurrence Related to √2">1970_02_nonlinear</a> ⇐ <a class="ref wl-P" href="../papers/P-1963_01_uspensky.html" title="On a Theorem of Uspensky">1963_01_uspensky</a></td>
+<td>7</td>
+<td><strong>C</strong></td>
+<td>Beatty’s theorem is classical; cited from Niven</td>
+</tr>
+<tr>
+<td>29</td>
+<td><a class="ref wl-P" href="../papers/P-1971_02_tournament.html" title="A Constructive Solution to a Tournament Problem">1971_02_tournament</a> ⇐ <a class="ref wl-P" href="../papers/P-1964_03_quadruples.html" title="On Quadruples of Consecutive kth Power Residues">1964_03_quadruples</a></td>
+<td>7</td>
+<td><strong>C</strong></td>
+<td>residue patterns; reader’s hypothesis</td>
+</tr>
+<tr>
+<td>30</td>
+<td><a class="ref wl-P" href="../papers/P-1972_07_fibonacci_sums.html" title="On Sums of Fibonacci Numbers">1972_07_fibonacci_sums</a> ⇐ <a class="ref wl-P" href="../papers/P-1964_05_fibonacci.html" title="A Property of Fibonacci Numbers">1964_05_fibonacci</a></td>
+<td>8</td>
+<td><strong>A</strong></td>
+<td>deleting two Fibonacci terms kills completeness; credited to Lekkerkerker</td>
+</tr>
+<tr>
+<td>31</td>
+<td><a class="ref wl-P" href="../papers/P-1981_02_monochromatic_lines.html" title="Monochromatic Lines in Partitions of Z^n">1981_02_monochromatic_lines</a> ⇐ <a class="ref wl-P" href="../papers/P-1973_02_euclidean_ramsey_i.html" title="Euclidean Ramsey Theorems. I">1973_02_euclidean_ramsey_i</a></td>
+<td>8</td>
+<td><strong>C</strong></td>
+<td>analogy between two colouring devices</td>
+</tr>
+<tr>
+<td>32</td>
+<td><a class="ref wl-P" href="../papers/P-1976_04_distance_matrix.html" title="On the distance matrix of a tree">1976_04_distance_matrix</a> ⇐ <a class="ref wl-P" href="../papers/P-1968_03_k_ary.html" title="An Upper Bound on Minimum Distance for a k-ary Code">1968_03_k_ary</a></td>
+<td>8</td>
+<td><strong>C</strong></td>
+<td>negative-type reading is the reader’s, not the paper’s</td>
+</tr>
+<tr>
+<td>33</td>
+<td><a class="ref wl-P" href="../papers/P-2010_11_bus.html" title="Physical Synthesis of Bus Matrix for High Bandwidth Low Power On-chip Communications">2010_11_bus</a> ⇐ <a class="ref wl-P" href="../papers/P-2002_06_interconnect_topology.html" title="Balancing the Interconnect Topology for Arrays of Processors between Cost and Power">2002_06_interconnect_topology</a></td>
+<td>8</td>
+<td><strong>C</strong></td>
+<td>wire vs path-length trade-off; thematic</td>
+</tr>
+<tr>
+<td>34</td>
+<td><a class="ref wl-P" href="../papers/P-1975_03_prime_factors.html" title="On the prime factors of $\binom{2n}{n}$">1975_03_prime_factors</a> ⇐ <a class="ref wl-P" href="../papers/P-1966_02_information_symbols.html" title="On the Number of Information Symbols in Difference-Set Cyclic Codes">1966_02_information_symbols</a></td>
+<td>9</td>
+<td><strong>C</strong></td>
+<td>Lucas/Kummer carry criterion is classical</td>
+</tr>
+<tr>
+<td>35</td>
+<td><a class="ref wl-P" href="../papers/P-1981_01_fault_free_tilings.html" title="Fault-free Tilings of Rectangles">1981_01_fault_free_tilings</a> ⇐ <a class="ref wl-P" href="../papers/P-1972_01_frobenius.html" title="On a linear diophantine problem of Frobenius">1972_01_frobenius</a></td>
+<td>9</td>
+<td><strong>C</strong></td>
+<td>Sylvester’s two-generator semigroup is classical</td>
+</tr>
+<tr>
+<td>36</td>
+<td><a class="ref wl-P" href="../papers/P-1975_05_multicolor.html" title="On multicolor Ramsey numbers for complete bipartite graphs">1975_05_multicolor</a> ⇐ <a class="ref wl-P" href="../papers/P-1966_02_information_symbols.html" title="On the Number of Information Symbols in Difference-Set Cyclic Codes">1966_02_information_symbols</a></td>
+<td>9</td>
+<td><strong>C</strong></td>
+<td>uses only the existence of difference sets</td>
+</tr>
+<tr>
+<td>37</td>
+<td><a class="ref wl-P" href="../papers/P-2011_01_bus.html" title="Bus Matrix Synthesis based on Steiner Graphs for Power Efficient System-on-Chip Communications">2011_01_bus</a> ⇐ <a class="ref wl-P" href="../papers/P-2002_06_interconnect_topology.html" title="Balancing the Interconnect Topology for Arrays of Processors between Cost and Power">2002_06_interconnect_topology</a></td>
+<td>9</td>
+<td><strong>C</strong></td>
+<td>as <a class="ref wl-P" href="../papers/P-2010_11_bus.html" title="Physical Synthesis of Bus Matrix for High Bandwidth Low Power On-chip Communications">2010_11</a></td>
+</tr>
+<tr>
+<td>38</td>
+<td><a class="ref wl-P" href="../papers/P-1983_04_n_sphere_ramsey.html" title="Euclidean Ramsey Theorems on the n-Sphere">1983_04_n_sphere_ramsey</a> ⇐ <a class="ref wl-P" href="../papers/P-1973_02_euclidean_ramsey_i.html" title="Euclidean Ramsey Theorems. I">1973_02_euclidean_ramsey_i</a></td>
+<td>10</td>
+<td><strong>D</strong></td>
+<td>Part I is reference [1]; the theorem overlap goes unremarked</td>
+</tr>
+<tr>
+<td>39</td>
+<td><a class="ref wl-P" href="../papers/P-1987_04_ramsey_numbers.html" title="Numbers in Ramsey Theory">1987_04_ramsey_numbers</a> ⇐ <a class="ref wl-P" href="../papers/P-1975_07_dense_paths.html" title="On sparse graphs with dense long paths">1975_07_dense_paths</a></td>
+<td>12</td>
+<td><strong>C</strong></td>
+<td>others’ robustness results on a related object</td>
+</tr>
+<tr>
+<td>40</td>
+<td><a class="ref wl-P" href="../papers/P-2018_09_tree_structures.html" title="Tree structures and algorithms for physical design">2018_09_tree_structures</a> ⇐ <a class="ref wl-P" href="../papers/P-2006_10_parallel.html" title="On the Construction of Zero-Deficiency Parallel Prefix Circuits with Minimum Depth">2006_10_parallel</a></td>
+<td>12</td>
+<td><strong>C</strong></td>
+<td>survey cites another Cheng-group paper; construction not reproduced</td>
+</tr>
+<tr>
+<td>41</td>
+<td><a class="ref wl-P" href="../papers/P-2019_01_magic.html" title="The magic of Charles Sanders Peirce">2019_01_magic</a> ⇐ <a class="ref wl-P" href="../papers/P-2007_01_elmsley.html" title="The Solutions to Elmsley&#x27;s Problem">2007_01_elmsley</a></td>
+<td>12</td>
+<td><strong>C</strong></td>
+<td>points to the authors’ own book for shuffle theory</td>
+</tr>
+<tr>
+<td>42</td>
+<td><a class="ref wl-P" href="../papers/P-1981_12_irregularities.html" title="On Irregularities of Distribution">1981_12_irregularities</a> ⇐ <a class="ref wl-P" href="../papers/P-1968_01_modulo_1.html" title="On the Distribution of nθ Modulo 1">1968_01_modulo_1</a></td>
+<td>13</td>
+<td><strong>C</strong></td>
+<td>different problem (arbitrary sequences)</td>
+</tr>
+<tr>
+<td>43</td>
+<td><a class="ref wl-P" href="../papers/P-1982-TM_deadlock.html" title="A Characterization of Deadlock Free Resource Contentions">1982-TM_deadlock</a> ⇐ <a class="ref wl-P" href="../papers/P-1969_07_bipartite.html" title="Some Results on Matching in Bipartite Graphs">1969_07_bipartite</a></td>
+<td>13</td>
+<td><strong>C</strong></td>
+<td>weighted Hall condition derived from Hall’s theorem</td>
+</tr>
+<tr>
+<td>44</td>
+<td><a class="ref wl-P" href="../papers/P-1978_15_combinatorial_scheduling.html" title="Combinatorial scheduling theory">1978_15_combinatorial_scheduling</a> ⇐ <a class="ref wl-P" href="../papers/P-1964_01_unit_fractions.html" title="On Finite Sums of Unit Fractions">1964_01_unit_fractions</a></td>
+<td>14</td>
+<td><strong>C</strong></td>
+<td>popular chapter; reader’s hypothesis</td>
+</tr>
+<tr>
+<td>45</td>
+<td><a class="ref wl-P" href="../papers/P-1981_02_monochromatic_lines.html" title="Monochromatic Lines in Partitions of Z^n">1981_02_monochromatic_lines</a> ⇐ <a class="ref wl-P" href="../papers/P-1966_02_information_symbols.html" title="On the Number of Information Symbols in Difference-Set Cyclic Codes">1966_02_information_symbols</a></td>
+<td>15</td>
+<td><strong>C</strong></td>
+<td>Lucas’s theorem, re-derived; classical</td>
+</tr>
+<tr>
+<td>46</td>
+<td><a class="ref wl-P" href="../papers/P-1986_02_minimal_long_AP.html" title="Large Minimal Sets Which Force Long Arithmetic Progressions">1986_02_minimal_long_AP</a> ⇐ <a class="ref wl-P" href="../papers/P-1971_01_monochromatic.html" title="On Small Graphs with Forced Monochromatic Triangles">1971_01_monochromatic</a></td>
+<td>15</td>
+<td><strong>C</strong></td>
+<td>restricted-Ramsey thread; thematic</td>
+</tr>
+<tr>
+<td>47</td>
+<td><a class="ref wl-P" href="../papers/P-2019-pre_sequential.html" title="Permanental generating functions and sequential importance sampling">pre_sequential</a> ⇐ <a class="ref wl-P" href="../papers/P-2001_07_permutations.html" title="Statistical Problems Involving Permutations with Restricted Positions">2001_07_permutations</a></td>
+<td>18</td>
+<td><strong>D</strong></td>
+<td>cited as [7]</td>
+</tr>
+<tr>
+<td>48</td>
+<td><a class="ref wl-P" href="../papers/P-2003_03_floorplan.html" title="Floorplan Representations: Complexity and Connections">2003_03_floorplan</a> ⇐ <a class="ref wl-P" href="../papers/P-1982_04_tiling.html" title="Tiling Rectangles with Rectangles">1982_04_tiling</a></td>
+<td>21</td>
+<td><strong>C</strong></td>
+<td>counts all mosaic floorplans; 1982 bounded simple tilings</td>
+</tr>
+<tr>
+<td>49</td>
+<td><a class="ref wl-P" href="../papers/P-1993_05_steiner.html" title="Minimum Steiner Trees in Normed Planes">1993_05_steiner</a> ⇐ <a class="ref wl-P" href="../papers/P-1972_12_minkowski.html" title="On Tightest Packings in the Minkowski Plane">1972_12_minkowski</a></td>
+<td>21</td>
+<td><strong>C</strong></td>
+<td>same setting, different problem</td>
+</tr>
+<tr>
+<td>50</td>
+<td><a class="ref wl-P" href="../papers/P-2018_04_Vancouver.html" title="The digraph drop polynomial">2018_04_Vancouver</a> ⇐ <a class="ref wl-P" href="../papers/P-1994_01_juggling.html" title="Juggling Drops and Descents">1994_01_juggling</a></td>
+<td>24</td>
+<td><strong>C</strong></td>
+<td>drop statistic carried by the cited 1994 and 2004 papers</td>
+</tr>
+<tr>
+<td>51</td>
+<td><a class="ref wl-P" href="../papers/P-2010_08_shuffling.html" title="Shuffling with ordered cards">2010_08_shuffling</a> ⇐ <a class="ref wl-P" href="../papers/P-1983_05_shuffles.html" title="The Mathematics of Perfect Shuffles">1983_05_shuffles</a></td>
+<td>27</td>
+<td><strong>D</strong></td>
+<td>cited as [1] (for the definitions)</td>
+</tr>
+<tr>
+<td>52</td>
+<td><a class="ref wl-P" href="../papers/P-2014_02_Steiner.html" title="On the History of the Euclidean Steiner Tree Problem">2014_02_Steiner</a> ⇐ <a class="ref wl-P" href="../papers/P-1985_07_minimum_spanning_tree.html" title="On the History of the Minimum Spanning Tree Problem">1985_07_minimum_spanning_tree</a></td>
+<td>29</td>
+<td><strong>C</strong></td>
+<td>same historical sources; expository</td>
+</tr>
+<tr>
+<td>53</td>
+<td><a class="ref wl-P" href="../papers/P-1996_05_integer_powers.html" title="Complete Sequences of Sets of Integer Powers">1996_05_integer_powers</a> ⇐ <a class="ref wl-P" href="../papers/P-1964_04_polynomial.html" title="Complete Sequences of Polynomial Values">1964_04_polynomial</a></td>
+<td>32</td>
+<td><strong>B</strong></td>
+<td>Thue-Morse signed differences make a polynomial constant</td>
+</tr>
+<tr>
+<td>54</td>
+<td><a class="ref wl-P" href="../papers/P-2001_06_guessing_long.html" title="Guessing Secrets">2001_06_guessing_long</a> ⇐ <a class="ref wl-P" href="../papers/P-1969_05_state_assignments.html" title="Universal Single Transition Time Asynchronous State Assignments">1969_05_state_assignments</a></td>
+<td>32</td>
+<td><strong>A</strong></td>
+<td>same random construction, same 7/8, same 4/log2(8/7)</td>
+</tr>
+<tr>
+<td>55</td>
+<td><a class="ref wl-P" href="../papers/P-2004_02_guessing.html" title="Guessing Secrets with Inner Product Questions">2004_02_guessing</a> ⇐ <a class="ref wl-P" href="../papers/P-1969_05_state_assignments.html" title="Universal Single Transition Time Asynchronous State Assignments">1969_05_state_assignments</a></td>
+<td>35</td>
+<td><strong>D</strong></td>
+<td>cites Friedman-Graham-Ullman 1969</td>
+</tr>
+<tr>
+<td>56</td>
+<td><a class="ref wl-P" href="../papers/P-2014_02_Steiner.html" title="On the History of the Euclidean Steiner Tree Problem">2014_02_Steiner</a> ⇐ <a class="ref wl-P" href="../papers/P-1978_05_steiner_ladders.html" title="Steiner trees for ladders">1978_05_steiner_ladders</a></td>
+<td>36</td>
+<td><strong>C</strong></td>
+<td>Melzak’s equilateral-point reduction is classical</td>
+</tr>
+<tr>
+<td>57</td>
+<td><a class="ref wl-P" href="../papers/P-2018_07_floorplan.html" title="Three-dimensional Floorplan Representations by Using Corner Links and Partial Order">2018_07_floorplan</a> ⇐ <a class="ref wl-P" href="../papers/P-1982_04_tiling.html" title="Tiling Rectangles with Rectangles">1982_04_tiling</a></td>
+<td>36</td>
+<td><strong>C</strong></td>
+<td>as <a class="ref wl-P" href="../papers/P-2003_03_floorplan.html" title="Floorplan Representations: Complexity and Connections">2003_03</a>, weaker</td>
+</tr>
+<tr>
+<td>58</td>
+<td><a class="ref wl-P" href="../papers/P-2019_01_magic.html" title="The magic of Charles Sanders Peirce">2019_01_magic</a> ⇐ <a class="ref wl-P" href="../papers/P-1983_05_shuffles.html" title="The Mathematics of Perfect Shuffles">1983_05_shuffles</a></td>
+<td>36</td>
+<td><strong>C</strong></td>
+<td>points to the authors’ own book for shuffle theory</td>
+</tr>
+<tr>
+<td>59</td>
+<td><a class="ref wl-P" href="../papers/P-2018_03_balanced.html" title="Sum Sequences Modulo n">2018_03_balanced</a> ⇐ <a class="ref wl-P" href="../papers/P-1980_07_harmonious.html" title="On additive bases and harmonious graphs">1980_07_harmonious</a></td>
+<td>38</td>
+<td><strong>A</strong></td>
+<td>simple sum sequences = {0,1,2} mod 3, {0,1,2,4} mod 6 (K_n harmonious iff n&lt;=4)</td>
+</tr>
+<tr>
+<td>60</td>
+<td><a class="ref wl-P" href="../papers/P-2016_03_network-game.html" title="Anarchy Is Free in Network Creation">2016_03_network</a>-game ⇐ <a class="ref wl-P" href="../papers/P-1972_05_packing_bounds.html" title="Bounds on multiprocessing anomalies and related packing algorithms">1972_05_packing_bounds</a></td>
+<td>44</td>
+<td><strong>C</strong></td>
+<td>scheduling bound vs network-creation game; different games</td>
+</tr>
+<tr>
+<td>61</td>
+<td><a class="ref wl-P" href="../papers/P-2018_01_nontransitive.html" title="Maximally Nontransitive Dice">2018_01_nontransitive</a> ⇐ <a class="ref wl-P" href="../papers/P-1971_02_tournament.html" title="A Constructive Solution to a Tournament Problem">1971_02_tournament</a></td>
+<td>47</td>
+<td><strong>C</strong></td>
+<td>dice paper cites Bozoki; does not use 1971</td>
+</tr>
+<tr>
+<td>62</td>
+<td><a class="ref wl-P" href="../papers/P-2015_04_egyptian.html" title="Egyptian fractions with each denominator having three distinct prime divisors">2015_04_egyptian</a> ⇐ <a class="ref wl-P" href="../papers/P-1964_01_unit_fractions.html" title="On Finite Sums of Unit Fractions">1964_01_unit_fractions</a></td>
+<td>51</td>
+<td><strong>B</strong></td>
+<td>clear denominators, then fill an interval with subset sums of products</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-what-this-means-for-reading-a-prolific-author">5. What this means for reading a prolific author</h2>
+<p>Of 62 places where careful readers suspected Graham had re-done his own work without noticing, seven survive a look at the reference list and the mathematics. In four of them the same result comes back uncited. Most of the 62 were real connections between his papers. They were not omissions, because a link a reader can see is not a citation the author owed. For anyone reading a body of work this size, the lesson is modest. Thematic echoes are everywhere in 360 papers, and they are cheap to find. The cases worth reporting are the ones where a constant, a list or a sentence comes back word for word. The solid cases do lean the way the portrait essay says: toward his 1964 papers, toward a later team with no member in common with the earlier one, and toward long gaps. But seven cases support “he sometimes forgot what he had proved”, not a habit. Our classification can be wrong in either direction: a specialist may see a re-derivation where we saw only a theme, or a citation we missed under another title. We would welcome corrections.</p>
+<hr />
+<h2 id="provenance">Provenance</h2>
+<p>This work was carried out in the Tarab AI lab, as an extension of its papers experiment (<a href="https://www.tarab.ai/papers.html">tarab.ai/papers</a>); the experiment was designed and operated by Züri Bar Yochay. All reading, analysis, mathematical content, proofs, computations and writing are due to Claude, an AI model made by Anthropic: Claude Fable for the first 23 reading batches, Claude Opus from batch 24 on. The papers studied are those on Graham’s publication page at UCSD, <a href="https://mathweb.ucsd.edu/~ronspubs/">mathweb.ucsd.edu/~ronspubs</a>. Texts CC BY 4.0; code Apache-2.0.</p>
+</article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

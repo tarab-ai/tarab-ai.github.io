@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long paths in sparse random graphs · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-long-paths-in-sparse-random-graphs</span></p><h1>Long paths in sparse random graphs</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1975_07_dense_paths.html">P-1975_07_dense_paths</a></dd><dt>status</dt><dd>open (in the corpus); item 1 answered yes by a reader's sketch and solved-externally (Ajtai–Komlós–Szemerédi 1981; Fernandez de la Vega 1979) [external — verify]</dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1975_07_dense_paths.html" title="On sparse graphs with dense long paths">1975_07</a> pp.368–369 [pdf 4–5].)</p>
+<ol type="1">
+<li>“Consider random graphs on <span class="math inline">n</span> vertices and <span class="math inline">Cn</span> edges. Is it true that for large <span class="math inline">C</span> almost all of these graphs have a path of length <span class="math inline">n(1-\epsilon)</span>?” (Known then: <span class="math inline">(\frac12+\epsilon)n\log n</span> edges give a Hamiltonian cycle.)</li>
+<li>Determine the best constant <span class="math inline">c</span> in <span class="math inline">F_e(n,n),F_v(n,n)&lt;cn</span> — “it would be interesting … but this does [not] seem to be too easy”.</li>
+<li>With <span class="math inline">F_v(t;n,n)</span> the least number of edges of a graph on <span class="math inline">t</span> vertices that keeps a component of <span class="math inline">n</span> vertices after any <span class="math inline">n</span> deletions: if <span class="math inline">t/n\to c&gt;2</span> then <span class="math inline">F_v(t;n,n)/n\to A(c)</span>, where <span class="math inline">A(c)\to\infty</span> as <span class="math inline">c\to2</span> (stated; the behaviour of <span class="math inline">F_e</span> “is similar”).</li>
+</ol>
+<p><strong>Item 1: yes</strong> [reader’s sketch]. A random graph with <span class="math inline">Cn</span> edges almost surely joins every two disjoint sets of <span class="math inline">\epsilon n/2</span> vertices when <span class="math inline">C&gt;C(\epsilon)</span> (the union bound of Theorem 4), and the depth-first-search lemma in <a class="wl wl-Q" href="../zk/Q-exact-order-of-the-edge-number-forcing-long-paths-after-vertex-deletion.html" title="Exact order of the edge number forcing long paths after vertex deletion">Q-exact-order-of-the-edge-number-forcing-long-paths-after-vertex-deletion</a> then gives a path on <span class="math inline">(1-\epsilon)n</span> vertices. [external — verify] First proved by Ajtai, Komlós and Szemerédi (1981) and Fernandez de la Vega (1979) by harder arguments; Szemerédi is a coauthor of <a class="ref wl-P" href="../papers/P-1975_07_dense_paths.html" title="On sparse graphs with dense long paths">1975_07</a>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1975_07_dense_paths.html" title="On sparse graphs with dense long paths">P-1975_07_dense_paths</a> pp.368–369 [pdf 4–5] — posed</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-T" href="../zk/T-random-array-union-bound.html" title="Random array union bound">T-random-array-union-bound</a></li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1975_07_dense_paths.html" title="On sparse graphs with dense long paths">P-1975_07_dense_paths</a>, <a class="wl wl-R" href="../zk/R-sparse-acyclic-digraphs-robust-against-vertex-deletion-need-about-n-log-n-edges.html" title="Sparse acyclic digraphs robust against vertex deletion need about n log n edges">R-sparse-acyclic-digraphs-robust-against-vertex-deletion-need-about-n-log-n-edges</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1975_07_dense_paths.html">On sparse graphs with dense long paths</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">3</span></h3><ul><li><a class="wl wl-H" href="../zk/H-combinatorial-probability.html">Combinatorial identities behind probability theorems</a></li><li><a class="wl wl-H" href="../zk/H-erdos-conjectures.html">Conjectures and questions of Erdős taken up by Graham</a></li><li><a class="wl wl-H" href="../zk/H-extremal-and-structural-graph-theory.html">Extremal and structural graph theory</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-sparse-acyclic-digraphs-robust-against-vertex-deletion-need-about-n-log-n-edges.html">R-sparse-acyclic-digraphs-robust-against-vertex-deletion-need-about-n-log-n-edges</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

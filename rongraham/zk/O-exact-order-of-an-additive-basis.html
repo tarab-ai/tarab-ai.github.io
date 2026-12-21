@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exact order of an additive basis · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-O">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="objects.html">Objects</a> · <span class="mono">O-exact-order-of-an-additive-basis</span></p><h1>Exact order of an additive basis</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_10_exact_order.html">P-1980_10_exact_order</a></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1980_10_exact_order.html" title="On bases with an exact order">1980_10</a> p.201 [pdf 1].) For a set <span class="math inline">A</span> of positive integers let <span class="math inline">kA</span> be the set of sums of exactly <span class="math inline">k</span> elements of <span class="math inline">A</span> (repetition allowed).</p>
+<ul>
+<li><span class="math inline">\operatorname{ord}(A)</span> = least <span class="math inline">r</span> such that <span class="math inline">A\cup2A\cup\dots\cup rA</span> contains all sufficiently large integers (<span class="math inline">A</span> is then an asymptotic <strong>basis of order <span class="math inline">r</span></strong>).</li>
+<li><span class="math inline">\operatorname{ord}^*(A)</span> = least <span class="math inline">s</span> such that <span class="math inline">sA</span> contains all sufficiently large integers (<strong>exact order</strong>), if such <span class="math inline">s</span> exists.</li>
+<li><span class="math inline">g(r)=\max\{\operatorname{ord}^*(A):\operatorname{ord}(A)=r,\ \operatorname{ord}^*(A)\text{ exists}\}</span>.</li>
+<li><span class="math inline">\operatorname{ord}_R(A)</span> (<strong>restricted order</strong>, p.206 [pdf 6]) = least <span class="math inline">t</span> such that every large integer is a sum of at most <span class="math inline">t</span> <em>distinct</em> elements of <span class="math inline">A</span>, if it exists; <span class="math inline">n\times A</span> = sums of <span class="math inline">n</span> distinct elements.</li>
+</ul>
+<p><strong>Examples.</strong> <span class="math inline">B=\bigcup_{k\ge0}\{x:2^{2k}+1\le x\le2^{2k+1}\}</span>: <span class="math inline">\operatorname{ord}=2</span>, <span class="math inline">\operatorname{ord}^*=3</span>. Squares: <span class="math inline">\operatorname{ord}=4</span>, <span class="math inline">\operatorname{ord}_R=5</span> (Pall). Triangular numbers: <span class="math inline">\operatorname{ord}=\operatorname{ord}_R=3</span>. <span class="math inline">\{x\equiv1\bmod h\}</span>, <span class="math inline">h\ge3</span>: <span class="math inline">\operatorname{ord}=h</span>, no restricted order (Bateman) and no exact order.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_10_exact_order.html" title="On bases with an exact order">P-1980_10_exact_order</a> pp.201, 206 [pdf 1, 6]</li>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> p.51 [pdf 47] — summarized in the problem book (cited as [Er-Gr (79)]; the function is called <span class="math inline">h(r)</span> there, <span class="math inline">g(r)</span> in the paper); example <span class="math inline">B=\bigcup_k\{x:2^{2k}+1\le x\le2^{2k+1}\}</span> with <span class="math inline">\operatorname{ord}(B)=2</span>, <span class="math inline">\operatorname{ord}^*(B)=3</span>. (batch 14)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> ← <a class="wl wl-R" href="../zk/R-basis-has-an-exact-order-iff-consecutive-differences-are-coprime.html" title="Basis has an exact order iff consecutive differences are coprime">R-basis-has-an-exact-order-iff-consecutive-differences-are-coprime</a>, <a class="wl wl-R" href="../zk/R-largest-exact-order-of-a-basis-of-order-r-is-quadratic.html" title="Largest exact order of a basis of order r is quadratic">R-largest-exact-order-of-a-basis-of-order-r-is-quadratic</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-O" href="../zk/O-complete-sequence.html" title="Complete sequence">O-complete-sequence</a> — sums of distinct terms, number of terms unbounded; and → <a class="wl wl-O" href="../zk/O-frobenius-number.html" title="Frobenius number">O-frobenius-number</a> — representability by a bounded number of summands from a finite set.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_10_exact_order.html">On bases with an exact order</a></li><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-complete-sequences.html">Complete sequences (subset sums covering all large integers)</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-basis-has-an-exact-order-iff-consecutive-differences-are-coprime.html">R-basis-has-an-exact-order-iff-consecutive-differences-are-coprime</a></li><li><a class="wl wl-R" href="../zk/R-largest-exact-order-of-a-basis-of-order-r-is-quadratic.html">R-largest-exact-order-of-a-basis-of-order-r-is-quadratic</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">4</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-density-of-sums-of-r-distinct-elements-of-a-basis-of-order-r.html">Q-density-of-sums-of-r-distinct-elements-of-a-basis-of-order-r</a></li><li><a class="wl wl-Q" href="../zk/Q-does-the-twofold-sumset-of-a-thin-basis-grow-faster-than-the-basis.html">Q-does-the-twofold-sumset-of-a-thin-basis-grow-faster-than-the-basis</a></li><li><a class="wl wl-Q" href="../zk/Q-kelly-conjecture-order-two-implies-restricted-order-at-most-three.html">Q-kelly-conjecture-order-two-implies-restricted-order-at-most-three</a></li><li><a class="wl wl-Q" href="../zk/Q-when-does-a-basis-have-a-restricted-order.html">Q-when-does-a-basis-have-a-restricted-order</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">2</span></h3><ul><li><a class="wl wl-O" href="../zk/O-complete-sequence.html">O-complete-sequence</a></li><li><a class="wl wl-O" href="../zk/O-frobenius-number.html">O-frobenius-number</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-bateman.html">Paul T. Bateman</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curved hexagonal packings of hexagonal numbers of disks in a circle · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-curved-hexagonal-packings-of-hexagonal-numbers-of-disks-in-a-circle</span></p><h1>Curved hexagonal packings of hexagonal numbers of disks in a circle</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1997_02_curved_hexagonal.html">P-1997_02_curved_hexagonal</a></dd></dl><p><strong>Statement.</strong> (Lubachevsky–Graham 1997, §§2–6, pp.179–193 [pdf 1–15]; construction and experiment, not proof.) For every <span class="math inline">k\ge1</span> there is a packing of <span class="math inline">h(k)=3k(k+1)+1</span> unit disks in a circle of diameter <span class="math display">D=1+\frac1{\sin(\pi/6k)},\qquad\text{density }h(k)/D^2\to\frac{\pi^2}{12},</span> with <span class="math inline">k</span> layers of <span class="math inline">6i</span> disks around a central disk, the <span class="math inline">6k</span> outer disks evenly spaced on the boundary; there are <span class="math inline">m(k)=\max\{(k-1)!/2,1\}</span> noncongruent such packings, all rigid and of equal quality (count conjectured in the paper). By billiards simulation they are the best packings found for <span class="math inline">k\le5</span> (7, 19, 37, 61, 91 disks), and are beaten for <span class="math inline">k=6,7,8</span> (Table 5.1: <span class="math inline">D/d=12.463583540213</span> vs <span class="math inline">12.473713245670</span> for 127 disks, etc.).</p>
+<p>[reader-computation <code>check_97_02</code>] The construction is valid and the count is exactly <span class="math inline">(k-1)!/2</span> (up to congruence; <span class="math inline">(k-1)!</span> up to rotation) for <span class="math inline">2\le k\le7</span>.</p>
+<p><strong>Method.</strong> Two descriptions: (i) a bent radial path with turning angle <span class="math inline">\pi/3k</span>, permuting the order of the turns; (ii) layers filled inward from the rim, <span class="math inline">k-1,k-2,\dots,2</span> choices for where each layer’s first doubly-supported disk goes.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1997_02_curved_hexagonal.html" title="Curved Hexagonal Packings of Equal Disks in a Circle">P-1997_02_curved_hexagonal</a> — introduced (preprint 1995_02 with <span class="math inline">m(k)=(k-1)!</span> counting mirror images)</li>
+<li><a class="wl wl-P" href="../papers/P-1997_03_disk_packings.html" title="Patterns and Structures in Disk Packings">P-1997_03_disk_packings</a> p.141 [pdf 19] — restated as the candidate “natural” circle packing; “<span class="math inline">(k-1)!/2</span> different equally good curved hexagonal packings are known for <span class="math inline">k&gt;4</span>” [sic], and a second sequence <span class="math inline">3k(k+3)+1</span> (31, 55, 85, 121) with hexagonal core and loose rim</li>
+<li><a class="wl wl-P" href="../papers/P-1998_01_circles.html" title="Dense Packings of Congruent Circles in a Circle">P-1998_01_circles</a> p.147 [pdf 9] — 19, 37, 61 in the table of best packings are curved hexagonal; 61 appears three times (61(a)–(c)), matching <span class="math inline">m(4)=3</span></li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-conjectured-optimal-packings-of-equal-disks-in-a-triangle-from-billiards-simulation.html" title="Conjectured optimal packings of equal disks in a triangle from billiards simulation">R-conjectured-optimal-packings-of-equal-disks-in-a-triangle-from-billiards-simulation</a></li>
+<li><code>poses</code> → <a class="wl wl-Q" href="../zk/Q-are-curved-hexagonal-packings-optimal-for-k-at-most-five.html" title="Are curved hexagonal packings optimal for k at most five">Q-are-curved-hexagonal-packings-optimal-for-k-at-most-five</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-repeated-patterns-of-dense-disk-packings-in-a-square.html" title="Repeated patterns of dense disk packings in a square">R-repeated-patterns-of-dense-disk-packings-in-a-square</a> — a pattern optimal up to a threshold (<span class="math inline">k_0=5</span> here).</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">3</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1997_02_curved_hexagonal.html">Curved Hexagonal Packings of Equal Disks in a Circle</a></li><li><a class="wl wl-P" href="../papers/P-1997_03_disk_packings.html">Patterns and Structures in Disk Packings</a></li><li><a class="wl wl-P" href="../papers/P-1998_01_circles.html">Dense Packings of Congruent Circles in a Circle</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-best-known-packings-of-up-to-65-circles-in-a-circle.html">R-best-known-packings-of-up-to-65-circles-in-a-circle</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-are-curved-hexagonal-packings-optimal-for-k-at-most-five.html">Q-are-curved-hexagonal-packings-optimal-for-k-at-most-five</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-lubachevsky.html">Boris D. Lubachevsky</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-27.html">Batch 27</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

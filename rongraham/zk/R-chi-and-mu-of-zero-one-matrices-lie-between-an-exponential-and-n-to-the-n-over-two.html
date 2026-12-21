@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chi and mu of zero one matrices lie between an exponential and n to the n over two · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-chi-and-mu-of-zero-one-matrices-lie-between-an-exponential-and-n-to-the-n-over-two</span></p><h1>Chi and mu of zero one matrices lie between an exponential and n to the n over two</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1984_03_anti_hadamard.html">P-1984_03_anti_hadamard</a></dd></dl><p><strong>Statement.</strong> (Graham–Sloane 1984, Theorems 1–3, p.116 [pdf 4].) For all <span class="math inline">n</span>, <span class="math display">\lambda(n),\sigma(n)\ge\frac1{2n}\Big(\frac4n\Big)^{n/2},\qquad\chi(n)\le2\Big(\frac n4\Big)^{n/2},\qquad\mu(n)\le4n^2\Big(\frac n4\Big)^n,</span> and for infinitely many <span class="math inline">n</span> <span class="math display">\lambda(n),\sigma(n)\le\frac{c\sqrt n}{2.274^n},\qquad\chi(n)\ge c(2.274)^n,\qquad\mu(n)\ge c(5.172)^n.</span> For <span class="math inline">(\pm1)</span> matrices: <span class="math inline">\lambda_\pm,\sigma_\pm\ge\frac1n(\frac4{n-1})^{(n-1)/2}</span>, <span class="math inline">\chi_\pm(n)\le(\frac{n-1}4)^{(n-1)/2}</span>, <span class="math inline">\mu_\pm(n)\le n^2(\frac{n-1}4)^{n-1}</span>, and the same lower bounds with other constants. The same for symmetric (0,1) matrices; for Toeplitz matrices with 1.754 and 3.079 in place of 2.274 and 5.172.</p>
+<p><strong>Proof.</strong> Upper bounds (§III): <span class="math inline">|\det A|\ge1</span> and each cofactor is at most the greatest (0,1) determinant <span class="math inline">f(n-1)\le2^{-(n-1)}n^{n/2}</span> (Hadamard’s inequality); the rest by the relations between <span class="math inline">\lambda,\sigma,\chi,\mu</span>. Lower bounds: <a class="wl wl-T" href="../zk/T-doubling-a-symmetric-zero-one-matrix-with-a-well-signed-inverse.html" title="Doubling a symmetric zero one matrix with a well signed inverse">T-doubling-a-symmetric-zero-one-matrix-with-a-well-signed-inverse</a> from a seed of order 17 (<span class="math inline">2.274=\lambda_1^{1/17}</span>, <span class="math inline">5.172=2.274^2</span>); <span class="math inline">(\pm1)</span> via <span class="math inline">\phi(A_k)</span>; Toeplitz by <a class="wl wl-R" href="../zk/R-toeplitz-zero-one-family-with-determinant-one-and-inverse-entries-growing-like-1-7549-to-the-n.html" title="Toeplitz zero one family with determinant one and inverse entries growing like 1 7549 to the n">R-toeplitz-zero-one-family-with-determinant-one-and-inverse-entries-growing-like-1-7549-to-the-n</a>.</p>
+<p><strong>Applications</strong> (§II). M-condition number <span class="math inline">n\max|a_{ij}|\max|b_{ij}|=n\chi(A)</span>: the worst (0,1) matrix has <span class="math inline">cn(2.274)^n\le M(A)\le2n(n/4)^{n/2}</span>, “these results appear to be new”. Weighing designs: the mean squared error is reduced by <span class="math inline">n/\mu(A)</span>; <span class="math inline">n/4</span> for an S-matrix, and “ill-chosen weighing designs can greatly increase the errors”.</p>
+<p><strong>Reader’s notes.</strong> [reader-computation <code>check_84_03</code>] Constants reproduced (<span class="math inline">\rho_1=2.2742</span>, <span class="math inline">\rho_2=2.8897</span>). The gap between <span class="math inline">c^n</span> and <span class="math inline">n^{n/2}</span> is the paper’s first open problem: <a class="wl wl-Q" href="../zk/Q-is-the-growth-of-mu-of-n-for-zero-one-matrices-exponential-or-like-n-to-the-n.html" title="Is the growth of mu of n for zero one matrices exponential or like n to the n">Q-is-the-growth-of-mu-of-n-for-zero-one-matrices-exponential-or-like-n-to-the-n</a>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1984_03_anti_hadamard.html" title="Anti-Hadamard Matrices">P-1984_03_anti_hadamard</a> pp.116, 125–129 [pdf 4, 13–17]</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-anti-hadamard-matrices-and-the-functions-lambda-sigma-chi-mu.html" title="Anti hadamard matrices and the functions lambda sigma chi mu">O-anti-hadamard-matrices-and-the-functions-lambda-sigma-chi-mu</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1984_03_anti_hadamard.html">Anti-Hadamard Matrices</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-coding-theory.html">Coding theory and finite geometry</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-doubling-a-symmetric-zero-one-matrix-with-a-well-signed-inverse.html">T-doubling-a-symmetric-zero-one-matrix-with-a-well-signed-inverse</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-is-the-growth-of-mu-of-n-for-zero-one-matrices-exponential-or-like-n-to-the-n.html">Q-is-the-growth-of-mu-of-n-for-zero-one-matrices-exponential-or-like-n-to-the-n</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-17.html">Batch 17</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

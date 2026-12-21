@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Characterize the permutations with footrule equal to inversions plus transpositions · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-characterize-the-permutations-with-footrule-equal-to-inversions-plus-transpositions</span></p><h1>Characterize the permutations with footrule equal to inversions plus transpositions</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1977_04_spearmans.html">P-1977_04_spearmans</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus; solved-externally in several forms [external — verify]</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1977_04_spearmans.html" title="Spearman&#x27;s footrule as a measure of disarray">1977_04</a> p.268 [pdf 7], open problem 3.) “Characterize the permutations in <span class="math inline">S_n</span> where equality of the lower bound of Theorem 2 holds”, i.e. the <span class="math inline">\pi</span> with <span class="math inline">D(\pi)=I(\pi)+T(\pi)</span>.</p>
+<p><strong>Known in the corpus.</strong> Equality holds for 23 of the 24 elements of <span class="math inline">S_4</span> (all but <span class="math inline">3412</span>) and for only <span class="math inline">o(n!)</span> permutations as <span class="math inline">n\to\infty</span> (Remark 3: compare <span class="math inline">E\,D\sim\frac13n^2</span> with <span class="math inline">E\,I\sim\frac14n^2</span>). Both bounds are tight together for <span class="math inline">F_{2n-1}</span> permutations.</p>
+<p>[reader-computation <code>check_77_04</code>] Number of <span class="math inline">\pi\in S_n</span> with <span class="math inline">D=I+T</span>, <span class="math inline">n=1,\dots,10</span>: <span class="math inline">1,2,6,23,103,511,2719,15205,88197,526018</span>. Successive ratios <span class="math inline">2,\ 3,\ 3.83,\ 4.48,\ 4.96,\ 5.32,\ 5.59,\ 5.80,\ 5.96</span>, with shrinking increments: the count appears to grow exponentially rather than factorially, consistent with “<span class="math inline">o(n!)</span>”.</p>
+<p>[reader’s inference] From the proof: equality iff every cycle of length <span class="math inline">m</span> has exactly <span class="math inline">m-1</span> critical configurations (<a class="wl wl-T" href="../zk/T-charging-footrule-displacement-to-inversions-and-critical-configurations-of-cycles.html" title="Charging footrule displacement to inversions and critical configurations of cycles">T-charging-footrule-displacement-to-inversions-and-critical-configurations-of-cycles</a>). The class is closed under direct sums (block-diagonal composition), since <span class="math inline">D</span>, <span class="math inline">I</span>, <span class="math inline">T</span> are all additive over them.</p>
+<p>[external — verify] The equality cases are now called <em>shallow permutations</em> (Diaconis–Graham “depth” <span class="math inline">=D/2</span>; Petersen–Tenner); characterisations by Hadjicostas and Monico (2013, a recursive description), Woo (2022, via knot diagrams: the shallow cycles are those whose associated knot diagram is an unlinked union of unknots), and Berman–Tenner (pattern-type conditions; generating function). The counts above are OEIS A301897.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1977_04_spearmans.html" title="Spearman&#x27;s footrule as a measure of disarray">P-1977_04_spearmans</a> p.268 [pdf 7] — posed</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-diaconis-graham-inequality-i-plus-t-le-d-le-2i.html" title="Diaconis graham inequality i plus t le d le 2i">R-diaconis-graham-inequality-i-plus-t-le-d-le-2i</a></li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1977_04_spearmans.html" title="Spearman&#x27;s footrule as a measure of disarray">P-1977_04_spearmans</a></li>
+<li><code>could-apply-to</code> ← <a class="wl wl-T" href="../zk/T-charging-footrule-displacement-to-inversions-and-critical-configurations-of-cycles.html" title="Charging footrule displacement to inversions and critical configurations of cycles">T-charging-footrule-displacement-to-inversions-and-critical-configurations-of-cycles</a> — reverse the proof’s deletions to generate the equality cases. [reader’s inference]</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1977_04_spearmans.html">Spearman's footrule as a measure of disarray</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">2</span></h3><ul><li><a class="wl wl-H" href="../zk/H-combinatorial-probability.html">Combinatorial identities behind probability theorems</a></li><li><a class="wl wl-H" href="../zk/H-enumeration-and-binomial-identities.html">Enumeration and binomial identities</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-diaconis-graham-inequality-i-plus-t-le-d-le-2i.html">R-diaconis-graham-inequality-i-plus-t-le-d-le-2i</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">1</span></h3><ul><li><a class="wl wl-T" href="../zk/T-charging-footrule-displacement-to-inversions-and-critical-configurations-of-cycles.html">T-charging-footrule-displacement-to-inversions-and-critical-configurations-of-cycles</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-diaconis.html">Persi Diaconis</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

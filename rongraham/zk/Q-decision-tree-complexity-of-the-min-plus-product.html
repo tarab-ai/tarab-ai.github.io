@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decision tree complexity of the min plus product · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-decision-tree-complexity-of-the-min-plus-product</span></p><h1>Decision tree complexity of the min plus product</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_01_shortest_distance.html">P-1980_01_shortest_distance</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1980_01_shortest_distance.html" title="Information bounds are weak in the shortest distance problem">1980_01</a> pp.428–429 [pdf 1–2].) How many comparisons does a (linear) decision tree need to compute the <span class="math inline">\{\min,+\}</span> product of two <span class="math inline">n\times n</span> matrices, equivalently all-pairs shortest distances? Known in 1980: <span class="math inline">\ge Cn^2</span> (trivial) and <span class="math inline">\le O(n^{2.5})</span> (Fredman); “no lower bound better than <span class="math inline">Cn^2</span> is known … for programs with branching instructions”. The paper shows that counting outcomes — connection matrices, patterns, or faces of <span class="math inline">T^{(n)}</span> — cannot improve the lower bound.</p>
+<p><strong>Context.</strong> The question the paper leaves standing after removing the obvious line of attack. [external — verify] the decision-tree complexity was later pushed down further (work on 3SUM-type decision trees), and the algorithmic question (truly subcubic APSP) remains a central open problem.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_01_shortest_distance.html" title="Information bounds are weak in the shortest distance problem">P-1980_01_shortest_distance</a> pp.428–429 [pdf 1–2]</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-connection-matrix-of-a-min-plus-product.html" title="Connection matrix of a min plus product">O-connection-matrix-of-a-min-plus-product</a></li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1980_01_shortest_distance.html" title="Information bounds are weak in the shortest distance problem">P-1980_01_shortest_distance</a>, <a class="wl wl-R" href="../zk/R-decision-tree-bounds-for-shortest-distances-from-counting-connection-matrices.html" title="Decision tree bounds for shortest distances from counting connection matrices">R-decision-tree-bounds-for-shortest-distances-from-counting-connection-matrices</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_01_shortest_distance.html">Information bounds are weak in the shortest distance problem</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-combinatorial-algorithms.html">Combinatorial algorithms and generation</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-decision-tree-bounds-for-shortest-distances-from-counting-connection-matrices.html">R-decision-tree-bounds-for-shortest-distances-from-counting-connection-matrices</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-minima-of-m-subsets-in-a-linear-number-of-comparisons.html">Q-minima-of-m-subsets-in-a-linear-number-of-comparisons</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

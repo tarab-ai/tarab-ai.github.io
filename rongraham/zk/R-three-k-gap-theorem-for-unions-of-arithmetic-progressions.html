@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three k gap theorem for unions of arithmetic progressions · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-three-k-gap-theorem-for-unions-of-arithmetic-progressions</span></p><h1>Three k gap theorem for unions of arithmetic progressions</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1976_05_distances.html">P-1976_05_distances</a></dd></dl><p><strong>Statement.</strong> (Chung–Graham; conjectured by Graham in 1969.) Let <span class="math inline">P</span> be the union of <span class="math inline">k</span> arithmetic progressions with the same common difference.</p>
+<ul>
+<li>(Theorem 2) On a circle — i.e. <span class="math inline">P=\{n_i\theta+\alpha_i\bmod1:0\le n_i&lt;N_i,\ 1\le i\le k\}</span> — the gaps between neighbouring points of <span class="math inline">P</span> take at most <span class="math inline">3k</span> distinct values.</li>
+<li>(Theorem 1) On the real line, for <span class="math inline">k\ge2</span>, at most <span class="math inline">3k-3</span> distinct values. Both bounds are attained for every <span class="math inline">k</span> (for the circle, <span class="math inline">k\ge3</span> in the printed example).</li>
+</ul>
+<p><strong>Context.</strong> For <span class="math inline">k=1</span> on the circle this is the three-gap theorem. The paper’s proof is a 15-page induction on the points of the last progression. A short proof exists [reader’s sketch in <a class="wl wl-T" href="../zk/T-counting-gap-types-by-starting-and-terminal-points.html" title="Counting gap types by starting and terminal points">T-counting-gap-types-by-starting-and-terminal-points</a>]: the number of gap lengths is at most the number of gaps that the shift does not carry to a gap, and those inject into three “slots” per progression. [reader-computation <code><a class="ref wl-P" href="../papers/P-1976_05_distances.html" title="On the set of distances determined by the union of arithmetic progressions">1976_05</a></code>: bounds and both extremal examples verified.]</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1976_05_distances.html" title="On the set of distances determined by the union of arithmetic progressions">P-1976_05_distances</a> pp.57–58 (statements), 59–73 (proof), 74–75 [pdf 18–19] (examples) — proved</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>generalizes</code> → <a class="wl wl-R" href="../zk/R-three-gap-theorem.html" title="Three gap theorem">R-three-gap-theorem</a></li>
+<li><code>uses</code> → <a class="wl wl-T" href="../zk/T-counting-gap-types-by-starting-and-terminal-points.html" title="Counting gap types by starting and terminal points">T-counting-gap-types-by-starting-and-terminal-points</a></li>
+<li><code>poses</code> → <a class="wl wl-Q" href="../zk/Q-minimum-number-of-points-attaining-three-k-gaps.html" title="Minimum number of points attaining three k gaps">Q-minimum-number-of-points-attaining-three-k-gaps</a>, <a class="wl wl-Q" href="../zk/Q-gap-theorems-for-several-step-sizes-and-higher-dimensions.html" title="Gap theorems for several step sizes and higher dimensions">Q-gap-theorems-for-several-step-sizes-and-higher-dimensions</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-gap-pattern-rigidity-of-floor-sequences.html" title="Gap pattern rigidity of floor sequences">T-gap-pattern-rigidity-of-floor-sequences</a> — a bounded number of local patterns for a rotation, now with <span class="math inline">k</span> starting points.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1976_05_distances.html">On the set of distances determined by the union of arithmetic progressions</a></li><li><a class="wl wl-P" href="../papers/P-1981_12_irregularities.html">On Irregularities of Distribution</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-distribution-modulo-one.html">Distribution modulo one and Diophantine approximation</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-three-gap-theorem.html">R-three-gap-theorem</a></li></ul></div><div class="bl-group"><h3>Techniques <span class="muted">2</span></h3><ul><li><a class="wl wl-T" href="../zk/T-counting-gap-types-by-starting-and-terminal-points.html">T-counting-gap-types-by-starting-and-terminal-points</a></li><li><a class="wl wl-T" href="../zk/T-gap-pattern-rigidity-of-floor-sequences.html">T-gap-pattern-rigidity-of-floor-sequences</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-gap-theorems-for-several-step-sizes-and-higher-dimensions.html">Q-gap-theorems-for-several-step-sizes-and-higher-dimensions</a></li><li><a class="wl wl-Q" href="../zk/Q-minimum-number-of-points-attaining-three-k-gaps.html">Q-minimum-number-of-points-attaining-three-k-gaps</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-chung.html">Fan R. K. Chung</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

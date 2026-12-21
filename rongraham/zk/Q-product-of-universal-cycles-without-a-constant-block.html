@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product of universal cycles without a constant block · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-product-of-universal-cycles-without-a-constant-block</span></p><h1>Product of universal cycles without a constant block</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2008_05_products.html">P-2008_05_products</a></dd><dt>status</dt><dd>partially:reader <span class="meta-c">the paper's example 132134 × 132134 is solved on the 4-letter alphabet; no general construction</span></dd></dl><p><strong>Statement.</strong> (Diaconis–Graham 2008, pp.9, 15 [pdf 9, 15].) “Not every universal cycle has a block of repeated symbols, and we are at a loss for a general construction. For example, when <span class="math inline">k=3</span>, with the permutation cycle 1 3 2 1 3 4, we do not know how to form a product of 1 3 2 1 3 4 with itself.” “A general theory is lacking on how to do this when a sufficiently long block of repeated symbols does not occur in either sequence in the product.” With a larger alphabet a 36-cycle of pairs is exhibited (p.9).</p>
+<p><strong>The paper’s example is solvable.</strong> [reader-computation <code>check_08_05</code>] A depth-first search (top row 132134 repeated six times) finds, on the same alphabet <span class="math inline">\{1,2,3,4\}</span>, the bottom row <span class="math display">1\,2\,3\,1\,2\,3\,1\,4\,2\,3\,1\,2\,3\,1\,2\,3\,4\,1\,3\,2\,1\,3\,2\,4\,3\,1\,4\,3\,2\,1\,3\,4\,2\,1\,4\,3,</span> whose 36 windows of width 3 are all permutation patterns and pair with the top windows in all 36 combinations exactly once. So 132134 does have a product with itself without enlarging the alphabet; the search took 17,576 nodes. The bottom row is not a repetition of a U-cycle, which is why the paper’s stacking method could not produce it. A general construction is still missing.</p>
+<p><strong>Reader’s data.</strong> [reader’s inference] When <span class="math inline">\gcd(R,S)=1</span> the plain stacking works with no constant block, so the obstruction is only the common factor. Cutting one factor down to a coprime length would remove it, but <a class="wl wl-Q" href="../zk/Q-can-every-universal-cycle-be-cut-down-to-every-length.html" title="Can every universal cycle be cut down to every length">Q-can-every-universal-cycle-be-cut-down-to-every-length</a> fails for 132134 at length 5, so that route needs the lifted cycle.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2008_05_products.html" title="Products of Universal Cycles">P-2008_05_products</a> pp.9, 15 — posed</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-product-of-universal-cycles.html" title="Product of universal cycles">R-product-of-universal-cycles</a></li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-2008_05_products.html" title="Products of Universal Cycles">P-2008_05_products</a></li>
+<li><code>analogous-to</code> ← <a class="wl wl-Q" href="../zk/Q-can-every-universal-cycle-be-cut-down-to-every-length.html" title="Can every universal cycle be cut down to every length">Q-can-every-universal-cycle-be-cut-down-to-every-length</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2008_05_products.html">Products of Universal Cycles</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-product-of-universal-cycles.html">R-product-of-universal-cycles</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-can-every-universal-cycle-be-cut-down-to-every-length.html">Q-can-every-universal-cycle-be-cut-down-to-every-length</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-33.html">Batch 33</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odd perfect numbers and the count of n with sigma n over n fixed · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-odd-perfect-numbers-and-the-count-of-n-with-sigma-n-over-n-fixed</span></p><h1>Odd perfect numbers and the count of n with sigma n over n fixed</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">P-1980_11_number_theory</a></dd><dt>status</dt><dd>open <span class="meta-c">in the corpus (as of 1980_11)</span></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">1980_11</a> p.103 [pdf 99], §10.) “In Problem 46, there are of course still no odd perfect numbers known. However, the four largest known perfect numbers are now <span class="math inline">(2^{19937}-1)2^{19936}</span> (see [Tu (71)]) <span class="math inline">(2^{21701}-1)2^{21700}</span> [Nic-No (78)], <span class="math inline">(2^{23209}-1)2^{23208}</span> [Nic-No (78)] and <span class="math inline">(2^{44497}-1)2^{44496}</span> [Nel-Slo (79)]. Wirsing can show that for any rational <span class="math inline">a</span>, the number of <span class="math inline">n&lt;x</span> such that <span class="math inline">\frac{\sigma(n)}n=a</span> is less than <span class="math inline">cx^{c&#39;\log\log\log x/\log\log x}</span>, independent of <span class="math inline">a</span>. This follows from arguments he uses in [Wir (59)].”</p>
+<p><strong>Context.</strong> The problem behind the status report is the existence of odd perfect numbers; nothing is claimed beyond “still none known” and Wirsing’s uniform bound for the number of solutions of <span class="math inline">\sigma(n)=an</span>.</p>
+<p>[reader-computation <code>check_80_11_p46_mersenne</code>] The Lucas–Lehmer test confirms that <span class="math inline">2^{19937}-1</span> is prime, and (with the option <code>--slow</code>, about half a minute) that <span class="math inline">2^{21701}-1</span>, <span class="math inline">2^{23209}-1</span> and <span class="math inline">2^{44497}-1</span> are prime; so the four numbers listed are perfect.</p>
+<p><strong>Origin in the corpus.</strong> Problem 46 of Erdős’s 1963 collection [Er (63)*] (“Quelques problèmes de la théorie des nombres”, not a Graham paper and not in the corpus). No earlier corpus paper states it.</p>
+<p><strong>Later history.</strong> [external — verify] The bound is recalled as Wirsing’s “Bemerkung zu der Arbeit über vollkommene Zahlen” (Math. Ann. 1959), sharpening Hornfeck–Wirsing. The exponents 21701 and 23209 are recalled as found by Noll and Nickel (1978–79) and 44497 by Nelson and Slowinski (1979). No odd perfect number is known.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a> p.103 [pdf 99] — stated (§10)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-catalan-dickson-conjecture-are-aliquot-sequences-bounded.html" title="Catalan dickson conjecture are aliquot sequences bounded">Q-catalan-dickson-conjecture-are-aliquot-sequences-bounded</a> — perfect numbers are the fixed points of the map <span class="math inline">n\mapsto\sigma(n)-n</span> iterated in Problem 47.</li>
+<li><code>analogous-to</code> → <a class="wl wl-Q" href="../zk/Q-primitive-pseudoperfect-numbers-reciprocal-sum-and-weird-numbers.html" title="Primitive pseudoperfect numbers reciprocal sum and weird numbers">Q-primitive-pseudoperfect-numbers-reciprocal-sum-and-weird-numbers</a> — §9 (pp.93–94) asks about integers that are sums of <em>some</em> of their proper divisors; the perfect numbers are those equal to the sum of all of them.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1980_11_number_theory.html" title="Old and new problems and results in combinatorial number theory">P-1980_11_number_theory</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1980_11_number_theory.html">Old and new problems and results in combinatorial number theory</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-catalan-dickson-conjecture-are-aliquot-sequences-bounded.html">Q-catalan-dickson-conjecture-are-aliquot-sequences-bounded</a></li><li><a class="wl wl-Q" href="../zk/Q-lagarias-divisor-sum-inequality-equivalent-to-the-riemann-hypothesis.html">Q-lagarias-divisor-sum-inequality-equivalent-to-the-riemann-hypothesis</a></li></ul></div></section></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

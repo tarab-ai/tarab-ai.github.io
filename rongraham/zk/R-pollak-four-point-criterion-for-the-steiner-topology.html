@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pollak four point criterion for the steiner topology · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-pollak-four-point-criterion-for-the-steiner-topology</span></p><h1>Pollak four point criterion for the steiner topology</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1985_09_euclidean_steiner.html">P-1985_09_euclidean_steiner</a></dd></dl><p><strong>Statement.</strong> (Pollak 1978, quoted as Lemma 2 in <a class="ref wl-P" href="../papers/P-1985_09_euclidean_steiner.html" title="A New Bound for Euclidean Steiner Minimal Trees">1985_09</a>, p.330 [pdf 3].) “Let four points <span class="math inline">A,B,C,D</span> be given so that both possible full Steiner trees exist. Then <span class="math inline">A</span> and <span class="math inline">B</span> are adjacent to a common Steiner point in the unique Steiner minimal tree if and only if the angle <span class="math inline">AEB</span> is acute where <span class="math inline">E</span> is the intersection of lines <span class="math inline">AD</span> and <span class="math inline">BC</span>.”</p>
+<p>In coordinates (Figure 1): <span class="math inline">S_2=(0,0)</span>, <span class="math inline">S_1=(0,s)</span>, <span class="math inline">A=(-\frac{a\sqrt3}2,s+\frac a2)</span>, <span class="math inline">B=(\frac{b\sqrt3}2,s+\frac b2)</span>, <span class="math inline">C=(-\frac{c\sqrt3}2,-\frac c2)</span>, <span class="math inline">D=(\frac{d\sqrt3}2,-\frac d2)</span>. The angle <span class="math inline">AEB</span> is acute iff <span class="math display">(2s+a+d)(2s+b+c)\ge3(a+d)(b+c),\tag{2}</span> and (2′) the same holds with <span class="math inline">a,b,c,d</span> replaced by any <span class="math inline">a&#39;\le a</span>, <span class="math inline">b&#39;\le b</span>, <span class="math inline">c&#39;\le c</span>, <span class="math inline">d&#39;\le d</span>.</p>
+<p><strong>Context.</strong> The diagonals of the quadrilateral decide between the two topologies. In <a class="ref wl-P" href="../papers/P-1985_09_euclidean_steiner.html" title="A New Bound for Euclidean Steiner Minimal Trees">1985_09</a> inequality (2), with (2′), is the only geometric constraint that ties <span class="math inline">s</span> to the four outer lengths; it is applied to the actual tree (Claim 3), to truncated trees (Claim 4, with <span class="math inline">S_2&#39;</span> at distance <span class="math inline">f(b)</span>) and to trees extended through an equilateral point ((6), (6′)).</p>
+<p>[reader-computation <code>check_85_09</code>] On 600 random <span class="math inline">(a,b,s,c,d)</span> the sign of <span class="math inline">(2s+a+d)(2s+b+c)-3(a+d)(b+c)</span> agrees with the sign of <span class="math inline">\cos\angle AEB</span>, and whenever (2) holds strictly the tree with <span class="math inline">A,B</span> paired is no longer than the best tree with <span class="math inline">A,C</span> paired (minimised numerically, degenerate trees included). The converse needs the hypothesis that both full trees exist: in a larger sample a few configurations violate (2) and still have the <span class="math inline">A,B</span> tree shorter, because the other full tree does not exist — the situation Claim 3 of <a class="ref wl-P" href="../papers/P-1985_09_euclidean_steiner.html" title="A New Bound for Euclidean Steiner Minimal Trees">1985_09</a> has to argue away.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1985_09_euclidean_steiner.html" title="A New Bound for Euclidean Steiner Minimal Trees">P-1985_09_euclidean_steiner</a> p.330 [pdf 3] — quoted (Lemma 2) and turned into (2), (2′); used in Claims 3, 4, (6), (15)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-steiner-minimal-tree.html" title="Steiner minimal tree">O-steiner-minimal-tree</a>, <a class="wl wl-A" href="../zk/A-pollak.html" title="Henry O. Pollak">A-pollak</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-minimum-steiner-trees-for-ladders.html" title="Minimum steiner trees for ladders">R-minimum-steiner-trees-for-ladders</a> — there too the choice among full topologies is decided by an explicit inequality between lengths; for ladders it becomes a Diophantine condition.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1985_09_euclidean_steiner.html">A New Bound for Euclidean Steiner Minimal Trees</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-discrete-geometry.html">Discrete and extremal geometry</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-planar-steiner-ratio-is-at-least-0-82416874.html">R-planar-steiner-ratio-is-at-least-0-82416874</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-steiner-minimal-tree.html">O-steiner-minimal-tree</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-pollak.html">Henry O. Pollak</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-19.html">Batch 19</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

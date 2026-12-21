@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cycle structure and sequential importance sampling for banded permutations · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-cycle-structure-and-sequential-importance-sampling-for-banded-permutations</span></p><h1>Cycle structure and sequential importance sampling for banded permutations</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2019-pre_sequential.html">P-2019-pre_sequential</a></dd></dl><p><strong>Statement.</strong> (Chung–Diaconis–Graham 2019.) Let <span class="math inline">F_{t,1}(n)=\{\sigma:i-t\le\sigma(i)\le i+1\}</span>.</p>
+<ol type="1">
+<li><strong>Cycle index (Thm 1, corrected):</strong> <span class="math inline">\sum_nz^n\sum_{\sigma}\prod x_i^{a_i(\sigma)}=1/(1-x_1z-\dots-x_{t+1}z^{t+1})</span>.
+<ul>
+<li>Every <span class="math inline">\sigma\in F_{t,1}(n)</span> is a product of cycles on consecutive blocks of length <span class="math inline">\le t+1</span>, one <span class="math inline">\sigma</span> for each composition of <span class="math inline">n</span>.</li>
+</ul></li>
+<li><strong>Sequential importance sampling</strong> (choose <span class="math inline">\sigma(1),\sigma(2),\dots</span> uniformly among completable values): the generating function of <span class="math inline">\sum_\sigma x^{k(\sigma)}</span> is Theorem 2’s rational function, and <span class="math inline">E(T^2)=f_n(2)</span>.
+<ul>
+<li>Hence the sample sizes <span class="math inline">N_{var}</span>, <span class="math inline">N_{KL}</span>, <span class="math inline">N_{Breg}</span> grow like <span class="math inline">e^{cn}</span>, with explicit <span class="math inline">c</span> (§7).</li>
+<li>For <span class="math inline">t=\infty</span> the sampler is exact (Fact 2), and the number of cycles is <span class="math inline">1+\mathrm{Bin}(n-1,\frac12)</span> [reader’s inference].</li>
+</ul></li>
+<li>The <span class="math inline">|\sigma(i)-i|\le2</span> band: counts satisfy <span class="math inline">a_n=2a_{n-1}+2a_{n-3}-a_{n-5}</span>, and <span class="math inline">M_n\sim0.45464\cdot(0.428531)^{-n}</span>.</li>
+</ol>
+<p>[reader-computation <code>check_pre_sequential</code>] All three parts are checked numerically.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2019-pre_sequential.html" title="Permanental generating functions and sequential importance sampling">P-2019-pre_sequential</a> — proved</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>generalizes</code> → <a class="wl wl-R" href="../zk/R-fibonacci-permutations-and-product-formulas-for-one-sided-restricted-permutations.html" title="Fibonacci permutations and product formulas for one sided restricted permutations">R-fibonacci-permutations-and-product-formulas-for-one-sided-restricted-permutations</a>: <span class="math inline">t=1</span> gives the Fibonacci permutations; <span class="math inline">t=\infty</span> is a Ferrers board, where Lemma 3.2’s sampler is Fact 2.</li>
+<li><code>poses</code> → <a class="wl wl-Q" href="../zk/Q-concentration-for-sequential-importance-sampling-of-restricted-permutations.html" title="Concentration for sequential importance sampling of restricted permutations">Q-concentration-for-sequential-importance-sampling-of-restricted-permutations</a></li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2019-pre_sequential.html">Permanental generating functions and sequential importance sampling</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-40.html">Batch 40</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

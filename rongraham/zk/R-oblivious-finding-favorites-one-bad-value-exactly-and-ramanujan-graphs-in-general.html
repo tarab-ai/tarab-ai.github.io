@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oblivious finding favorites one bad value exactly and ramanujan graphs in general · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-oblivious-finding-favorites-one-bad-value-exactly-and-ramanujan-graphs-in-general</span></p><h1>Oblivious finding favorites one bad value exactly and ramanujan graphs in general</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2003_05_favorites.html">P-2003_05_favorites</a></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-2003_05_favorites.html" title="Finding Favorites">2003_05</a> Theorems 2–3, pp.7–12.) Oblivious strategies fix the query graph <span class="math inline">H</span> in advance.</p>
+<ul>
+<li><strong>One bad value:</strong> <span class="math inline">g_1(n)=n-2</span> for odd <span class="math inline">n</span> and <span class="math inline">n-3</span> for even <span class="math inline">n</span>. <span class="math inline">H</span> must leave no 2-colouring with a strict 0-majority, consistent with the answers, under which every vertex can be bad. A spanning forest with few components suffices; an adversary colouring of a component beats fewer edges.</li>
+<li><strong>Arbitrary bad values:</strong> <span class="math inline">g(n)\le(1+o(1))\,27n</span>.
+<ul>
+<li>Take <span class="math inline">H=X^{53,q}</span>, the 54-regular Lubotzky–Phillips–Sarnak Ramanujan graph on <span class="math inline">n=\frac12q(q^2-1)</span> vertices, with second eigenvalue <span class="math inline">\le2\sqrt{53}</span>.</li>
+<li>By the discrepancy (expander-mixing) inequality, any consistent assignment has few bichromatic edges. So some colour class contains a component of linear size (the Claim, <span class="math inline">p\ge41</span>), and the majority must own it.</li>
+<li>Prime gaps <span class="math inline">o(n)</span> extend this to all <span class="math inline">n</span>.</li>
+</ul></li>
+</ul>
+<p>[reader-computation <code>check_03_05</code> (b)] Exhaustive search over all query graphs gives <span class="math inline">g_1(3..8)=1,1,3,3,5,5</span>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2003_05_favorites.html" title="Finding Favorites">P-2003_05_favorites</a> pp.7–12 — proved</li>
+<li><a class="wl wl-P" href="../papers/P-2007_09_oblivious.html" title="Oblivious and Adaptive Strategies for the Majority and Plurality Problems">P-2007_09_oblivious</a> — journal sequel: <span class="math inline">21n</span> with <span class="math inline">X^{41,q}</span> (Claim for <span class="math inline">p\ge38</span>); the COCOON version <code>2005_04_majority_plurality</code> kept <span class="math inline">27n</span> (<a class="wl wl-R" href="../zk/R-majority-and-plurality-by-equality-queries-21n-oblivious-quadratic-plurality-and-adaptive-plurality.html" title="Majority and plurality by equality queries 21n oblivious quadratic plurality and adaptive plurality">R-majority-and-plurality-by-equality-queries-21n-oblivious-quadratic-plurality-and-adaptive-plurality</a>) (batch 32)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>poses</code> → <a class="wl wl-Q" href="../zk/Q-oblivious-finding-favorites-growth-and-whether-one-bad-value-is-the-worst-case.html" title="Oblivious finding favorites growth and whether one bad value is the worst case">Q-oblivious-finding-favorites-growth-and-whether-one-bad-value-is-the-worst-case</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-explicit-two-two-separating-systems-from-inner-products-quadratic-residues-and-small-bias-codes.html" title="Explicit two two separating systems from inner products quadratic residues and small bias codes">R-explicit-two-two-separating-systems-from-inner-products-quadratic-residues-and-small-bias-codes</a> — oblivious strategies from explicit pseudo-random objects (Ramanujan graphs here, small-bias codes and QR there), with a constant far above the lower bound.</li>
+<li><code>uses</code> → <a class="wl wl-A" href="../zk/A-chung.html" title="Fan R. K. Chung">A-chung</a> (spectral graph theory; discrepancy inequality)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2003_05_favorites.html">Finding Favorites</a></li><li><a class="wl wl-P" href="../papers/P-2007_09_oblivious.html">Oblivious and Adaptive Strategies for the Majority and Plurality Problems</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-combinatorial-algorithms.html">Combinatorial algorithms and generation</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-majority-and-plurality-by-equality-queries-21n-oblivious-quadratic-plurality-and-adaptive-plurality.html">R-majority-and-plurality-by-equality-queries-21n-oblivious-quadratic-plurality-and-adaptive-plurality</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-oblivious-finding-favorites-growth-and-whether-one-bad-value-is-the-worst-case.html">Q-oblivious-finding-favorites-growth-and-whether-one-bad-value-is-the-worst-case</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-30.html">Batch 30</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

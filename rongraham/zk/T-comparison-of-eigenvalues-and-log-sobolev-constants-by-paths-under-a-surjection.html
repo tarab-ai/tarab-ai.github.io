@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparison of eigenvalues and log sobolev constants by paths under a surjection · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-T">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="techniques.html">Techniques</a> · <span class="mono">T-comparison-of-eigenvalues-and-log-sobolev-constants-by-paths-under-a-surjection</span></p><h1>Comparison of eigenvalues and log sobolev constants by paths under a surjection</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1997_05_generating_set.html">P-1997_05_generating_set</a></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1997_05_generating_set.html" title="Random Walks on Generating Sets for Finite Groups">1997_05</a> Lemmas 1–2, pp.3–5 [pdf 3–5].) Let <span class="math inline">P</span> on <span class="math inline">X</span> (weights <span class="math inline">w</span>, stationary <span class="math inline">\pi</span>) and <span class="math inline">P&#39;</span> on <span class="math inline">X&#39;</span> (<span class="math inline">w&#39;</span>, <span class="math inline">\pi&#39;</span>) be reversible chains and <span class="math inline">\phi:X&#39;\to X</span> surjective with fibres of comparable mass. Suppose every edge <span class="math inline">\{x,y\}</span> of <span class="math inline">X</span> — or of a lift — is assigned a path in <span class="math inline">X&#39;</span> of length <span class="math inline">\le\ell</span>, every edge of <span class="math inline">X&#39;</span> lies on at most <span class="math inline">m</span> paths, and <span class="math inline">w(x,y)\le w&#39;(e)/a</span> along the way. Then <span class="math inline">\lambda&#39;_1\ge\frac a{\ell m}\lambda_1</span> (Lemma 1), and the same inequality holds for the log-Sobolev constants <span class="math inline">\alpha&#39;\ge\frac a{\ell m}\alpha</span> (Lemma 2), via the Rayleigh quotient / entropy-like functional and Cauchy–Schwarz along the paths.</p>
+<p><strong>Use.</strong> Transfers a spectral or log-Sobolev bound from a tractable chain (here a product chain) to the one of interest, where the two state spaces differ; the log-Sobolev version gives the <span class="math inline">\log\log</span> instead of <span class="math inline">\log</span> dependence on the state-space size.</p>
+<p>[reader’s inference] It is the Diaconis–Saloff-Coste comparison theorem, generalised to chains on different spaces linked by a surjection; <a class="wl wl-P" href="../papers/P-1997_06_stratified.html" title="Stratified Random Walks on the n-Cube">P-1997_06_stratified</a> uses the same lemma with <span class="math inline">X&#39;=X</span> minus a point.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1997_05_generating_set.html" title="Random Walks on Generating Sets for Finite Groups">P-1997_05_generating_set</a> pp.3–5 [pdf 3–5] — introduced</li>
+<li><a class="wl wl-P" href="../papers/P-1997_06_stratified.html" title="Stratified Random Walks on the n-Cube">P-1997_06_stratified</a> §6 — used to compare the Aldous walk with the “nearby” walk <span class="math inline">\hat P</span></li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-neumann-eigenvalue-bound-for-convex-subgraphs-via-the-heat-kernel.html" title="Neumann eigenvalue bound for convex subgraphs via the heat kernel">T-neumann-eigenvalue-bound-for-convex-subgraphs-via-the-heat-kernel</a> — the other Chung–Graham(–Yau) route to eigenvalue lower bounds, geometric instead of path-counting.</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1997_05_generating_set.html">Random Walks on Generating Sets for Finite Groups</a></li><li><a class="wl wl-P" href="../papers/P-1997_06_stratified.html">Stratified Random Walks on the n-Cube</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-aldous-cube-walk-mixes-in-order-n-log-n.html">R-aldous-cube-walk-mixes-in-order-n-log-n</a></li><li><a class="wl wl-R" href="../zk/R-product-replacement-walk-on-generating-tuples-mixes-in-order-n-squared-log-n.html">R-product-replacement-walk-on-generating-tuples-mixes-in-order-n-squared-log-n</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-diameter-of-the-graph-of-generating-tuples.html">Q-diameter-of-the-graph-of-generating-tuples</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-27.html">Batch 27</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

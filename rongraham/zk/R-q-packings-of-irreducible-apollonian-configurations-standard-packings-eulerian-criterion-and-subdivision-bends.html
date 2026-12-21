@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q packings of irreducible apollonian configurations standard packings eulerian criterion and subdivision bends · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-q-packings-of-irreducible-apollonian-configurations-standard-packings-eulerian-criterion-and-subdivision-bends</span></p><h1>Q packings of irreducible apollonian configurations standard packings eulerian criterion and subdivision bends</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2010_07_irreducible.html">P-2010_07_irreducible</a></dd></dl><p><strong>Statement.</strong> (Butler–Graham–Guettler–Mallows.) A packing over a field <span class="math inline">F</span> is a <span class="math inline">q</span>-packing if all bends are in <span class="math inline">F</span> and every tangent triple has <span class="math inline">ab+ac+bc=qm^2</span>, <span class="math inline">m\in F</span> (p.3 [pdf 3]).</p>
+<ol type="1">
+<li><strong>Lemma 1</strong> (p.3): a triangulation with <span class="math inline">n</span> vertices has at most <span class="math inline">3n-6</span> standard packings (two circles inverted to <span class="math inline">y=\pm1</span>).</li>
+<li><strong>Theorem 2</strong> (p.8): a configuration is realizable as a <span class="math inline">q</span>-packing over <span class="math inline">F</span> iff one (equivalently every) standard packing is.</li>
+<li><strong>Theorem 3</strong> (p.9): if <span class="math inline">q</span> is not a square in <span class="math inline">F</span>, every circle is tangent to an even number of circles: the tangency graph is Eulerian.</li>
+<li><strong>Formula (4) / Theorem 4</strong> (pp.11–12): inserting a standard packing with circles <span class="math inline">(\sqrt qx,y;\beta)</span> into a curvilinear triangle with bends <span class="math inline">a,b,c</span> gives bends <span class="math inline">\hat\beta=\frac14\beta(a+b)(qx^2+y^2)+\beta mqx+\frac12\beta(b-a)y+\frac14\frac{\beta^2-1}\beta(a+b)+\beta c</span>, <span class="math inline">m^2=\langle a,b,c\rangle/q</span>. They are linear in <span class="math inline">a,b,c,m</span>, so repeated subdivision stays in <span class="math inline">F</span>, with <span class="math inline">\langle d,e,f\rangle=qm^2</span> throughout.</li>
+</ol>
+<p>Examples (Fig. 9, p.13):</p>
+<ul>
+<li><span class="math inline">q=1</span>: Descartes, <span class="math inline">a+b+c+2m</span>.</li>
+<li><span class="math inline">q=2</span>: Guettler–Mallows, <span class="math inline">a+2b+2c+4m</span> and its rotations.</li>
+<li><span class="math inline">q=3</span>: <span class="math inline">a+3b+3c+6m</span>, <span class="math inline">3a+4b+6c+12m</span>, <span class="math inline">4a+3b+6c+12m</span>, <span class="math inline">3a+b+3c+6m</span>, <span class="math inline">\frac43(a+b)+c+4m</span>.</li>
+</ul>
+<p>[reader-computation <code>check_10_07</code>] Checked:</p>
+<ul>
+<li>(4) against direct inversion;</li>
+<li>the three rules above;</li>
+<li>Table 1’s 12 formulas and its Eulerian triangulation (39 tangencies on 15 circles);</li>
+<li>Lemma 2’s identity.</li>
+</ul>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2010_07_irreducible.html" title="Irreducible Apollonian configurations and packings">P-2010_07_irreducible</a> pp.3–14 — introduced</li>
+<li><a class="wl wl-P" href="../papers/P-2013_09_petals.html" title="An interstice relationship for flowers with four petals">P-2013_09_petals</a> — standard position and Eulerian packings reused (cited as [2]); interstice 2-colouring (batch 36)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>generalizes</code> → <a class="wl wl-O" href="../zk/O-integral-apollonian-circle-packing.html" title="Integral apollonian circle packing">O-integral-apollonian-circle-packing</a> — the <span class="math inline">q=1</span> one-circle rule.</li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-curvatures-of-an-integral-apollonian-packing-obey-congruences-mod-12-and-24-only.html" title="Curvatures of an integral apollonian packing obey congruences mod 12 and 24 only">R-curvatures-of-an-integral-apollonian-packing-obey-congruences-mod-12-and-24-only</a></li>
+<li><code>analogous-to</code> → <a class="wl wl-R" href="../zk/R-integral-apollonian-super-packings-classified.html" title="Integral apollonian super packings classified">R-integral-apollonian-super-packings-classified</a> — another enlargement of the Descartes framework, there by group action and here by subdivision rules.</li>
+<li><code>generalized-by</code> → <a class="wl wl-R" href="../zk/R-four-petal-flowers-satisfy-one-of-two-interstice-square-root-relations.html" title="Four petal flowers satisfy one of two interstice square root relations">R-four-petal-flowers-satisfy-one-of-two-interstice-square-root-relations</a> (batch 36)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2010_07_irreducible.html">Irreducible Apollonian configurations and packings</a></li><li><a class="wl wl-P" href="../papers/P-2013_09_petals.html">An interstice relationship for flowers with four petals</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-four-petal-flowers-satisfy-one-of-two-interstice-square-root-relations.html">R-four-petal-flowers-satisfy-one-of-two-interstice-square-root-relations</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-which-q-and-which-fields-occur-for-irreducible-apollonian-q-packings.html">Q-which-q-and-which-fields-occur-for-irreducible-apollonian-q-packings</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-34.html">Batch 34</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

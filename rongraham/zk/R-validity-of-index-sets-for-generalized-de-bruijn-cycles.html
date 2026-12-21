@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validity of index sets for generalized de bruijn cycles · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-validity-of-index-sets-for-generalized-de-bruijn-cycles</span></p><h1>Validity of index sets for generalized de bruijn cycles</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2004_01_de_bruijn.html">P-2004_01_de_bruijn</a></dd></dl><p><strong>Definition.</strong> (Cooper–Graham 2004, p.13.) For <span class="math inline">I=\{i_1,\dots,i_n\}\subseteq\mathbb Z_{q^n}</span>, an <strong><span class="math inline">I</span>-cycle</strong> is <span class="math inline">\chi:\mathbb Z_{q^n}\to[q]</span> whose <span class="math inline">q^n</span> windows <span class="math inline">\chi(I+t)</span> are pairwise distinct, so every <span class="math inline">q</span>-ary <span class="math inline">n</span>-word occurs exactly once. <span class="math inline">I</span> is <span class="math inline">q</span>-valid if one exists. <span class="math inline">I=\{0,\dots,n-1\}</span> gives de Bruijn cycles. Validity is invariant under <span class="math inline">x\mapsto ux+b</span>, <span class="math inline">u</span> a unit.</p>
+<p><strong>Results.</strong></p>
+<ul>
+<li>Theorem 2.1: <span class="math inline">\{0,d\}</span> (<span class="math inline">d\mid q^2</span>, <span class="math inline">d&lt;q^2</span>) is valid iff <span class="math inline">q^2/d\ne2</span>.</li>
+<li>Proposition 2.2: <span class="math inline">AP(r,q^r/r)</span> is invalid when <span class="math inline">r\mid q</span>.</li>
+<li>Proposition 2.3: arithmetic progressions <span class="math inline">AP(n,q)</span> are valid, by lifting an <span class="math inline">I</span>-cycle to a dilated index set (Fact 1).</li>
+<li>Proposition 2.4 and Corollary 2.5: <span class="math inline">AP(3,8^k)</span> is <span class="math inline">r2^{k+1}</span>-valid.</li>
+<li>Computations:
+<ul>
+<li><span class="math inline">(q,n)=(2,3)</span>: only <span class="math inline">\{0,1,3\}</span> is invalid.</li>
+<li><span class="math inline">(2,4)</span>: 9 valid affine classes.</li>
+<li><span class="math inline">(3,3)</span>: only <span class="math inline">\{k,k+9,k+18\}</span> is invalid.</li>
+<li><span class="math inline">(2,5)</span>: a list of invalid sets.</li>
+</ul></li>
+<li>§3: reduced cycles (length <span class="math inline">q^n-1</span>) from primitive recurrences over <span class="math inline">GF(q)</span> exist for “ordinary” <span class="math inline">I</span>. Exceptional 3-sets are characterised by the Jacobi logarithm (Proposition 3.5).</li>
+<li>§4, approximate cycles:
+<ul>
+<li>A random word of length <span class="math inline">F(n)</span> with <span class="math inline">F(n)/q^n\to\infty</span> shows all but <span class="math inline">o(q^n)</span> words (Type II; Janson).</li>
+<li>A word of length <span class="math inline">(8+o(1))q^n\log n</span> shows every word (Type I; Konyagin–Ruzsa–Schlag dilates).</li>
+</ul></li>
+</ul>
+<p>[reader-computation <code>check_04_01</code>] The <span class="math inline">(2,3)</span>, <span class="math inline">(2,4)</span> and <span class="math inline">(3,3)</span> classifications, the worked <span class="math inline">\{0,3,6\}</span> example, and Theorem 2.1 for <span class="math inline">q\le5</span> are confirmed by exhaustive DFS.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2004_01_de_bruijn.html" title="Generalized de Bruijn Cycles">P-2004_01_de_bruijn</a> pp.13–22 — proved</li>
+<li><a class="wl wl-P" href="../papers/P-2014_03_combs.html" title="De Bruijn sequences with varying combs">P-2014_03_combs</a> — the same object as “de Bruijn sequences for combs”. The <span class="math inline">n=3,4</span> classifications are re-derived (1/4 and 16/25 of classes invalid), <span class="math inline">n=5</span> is completed (224 of 454 invalid), and AP combs are linked to circuit decompositions. (batch 37)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>generalizes</code> → de Bruijn cycles; <code>analogous-to</code> → <a class="wl wl-O" href="../zk/O-universal-cycle.html" title="Universal cycle">O-universal-cycle</a> (different generalization of the same object)</li>
+<li><code>poses</code> → <a class="wl wl-Q" href="../zk/Q-which-index-sets-admit-generalized-de-bruijn-cycles.html" title="Which index sets admit generalized de bruijn cycles">Q-which-index-sets-admit-generalized-de-bruijn-cycles</a>, <a class="wl wl-Q" href="../zk/Q-bounds-for-approximate-generalized-de-bruijn-cycles.html" title="Bounds for approximate generalized de bruijn cycles">Q-bounds-for-approximate-generalized-de-bruijn-cycles</a></li>
+<li><code>uses</code> → <a class="wl wl-R" href="../zk/R-complete-digraph-with-loops-decomposes-into-d-cycles-iff-d-divides-n-squared.html" title="Complete digraph with loops decomposes into d cycles iff d divides n squared">R-complete-digraph-with-loops-decomposes-into-d-cycles-iff-d-divides-n-squared</a> (the <span class="math inline">|I|=2</span> case is a cycle decomposition)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">2</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2004_01_de_bruijn.html">Generalized de Bruijn Cycles</a></li><li><a class="wl wl-P" href="../papers/P-2014_03_combs.html">De Bruijn sequences with varying combs</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-combinatorial-algorithms.html">Combinatorial algorithms and generation</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-arithmetic-progression-combs-and-equal-circuit-decompositions-of-the-de-bruijn-graph.html">R-arithmetic-progression-combs-and-equal-circuit-decompositions-of-the-de-bruijn-graph</a></li><li><a class="wl wl-R" href="../zk/R-lfsr-de-bruijn-sequence-works-for-the-comb-o-star-oo-o-star-o-iff-exactly-one-of-x-and-x-to-the-n-minus-1-occurs.html">R-lfsr-de-bruijn-sequence-works-for-the-comb-o-star-oo-o-star-o-iff-exactly-one-of-x-and-x-to-the-n-minus-1-occurs</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">2</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-bounds-for-approximate-generalized-de-bruijn-cycles.html">Q-bounds-for-approximate-generalized-de-bruijn-cycles</a></li><li><a class="wl wl-Q" href="../zk/Q-which-index-sets-admit-generalized-de-bruijn-cycles.html">Q-which-index-sets-admit-generalized-de-bruijn-cycles</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-universal-cycle.html">O-universal-cycle</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-30.html">Batch 30</a> · <a href="../method/batch-37.html">Batch 37</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

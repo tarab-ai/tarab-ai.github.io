@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subdivision using angle bisectors is dense in the space of triangles · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="paper">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a class="here" href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#commentary">Commentary</a></li><li class="l3"><a href="#precis">Précis</a></li><li class="l3"><a href="#contributes">Contributes</a></li><li class="l3"><a href="#uses">Uses</a></li><li class="l3"><a href="#cites-own-earlier-work">Cites own earlier work</a></li><li class="l3"><a href="#links-typed-with-why">Links (typed, with why)</a></li><li class="l3"><a href="#fingerprints">Fingerprints</a></li><li class="l3"><a href="#readers-notes">Reader’s notes</a></li><li class="l3"><a href="#errata-found-by-reading">Errata found by reading</a></li><li class="l2"><a href="#connections">Connections</a></li><li class="l2"><a href="#backlinks">Linked from</a></li></ol></details></nav><article class="prose"><header class="bib"><p class="kicker"><a href="index.html">Papers</a> · <span class="mono">P-2013_06_bisectors</span> · research</p><h1><span class="tex-auto">Subdivision using angle bisectors is dense in the space of triangles</span></h1><p class="authors">S. Butler, R. Graham</p><p class="venue">preprint · 2013</p><p class="hubs"><a class="hub" href="../zk/H-discrete-geometry.html">Discrete and extremal geometry</a></p><p class="pdf"><a class="pdf-link" href="https://mathweb.ucsd.edu/~ronspubs/13_06_bisectors.pdf" rel="noopener">Original paper (PDF, UCSD)</a> <span class="muted small">on Graham’s publication page at UC San Diego</span></p></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><section class="commentary" aria-labelledby="commentary"><h2 id="commentary">Commentary</h2><p class="small muted">The project’s reading note on this paper, as written by the reader and extended by later batches.</p><dl class="meta"><dt>kind</dt><dd>research</dd><dt>source</dt><dd>2013_06_bisectors.pdf</dd><dt>text quality</dt><dd>text (10 pages, 1 OCR page; p.N = pdf N)</dd></dl><h3 id="precis">Précis</h3>
+<p>A sequel to <a class="wl wl-P" href="../papers/P-2010_12_iterated_triangles.html" title="Iterated triangle partitions">P-2010_12_iterated_triangles</a> (cited as [6]).</p>
+<ul>
+<li><strong>Setup.</strong> Subdivide a triangle into six by the incentre and the three angle bisectors’ feet; repeat. In angle coordinates <span class="math inline">(a,b,c)</span> (in units of <span class="math inline">\pi</span>, <span class="math inline">a+b+c=1</span>) the six daughters are six affine maps <span class="math inline">M_1,\dots,M_6</span>.</li>
+<li><strong>Theorem 2</strong> (p.2): starting from any non-degenerate triangle, the shapes produced are <strong>dense</strong> in the space of all triangles.</li>
+<li><strong>Proof.</strong>
+<ul>
+<li>Observation 1: <span class="math inline">M_1^{-1}(a,b,c)=(2a,2b-2a,a-b+c)</span> maps the region <span class="math inline">P</span> (<span class="math inline">a\le b\le c</span>) into itself, so preimages exist.</li>
+<li>Each <span class="math inline">M_i</span> contracts the plane <span class="math inline">x+y+z=0</span> by exactly <span class="math inline">\sqrt3/2</span>, so compositions shrink regions.</li>
+<li>Images of a small neighbourhood therefore reach every region.</li>
+<li>The region <span class="math inline">M_1M_2M_3P</span> is computed explicitly: at least <span class="math inline">1/6^3</span> of all daughters at each level have minimum angle <span class="math inline">\ge\pi/8</span>, so the process does not degenerate in measure.</li>
+</ul></li>
+<li><strong>§4</strong>: other centres.
+<ul>
+<li>Self-similar triangles: those having a daughter similar to themselves.</li>
+<li>The <strong>Lemoine point</strong> (symmedians, p.7): is that subdivision dense too? Pictures suggest so; no proof.</li>
+</ul></li>
+<li><strong>Open</strong>: the limiting distribution of shapes (the measure, not only its support).</li>
+</ul>
+<h3 id="contributes">Contributes</h3>
+<ul>
+<li><a class="wl wl-R" href="../zk/R-incentre-subdivision-is-dense-in-the-space-of-triangles.html" title="Incentre subdivision is dense in the space of triangles">R-incentre-subdivision-is-dense-in-the-space-of-triangles</a></li>
+</ul>
+<h3 id="uses">Uses</h3>
+<ul>
+<li><a class="wl wl-R" href="../zk/R-incentre-subdivision-maps-contract-by-root-three-over-two-so-shapes-have-a-limit-law.html" title="Incentre subdivision maps contract by root three over two so shapes have a limit law">R-incentre-subdivision-maps-contract-by-root-three-over-two-so-shapes-have-a-limit-law</a> (<a class="ref wl-P" href="../papers/P-2010_12_iterated_triangles.html" title="Iterated triangle partitions">2010_12</a>).</li>
+</ul>
+<h3 id="cites-own-earlier-work">Cites own earlier work</h3>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2010_12_iterated_triangles.html" title="Iterated triangle partitions">P-2010_12_iterated_triangles</a> [6].</li>
+</ul>
+<h3 id="links-typed-with-why">Links (typed, with why)</h3>
+<ul>
+<li><code>generalizes</code> → <a class="wl wl-R" href="../zk/R-incentre-subdivision-maps-contract-by-root-three-over-two-so-shapes-have-a-limit-law.html" title="Incentre subdivision maps contract by root three over two so shapes have a limit law">R-incentre-subdivision-maps-contract-by-root-three-over-two-so-shapes-have-a-limit-law</a> — from “a limit law exists” to “its support is everything”.</li>
+<li><code>partially-answers</code> → <a class="wl wl-Q" href="../zk/Q-limit-shape-distributions-of-iterated-triangle-subdivisions.html" title="Limit shape distributions of iterated triangle subdivisions">Q-limit-shape-distributions-of-iterated-triangle-subdivisions</a> — the support of the incentre limit law is the whole triangle space. The law itself, and the Lemoine/Gergonne cases, stay open.</li>
+</ul>
+<h3 id="fingerprints">Fingerprints</h3>
+<ul>
+<li><span class="math inline">M_1^{-1}(a,b,c)=(2a,2b-2a,a-b+c)</span>; <span class="math inline">\sqrt3/2</span>; <span class="math inline">\{1/4,1/4,1/2\},\{1/8,1/4,5/8\},\{1/8,1/8,3/4\}</span>; <span class="math inline">1/6^3</span>; <span class="math inline">\pi/8</span>; Lemoine point; <span class="math inline">(\pi/5,2\pi/5,2\pi/5)</span>, <span class="math inline">(2\pi/9,\pi/3,4\pi/9)</span></li>
+</ul>
+<h3 id="readers-notes">Reader’s notes</h3>
+<ul>
+<li>[reader-computation <code>check_13_06</code>] Checks:
+<ul>
+<li>Observation 1.</li>
+<li>The exact <span class="math inline">\sqrt3/2</span> contraction of every <span class="math inline">M_i</span> on <span class="math inline">x+y+z=0</span>.</li>
+<li>The vertices of <span class="math inline">M_1M_2M_3P</span>: <span class="math inline">\{1/4,1/4,1/2\}</span>, <span class="math inline">\{1/8,1/4,5/8\}</span>, <span class="math inline">\{1/8,1/8,3/4\}</span> (times <span class="math inline">\pi</span>), hence the <span class="math inline">\pi/8</span> bound.</li>
+</ul></li>
+<li>[reader-computation <code>check_13_06</code>] Triangles with a daughter similar to themselves (solving <span class="math inline">M_it=Pt</span> for all six maps and all permutations <span class="math inline">P</span>): exactly two shapes.
+<ul>
+<li><span class="math inline">(\pi/5,2\pi/5,2\pi/5)</span>, with <strong>two</strong> similar daughters.</li>
+<li><span class="math inline">(2\pi/9,\pi/3,4\pi/9)</span>, with one.</li>
+</ul></li>
+</ul>
+<h3 id="errata-found-by-reading">Errata found by reading</h3>
+<ul>
+<li>The self-similar triangle is printed as <span class="math inline">[\pi/5,\pi/5,2\pi/5]</span> (angle sum <span class="math inline">4\pi/5</span>, not a triangle). It should be <span class="math inline">[\pi/5,2\pi/5,2\pi/5]</span>. <strong>The same slip as in <a class="ref wl-P" href="../papers/P-2010_12_iterated_triangles.html" title="Iterated triangle partitions">2010_12</a> p.7</strong>, carried over unchanged. [reader-computation <code>check_13_06</code>]</li>
+</ul></section><section class="connections" aria-labelledby="connections"><h2 id="connections">Connections</h2><figure class="minitl"><svg viewBox="0 0 640 90" role="img" aria-label="Connected papers by year"><line class="axis" x1="20" x2="620" y1="44" y2="44"/><line class="tick" x1="96.7" x2="96.7" y1="40" y2="48"/><text x="96.7" y="62">1970</text><line class="tick" x1="200.6" x2="200.6" y1="40" y2="48"/><text x="200.6" y="62">1980</text><line class="tick" x1="304.4" x2="304.4" y1="40" y2="48"/><text x="304.4" y="62">1990</text><line class="tick" x1="408.3" x2="408.3" y1="40" y2="48"/><text x="408.3" y="62">2000</text><line class="tick" x1="512.1" x2="512.1" y1="40" y2="48"/><text x="512.1" y="62">2010</text><line class="tick" x1="616.0" x2="616.0" y1="40" y2="48"/><text x="616.0" y="62">2020</text><a href="P-2010_12_iterated_triangles.html"><circle class="dot-m" cx="512.1" cy="34" r="3.2"><title>2010 · Iterated triangle partitions</title></circle></a><line class="self" x1="543.3" x2="543.3" y1="26" y2="62"/></svg><figcaption><span class="k k-m"></span>cited (Graham’s own references) <span class="k k-f"></span>found by the readers <span class="k k-ab"></span>strict uncited precedent (A/B)</figcaption></figure><div class="conn-group conn-cites"><h3>Cites (earlier papers it mentions) <span class="muted">1</span></h3><ul><li><a class="plink" href="P-2010_12_iterated_triangles.html"><span class="py">2010</span> <span class="tex-auto">Iterated triangle partitions</span></a> — <span class="why tex-auto">[6].</span></li></ul></div></section><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-discrete-geometry.html">Discrete and extremal geometry</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">2</span></h3><ul><li><a class="wl wl-R" href="../zk/R-incentre-subdivision-is-dense-in-the-space-of-triangles.html">R-incentre-subdivision-is-dense-in-the-space-of-triangles</a></li><li><a class="wl wl-R" href="../zk/R-incentre-subdivision-maps-contract-by-root-three-over-two-so-shapes-have-a-limit-law.html">R-incentre-subdivision-maps-contract-by-root-three-over-two-so-shapes-have-a-limit-law</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-limit-shape-distributions-of-iterated-triangle-subdivisions.html">Q-limit-shape-distributions-of-iterated-triangle-subdivisions</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-butler-s.html">Steve Butler</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-36.html">Batch 36</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

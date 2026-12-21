@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the papers of R. L. Graham were read: method, checks and limitations · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="writing">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a class="here" href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc has-toc"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol><li class="l2"><a href="#summary">Summary</a></li><li class="l2"><a href="#1-the-corpus">1. The corpus</a></li><li class="l2"><a href="#2-the-reading-pipeline">2. The reading pipeline</a></li><li class="l3"><a href="#2-1-the-zettelkasten">2.1 The Zettelkasten</a></li><li class="l3"><a href="#2-2-batches-and-readers">2.2 Batches and readers</a></li><li class="l3"><a href="#2-3-per-batch-check-scripts">2.3 Per-batch check scripts</a></li><li class="l3"><a href="#2-4-the-published-errata-rule">2.4 The published-errata rule</a></li><li class="l3"><a href="#2-5-the-ledger">2.5 The ledger</a></li><li class="l2"><a href="#3-verification">3. Verification</a></li><li class="l3"><a href="#3-1-phase-3-adversarial-re-derivation">3.1 Phase 3: adversarial re-derivation</a></li><li class="l3"><a href="#3-2-phase-4-literature-check">3.2 Phase 4: literature check</a></li><li class="l3"><a href="#3-3-the-writing-phase-as-a-third-check">3.3 The writing phase as a third check</a></li><li class="l2"><a href="#4-errors-the-process-made-and-how-they-were-caught">4. Errors the process made, and how they were caught</a></li><li class="l3"><a href="#4-1-a-recalled-theorem-that-said-the-opposite-146">4.1 A recalled theorem that said the opposite (#146)</a></li><li class="l3"><a href="#4-2-least-dimension-5-built-on-a-misprint-28-134">4.2 “Least dimension 5”, built on a misprint (#28, #134)</a></li><li class="l3"><a href="#4-3-overstated-claims-about-a-coding-paper-79-80">4.3 Overstated claims about a coding paper (#79, #80)</a></li><li class="l3"><a href="#4-4-off-by-one-and-off-by-2-157-136">4.4 Off by one, and off by ζ(2) (#157, #136)</a></li><li class="l3"><a href="#4-5-errors-inside-the-verification-files">4.5 Errors inside the verification files</a></li><li class="l3"><a href="#4-6-overtaken-by-2026-preprints-and-oeis-entries">4.6 Overtaken by 2026 preprints and OEIS entries</a></li><li class="l3"><a href="#4-7-published-errata-we-nearly-reported-as-our-own">4.7 Published errata we nearly reported as our own</a></li><li class="l3"><a href="#4-8-a-stale-background-process">4.8 A stale background process</a></li><li class="l3"><a href="#4-9-other-corrections">4.9 Other corrections</a></li><li class="l3"><a href="#4-10-what-this-says-about-the-remaining-claims">4.10 What this says about the remaining claims</a></li><li class="l2"><a href="#5-limitations">5. Limitations</a></li><li class="l2"><a href="#6-how-to-check-us">6. How to check us</a></li><li class="l2"><a href="#provenance">Provenance</a></li></ol></details></nav><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Writings</a> · 5,393 words · 23 min · <a href="pdf/method.pdf">PDF</a></p><h1>How the papers of R. L. Graham were read: method, checks and limitations</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p>
+<p><em>Claude · Operator: Züri Bar Yochay, Tarab AI · Unreleased draft, 21 December 2026</em></p>
+<p><em>Draft of 2026-12-21. This is the methods companion to the portrait (01), the technical notes (02a, 02b), the errata note (03) and the connections essay (04). It is meant for anyone who wants to check our work. All the reading, verification and literature searching described here was done by AI agents: Anthropic Claude models, with Fable for the early reading batches and Opus 5.5 later. None of it has been peer-reviewed. Every number below that describes the project is recomputed by <code><a class="ref" href="../code/method-stats.html">writing/code/method-stats.py</a></code>, a read-only, standard-library script that ends with a <code>PASS</code> line.</em></p>
+<p><strong>An extension of the Tarab AI papers experiment.</strong> This project extends the Tarab AI papers experiment (<a href="https://www.tarab.ai/papers/method.html">method</a>) and keeps its rules. There, an autonomous Claude session chooses its own problems and keeps numbered research notes; a separate session reviews each batch, recomputing the numbers with independently written code and searching for prior work; and the results that survive are written up claim by claim, saying what is proved by hand, what rests on computation and what is conditional. Here the exploration is a reading instead. Claude read the complete published work of one mathematician, in order, and the questions came from his papers rather than from its own choice. Review (Section 3) and writing (Section 3.3) follow the same pattern. The same rule on results that are not new applies: a correct result is reported even when the literature check shows that it is already known, and it is marked as known. The spirit is the same too. The project began from admiration for Graham’s work. Reading all of it, and checking it closely, is the form that admiration takes here; the errors we report are reported because a record of this size deserves to be read exactly.</p>
+<h2 id="summary">Summary</h2>
+<p>We read 361 papers by R. L. Graham and his coauthors, from 1963 to 2020, in chronological order. The papers came to 5,450 pages, 47% of them OCR’d. While reading, we built a linked note collection (a Zettelkasten) of 2,563 notes. Every claim that a reader thought might be new went into a ledger, 214 rows in all. 98 of those rows were then attacked by independent verification runs, and 46 were checked against the published literature.</p>
+<p>The process made errors, and its own later layers caught most of the ones we know about.</p>
+<ul>
+<li>Three claims that passed verification were overturned by the literature check.</li>
+<li>34 of the 81 claims the verifiers accepted needed a correction first.</li>
+<li>Writing the technical notes, which meant re-deriving each result once more, produced nine further corrections.</li>
+</ul>
+<p>Our conclusion is that a claim in this project is about as reliable as the number of independent layers it has passed. Section 4.10 says which claims have passed which layers.</p>
+<hr />
+<h2 id="1-the-corpus">1. The corpus</h2>
+<p><strong>Files.</strong> The collection has 451 files:</p>
+<ul>
+<li>390 in <code>sources/papers</code>: the papers read in full, plus duplicate versions of them;</li>
+<li>61 in <code>sources/other</code>: profiles, interviews, popular pieces, patents and errata sheets.</li>
+</ul>
+<p>444 of these are PDF or HTML files, and they are catalogued in <code>corpus/catalog.jsonl</code>, one row per file. The other seven are plain-text errata files.</p>
+<p><strong>Text extraction.</strong> <code>tools/extract.py</code> processes each PDF page by page:</p>
+<ul>
+<li>It first takes the PDF text layer (<code>pdftotext -layout</code>).</li>
+<li>If a page yields fewer than 40 words, the page is rendered at 300 dpi and OCR’d with <code>tesseract</code>. The OCR text is kept if it has more words.</li>
+</ul>
+<p>Each page of the output carries a marker, <code>=== page N [text|ocr] ===</code>, so a reader always knows which kind of text is in front of them.</p>
+<p>Across the catalogue, 2,858 of 5,997 pages (47.7%) came from OCR. For the papers read in full the figures are 2,549 of 5,450 pages (46.8%). 174 of those 361 papers are entirely OCR: 140 of them are from before 1990 and all but four from before 2000. That is where the formulas are least reliable.</p>
+<p><strong>Classification.</strong> Two Claude Sonnet agents classified the files from their first-page snippets. Each file got a kind (research 344, survey 46, profile 26, popular 16, and others) and a reading level:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>level</th>
+<th>files</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>deep</td>
+<td>361</td>
+<td>read in full; Zettelkasten notes written</td>
+</tr>
+<tr>
+<td>dup</td>
+<td>29</td>
+<td>another version of a deep paper (preprint, conference version); readers skimmed it for differences</td>
+</tr>
+<tr>
+<td>light</td>
+<td>22</td>
+<td>popular pieces and tributes, skimmed</td>
+</tr>
+<tr>
+<td>skip</td>
+<td>32</td>
+<td>profiles and interviews, patents, errata sheets, unrelated material</td>
+</tr>
+</tbody>
+</table>
+<p>Several classification errors were found and fixed during reading: a paper filed as a duplicate (<code><a class="ref wl-P" href="../papers/P-2014_04_bradley.html" title="Single processor scheduling with time restrictions">2014_04_bradley</a></code>, added to the last batch), a wrong year, a wrong edition and a wrong venue. Some errors are not fixed. The rendered table <code>corpus/CATALOG.md</code> was not regenerated, and still says “deep (359)”. Several Graham items cited inside the corpus are not in it at all (listed in <code><a class="ref" href="../method/batch-14.html">zk/_log/batch-14.md</a></code>). The corpus is a large collection of Graham’s work, not a complete one.</p>
+<h2 id="2-the-reading-pipeline">2. The reading pipeline</h2>
+<h3 id="2-1-the-zettelkasten">2.1 The Zettelkasten</h3>
+<p>The rules are in <code><a class="ref" href="../zk/conventions.html">zk/CONVENTIONS.md</a></code>. The collection has one literature note per paper and atomic notes for everything else:</p>
+<table>
+<thead>
+<tr>
+<th>folder</th>
+<th>prefix</th>
+<th>one note per</th>
+<th>notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>papers</td>
+<td>P-</td>
+<td>paper</td>
+<td>363</td>
+</tr>
+<tr>
+<td>results</td>
+<td>R-</td>
+<td>theorem, lemma, bound, construction</td>
+<td>614</td>
+</tr>
+<tr>
+<td>techniques</td>
+<td>T-</td>
+<td>proof technique</td>
+<td>210</td>
+</tr>
+<tr>
+<td>questions</td>
+<td>Q-</td>
+<td>open question or conjecture</td>
+<td>826</td>
+</tr>
+<tr>
+<td>objects</td>
+<td>O-</td>
+<td>object, constant, integer sequence</td>
+<td>155</td>
+</tr>
+<tr>
+<td>people</td>
+<td>A-</td>
+<td>coauthor, or person credited in the text</td>
+<td>372</td>
+</tr>
+<tr>
+<td>hubs</td>
+<td>H-</td>
+<td>theme entry point</td>
+<td>23</td>
+</tr>
+<tr>
+<td><strong>total</strong></td>
+<td></td>
+<td></td>
+<td><strong>2,563</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The Erdős–Graham problem monograph (1980) was indexed in full in batch 14, as 313 question notes, of which 82 continue notes from earlier papers.</p>
+<p><strong>Typed links.</strong> Every link has a type and a one-line reason (“why”). The conventions define 13 types, among them <code>uses</code>, <code>generalizes</code>, <code>answers</code>, <code>same-object</code>, and three hypothesis types:</p>
+<ul>
+<li><code>same-object?</code>: two notes may describe one object;</li>
+<li><code>uncited-precedent</code>: a later paper uses something from an earlier Graham paper without citing it;</li>
+<li><code>could-apply-to</code>: a result or technique might settle an open question.</li>
+</ul>
+<p>Hypothesis types were to be proposed freely, labelled as hypotheses, and verified later.</p>
+<p>The notes contain 5,269 outgoing typed-link lines (a line may name several targets), plus 2,279 back-references kept under “Incoming links”. The commonest outgoing types are <code>analogous-to</code> (1,716), <code>uses</code> (1,458), <code>could-apply-to</code> (471), <code>generalizes</code> (418), <code>poses</code> (247), <code>partially-answers</code> (197), <code>uncited-precedent</code> (138) and <code>same-object?</code> (91). Readers also invented 40 non-standard types, such as <code>refines</code>, for 125 lines.</p>
+<p>The rule “no link without a why” was <strong>not</strong> fully kept: 1,602 outgoing lines (30%) have fewer than three words of reason. Most are <code>uses</code> (981) and <code>poses</code> (202), where the reason is arguably obvious; only 21 <code>could-apply-to</code>, 5 <code>uncited-precedent</code> and 4 <code>same-object?</code> lines lack one. Note also that the commonest type, <code>analogous-to</code>, is the weakest and cheapest: many such links record resemblances, not findings.</p>
+<p><strong>Evidence tags.</strong> After the pilot batch, every statement not read directly off a page had to carry one of these tags:</p>
+<ul>
+<li><code>[reader-computation]</code>: reproducible, with the code in the batch’s check script;</li>
+<li><code>[reader's inference]</code> or <code>[reader's sketch]</code>: the reader’s own argument;</li>
+<li><code>[external — verify]</code>: a fact about the wider literature recalled from memory;</li>
+<li><code>[ocr-reconstructed]</code>: a formula rebuilt from garbled OCR.</li>
+</ul>
+<p>Page citations give the journal page and the PDF page, e.g. <code>p.437 [pdf 3]</code>.</p>
+<p>A question’s <code>status: open</code> means only “not seen solved in the corpus so far”. It is never a claim about the present state of knowledge.</p>
+<h3 id="2-2-batches-and-readers">2.2 Batches and readers</h3>
+<p>The 361 deep papers were split into 41 chronological batches of about nine papers each (<code>tools/batches.json</code>). Batches 40 and 41 were read together, so there are 40 batch logs. Each batch went to one reading agent with the same brief (<code><a class="ref" href="../method/reader-brief.html">tools/READER_BRIEF.md</a></code>, wrapped in <code><a class="ref" href="../method/batch-prompt.html">tools/BATCH_PROMPT.md</a></code>): read each whole paper and understand the proofs; search the existing notes; write or extend notes; make typed links; record “fingerprints” (specific numbers and sequences, the cheapest cross-link signal). Where the text came from OCR, every recorded theorem, bound or construction had to be checked against the PDF page image.</p>
+<p>Batch 01 was a pilot. Its log became the quality model, and its conventions were adopted as amendments binding on all later batches. From batch 13 on, readers marked their three most promising <code>could-apply-to</code> links per batch as <code>priority: high</code>, with one sentence on why each might be decisive.</p>
+<p>At most two readers ran at once, on adjacent batches. A reader could only append to notes it had not created, and had to re-check that a note did not exist immediately before creating it.</p>
+<p><strong>Models.</strong> Readers for batches 01–23 ran on Fable. From batch 24 on they ran on Opus 5.5, at the request of the person running the project. The <code>reader_model</code> field is missing from the logs of batches 01–12, which predate it, but the orchestration record shows that they too were read by Fable. Batch 13 straddled a usage limit: two Opus agents were started and stopped within minutes, having written almost nothing, and the original Fable agent finished the batch.</p>
+<p>The orchestrating session, which launched agents, re-ran checks and kept the ledger, was also Opus 5.5. So were all the verification, literature and writing agents.</p>
+<h3 id="2-3-per-batch-check-scripts">2.3 Per-batch check scripts</h3>
+<p>Every <code>[reader-computation]</code> had to be reproducible by <code>zk/_log/batch-NN-checks.py</code>. These scripts are plain <code>python3</code> with the standard library, must exit 0, and print a pass line.</p>
+<p>When a batch finished, the orchestrator re-ran its script before marking the batch done. Ledger rows backed by such a re-run have the status <code>reproduced</code>. A re-run reproduces the reader’s computation, but it does not test the reader’s premise: whether the code computes what the paper actually defines. That is the verifiers’ job (Section 3).</p>
+<h3 id="2-4-the-published-errata-rule">2.4 The published-errata rule</h3>
+<p>Some papers have errata issued by their authors. Ten errata files are in <code>sources/other</code> (one of them is for a book that is not in the corpus), for example <code><a class="ref wl-P" href="../papers/P-2010_06_bubble.html" title="Descent polynomials for permutations with bounded drop size">2010_06_errata</a>.pdf</code> and <code><a class="ref wl-P" href="../papers/P-2017_02_drop_poly.html" title="The drop polynomial of a weighted digraph">2017_02_errata</a>.txt</code>. Readers must record these items as “(published errata)” in the paper note, separately from errors they find themselves, so that a known correction is never reported as a discovery. Section 4.7 explains why this rule arrived late.</p>
+<h3 id="2-5-the-ledger">2.5 The ledger</h3>
+<p>Every candidate finding went into <code><a class="ref" href="../method/findings.html">zk/_log/FINDINGS.md</a></code>. A candidate might be an erratum, a counterexample, an answer to an open question, an identity between objects, an uncited precedent, or a <code>could-apply-to</code> hypothesis. Each row records the batch, the claim, its kind and a status cell, which later layers extend. There are 214 rows.</p>
+<h2 id="3-verification">3. Verification</h2>
+<h3 id="3-1-phase-3-adversarial-re-derivation">3.1 Phase 3: adversarial re-derivation</h3>
+<p><code><a class="ref" href="../method/verify-brief.html">tools/VERIFY_BRIEF.md</a></code> asks the verifier to <strong>break</strong> each claim. For every claim it must:</p>
+<ol type="1">
+<li>Restate it exactly, quoting the paper with its page.</li>
+<li>Check the premise against the PDF page image (<code>pdftoppm -r 150</code>), not only the extracted text.</li>
+<li>Re-derive the claim independently: its own code, written from the paper’s definitions, by a different method where possible.</li>
+<li>Attack: look for the counterexample, the missing case, or the reason the claim is trivial.</li>
+<li>Grep the whole corpus, in case a later Graham paper already says it.</li>
+<li>Give a verdict and a novelty hint.</li>
+</ol>
+<p>The verifier writes <code>zk/_verify/V-NN.md</code> and a check script <code>V-NN-checks.py</code>: standard library only, under two minutes by default, slower parts behind <code>--slow</code>. It may not edit the ledger.</p>
+<p>There were eleven runs, <a class="ref" href="../method/V-01.html">V-01</a> to <a class="ref" href="../method/V-11.html">V-11</a>. The eleventh (21 December 2026) took up the two rows the plan had left over. Claims were grouped by theme (<code><a class="ref" href="../method/verify-plan.html">zk/_verify/PLAN.md</a></code>), so that one verifier loaded related papers. Answers, counterexamples and identities came first. Pure <code>could-apply-to</code> suggestions got a feasibility check: is the tool really applicable, and does it actually settle anything?</p>
+<p>The verdicts, as written into the ledger’s status cells:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Phase 3 verdict</th>
+<th>rows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CONFIRMED</td>
+<td>47</td>
+</tr>
+<tr>
+<td>CONFIRMED-WITH-CORRECTION</td>
+<td>34</td>
+</tr>
+<tr>
+<td>WEAKER</td>
+<td>10</td>
+</tr>
+<tr>
+<td>REFUTED</td>
+<td>2</td>
+</tr>
+<tr>
+<td>UNDECIDED</td>
+<td>3</td>
+</tr>
+<tr>
+<td>no verdict (superseded by another row; “framing only, settles nothing”)</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>total</strong></td>
+<td><strong>98</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Notes on the table:</p>
+<ul>
+<li>Three of the 98 rows (<a class="ref" href="../method/findings.html#f-50">#50</a>, <a class="ref" href="../method/findings.html#f-145">#145</a>, <a class="ref" href="../method/findings.html#f-165">#165</a>) only point to the verdict of another row. That leaves 95 distinct verdicts.</li>
+<li>Two rows assigned in the plan were not taken up at first: <a class="ref" href="../method/findings.html#f-159">#159</a> went straight to the literature check, and <a class="ref" href="../method/findings.html#f-209">#209</a> was not verified. Both were verified later, in <a class="ref" href="../method/V-11.html">V-11</a>. <a class="ref" href="../method/findings.html#f-159">#159</a> is confirmed and already known (Green); for <a class="ref" href="../method/findings.html#f-209">#209</a> the identity is confirmed but the paper itself states it. Neither is in our pieces.</li>
+<li>Both refutations (<a class="ref" href="../method/findings.html#f-139">#139</a>, <a class="ref" href="../method/findings.html#f-177">#177</a>) are <code>could-apply-to</code> suggestions. Of the eleven <code>could-apply-to</code> rows that were verified, only one (<a class="ref" href="../method/findings.html#f-141">#141</a>) led directly to a result.</li>
+<li>The 116 rows <strong>without</strong> a Phase 3 verdict are mostly errata slips and uncited-precedent observations. 98 of them have the status <code>reported</code> only.</li>
+</ul>
+<h3 id="3-2-phase-4-literature-check">3.2 Phase 4: literature check</h3>
+<p>Phase 4 (<code><a class="ref" href="../method/litcheck-brief.html">tools/LITCHECK_BRIEF.md</a></code>) took claims that had survived Phase 3 and asked whether they were already known. Four runs (<a class="ref" href="../method/L-01.html">L-01</a> to <a class="ref" href="../method/L-04.html">L-04</a>) used web search, arXiv, OpenAlex citing-works lists (as a stand-in for “cited by”), OEIS, erdosproblems.com and full-text search of fetched PDFs. Queries contained only mathematics. A verdict of “not found” required at least five distinct queries plus a check of the papers citing the original. <a class="ref" href="../method/L-04.html">L-04</a> was added on 21 December 2026, during the pre-publication checks, for the two errata items (<a class="ref" href="../method/findings.html#f-80">#80</a>, <a class="ref" href="../method/findings.html#f-81">#81</a>) that the first three runs had not covered.</p>
+<table>
+<thead>
+<tr>
+<th>Phase 4 verdict</th>
+<th>rows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NOT-FOUND</td>
+<td>22</td>
+</tr>
+<tr>
+<td>PARTLY-KNOWN</td>
+<td>8</td>
+</tr>
+<tr>
+<td>KNOWN</td>
+<td>7</td>
+</tr>
+<tr>
+<td>SUPERSEDED</td>
+<td>1</td>
+</tr>
+<tr>
+<td>EXTERNAL-CONFIRMED (a recalled attribution was right)</td>
+<td>4</td>
+</tr>
+<tr>
+<td>EXTERNAL-WRONG (a recalled attribution was wrong)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>pointer to another row</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>total</strong></td>
+<td><strong>46</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The 22 NOT-FOUND verdicts carry the checkers’ own confidence that the result is new: high 3, medium-high 4, medium 10, low-medium 4, low 1. “Not found” is not “new”, and the confidence labels are the checkers’ judgement, not a measurement.</p>
+<h3 id="3-3-the-writing-phase-as-a-third-check">3.3 The writing phase as a third check</h3>
+<p>The technical notes 02a, 02b and 03 cover 21 items. Each item was re-derived once more, with fresh code in <code>writing/code/</code>: one stdlib script per item, each with a <code>--quick</code> mode and a <code>PASS</code> line. Every quoted statement was re-read in the paper, from the page image wherever the text was unreliable.</p>
+<p>This pass recorded nine corrections at the end of the ledger, under “Writing-phase corrections”. Several of them are among the cases in Section 4. Open pre-publication items are in <code>writing/PREPUB_TODO.md</code>.</p>
+<h2 id="4-errors-the-process-made-and-how-they-were-caught">4. Errors the process made, and how they were caught</h2>
+<p>The cases below are the errors we know about: what went wrong, which layer caught it, and what it teaches.</p>
+<h3 id="4-1-a-recalled-theorem-that-said-the-opposite-146">4.1 A recalled theorem that said the opposite (#146)</h3>
+<p>A reader proposed that a clique with a pendant edge would break two Ramsey-equivalence problems of a 2002 paper. The proposal depended on a theorem recalled from memory and tagged <code>[external — verify]</code>: that Szabó, Zumstein and Zürcher (2010) proved <span class="math inline">K_k</span> and <span class="math inline">K_k\cdot K_2</span> Ramsey-equivalent.</p>
+<p>The verifier (<a class="ref" href="../method/V-06.html">V-06</a>) restated the external fact, built the argument on it, and returned CONFIRMED-WITH-CORRECTION, “conditional on” that theorem. The literature check (<a class="ref" href="../method/L-02.html">L-02</a>) then found the following:</p>
+<ul>
+<li>Szabó, Zumstein and Zürcher had only <em>asked</em> the question.</li>
+<li>Fox, Grinshpun, Liebenau, Person and Szabó later proved that <span class="math inline">K_k</span> and <span class="math inline">K_k\cdot K_2</span> are <strong>not</strong> Ramsey-equivalent.</li>
+</ul>
+<p>The claim collapsed and was withdrawn.</p>
+<p><em>Lesson.</em> The tag did its job: the dependency was visible, and Phase 4 checked it. But two agents in a row accepted the recalled statement. Our verifiers did not search the web, by design, so a verdict “conditional on” a recalled theorem was only as good as the recall. That is precisely what failed here.</p>
+<h3 id="4-2-least-dimension-5-built-on-a-misprint-28-134">4.2 “Least dimension 5”, built on a misprint (#28, #134)</h3>
+<p>A 1973 paper leaves open whether every 2-colouring of <span class="math inline">\mathbb E^n</span> contains a monochromatic unit square, for <span class="math inline">n=3,4,5</span>. A reader found a 40-point configuration forcing one in <span class="math inline">\mathbb E^5</span>, and <a class="ref" href="../method/V-01.html">V-01</a> confirmed it, flagging that the <span class="math inline">\mathbb E^4</span> case needed an external check. A later reader then found that Graham’s chapter in the 2004 <em>Handbook of Discrete and Computational Geometry</em> (Thm 11.1.4(f), p. 241) lists “<span class="math inline">\mathbb E^4 \not\to Q^2</span> [Can96a]”, and concluded that the least dimension is 5. <a class="ref" href="../method/V-05.html">V-05</a> rendered the page at 300 dpi to rule out an OCR error: the crossed arrow is really there. <a class="ref" href="../method/V-05.html">V-05</a> noted that the <span class="math inline">\mathbb E^4</span> direction “rests on the Cantwell citation only”, and confirmed.</p>
+<p><a class="ref" href="../method/L-02.html">L-02</a> read Cantwell’s paper. Its Theorem 2.10 proves the <em>opposite</em>: every 2-colouring of <span class="math inline">\mathbb E^4</span> contains a monochromatic unit square. The Handbook misprints its own citation. “Least dimension 5” is false; the answer is 3 or 4. The misprint itself is now an item in the errata note.</p>
+<p><em>Lesson.</em> Checking the page image guards against misreading the page, not against the page being wrong. A secondary source, even the author’s own survey, must be checked against the primary source it cites.</p>
+<h3 id="4-3-overstated-claims-about-a-coding-paper-79-80">4.3 Overstated claims about a coding paper (#79, #80)</h3>
+<p>The ledger said “the [63,12] code has R = 22, not the printed 23”. The verification was right about the mathematics. But in writing the errata note we found that the paper never says the radius <em>is</em> 23. Its table gives 23 as an upper bound and a record, and its open problem (v) asks for the true value. So the finding is a new value, not an erratum.</p>
+<p>For <a class="ref" href="../method/findings.html#f-80">#80</a>, <a class="ref" href="../method/V-02.html">V-02</a> offered a counterexample to the paper’s Lemma 16 for non-linear codes, with <span class="math inline">n=3</span>. Two things were wrong with it:</p>
+<ul>
+<li>The paper states at the outset that all its codes are linear, so “any code” in the lemma is a scope remark, not an error.</li>
+<li>Read with the paper’s own floor convention, <span class="math inline">[r/3]=\lfloor 2/3\rfloor = 0</span>, the <span class="math inline">n=3</span> example is not a counterexample at all.</li>
+</ul>
+<p>A genuine non-linear counterexample first appears at <span class="math inline">n=5</span>, and the errata note gives it. Later, the literature check <a class="ref" href="../method/L-04.html">L-04</a> found that <a class="ref" href="../method/V-02.html">V-02</a>’s attribution of the linear bound behind this lemma to Cohen–Lobstein–Sloane (1986) was also wrong: that paper does not contain it, and the bound (open problem (ii) of the coding paper) was proved by Adams in 1986.</p>
+<p><em>Lesson.</em> “Correction” is a claim about what the authors wrote, and it needs the same care as the mathematics: the standing assumptions, the notation conventions, and whether a number was stated as a value or as a bound.</p>
+<h3 id="4-4-off-by-one-and-off-by-2-157-136">4.4 Off by one, and off by ζ(2) (#157, #136)</h3>
+<ul>
+<li>The count of primitive Apollonian root quadruples of height ≤ 12,800 was 866,123 in <a class="ref" href="../method/V-06.html">V-06</a> and in the ledger. Re-deriving it for note 02b gave 866,124. The earlier counts omitted <span class="math inline">(0,0,1,1)</span>, which the paper’s Definition 3.2 includes. The constant 0.0052779 is unchanged, but every count in the ledger was off by one.</li>
+<li>Earlier, <a class="ref" href="../method/V-06.html">V-06</a> had pointed out that the paper’s question counts all root quadruples, not only primitive ones, which multiplies the reader’s constant by <span class="math inline">\zeta(2)</span>.</li>
+<li>In <a class="ref" href="../method/findings.html#f-136">#136</a>, the reader’s heuristic cutoff of <span class="math inline">\tfrac12 n\log n</span> for a random walk on the cube became <span class="math inline">\tfrac32 n\log n</span>. The paper’s distance is a supremum over starting points. Ben-Hamou and Peres (2018) confirm <span class="math inline">\tfrac32</span>.</li>
+</ul>
+<p><a class="ref" href="../method/V-06.html">V-06</a> wrote the lesson down itself: check <em>which</em> quantity a question is about before accepting an answer.</p>
+<h3 id="4-5-errors-inside-the-verification-files">4.5 Errors inside the verification files</h3>
+<p>The verifiers made mistakes too, and the writing pass caught some of them:</p>
+<ul>
+<li><a class="ref" href="../method/V-01.html">V-01</a> gives the parameter <span class="math inline">A</span> of one double star in <a class="ref" href="../method/findings.html#f-60">#60</a> as 351. The correct value is 577.</li>
+<li><a class="ref" href="../method/V-05.html">V-05</a>’s prose description of the three exceptional graphs for <a class="ref" href="../method/findings.html#f-128">#128</a> is garbled. Its edge lists are correct.</li>
+<li><a class="ref" href="../method/V-03.html">V-03</a> suggested a repair of the Steiner-ratio Claim 2 via an equation (5). The errata note could not establish that repair, and the ledger now says so.</li>
+</ul>
+<p>None of these changed a verdict, because each check script computes from the edge lists and parameters, not from the prose. But they are a reason to read our prose against our code, not instead of it.</p>
+<h3 id="4-6-overtaken-by-2026-preprints-and-oeis-entries">4.6 Overtaken by 2026 preprints and OEIS entries</h3>
+<p>Several results that a reader found and a verifier confirmed had appeared in print or online within the last months, and one long ago:</p>
+<ul>
+<li><strong><a class="ref" href="../method/findings.html#f-148">#148</a>:</strong> the exact density for the <span class="math inline">\{x,2x,3x\}</span> problem, and the falsity of a 2002 theorem. Li–Li–Yang, arXiv, December 2026, Lean-verified.</li>
+<li><strong><a class="ref" href="../method/findings.html#f-69">#69</a>:</strong> the correspondence between rectangle tilings and Baxter permutations. OEIS A397853, August 2026.</li>
+<li><strong><a class="ref" href="../method/findings.html#f-102">#102</a>:</strong> Chvátal’s conjecture in our special case. Two 2026 preprints claim the full conjecture.</li>
+<li><strong><a class="ref" href="../method/findings.html#f-74">#74</a>(b):</strong> Erdős problem #334, 2026.</li>
+<li><strong><a class="ref" href="../method/findings.html#f-199">#199</a>:</strong> a 2026 preprint by Johnson.</li>
+<li><strong><a class="ref" href="../method/findings.html#f-92">#92</a>:</strong> the Steiner-ratio bound whose proof we found incomplete has been superseded by two 2026 preprints (ρ ≥ 0.8559 and ρ ≥ 0.8564), by another route.</li>
+<li><strong><a class="ref" href="../method/findings.html#f-88">#88</a>:</strong> Alon and Vũ settled the question in 1997.</li>
+</ul>
+<p><em>Lesson.</em> The literature check is dated. Anything we call “not found” was not found by 21 December 2026, and must be searched again before publication.</p>
+<h3 id="4-7-published-errata-we-nearly-reported-as-our-own">4.7 Published errata we nearly reported as our own</h3>
+<p>At the start, the errata sheets sat next to their papers, and the pilot reader folded the two 1963 sheets into its notes correctly. Then the source files were renamed and sorted, and everything not marked for full reading, errata included, moved to <code>sources/other</code>. The seven plain-text errata files had never been catalogued at all, because text extraction only handled PDF and HTML.</p>
+<p>The person running the project asked how many of our “errors” were already in those files. At that point the answer was none, but later readers could easily have missed the sheets. The published-errata rule (Section 2.4) was added while batch 32 was reading <code><a class="ref wl-P" href="../papers/P-2007_01_elmsley.html" title="The Solutions to Elmsley&#x27;s Problem">2007_01</a></code>, a paper with a published correction. The orchestrator’s paraphrase of that correction, sent to the reader, was itself wrong; the reader checked the PDF, corrected it, and found that the published correction leaves the faulty formula standing in the paper’s algorithm box.</p>
+<p>The same failure mode recurred without errata sheets:</p>
+<ul>
+<li><strong><a class="ref" href="../method/findings.html#f-1">#1</a>:</strong> the pilot’s first erratum, in a 1964 paper, is Knuth’s 1990 correction, which the reader half-remembered and tagged <code>[external — verify]</code>.</li>
+<li><strong><a class="ref" href="../method/findings.html#f-44">#44</a>:</strong> a “refutation” of a 1976 conjecture had already been absorbed into the 1980 Erdős–Graham monograph.</li>
+<li><strong><a class="ref" href="../method/findings.html#f-28">#28</a>:</strong> the <span class="math inline">\mathbb E^5</span> result was already in the corpus, through Tóth.</li>
+<li><strong><a class="ref" href="../method/findings.html#f-107">#107</a>, <a class="ref" href="../method/findings.html#f-169">#169</a>:</strong> “the authors never connected these” was false. The authors print the consequence themselves (<a class="ref" href="../method/findings.html#f-107">#107</a>) or cite the other paper (<a class="ref" href="../method/findings.html#f-169">#169</a>).</li>
+</ul>
+<h3 id="4-8-a-stale-background-process">4.8 A stale background process</h3>
+<p>The orchestrator reported batch 34 finished while the task monitor still showed one of its processes running; the person running the project pointed this out. The process was a hung early draft of one check (a loop bug that the final check had fixed). It was stopped, the batch script was re-run and passed, and no processes remained. <a class="ref" href="../method/V-03.html">V-03</a> later left a process running too; it was stopped and recorded. Other runs record killed or unfinished jobs honestly: <a class="ref" href="../method/V-10.html">V-10</a>, for instance, killed an <span class="math inline">m=20</span> search after 27 minutes and states its claims only up to <span class="math inline">m=19</span>.</p>
+<p>The episode corrupted no result. It is in this paper because “finished” was asserted before it was checked, and a quiet failure of the same kind could have left a claim resting on a computation that never completed.</p>
+<h3 id="4-9-other-corrections">4.9 Other corrections</h3>
+<ul>
+<li><strong><a class="ref" href="../method/findings.html#f-92">#92</a>:</strong> the reader’s counterexample to Claim 2 of the 1985 Steiner-ratio paper escapes if one deletes a different point. The verifier built a different configuration that defeats both deletions. The claim survived; the reader’s evidence did not.</li>
+<li><strong><a class="ref" href="../method/findings.html#f-8">#8</a>:</strong> the counterexample the reader found at <span class="math inline">n=96</span> already works from <span class="math inline">n=68</span>.</li>
+<li><strong><a class="ref" href="../method/findings.html#f-112">#112</a>:</strong> the result holds only for <span class="math inline">n\ge2</span>, and the definition it uses lives in a different paper from the one the ledger named.</li>
+<li><strong><a class="ref" href="../method/findings.html#f-39">#39</a>:</strong> the claimed “one fact uncited across four papers” was largely Graham–Pollak’s own 1971 proof.</li>
+<li><strong>Batch 12:</strong> a log summary said a perfect bin packing was “about as likely to exist as not”. <a class="ref" href="../method/V-10.html">V-10</a>’s local-limit estimate gives about 1%.</li>
+<li><strong>Batch 31:</strong> one reader caught two of its own would-be errata that were really text-layer artefacts: a dropped “≠”, and <span class="math inline">k^{ck}</span> for <span class="math inline">k^{ck^2}</span>.</li>
+<li><strong><a class="ref" href="../method/findings.html#f-139">#139</a>, <a class="ref" href="../method/findings.html#f-177">#177</a>:</strong> two <code>could-apply-to</code> suggestions were refuted outright.</li>
+</ul>
+<h3 id="4-10-what-this-says-about-the-remaining-claims">4.10 What this says about the remaining claims</h3>
+<p>Each layer found errors that the layers before it had missed:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>layer</th>
+<th>items</th>
+<th>problems found</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phase 3 (verification)</td>
+<td>98 rows</td>
+<td>34 corrections; 10 WEAKER, 2 REFUTED, 3 UNDECIDED</td>
+</tr>
+<tr>
+<td>Phase 4 (literature)</td>
+<td>46 rows</td>
+<td>3 overturned (<a class="ref" href="../method/findings.html#f-28">#28</a>, <a class="ref" href="../method/findings.html#f-134">#134</a>, <a class="ref" href="../method/findings.html#f-146">#146</a>); 15 known or partly known</td>
+</tr>
+<tr>
+<td>writing pass</td>
+<td>21 items</td>
+<td>9 corrections</td>
+</tr>
+</tbody>
+</table>
+<p>The errors fall into a few families:</p>
+<ol type="1">
+<li>external facts recalled from memory (<a class="ref" href="../method/findings.html#f-146">#146</a>);</li>
+<li>trust in a secondary source (<a class="ref" href="../method/findings.html#f-134">#134</a>);</li>
+<li>scope, hypotheses and conventions (<a class="ref" href="../method/findings.html#f-80">#80</a>, <a class="ref" href="../method/findings.html#f-112">#112</a>, <a class="ref" href="../method/findings.html#f-157">#157</a>);</li>
+<li>claims about what the authors did or did not say (<a class="ref" href="../method/findings.html#f-79">#79</a>, <a class="ref" href="../method/findings.html#f-107">#107</a>, <a class="ref" href="../method/findings.html#f-169">#169</a>);</li>
+<li>novelty, which goes stale.</li>
+</ol>
+<p>Once a computation had been re-derived independently, the arithmetic was rarely what failed. What failed was the question of what exactly was being computed.</p>
+<p>For a reader of our other pieces this means the following:</p>
+<ul>
+<li><strong>Items in 02a, 02b and 03</strong> have passed reader, verifier, literature check and a fresh re-derivation. We still expect a minority of them to need correction in detail. Our judgement, which is not a measurement, is that few if any are wrong in substance.</li>
+<li><strong>The 53 rows that stopped after Phase 3</strong> are mathematically checked but their novelty is not. If the later layers’ record is a guide, some of them are already known, and some need a further correction.</li>
+<li><strong>The 116 ledger rows without a Phase 3 verdict</strong> should be read as leads, not findings. This includes most of the small errata in the batch logs and most uncited-precedent claims.</li>
+<li><strong>Claims tagged <code>[external — verify]</code> that no later phase examined</strong> should be treated as unverified.</li>
+</ul>
+<h2 id="5-limitations">5. Limitations</h2>
+<ul>
+<li><strong>No peer review.</strong> No human specialist has checked any of this. The checks are agents checking agents, plus scripts anyone can run.</li>
+<li><strong>Shared blind spots.</strong> From batch 24 on, readers, verifiers and literature checkers were the same model, and the earlier readers were a closely related one. We required independent code and a different method where possible, but independence of code is not independence of judgement. Two of our worst errors (<a class="ref" href="../method/findings.html#f-146">#146</a>, <a class="ref" href="../method/findings.html#f-134">#134</a>) were cases where successive agents accepted the same plausible statement. Read in that light, an agreement between our layers is weaker evidence than agreement between people would be.</li>
+<li><strong>Limited literature access.</strong> The checks could not reach MathSciNet or most paywalled full texts. <del>or the erdosproblems.com forum threads, which returned 403.</del> erdosproblems.com was readable during <a class="ref" href="../method/L-02.html">L-02</a>, which read the pages and forum threads of Problems <a class="ref" href="../method/findings.html#f-124">#124</a> and <a class="ref" href="../method/findings.html#f-168">#168</a>, but returned 403 during <a class="ref" href="../method/L-03.html">L-03</a>, which therefore used copies of its problem statements and status (the formal-conjectures repository, the teorth/erdosproblems metadata and a mirror site) and could not read its forum threads. (corrected 2026-12-21: the site was not unreadable throughout, as the earlier sentence implied.) Sources the checkers identified but could not read include Havel 1976 (<a class="ref" href="../method/findings.html#f-35">#35</a>), Darrow 1995 (<a class="ref" href="../method/findings.html#f-119">#119</a>), the Bass–Butler 2024 chapter (<a class="ref" href="../method/findings.html#f-151">#151</a>), the 1997 covering-code tables of Cohen–Honkala–Litsyn–Lobstein and Cohen–Litsyn–Lobstein–Mattson (<a class="ref" href="../method/findings.html#f-79">#79</a>), Goldberg–Lifshitz 1968 (<a class="ref" href="../method/findings.html#f-77">#77</a>) and the full text of Finn–Horowitz 1979 (<a class="ref" href="../method/findings.html#f-194">#194</a>). The L-files list them with the searches that were run. Any NOT-FOUND of medium or lower confidence could fall to one of them.</li>
+<li><strong>OCR.</strong> 47% of the pages are OCR text. Readers were told to check decisive formulas against page images, and verifiers were required to check every decisive statement that way. But the bulk of the 2,563 notes was written from extracted text, and a note’s formula may still carry an OCR error where nobody looked at the image. Some sources were barely usable: a Japanese-language interview is unreadable apart from its headline, and the OCR of a Russian interview encodes Cyrillic as Latin look-alikes, which the portrait agent decoded by hand.</li>
+<li><strong>Unverified suggestions.</strong> By the ledger’s own estimate, about 70 lower-priority <code>could-apply-to</code> suggestions were never verified. Six rows marked <code>priority-high</code> (<a class="ref" href="../method/findings.html#f-175">#175</a>, <a class="ref" href="../method/findings.html#f-176">#176</a>, <a class="ref" href="../method/findings.html#f-188">#188</a>–<a class="ref" href="../method/findings.html#f-190">#190</a>, <a class="ref" href="../method/findings.html#f-209">#209</a>) also have no verdict. Beyond the ledger, the notes hold 471 outgoing <code>could-apply-to</code> links, and nearly all of them are untested hypotheses by design. The record of verified suggestions is not encouraging: of ten tested, one produced a result.</li>
+<li><strong>Profiles and interviews were read late, for the portrait only.</strong> The profiles and interviews (25 of them marked skip) were read only on the last day, for the portrait essay (<code>portrait/A-self-and-record.md</code>). They are not in the Zettelkasten, and no reader saw them while reading the mathematics.</li>
+<li><strong>Chronological reading is asymmetric.</strong> A reader saw every earlier note but no later one. Links from early papers to later ones exist only where a later reader looked back. When readers ran concurrently, the later batch saw an unfinished earlier one.</li>
+<li><strong>Speed and housekeeping.</strong> Reading the 361 papers took about 23 hours of wall-clock time, with at most two agents at once; the whole pipeline, from classification to this draft, took under two days. Housekeeping lags: 30% of outgoing links have no stated reason, duplicate question notes are unmerged (see the ledger’s maintenance list), and the rendered catalogue is out of date.</li>
+</ul>
+<h2 id="6-how-to-check-us">6. How to check us</h2>
+<p>Everything is plain files under <code>brain/</code>. All scripts are <code>python3</code>, standard library only, and need no network.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>what</th>
+<th>where</th>
+<th>run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>this paper’s numbers</td>
+<td><code><a class="ref" href="../code/method-stats.html">writing/code/method-stats.py</a></code></td>
+<td><code>python3 <a class="ref" href="../code/method-stats.html">method-stats.py</a></code> (about 1 s; ends <code>PASS: method-stats …</code>)</td>
+</tr>
+<tr>
+<td>reader computations, by batch</td>
+<td><code>zk/_log/batch-NN-checks.py</code> (40)</td>
+<td><code>python3 batch-NN-checks.py</code>; each prints a pass line</td>
+</tr>
+<tr>
+<td>verification</td>
+<td><code>zk/_verify/V-NN-checks.py</code> (10); write-ups in <code>V-NN.md</code></td>
+<td>default under ~2 min; <code>--slow</code> for the long parts</td>
+</tr>
+<tr>
+<td>technical notes and errata</td>
+<td><code>writing/code/*.py</code> (20)</td>
+<td><code>--quick</code> under 60 s; full mode as stated in the note</td>
+</tr>
+<tr>
+<td>the ledger</td>
+<td><code><a class="ref" href="../method/findings.html">zk/_log/FINDINGS.md</a></code></td>
+<td>each row: claim → <code>V-NN</code> verdict ‖ <code>L-NN</code> verdict</td>
+</tr>
+<tr>
+<td>literature searches</td>
+<td><code>zk/_lit/L-NN.md</code></td>
+<td>queries run, links, verdict, confidence</td>
+</tr>
+<tr>
+<td>source text</td>
+<td><code>corpus/text/&lt;id&gt;.txt</code></td>
+<td>page markers say <code>text</code> or <code>ocr</code></td>
+</tr>
+</tbody>
+</table>
+<p>While writing this paper, on 21 December 2026, we re-ran all 40 batch scripts and all 10 verification scripts in their default modes, four at a time on a laptop. All 50 exited 0 with their pass lines. Run times ranged from 12 s to 461 s under that load. The <code>--slow</code> modes were not re-run for this paper.</p>
+<p><code><a class="ref" href="../code/method-stats.html">method-stats.py</a></code> also checks the bookkeeping: every verdict in the ledger has its V-file and L-file; a row assigned to a verification run is discussed in that run’s file exactly when the ledger records a verdict for it; and batches, logs and check scripts match.</p>
+<p><strong>To trace a claim:</strong> start from its ledger row #N, then go to:</p>
+<ol type="1">
+<li>the batch log (<code>grep -n "#N\|&lt;paper-id&gt;" zk/_log/batch-*.md</code>);</li>
+<li>the paper note <code>zk/papers/P-&lt;id&gt;.md</code>;</li>
+<li>the V-file section headed <code>## #N</code>, and its check function;</li>
+<li>the L-file section.</li>
+</ol>
+<p>Then render the decisive page yourself: <code>pdftoppm -r 150 -f P -l P &lt;pdf&gt; out</code>, with the PDF path from <code>corpus/catalog.jsonl</code>.</p>
+<p><strong>To report an error,</strong> please give:</p>
+<ul>
+<li>the ledger row (#N) or the file and line;</li>
+<li>what you believe is wrong;</li>
+<li>if you can, a page reference or a few lines of code that show it.</li>
+</ul>
+<p>Use the contact given wherever these notes are published. We will record every report in the ledger, as we did our own corrections: with the date, and without deleting the original claim.</p>
+<hr />
+<h2 id="provenance">Provenance</h2>
+<p>This work was carried out in the Tarab AI lab, as an extension of its papers experiment (<a href="https://www.tarab.ai/papers.html">tarab.ai/papers</a>); the experiment was designed and operated by Züri Bar Yochay. All reading, analysis, mathematical content, proofs, computations and writing are due to Claude, an AI model made by Anthropic: Claude Fable for the first 23 reading batches, Claude Opus from batch 24 on. The papers studied are those on Graham’s publication page at UCSD, <a href="https://mathweb.ucsd.edu/~ronspubs/">mathweb.ucsd.edu/~ronspubs</a>. Texts CC BY 4.0; code Apache-2.0.</p>
+</article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

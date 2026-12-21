@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V-10-checks.py · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+
+</head>
+<body class="code">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a class="here" href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="code-page"><header class="doc-head"><p class="kicker"><a href="index.html">Code</a> · <span class="mono">brain/zk/_verify/V-10-checks.py</span> · 708 lines</p><h1 class="mono-title">V-10-checks.py</h1></header><pre class="docstring">V-10 independent checks (standard library only).
+
+Claims (FINDINGS.md rows): #11 1967_02, #12 1966_01, #15 1972_05/1966_04/1969_02, #41 1976_05,
+#44 1976_12, #55/#78 1978_15/1978_07 (pi table), #61 1980_10, #69 1982_04/1978_08/2003_03, #70 1982_08.
+
+Default run &lt; 2 min.  `--slow` adds: 1966_01 exceptional vectors for m = 18, 19 (~8 min),
+tilings n = 9 (~2 min), 3-block square pairs to 10^6.
+Every check is an assert; the script ends with a PASS line.</pre><div class="run"><p><strong>Run</strong> from the repository root (Python 3, standard library only):</p><pre class="cmd">python3 brain/zk/_verify/V-10-checks.py   # options: --slow</pre><p><a class="button" href="files/V-10-checks.py" download>Download V-10-checks.py</a></p></div><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource python numberLines"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-label="1"></a><span class="co">#!/usr/bin/env python3</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-label="2"></a><span class="co">&quot;&quot;&quot;V-10 independent checks (standard library only).</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-label="3"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-label="4"></a><span class="co">Claims (FINDINGS.md rows): #11 1967_02, #12 1966_01, #15 1972_05/1966_04/1969_02, #41 1976_05,</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-label="5"></a><span class="co">#44 1976_12, #55/#78 1978_15/1978_07 (pi table), #61 1980_10, #69 1982_04/1978_08/2003_03, #70 1982_08.</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-label="6"></a></span>
+<span id="cb8-7"><a href="#cb8-7" aria-label="7"></a><span class="co">Default run &lt; 2 min.  `--slow` adds: 1966_01 exceptional vectors for m = 18, 19 (~8 min),</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-label="8"></a><span class="co">tilings n = 9 (~2 min), 3-block square pairs to 10^6.</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-label="9"></a><span class="co">Every check is an assert; the script ends with a PASS line.</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-label="10"></a><span class="co">&quot;&quot;&quot;</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-label="11"></a><span class="im">import</span> sys, itertools, random, math, functools</span>
+<span id="cb8-12"><a href="#cb8-12" aria-label="12"></a><span class="im">from</span> fractions <span class="im">import</span> Fraction <span class="im">as</span> Fr</span>
+<span id="cb8-13"><a href="#cb8-13" aria-label="13"></a></span>
+<span id="cb8-14"><a href="#cb8-14" aria-label="14"></a>SLOW <span class="op">=</span> <span class="st">&quot;--slow&quot;</span> <span class="kw">in</span> sys.argv</span>
+<span id="cb8-15"><a href="#cb8-15" aria-label="15"></a>sys.setrecursionlimit(<span class="dv">10000</span>)</span>
+<span id="cb8-16"><a href="#cb8-16" aria-label="16"></a><span class="cf">try</span>:</span>
+<span id="cb8-17"><a href="#cb8-17" aria-label="17"></a>    sys.set_int_max_str_digits(<span class="dv">0</span>)</span>
+<span id="cb8-18"><a href="#cb8-18" aria-label="18"></a><span class="cf">except</span> <span class="pp">AttributeError</span>:</span>
+<span id="cb8-19"><a href="#cb8-19" aria-label="19"></a>    <span class="cf">pass</span></span>
+<span id="cb8-20"><a href="#cb8-20" aria-label="20"></a></span>
+<span id="cb8-21"><a href="#cb8-21" aria-label="21"></a></span>
+<span id="cb8-22"><a href="#cb8-22" aria-label="22"></a><span class="kw">def</span> hdr(s):</span>
+<span id="cb8-23"><a href="#cb8-23" aria-label="23"></a>    <span class="bu">print</span>(<span class="st">&quot;</span><span class="ch">\n</span><span class="st">== &quot;</span> <span class="op">+</span> s, flush<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb8-24"><a href="#cb8-24" aria-label="24"></a></span>
+<span id="cb8-25"><a href="#cb8-25" aria-label="25"></a></span>
+<span id="cb8-26"><a href="#cb8-26" aria-label="26"></a><span class="co"># ---------------------------------------------------------------- #11 1967_02</span></span>
+<span id="cb8-27"><a href="#cb8-27" aria-label="27"></a>hdr(<span class="st">&quot;#11 1967_02 closing conjecture (p.195)&quot;</span>)</span>
+<span id="cb8-28"><a href="#cb8-28" aria-label="28"></a></span>
+<span id="cb8-29"><a href="#cb8-29" aria-label="29"></a></span>
+<span id="cb8-30"><a href="#cb8-30" aria-label="30"></a><span class="kw">def</span> pair_projection(F, n, a, b):</span>
+<span id="cb8-31"><a href="#cb8-31" aria-label="31"></a>    <span class="co">&quot;&quot;&quot;Projection of P(F) (binary part of the clone) onto truth-table positions a, b:</span></span>
+<span id="cb8-32"><a href="#cb8-32" aria-label="32"></a><span class="co">    closure of the projections p, q restricted to {a, b} under F applied pointwise.&quot;&quot;&quot;</span></span>
+<span id="cb8-33"><a href="#cb8-33" aria-label="33"></a>    S <span class="op">=</span> {(a <span class="op">//</span> n, b <span class="op">//</span> n), (a <span class="op">%</span> n, b <span class="op">%</span> n)}</span>
+<span id="cb8-34"><a href="#cb8-34" aria-label="34"></a>    ch <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb8-35"><a href="#cb8-35" aria-label="35"></a>    <span class="cf">while</span> ch:</span>
+<span id="cb8-36"><a href="#cb8-36" aria-label="36"></a>        ch <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb8-37"><a href="#cb8-37" aria-label="37"></a>        <span class="cf">for</span> x <span class="kw">in</span> <span class="bu">list</span>(S):</span>
+<span id="cb8-38"><a href="#cb8-38" aria-label="38"></a>            <span class="cf">for</span> y <span class="kw">in</span> <span class="bu">list</span>(S):</span>
+<span id="cb8-39"><a href="#cb8-39" aria-label="39"></a>                z <span class="op">=</span> (F[x[<span class="dv">0</span>] <span class="op">*</span> n <span class="op">+</span> y[<span class="dv">0</span>]], F[x[<span class="dv">1</span>] <span class="op">*</span> n <span class="op">+</span> y[<span class="dv">1</span>]])</span>
+<span id="cb8-40"><a href="#cb8-40" aria-label="40"></a>                <span class="cf">if</span> z <span class="kw">not</span> <span class="kw">in</span> S:</span>
+<span id="cb8-41"><a href="#cb8-41" aria-label="41"></a>                    S.add(z)<span class="op">;</span> ch <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb8-42"><a href="#cb8-42" aria-label="42"></a>    <span class="cf">return</span> S</span>
+<span id="cb8-43"><a href="#cb8-43" aria-label="43"></a></span>
+<span id="cb8-44"><a href="#cb8-44" aria-label="44"></a></span>
+<span id="cb8-45"><a href="#cb8-45" aria-label="45"></a><span class="kw">def</span> conj_hyp(F, n):</span>
+<span id="cb8-46"><a href="#cb8-46" aria-label="46"></a>    <span class="cf">for</span> a, b <span class="kw">in</span> itertools.combinations(<span class="bu">range</span>(n <span class="op">*</span> n), <span class="dv">2</span>):</span>
+<span id="cb8-47"><a href="#cb8-47" aria-label="47"></a>        S <span class="op">=</span> pair_projection(F, n, a, b)</span>
+<span id="cb8-48"><a href="#cb8-48" aria-label="48"></a>        <span class="cf">if</span> <span class="bu">any</span>((u, v) <span class="kw">not</span> <span class="kw">in</span> S <span class="cf">for</span> u <span class="kw">in</span> <span class="bu">range</span>(n) <span class="cf">for</span> v <span class="kw">in</span> <span class="bu">range</span>(n) <span class="cf">if</span> u <span class="op">!=</span> v):</span>
+<span id="cb8-49"><a href="#cb8-49" aria-label="49"></a>            <span class="cf">return</span> <span class="va">False</span></span>
+<span id="cb8-50"><a href="#cb8-50" aria-label="50"></a>    <span class="cf">return</span> <span class="va">True</span></span>
+<span id="cb8-51"><a href="#cb8-51" aria-label="51"></a></span>
+<span id="cb8-52"><a href="#cb8-52" aria-label="52"></a></span>
+<span id="cb8-53"><a href="#cb8-53" aria-label="53"></a><span class="kw">def</span> full_closure_size(F, n):</span>
+<span id="cb8-54"><a href="#cb8-54" aria-label="54"></a>    N <span class="op">=</span> n <span class="op">*</span> n</span>
+<span id="cb8-55"><a href="#cb8-55" aria-label="55"></a>    S <span class="op">=</span> {<span class="bu">tuple</span>(i <span class="op">//</span> n <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(N)), <span class="bu">tuple</span>(i <span class="op">%</span> n <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(N))}</span>
+<span id="cb8-56"><a href="#cb8-56" aria-label="56"></a>    ch <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb8-57"><a href="#cb8-57" aria-label="57"></a>    <span class="cf">while</span> ch:</span>
+<span id="cb8-58"><a href="#cb8-58" aria-label="58"></a>        ch <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb8-59"><a href="#cb8-59" aria-label="59"></a>        <span class="cf">for</span> x <span class="kw">in</span> <span class="bu">list</span>(S):</span>
+<span id="cb8-60"><a href="#cb8-60" aria-label="60"></a>            <span class="cf">for</span> y <span class="kw">in</span> <span class="bu">list</span>(S):</span>
+<span id="cb8-61"><a href="#cb8-61" aria-label="61"></a>                z <span class="op">=</span> <span class="bu">tuple</span>(F[x[i] <span class="op">*</span> n <span class="op">+</span> y[i]] <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(N))</span>
+<span id="cb8-62"><a href="#cb8-62" aria-label="62"></a>                <span class="cf">if</span> z <span class="kw">not</span> <span class="kw">in</span> S:</span>
+<span id="cb8-63"><a href="#cb8-63" aria-label="63"></a>                    S.add(z)<span class="op">;</span> ch <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb8-64"><a href="#cb8-64" aria-label="64"></a>    <span class="cf">return</span> <span class="bu">len</span>(S)</span>
+<span id="cb8-65"><a href="#cb8-65" aria-label="65"></a></span>
+<span id="cb8-66"><a href="#cb8-66" aria-label="66"></a></span>
+<span id="cb8-67"><a href="#cb8-67" aria-label="67"></a><span class="kw">def</span> sheffer_slupecki(F, n):</span>
+<span id="cb8-68"><a href="#cb8-68" aria-label="68"></a>    <span class="co">&quot;&quot;&quot;n &gt;= 3: F complete iff it generates all n^n unary functions and depends on both variables</span></span>
+<span id="cb8-69"><a href="#cb8-69" aria-label="69"></a><span class="co">    (Slupecki&#39;s criterion).&quot;&quot;&quot;</span></span>
+<span id="cb8-70"><a href="#cb8-70" aria-label="70"></a>    S <span class="op">=</span> {<span class="bu">tuple</span>(<span class="bu">range</span>(n))}</span>
+<span id="cb8-71"><a href="#cb8-71" aria-label="71"></a>    ch <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb8-72"><a href="#cb8-72" aria-label="72"></a>    <span class="cf">while</span> ch:</span>
+<span id="cb8-73"><a href="#cb8-73" aria-label="73"></a>        ch <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb8-74"><a href="#cb8-74" aria-label="74"></a>        <span class="cf">for</span> g <span class="kw">in</span> <span class="bu">list</span>(S):</span>
+<span id="cb8-75"><a href="#cb8-75" aria-label="75"></a>            <span class="cf">for</span> h <span class="kw">in</span> <span class="bu">list</span>(S):</span>
+<span id="cb8-76"><a href="#cb8-76" aria-label="76"></a>                z <span class="op">=</span> <span class="bu">tuple</span>(F[g[i] <span class="op">*</span> n <span class="op">+</span> h[i]] <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n))</span>
+<span id="cb8-77"><a href="#cb8-77" aria-label="77"></a>                <span class="cf">if</span> z <span class="kw">not</span> <span class="kw">in</span> S:</span>
+<span id="cb8-78"><a href="#cb8-78" aria-label="78"></a>                    S.add(z)<span class="op">;</span> ch <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb8-79"><a href="#cb8-79" aria-label="79"></a>    dp <span class="op">=</span> <span class="bu">any</span>(F[a <span class="op">*</span> n <span class="op">+</span> c] <span class="op">!=</span> F[b <span class="op">*</span> n <span class="op">+</span> c] <span class="cf">for</span> a <span class="kw">in</span> <span class="bu">range</span>(n) <span class="cf">for</span> b <span class="kw">in</span> <span class="bu">range</span>(n) <span class="cf">for</span> c <span class="kw">in</span> <span class="bu">range</span>(n))</span>
+<span id="cb8-80"><a href="#cb8-80" aria-label="80"></a>    dq <span class="op">=</span> <span class="bu">any</span>(F[c <span class="op">*</span> n <span class="op">+</span> a] <span class="op">!=</span> F[c <span class="op">*</span> n <span class="op">+</span> b] <span class="cf">for</span> a <span class="kw">in</span> <span class="bu">range</span>(n) <span class="cf">for</span> b <span class="kw">in</span> <span class="bu">range</span>(n) <span class="cf">for</span> c <span class="kw">in</span> <span class="bu">range</span>(n))</span>
+<span id="cb8-81"><a href="#cb8-81" aria-label="81"></a>    <span class="cf">return</span> <span class="bu">len</span>(S) <span class="op">==</span> n <span class="op">**</span> n <span class="kw">and</span> dp <span class="kw">and</span> dq</span>
+<span id="cb8-82"><a href="#cb8-82" aria-label="82"></a></span>
+<span id="cb8-83"><a href="#cb8-83" aria-label="83"></a></span>
+<span id="cb8-84"><a href="#cb8-84" aria-label="84"></a>hyp2 <span class="op">=</span> [F <span class="cf">for</span> F <span class="kw">in</span> itertools.product(<span class="bu">range</span>(<span class="dv">2</span>), repeat<span class="op">=</span><span class="dv">4</span>) <span class="cf">if</span> conj_hyp(F, <span class="dv">2</span>)]</span>
+<span id="cb8-85"><a href="#cb8-85" aria-label="85"></a>comp2 <span class="op">=</span> [F <span class="cf">for</span> F <span class="kw">in</span> itertools.product(<span class="bu">range</span>(<span class="dv">2</span>), repeat<span class="op">=</span><span class="dv">4</span>) <span class="cf">if</span> full_closure_size(F, <span class="dv">2</span>) <span class="op">==</span> <span class="dv">16</span>]</span>
+<span id="cb8-86"><a href="#cb8-86" aria-label="86"></a><span class="bu">print</span>(<span class="st">&quot;n=2: functions satisfying the hypothesis:&quot;</span>, hyp2, <span class="st">&quot; complete:&quot;</span>, comp2)</span>
+<span id="cb8-87"><a href="#cb8-87" aria-label="87"></a><span class="cf">assert</span> <span class="bu">set</span>(comp2) <span class="op">==</span> {(<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>), (<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>)}</span>
+<span id="cb8-88"><a href="#cb8-88" aria-label="88"></a><span class="cf">assert</span> (<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>) <span class="kw">in</span> hyp2 <span class="kw">and</span> (<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>) <span class="kw">not</span> <span class="kw">in</span> comp2   <span class="co"># not-p: hypothesis holds, not complete</span></span>
+<span id="cb8-89"><a href="#cb8-89" aria-label="89"></a>H3 <span class="op">=</span> {F <span class="cf">for</span> F <span class="kw">in</span> itertools.product(<span class="bu">range</span>(<span class="dv">3</span>), repeat<span class="op">=</span><span class="dv">9</span>) <span class="cf">if</span> conj_hyp(F, <span class="dv">3</span>)}</span>
+<span id="cb8-90"><a href="#cb8-90" aria-label="90"></a>S3 <span class="op">=</span> {F <span class="cf">for</span> F <span class="kw">in</span> itertools.product(<span class="bu">range</span>(<span class="dv">3</span>), repeat<span class="op">=</span><span class="dv">9</span>) <span class="cf">if</span> sheffer_slupecki(F, <span class="dv">3</span>)}</span>
+<span id="cb8-91"><a href="#cb8-91" aria-label="91"></a><span class="bu">print</span>(<span class="st">&quot;n=3: hypothesis set </span><span class="sc">%d</span><span class="st">, Sheffer set </span><span class="sc">%d</span><span class="st">, equal: </span><span class="sc">%s</span><span class="st">&quot;</span> <span class="op">%</span> (<span class="bu">len</span>(H3), <span class="bu">len</span>(S3), H3 <span class="op">==</span> S3))</span>
+<span id="cb8-92"><a href="#cb8-92" aria-label="92"></a><span class="cf">assert</span> <span class="bu">len</span>(S3) <span class="op">==</span> <span class="dv">3774</span> <span class="kw">and</span> H3 <span class="op">==</span> S3</span>
+<span id="cb8-93"><a href="#cb8-93" aria-label="93"></a></span>
+<span id="cb8-94"><a href="#cb8-94" aria-label="94"></a><span class="co"># ---------------------------------------------------------------- #12 1966_01</span></span>
+<span id="cb8-95"><a href="#cb8-95" aria-label="95"></a>hdr(<span class="st">&quot;#12 1966_01 admissible partitions (p.222-223)&quot;</span>)</span>
+<span id="cb8-96"><a href="#cb8-96" aria-label="96"></a></span>
+<span id="cb8-97"><a href="#cb8-97" aria-label="97"></a></span>
+<span id="cb8-98"><a href="#cb8-98" aria-label="98"></a><span class="kw">def</span> gr_feasible(r, c):</span>
+<span id="cb8-99"><a href="#cb8-99" aria-label="99"></a>    <span class="co">&quot;&quot;&quot;0/1 matrix with row sums r, column sums c?  (conjugate form: top-s of r &lt;= sum min(c_k, s))&quot;&quot;&quot;</span></span>
+<span id="cb8-100"><a href="#cb8-100" aria-label="100"></a>    <span class="cf">if</span> <span class="bu">sum</span>(r) <span class="op">!=</span> <span class="bu">sum</span>(c):</span>
+<span id="cb8-101"><a href="#cb8-101" aria-label="101"></a>        <span class="cf">return</span> <span class="va">False</span></span>
+<span id="cb8-102"><a href="#cb8-102" aria-label="102"></a>    rs <span class="op">=</span> <span class="bu">sorted</span>(r, reverse<span class="op">=</span><span class="va">True</span>)<span class="op">;</span> acc <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb8-103"><a href="#cb8-103" aria-label="103"></a>    <span class="cf">for</span> s <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="bu">len</span>(rs) <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb8-104"><a href="#cb8-104" aria-label="104"></a>        acc <span class="op">+=</span> rs[s <span class="op">-</span> <span class="dv">1</span>]</span>
+<span id="cb8-105"><a href="#cb8-105" aria-label="105"></a>        <span class="cf">if</span> acc <span class="op">&gt;</span> <span class="bu">sum</span>(<span class="bu">min</span>(x, s) <span class="cf">for</span> x <span class="kw">in</span> c):</span>
+<span id="cb8-106"><a href="#cb8-106" aria-label="106"></a>            <span class="cf">return</span> <span class="va">False</span></span>
+<span id="cb8-107"><a href="#cb8-107" aria-label="107"></a>    <span class="cf">return</span> <span class="va">True</span></span>
+<span id="cb8-108"><a href="#cb8-108" aria-label="108"></a></span>
+<span id="cb8-109"><a href="#cb8-109" aria-label="109"></a></span>
+<span id="cb8-110"><a href="#cb8-110" aria-label="110"></a><span class="kw">def</span> exists_c(r, m):</span>
+<span id="cb8-111"><a href="#cb8-111" aria-label="111"></a>    <span class="co">&quot;&quot;&quot;DFS over column sums c_k = k*n&#39;_k (1 &lt;= n&#39;_k &lt;= m//k), additive pruning on sum_k min(c_k, s).&quot;&quot;&quot;</span></span>
+<span id="cb8-112"><a href="#cb8-112" aria-label="112"></a>    n <span class="op">=</span> <span class="bu">sum</span>(r)<span class="op">;</span> rs <span class="op">=</span> <span class="bu">sorted</span>(r, reverse<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb8-113"><a href="#cb8-113" aria-label="113"></a>    Rtop <span class="op">=</span> [<span class="dv">0</span>] <span class="op">*</span> (m <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb8-114"><a href="#cb8-114" aria-label="114"></a>    <span class="cf">for</span> s <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, m <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb8-115"><a href="#cb8-115" aria-label="115"></a>        Rtop[s] <span class="op">=</span> Rtop[s <span class="op">-</span> <span class="dv">1</span>] <span class="op">+</span> rs[s <span class="op">-</span> <span class="dv">1</span>]</span>
+<span id="cb8-116"><a href="#cb8-116" aria-label="116"></a>    opts <span class="op">=</span> [[k <span class="op">*</span> a <span class="cf">for</span> a <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, m <span class="op">//</span> k <span class="op">+</span> <span class="dv">1</span>)] <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, m <span class="op">+</span> <span class="dv">1</span>)]</span>
+<span id="cb8-117"><a href="#cb8-117" aria-label="117"></a>    sufmax <span class="op">=</span> [[<span class="dv">0</span>] <span class="op">*</span> (m <span class="op">+</span> <span class="dv">1</span>) <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(m <span class="op">+</span> <span class="dv">2</span>)]</span>
+<span id="cb8-118"><a href="#cb8-118" aria-label="118"></a>    sufmin <span class="op">=</span> [<span class="dv">0</span>] <span class="op">*</span> (m <span class="op">+</span> <span class="dv">2</span>)<span class="op">;</span> sufmx <span class="op">=</span> [<span class="dv">0</span>] <span class="op">*</span> (m <span class="op">+</span> <span class="dv">2</span>)</span>
+<span id="cb8-119"><a href="#cb8-119" aria-label="119"></a>    <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(m <span class="op">-</span> <span class="dv">1</span>, <span class="op">-</span><span class="dv">1</span>, <span class="op">-</span><span class="dv">1</span>):</span>
+<span id="cb8-120"><a href="#cb8-120" aria-label="120"></a>        sufmin[k] <span class="op">=</span> sufmin[k <span class="op">+</span> <span class="dv">1</span>] <span class="op">+</span> opts[k][<span class="dv">0</span>]<span class="op">;</span> sufmx[k] <span class="op">=</span> sufmx[k <span class="op">+</span> <span class="dv">1</span>] <span class="op">+</span> opts[k][<span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb8-121"><a href="#cb8-121" aria-label="121"></a>        <span class="cf">for</span> s <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, m <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb8-122"><a href="#cb8-122" aria-label="122"></a>            sufmax[k][s] <span class="op">=</span> sufmax[k <span class="op">+</span> <span class="dv">1</span>][s] <span class="op">+</span> <span class="bu">min</span>(opts[k][<span class="op">-</span><span class="dv">1</span>], s)</span>
+<span id="cb8-123"><a href="#cb8-123" aria-label="123"></a>    C <span class="op">=</span> [<span class="dv">0</span>] <span class="op">*</span> (m <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb8-124"><a href="#cb8-124" aria-label="124"></a></span>
+<span id="cb8-125"><a href="#cb8-125" aria-label="125"></a>    <span class="kw">def</span> dfs(k, tot):</span>
+<span id="cb8-126"><a href="#cb8-126" aria-label="126"></a>        <span class="cf">if</span> k <span class="op">==</span> m:</span>
+<span id="cb8-127"><a href="#cb8-127" aria-label="127"></a>            <span class="cf">return</span> tot <span class="op">==</span> n <span class="kw">and</span> <span class="bu">all</span>(C[s] <span class="op">&gt;=</span> Rtop[s] <span class="cf">for</span> s <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, m <span class="op">+</span> <span class="dv">1</span>))</span>
+<span id="cb8-128"><a href="#cb8-128" aria-label="128"></a>        <span class="cf">if</span> tot <span class="op">+</span> sufmin[k] <span class="op">&gt;</span> n <span class="kw">or</span> tot <span class="op">+</span> sufmx[k] <span class="op">&lt;</span> n:</span>
+<span id="cb8-129"><a href="#cb8-129" aria-label="129"></a>            <span class="cf">return</span> <span class="va">False</span></span>
+<span id="cb8-130"><a href="#cb8-130" aria-label="130"></a>        <span class="cf">for</span> s <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, m <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb8-131"><a href="#cb8-131" aria-label="131"></a>            <span class="cf">if</span> C[s] <span class="op">+</span> sufmax[k][s] <span class="op">&lt;</span> Rtop[s]:</span>
+<span id="cb8-132"><a href="#cb8-132" aria-label="132"></a>                <span class="cf">return</span> <span class="va">False</span></span>
+<span id="cb8-133"><a href="#cb8-133" aria-label="133"></a>        <span class="cf">for</span> v <span class="kw">in</span> <span class="bu">reversed</span>(opts[k]):</span>
+<span id="cb8-134"><a href="#cb8-134" aria-label="134"></a>            <span class="cf">for</span> s <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, m <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb8-135"><a href="#cb8-135" aria-label="135"></a>                C[s] <span class="op">+=</span> <span class="bu">min</span>(v, s)</span>
+<span id="cb8-136"><a href="#cb8-136" aria-label="136"></a>            ok <span class="op">=</span> dfs(k <span class="op">+</span> <span class="dv">1</span>, tot <span class="op">+</span> v)</span>
+<span id="cb8-137"><a href="#cb8-137" aria-label="137"></a>            <span class="cf">for</span> s <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, m <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb8-138"><a href="#cb8-138" aria-label="138"></a>                C[s] <span class="op">-=</span> <span class="bu">min</span>(v, s)</span>
+<span id="cb8-139"><a href="#cb8-139" aria-label="139"></a>            <span class="cf">if</span> ok:</span>
+<span id="cb8-140"><a href="#cb8-140" aria-label="140"></a>                <span class="cf">return</span> <span class="va">True</span></span>
+<span id="cb8-141"><a href="#cb8-141" aria-label="141"></a>        <span class="cf">return</span> <span class="va">False</span></span>
+<span id="cb8-142"><a href="#cb8-142" aria-label="142"></a>    <span class="cf">return</span> dfs(<span class="dv">0</span>, <span class="dv">0</span>)</span>
+<span id="cb8-143"><a href="#cb8-143" aria-label="143"></a></span>
+<span id="cb8-144"><a href="#cb8-144" aria-label="144"></a></span>
+<span id="cb8-145"><a href="#cb8-145" aria-label="145"></a><span class="kw">def</span> bad_vectors(m):</span>
+<span id="cb8-146"><a href="#cb8-146" aria-label="146"></a>    bad <span class="op">=</span> []</span>
+<span id="cb8-147"><a href="#cb8-147" aria-label="147"></a>    <span class="cf">for</span> nv <span class="kw">in</span> itertools.product(<span class="op">*</span>[<span class="bu">range</span>(<span class="dv">1</span>, m <span class="op">//</span> j <span class="op">+</span> <span class="dv">1</span>) <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, m <span class="op">+</span> <span class="dv">1</span>)]):</span>
+<span id="cb8-148"><a href="#cb8-148" aria-label="148"></a>        r <span class="op">=</span> [(j <span class="op">+</span> <span class="dv">1</span>) <span class="op">*</span> a <span class="cf">for</span> j, a <span class="kw">in</span> <span class="bu">enumerate</span>(nv)]</span>
+<span id="cb8-149"><a href="#cb8-149" aria-label="149"></a>        <span class="cf">if</span> gr_feasible(r, r):</span>
+<span id="cb8-150"><a href="#cb8-150" aria-label="150"></a>            <span class="cf">continue</span></span>
+<span id="cb8-151"><a href="#cb8-151" aria-label="151"></a>        <span class="cf">if</span> <span class="kw">not</span> exists_c(r, m):</span>
+<span id="cb8-152"><a href="#cb8-152" aria-label="152"></a>            bad.append((<span class="bu">sum</span>(r), nv))</span>
+<span id="cb8-153"><a href="#cb8-153" aria-label="153"></a>    <span class="cf">return</span> bad</span>
+<span id="cb8-154"><a href="#cb8-154" aria-label="154"></a></span>
+<span id="cb8-155"><a href="#cb8-155" aria-label="155"></a></span>
+<span id="cb8-156"><a href="#cb8-156" aria-label="156"></a><span class="kw">def</span> realize_partitions(r, c):</span>
+<span id="cb8-157"><a href="#cb8-157" aria-label="157"></a>    <span class="co">&quot;&quot;&quot;Ryser greedy -&gt; 0/1 matrix -&gt; explicit pair of partitions; check the definition directly.&quot;&quot;&quot;</span></span>
+<span id="cb8-158"><a href="#cb8-158" aria-label="158"></a>    m <span class="op">=</span> <span class="bu">len</span>(r)</span>
+<span id="cb8-159"><a href="#cb8-159" aria-label="159"></a>    rows <span class="op">=</span> <span class="bu">sorted</span>(<span class="bu">range</span>(m), key<span class="op">=</span><span class="kw">lambda</span> i: <span class="op">-</span>r[i])</span>
+<span id="cb8-160"><a href="#cb8-160" aria-label="160"></a>    rem <span class="op">=</span> <span class="bu">list</span>(c)<span class="op">;</span> M <span class="op">=</span> [[<span class="dv">0</span>] <span class="op">*</span> m <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(m)]</span>
+<span id="cb8-161"><a href="#cb8-161" aria-label="161"></a>    <span class="cf">for</span> i <span class="kw">in</span> rows:</span>
+<span id="cb8-162"><a href="#cb8-162" aria-label="162"></a>        cols <span class="op">=</span> <span class="bu">sorted</span>(<span class="bu">range</span>(m), key<span class="op">=</span><span class="kw">lambda</span> j: <span class="op">-</span>rem[j])[:r[i]]</span>
+<span id="cb8-163"><a href="#cb8-163" aria-label="163"></a>        <span class="cf">for</span> j <span class="kw">in</span> cols:</span>
+<span id="cb8-164"><a href="#cb8-164" aria-label="164"></a>            M[i][j] <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> rem[j] <span class="op">-=</span> <span class="dv">1</span></span>
+<span id="cb8-165"><a href="#cb8-165" aria-label="165"></a>    <span class="cf">assert</span> <span class="bu">all</span>(x <span class="op">==</span> <span class="dv">0</span> <span class="cf">for</span> x <span class="kw">in</span> rem)</span>
+<span id="cb8-166"><a href="#cb8-166" aria-label="166"></a>    elems <span class="op">=</span> [(i <span class="op">+</span> <span class="dv">1</span>, j <span class="op">+</span> <span class="dv">1</span>) <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(m) <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(m) <span class="cf">if</span> M[i][j]]</span>
+<span id="cb8-167"><a href="#cb8-167" aria-label="167"></a>    <span class="co"># P: elements with f = i grouped into blocks of size i; P&#39;: elements with f&#39; = j into blocks of size j</span></span>
+<span id="cb8-168"><a href="#cb8-168" aria-label="168"></a>    P <span class="op">=</span> []<span class="op">;</span> Pp <span class="op">=</span> []</span>
+<span id="cb8-169"><a href="#cb8-169" aria-label="169"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, m <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb8-170"><a href="#cb8-170" aria-label="170"></a>        es <span class="op">=</span> [e <span class="cf">for</span> e <span class="kw">in</span> elems <span class="cf">if</span> e[<span class="dv">0</span>] <span class="op">==</span> i]</span>
+<span id="cb8-171"><a href="#cb8-171" aria-label="171"></a>        <span class="cf">assert</span> <span class="bu">len</span>(es) <span class="op">%</span> i <span class="op">==</span> <span class="dv">0</span></span>
+<span id="cb8-172"><a href="#cb8-172" aria-label="172"></a>        P <span class="op">+=</span> [es[k:k <span class="op">+</span> i] <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">0</span>, <span class="bu">len</span>(es), i)]</span>
+<span id="cb8-173"><a href="#cb8-173" aria-label="173"></a>        es2 <span class="op">=</span> [e <span class="cf">for</span> e <span class="kw">in</span> elems <span class="cf">if</span> e[<span class="dv">1</span>] <span class="op">==</span> i]</span>
+<span id="cb8-174"><a href="#cb8-174" aria-label="174"></a>        <span class="cf">assert</span> <span class="bu">len</span>(es2) <span class="op">%</span> i <span class="op">==</span> <span class="dv">0</span></span>
+<span id="cb8-175"><a href="#cb8-175" aria-label="175"></a>        Pp <span class="op">+=</span> [es2[k:k <span class="op">+</span> i] <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">0</span>, <span class="bu">len</span>(es2), i)]</span>
+<span id="cb8-176"><a href="#cb8-176" aria-label="176"></a>    f <span class="op">=</span> {e: <span class="bu">len</span>(b) <span class="cf">for</span> b <span class="kw">in</span> P <span class="cf">for</span> e <span class="kw">in</span> b}<span class="op">;</span> fp <span class="op">=</span> {e: <span class="bu">len</span>(b) <span class="cf">for</span> b <span class="kw">in</span> Pp <span class="cf">for</span> e <span class="kw">in</span> b}</span>
+<span id="cb8-177"><a href="#cb8-177" aria-label="177"></a>    pairs <span class="op">=</span> [(f[e], fp[e]) <span class="cf">for</span> e <span class="kw">in</span> elems]</span>
+<span id="cb8-178"><a href="#cb8-178" aria-label="178"></a>    <span class="cf">assert</span> <span class="bu">len</span>(<span class="bu">set</span>(pairs)) <span class="op">==</span> <span class="bu">len</span>(elems)          <span class="co"># conjugate: (f, f&#39;) injective</span></span>
+<span id="cb8-179"><a href="#cb8-179" aria-label="179"></a>    <span class="cf">return</span> <span class="bu">len</span>(elems), <span class="bu">max</span>(<span class="bu">len</span>(b) <span class="cf">for</span> b <span class="kw">in</span> P)</span>
+<span id="cb8-180"><a href="#cb8-180" aria-label="180"></a></span>
+<span id="cb8-181"><a href="#cb8-181" aria-label="181"></a></span>
+<span id="cb8-182"><a href="#cb8-182" aria-label="182"></a>expect_bad <span class="op">=</span> {<span class="dv">6</span>: <span class="dv">1</span>, <span class="dv">12</span>: <span class="dv">5</span>, <span class="dv">18</span>: <span class="dv">3</span>}</span>
+<span id="cb8-183"><a href="#cb8-183" aria-label="183"></a><span class="cf">for</span> m <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, (<span class="dv">20</span> <span class="cf">if</span> SLOW <span class="cf">else</span> <span class="dv">18</span>)):</span>
+<span id="cb8-184"><a href="#cb8-184" aria-label="184"></a>    b <span class="op">=</span> bad_vectors(m)</span>
+<span id="cb8-185"><a href="#cb8-185" aria-label="185"></a>    <span class="cf">assert</span> <span class="bu">len</span>(b) <span class="op">==</span> expect_bad.get(m, <span class="dv">0</span>), (m, b)</span>
+<span id="cb8-186"><a href="#cb8-186" aria-label="186"></a>    <span class="cf">if</span> b:</span>
+<span id="cb8-187"><a href="#cb8-187" aria-label="187"></a>        <span class="bu">print</span>(<span class="st">&quot;  m=</span><span class="sc">%2d</span><span class="st">: </span><span class="sc">%d</span><span class="st"> non-admissible vectors satisfying 1&lt;=n_j&lt;=[m/j]: </span><span class="sc">%s</span><span class="st">&quot;</span> <span class="op">%</span> (m, <span class="bu">len</span>(b), b))</span>
+<span id="cb8-188"><a href="#cb8-188" aria-label="188"></a><span class="cf">assert</span> bad_vectors(<span class="dv">6</span>) <span class="op">==</span> [(<span class="dv">28</span>, (<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>))]       <span class="co"># the paper&#39;s n = 28 example</span></span>
+<span id="cb8-189"><a href="#cb8-189" aria-label="189"></a><span class="bu">print</span>(<span class="st">&quot;  m&lt;=</span><span class="sc">%d</span><span class="st">: exceptional vectors only at m=6 (1), 12 (5)</span><span class="sc">%s</span><span class="st">&quot;</span> <span class="op">%</span> (<span class="dv">19</span> <span class="cf">if</span> SLOW <span class="cf">else</span> <span class="dv">17</span>, <span class="st">&quot;, 18 (3), none at 19&quot;</span> <span class="cf">if</span> SLOW <span class="cf">else</span> <span class="st">&quot;&quot;</span>))</span>
+<span id="cb8-190"><a href="#cb8-190" aria-label="190"></a><span class="co"># existence for every n in [A(m), J(m)], m &lt;= 40, by symmetric witnesses r = c, then explicit partitions</span></span>
+<span id="cb8-191"><a href="#cb8-191" aria-label="191"></a>rng <span class="op">=</span> random.Random(<span class="dv">12345</span>)</span>
+<span id="cb8-192"><a href="#cb8-192" aria-label="192"></a><span class="cf">for</span> m <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">41</span>):</span>
+<span id="cb8-193"><a href="#cb8-193" aria-label="193"></a>    A <span class="op">=</span> m <span class="op">*</span> (m <span class="op">+</span> <span class="dv">1</span>) <span class="op">//</span> <span class="dv">2</span><span class="op">;</span> J <span class="op">=</span> <span class="bu">sum</span>(j <span class="op">*</span> (m <span class="op">//</span> j) <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, m <span class="op">+</span> <span class="dv">1</span>))</span>
+<span id="cb8-194"><a href="#cb8-194" aria-label="194"></a>    caps <span class="op">=</span> [m <span class="op">//</span> j <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, m <span class="op">+</span> <span class="dv">1</span>)]<span class="op">;</span> got <span class="op">=</span> {}</span>
+<span id="cb8-195"><a href="#cb8-195" aria-label="195"></a>    <span class="cf">for</span> trial <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">3000</span>):</span>
+<span id="cb8-196"><a href="#cb8-196" aria-label="196"></a>        <span class="cf">if</span> <span class="bu">len</span>(got) <span class="op">==</span> J <span class="op">-</span> A <span class="op">+</span> <span class="dv">1</span>:</span>
+<span id="cb8-197"><a href="#cb8-197" aria-label="197"></a>            <span class="cf">break</span></span>
+<span id="cb8-198"><a href="#cb8-198" aria-label="198"></a>        nv <span class="op">=</span> [<span class="dv">1</span>] <span class="op">*</span> m</span>
+<span id="cb8-199"><a href="#cb8-199" aria-label="199"></a>        slots <span class="op">=</span> [j <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(m) <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(caps[j] <span class="op">-</span> <span class="dv">1</span>)]</span>
+<span id="cb8-200"><a href="#cb8-200" aria-label="200"></a>        rng.shuffle(slots)</span>
+<span id="cb8-201"><a href="#cb8-201" aria-label="201"></a>        <span class="cf">if</span> trial <span class="op">%</span> <span class="dv">3</span> <span class="op">==</span> <span class="dv">1</span>:</span>
+<span id="cb8-202"><a href="#cb8-202" aria-label="202"></a>            slots.sort(key<span class="op">=</span><span class="kw">lambda</span> j: (<span class="op">-</span>j, rng.random()))</span>
+<span id="cb8-203"><a href="#cb8-203" aria-label="203"></a>        <span class="cf">for</span> j <span class="kw">in</span> [<span class="va">None</span>] <span class="op">+</span> slots:</span>
+<span id="cb8-204"><a href="#cb8-204" aria-label="204"></a>            <span class="cf">if</span> j <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>:</span>
+<span id="cb8-205"><a href="#cb8-205" aria-label="205"></a>                nv[j] <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb8-206"><a href="#cb8-206" aria-label="206"></a>            r <span class="op">=</span> [(i <span class="op">+</span> <span class="dv">1</span>) <span class="op">*</span> a <span class="cf">for</span> i, a <span class="kw">in</span> <span class="bu">enumerate</span>(nv)]</span>
+<span id="cb8-207"><a href="#cb8-207" aria-label="207"></a>            <span class="cf">if</span> <span class="bu">sum</span>(r) <span class="kw">not</span> <span class="kw">in</span> got <span class="kw">and</span> gr_feasible(r, r):</span>
+<span id="cb8-208"><a href="#cb8-208" aria-label="208"></a>                got[<span class="bu">sum</span>(r)] <span class="op">=</span> r</span>
+<span id="cb8-209"><a href="#cb8-209" aria-label="209"></a>    <span class="cf">assert</span> <span class="bu">set</span>(got) <span class="op">==</span> <span class="bu">set</span>(<span class="bu">range</span>(A, J <span class="op">+</span> <span class="dv">1</span>)), m</span>
+<span id="cb8-210"><a href="#cb8-210" aria-label="210"></a>    <span class="cf">if</span> m <span class="kw">in</span> (<span class="dv">6</span>, <span class="dv">12</span>, <span class="dv">20</span>, <span class="dv">40</span>):</span>
+<span id="cb8-211"><a href="#cb8-211" aria-label="211"></a>        <span class="cf">for</span> n_, r <span class="kw">in</span> got.items():</span>
+<span id="cb8-212"><a href="#cb8-212" aria-label="212"></a>            nn, mx <span class="op">=</span> realize_partitions(r, r)</span>
+<span id="cb8-213"><a href="#cb8-213" aria-label="213"></a>            <span class="cf">assert</span> nn <span class="op">==</span> n_ <span class="kw">and</span> mx <span class="op">==</span> m</span>
+<span id="cb8-214"><a href="#cb8-214" aria-label="214"></a><span class="bu">print</span>(<span class="st">&quot;  every n in [A(m), J(m)] has an admissible partition with largest block m, for all m &lt;= 40;&quot;</span></span>
+<span id="cb8-215"><a href="#cb8-215" aria-label="215"></a>      <span class="st">&quot; explicit partitions built and checked for m = 6, 12, 20, 40&quot;</span>)</span>
+<span id="cb8-216"><a href="#cb8-216" aria-label="216"></a></span>
+<span id="cb8-217"><a href="#cb8-217" aria-label="217"></a><span class="co"># ---------------------------------------------------------------- #15 critical path</span></span>
+<span id="cb8-218"><a href="#cb8-218" aria-label="218"></a>hdr(<span class="st">&quot;#15 1972_05 Fig. 26 vs &#39;2-2/(n+1) best possible&#39; (1966_04 p.1581, 1969_02 p.421)&quot;</span>)</span>
+<span id="cb8-219"><a href="#cb8-219" aria-label="219"></a></span>
+<span id="cb8-220"><a href="#cb8-220" aria-label="220"></a></span>
+<span id="cb8-221"><a href="#cb8-221" aria-label="221"></a><span class="kw">def</span> fig26(n, eps):</span>
+<span id="cb8-222"><a href="#cb8-222" aria-label="222"></a>    t <span class="op">=</span> {<span class="st">&#39;X&#39;</span>: eps}<span class="op">;</span> pred <span class="op">=</span> {<span class="st">&#39;X&#39;</span>: []}</span>
+<span id="cb8-223"><a href="#cb8-223" aria-label="223"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n):</span>
+<span id="cb8-224"><a href="#cb8-224" aria-label="224"></a>        t[<span class="st">&#39;M</span><span class="sc">%d</span><span class="st">&#39;</span> <span class="op">%</span> i] <span class="op">=</span> Fr(<span class="dv">1</span>)<span class="op">;</span> pred[<span class="st">&#39;M</span><span class="sc">%d</span><span class="st">&#39;</span> <span class="op">%</span> i] <span class="op">=</span> [<span class="st">&#39;X&#39;</span>]</span>
+<span id="cb8-225"><a href="#cb8-225" aria-label="225"></a>    t[<span class="st">&#39;Z&#39;</span>] <span class="op">=</span> n <span class="op">-</span> <span class="dv">1</span> <span class="op">-</span> eps<span class="op">;</span> pred[<span class="st">&#39;Z&#39;</span>] <span class="op">=</span> [<span class="st">&#39;M</span><span class="sc">%d</span><span class="st">&#39;</span> <span class="op">%</span> i <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n)]</span>
+<span id="cb8-226"><a href="#cb8-226" aria-label="226"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n <span class="op">-</span> <span class="dv">1</span>):</span>
+<span id="cb8-227"><a href="#cb8-227" aria-label="227"></a>        t[<span class="st">&#39;S</span><span class="sc">%d</span><span class="st">&#39;</span> <span class="op">%</span> i] <span class="op">=</span> eps<span class="op">;</span> pred[<span class="st">&#39;S</span><span class="sc">%d</span><span class="st">&#39;</span> <span class="op">%</span> i] <span class="op">=</span> []</span>
+<span id="cb8-228"><a href="#cb8-228" aria-label="228"></a>        t[<span class="st">&#39;L</span><span class="sc">%d</span><span class="st">&#39;</span> <span class="op">%</span> i] <span class="op">=</span> n <span class="op">-</span> <span class="dv">1</span> <span class="op">-</span> eps<span class="op">;</span> pred[<span class="st">&#39;L</span><span class="sc">%d</span><span class="st">&#39;</span> <span class="op">%</span> i] <span class="op">=</span> []</span>
+<span id="cb8-229"><a href="#cb8-229" aria-label="229"></a>    <span class="cf">return</span> t, pred</span>
+<span id="cb8-230"><a href="#cb8-230" aria-label="230"></a></span>
+<span id="cb8-231"><a href="#cb8-231" aria-label="231"></a></span>
+<span id="cb8-232"><a href="#cb8-232" aria-label="232"></a><span class="kw">def</span> levels(t, pred):</span>
+<span id="cb8-233"><a href="#cb8-233" aria-label="233"></a>    succ <span class="op">=</span> {k: [] <span class="cf">for</span> k <span class="kw">in</span> t}</span>
+<span id="cb8-234"><a href="#cb8-234" aria-label="234"></a>    <span class="cf">for</span> k, ps <span class="kw">in</span> pred.items():</span>
+<span id="cb8-235"><a href="#cb8-235" aria-label="235"></a>        <span class="cf">for</span> p <span class="kw">in</span> ps:</span>
+<span id="cb8-236"><a href="#cb8-236" aria-label="236"></a>            succ[p].append(k)</span>
+<span id="cb8-237"><a href="#cb8-237" aria-label="237"></a>    lv <span class="op">=</span> {}</span>
+<span id="cb8-238"><a href="#cb8-238" aria-label="238"></a></span>
+<span id="cb8-239"><a href="#cb8-239" aria-label="239"></a>    <span class="kw">def</span> L(k):</span>
+<span id="cb8-240"><a href="#cb8-240" aria-label="240"></a>        <span class="cf">if</span> k <span class="kw">not</span> <span class="kw">in</span> lv:</span>
+<span id="cb8-241"><a href="#cb8-241" aria-label="241"></a>            lv[k] <span class="op">=</span> t[k] <span class="op">+</span> <span class="bu">max</span>([L(s) <span class="cf">for</span> s <span class="kw">in</span> succ[k]], default<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb8-242"><a href="#cb8-242" aria-label="242"></a>        <span class="cf">return</span> lv[k]</span>
+<span id="cb8-243"><a href="#cb8-243" aria-label="243"></a>    <span class="cf">for</span> k <span class="kw">in</span> t:</span>
+<span id="cb8-244"><a href="#cb8-244" aria-label="244"></a>        L(k)</span>
+<span id="cb8-245"><a href="#cb8-245" aria-label="245"></a>    <span class="cf">return</span> lv</span>
+<span id="cb8-246"><a href="#cb8-246" aria-label="246"></a></span>
+<span id="cb8-247"><a href="#cb8-247" aria-label="247"></a></span>
+<span id="cb8-248"><a href="#cb8-248" aria-label="248"></a><span class="kw">def</span> list_schedule(t, pred, lst, n):</span>
+<span id="cb8-249"><a href="#cb8-249" aria-label="249"></a>    done <span class="op">=</span> {}<span class="op">;</span> running <span class="op">=</span> []<span class="op">;</span> time <span class="op">=</span> Fr(<span class="dv">0</span>)<span class="op">;</span> rem <span class="op">=</span> <span class="bu">list</span>(lst)<span class="op">;</span> free <span class="op">=</span> n</span>
+<span id="cb8-250"><a href="#cb8-250" aria-label="250"></a>    <span class="cf">while</span> rem <span class="kw">or</span> running:</span>
+<span id="cb8-251"><a href="#cb8-251" aria-label="251"></a>        ready <span class="op">=</span> [k <span class="cf">for</span> k <span class="kw">in</span> rem <span class="cf">if</span> <span class="bu">all</span>(p <span class="kw">in</span> done <span class="kw">and</span> done[p] <span class="op">&lt;=</span> time <span class="cf">for</span> p <span class="kw">in</span> pred[k])]</span>
+<span id="cb8-252"><a href="#cb8-252" aria-label="252"></a>        <span class="cf">while</span> free <span class="op">&gt;</span> <span class="dv">0</span> <span class="kw">and</span> ready:</span>
+<span id="cb8-253"><a href="#cb8-253" aria-label="253"></a>            k <span class="op">=</span> ready.pop(<span class="dv">0</span>)<span class="op">;</span> rem.remove(k)<span class="op">;</span> running.append((time <span class="op">+</span> t[k], k))<span class="op">;</span> free <span class="op">-=</span> <span class="dv">1</span></span>
+<span id="cb8-254"><a href="#cb8-254" aria-label="254"></a>        running.sort()<span class="op">;</span> nt <span class="op">=</span> running[<span class="dv">0</span>][<span class="dv">0</span>]</span>
+<span id="cb8-255"><a href="#cb8-255" aria-label="255"></a>        <span class="cf">while</span> running <span class="kw">and</span> running[<span class="dv">0</span>][<span class="dv">0</span>] <span class="op">==</span> nt:</span>
+<span id="cb8-256"><a href="#cb8-256" aria-label="256"></a>            e, k <span class="op">=</span> running.pop(<span class="dv">0</span>)<span class="op">;</span> done[k] <span class="op">=</span> e<span class="op">;</span> free <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb8-257"><a href="#cb8-257" aria-label="257"></a>        time <span class="op">=</span> nt</span>
+<span id="cb8-258"><a href="#cb8-258" aria-label="258"></a>    <span class="cf">return</span> <span class="bu">max</span>(done.values())</span>
+<span id="cb8-259"><a href="#cb8-259" aria-label="259"></a></span>
+<span id="cb8-260"><a href="#cb8-260" aria-label="260"></a></span>
+<span id="cb8-261"><a href="#cb8-261" aria-label="261"></a><span class="kw">def</span> cp_finishes(t, pred, n, weights):</span>
+<span id="cb8-262"><a href="#cb8-262" aria-label="262"></a>    lv <span class="op">=</span> levels(weights, pred)<span class="op">;</span> groups <span class="op">=</span> {}</span>
+<span id="cb8-263"><a href="#cb8-263" aria-label="263"></a>    <span class="cf">for</span> k <span class="kw">in</span> t:</span>
+<span id="cb8-264"><a href="#cb8-264" aria-label="264"></a>        groups.setdefault(lv[k], []).append(k)</span>
+<span id="cb8-265"><a href="#cb8-265" aria-label="265"></a>    gl <span class="op">=</span> [groups[l] <span class="cf">for</span> l <span class="kw">in</span> <span class="bu">sorted</span>(groups, reverse<span class="op">=</span><span class="va">True</span>)]</span>
+<span id="cb8-266"><a href="#cb8-266" aria-label="266"></a></span>
+<span id="cb8-267"><a href="#cb8-267" aria-label="267"></a>    <span class="kw">def</span> perms(g):</span>
+<span id="cb8-268"><a href="#cb8-268" aria-label="268"></a>        <span class="cf">for</span> pt <span class="kw">in</span> itertools.permutations(<span class="bu">sorted</span>(<span class="bu">set</span>(k[<span class="dv">0</span>] <span class="cf">for</span> k <span class="kw">in</span> g))):</span>
+<span id="cb8-269"><a href="#cb8-269" aria-label="269"></a>            <span class="cf">yield</span> [k <span class="cf">for</span> ty <span class="kw">in</span> pt <span class="cf">for</span> k <span class="kw">in</span> g <span class="cf">if</span> k[<span class="dv">0</span>] <span class="op">==</span> ty]</span>
+<span id="cb8-270"><a href="#cb8-270" aria-label="270"></a>    <span class="cf">return</span> {list_schedule(t, pred, [k <span class="cf">for</span> g <span class="kw">in</span> combo <span class="cf">for</span> k <span class="kw">in</span> g], n)</span>
+<span id="cb8-271"><a href="#cb8-271" aria-label="271"></a>            <span class="cf">for</span> combo <span class="kw">in</span> itertools.product(<span class="op">*</span>[<span class="bu">list</span>(perms(g)) <span class="cf">for</span> g <span class="kw">in</span> gl])}</span>
+<span id="cb8-272"><a href="#cb8-272" aria-label="272"></a></span>
+<span id="cb8-273"><a href="#cb8-273" aria-label="273"></a></span>
+<span id="cb8-274"><a href="#cb8-274" aria-label="274"></a>eps <span class="op">=</span> Fr(<span class="dv">1</span>, <span class="dv">100</span>)</span>
+<span id="cb8-275"><a href="#cb8-275" aria-label="275"></a><span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, <span class="dv">8</span>):</span>
+<span id="cb8-276"><a href="#cb8-276" aria-label="276"></a>    t, pred <span class="op">=</span> fig26(n, eps)</span>
+<span id="cb8-277"><a href="#cb8-277" aria-label="277"></a>    cp <span class="op">=</span> cp_finishes(t, pred, n, t)                      <span class="co"># chain length = sum of times (1969_02, 1972_05)</span></span>
+<span id="cb8-278"><a href="#cb8-278" aria-label="278"></a>    cpc <span class="op">=</span> cp_finishes(t, pred, n, {k: Fr(<span class="dv">1</span>) <span class="cf">for</span> k <span class="kw">in</span> t})  <span class="co"># chain length = number of tasks</span></span>
+<span id="cb8-279"><a href="#cb8-279" aria-label="279"></a>    opt <span class="op">=</span> list_schedule(t, pred, [<span class="st">&#39;X&#39;</span>] <span class="op">+</span> [<span class="st">&#39;S</span><span class="sc">%d</span><span class="st">&#39;</span> <span class="op">%</span> i <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n <span class="op">-</span> <span class="dv">1</span>)] <span class="op">+</span> [<span class="st">&#39;M</span><span class="sc">%d</span><span class="st">&#39;</span> <span class="op">%</span> i <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n)]</span>
+<span id="cb8-280"><a href="#cb8-280" aria-label="280"></a>                        <span class="op">+</span> [<span class="st">&#39;Z&#39;</span>] <span class="op">+</span> [<span class="st">&#39;L</span><span class="sc">%d</span><span class="st">&#39;</span> <span class="op">%</span> i <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n <span class="op">-</span> <span class="dv">1</span>)], n)</span>
+<span id="cb8-281"><a href="#cb8-281" aria-label="281"></a>    <span class="cf">assert</span> opt <span class="op">==</span> n <span class="op">==</span> <span class="bu">sum</span>(t.values()) <span class="op">/</span> n</span>
+<span id="cb8-282"><a href="#cb8-282" aria-label="282"></a>    <span class="cf">assert</span> cp <span class="op">==</span> {<span class="dv">2</span> <span class="op">*</span> n <span class="op">-</span> <span class="dv">1</span> <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> eps} <span class="kw">and</span> <span class="bu">max</span>(cpc) <span class="op">==</span> <span class="dv">2</span> <span class="op">*</span> n <span class="op">-</span> <span class="dv">1</span> <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> eps</span>
+<span id="cb8-283"><a href="#cb8-283" aria-label="283"></a>    <span class="cf">assert</span> (<span class="dv">2</span> <span class="op">*</span> n <span class="op">-</span> <span class="dv">1</span> <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> eps) <span class="op">/</span> n <span class="op">&gt;</span> <span class="dv">2</span> <span class="op">-</span> Fr(<span class="dv">2</span>, n <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb8-284"><a href="#cb8-284" aria-label="284"></a>    <span class="bu">print</span>(<span class="st">&quot;  n=</span><span class="sc">%d</span><span class="st">: CP finish </span><span class="sc">%s</span><span class="st"> (forced), optimum </span><span class="sc">%d</span><span class="st">, ratio </span><span class="sc">%.3f</span><span class="st"> &gt; 2-2/(n+1) = </span><span class="sc">%.3f</span><span class="st">&quot;</span> <span class="op">%</span></span>
+<span id="cb8-285"><a href="#cb8-285" aria-label="285"></a>          (n, <span class="dv">2</span> <span class="op">*</span> n <span class="op">-</span> <span class="dv">1</span> <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> eps, n, (<span class="dv">2</span> <span class="op">*</span> n <span class="op">-</span> <span class="dv">1</span> <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> eps) <span class="op">/</span> n, <span class="dv">2</span> <span class="op">-</span> <span class="dv">2</span> <span class="op">/</span> (n <span class="op">+</span> <span class="dv">1</span>)))</span>
+<span id="cb8-286"><a href="#cb8-286" aria-label="286"></a></span>
+<span id="cb8-287"><a href="#cb8-287" aria-label="287"></a><span class="co"># ---------------------------------------------------------------- #41 1976_05</span></span>
+<span id="cb8-288"><a href="#cb8-288" aria-label="288"></a>hdr(<span class="st">&quot;#41 1976_05: 3k-2 points with 3k-3 distinct gaps on the line&quot;</span>)</span>
+<span id="cb8-289"><a href="#cb8-289" aria-label="289"></a></span>
+<span id="cb8-290"><a href="#cb8-290" aria-label="290"></a></span>
+<span id="cb8-291"><a href="#cb8-291" aria-label="291"></a><span class="kw">def</span> line_construction(k):</span>
+<span id="cb8-292"><a href="#cb8-292" aria-label="292"></a>    <span class="co">&quot;&quot;&quot;long progression 0..k-2; two-point progressions {i-2+f_i, i-1+f_i} (i=1..k-2);</span></span>
+<span id="cb8-293"><a href="#cb8-293" aria-label="293"></a><span class="co">    three-point {k-3+g, k-2+g, k-1+g}; 0&lt;f_1&lt;...&lt;f_{k-2}&lt;g&lt;1 generic.&quot;&quot;&quot;</span></span>
+<span id="cb8-294"><a href="#cb8-294" aria-label="294"></a>    fs <span class="op">=</span> [Fr(i, k) <span class="op">+</span> Fr(<span class="dv">1</span>, (<span class="dv">7</span> <span class="op">**</span> i) <span class="op">*</span> k <span class="op">*</span> <span class="dv">11</span>) <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, k <span class="op">-</span> <span class="dv">1</span>)]</span>
+<span id="cb8-295"><a href="#cb8-295" aria-label="295"></a>    g <span class="op">=</span> Fr(k <span class="op">-</span> <span class="dv">1</span>, k) <span class="op">+</span> Fr(<span class="dv">1</span>, (<span class="dv">7</span> <span class="op">**</span> k) <span class="op">*</span> k <span class="op">*</span> <span class="dv">11</span>)</span>
+<span id="cb8-296"><a href="#cb8-296" aria-label="296"></a>    <span class="cf">return</span> [(Fr(<span class="dv">0</span>), k <span class="op">-</span> <span class="dv">2</span>)] <span class="op">+</span> [(i <span class="op">-</span> <span class="dv">2</span> <span class="op">+</span> fs[i <span class="op">-</span> <span class="dv">1</span>], <span class="dv">1</span>) <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, k <span class="op">-</span> <span class="dv">1</span>)] <span class="op">+</span> [(k <span class="op">-</span> <span class="dv">3</span> <span class="op">+</span> g, <span class="dv">2</span>)]</span>
+<span id="cb8-297"><a href="#cb8-297" aria-label="297"></a></span>
+<span id="cb8-298"><a href="#cb8-298" aria-label="298"></a></span>
+<span id="cb8-299"><a href="#cb8-299" aria-label="299"></a><span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, <span class="dv">151</span>):</span>
+<span id="cb8-300"><a href="#cb8-300" aria-label="300"></a>    pr <span class="op">=</span> line_construction(k)</span>
+<span id="cb8-301"><a href="#cb8-301" aria-label="301"></a>    <span class="cf">assert</span> <span class="bu">len</span>(pr) <span class="op">==</span> k <span class="kw">and</span> <span class="bu">all</span>(<span class="bu">isinstance</span>(nn, <span class="bu">int</span>) <span class="kw">and</span> nn <span class="op">&gt;=</span> <span class="dv">0</span> <span class="cf">for</span> _, nn <span class="kw">in</span> pr)</span>
+<span id="cb8-302"><a href="#cb8-302" aria-label="302"></a>    pts <span class="op">=</span> <span class="bu">sorted</span>(a <span class="op">+</span> x <span class="cf">for</span> a, nn <span class="kw">in</span> pr <span class="cf">for</span> x <span class="kw">in</span> <span class="bu">range</span>(nn <span class="op">+</span> <span class="dv">1</span>))</span>
+<span id="cb8-303"><a href="#cb8-303" aria-label="303"></a>    <span class="cf">assert</span> <span class="bu">len</span>(<span class="bu">set</span>(pts)) <span class="op">==</span> <span class="bu">len</span>(pts) <span class="op">==</span> <span class="dv">3</span> <span class="op">*</span> k <span class="op">-</span> <span class="dv">2</span></span>
+<span id="cb8-304"><a href="#cb8-304" aria-label="304"></a>    gaps <span class="op">=</span> [pts[i <span class="op">+</span> <span class="dv">1</span>] <span class="op">-</span> pts[i] <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(pts) <span class="op">-</span> <span class="dv">1</span>)]</span>
+<span id="cb8-305"><a href="#cb8-305" aria-label="305"></a>    <span class="cf">assert</span> <span class="bu">len</span>(<span class="bu">set</span>(gaps)) <span class="op">==</span> <span class="dv">3</span> <span class="op">*</span> k <span class="op">-</span> <span class="dv">3</span></span>
+<span id="cb8-306"><a href="#cb8-306" aria-label="306"></a><span class="bu">print</span>(<span class="st">&quot;  k = 2..150: k unit-step progressions, 3k-2 points, all 3k-3 consecutive gaps distinct&quot;</span>)</span>
+<span id="cb8-307"><a href="#cb8-307" aria-label="307"></a></span>
+<span id="cb8-308"><a href="#cb8-308" aria-label="308"></a><span class="co"># ---------------------------------------------------------------- #44 1976_12</span></span>
+<span id="cb8-309"><a href="#cb8-309" aria-label="309"></a>hdr(<span class="st">&quot;#44 1976_12 opening conjecture (p.337)&quot;</span>)</span>
+<span id="cb8-310"><a href="#cb8-310" aria-label="310"></a></span>
+<span id="cb8-311"><a href="#cb8-311" aria-label="311"></a></span>
+<span id="cb8-312"><a href="#cb8-312" aria-label="312"></a><span class="kw">def</span> bprod(a, L):</span>
+<span id="cb8-313"><a href="#cb8-313" aria-label="313"></a>    p <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb8-314"><a href="#cb8-314" aria-label="314"></a>    <span class="cf">for</span> x <span class="kw">in</span> <span class="bu">range</span>(a, a <span class="op">+</span> L):</span>
+<span id="cb8-315"><a href="#cb8-315" aria-label="315"></a>        p <span class="op">*=</span> x</span>
+<span id="cb8-316"><a href="#cb8-316" aria-label="316"></a>    <span class="cf">return</span> p</span>
+<span id="cb8-317"><a href="#cb8-317" aria-label="317"></a></span>
+<span id="cb8-318"><a href="#cb8-318" aria-label="318"></a></span>
+<span id="cb8-319"><a href="#cb8-319" aria-label="319"></a>P <span class="op">=</span> bprod(<span class="dv">73</span>, <span class="dv">3</span>) <span class="op">*</span> bprod(<span class="dv">146</span>, <span class="dv">3</span>)</span>
+<span id="cb8-320"><a href="#cb8-320" aria-label="320"></a><span class="cf">assert</span> math.isqrt(P) <span class="op">==</span> <span class="dv">1134420</span> <span class="kw">and</span> <span class="dv">1134420</span> <span class="op">**</span> <span class="dv">2</span> <span class="op">==</span> P</span>
+<span id="cb8-321"><a href="#cb8-321" aria-label="321"></a>avals <span class="op">=</span> []</span>
+<span id="cb8-322"><a href="#cb8-322" aria-label="322"></a>x, mm <span class="op">=</span> <span class="dv">9</span>, <span class="dv">3</span></span>
+<span id="cb8-323"><a href="#cb8-323" aria-label="323"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">14</span>):        <span class="co"># x^2 - 8 m^2 = 9, x = 4a+1</span></span>
+<span id="cb8-324"><a href="#cb8-324" aria-label="324"></a>    <span class="cf">for</span> (xx, yy) <span class="kw">in</span> ((x, mm),):</span>
+<span id="cb8-325"><a href="#cb8-325" aria-label="325"></a>        <span class="cf">if</span> (xx <span class="op">-</span> <span class="dv">1</span>) <span class="op">%</span> <span class="dv">4</span> <span class="op">==</span> <span class="dv">0</span> <span class="kw">and</span> xx <span class="op">&gt;</span> <span class="dv">9</span>:</span>
+<span id="cb8-326"><a href="#cb8-326" aria-label="326"></a>            avals.append((xx <span class="op">-</span> <span class="dv">1</span>) <span class="op">//</span> <span class="dv">4</span>)</span>
+<span id="cb8-327"><a href="#cb8-327" aria-label="327"></a>    x, mm <span class="op">=</span> <span class="dv">3</span> <span class="op">*</span> x <span class="op">+</span> <span class="dv">8</span> <span class="op">*</span> mm, x <span class="op">+</span> <span class="dv">3</span> <span class="op">*</span> mm</span>
+<span id="cb8-328"><a href="#cb8-328" aria-label="328"></a>x, mm <span class="op">=</span> <span class="dv">51</span>, <span class="dv">18</span></span>
+<span id="cb8-329"><a href="#cb8-329" aria-label="329"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">14</span>):</span>
+<span id="cb8-330"><a href="#cb8-330" aria-label="330"></a>    <span class="cf">if</span> (x <span class="op">-</span> <span class="dv">1</span>) <span class="op">%</span> <span class="dv">4</span> <span class="op">==</span> <span class="dv">0</span>:</span>
+<span id="cb8-331"><a href="#cb8-331" aria-label="331"></a>        avals.append((x <span class="op">-</span> <span class="dv">1</span>) <span class="op">//</span> <span class="dv">4</span>)</span>
+<span id="cb8-332"><a href="#cb8-332" aria-label="332"></a>    x, mm <span class="op">=</span> <span class="dv">3</span> <span class="op">*</span> x <span class="op">+</span> <span class="dv">8</span> <span class="op">*</span> mm, x <span class="op">+</span> <span class="dv">3</span> <span class="op">*</span> mm</span>
+<span id="cb8-333"><a href="#cb8-333" aria-label="333"></a>avals <span class="op">=</span> <span class="bu">sorted</span>(<span class="bu">set</span>(avals))[:<span class="dv">8</span>]</span>
+<span id="cb8-334"><a href="#cb8-334" aria-label="334"></a><span class="cf">for</span> a <span class="kw">in</span> avals:</span>
+<span id="cb8-335"><a href="#cb8-335" aria-label="335"></a>    Q <span class="op">=</span> bprod(a <span class="op">-</span> <span class="dv">1</span>, <span class="dv">3</span>) <span class="op">*</span> bprod(<span class="dv">2</span> <span class="op">*</span> a <span class="op">-</span> <span class="dv">2</span>, <span class="dv">3</span>)</span>
+<span id="cb8-336"><a href="#cb8-336" aria-label="336"></a>    <span class="cf">assert</span> math.isqrt(Q) <span class="op">**</span> <span class="dv">2</span> <span class="op">==</span> Q <span class="kw">and</span> a <span class="op">+</span> <span class="dv">1</span> <span class="op">&lt;</span> <span class="dv">2</span> <span class="op">*</span> a <span class="op">-</span> <span class="dv">2</span></span>
+<span id="cb8-337"><a href="#cb8-337" aria-label="337"></a><span class="bu">print</span>(<span class="st">&quot;  Pell family a =&quot;</span>, avals[:<span class="dv">5</span>], <span class="st">&quot;...: (a-1)a(a+1)(2a-2)(2a-1)2a is a square, blocks disjoint&quot;</span>)</span>
+<span id="cb8-338"><a href="#cb8-338" aria-label="338"></a><span class="cf">for</span> nn <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, <span class="dv">10</span>):    <span class="co"># Pomerance&#39;s 4-block family quoted in 1980_11 p.67</span></span>
+<span id="cb8-339"><a href="#cb8-339" aria-label="339"></a>    Q <span class="op">=</span> bprod(<span class="dv">2</span> <span class="op">**</span> (nn <span class="op">-</span> <span class="dv">1</span>) <span class="op">-</span> <span class="dv">1</span>, <span class="dv">3</span>) <span class="op">*</span> bprod(<span class="dv">2</span> <span class="op">**</span> nn <span class="op">-</span> <span class="dv">1</span>, <span class="dv">3</span>) <span class="op">*</span> bprod(<span class="dv">2</span> <span class="op">**</span> (<span class="dv">2</span> <span class="op">*</span> nn <span class="op">-</span> <span class="dv">1</span>) <span class="op">-</span> <span class="dv">2</span>, <span class="dv">3</span>) <span class="op">*</span> bprod(<span class="dv">2</span> <span class="op">**</span> (<span class="dv">2</span> <span class="op">*</span> nn) <span class="op">-</span> <span class="dv">2</span>, <span class="dv">3</span>)</span>
+<span id="cb8-340"><a href="#cb8-340" aria-label="340"></a>    <span class="cf">assert</span> Q <span class="op">==</span> (<span class="dv">2</span> <span class="op">**</span> (<span class="dv">3</span> <span class="op">*</span> nn) <span class="op">*</span> (<span class="dv">2</span> <span class="op">**</span> (<span class="dv">2</span> <span class="op">*</span> nn <span class="op">-</span> <span class="dv">2</span>) <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> (<span class="dv">2</span> <span class="op">**</span> (<span class="dv">2</span> <span class="op">*</span> nn <span class="op">-</span> <span class="dv">1</span>) <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> (<span class="dv">2</span> <span class="op">**</span> (<span class="dv">2</span> <span class="op">*</span> nn) <span class="op">-</span> <span class="dv">1</span>)) <span class="op">**</span> <span class="dv">2</span></span>
+<span id="cb8-341"><a href="#cb8-341" aria-label="341"></a><span class="bu">print</span>(<span class="st">&quot;  Pomerance&#39;s four-blocks-of-three family (1980_11 p.67) verified for n=2..9&quot;</span>)</span>
+<span id="cb8-342"><a href="#cb8-342" aria-label="342"></a>NB <span class="op">=</span> <span class="dv">10</span> <span class="op">**</span> <span class="dv">6</span> <span class="cf">if</span> SLOW <span class="cf">else</span> <span class="dv">2</span> <span class="op">*</span> <span class="dv">10</span> <span class="op">**</span> <span class="dv">5</span></span>
+<span id="cb8-343"><a href="#cb8-343" aria-label="343"></a>spf <span class="op">=</span> <span class="bu">list</span>(<span class="bu">range</span>(NB <span class="op">+</span> <span class="dv">3</span>))</span>
+<span id="cb8-344"><a href="#cb8-344" aria-label="344"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, math.isqrt(NB <span class="op">+</span> <span class="dv">2</span>) <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb8-345"><a href="#cb8-345" aria-label="345"></a>    <span class="cf">if</span> spf[i] <span class="op">==</span> i:</span>
+<span id="cb8-346"><a href="#cb8-346" aria-label="346"></a>        <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(i <span class="op">*</span> i, NB <span class="op">+</span> <span class="dv">3</span>, i):</span>
+<span id="cb8-347"><a href="#cb8-347" aria-label="347"></a>            <span class="cf">if</span> spf[j] <span class="op">==</span> j:</span>
+<span id="cb8-348"><a href="#cb8-348" aria-label="348"></a>                spf[j] <span class="op">=</span> i</span>
+<span id="cb8-349"><a href="#cb8-349" aria-label="349"></a></span>
+<span id="cb8-350"><a href="#cb8-350" aria-label="350"></a></span>
+<span id="cb8-351"><a href="#cb8-351" aria-label="351"></a><span class="kw">def</span> kernel3(n):</span>
+<span id="cb8-352"><a href="#cb8-352" aria-label="352"></a>    d <span class="op">=</span> {}</span>
+<span id="cb8-353"><a href="#cb8-353" aria-label="353"></a>    <span class="cf">for</span> tt <span class="kw">in</span> (n, n <span class="op">+</span> <span class="dv">1</span>, n <span class="op">+</span> <span class="dv">2</span>):</span>
+<span id="cb8-354"><a href="#cb8-354" aria-label="354"></a>        <span class="cf">while</span> tt <span class="op">&gt;</span> <span class="dv">1</span>:</span>
+<span id="cb8-355"><a href="#cb8-355" aria-label="355"></a>            p <span class="op">=</span> spf[tt]<span class="op">;</span> d[p] <span class="op">=</span> d.get(p, <span class="dv">0</span>) <span class="op">^</span> <span class="dv">1</span><span class="op">;</span> tt <span class="op">//=</span> p</span>
+<span id="cb8-356"><a href="#cb8-356" aria-label="356"></a>    k <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb8-357"><a href="#cb8-357" aria-label="357"></a>    <span class="cf">for</span> p, e <span class="kw">in</span> d.items():</span>
+<span id="cb8-358"><a href="#cb8-358" aria-label="358"></a>        <span class="cf">if</span> e:</span>
+<span id="cb8-359"><a href="#cb8-359" aria-label="359"></a>            k <span class="op">*=</span> p</span>
+<span id="cb8-360"><a href="#cb8-360" aria-label="360"></a>    <span class="cf">return</span> k</span>
+<span id="cb8-361"><a href="#cb8-361" aria-label="361"></a></span>
+<span id="cb8-362"><a href="#cb8-362" aria-label="362"></a></span>
+<span id="cb8-363"><a href="#cb8-363" aria-label="363"></a>grp <span class="op">=</span> {}</span>
+<span id="cb8-364"><a href="#cb8-364" aria-label="364"></a><span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, NB <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb8-365"><a href="#cb8-365" aria-label="365"></a>    grp.setdefault(kernel3(n), []).append(n)</span>
+<span id="cb8-366"><a href="#cb8-366" aria-label="366"></a>pairs <span class="op">=</span> <span class="bu">sorted</span>((a, b) <span class="cf">for</span> g <span class="kw">in</span> grp.values() <span class="cf">for</span> i, a <span class="kw">in</span> <span class="bu">enumerate</span>(g) <span class="cf">for</span> b <span class="kw">in</span> g[i <span class="op">+</span> <span class="dv">1</span>:] <span class="cf">if</span> b <span class="op">&gt;=</span> a <span class="op">+</span> <span class="dv">3</span>)</span>
+<span id="cb8-367"><a href="#cb8-367" aria-label="367"></a><span class="cf">assert</span> (<span class="dv">73</span>, <span class="dv">146</span>) <span class="kw">in</span> pairs <span class="kw">and</span> (<span class="dv">2521</span>, <span class="dv">5042</span>) <span class="kw">in</span> pairs</span>
+<span id="cb8-368"><a href="#cb8-368" aria-label="368"></a><span class="bu">print</span>(<span class="st">&quot;  disjoint 3-block pairs with square product, both starts &lt;= </span><span class="sc">%d</span><span class="st">: </span><span class="sc">%d</span><span class="st">, e.g. </span><span class="sc">%s</span><span class="st">&quot;</span> <span class="op">%</span> (NB, <span class="bu">len</span>(pairs), pairs[:<span class="dv">8</span>]))</span>
+<span id="cb8-369"><a href="#cb8-369" aria-label="369"></a></span>
+<span id="cb8-370"><a href="#cb8-370" aria-label="370"></a><span class="co"># ---------------------------------------------------------------- #55/#78 pi table</span></span>
+<span id="cb8-371"><a href="#cb8-371" aria-label="371"></a>hdr(<span class="st">&quot;#55/#78 1978_15 Fig. 11 = 1978_07 (Sci. Am. p.129) table&quot;</span>)</span>
+<span id="cb8-372"><a href="#cb8-372" aria-label="372"></a></span>
+<span id="cb8-373"><a href="#cb8-373" aria-label="373"></a></span>
+<span id="cb8-374"><a href="#cb8-374" aria-label="374"></a><span class="kw">def</span> pi_digits(n):</span>
+<span id="cb8-375"><a href="#cb8-375" aria-label="375"></a>    prec <span class="op">=</span> n <span class="op">+</span> <span class="dv">20</span><span class="op">;</span> one <span class="op">=</span> <span class="dv">10</span> <span class="op">**</span> prec</span>
+<span id="cb8-376"><a href="#cb8-376" aria-label="376"></a></span>
+<span id="cb8-377"><a href="#cb8-377" aria-label="377"></a>    <span class="kw">def</span> atan_inv(x):</span>
+<span id="cb8-378"><a href="#cb8-378" aria-label="378"></a>        s <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> tt <span class="op">=</span> one <span class="op">//</span> x<span class="op">;</span> k <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> sign <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> x2 <span class="op">=</span> x <span class="op">*</span> x</span>
+<span id="cb8-379"><a href="#cb8-379" aria-label="379"></a>        <span class="cf">while</span> tt:</span>
+<span id="cb8-380"><a href="#cb8-380" aria-label="380"></a>            s <span class="op">+=</span> sign <span class="op">*</span> (tt <span class="op">//</span> k)<span class="op">;</span> tt <span class="op">//=</span> x2<span class="op">;</span> k <span class="op">+=</span> <span class="dv">2</span><span class="op">;</span> sign <span class="op">=</span> <span class="op">-</span>sign</span>
+<span id="cb8-381"><a href="#cb8-381" aria-label="381"></a>        <span class="cf">return</span> s</span>
+<span id="cb8-382"><a href="#cb8-382" aria-label="382"></a>    <span class="cf">return</span> <span class="bu">str</span>(<span class="dv">16</span> <span class="op">*</span> atan_inv(<span class="dv">5</span>) <span class="op">-</span> <span class="dv">4</span> <span class="op">*</span> atan_inv(<span class="dv">239</span>))[<span class="dv">1</span>:<span class="dv">1</span> <span class="op">+</span> n]</span>
+<span id="cb8-383"><a href="#cb8-383" aria-label="383"></a></span>
+<span id="cb8-384"><a href="#cb8-384" aria-label="384"></a></span>
+<span id="cb8-385"><a href="#cb8-385" aria-label="385"></a><span class="co"># transcribed row by row from the page images (1978_15 pdf p.22 at 300 dpi; identical in 1978_07 pdf p.6)</span></span>
+<span id="cb8-386"><a href="#cb8-386" aria-label="386"></a>TABLE <span class="op">=</span> <span class="st">&quot;&quot;&quot;</span></span>
+<span id="cb8-387"><a href="#cb8-387" aria-label="387"></a><span class="st">1415926535 5820974944 8979323846 5923078164 2643383279</span></span>
+<span id="cb8-388"><a href="#cb8-388" aria-label="388"></a><span class="st">8214808651 4811174502 3282306647 8410270193 0938446095</span></span>
+<span id="cb8-389"><a href="#cb8-389" aria-label="389"></a><span class="st">4428810975 4564856692 6659334461 3460348610 2847564823</span></span>
+<span id="cb8-390"><a href="#cb8-390" aria-label="390"></a><span class="st">7245870066 7892590360 0631558817 0113305305 4881520920</span></span>
+<span id="cb8-391"><a href="#cb8-391" aria-label="391"></a><span class="st">3305727036 0744623799 5759591953 6274956735 0921861173</span></span>
+<span id="cb8-392"><a href="#cb8-392" aria-label="392"></a><span class="st">9833673362 6094370277 4406566430 0539217176 8602139494</span></span>
+<span id="cb8-393"><a href="#cb8-393" aria-label="393"></a><span class="st">0005681271 1468440901 4526356082 2249534301 7785771342</span></span>
+<span id="cb8-394"><a href="#cb8-394" aria-label="394"></a><span class="st">4201995611 5187072113 2129021960 4999999837 8640344181</span></span>
+<span id="cb8-395"><a href="#cb8-395" aria-label="395"></a><span class="st">5024459455 7101000313 3469083026 7838752886 4252230825</span></span>
+<span id="cb8-396"><a href="#cb8-396" aria-label="396"></a><span class="st">5982534904 8903894223 2875546873 2858849455 1159562863</span></span>
+<span id="cb8-397"><a href="#cb8-397" aria-label="397"></a><span class="st">0628620899 5028841971 8628034825 6939937510 3421170679</span></span>
+<span id="cb8-398"><a href="#cb8-398" aria-label="398"></a><span class="st">8521105559 5058223172 6446229489 5359408128 5493038196</span></span>
+<span id="cb8-399"><a href="#cb8-399" aria-label="399"></a><span class="st">4543266482 3786783165 1339360726 2712019091 0249141273</span></span>
+<span id="cb8-400"><a href="#cb8-400" aria-label="400"></a><span class="st">4882046652 9628292540 1384146951 9171536436 9415116094</span></span>
+<span id="cb8-401"><a href="#cb8-401" aria-label="401"></a><span class="st">1885752724 8193261179 8912279381 3105118548 8301194912</span></span>
+<span id="cb8-402"><a href="#cb8-402" aria-label="402"></a><span class="st">2931767523 6395224737 8467481846 1907021798 7669405132</span></span>
+<span id="cb8-403"><a href="#cb8-403" aria-label="403"></a><span class="st">4654958537 7577896091 1050792279 7363717872 6892589235</span></span>
+<span id="cb8-404"><a href="#cb8-404" aria-label="404"></a><span class="st">2978049951 5981362977 0597317328 4771309960 1609631859</span></span>
+<span id="cb8-405"><a href="#cb8-405" aria-label="405"></a><span class="st">5875332083 3344685035 8142061717 2619311881 7669147303</span></span>
+<span id="cb8-406"><a href="#cb8-406" aria-label="406"></a><span class="st">9550031194 8823537875 6252505467 9375195778 4157424218</span></span>
+<span id="cb8-407"><a href="#cb8-407" aria-label="407"></a><span class="st">&quot;&quot;&quot;</span>.split()</span>
+<span id="cb8-408"><a href="#cb8-408" aria-label="408"></a><span class="cf">assert</span> <span class="bu">len</span>(TABLE) <span class="op">==</span> <span class="dv">100</span></span>
+<span id="cb8-409"><a href="#cb8-409" aria-label="409"></a>d <span class="op">=</span> pi_digits(<span class="dv">1000</span>)</span>
+<span id="cb8-410"><a href="#cb8-410" aria-label="410"></a>blocks <span class="op">=</span> [d[<span class="dv">10</span> <span class="op">*</span> i:<span class="dv">10</span> <span class="op">*</span> i <span class="op">+</span> <span class="dv">10</span>] <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">100</span>)]</span>
+<span id="cb8-411"><a href="#cb8-411" aria-label="411"></a></span>
+<span id="cb8-412"><a href="#cb8-412" aria-label="412"></a></span>
+<span id="cb8-413"><a href="#cb8-413" aria-label="413"></a><span class="kw">def</span> layout_pos(i):</span>
+<span id="cb8-414"><a href="#cb8-414" aria-label="414"></a>    <span class="co">&quot;&quot;&quot;observed layout: block i (1-based) of pi; group g = (i-1)//10 gives rows g and g+10;</span></span>
+<span id="cb8-415"><a href="#cb8-415" aria-label="415"></a><span class="co">    within the group blocks 1..5 -&gt; row g cols 0,2,4 then row g+10 cols 1,3; blocks 6..10 -&gt; row g cols 1,3,</span></span>
+<span id="cb8-416"><a href="#cb8-416" aria-label="416"></a><span class="co">    row g+10 cols 0,2,4.&quot;&quot;&quot;</span></span>
+<span id="cb8-417"><a href="#cb8-417" aria-label="417"></a>    g, w <span class="op">=</span> <span class="bu">divmod</span>(i <span class="op">-</span> <span class="dv">1</span>, <span class="dv">10</span>)</span>
+<span id="cb8-418"><a href="#cb8-418" aria-label="418"></a>    slots <span class="op">=</span> [(g, <span class="dv">0</span>), (g, <span class="dv">2</span>), (g, <span class="dv">4</span>), (g <span class="op">+</span> <span class="dv">10</span>, <span class="dv">1</span>), (g <span class="op">+</span> <span class="dv">10</span>, <span class="dv">3</span>), (g, <span class="dv">1</span>), (g, <span class="dv">3</span>), (g <span class="op">+</span> <span class="dv">10</span>, <span class="dv">0</span>), (g <span class="op">+</span> <span class="dv">10</span>, <span class="dv">2</span>), (g <span class="op">+</span> <span class="dv">10</span>, <span class="dv">4</span>)]</span>
+<span id="cb8-419"><a href="#cb8-419" aria-label="419"></a>    <span class="cf">return</span> slots[w]</span>
+<span id="cb8-420"><a href="#cb8-420" aria-label="420"></a></span>
+<span id="cb8-421"><a href="#cb8-421" aria-label="421"></a></span>
+<span id="cb8-422"><a href="#cb8-422" aria-label="422"></a>altered <span class="op">=</span> []</span>
+<span id="cb8-423"><a href="#cb8-423" aria-label="423"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">101</span>):</span>
+<span id="cb8-424"><a href="#cb8-424" aria-label="424"></a>    r, c <span class="op">=</span> layout_pos(i)</span>
+<span id="cb8-425"><a href="#cb8-425" aria-label="425"></a>    printed <span class="op">=</span> TABLE[<span class="dv">5</span> <span class="op">*</span> r <span class="op">+</span> c]</span>
+<span id="cb8-426"><a href="#cb8-426" aria-label="426"></a>    <span class="cf">if</span> printed <span class="op">!=</span> blocks[i <span class="op">-</span> <span class="dv">1</span>]:</span>
+<span id="cb8-427"><a href="#cb8-427" aria-label="427"></a>        altered.append((i, (r <span class="op">+</span> <span class="dv">1</span>, c <span class="op">+</span> <span class="dv">1</span>), blocks[i <span class="op">-</span> <span class="dv">1</span>], printed))</span>
+<span id="cb8-428"><a href="#cb8-428" aria-label="428"></a><span class="cf">assert</span> [a[<span class="dv">0</span>] <span class="cf">for</span> a <span class="kw">in</span> altered] <span class="op">==</span> [<span class="dv">96</span>, <span class="dv">97</span>, <span class="dv">98</span>, <span class="dv">99</span>, <span class="dv">100</span>]</span>
+<span id="cb8-429"><a href="#cb8-429" aria-label="429"></a>W <span class="op">=</span> [<span class="bu">int</span>(x) <span class="cf">for</span> x <span class="kw">in</span> TABLE]</span>
+<span id="cb8-430"><a href="#cb8-430" aria-label="430"></a><span class="cf">assert</span> <span class="bu">sum</span>(W) <span class="op">==</span> <span class="dv">5</span> <span class="op">*</span> <span class="dv">10</span> <span class="op">**</span> <span class="dv">11</span></span>
+<span id="cb8-431"><a href="#cb8-431" aria-label="431"></a>true <span class="op">=</span> [<span class="bu">int</span>(b) <span class="cf">for</span> b <span class="kw">in</span> blocks]</span>
+<span id="cb8-432"><a href="#cb8-432" aria-label="432"></a><span class="bu">print</span>(<span class="st">&quot;  blocks 1..95 (decimals 1-950) printed exactly, in a fixed interleaved layout; replaced blocks:&quot;</span>)</span>
+<span id="cb8-433"><a href="#cb8-433" aria-label="433"></a><span class="cf">for</span> a <span class="kw">in</span> altered:</span>
+<span id="cb8-434"><a href="#cb8-434" aria-label="434"></a>    <span class="bu">print</span>(<span class="st">&quot;    pi block </span><span class="sc">%d</span><span class="st"> at (row </span><span class="sc">%d</span><span class="st">, col </span><span class="sc">%d</span><span class="st">): pi digits </span><span class="sc">%s</span><span class="st">, printed </span><span class="sc">%s</span><span class="st">&quot;</span> <span class="op">%</span> (a[<span class="dv">0</span>], a[<span class="dv">1</span>][<span class="dv">0</span>], a[<span class="dv">1</span>][<span class="dv">1</span>], a[<span class="dv">2</span>], a[<span class="dv">3</span>]))</span>
+<span id="cb8-435"><a href="#cb8-435" aria-label="435"></a>d60 <span class="op">=</span> pi_digits(<span class="dv">60000</span>)</span>
+<span id="cb8-436"><a href="#cb8-436" aria-label="436"></a><span class="cf">assert</span> <span class="bu">all</span>(d60.find(a[<span class="dv">3</span>]) <span class="op">&lt;</span> <span class="dv">0</span> <span class="cf">for</span> a <span class="kw">in</span> altered)</span>
+<span id="cb8-437"><a href="#cb8-437" aria-label="437"></a></span>
+<span id="cb8-438"><a href="#cb8-438" aria-label="438"></a></span>
+<span id="cb8-439"><a href="#cb8-439" aria-label="439"></a><span class="kw">def</span> ffd(ws, C):</span>
+<span id="cb8-440"><a href="#cb8-440" aria-label="440"></a>    bins <span class="op">=</span> []</span>
+<span id="cb8-441"><a href="#cb8-441" aria-label="441"></a>    <span class="cf">for</span> w <span class="kw">in</span> <span class="bu">sorted</span>(ws, reverse<span class="op">=</span><span class="va">True</span>):</span>
+<span id="cb8-442"><a href="#cb8-442" aria-label="442"></a>        <span class="cf">for</span> i, b <span class="kw">in</span> <span class="bu">enumerate</span>(bins):</span>
+<span id="cb8-443"><a href="#cb8-443" aria-label="443"></a>            <span class="cf">if</span> b <span class="op">+</span> w <span class="op">&lt;=</span> C:</span>
+<span id="cb8-444"><a href="#cb8-444" aria-label="444"></a>                bins[i] <span class="op">+=</span> w<span class="op">;</span> <span class="cf">break</span></span>
+<span id="cb8-445"><a href="#cb8-445" aria-label="445"></a>        <span class="cf">else</span>:</span>
+<span id="cb8-446"><a href="#cb8-446" aria-label="446"></a>            bins.append(w)</span>
+<span id="cb8-447"><a href="#cb8-447" aria-label="447"></a>    <span class="cf">return</span> <span class="bu">len</span>(bins)</span>
+<span id="cb8-448"><a href="#cb8-448" aria-label="448"></a></span>
+<span id="cb8-449"><a href="#cb8-449" aria-label="449"></a></span>
+<span id="cb8-450"><a href="#cb8-450" aria-label="450"></a><span class="bu">print</span>(<span class="st">&quot;  printed total </span><span class="sc">%d</span><span class="st">; true-pi total </span><span class="sc">%d</span><span class="st">; replacements sum </span><span class="sc">%d</span><span class="st"> vs true blocks 96-100 sum </span><span class="sc">%d</span><span class="st">&quot;</span> <span class="op">%</span></span>
+<span id="cb8-451"><a href="#cb8-451" aria-label="451"></a>      (<span class="bu">sum</span>(W), <span class="bu">sum</span>(true), <span class="bu">sum</span>(<span class="bu">int</span>(a[<span class="dv">3</span>]) <span class="cf">for</span> a <span class="kw">in</span> altered), <span class="bu">sum</span>(true[<span class="dv">95</span>:])))</span>
+<span id="cb8-452"><a href="#cb8-452" aria-label="452"></a><span class="cf">assert</span> ffd(true, <span class="dv">5</span> <span class="op">*</span> <span class="dv">10</span> <span class="op">**</span> <span class="dv">10</span>) <span class="op">==</span> <span class="dv">10</span> <span class="kw">and</span> ffd(W, <span class="dv">5</span> <span class="op">*</span> <span class="dv">10</span> <span class="op">**</span> <span class="dv">10</span>) <span class="op">==</span> <span class="dv">11</span> <span class="kw">and</span> ffd(W, <span class="dv">15</span> <span class="op">*</span> <span class="dv">10</span> <span class="op">**</span> <span class="dv">10</span>) <span class="op">==</span> <span class="dv">4</span></span>
+<span id="cb8-453"><a href="#cb8-453" aria-label="453"></a><span class="bu">print</span>(<span class="st">&quot;  FFD, capacity 5e10: true pi digits -&gt; 10 bins (question trivially YES); printed table -&gt; 11 bins;&quot;</span></span>
+<span id="cb8-454"><a href="#cb8-454" aria-label="454"></a>      <span class="st">&quot; capacity 1.5e11 (book caption) -&gt; 4 bins&quot;</span>)</span>
+<span id="cb8-455"><a href="#cb8-455" aria-label="455"></a>q <span class="op">=</span> <span class="bu">sum</span>(w <span class="op">*</span> w <span class="cf">for</span> w <span class="kw">in</span> W)</span>
+<span id="cb8-456"><a href="#cb8-456" aria-label="456"></a>logE <span class="op">=</span> <span class="dv">100</span> <span class="op">-</span> <span class="fl">4.5</span> <span class="op">*</span> math.log10(<span class="dv">2</span> <span class="op">*</span> math.pi) <span class="op">-</span> <span class="fl">4.5</span> <span class="op">*</span> math.log10(q) <span class="op">+</span> <span class="dv">5</span> <span class="op">-</span> math.log10(math.factorial(<span class="dv">10</span>))</span>
+<span id="cb8-457"><a href="#cb8-457" aria-label="457"></a><span class="bu">print</span>(<span class="st">&quot;  Gaussian heuristic for the expected number of perfect 10-way partitions: 10^</span><span class="sc">%.2f</span><span class="st">&quot;</span> <span class="op">%</span> logE)</span>
+<span id="cb8-458"><a href="#cb8-458" aria-label="458"></a></span>
+<span id="cb8-459"><a href="#cb8-459" aria-label="459"></a><span class="co"># ---------------------------------------------------------------- #61 1980_10</span></span>
+<span id="cb8-460"><a href="#cb8-460" aria-label="460"></a>hdr(<span class="st">&quot;#61 1980_10 two-residue sets {b, b+1} mod n&quot;</span>)</span>
+<span id="cb8-461"><a href="#cb8-461" aria-label="461"></a></span>
+<span id="cb8-462"><a href="#cb8-462" aria-label="462"></a></span>
+<span id="cb8-463"><a href="#cb8-463" aria-label="463"></a><span class="kw">def</span> ordr(n, b, cap<span class="op">=</span><span class="va">None</span>):</span>
+<span id="cb8-464"><a href="#cb8-464" aria-label="464"></a>    cov <span class="op">=</span> <span class="bu">bytearray</span>(n)<span class="op">;</span> cnt <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> k <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb8-465"><a href="#cb8-465" aria-label="465"></a>    <span class="cf">while</span> cnt <span class="op">&lt;</span> n:</span>
+<span id="cb8-466"><a href="#cb8-466" aria-label="466"></a>        k <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb8-467"><a href="#cb8-467" aria-label="467"></a>        <span class="cf">if</span> cap <span class="kw">and</span> k <span class="op">&gt;</span> cap:</span>
+<span id="cb8-468"><a href="#cb8-468" aria-label="468"></a>            <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb8-469"><a href="#cb8-469" aria-label="469"></a>        s <span class="op">=</span> (k <span class="op">*</span> b) <span class="op">%</span> n</span>
+<span id="cb8-470"><a href="#cb8-470" aria-label="470"></a>        <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(k <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb8-471"><a href="#cb8-471" aria-label="471"></a>            y <span class="op">=</span> (s <span class="op">+</span> j) <span class="op">%</span> n</span>
+<span id="cb8-472"><a href="#cb8-472" aria-label="472"></a>            <span class="cf">if</span> <span class="kw">not</span> cov[y]:</span>
+<span id="cb8-473"><a href="#cb8-473" aria-label="473"></a>                cov[y] <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> cnt <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb8-474"><a href="#cb8-474" aria-label="474"></a>    <span class="cf">return</span> k</span>
+<span id="cb8-475"><a href="#cb8-475" aria-label="475"></a></span>
+<span id="cb8-476"><a href="#cb8-476" aria-label="476"></a></span>
+<span id="cb8-477"><a href="#cb8-477" aria-label="477"></a>R <span class="op">=</span> <span class="dv">24</span><span class="op">;</span> best <span class="op">=</span> {}</span>
+<span id="cb8-478"><a href="#cb8-478" aria-label="478"></a><span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, R <span class="op">*</span> (R <span class="op">+</span> <span class="dv">3</span>) <span class="op">//</span> <span class="dv">2</span> <span class="op">+</span> <span class="dv">2</span>):      <span class="co"># sum_{k&lt;=r}(k+1) &gt;= n is necessary</span></span>
+<span id="cb8-479"><a href="#cb8-479" aria-label="479"></a>    <span class="cf">for</span> b <span class="kw">in</span> <span class="bu">range</span>(n):</span>
+<span id="cb8-480"><a href="#cb8-480" aria-label="480"></a>        r <span class="op">=</span> ordr(n, b, cap<span class="op">=</span>R)</span>
+<span id="cb8-481"><a href="#cb8-481" aria-label="481"></a>        <span class="cf">if</span> r <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span> <span class="kw">and</span> n <span class="op">-</span> <span class="dv">1</span> <span class="op">&gt;</span> best.get(r, <span class="dv">0</span>):</span>
+<span id="cb8-482"><a href="#cb8-482" aria-label="482"></a>            best[r] <span class="op">=</span> n <span class="op">-</span> <span class="dv">1</span></span>
+<span id="cb8-483"><a href="#cb8-483" aria-label="483"></a><span class="cf">for</span> r <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, R <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb8-484"><a href="#cb8-484" aria-label="484"></a>    <span class="cf">assert</span> best[r] <span class="op">==</span> r <span class="op">*</span> (r <span class="op">+</span> <span class="dv">4</span>) <span class="op">//</span> <span class="dv">3</span>, (r, best[r])</span>
+<span id="cb8-485"><a href="#cb8-485" aria-label="485"></a><span class="bu">print</span>(<span class="st">&quot;  exhaustive over {b,b+1} mod n: max ord* = floor(r(r+4)/3) for r = 2..</span><span class="sc">%d</span><span class="st">&quot;</span> <span class="op">%</span> R)</span>
+<span id="cb8-486"><a href="#cb8-486" aria-label="486"></a><span class="cf">for</span> r <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, <span class="dv">450</span>):</span>
+<span id="cb8-487"><a href="#cb8-487" aria-label="487"></a>    n <span class="op">=</span> r <span class="op">*</span> (r <span class="op">+</span> <span class="dv">4</span>) <span class="op">//</span> <span class="dv">3</span> <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb8-488"><a href="#cb8-488" aria-label="488"></a>    b <span class="op">=</span> <span class="dv">2</span> <span class="cf">if</span> r <span class="kw">in</span> (<span class="dv">2</span>, <span class="dv">4</span>) <span class="cf">else</span> {<span class="dv">0</span>: r <span class="op">+</span> <span class="dv">2</span>, <span class="dv">1</span>: r, <span class="dv">2</span>: r <span class="op">+</span> <span class="dv">1</span>}[r <span class="op">%</span> <span class="dv">3</span>]</span>
+<span id="cb8-489"><a href="#cb8-489" aria-label="489"></a>    <span class="cf">assert</span> ordr(n, b) <span class="op">==</span> r</span>
+<span id="cb8-490"><a href="#cb8-490" aria-label="490"></a><span class="bu">print</span>(<span class="st">&quot;  explicit families (n = floor(r(r+4)/3)+1, b = r+2 / r / r+1 by r mod 3) have ord = r for r = 2..449;&quot;</span></span>
+<span id="cb8-491"><a href="#cb8-491" aria-label="491"></a>      <span class="st">&quot; ord* = n-1 always&quot;</span>)</span>
+<span id="cb8-492"><a href="#cb8-492" aria-label="492"></a></span>
+<span id="cb8-493"><a href="#cb8-493" aria-label="493"></a><span class="co"># ---------------------------------------------------------------- #69 tilings / Baxter</span></span>
+<span id="cb8-494"><a href="#cb8-494" aria-label="494"></a>hdr(<span class="st">&quot;#69 1982_04 simple tilings vs Baxter permutations (corner-removal map)&quot;</span>)</span>
+<span id="cb8-495"><a href="#cb8-495" aria-label="495"></a></span>
+<span id="cb8-496"><a href="#cb8-496" aria-label="496"></a></span>
+<span id="cb8-497"><a href="#cb8-497" aria-label="497"></a><span class="kw">def</span> tilings(Wd, Ht, n):</span>
+<span id="cb8-498"><a href="#cb8-498" aria-label="498"></a>    grid <span class="op">=</span> [[<span class="va">None</span>] <span class="op">*</span> Wd <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(Ht)]<span class="op">;</span> rects <span class="op">=</span> []</span>
+<span id="cb8-499"><a href="#cb8-499" aria-label="499"></a></span>
+<span id="cb8-500"><a href="#cb8-500" aria-label="500"></a>    <span class="kw">def</span> first_empty():</span>
+<span id="cb8-501"><a href="#cb8-501" aria-label="501"></a>        <span class="cf">for</span> y <span class="kw">in</span> <span class="bu">range</span>(Ht):</span>
+<span id="cb8-502"><a href="#cb8-502" aria-label="502"></a>            <span class="cf">for</span> x <span class="kw">in</span> <span class="bu">range</span>(Wd):</span>
+<span id="cb8-503"><a href="#cb8-503" aria-label="503"></a>                <span class="cf">if</span> grid[y][x] <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb8-504"><a href="#cb8-504" aria-label="504"></a>                    <span class="cf">return</span> x, y</span>
+<span id="cb8-505"><a href="#cb8-505" aria-label="505"></a>        <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb8-506"><a href="#cb8-506" aria-label="506"></a></span>
+<span id="cb8-507"><a href="#cb8-507" aria-label="507"></a>    <span class="kw">def</span> rec():</span>
+<span id="cb8-508"><a href="#cb8-508" aria-label="508"></a>        fe <span class="op">=</span> first_empty()</span>
+<span id="cb8-509"><a href="#cb8-509" aria-label="509"></a>        <span class="cf">if</span> fe <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb8-510"><a href="#cb8-510" aria-label="510"></a>            <span class="cf">if</span> <span class="bu">len</span>(rects) <span class="op">==</span> n:</span>
+<span id="cb8-511"><a href="#cb8-511" aria-label="511"></a>                <span class="cf">yield</span> <span class="bu">list</span>(rects)</span>
+<span id="cb8-512"><a href="#cb8-512" aria-label="512"></a>            <span class="cf">return</span></span>
+<span id="cb8-513"><a href="#cb8-513" aria-label="513"></a>        <span class="cf">if</span> <span class="bu">len</span>(rects) <span class="op">&gt;=</span> n:</span>
+<span id="cb8-514"><a href="#cb8-514" aria-label="514"></a>            <span class="cf">return</span></span>
+<span id="cb8-515"><a href="#cb8-515" aria-label="515"></a>        x0, y0 <span class="op">=</span> fe<span class="op">;</span> maxw <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb8-516"><a href="#cb8-516" aria-label="516"></a>        <span class="cf">while</span> x0 <span class="op">+</span> maxw <span class="op">&lt;</span> Wd <span class="kw">and</span> grid[y0][x0 <span class="op">+</span> maxw] <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb8-517"><a href="#cb8-517" aria-label="517"></a>            maxw <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb8-518"><a href="#cb8-518" aria-label="518"></a>        <span class="cf">for</span> w <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, maxw <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb8-519"><a href="#cb8-519" aria-label="519"></a>            <span class="cf">for</span> h <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, Ht <span class="op">-</span> y0 <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb8-520"><a href="#cb8-520" aria-label="520"></a>                <span class="cf">if</span> <span class="bu">any</span>(grid[y0 <span class="op">+</span> h <span class="op">-</span> <span class="dv">1</span>][x] <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span> <span class="cf">for</span> x <span class="kw">in</span> <span class="bu">range</span>(x0, x0 <span class="op">+</span> w)):</span>
+<span id="cb8-521"><a href="#cb8-521" aria-label="521"></a>                    <span class="cf">break</span></span>
+<span id="cb8-522"><a href="#cb8-522" aria-label="522"></a>                <span class="cf">if</span> w <span class="op">==</span> Wd <span class="kw">and</span> h <span class="op">==</span> Ht:</span>
+<span id="cb8-523"><a href="#cb8-523" aria-label="523"></a>                    <span class="cf">continue</span></span>
+<span id="cb8-524"><a href="#cb8-524" aria-label="524"></a>                <span class="cf">for</span> yy <span class="kw">in</span> <span class="bu">range</span>(y0, y0 <span class="op">+</span> h):</span>
+<span id="cb8-525"><a href="#cb8-525" aria-label="525"></a>                    <span class="cf">for</span> xx <span class="kw">in</span> <span class="bu">range</span>(x0, x0 <span class="op">+</span> w):</span>
+<span id="cb8-526"><a href="#cb8-526" aria-label="526"></a>                        grid[yy][xx] <span class="op">=</span> <span class="bu">len</span>(rects)</span>
+<span id="cb8-527"><a href="#cb8-527" aria-label="527"></a>                rects.append((x0, y0, x0 <span class="op">+</span> w, y0 <span class="op">+</span> h))</span>
+<span id="cb8-528"><a href="#cb8-528" aria-label="528"></a>                <span class="cf">yield</span> <span class="cf">from</span> rec()</span>
+<span id="cb8-529"><a href="#cb8-529" aria-label="529"></a>                rects.pop()</span>
+<span id="cb8-530"><a href="#cb8-530" aria-label="530"></a>                <span class="cf">for</span> yy <span class="kw">in</span> <span class="bu">range</span>(y0, y0 <span class="op">+</span> h):</span>
+<span id="cb8-531"><a href="#cb8-531" aria-label="531"></a>                    <span class="cf">for</span> xx <span class="kw">in</span> <span class="bu">range</span>(x0, x0 <span class="op">+</span> w):</span>
+<span id="cb8-532"><a href="#cb8-532" aria-label="532"></a>                        grid[yy][xx] <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb8-533"><a href="#cb8-533" aria-label="533"></a>    <span class="cf">if</span> n <span class="op">==</span> <span class="dv">1</span>:</span>
+<span id="cb8-534"><a href="#cb8-534" aria-label="534"></a>        <span class="cf">yield</span> [(<span class="dv">0</span>, <span class="dv">0</span>, Wd, Ht)]<span class="op">;</span> <span class="cf">return</span></span>
+<span id="cb8-535"><a href="#cb8-535" aria-label="535"></a>    <span class="cf">yield</span> <span class="cf">from</span> rec()</span>
+<span id="cb8-536"><a href="#cb8-536" aria-label="536"></a></span>
+<span id="cb8-537"><a href="#cb8-537" aria-label="537"></a></span>
+<span id="cb8-538"><a href="#cb8-538" aria-label="538"></a><span class="kw">def</span> has_cross(rects):</span>
+<span id="cb8-539"><a href="#cb8-539" aria-label="539"></a>    c <span class="op">=</span> {}</span>
+<span id="cb8-540"><a href="#cb8-540" aria-label="540"></a>    <span class="cf">for</span> (a, b, cc, dd) <span class="kw">in</span> rects:</span>
+<span id="cb8-541"><a href="#cb8-541" aria-label="541"></a>        <span class="cf">for</span> p <span class="kw">in</span> ((a, b), (a, dd), (cc, b), (cc, dd)):</span>
+<span id="cb8-542"><a href="#cb8-542" aria-label="542"></a>            c[p] <span class="op">=</span> c.get(p, <span class="dv">0</span>) <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb8-543"><a href="#cb8-543" aria-label="543"></a>    <span class="cf">return</span> <span class="bu">any</span>(v <span class="op">==</span> <span class="dv">4</span> <span class="cf">for</span> v <span class="kw">in</span> c.values())</span>
+<span id="cb8-544"><a href="#cb8-544" aria-label="544"></a></span>
+<span id="cb8-545"><a href="#cb8-545" aria-label="545"></a></span>
+<span id="cb8-546"><a href="#cb8-546" aria-label="546"></a><span class="kw">def</span> remove_topleft(rects, Wd, Ht):</span>
+<span id="cb8-547"><a href="#cb8-547" aria-label="547"></a>    rects <span class="op">=</span> <span class="bu">dict</span>(rects)</span>
+<span id="cb8-548"><a href="#cb8-548" aria-label="548"></a>    T <span class="op">=</span> [k <span class="cf">for</span> k, r <span class="kw">in</span> rects.items() <span class="cf">if</span> r[<span class="dv">0</span>] <span class="op">==</span> <span class="dv">0</span> <span class="kw">and</span> r[<span class="dv">3</span>] <span class="op">==</span> Ht][<span class="dv">0</span>]</span>
+<span id="cb8-549"><a href="#cb8-549" aria-label="549"></a>    a, b, c, dd <span class="op">=</span> rects[T]</span>
+<span id="cb8-550"><a href="#cb8-550" aria-label="550"></a>    vert <span class="op">=</span> (c <span class="op">==</span> Wd) <span class="kw">or</span> <span class="bu">any</span>(r[<span class="dv">0</span>] <span class="op">==</span> c <span class="kw">and</span> r[<span class="dv">1</span>] <span class="op">&lt;</span> b <span class="op">&lt;</span> r[<span class="dv">3</span>] <span class="cf">for</span> r <span class="kw">in</span> rects.values())</span>
+<span id="cb8-551"><a href="#cb8-551" aria-label="551"></a>    <span class="kw">del</span> rects[T]</span>
+<span id="cb8-552"><a href="#cb8-552" aria-label="552"></a>    <span class="cf">if</span> b <span class="op">==</span> <span class="dv">0</span> <span class="kw">and</span> c <span class="op">==</span> Wd:</span>
+<span id="cb8-553"><a href="#cb8-553" aria-label="553"></a>        <span class="cf">return</span> T, rects</span>
+<span id="cb8-554"><a href="#cb8-554" aria-label="554"></a>    <span class="cf">if</span> vert <span class="kw">and</span> b <span class="op">&gt;</span> <span class="dv">0</span>:</span>
+<span id="cb8-555"><a href="#cb8-555" aria-label="555"></a>        <span class="cf">for</span> k, r <span class="kw">in</span> <span class="bu">list</span>(rects.items()):</span>
+<span id="cb8-556"><a href="#cb8-556" aria-label="556"></a>            <span class="cf">if</span> r[<span class="dv">3</span>] <span class="op">==</span> b <span class="kw">and</span> r[<span class="dv">2</span>] <span class="op">&lt;=</span> c:</span>
+<span id="cb8-557"><a href="#cb8-557" aria-label="557"></a>                rects[k] <span class="op">=</span> (r[<span class="dv">0</span>], r[<span class="dv">1</span>], r[<span class="dv">2</span>], Ht)</span>
+<span id="cb8-558"><a href="#cb8-558" aria-label="558"></a>    <span class="cf">else</span>:</span>
+<span id="cb8-559"><a href="#cb8-559" aria-label="559"></a>        <span class="cf">for</span> k, r <span class="kw">in</span> <span class="bu">list</span>(rects.items()):</span>
+<span id="cb8-560"><a href="#cb8-560" aria-label="560"></a>            <span class="cf">if</span> r[<span class="dv">0</span>] <span class="op">==</span> c <span class="kw">and</span> r[<span class="dv">1</span>] <span class="op">&gt;=</span> b:</span>
+<span id="cb8-561"><a href="#cb8-561" aria-label="561"></a>                rects[k] <span class="op">=</span> (<span class="dv">0</span>, r[<span class="dv">1</span>], r[<span class="dv">2</span>], r[<span class="dv">3</span>])</span>
+<span id="cb8-562"><a href="#cb8-562" aria-label="562"></a>    <span class="cf">return</span> T, rects</span>
+<span id="cb8-563"><a href="#cb8-563" aria-label="563"></a></span>
+<span id="cb8-564"><a href="#cb8-564" aria-label="564"></a></span>
+<span id="cb8-565"><a href="#cb8-565" aria-label="565"></a><span class="kw">def</span> removal_order(rects, Wd, Ht, flip):</span>
+<span id="cb8-566"><a href="#cb8-566" aria-label="566"></a>    Rr <span class="op">=</span> {i: ((r[<span class="dv">0</span>], Ht <span class="op">-</span> r[<span class="dv">3</span>], r[<span class="dv">2</span>], Ht <span class="op">-</span> r[<span class="dv">1</span>]) <span class="cf">if</span> flip <span class="cf">else</span> r) <span class="cf">for</span> i, r <span class="kw">in</span> <span class="bu">enumerate</span>(rects)}</span>
+<span id="cb8-567"><a href="#cb8-567" aria-label="567"></a>    out <span class="op">=</span> []</span>
+<span id="cb8-568"><a href="#cb8-568" aria-label="568"></a>    <span class="cf">while</span> Rr:</span>
+<span id="cb8-569"><a href="#cb8-569" aria-label="569"></a>        tt, Rr <span class="op">=</span> remove_topleft(Rr, Wd, Ht)<span class="op">;</span> out.append(tt)</span>
+<span id="cb8-570"><a href="#cb8-570" aria-label="570"></a>    <span class="cf">return</span> out</span>
+<span id="cb8-571"><a href="#cb8-571" aria-label="571"></a></span>
+<span id="cb8-572"><a href="#cb8-572" aria-label="572"></a></span>
+<span id="cb8-573"><a href="#cb8-573" aria-label="573"></a><span class="kw">def</span> perm_of(rects, Wd, Ht):</span>
+<span id="cb8-574"><a href="#cb8-574" aria-label="574"></a>    o1 <span class="op">=</span> removal_order(rects, Wd, Ht, <span class="va">False</span>)<span class="op">;</span> o2 <span class="op">=</span> removal_order(rects, Wd, Ht, <span class="va">True</span>)</span>
+<span id="cb8-575"><a href="#cb8-575" aria-label="575"></a>    pos <span class="op">=</span> {tt: k <span class="cf">for</span> k, tt <span class="kw">in</span> <span class="bu">enumerate</span>(o2)}</span>
+<span id="cb8-576"><a href="#cb8-576" aria-label="576"></a>    <span class="cf">return</span> <span class="bu">tuple</span>(pos[tt] <span class="op">+</span> <span class="dv">1</span> <span class="cf">for</span> tt <span class="kw">in</span> o1)</span>
+<span id="cb8-577"><a href="#cb8-577" aria-label="577"></a></span>
+<span id="cb8-578"><a href="#cb8-578" aria-label="578"></a></span>
+<span id="cb8-579"><a href="#cb8-579" aria-label="579"></a><span class="kw">def</span> is_baxter(p):</span>
+<span id="cb8-580"><a href="#cb8-580" aria-label="580"></a>    n <span class="op">=</span> <span class="bu">len</span>(p)</span>
+<span id="cb8-581"><a href="#cb8-581" aria-label="581"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n <span class="op">-</span> <span class="dv">1</span>):</span>
+<span id="cb8-582"><a href="#cb8-582" aria-label="582"></a>        a, b <span class="op">=</span> p[i], p[i <span class="op">+</span> <span class="dv">1</span>]</span>
+<span id="cb8-583"><a href="#cb8-583" aria-label="583"></a>        lo, hi <span class="op">=</span> <span class="bu">min</span>(a, b), <span class="bu">max</span>(a, b)</span>
+<span id="cb8-584"><a href="#cb8-584" aria-label="584"></a>        <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(i <span class="op">+</span> <span class="dv">2</span>, n):</span>
+<span id="cb8-585"><a href="#cb8-585" aria-label="585"></a>            <span class="cf">if</span> lo <span class="op">&lt;</span> p[k] <span class="op">&lt;</span> hi:</span>
+<span id="cb8-586"><a href="#cb8-586" aria-label="586"></a>                <span class="cf">if</span> a <span class="op">&gt;</span> b <span class="kw">and</span> <span class="bu">any</span>(b <span class="op">&lt;</span> p[j] <span class="op">&lt;</span> p[k] <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(i)):      <span class="co"># 2-41-3</span></span>
+<span id="cb8-587"><a href="#cb8-587" aria-label="587"></a>                    <span class="cf">return</span> <span class="va">False</span></span>
+<span id="cb8-588"><a href="#cb8-588" aria-label="588"></a>                <span class="cf">if</span> a <span class="op">&lt;</span> b <span class="kw">and</span> <span class="bu">any</span>(p[k] <span class="op">&lt;</span> p[j] <span class="op">&lt;</span> b <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(i)):      <span class="co"># 3-14-2</span></span>
+<span id="cb8-589"><a href="#cb8-589" aria-label="589"></a>                    <span class="cf">return</span> <span class="va">False</span></span>
+<span id="cb8-590"><a href="#cb8-590" aria-label="590"></a>    <span class="cf">return</span> <span class="va">True</span></span>
+<span id="cb8-591"><a href="#cb8-591" aria-label="591"></a></span>
+<span id="cb8-592"><a href="#cb8-592" aria-label="592"></a></span>
+<span id="cb8-593"><a href="#cb8-593" aria-label="593"></a><span class="kw">def</span> simple_perm(p):</span>
+<span id="cb8-594"><a href="#cb8-594" aria-label="594"></a>    n <span class="op">=</span> <span class="bu">len</span>(p)</span>
+<span id="cb8-595"><a href="#cb8-595" aria-label="595"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n):</span>
+<span id="cb8-596"><a href="#cb8-596" aria-label="596"></a>        lo <span class="op">=</span> hi <span class="op">=</span> p[i]</span>
+<span id="cb8-597"><a href="#cb8-597" aria-label="597"></a>        <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(i <span class="op">+</span> <span class="dv">1</span>, n):</span>
+<span id="cb8-598"><a href="#cb8-598" aria-label="598"></a>            lo <span class="op">=</span> <span class="bu">min</span>(lo, p[j])<span class="op">;</span> hi <span class="op">=</span> <span class="bu">max</span>(hi, p[j])</span>
+<span id="cb8-599"><a href="#cb8-599" aria-label="599"></a>            <span class="cf">if</span> hi <span class="op">-</span> lo <span class="op">==</span> j <span class="op">-</span> i <span class="kw">and</span> <span class="dv">1</span> <span class="op">&lt;=</span> j <span class="op">-</span> i <span class="op">&lt;=</span> n <span class="op">-</span> <span class="dv">2</span>:</span>
+<span id="cb8-600"><a href="#cb8-600" aria-label="600"></a>                <span class="cf">return</span> <span class="va">False</span></span>
+<span id="cb8-601"><a href="#cb8-601" aria-label="601"></a>    <span class="cf">return</span> <span class="va">True</span></span>
+<span id="cb8-602"><a href="#cb8-602" aria-label="602"></a></span>
+<span id="cb8-603"><a href="#cb8-603" aria-label="603"></a></span>
+<span id="cb8-604"><a href="#cb8-604" aria-label="604"></a><span class="kw">def</span> simple_tiling(rects, Wd, Ht):</span>
+<span id="cb8-605"><a href="#cb8-605" aria-label="605"></a>    xs <span class="op">=</span> <span class="bu">sorted</span>(<span class="bu">set</span>(v <span class="cf">for</span> r <span class="kw">in</span> rects <span class="cf">for</span> v <span class="kw">in</span> (r[<span class="dv">0</span>], r[<span class="dv">2</span>])))<span class="op">;</span> ys <span class="op">=</span> <span class="bu">sorted</span>(<span class="bu">set</span>(v <span class="cf">for</span> r <span class="kw">in</span> rects <span class="cf">for</span> v <span class="kw">in</span> (r[<span class="dv">1</span>], r[<span class="dv">3</span>])))</span>
+<span id="cb8-606"><a href="#cb8-606" aria-label="606"></a>    <span class="cf">for</span> x1, x2 <span class="kw">in</span> itertools.combinations(xs, <span class="dv">2</span>):</span>
+<span id="cb8-607"><a href="#cb8-607" aria-label="607"></a>        <span class="cf">for</span> y1, y2 <span class="kw">in</span> itertools.combinations(ys, <span class="dv">2</span>):</span>
+<span id="cb8-608"><a href="#cb8-608" aria-label="608"></a>            <span class="cf">if</span> (x1, y1, x2, y2) <span class="op">==</span> (<span class="dv">0</span>, <span class="dv">0</span>, Wd, Ht):</span>
+<span id="cb8-609"><a href="#cb8-609" aria-label="609"></a>                <span class="cf">continue</span></span>
+<span id="cb8-610"><a href="#cb8-610" aria-label="610"></a>            inside <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> ok <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb8-611"><a href="#cb8-611" aria-label="611"></a>            <span class="cf">for</span> (a, b, c, dd) <span class="kw">in</span> rects:</span>
+<span id="cb8-612"><a href="#cb8-612" aria-label="612"></a>                <span class="cf">if</span> a <span class="op">&gt;=</span> x1 <span class="kw">and</span> c <span class="op">&lt;=</span> x2 <span class="kw">and</span> b <span class="op">&gt;=</span> y1 <span class="kw">and</span> dd <span class="op">&lt;=</span> y2:</span>
+<span id="cb8-613"><a href="#cb8-613" aria-label="613"></a>                    inside <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb8-614"><a href="#cb8-614" aria-label="614"></a>                <span class="cf">elif</span> <span class="bu">min</span>(c, x2) <span class="op">&gt;</span> <span class="bu">max</span>(a, x1) <span class="kw">and</span> <span class="bu">min</span>(dd, y2) <span class="op">&gt;</span> <span class="bu">max</span>(b, y1):</span>
+<span id="cb8-615"><a href="#cb8-615" aria-label="615"></a>                    ok <span class="op">=</span> <span class="va">False</span><span class="op">;</span> <span class="cf">break</span></span>
+<span id="cb8-616"><a href="#cb8-616" aria-label="616"></a>            <span class="cf">if</span> ok <span class="kw">and</span> inside <span class="op">&gt;=</span> <span class="dv">2</span>:</span>
+<span id="cb8-617"><a href="#cb8-617" aria-label="617"></a>                <span class="cf">return</span> <span class="va">False</span></span>
+<span id="cb8-618"><a href="#cb8-618" aria-label="618"></a>    <span class="cf">return</span> <span class="va">True</span></span>
+<span id="cb8-619"><a href="#cb8-619" aria-label="619"></a></span>
+<span id="cb8-620"><a href="#cb8-620" aria-label="620"></a></span>
+<span id="cb8-621"><a href="#cb8-621" aria-label="621"></a>BAX <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">6</span>, <span class="dv">22</span>, <span class="dv">92</span>, <span class="dv">422</span>, <span class="dv">2074</span>, <span class="dv">10754</span>, <span class="dv">58202</span>]</span>
+<span id="cb8-622"><a href="#cb8-622" aria-label="622"></a>SIMPLE <span class="op">=</span> {<span class="dv">3</span>: <span class="dv">0</span>, <span class="dv">4</span>: <span class="dv">0</span>, <span class="dv">5</span>: <span class="dv">2</span>, <span class="dv">6</span>: <span class="dv">0</span>, <span class="dv">7</span>: <span class="dv">12</span>, <span class="dv">8</span>: <span class="dv">24</span>, <span class="dv">9</span>: <span class="dv">116</span>}</span>
+<span id="cb8-623"><a href="#cb8-623" aria-label="623"></a><span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, (<span class="dv">10</span> <span class="cf">if</span> SLOW <span class="cf">else</span> <span class="dv">9</span>)):</span>
+<span id="cb8-624"><a href="#cb8-624" aria-label="624"></a>    perms <span class="op">=</span> {}</span>
+<span id="cb8-625"><a href="#cb8-625" aria-label="625"></a>    <span class="cf">for</span> Wd <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, n <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb8-626"><a href="#cb8-626" aria-label="626"></a>        <span class="cf">for</span> T <span class="kw">in</span> tilings(Wd, n <span class="op">+</span> <span class="dv">1</span> <span class="op">-</span> Wd, n):          <span class="co"># every generic class is drawable on such a grid</span></span>
+<span id="cb8-627"><a href="#cb8-627" aria-label="627"></a>            <span class="cf">if</span> has_cross(T):</span>
+<span id="cb8-628"><a href="#cb8-628" aria-label="628"></a>                <span class="cf">continue</span></span>
+<span id="cb8-629"><a href="#cb8-629" aria-label="629"></a>            p <span class="op">=</span> perm_of(T, Wd, n <span class="op">+</span> <span class="dv">1</span> <span class="op">-</span> Wd)<span class="op">;</span> s <span class="op">=</span> simple_tiling(T, Wd, n <span class="op">+</span> <span class="dv">1</span> <span class="op">-</span> Wd)</span>
+<span id="cb8-630"><a href="#cb8-630" aria-label="630"></a>            <span class="cf">assert</span> perms.get(p, s) <span class="op">==</span> s</span>
+<span id="cb8-631"><a href="#cb8-631" aria-label="631"></a>            perms[p] <span class="op">=</span> s</span>
+<span id="cb8-632"><a href="#cb8-632" aria-label="632"></a>    <span class="cf">assert</span> <span class="bu">len</span>(perms) <span class="op">==</span> BAX[n <span class="op">-</span> <span class="dv">1</span>] <span class="kw">and</span> <span class="bu">all</span>(is_baxter(p) <span class="cf">for</span> p <span class="kw">in</span> perms)</span>
+<span id="cb8-633"><a href="#cb8-633" aria-label="633"></a>    <span class="cf">if</span> n <span class="op">&gt;=</span> <span class="dv">3</span>:</span>
+<span id="cb8-634"><a href="#cb8-634" aria-label="634"></a>        <span class="cf">assert</span> <span class="bu">all</span>(s <span class="op">==</span> simple_perm(p) <span class="cf">for</span> p, s <span class="kw">in</span> perms.items())</span>
+<span id="cb8-635"><a href="#cb8-635" aria-label="635"></a>        <span class="cf">assert</span> <span class="bu">sum</span>(perms.values()) <span class="op">==</span> SIMPLE[n]</span>
+<span id="cb8-636"><a href="#cb8-636" aria-label="636"></a>    <span class="bu">print</span>(<span class="st">&quot;  n=</span><span class="sc">%d</span><span class="st">: </span><span class="sc">%d</span><span class="st"> classes = Baxter number, all images Baxter; simple tilings </span><span class="sc">%d</span><span class="st">, simple &lt;-&gt; simple&quot;</span></span>
+<span id="cb8-637"><a href="#cb8-637" aria-label="637"></a>          <span class="op">%</span> (n, <span class="bu">len</span>(perms), <span class="bu">sum</span>(perms.values())), flush<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb8-638"><a href="#cb8-638" aria-label="638"></a></span>
+<span id="cb8-639"><a href="#cb8-639" aria-label="639"></a><span class="co"># ---------------------------------------------------------------- #70 1982_08</span></span>
+<span id="cb8-640"><a href="#cb8-640" aria-label="640"></a>hdr(<span class="st">&quot;#70 1982_08 dominating pair number&quot;</span>)</span>
+<span id="cb8-641"><a href="#cb8-641" aria-label="641"></a></span>
+<span id="cb8-642"><a href="#cb8-642" aria-label="642"></a></span>
+<span id="cb8-643"><a href="#cb8-643" aria-label="643"></a><span class="kw">def</span> DPn(n, adj):</span>
+<span id="cb8-644"><a href="#cb8-644" aria-label="644"></a>    N <span class="op">=</span> [adj[v] <span class="op">|</span> {v} <span class="cf">for</span> v <span class="kw">in</span> <span class="bu">range</span>(n)]</span>
+<span id="cb8-645"><a href="#cb8-645" aria-label="645"></a>    <span class="cf">return</span> <span class="bu">max</span>(<span class="bu">len</span>(N[u] <span class="op">|</span> N[v]) <span class="cf">for</span> u, v <span class="kw">in</span> itertools.combinations(<span class="bu">range</span>(n), <span class="dv">2</span>))</span>
+<span id="cb8-646"><a href="#cb8-646" aria-label="646"></a></span>
+<span id="cb8-647"><a href="#cb8-647" aria-label="647"></a></span>
+<span id="cb8-648"><a href="#cb8-648" aria-label="648"></a>E <span class="op">=</span> <span class="bu">set</span>()</span>
+<span id="cb8-649"><a href="#cb8-649" aria-label="649"></a></span>
+<span id="cb8-650"><a href="#cb8-650" aria-label="650"></a></span>
+<span id="cb8-651"><a href="#cb8-651" aria-label="651"></a><span class="kw">def</span> add(a, b):</span>
+<span id="cb8-652"><a href="#cb8-652" aria-label="652"></a>    E.add((<span class="bu">min</span>(a, b), <span class="bu">max</span>(a, b)))</span>
+<span id="cb8-653"><a href="#cb8-653" aria-label="653"></a></span>
+<span id="cb8-654"><a href="#cb8-654" aria-label="654"></a></span>
+<span id="cb8-655"><a href="#cb8-655" aria-label="655"></a><span class="cf">for</span> a <span class="kw">in</span> (<span class="dv">1</span>, <span class="dv">2</span>):</span>
+<span id="cb8-656"><a href="#cb8-656" aria-label="656"></a>    <span class="cf">for</span> b <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">3</span>, <span class="dv">8</span>):</span>
+<span id="cb8-657"><a href="#cb8-657" aria-label="657"></a>        add(a, b)</span>
+<span id="cb8-658"><a href="#cb8-658" aria-label="658"></a><span class="cf">for</span> i <span class="kw">in</span> (<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>):</span>
+<span id="cb8-659"><a href="#cb8-659" aria-label="659"></a>    vs <span class="op">=</span> <span class="bu">list</span>(<span class="bu">range</span>(<span class="dv">3</span> <span class="op">+</span> <span class="dv">5</span> <span class="op">*</span> i, <span class="dv">8</span> <span class="op">+</span> <span class="dv">5</span> <span class="op">*</span> i))</span>
+<span id="cb8-660"><a href="#cb8-660" aria-label="660"></a>    <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5</span>):</span>
+<span id="cb8-661"><a href="#cb8-661" aria-label="661"></a>        add(vs[k], vs[(k <span class="op">+</span> <span class="dv">1</span>) <span class="op">%</span> <span class="dv">5</span>])</span>
+<span id="cb8-662"><a href="#cb8-662" aria-label="662"></a>seq <span class="op">=</span> [<span class="dv">8</span>, <span class="dv">20</span>, <span class="dv">17</span>, <span class="dv">19</span>, <span class="dv">11</span>, <span class="dv">13</span>, <span class="dv">10</span>, <span class="dv">22</span>, <span class="dv">9</span>, <span class="dv">16</span>, <span class="dv">18</span>, <span class="dv">15</span>, <span class="dv">12</span>, <span class="dv">14</span>, <span class="dv">21</span>]</span>
+<span id="cb8-663"><a href="#cb8-663" aria-label="663"></a><span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">15</span>):</span>
+<span id="cb8-664"><a href="#cb8-664" aria-label="664"></a>    add(seq[k], seq[(k <span class="op">+</span> <span class="dv">1</span>) <span class="op">%</span> <span class="dv">15</span>])</span>
+<span id="cb8-665"><a href="#cb8-665" aria-label="665"></a><span class="cf">assert</span> <span class="bu">len</span>(E) <span class="op">==</span> <span class="dv">40</span>                       <span class="co"># F as printed</span></span>
+<span id="cb8-666"><a href="#cb8-666" aria-label="666"></a><span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5</span>):</span>
+<span id="cb8-667"><a href="#cb8-667" aria-label="667"></a>    <span class="cf">for</span> off <span class="kw">in</span> (<span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">15</span>):</span>
+<span id="cb8-668"><a href="#cb8-668" aria-label="668"></a>        add(<span class="dv">3</span> <span class="op">+</span> j, <span class="dv">3</span> <span class="op">+</span> j <span class="op">+</span> off)</span>
+<span id="cb8-669"><a href="#cb8-669" aria-label="669"></a>adj <span class="op">=</span> {v: <span class="bu">set</span>() <span class="cf">for</span> v <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">22</span>)}</span>
+<span id="cb8-670"><a href="#cb8-670" aria-label="670"></a><span class="cf">for</span> a, b <span class="kw">in</span> E:</span>
+<span id="cb8-671"><a href="#cb8-671" aria-label="671"></a>    adj[a <span class="op">-</span> <span class="dv">1</span>].add(b <span class="op">-</span> <span class="dv">1</span>)<span class="op">;</span> adj[b <span class="op">-</span> <span class="dv">1</span>].add(a <span class="op">-</span> <span class="dv">1</span>)</span>
+<span id="cb8-672"><a href="#cb8-672" aria-label="672"></a><span class="cf">assert</span> <span class="bu">len</span>(E) <span class="op">==</span> <span class="dv">55</span> <span class="kw">and</span> {<span class="bu">len</span>(s) <span class="cf">for</span> s <span class="kw">in</span> adj.values()} <span class="op">==</span> {<span class="dv">5</span>} <span class="kw">and</span> DPn(<span class="dv">22</span>, adj) <span class="op">==</span> <span class="dv">11</span></span>
+<span id="cb8-673"><a href="#cb8-673" aria-label="673"></a><span class="bu">print</span>(<span class="st">&quot;  F printed: 40 edges; completed (3+j ~ 8+j, 13+j, 18+j): 55 edges, 5-regular, DP = 11&quot;</span>)</span>
+<span id="cb8-674"><a href="#cb8-674" aria-label="674"></a></span>
+<span id="cb8-675"><a href="#cb8-675" aria-label="675"></a></span>
+<span id="cb8-676"><a href="#cb8-676" aria-label="676"></a><span class="kw">def</span> lower(l):</span>
+<span id="cb8-677"><a href="#cb8-677" aria-label="677"></a>    n <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> l<span class="op">;</span> e <span class="op">=</span> l <span class="op">*</span> (l <span class="op">-</span> <span class="dv">1</span>) <span class="op">//</span> <span class="dv">2</span></span>
+<span id="cb8-678"><a href="#cb8-678" aria-label="678"></a>    <span class="cf">return</span> <span class="bu">min</span>(<span class="bu">max</span>(D, D <span class="op">+</span> Fr(<span class="dv">2</span> <span class="op">*</span> e <span class="op">+</span> n <span class="op">-</span> D <span class="op">*</span> D, n)) <span class="cf">for</span> D <span class="kw">in</span> <span class="bu">range</span>((l <span class="op">+</span> <span class="dv">2</span>) <span class="op">//</span> <span class="dv">2</span>, n <span class="op">+</span> <span class="dv">1</span>))</span>
+<span id="cb8-679"><a href="#cb8-679" aria-label="679"></a></span>
+<span id="cb8-680"><a href="#cb8-680" aria-label="680"></a></span>
+<span id="cb8-681"><a href="#cb8-681" aria-label="681"></a><span class="cf">assert</span> math.ceil(lower(<span class="dv">11</span>)) <span class="op">==</span> <span class="dv">11</span></span>
+<span id="cb8-682"><a href="#cb8-682" aria-label="682"></a><span class="cf">for</span> l <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, <span class="dv">400</span>):</span>
+<span id="cb8-683"><a href="#cb8-683" aria-label="683"></a>    <span class="cf">assert</span> lower(l) <span class="op">&gt;=</span> Fr((l <span class="op">+</span> <span class="dv">1</span>) <span class="op">*</span> (<span class="dv">7</span> <span class="op">*</span> l <span class="op">-</span> <span class="dv">1</span>), <span class="dv">8</span> <span class="op">*</span> l)</span>
+<span id="cb8-684"><a href="#cb8-684" aria-label="684"></a><span class="bu">print</span>(<span class="st">&quot;  lower bound DP &gt;= max(D, D + (2e+n-D^2)/n), D = max degree + 1: f(11) &gt;= 11 (so f(11) = 11);&quot;</span></span>
+<span id="cb8-685"><a href="#cb8-685" aria-label="685"></a>      <span class="st">&quot; &gt;= (l+1)(7l-1)/(8l) for l &lt; 400&quot;</span>)</span>
+<span id="cb8-686"><a href="#cb8-686" aria-label="686"></a></span>
+<span id="cb8-687"><a href="#cb8-687" aria-label="687"></a></span>
+<span id="cb8-688"><a href="#cb8-688" aria-label="688"></a><span class="kw">def</span> quartic_dp(q):</span>
+<span id="cb8-689"><a href="#cb8-689" aria-label="689"></a>    Q <span class="op">=</span> {<span class="bu">pow</span>(x, <span class="dv">4</span>, q) <span class="cf">for</span> x <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, q)}</span>
+<span id="cb8-690"><a href="#cb8-690" aria-label="690"></a>    n <span class="op">=</span> q <span class="op">+</span> <span class="dv">1</span><span class="op">;</span> nb <span class="op">=</span> [<span class="dv">0</span>] <span class="op">*</span> n</span>
+<span id="cb8-691"><a href="#cb8-691" aria-label="691"></a>    <span class="cf">for</span> u <span class="kw">in</span> <span class="bu">range</span>(q):</span>
+<span id="cb8-692"><a href="#cb8-692" aria-label="692"></a>        <span class="cf">for</span> s <span class="kw">in</span> Q:</span>
+<span id="cb8-693"><a href="#cb8-693" aria-label="693"></a>            nb[u] <span class="op">|=</span> <span class="dv">1</span> <span class="op">&lt;&lt;</span> ((u <span class="op">+</span> s) <span class="op">%</span> q)</span>
+<span id="cb8-694"><a href="#cb8-694" aria-label="694"></a>    k <span class="op">=</span> (q <span class="op">-</span> <span class="dv">1</span>) <span class="op">//</span> <span class="dv">8</span></span>
+<span id="cb8-695"><a href="#cb8-695" aria-label="695"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(k):</span>
+<span id="cb8-696"><a href="#cb8-696" aria-label="696"></a>        v <span class="op">=</span> (i <span class="op">*</span> q) <span class="op">//</span> k<span class="op">;</span> nb[q] <span class="op">|=</span> <span class="dv">1</span> <span class="op">&lt;&lt;</span> v<span class="op">;</span> nb[v] <span class="op">|=</span> <span class="dv">1</span> <span class="op">&lt;&lt;</span> q</span>
+<span id="cb8-697"><a href="#cb8-697" aria-label="697"></a>    Ecount <span class="op">=</span> <span class="bu">sum</span>(<span class="bu">bin</span>(x).count(<span class="st">&#39;1&#39;</span>) <span class="cf">for</span> x <span class="kw">in</span> nb) <span class="op">//</span> <span class="dv">2</span></span>
+<span id="cb8-698"><a href="#cb8-698" aria-label="698"></a>    N <span class="op">=</span> [nb[v] <span class="op">|</span> (<span class="dv">1</span> <span class="op">&lt;&lt;</span> v) <span class="cf">for</span> v <span class="kw">in</span> <span class="bu">range</span>(n)]</span>
+<span id="cb8-699"><a href="#cb8-699" aria-label="699"></a>    <span class="cf">return</span> n <span class="op">//</span> <span class="dv">2</span>, Ecount, <span class="bu">max</span>(<span class="bu">bin</span>(N[u] <span class="op">|</span> N[v]).count(<span class="st">&#39;1&#39;</span>) <span class="cf">for</span> u, v <span class="kw">in</span> itertools.combinations(<span class="bu">range</span>(n), <span class="dv">2</span>))</span>
+<span id="cb8-700"><a href="#cb8-700" aria-label="700"></a></span>
+<span id="cb8-701"><a href="#cb8-701" aria-label="701"></a></span>
+<span id="cb8-702"><a href="#cb8-702" aria-label="702"></a><span class="cf">for</span> q <span class="kw">in</span> (<span class="dv">137</span>, <span class="dv">241</span>):</span>
+<span id="cb8-703"><a href="#cb8-703" aria-label="703"></a>    l, Ecount, dp <span class="op">=</span> quartic_dp(q)</span>
+<span id="cb8-704"><a href="#cb8-704" aria-label="704"></a>    <span class="cf">assert</span> Ecount <span class="op">==</span> l <span class="op">*</span> (l <span class="op">-</span> <span class="dv">1</span>) <span class="op">//</span> <span class="dv">2</span> <span class="kw">and</span> dp <span class="op">/</span> l <span class="op">&lt;</span> <span class="fl">0.9542</span></span>
+<span id="cb8-705"><a href="#cb8-705" aria-label="705"></a>    <span class="bu">print</span>(<span class="st">&quot;  quartic-residue graph q=</span><span class="sc">%d</span><span class="st"> plus one vertex: 2l=</span><span class="sc">%d</span><span class="st">, C(l,2) edges, DP=</span><span class="sc">%d</span><span class="st">, DP/l=</span><span class="sc">%.3f</span><span class="st"> &lt; .9542&quot;</span> <span class="op">%</span> (q, <span class="dv">2</span> <span class="op">*</span> l, dp, dp <span class="op">/</span> l))</span>
+<span id="cb8-706"><a href="#cb8-706" aria-label="706"></a></span>
+<span id="cb8-707"><a href="#cb8-707" aria-label="707"></a><span class="bu">print</span>(<span class="st">&quot;</span><span class="ch">\n</span><span class="st">PASS: all V-10 checks passed</span><span class="sc">%s</span><span class="st">&quot;</span> <span class="op">%</span> (<span class="st">&quot; (with --slow)&quot;</span> <span class="cf">if</span> SLOW <span class="cf">else</span> <span class="st">&quot;&quot;</span>))</span></code></pre></div></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+
+<script src="../js/site.js" defer></script>
+</body>
+</html>

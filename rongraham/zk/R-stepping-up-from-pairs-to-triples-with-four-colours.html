@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stepping up from pairs to triples with four colours · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-R">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-stepping-up-from-pairs-to-triples-with-four-colours</span></p><h1>Stepping up from pairs to triples with four colours</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1987_04_ramsey_numbers.html">P-1987_04_ramsey_numbers</a></dd></dl><p><strong>Statement.</strong> (Reported in <a class="ref wl-P" href="../papers/P-1987_04_ramsey_numbers.html" title="Numbers in Ramsey Theory">1987_04</a> §4, pp.133–137 [pdf 23–27].) Write <span class="math inline">n\to(\ell)^p_t</span> if every <span class="math inline">t</span>-colouring of the <span class="math inline">p</span>-subsets of an <span class="math inline">n</span>-set has an <span class="math inline">\ell</span>-set all of whose <span class="math inline">p</span>-subsets have one colour, and <span class="math inline">r_p(\ell;t)</span> for the least such <span class="math inline">n</span> (<span class="math inline">r_p(\ell)=r_p(\ell;2)</span>).</p>
+<ul>
+<li><strong>Theorem 4.1</strong> (Erdős–Rado 1952; proof given). <span class="math inline">\mathrm{Log}_{p-1}r_p(\ell)&lt;c_p\ell</span> (<span class="math inline">(p-1)</span>-fold iterated logarithm).</li>
+<li><strong>Theorem 4.2.</strong> <span class="math inline">r_3(\ell)&gt;2^{\frac{\ell^2}6(1+o(1))}</span> (random colouring).</li>
+<li><strong>Theorem 4.3</strong> (stepping-up lemma, Erdős–Hajnal–Rado 1965; stated). If <span class="math inline">n\not\to(\ell)^p_2</span>, <span class="math inline">p\ge3</span>, then <span class="math inline">2^n\not\to(2\ell+p-4)^{p+1}_2</span>. Hence <strong>Theorem 4.4</strong>: <span class="math inline">\mathrm{Log}_{p-2}r_p(\ell)\ge c_p&#39;\ell^2</span>.</li>
+<li><strong>Theorem 4.5</strong> (Hajnal; proof given). If <span class="math inline">n\not\to(\ell)^2_2</span> then <span class="math inline">2^n\not\to(\ell+1)^3_4</span>. Hence <span class="math inline">\log\log r_3(\ell;4)&gt;\frac\ell2\log2</span> for large <span class="math inline">\ell</span> (Corollary 4.6): with four colours the triple numbers are doubly exponential.</li>
+<li>With three colours: <span class="math inline">r_3(\ell;3)&gt;\exp(c\ell^2\log^2\ell)</span> (Erdős–Hajnal, unpublished).</li>
+</ul>
+<p><strong>Proof of Theorem 4.5.</strong> Let <span class="math inline">[n]^2=C_1\cup C_2</span> have no monochromatic <span class="math inline">\ell</span>-set. Order the subsets of <span class="math inline">[n]</span> as binary numbers and let <span class="math inline">\delta(a,b)</span> be the largest element of the symmetric difference. For <span class="math inline">a_1&lt;a_2&lt;a_3</span> put <span class="math inline">\delta_1=\delta(a_1,a_2)</span>, <span class="math inline">\delta_2=\delta(a_2,a_3)</span> (always <span class="math inline">\delta_1\ne\delta_2</span>, and <span class="math inline">\delta(a_1,a_3)=\max(\delta_1,\delta_2)</span>) and colour the triple by the pair (colour of <span class="math inline">\{\delta_1,\delta_2\}</span>; whether <span class="math inline">\delta_1&lt;\delta_2</span>). In a monochromatic <span class="math inline">(\ell+1)</span>-set <span class="math inline">a_1&lt;\dots&lt;a_{\ell+1}</span> the consecutive <span class="math inline">\delta_i</span> are monotone, so <span class="math inline">\delta(a_i,a_{j+1})=\delta_j</span> (or <span class="math inline">\delta_i</span>) and all pairs <span class="math inline">\{\delta_i,\delta_j\}</span> have one colour: a monochromatic <span class="math inline">\ell</span>-set of the original colouring.</p>
+<p><strong>Reader’s check</strong> [reader-computation <code>check_87_04</code>]. From the pentagon colouring of <span class="math inline">K_5</span> (<span class="math inline">5\not\to(3)^2_2</span>) the recipe gives a 4-colouring of the triples of 32 points with no monochromatic 4-set, i.e. <span class="math inline">r_3(4;4)&gt;32</span>.</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1987_04_ramsey_numbers.html" title="Numbers in Ramsey Theory">P-1987_04_ramsey_numbers</a> pp.133–137 [pdf 23–27]</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>poses</code> → <a class="wl wl-Q" href="../zk/Q-is-the-ramsey-number-for-triples-doubly-exponential.html" title="Is the ramsey number for triples doubly exponential">Q-is-the-ramsey-number-for-triples-doubly-exponential</a> — the two-colour case, where the trick of spending colours on the order type of <span class="math inline">(\delta_1,\delta_2)</span> is not available.</li>
+<li><code>analogous-to</code> → <a class="wl wl-T" href="../zk/T-tower-of-categories-trading-rank-for-extra-structure.html" title="Tower of categories trading rank for extra structure">T-tower-of-categories-trading-rank-for-extra-structure</a> — raising the rank of the objects coloured at the cost of one exponential, the mechanism behind every tower bound in the corpus. [reader’s inference]</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1987_04_ramsey_numbers.html">Numbers in Ramsey Theory</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-ramsey-theory.html">Ramsey theory</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">1</span></h3><ul><li><a class="wl wl-R" href="../zk/R-bounds-for-classical-and-graph-ramsey-numbers-reported-in-1987.html">R-bounds-for-classical-and-graph-ramsey-numbers-reported-in-1987</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-is-the-ramsey-number-for-triples-doubly-exponential.html">Q-is-the-ramsey-number-for-triples-doubly-exponential</a></li></ul></div><div class="bl-group"><h3>Persons <span class="muted">1</span></h3><ul><li><a class="wl wl-A" href="../zk/A-hajnal.html">András Hajnal</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-19.html">Batch 19</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is d n asymptotic to two over root six n · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-Q">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="questions.html">Questions</a> · <span class="mono">Q-is-d-n-asymptotic-to-two-over-root-six-n</span></p><h1>Is d n asymptotic to two over root six n</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1967_01_triangle.html">P-1967_01_triangle</a></dd><dt>status</dt><dd>open</dd></dl><p><strong>Statement.</strong> Is <span class="math inline">d_n\sim2/\sqrt{6n}</span> for the unit equilateral triangle (<a class="wl wl-O" href="../zk/O-minimal-diameter-partition-number-d-n.html" title="Minimal diameter partition number d n">O-minimal-diameter-partition-number-d-n</a>)? Is <span class="math inline">d_n&gt;2/\sqrt{6n}</span> for all <span class="math inline">n</span>?</p>
+<blockquote>
+<p>“It might be natural to conjecture that as <span class="math inline">n</span> increases, the sets of an optimal decomposition of <span class="math inline">T</span> tend to look more like regular hexagons of diameter <span class="math inline">d_n</span>. This would give <span class="math inline">d_n\sim2/\sqrt{6n}</span>. However, this conclusion is unwarranted since one notes that there are a continuum of ways to partition the plane into two classes of congruent sets of diameter 1 that their average area is <span class="math inline">\frac12\sqrt6</span> [sic — impossible; the area of the regular hexagon of diameter 1, <span class="math inline">\frac38\sqrt3</span>, must be meant]. An example is shown in Figure 22 … In Figure 23, we compare <span class="math inline">d_n</span> with <span class="math inline">2/\sqrt{6n}</span>. It is tempting to conjecture that <span class="math inline">d_n&gt;2/\sqrt{6n}</span>. If it were true that <span class="math inline">d_n\sim2/\sqrt{6n}</span>, then it would follow that <span class="math inline">d_n\ge2/\sqrt{6n}</span> for all <span class="math inline">n</span>. On the other hand, it is easy to show (by covering <span class="math inline">T</span> with regular hexagons) that <span class="math inline">d_n\le4/\{\sqrt{24n+3}-3\sqrt3\}</span> for all <span class="math inline">n</span>.” (<a class="ref wl-P" href="../papers/P-1967_01_triangle.html" title="On Partitions of an Equilateral Triangle">1967_01</a>, p.407 [pdf 14])</p>
+</blockquote>
+<p><strong>Context.</strong> The hexagon covering gives <span class="math inline">\limsup d_n\sqrt{6n}/2\le1</span>. What is missing is the lower bound: that pieces of diameter <span class="math inline">d</span> tiling a large region have average area at most that of the regular hexagon, <span class="math inline">\frac38\sqrt3\,d^2</span>. The isodiametric inequality only gives <span class="math inline">\frac\pi4d^2</span>, i.e. Lenz’s <span class="math inline">d_n&gt;\sqrt{\sqrt3/(n\pi)}=0.7425/\sqrt n</span> against the conjectured <span class="math inline">0.8165/\sqrt n</span>.</p>
+<p><strong>Reader’s observations.</strong></p>
+<ul>
+<li>[reader’s sketch] Why “<span class="math inline">\sim</span>” implies “<span class="math inline">\ge</span> for all <span class="math inline">n</span>”: <span class="math inline">T</span> scaled by <span class="math inline">k</span> is a union of <span class="math inline">k^2</span> copies of <span class="math inline">T</span>, so <span class="math inline">d_{nk^2}\le d_n/k</span>, i.e. <span class="math inline">d_{nk^2}\sqrt{6nk^2}\le d_n\sqrt{6n}</span>. A single <span class="math inline">n</span> with <span class="math inline">d_n\sqrt{6n}/2&lt;1</span> would keep the ratio below 1 along <span class="math inline">nk^2</span>. So the two forms of the question are equivalent: <span class="math inline">d_n\sim2/\sqrt{6n}</span> <span class="math inline">\iff</span> <span class="math inline">d_n\ge2/\sqrt{6n}</span> for all <span class="math inline">n</span> <span class="math inline">\iff</span> <span class="math inline">\inf_nd_n\sqrt{6n}/2=1</span>.</li>
+<li>[reader-computation] <span class="math inline">d_n\sqrt{6n}/2</span> for <span class="math inline">n\le15</span> (<span class="math inline">n\ne14</span>): minimum 1.063 at <span class="math inline">n=15</span>; never below 1.</li>
+<li>The piece shapes are <em>not</em> claimed to be hexagons even if the asymptotic holds — that is Graham’s point with Figure 22.</li>
+</ul>
+<p><strong>Status note.</strong> Open in the corpus so far; not a claim about today. Watch <code><a class="ref wl-P" href="../papers/P-1975_02_hexagon.html" title="The largest small hexagon">1975_02_hexagon</a></code> (the largest hexagon of unit diameter is not regular [external — verify] — relevant to why the tiling constraint, not the single-piece optimum, must drive any proof).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-1967_01_triangle.html" title="On Partitions of an Equilateral Triangle">P-1967_01_triangle</a> p.407 [pdf 14] — posed</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>uses</code> → <a class="wl wl-O" href="../zk/O-minimal-diameter-partition-number-d-n.html" title="Minimal diameter partition number d n">O-minimal-diameter-partition-number-d-n</a></li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>poses</code> ← <a class="wl wl-P" href="../papers/P-1967_01_triangle.html" title="On Partitions of an Equilateral Triangle">P-1967_01_triangle</a></li>
+<li><code>could-apply-to</code> ← <a class="wl wl-P" href="../papers/P-1967_01_triangle.html" title="On Partitions of an Equilateral Triangle">P-1967_01_triangle</a> — the scaling inequality <span class="math inline">d_{nk^2}\le d_n/k</span> (reader’s).</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">1</span></h3><ul><li><a class="wl wl-P" href="../papers/P-1967_01_triangle.html">On Partitions of an Equilateral Triangle</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-discrete-geometry.html">Discrete and extremal geometry</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-minimal-diameter-partition-number-d-n.html">O-minimal-diameter-partition-number-d-n</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-02.html">Batch 02</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

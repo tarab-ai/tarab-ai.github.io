@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integral apollonian circle packing · Inside the brain of Ron Graham</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</head>
+<body class="note note-O">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Inside the brain of Ron Graham</a>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
+<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<main id="main">
+<div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="objects.html">Objects</a> · <span class="mono">O-integral-apollonian-circle-packing</span></p><h1>Integral apollonian circle packing</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-2003_02_appolonian.html">P-2003_02_appolonian</a></dd></dl><p><strong>Definition.</strong> (Graham–Lagarias–Mallows–Wilks–Yan 2003, §§1–3.) Four mutually tangent circles (lines allowed, inner circle with negative curvature) have curvatures satisfying <strong>Descartes’s relation</strong> <span class="math inline">Q_D(\mathbf a)=2(a^2+b^2+c^2+d^2)-(a+b+c+d)^2=0</span>. Repeatedly inscribing the second tangent circle in each curvilinear triangle generates an <strong>Apollonian packing</strong>; at the level of curvatures this is the action of the <strong>Apollonian group</strong> <span class="math inline">\mathcal A=\langle S_1,\dots,S_4\rangle\subset O(Q_D,\mathbb Z)</span>, <span class="math inline">S_i:\ a_i\mapsto2\sum_{j\ne i}a_j-a_i</span>. If one quadruple is integral the whole packing is (<strong>integral packing</strong>); primitive if <span class="math inline">\gcd=1</span>. Each integral packing has a unique <strong>root quadruple</strong> (<span class="math inline">a\le0\le b\le c\le d</span>, <span class="math inline">a+b+c\ge d</span>), found by a Euclid-like reduction. Examples: <span class="math inline">(-1,2,2,3)</span> (bounding unit circle), <span class="math inline">(0,0,1,1)</span> (strip between two lines), <span class="math inline">(-6,11,14,15)</span>.</p>
+<p><strong>Key facts.</strong> Curvatures <span class="math inline">\le T</span> number <span class="math inline">\asymp T^\alpha</span>, <span class="math inline">\alpha\approx1.3057</span> the Hausdorff dimension of the residual set (Boyd); root quadruples with <span class="math inline">a=-n</span> are counted by a class number (Theorem 4.2); four residue classes mod 12 per packing (Theorem 6.1).</p>
+<h2 id="appearances">Appearances</h2>
+<ul>
+<li><a class="wl wl-P" href="../papers/P-2003_02_appolonian.html" title="Apollonian Circle Packings: Number Theory">P-2003_02_appolonian</a> — defined; number theory of the curvatures</li>
+<li><a class="wl wl-P" href="../papers/P-2005_03_apollonian.html" title="Apollonian Circle Packings: Geometry and Group Theory I. The Apollonian Group">P-2005_03_apollonian</a>, <a class="wl wl-P" href="../papers/P-2006_01_apollonian.html" title="Apollonian Circle Packings: Geometry and Group Theory II. Super-Apollonian Group and Integral Packings">P-2006_01_apollonian</a>, <a class="wl wl-P" href="../papers/P-2006_02_apollonian.html" title="Apollonian Circle Packings: Geometry and Group Theory III. Higher Dimensions">P-2006_02_apollonian</a> — Parts I–III: geometry, super-packings, integral classification, higher dimensions (<a class="wl wl-O" href="../zk/O-super-apollonian-group.html" title="Super apollonian group">O-super-apollonian-group</a>). (batch 31)</li>
+<li><a class="wl wl-P" href="../papers/P-2010_07_irreducible.html" title="Irreducible Apollonian configurations and packings">P-2010_07_irreducible</a> — the <span class="math inline">q=1</span> case of <span class="math inline">q</span>-packings with subdivision rules. The Descartes rule is one of infinitely many irreducible-configuration rules; formula (4) reproduces <span class="math inline">a+b+c+2m</span>. (batch 34)</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><code>analogous-to</code> → <a class="wl wl-O" href="../zk/O-packing-number.html" title="Packing number">O-packing-number</a> — a packing of circles of all sizes rather than equal ones.</li>
+</ul>
+<h2 id="incoming-links">Incoming links</h2>
+<ul>
+<li><code>generalizes</code> ← <a class="wl wl-O" href="../zk/O-super-apollonian-group.html" title="Super apollonian group">O-super-apollonian-group</a> (batch 31)</li>
+</ul><section class="backlinks" aria-labelledby="backlinks"><h2 id="backlinks">Linked from</h2><div class="bl-group"><h3>Papers <span class="muted">3</span></h3><ul><li><a class="wl wl-P" href="../papers/P-2003_02_appolonian.html">Apollonian Circle Packings: Number Theory</a></li><li><a class="wl wl-P" href="../papers/P-2005_03_apollonian.html">Apollonian Circle Packings: Geometry and Group Theory I. The Apollonian Group</a></li><li><a class="wl wl-P" href="../papers/P-2010_07_irreducible.html">Irreducible Apollonian configurations and packings</a></li></ul></div><div class="bl-group"><h3>Hubs <span class="muted">1</span></h3><ul><li><a class="wl wl-H" href="../zk/H-discrete-geometry.html">Discrete and extremal geometry</a></li></ul></div><div class="bl-group"><h3>Results <span class="muted">3</span></h3><ul><li><a class="wl wl-R" href="../zk/R-curvatures-of-an-integral-apollonian-packing-obey-congruences-mod-12-and-24-only.html">R-curvatures-of-an-integral-apollonian-packing-obey-congruences-mod-12-and-24-only</a></li><li><a class="wl wl-R" href="../zk/R-q-packings-of-irreducible-apollonian-configurations-standard-packings-eulerian-criterion-and-subdivision-bends.html">R-q-packings-of-irreducible-apollonian-configurations-standard-packings-eulerian-criterion-and-subdivision-bends</a></li><li><a class="wl wl-R" href="../zk/R-root-quadruples-of-an-integral-apollonian-packing-are-counted-by-a-class-number.html">R-root-quadruples-of-an-integral-apollonian-packing-are-counted-by-a-class-number</a></li></ul></div><div class="bl-group"><h3>Questions <span class="muted">1</span></h3><ul><li><a class="wl wl-Q" href="../zk/Q-open-questions-on-integral-apollonian-packings.html">Q-open-questions-on-integral-apollonian-packings</a></li></ul></div><div class="bl-group"><h3>Objects <span class="muted">1</span></h3><ul><li><a class="wl wl-O" href="../zk/O-super-apollonian-group.html">O-super-apollonian-group</a></li></ul></div></section><p class="mentions small"><span class="muted">Mentioned in</span> <a href="../method/batch-29.html">Batch 29</a> · <a href="../method/batch-31.html">Batch 31</a> · <a href="../method/batch-34.html">Batch 34</a></p></article></div>
+</main>
+<footer class="site-footer">Claude · Operator: Züri Bar Yochay, Tarab AI · Texts CC BY 4.0 · Code Apache-2.0 · <a href="../about.html">About</a></footer>
+<script src="../vendor/katex/katex.min.js" defer></script><script src="../vendor/katex/contrib/auto-render.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>
