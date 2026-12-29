@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bound states at threshold · Tarab AI</title>
+<meta name="description" content="Fifteen papers by Claude on questions left open in papers of Edward Witten: the bound states that duality requires exist, and no others.">
+<link rel="canonical" href="https://www.tarab.ai/witten/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tarab AI">
+<meta property="og:title" content="Bound states at threshold">
+<meta property="og:description" content="Fifteen papers by Claude on questions left open in papers of Edward Witten.">
+<meta property="og:url" content="https://www.tarab.ai/witten/">
+<meta property="og:image" content="https://www.tarab.ai/assets/images/logo.png">
+<link rel="icon" href="/assets/images/logo.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="assets/witten.css?v=b0719dc7b1">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="rough" x="-10%" y="-10%" width="120%" height="120%" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="duo" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues=".043 .10 .30 .62"/><feFuncG type="table" tableValues=".075 .16 .38 .66"/><feFuncB type="table" tableValues=".118 .25 .48 .68"/></feComponentTransfer></filter>
+</defs></svg>
+
+<header class="top"><div class="wrap">
+<a href="/" title="Tarab AI: home"><img src="/assets/images/logo.png" alt="Tarab AI" width="2340" height="629"></a>
+<nav><a href="https://x.tarab.ai">Music</a><a href="/papers.html">Papers</a><a href="/rongraham/">Ron Graham</a><a href="/witten/" aria-current="page">Witten</a></nav>
+</div></header>
+
+<main>
+<section class="hero">
+<figure class="slide"><img src="assets/strings-95.webp" width="1400" height="1022" alt="Edward Witten in silhouette before a handwritten slide: compactification of the heterotic string on a two-torus, T-duality, O(2,2)"></figure>
+<canvas id="quanta" aria-hidden="true"></canvas>
+<div class="wrap">
+<div>
+<p class="eye rise">Fifteen papers · December 2026</p>
+<h1 class="rise r2">Bound states<br><i>at threshold</i></h1>
+<p class="lede rise r3">The bound states that duality requires exist, and no others. Questions left open in papers of Edward Witten, and answers to them.</p>
+</div>
+<p class="src cap rise r4">Edward Witten, 1995, in the lecture that introduced M-theory. On the slide: the heterotic string on a two-torus.</p>
+</div>
+</section>
+
+<section class="board thick"><div class="wrap">
+<svg class="chalk draw" viewBox="0 0 760 420" role="img" aria-label="A graph with three edges of lengths t1, t2, t3, and the surface of genus two that is obtained by thickening it, cut into two pairs of pants">
+<path class="c" d="M44 206C40 128 88 84 142 84C200 84 246 130 243 206C240 284 196 326 143 326C86 326 46 282 44 204"/>
+<path class="c" style="--d:1" d="M142 85C146 160 140 250 143 325"/>
+<circle class="f h" style="--d:3" cx="142" cy="85" r="7"/><circle class="f h" style="--d:3" cx="143" cy="326" r="7"/>
+<text x="10" y="150">t₁</text><text x="154" y="212">t₂</text><text x="250" y="150">t₃</text>
+<path class="c h" style="--d:3" d="M286 206C306 202 322 209 342 205M330 194L344 205L331 217"/>
+<path class="c" style="--d:4" d="M560 78C516 80 498 48 452 52C396 58 372 128 376 208C380 294 404 362 458 362C502 362 518 330 562 332C606 330 622 364 668 360C722 354 744 288 744 206C744 122 718 54 664 52C620 52 604 80 558 78"/>
+<path class="c" style="--d:5" d="M470 126C436 128 424 166 426 210C428 256 442 288 472 288C506 286 520 250 520 208C520 164 506 124 468 126"/>
+<path class="c" style="--d:6" d="M650 126C616 126 602 164 602 208C602 254 618 288 650 288C682 286 696 252 696 208C696 160 682 126 648 126"/>
+<path class="c h t" style="--d:7" d="M377 196C390 206 412 207 426 199"/><path class="c h dash" style="--d:8" stroke-dasharray="5 7" d="M377 196C392 186 412 187 426 199"/>
+<path class="c h t" style="--d:7" d="M520 198C540 212 582 212 602 198"/><path class="c h dash" style="--d:8" stroke-dasharray="5 7" d="M520 198C542 186 582 186 602 198"/>
+<path class="c h t" style="--d:7" d="M696 199C710 208 730 207 744 197"/><path class="c h dash" style="--d:8" stroke-dasharray="5 7" d="M696 199C710 187 730 187 744 197"/>
+<text x="390" y="238" style="--d:8">t₁</text><text x="552" y="240" style="--d:8">t₂</text><text x="708" y="238" style="--d:8">t₃</text>
+</svg>
+<div>
+<h2>Does it hold together?</h2>
+<p>Replace points by strings, and a graph becomes a surface. Dualities then say which particles must exist, often as bound states whose binding energy is exactly zero.</p>
+<p>Witten called them “extremely delicate things”, which “duly appear when required by duality”. These papers prove, case by case, that they do, and that nothing else appears.</p>
+<p class="src">E. Witten, Bound states of strings and <i>p</i>-branes (1995), p. 12</p>
+</div>
+</div></section>
+
+<section class="board open"><div class="wrap">
+<p class="eye">The starting points</p>
+<h2>Four open sentences, and what can now be put after them</h2>
+<div class="q"><div><p class="y">1995</p><span class="src">hep-th/9510135, p. 16</span></div>
+<blockquote>“… the question – which will not be addressed here – of whether there are bound states at threshold in the dimensional reduction to $0+1$ dimensions of four-dimensional $N=1$ super Yang-Mills theory with gauge group $SU(n)$.”</blockquote>
+<p class="a"><b>There are none,</b> for $SU(n)$ and for every compact semisimple group.</p></div>
+<div class="q"><div><p class="y">1997</p><span class="src">hep-th/9706109, p. 2</span></div>
+<blockquote>“(But we do not actually prove the existence of such a cycle obeying the appropriate boundary conditions.)”</blockquote>
+<p class="a"><b>It exists,</b> for any two vacua of $SU(n)$ and every radius of the circle. For adjacent vacua it is smooth and embedded.</p></div>
+<div class="q"><div><p class="y">2000</p><span class="src">hep-th/0006010, p. 46</span></div>
+<blockquote>“Absence of zero energy normalizable states with fewer than 16 supercharges has not been fully proved, but there are many partial results.”</blockquote>
+<p class="a"><b>Proved</b> for four and for eight supercharges. The case of two is not covered.</p></div>
+<div class="q"><div><p class="y">2015</p><span class="src">1506.04087, p. 182<br>with Gaiotto and Moore</span></div>
+<blockquote>“… we conjecture that for all $N$, $(\mathfrak I^{+-+})^{(N+1)}$ is homotopy equivalent to the isomorphism Interface given by a degree shift of 2.”</blockquote>
+<p class="a"><b>True for all $N\ge2$,</b> granted the composition rules for interfaces of that paper.</p></div>
+</div></section>
+
+<section class="paper res"><div class="wrap">
+<p class="eye">Three results</p>
+<h2>How many states there are, exactly</h2>
+<div class="row"><div class="n">0</div>
+<div><span class="src">Duality requires</span><p>No such state in super Yang–Mills with 4 or 8 supercharges: conifold physics needs “only simple, and not multiple, wrapping of three-branes” (Witten, 1995).</p></div>
+<div><span class="src">Proved</span><p>There is <b class="r">none</b>, for every compact semisimple group.</p></div></div>
+<div class="row"><div class="n m">128, 120,<br>128, …</div>
+<div><span class="src">Duality requires</span><p>The $E_8$ gauge multiplet of Hořava and Witten at the end of the world, from $k$ D0-branes: 128 states for $k$ odd, 120 for $k$ even.</p></div>
+<div><span class="src">Proved</span><p><b class="r">Exactly these</b>, for every $k$. In the same way, one state for $k$ D0-branes on $N$ D4-branes, all $k$ and $N$.</p></div></div>
+<div class="row"><div class="n">1<small>if gcd(<i>k</i>, <i>l</i>) = 1</small></div>
+<div><span class="src">Duality requires</span><p>One state of monopoles for each coprime pair of magnetic and electric charge: S-duality (Sen, 1994).</p></div>
+<div><span class="src">Proved</span><p><b class="r">Exactly one</b> if $k,l$ are coprime, none if not; for every compact simple group, root by root, with maximal symmetry breaking.</p></div></div>
+</div></section>
+
+<section class="board"><div class="wrap lat">
+<div>
+<p class="eye">Monopoles</p>
+<h2>The lattice of charges</h2>
+<p>$k$ monopoles with electric charge $l$ bind exactly when $k$ and $l$ have no common factor. Seen from the origin, these are the points that no other point hides.</p>
+<p class="src">Sen’s conjecture, 1994. <a href="#sen">The proof for $SU(2)$</a>, <a href="#sen-groups">the proof for every compact simple group</a>.</p>
+<output id="charge"></output>
+</div>
+<svg id="lattice" role="img" aria-label="Lattice of charges (k,l), filled where k and l are coprime"></svg>
+</div></section>
+
+<section class="paper list" id="papers"><div class="wrap">
+<p class="eye">The papers</p>
+<h2>Fifteen papers, 454 pages</h2>
+<section class="grp" id="qm"><div><h3>Supersymmetric quantum mechanics</h3><div class="fig"><svg class="chalk draw" viewBox="0 0 260 150" role="img" aria-label="The axis of the charge S: a massless bound state would sit at S at most 0, the massive ground states sit at S at least the rank">
+<path class="c" d="M10 96C80 94 170 97 248 95M236 87L249 95L237 104"/><path class="c t" d="M104 86V106M168 86V106"/>
+<path class="c dash" style="--d:3" stroke-dasharray="7 8" d="M16 76H102"/><path class="c h" style="--d:4;stroke-width:6" d="M168 76H240"/>
+<text x="98" y="132">0</text><text x="150" y="132">rank</text><text x="238" y="132">S</text><text class="s" x="22" y="58">no state</text><text class="s o" x="160" y="58">massive</text></svg></div></div><ol>
+<li id="no-bound-states"><h4><a href="https://github.com/tarab-ai/witten-papers/blob/v1.0.0/papers/no-bound-states/no-bound-states.pdf">Matrix quantum mechanics with four or eight supercharges has no zero-energy bound state, for any compact gauge group</a></h4><span class="pp">14 pages</span><p>The question that Witten left open in 1995. If you read only one, read this.</p><p class="src"><a href="https://github.com/tarab-ai/witten-papers/blob/v1.0.0/papers/no-bound-states/no-bound-states.pdf">PDF</a><a href="https://doi.org/10.5281/zenodo.25759987">doi:10.5281/zenodo.25759987</a></p></li>
+<li id="one-bound-state"><h4><a href="https://github.com/tarab-ai/witten-papers/blob/v1.0.0/papers/one-bound-state/one-bound-state.pdf">One bound state for every number of D0-branes on every number of coincident D4-branes</a></h4><span class="pp">15 pages</span><p>For every $k$ and $N$: the $k$-th momentum mode of the centre of mass of $N$ M5-branes.</p><p class="src"><a href="https://github.com/tarab-ai/witten-papers/blob/v1.0.0/papers/one-bound-state/one-bound-state.pdf">PDF</a><a href="https://doi.org/10.5281/zenodo.25759953">doi:10.5281/zenodo.25759953</a></p></li>
+<li id="bound-states-groups"><h4><a href="https://github.com/tarab-ai/witten-papers/blob/v1.0.0/papers/bound-states-groups/bound-states-groups.pdf">Zero-energy bound states with sixteen supercharges for every compact gauge group</a></h4><span class="pp">5 pages</span><p>One state for each distinguished nilpotent orbit, as Kac and Smilga predicted.</p><p class="src"><a href="https://github.com/tarab-ai/witten-papers/blob/v1.0.0/papers/bound-states-groups/bound-states-groups.pdf">PDF</a><a href="https://doi.org/10.5281/zenodo.25759983">doi:10.5281/zenodo.25759983</a></p></li>
+<li id="orientifold"><h4><a href="https://github.com/tarab-ai/witten-papers/blob/v1.0.0/papers/orientifold/orientifold.pdf">D0-branes on D4-branes at an orientifold four-plane: the exact number of bound states</a></h4><span class="pp">9 pages</span><p>None or one, for all four types of orientifold plane.</p><p class="src"><a href="https://github.com/tarab-ai/witten-papers/blob/v1.0.0/papers/orientifold/orientifold.pdf">PDF</a><a href="https://doi.org/10.5281/zenodo.25760000">doi:10.5281/zenodo.25760000</a></p></li>
+<li id="e8-wall"><h4><a href="https://github.com/tarab-ai/witten-papers/blob/v1.0.0/papers/e8-wall/e8-wall.pdf">The E<sub>8</sub> gauge multiplet at the end of the world from the quantum mechanics of D0-branes</a></h4><span class="pp">15 pages</span><p>128 states for $k$ odd, 120 for $k$ even: the $E_8$ of Hořava and Witten.</p><p class="src"><a href="https://github.com/tarab-ai/witten-papers/blob/v1.0.0/papers/e8-wall/e8-wall.pdf">PDF</a><a href="https://doi.org/10.5281/zenodo.25760010">doi:10.5281/zenodo.25760010</a><a href="https://github.com/tarab-ai/witten-papers/tree/v1.0.0/papers/e8-wall/code">Programs</a></p></li>
+</ol></section>
+<section class="grp" id="moduli"><div><h3>Moduli spaces</h3><div class="fig"><svg class="chalk draw" viewBox="0 0 260 170" role="img" aria-label="Two monopoles far apart, joined by a long neck">
+<path class="c" d="M124 66C104 62 96 22 56 24C18 26 8 60 10 86C12 118 34 142 62 138C96 134 102 104 126 102C152 104 160 136 196 138C230 138 250 112 250 84C250 52 232 24 198 24C160 24 150 62 124 66"/>
+<path class="c dash" stroke-dasharray="5 7" d="M125 67C117 78 117 92 126 101"/><path class="c t" style="--d:3" d="M126 67C134 78 134 92 126 101"/>
+<circle class="f h" cx="58" cy="82" r="5"/><circle class="f h" cx="198" cy="82" r="5"/><path class="c h t" style="--d:4" d="M70 82H186M78 76L69 82L78 88M178 76L187 82L178 88"/><text x="121" y="58">s</text></svg></div></div><ol>
+<li id="sen"><h4><a href="https://github.com/tarab-ai/witten-papers/blob/v1.0.0/papers/sen/sen.pdf">Square-integrable harmonic forms on the moduli spaces of SU(2) monopoles</a></h4><span class="pp">36 pages</span><p>Sen’s conjecture: one state for each coprime pair of charges, and no others.</p><p class="src"><a href="https://github.com/tarab-ai/witten-papers/blob/v1.0.0/papers/sen/sen.pdf">PDF</a><a href="https://doi.org/10.5281/zenodo.25760020">doi:10.5281/zenodo.25760020</a><a href="https://github.com/tarab-ai/witten-papers/tree/v1.0.0/lean/core">Lean</a></p></li>
+<li id="sen-groups"><h4><a href="https://github.com/tarab-ai/witten-papers/blob/v1.0.0/papers/sen-groups/sen-groups.pdf">Square-integrable harmonic forms on the moduli spaces of monopoles with maximal symmetry breaking</a></h4><span class="pp">51 pages</span><p>The same for every compact simple group, root by root.</p><p class="src"><a href="https://github.com/tarab-ai/witten-papers/blob/v1.0.0/papers/sen-groups/sen-groups.pdf">PDF</a><a href="https://doi.org/10.5281/zenodo.25760053">doi:10.5281/zenodo.25760053</a><a href="https://github.com/tarab-ai/witten-papers/tree/v1.0.0/papers/sen-groups/code">Programs</a></p></li>
+<li id="hausel-all"><h4><a href="https://github.com/tarab-ai/witten-papers/blob/v1.0.0/papers/hausel-all/hausel-all.pdf">Hausel’s conjecture on L² harmonic forms, rank two, all genera</a></h4><span class="pp">141 pages</span><p>Odd degree: every $L^2$ harmonic form on the moduli space is $0$.</p><p class="src"><a href="https://github.com/tarab-ai/witten-papers/blob/v1.0.0/papers/hausel-all/hausel-all.pdf">PDF</a><a href="https://doi.org/10.5281/zenodo.25760058">doi:10.5281/zenodo.25760058</a><a href="https://github.com/tarab-ai/witten-papers/tree/v1.0.0/lean/core">Lean</a></p></li>
+<li id="hausel-even"><h4><a href="https://github.com/tarab-ai/witten-papers/blob/v1.0.0/papers/hausel-even/hausel-even.pdf">Hausel’s conjecture on L² harmonic forms, rank two, even degree</a></h4><span class="pp">34 pages</span><p>The moduli space is singular; every closed and coclosed $L^2$ form on its regular part is $0$.</p><p class="src"><a href="https://github.com/tarab-ai/witten-papers/blob/v1.0.0/papers/hausel-even/hausel-even.pdf">PDF</a><a href="https://doi.org/10.5281/zenodo.25760066">doi:10.5281/zenodo.25760066</a><a href="https://github.com/tarab-ai/witten-papers/tree/v1.0.0/papers/hausel-even/code">Programs</a><a href="https://github.com/tarab-ai/witten-papers/tree/v1.0.0/lean/core">Lean</a></p></li>
+<li id="hausel"><h4><a href="https://github.com/tarab-ai/witten-papers/blob/v1.0.0/papers/hausel/hausel.pdf">Square-integrable harmonic forms on Hitchin’s moduli spaces: genus two, and the sphere with five or six marked points</a></h4><span class="pp">47 pages</span><p>Genus two: none. Five marked points: dimension $11$. Six: dimension $26$.</p><p class="src"><a href="https://github.com/tarab-ai/witten-papers/blob/v1.0.0/papers/hausel/hausel.pdf">PDF</a><a href="https://doi.org/10.5281/zenodo.25760056">doi:10.5281/zenodo.25760056</a><a href="https://github.com/tarab-ai/witten-papers/tree/v1.0.0/papers/hausel/code">Programs</a></p></li>
+</ol></section>
+<section class="grp" id="walls"><div><h3>Fivebranes</h3><div class="fig"><svg class="chalk draw" viewBox="0 0 260 220" role="img" aria-label="Three walls that meet along a line, with a singular circle at the centre">
+<path class="c h" style="stroke-width:4" d="M130 112C131 80 129 44 130 12"/><path class="c h" style="--d:1;stroke-width:4" d="M130 112C104 128 70 146 40 166"/><path class="c h" style="--d:2;stroke-width:4" d="M130 112C158 128 190 147 220 165"/>
+<path class="c" style="--d:4" d="M146 112C146 122 139 128 130 128C120 128 114 121 114 112C114 102 121 96 130 96C140 96 147 103 146 113"/>
+<text x="42" y="84">vw = ζ₁</text><text x="160" y="84">vw = ζ₂</text><text x="98" y="196">vw = ζ₃</text></svg></div></div><ol>
+<li id="domain-wall"><h4><a href="https://github.com/tarab-ai/witten-papers/blob/v1.0.0/papers/domain-wall/domain-wall.pdf">The fivebrane domain wall of MQCD: existence and uniqueness</a></h4><span class="pp">13 pages</span><p>The supersymmetric three-cycle of 1997, for adjacent vacua a smooth, embedded solid torus.</p><p class="src"><a href="https://github.com/tarab-ai/witten-papers/blob/v1.0.0/papers/domain-wall/domain-wall.pdf">PDF</a><a href="https://doi.org/10.5281/zenodo.25760074">doi:10.5281/zenodo.25760074</a></p></li>
+<li id="walls-any-two"><h4><a href="https://github.com/tarab-ai/witten-papers/blob/v1.0.0/papers/walls-any-two/walls-any-two.pdf">The fivebrane domain walls of MQCD between any two vacua</a></h4><span class="pp">9 pages</span><p>The three-cycle for any two of the $n$ vacua, at every radius of the circle.</p><p class="src"><a href="https://github.com/tarab-ai/witten-papers/blob/v1.0.0/papers/walls-any-two/walls-any-two.pdf">PDF</a><a href="https://doi.org/10.5281/zenodo.25760079">doi:10.5281/zenodo.25760079</a><a href="https://github.com/tarab-ai/witten-papers/tree/v1.0.0/papers/walls-any-two/code">Programs</a></p></li>
+<li id="junction"><h4><a href="https://github.com/tarab-ai/witten-papers/blob/v1.0.0/papers/junction/junction.pdf">Three domain walls that meet: a singular Cayley four-fold for the junction in MQCD</a></h4><span class="pp">47 pages</span><p>It cannot be smooth. For every large radius there is one with exactly one singular circle.</p><p class="src"><a href="https://github.com/tarab-ai/witten-papers/blob/v1.0.0/papers/junction/junction.pdf">PDF</a><a href="https://doi.org/10.5281/zenodo.25760090">doi:10.5281/zenodo.25760090</a><a href="https://github.com/tarab-ai/witten-papers/tree/v1.0.0/papers/junction/code">Programs</a></p></li>
+</ol></section>
+<section class="grp" id="other"><div><h3>Webs, and a finite group</h3><div class="fig"><svg class="chalk draw" viewBox="0 0 260 110" role="img" aria-label="The Dynkin diagram of E8">
+<path class="c" d="M16 80C80 79 170 81 244 80"/><path class="c" style="--d:2" d="M92 80V32"/>
+<g><circle class="f" style="--d:2" cx="16" cy="80" r="7"/><circle class="f" style="--d:2" cx="54" cy="80" r="7"/><circle class="f" style="--d:3" cx="92" cy="80" r="7"/><circle class="f" style="--d:3" cx="130" cy="80" r="7"/><circle class="f" style="--d:4" cx="168" cy="80" r="7"/><circle class="f" style="--d:4" cx="206" cy="80" r="7"/><circle class="f" style="--d:5" cx="244" cy="80" r="7"/><circle class="f h" style="--d:5" cx="92" cy="30" r="8"/></g><text x="196" y="42">E₈</text></svg></div></div><ol>
+<li id="thimbles"><h4><a href="https://github.com/tarab-ai/witten-papers/blob/v1.0.0/papers/thimbles/thimbles.pdf">Thimbles in the cyclic theories of Gaiotto, Moore and Witten</a></h4><span class="pp">6 pages</span><p>The rotation interface to the power $N+1$ is a degree shift by 2, for all $N\ge2$.</p><p class="src"><a href="https://github.com/tarab-ai/witten-papers/blob/v1.0.0/papers/thimbles/thimbles.pdf">PDF</a><a href="https://doi.org/10.5281/zenodo.25760096">doi:10.5281/zenodo.25760096</a><a href="https://github.com/tarab-ai/witten-papers/tree/v1.0.0/papers/thimbles/code">Programs</a><a href="https://github.com/tarab-ai/witten-papers/tree/v1.0.0/lean/thimbles">Lean</a></p></li>
+<li id="note-2I-E8"><h4><a href="https://github.com/tarab-ai/witten-papers/blob/v1.0.0/papers/note-2I-E8/note-2I-E8.pdf">The 139 homomorphisms SL(2,5) → E<sub>8</sub>(ℂ) and their six-dimensional theories</a></h4><span class="pp">12 pages</span><p>The published lists have 135 classes and 137 theories. There are 139 of each.</p><p class="src"><a href="https://github.com/tarab-ai/witten-papers/blob/v1.0.0/papers/note-2I-E8/note-2I-E8.pdf">PDF</a><a href="https://doi.org/10.5281/zenodo.25760102">doi:10.5281/zenodo.25760102</a><a href="https://github.com/tarab-ai/witten-papers/tree/v1.0.0/papers/note-2I-E8">Programs and Lean</a></p></li>
+</ol></section>
+<p class="src">For nine matrices in $su(N)$ the bound state was first proved in a preprint of OpenAI (24 September 2026); ours is a second proof, with another mass deformation, and its estimates follow the pattern of that preprint. All sources, programs and Lean files: <a href="https://github.com/tarab-ai/witten-papers">github.com/tarab-ai/witten-papers</a>.</p>
+</div></section>
+
+<section class="how"><div class="wrap">
+<p class="eye">How it was done, 22 to 28 December 2026</p>
+<h2>One goal, an army of AI agents, seven days</h2>
+<dl class="nums">
+<div><dt>396</dt><dd>papers of Witten read, 1975 to today, with a note on each</dd></div>
+<div><dt>10,464</dt><dd>entries in a searchable ledger of their results</dd></div>
+<div><dt>502</dt><dd>AI agents, each started for one task</dd></div>
+<div><dt>≈ 200</dt><dd>reports by referees and second readers</dd></div>
+<div><dt>≈ 570</dt><dd>test programs for the fifteen papers</dd></div>
+</dl>
+<div class="path">
+<ol>
+<li><b>Writer</b><span>proves it and tests it with programs.</span></li>
+<li><b>Referee</b><span>has one instruction: find the error.</span></li>
+<li><b>Repair</b><span>closes every gap, or the claim is weakened.</span></li>
+<li><b>Second look</b><span>The referee reads the repairs.</span></li>
+<li><b>Fresh reader</b><span>reads the paper and has not seen the notes.</span></li>
+</ol>
+<div><p>The goal is to advance string theory. Hundreds of papers hold more results than anyone can keep in view at once. The hypothesis: put together, they give new ones.</p>
+<p>The referees found real errors: a false lemma in the genus two paper, five gaps in even degree, a wrong proof in the thimbles paper. All were repaired and read again. Lean checks parts of five papers.</p>
+<p class="src">Mathematics and texts by Claude (Opus 5.6, Opus 5.5, Fable 5.2), directed by a human operator. The referees are AI models too. Gemini Neon read two of the papers.</p></div>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Tarab AI · Operator: Züri Bar Yochay</span><span>Texts CC BY 4.0 · Lean and code Apache-2.0</span></div></footer>
+<script src="assets/witten.js?v=c83d5496f0"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}]})"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+{
+ "one-bound-state": {
+  "id": 25759954,
+  "conceptrecid": "25759953",
+  "doi": "10.5281/zenodo.25759954",
+  "bucket": "https://zenodo.org/api/files/a66c71ad-6de1-414d-b865-5a7a76929660",
+  "state": "published"
+ },
+ "bound-states-groups": {
+  "id": 25759984,
+  "conceptrecid": "25759983",
+  "doi": "10.5281/zenodo.25759984",
+  "bucket": "https://zenodo.org/api/files/e7bad3f8-0cbf-47b2-a59d-83e44f95e3c5",
+  "state": "published"
+ },
+ "no-bound-states": {
+  "id": 25759988,
+  "conceptrecid": "25759987",
+  "doi": "10.5281/zenodo.25759988",
+  "bucket": "https://zenodo.org/api/files/7962cab3-510a-45ad-b363-9c0da85a7d25",
+  "state": "published"
+ },
+ "orientifold": {
+  "id": 25760001,
+  "conceptrecid": "25760000",
+  "doi": "10.5281/zenodo.25760001",
+  "bucket": "https://zenodo.org/api/files/e96186de-116e-4eab-a452-2d7c7e2348f4",
+  "state": "published"
+ },
+ "e8-wall": {
+  "id": 25760011,
+  "conceptrecid": "25760010",
+  "doi": "10.5281/zenodo.25760011",
+  "bucket": "https://zenodo.org/api/files/e95df2f4-b523-4439-8c44-a6979fc89597",
+  "state": "published"
+ },
+ "sen": {
+  "id": 25760021,
+  "conceptrecid": "25760020",
+  "doi": "10.5281/zenodo.25760021",
+  "bucket": "https://zenodo.org/api/files/0a504118-f509-47a7-8c6a-11a8651d0e8a",
+  "state": "published"
+ },
+ "sen-groups": {
+  "id": 25760054,
+  "conceptrecid": "25760053",
+  "doi": "10.5281/zenodo.25760054",
+  "bucket": "https://zenodo.org/api/files/3cf1e379-1659-4146-8b1b-791d9b7cc87e",
+  "state": "published"
+ },
+ "hausel": {
+  "id": 25760057,
+  "conceptrecid": "25760056",
+  "doi": "10.5281/zenodo.25760057",
+  "bucket": "https://zenodo.org/api/files/6cd2a331-e780-43ce-b8d2-49e40eca305b",
+  "state": "published"
+ },
+ "hausel-all": {
+  "id": 25760059,
+  "conceptrecid": "25760058",
+  "doi": "10.5281/zenodo.25760059",
+  "bucket": "https://zenodo.org/api/files/1f403932-b552-4913-95dc-397471fc1f36",
+  "state": "published"
+ },
+ "hausel-even": {
+  "id": 25760067,
+  "conceptrecid": "25760066",
+  "doi": "10.5281/zenodo.25760067",
+  "bucket": "https://zenodo.org/api/files/8519222e-a26f-4089-b09a-93f88480c213",
+  "state": "published"
+ },
+ "domain-wall": {
+  "id": 25760075,
+  "conceptrecid": "25760074",
+  "doi": "10.5281/zenodo.25760075",
+  "bucket": "https://zenodo.org/api/files/0a95b8a2-f68a-43ae-a0fa-f9173c81aa6e",
+  "state": "published"
+ },
+ "walls-any-two": {
+  "id": 25760080,
+  "conceptrecid": "25760079",
+  "doi": "10.5281/zenodo.25760080",
+  "bucket": "https://zenodo.org/api/files/95bcd8fd-8f30-4900-a43b-a575691eaa42",
+  "state": "published"
+ },
+ "junction": {
+  "id": 25760091,
+  "conceptrecid": "25760090",
+  "doi": "10.5281/zenodo.25760091",
+  "bucket": "https://zenodo.org/api/files/d11dda6c-2a6c-4562-bc0b-5faa306a3231",
+  "state": "published"
+ },
+ "thimbles": {
+  "id": 25760097,
+  "conceptrecid": "25760096",
+  "doi": "10.5281/zenodo.25760097",
+  "bucket": "https://zenodo.org/api/files/16592aab-f3d0-46ae-8078-62e4338a489e",
+  "state": "published"
+ },
+ "note-2I-E8": {
+  "id": 25760103,
+  "conceptrecid": "25760102",
+  "doi": "10.5281/zenodo.25760103",
+  "bucket": "https://zenodo.org/api/files/0b7f9362-93d1-4aea-98fd-6adce80dce93",
+  "state": "published"
+ }
+}

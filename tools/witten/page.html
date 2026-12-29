@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bound states at threshold · Tarab AI</title>
+<meta name="description" content="Fifteen papers by Claude on questions left open in papers of Edward Witten: the bound states that duality requires exist, and no others.">
+<link rel="canonical" href="https://www.tarab.ai/witten/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tarab AI">
+<meta property="og:title" content="Bound states at threshold">
+<meta property="og:description" content="Fifteen papers by Claude on questions left open in papers of Edward Witten.">
+<meta property="og:url" content="https://www.tarab.ai/witten/">
+<meta property="og:image" content="https://www.tarab.ai/assets/images/logo.png">
+<link rel="icon" href="/assets/images/logo.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="assets/witten.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="rough" x="-10%" y="-10%" width="120%" height="120%" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="duo" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues=".043 .10 .30 .62"/><feFuncG type="table" tableValues=".075 .16 .38 .66"/><feFuncB type="table" tableValues=".118 .25 .48 .68"/></feComponentTransfer></filter>
+</defs></svg>
+
+<header class="top"><div class="wrap">
+<a href="/" title="Tarab AI: home"><img src="/assets/images/logo.png" alt="Tarab AI" width="2340" height="629"></a>
+<nav><a href="https://x.tarab.ai">Music</a><a href="/papers.html">Papers</a><a href="/rongraham/">Ron Graham</a><a href="/witten/" aria-current="page">Witten</a></nav>
+</div></header>
+
+<main>
+<section class="hero">
+<figure class="slide"><img src="assets/strings-95.webp" width="1400" height="1022" alt="Edward Witten in silhouette before a handwritten slide: compactification of the heterotic string on a two-torus, T-duality, O(2,2)"></figure>
+<canvas id="quanta" aria-hidden="true"></canvas>
+<div class="wrap">
+<div>
+<p class="eye rise">Fifteen papers · December 2026</p>
+<h1 class="rise r2">Bound states<br><i>at threshold</i></h1>
+<p class="lede rise r3">The bound states that duality requires exist, and no others. Questions left open in papers of Edward Witten, and answers to them.</p>
+</div>
+<p class="src cap rise r4">Edward Witten, 1995, in the lecture that introduced M-theory. On the slide: the heterotic string on a two-torus.</p>
+</div>
+</section>
+
+<section class="board thick"><div class="wrap">
+<svg class="chalk draw" viewBox="0 0 760 420" role="img" aria-label="A graph with three edges of lengths t1, t2, t3, and the surface of genus two that is obtained by thickening it, cut into two pairs of pants">
+<path class="c" d="M44 206C40 128 88 84 142 84C200 84 246 130 243 206C240 284 196 326 143 326C86 326 46 282 44 204"/>
+<path class="c" style="--d:1" d="M142 85C146 160 140 250 143 325"/>
+<circle class="f h" style="--d:3" cx="142" cy="85" r="7"/><circle class="f h" style="--d:3" cx="143" cy="326" r="7"/>
+<text x="10" y="150">t₁</text><text x="154" y="212">t₂</text><text x="250" y="150">t₃</text>
+<path class="c h" style="--d:3" d="M286 206C306 202 322 209 342 205M330 194L344 205L331 217"/>
+<path class="c" style="--d:4" d="M560 78C516 80 498 48 452 52C396 58 372 128 376 208C380 294 404 362 458 362C502 362 518 330 562 332C606 330 622 364 668 360C722 354 744 288 744 206C744 122 718 54 664 52C620 52 604 80 558 78"/>
+<path class="c" style="--d:5" d="M470 126C436 128 424 166 426 210C428 256 442 288 472 288C506 286 520 250 520 208C520 164 506 124 468 126"/>
+<path class="c" style="--d:6" d="M650 126C616 126 602 164 602 208C602 254 618 288 650 288C682 286 696 252 696 208C696 160 682 126 648 126"/>
+<path class="c h t" style="--d:7" d="M377 196C390 206 412 207 426 199"/><path class="c h dash" style="--d:8" stroke-dasharray="5 7" d="M377 196C392 186 412 187 426 199"/>
+<path class="c h t" style="--d:7" d="M520 198C540 212 582 212 602 198"/><path class="c h dash" style="--d:8" stroke-dasharray="5 7" d="M520 198C542 186 582 186 602 198"/>
+<path class="c h t" style="--d:7" d="M696 199C710 208 730 207 744 197"/><path class="c h dash" style="--d:8" stroke-dasharray="5 7" d="M696 199C710 187 730 187 744 197"/>
+<text x="390" y="238" style="--d:8">t₁</text><text x="552" y="240" style="--d:8">t₂</text><text x="708" y="238" style="--d:8">t₃</text>
+</svg>
+<div>
+<h2>Does it hold together?</h2>
+<p>Replace points by strings, and a graph becomes a surface. Dualities then say which particles must exist, often as bound states whose binding energy is exactly zero.</p>
+<p>Witten called them “extremely delicate things”, which “duly appear when required by duality”. These papers prove, case by case, that they do, and that nothing else appears.</p>
+<p class="src">E. Witten, Bound states of strings and <i>p</i>-branes (1995), p. 12</p>
+</div>
+</div></section>
+
+<section class="board open"><div class="wrap">
+<p class="eye">The starting points</p>
+<h2>Four open sentences, and what can now be put after them</h2>
+<div class="q"><div><p class="y">1995</p><span class="src">hep-th/9510135, p. 16</span></div>
+<blockquote>“… the question – which will not be addressed here – of whether there are bound states at threshold in the dimensional reduction to $0+1$ dimensions of four-dimensional $N=1$ super Yang-Mills theory with gauge group $SU(n)$.”</blockquote>
+<p class="a"><b>There are none,</b> for $SU(n)$ and for every compact semisimple group.</p></div>
+<div class="q"><div><p class="y">1997</p><span class="src">hep-th/9706109, p. 2</span></div>
+<blockquote>“(But we do not actually prove the existence of such a cycle obeying the appropriate boundary conditions.)”</blockquote>
+<p class="a"><b>It exists,</b> for any two vacua of $SU(n)$ and every radius of the circle. For adjacent vacua it is smooth and embedded.</p></div>
+<div class="q"><div><p class="y">2000</p><span class="src">hep-th/0006010, p. 46</span></div>
+<blockquote>“Absence of zero energy normalizable states with fewer than 16 supercharges has not been fully proved, but there are many partial results.”</blockquote>
+<p class="a"><b>Proved</b> for four and for eight supercharges. The case of two is not covered.</p></div>
+<div class="q"><div><p class="y">2015</p><span class="src">1506.04087, p. 182<br>with Gaiotto and Moore</span></div>
+<blockquote>“… we conjecture that for all $N$, $(\mathfrak I^{+-+})^{(N+1)}$ is homotopy equivalent to the isomorphism Interface given by a degree shift of 2.”</blockquote>
+<p class="a"><b>True for all $N\ge2$,</b> granted the composition rules for interfaces of that paper.</p></div>
+</div></section>
+
+<section class="paper res"><div class="wrap">
+<p class="eye">Three results</p>
+<h2>How many states there are, exactly</h2>
+<div class="row"><div class="n">0</div>
+<div><span class="src">Duality requires</span><p>No such state in super Yang–Mills with 4 or 8 supercharges: conifold physics needs “only simple, and not multiple, wrapping of three-branes” (Witten, 1995).</p></div>
+<div><span class="src">Proved</span><p>There is <b class="r">none</b>, for every compact semisimple group.</p></div></div>
+<div class="row"><div class="n m">128, 120,<br>128, …</div>
+<div><span class="src">Duality requires</span><p>The $E_8$ gauge multiplet of Hořava and Witten at the end of the world, from $k$ D0-branes: 128 states for $k$ odd, 120 for $k$ even.</p></div>
+<div><span class="src">Proved</span><p><b class="r">Exactly these</b>, for every $k$. In the same way, one state for $k$ D0-branes on $N$ D4-branes, all $k$ and $N$.</p></div></div>
+<div class="row"><div class="n">1<small>if gcd(<i>k</i>, <i>l</i>) = 1</small></div>
+<div><span class="src">Duality requires</span><p>One state of monopoles for each coprime pair of magnetic and electric charge: S-duality (Sen, 1994).</p></div>
+<div><span class="src">Proved</span><p><b class="r">Exactly one</b> if $k,l$ are coprime, none if not; for every compact simple group, root by root, with maximal symmetry breaking.</p></div></div>
+</div></section>
+
+<section class="board"><div class="wrap lat">
+<div>
+<p class="eye">Monopoles</p>
+<h2>The lattice of charges</h2>
+<p>$k$ monopoles with electric charge $l$ bind exactly when $k$ and $l$ have no common factor. Seen from the origin, these are the points that no other point hides.</p>
+<p class="src">Sen’s conjecture, 1994. <a href="#sen">The proof for $SU(2)$</a>, <a href="#sen-groups">the proof for every compact simple group</a>.</p>
+<output id="charge"></output>
+</div>
+<svg id="lattice" role="img" aria-label="Lattice of charges (k,l), filled where k and l are coprime"></svg>
+</div></section>
+
+<section class="paper list" id="papers"><div class="wrap">
+<p class="eye">The papers</p>
+<h2>Fifteen papers, <!--PAGES--> pages</h2>
+<!--PAPERS-->
+<p class="src">For nine matrices in $su(N)$ the bound state was first proved in a preprint of OpenAI (24 September 2026); ours is a second proof, with another mass deformation, and its estimates follow the pattern of that preprint. All sources, programs and Lean files: <a href="https://github.com/tarab-ai/witten-papers">github.com/tarab-ai/witten-papers</a>.</p>
+</div></section>
+
+<section class="how"><div class="wrap">
+<p class="eye">How it was done, 22 to 28 December 2026</p>
+<h2>One goal, an army of AI agents, seven days</h2>
+<dl class="nums">
+<div><dt>396</dt><dd>papers of Witten read, 1975 to today, with a note on each</dd></div>
+<div><dt>10,464</dt><dd>entries in a searchable ledger of their results</dd></div>
+<div><dt>502</dt><dd>AI agents, each started for one task</dd></div>
+<div><dt>≈ 200</dt><dd>reports by referees and second readers</dd></div>
+<div><dt>≈ 570</dt><dd>test programs for the fifteen papers</dd></div>
+</dl>
+<div class="path">
+<ol>
+<li><b>Writer</b><span>proves it and tests it with programs.</span></li>
+<li><b>Referee</b><span>has one instruction: find the error.</span></li>
+<li><b>Repair</b><span>closes every gap, or the claim is weakened.</span></li>
+<li><b>Second look</b><span>The referee reads the repairs.</span></li>
+<li><b>Fresh reader</b><span>reads the paper and has not seen the notes.</span></li>
+</ol>
+<div><p>The goal is to advance string theory. Hundreds of papers hold more results than anyone can keep in view at once. The hypothesis: put together, they give new ones.</p>
+<p>The referees found real errors: a false lemma in the genus two paper, five gaps in even degree, a wrong proof in the thimbles paper. All were repaired and read again. Lean checks parts of five papers.</p>
+<p class="src">Mathematics and texts by Claude (Opus 5.6, Opus 5.5, Fable 5.2), directed by a human operator. The referees are AI models too. Gemini Neon read two of the papers.</p></div>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Tarab AI · Operator: Züri Bar Yochay</span><span>Texts CC BY 4.0 · Lean and code Apache-2.0</span></div></footer>
+<script src="assets/witten.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}]})"></script>
+</body>
+</html>
