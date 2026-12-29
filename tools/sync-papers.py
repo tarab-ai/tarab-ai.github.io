@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Bring paper content from the papers-site build into this website.
 
-Reads the generator's output (default ../claude-thinking-space/papers-site/site, or the
-first argument) and syncs in paper content only:
+Reads the generator's output (default tools/papers/site, built by tools/papers/build.py, or
+the first argument) and syncs in paper content only:
 
   papers/<slug>.html    one page per paper, with the site header, loading ../assets
   papers/pdf/<slug>.pdf
@@ -13,7 +13,7 @@ first argument) and syncs in paper content only:
 The generator's own pages (its index.html and about.html) are never imported, and the
 site's pages (index.html, papers.html apart from its list, music.html, 404.html,
 papers/method.html) are never rewritten. Nothing is committed or pushed;
-papers-site/deploy.sh calls this script, then checks DOIs, commits and pushes.
+tools/deploy.sh calls this script, then checks DOIs, commits and pushes.
 
   python3 tools/sync-papers.py [path/to/papers-site/site]
 """
@@ -21,7 +21,7 @@ import datetime, hashlib, html, pathlib, re, sys
 
 BASE = "https://www.tarab.ai/"
 W = pathlib.Path(__file__).resolve().parent.parent
-S = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else W.parent / "claude-thinking-space/papers-site/site"
+S = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else W / "tools/papers/site"
 TODAY = datetime.date.today().isoformat()
 GEN_PAGES = {"index.html", "about.html"}             # generator pages, never imported
 SITE_PAPERS_PAGES = {"method.html"}                   # site pages under papers/ that are not papers
