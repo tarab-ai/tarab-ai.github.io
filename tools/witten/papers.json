@@ -1,32 +1,205 @@
 [
- {"slug": "one-bound-state", "folder": "note-m5", "group": "qm",
-  "keywords": ["D0-branes", "D4-branes", "bound states at threshold", "matrix quantum mechanics", "M5-branes", "supersymmetric quantum mechanics", "Witten index"]},
- {"slug": "bound-states-groups", "folder": "note-m-groups", "group": "qm",
-  "keywords": ["sixteen supercharges", "zero-energy bound states", "matrix quantum mechanics", "Kac-Smilga", "distinguished nilpotent orbits", "BFSS model"]},
- {"slug": "no-bound-states", "folder": "note-m-fewer", "group": "qm",
-  "keywords": ["four supercharges", "eight supercharges", "zero-energy bound states", "matrix quantum mechanics", "super Yang-Mills", "mass deformation"]},
- {"slug": "orientifold", "folder": "note-m5-orientifold", "group": "qm",
-  "keywords": ["D0-branes", "D4-branes", "orientifold planes", "bound states at threshold", "Witten index", "tensor multiplet"]},
- {"slug": "e8-wall", "folder": "note-e8-wall", "group": "qm",
-  "keywords": ["E8 gauge multiplet", "Horava-Witten", "O8-plane", "D0-branes", "type I' string theory", "bound states at threshold"]},
- {"slug": "sen", "folder": "note-sen", "group": "moduli",
-  "keywords": ["Sen's conjecture", "L2 harmonic forms", "monopole moduli spaces", "S-duality", "hyperkahler manifolds", "gluing"]},
- {"slug": "sen-groups", "folder": "note-sen-groups", "group": "moduli",
-  "keywords": ["Sen's conjecture", "L2 harmonic forms", "monopole moduli spaces", "maximal symmetry breaking", "compact simple Lie groups", "S-duality"]},
- {"slug": "hausel", "folder": "note-hausel", "group": "moduli",
-  "keywords": ["Hausel's conjecture", "L2 harmonic forms", "Higgs bundles", "Hitchin moduli space", "genus two", "parabolic Higgs bundles"]},
- {"slug": "hausel-all", "folder": "note-hausel-all", "group": "moduli",
-  "keywords": ["Hausel's conjecture", "L2 harmonic forms", "Higgs bundles", "Hitchin moduli space", "hyperkahler metric", "L2 cohomology"]},
- {"slug": "hausel-even", "folder": "note-hausel-even", "group": "moduli",
-  "keywords": ["Hausel's conjecture", "L2 cohomology", "Higgs bundles", "intersection cohomology", "singular hyperkahler spaces", "Hitchin moduli space"]},
- {"slug": "domain-wall", "folder": "note-wall", "group": "walls",
-  "keywords": ["MQCD", "domain walls", "M5-branes", "calibrated geometry", "special Lagrangian", "supersymmetric cycles"]},
- {"slug": "walls-any-two", "folder": "note-wall-any", "group": "walls",
-  "keywords": ["MQCD", "domain walls", "M5-branes", "calibrated geometry", "supersymmetric vacua", "existence"]},
- {"slug": "junction", "folder": "note-junction", "group": "walls",
-  "keywords": ["MQCD", "domain wall junctions", "Cayley four-folds", "associative three-folds", "computer-assisted proof", "gluing"]},
- {"slug": "thimbles", "folder": "note-webs", "group": "other",
-  "keywords": ["Gaiotto-Moore-Witten", "web formalism", "Lefschetz thimbles", "interfaces", "Landau-Ginzburg models", "A-infinity categories"]},
- {"slug": "note-2I-E8", "folder": "note-2I-E8", "group": "other",
-  "keywords": ["E8", "binary icosahedral group", "homomorphisms into Lie groups", "6d superconformal field theories", "orbi-instantons", "F-theory"]}
+ {
+  "slug": "one-bound-state",
+  "folder": "note-m5",
+  "group": "qm",
+  "keywords": [
+   "D0-branes",
+   "D4-branes",
+   "bound states at threshold",
+   "matrix quantum mechanics",
+   "M5-branes",
+   "supersymmetric quantum mechanics",
+   "Witten index"
+  ],
+  "changes": "Proposition 3.1 (1) says how rotations in su(2)_L act on the strings, and the case κ = 0 is added in the proof of Lemma 5.3. No result changes."
+ },
+ {
+  "slug": "bound-states-groups",
+  "folder": "note-m-groups",
+  "group": "qm",
+  "keywords": [
+   "sixteen supercharges",
+   "zero-energy bound states",
+   "matrix quantum mechanics",
+   "Kac-Smilga",
+   "distinguished nilpotent orbits",
+   "BFSS model"
+  ]
+ },
+ {
+  "slug": "no-bound-states",
+  "folder": "note-m-fewer",
+  "group": "qm",
+  "keywords": [
+   "four supercharges",
+   "eight supercharges",
+   "zero-energy bound states",
+   "matrix quantum mechanics",
+   "super Yang-Mills",
+   "mass deformation"
+  ]
+ },
+ {
+  "slug": "orientifold",
+  "folder": "note-m5-orientifold",
+  "group": "qm",
+  "keywords": [
+   "D0-branes",
+   "D4-branes",
+   "orientifold planes",
+   "bound states at threshold",
+   "Witten index",
+   "tensor multiplet"
+  ],
+  "changes": "A reference in the proof of Lemma 4.2 is corrected. No result changes."
+ },
+ {
+  "slug": "e8-wall",
+  "folder": "note-e8-wall",
+  "group": "qm",
+  "keywords": [
+   "E8 gauge multiplet",
+   "Horava-Witten",
+   "O8-plane",
+   "D0-branes",
+   "type I' string theory",
+   "bound states at threshold"
+  ],
+  "changes": "A missing reason, for a sign, is added in the proof of Theorem 3.1. No result changes."
+ },
+ {
+  "slug": "sen",
+  "folder": "note-sen",
+  "group": "moduli",
+  "keywords": [
+   "Sen's conjecture",
+   "L2 harmonic forms",
+   "monopole moduli spaces",
+   "S-duality",
+   "hyperkahler manifolds",
+   "gluing"
+  ],
+  "changes": "The definition of the form K_∞ is completed. No result changes."
+ },
+ {
+  "slug": "sen-groups",
+  "folder": "note-sen-groups",
+  "group": "moduli",
+  "keywords": [
+   "Sen's conjecture",
+   "L2 harmonic forms",
+   "monopole moduli spaces",
+   "maximal symmetry breaking",
+   "compact simple Lie groups",
+   "S-duality"
+  ]
+ },
+ {
+  "slug": "hausel",
+  "folder": "note-hausel",
+  "group": "moduli",
+  "keywords": [
+   "Hausel's conjecture",
+   "L2 harmonic forms",
+   "Higgs bundles",
+   "Hitchin moduli space",
+   "genus two",
+   "parabolic Higgs bundles"
+  ]
+ },
+ {
+  "slug": "hausel-all",
+  "folder": "note-hausel-all",
+  "group": "moduli",
+  "keywords": [
+   "Hausel's conjecture",
+   "L2 harmonic forms",
+   "Higgs bundles",
+   "Hitchin moduli space",
+   "hyperkahler metric",
+   "L2 cohomology"
+  ],
+  "changes": "Theorem 20.1 (i) says in which sense the form G is closed. No result changes."
+ },
+ {
+  "slug": "hausel-even",
+  "folder": "note-hausel-even",
+  "group": "moduli",
+  "keywords": [
+   "Hausel's conjecture",
+   "L2 cohomology",
+   "Higgs bundles",
+   "intersection cohomology",
+   "singular hyperkahler spaces",
+   "Hitchin moduli space"
+  ]
+ },
+ {
+  "slug": "domain-wall",
+  "folder": "note-wall",
+  "group": "walls",
+  "keywords": [
+   "MQCD",
+   "domain walls",
+   "M5-branes",
+   "calibrated geometry",
+   "special Lagrangian",
+   "supersymmetric cycles"
+  ]
+ },
+ {
+  "slug": "walls-any-two",
+  "folder": "note-wall-any",
+  "group": "walls",
+  "keywords": [
+   "MQCD",
+   "domain walls",
+   "M5-branes",
+   "calibrated geometry",
+   "supersymmetric vacua",
+   "existence"
+  ],
+  "changes": "The target space of the map in Section 3 is described exactly. No result changes."
+ },
+ {
+  "slug": "junction",
+  "folder": "note-junction",
+  "group": "walls",
+  "keywords": [
+   "MQCD",
+   "domain wall junctions",
+   "Cayley four-folds",
+   "associative three-folds",
+   "computer-assisted proof",
+   "gluing"
+  ],
+  "changes": "Theorem 1.2 (b) is corrected: the tangent cone turns along the singular circle. Version 1.0.0 said that it is the same at every point, which is wrong as written; the cones are congruent, and no other result changes. Missing reasons are added at four places, and the regularity in Theorem 5.8 is stated more exactly."
+ },
+ {
+  "slug": "thimbles",
+  "folder": "note-webs",
+  "group": "other",
+  "keywords": [
+   "Gaiotto-Moore-Witten",
+   "web formalism",
+   "Lefschetz thimbles",
+   "interfaces",
+   "Landau-Ginzburg models",
+   "A-infinity categories"
+  ]
+ },
+ {
+  "slug": "note-2I-E8",
+  "folder": "note-2I-E8",
+  "group": "other",
+  "keywords": [
+   "E8",
+   "binary icosahedral group",
+   "homomorphisms into Lie groups",
+   "6d superconformal field theories",
+   "orbi-instantons",
+   "F-theory"
+  ]
+ }
 ]

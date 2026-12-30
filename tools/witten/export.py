@@ -7,11 +7,12 @@ The repository holds the papers and their proofs, and nothing else:
   papers/<slug>/           the paper: its .tex sources and the PDF
   papers/<slug>/code/      the programs the paper names, with the local modules they import, the input
                            files they read, and each program's saved output (.out) where there is one
-  lean/<name>/             the Lean proofs (LEAN below)
+  lean/<name>/             the Lean proofs (LEAN below), each with its README: which theorem proves which claim,
+                           and what is assumed. Paths between the projects are adapted to this repository
   lib/wlab/                the library that the cited programs import
   README.md, LICENSE*      from tools/witten/repo/
 
-No notes, reports or working files. Files are copied unchanged, except that absolute paths of the
+No notes, reports or working files (of Markdown only the README files of the Lean projects). Files are copied unchanged, except that absolute paths of the
 private project become paths in this repository (in Python, relative to the program's own file).
 The export refuses to finish if a file still names a local path, comes from sources/ or private/,
 or is larger than 50 MB.
@@ -33,7 +34,9 @@ WHOLE_NOTE = {"note-2I-E8"}
 EXTRA = {"junction": ["deep/m-junction/existence/data.sha1"] +
          # the valid certificate outputs, which junction.tex names, and the programs that wrote them
          [f"deep/m-junction/referee/checks4/{n}" for n in ("recert.py", "recert_outer.py", "recert_mid.out", "recert_outer.out")]}
-LEAN = {"study/lean-core": "lean/core", "study/deep/webs-sun/lean": "lean/thimbles"}
+LEAN = {"geomlib": "lean/geomlib", "study/lean-core": "lean/core", "study/lean-bridge": "lean/bridge",
+        "study/lean-walls": "lean/walls", "study/lean-counts": "lean/counts", "study/lean-d0d4": "lean/d0d4",
+        "study/deep/webs-sun/lean": "lean/thimbles"}
 # folders that a paper's text names as the place of its programs: every program in them is exported
 FOLDERS = {"walls-any-two": ["deep/m-wall3/k-walls"], "thimbles": ["deep/webs-sun"]}   # top level only
 PROGRAM = {".py", ".sh", ".c", ".gp", ".sage", ".jl", ".cpp", ".lean"}
@@ -124,12 +127,12 @@ def export_paper(p):
     files = cited(p)
     if p["slug"] in WHOLE_NOTE:
         files += [f for f in note.rglob("*") if f.is_file() and ".lake" not in f.parts
-                  and (f.suffix in PROGRAM or f.name in LEANFILES)]
+                  and (f.suffix in PROGRAM or f.name in LEANFILES or f.name == "README.md" and "lean-e8" in f.parts)]
     files += [STUDY / x for x in EXTRA.get(p["slug"], [])]
     for d in FOLDERS.get(p["slug"], []):
         files += [f for f in (STUDY / d).iterdir() if f.is_file() and f.suffix in PROGRAM | {".out"}]
     for f in sorted(closure(files)):
-        if f.suffix == ".md" or "sources" in f.parts or not (note in f.parents or STUDY / "deep" in f.parents):
+        if f.suffix == ".md" and "lean-e8" not in f.parts or "sources" in f.parts or not (note in f.parents or STUDY / "deep" in f.parents):
             continue
         if "data" in f.relative_to(STUDY).parts[:-1]:
             continue                       # generated data: regenerate.sh makes it, data.sha1 checks it
@@ -145,7 +148,8 @@ def export_lean():
         for f in sorted(base.rglob("*")):
             rel = f.relative_to(base)
             if f.is_file() and not f.is_symlink() and not ({".lake", "build"} & set(rel.parts)) \
-                    and (f.suffix in {".lean", ".sh"} or f.name in LEANFILES):
+                    and (f.suffix in {".lean", ".sh"} or f.name in LEANFILES or f.name == "LICENSE"
+                         or len(rel.parts) == 1 and re.fullmatch(r"README.*\.md", f.name)):
                 copy(f, DEST / d / rel)
 
 
@@ -162,7 +166,19 @@ def repo_path(tail):
     return None
 
 
-TEXT = PROGRAM | {".out", ".txt", ".tex", ".toml", ".json", ".csv"}
+TEXT = PROGRAM | {".out", ".txt", ".tex", ".toml", ".json", ".csv", ".md"}
+
+
+def lake_paths(dst, s):
+    """The folders of the other Lean projects, as seen from this one."""
+    base = copied[dst].parent
+
+    def fix(m):
+        r = repo_path(os.path.relpath((base / m.group(2)).resolve(), WITTEN))
+        if r is None:
+            sys.exit(f"{dst}: requires {m.group(2)}, which is not exported")
+        return f'{m.group(1)}"{os.path.relpath(DEST / r, dst.parent)}"'
+    return re.sub(r'(^path = |"dir": )"([^"]+)"', fix, s, flags=re.M)
 
 
 def rewrite(dst):
@@ -172,6 +188,11 @@ def rewrite(dst):
     t = re.sub(re.escape(ABS) + r"\.venv/bin/python3?(\s+-B)?(\s+-I)?", "python3", s)
     t = re.sub(re.escape(ABS) + r"\.venv/lib/python[0-9.]+/site-packages/", "<site-packages>/", t)
     here = dst.parent.relative_to(DEST)
+    if dst.name in {"lakefile.toml", "lake-manifest.json"}:
+        t = lake_paths(dst, t)
+    if dst.suffix in {".lean", ".md"} and copied[dst].is_relative_to(WITTEN):
+        # comments and READMEs name the papers and the other projects by their folders
+        t = re.sub(r"(?<![\w/.-])study/[\w-]+(?:/[\w-]+)*", lambda m: repo_path(m.group(0)) or m.group(0), t)
     if dst.suffix == ".py":
         # the junction programs keep generated data in a scratch folder by default: use data/ beside them
         # the referee's recert programs import the junction programs from a copy of existence/: use existence/ itself
@@ -217,8 +238,9 @@ def main():
         export_paper(p)
     export_lean()
     export_lib()
-    for f in (HERE / "repo").iterdir():
-        copy(f, DEST / f.name)
+    for f in (HERE / "repo").rglob("*"):
+        if f.is_file() and f.name != ".DS_Store":
+            copy(f, DEST / f.relative_to(HERE / "repo"))
     for d in list(copied):
         rewrite(d)
     (DEST / ".gitignore").write_text(".DS_Store\n__pycache__/\n.lake/\n*.aux\n*.log\ndata/\n")

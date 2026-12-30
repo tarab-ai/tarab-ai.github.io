@@ -13,8 +13,8 @@ sys.path.insert(0, str(HERE))
 import zenodo as z
 
 OUT = HERE.parents[1] / "witten"
-TAG = f"{z.REPO}/blob/v{z.VERSION}/papers"
-TREE = f"{z.REPO}/tree/v{z.VERSION}"
+TAG = f"{z.REPO}/blob/{z.TAG}/papers"
+TREE = f"{z.REPO}/tree/{z.TAG}"
 P = {p["slug"]: p for p in json.loads((HERE / "papers.json").read_text())}
 ST = z.load()
 
@@ -59,7 +59,9 @@ GROUPS = [
  ("walls", "Fivebranes", ["domain-wall", "walls-any-two", "junction"]),
  ("other", "Webs, and a finite group", ["thimbles", "note-2I-E8"]),
 ]
-CODE = {"thimbles": "lean/thimbles", "sen": "lean/core", "hausel-all": "lean/core", "hausel-even": "lean/core", "note-2I-E8": "papers/note-2I-E8"}
+LEAN = {**dict.fromkeys(["no-bound-states", "one-bound-state", "bound-states-groups", "orientifold", "e8-wall"], "d0d4"),
+        **dict.fromkeys(["sen", "sen-groups", "hausel-all", "hausel-even", "hausel"], "bridge"),
+        **dict.fromkeys(["domain-wall", "walls-any-two", "junction"], "walls"), "thimbles": "thimbles", "note-2I-E8": "counts"}
 
 
 def title(p):
@@ -83,8 +85,11 @@ def papers():
             links = f'<a href="{TAG}/{s}/{s}.pdf">PDF</a><a href="https://doi.org/{doi}">doi:{doi}</a>'
             if (clone / "papers" / s / "code").is_dir():
                 links += f'<a href="{TREE}/papers/{s}/code">Programs</a>'
-            if s in CODE:
-                links += f'<a href="{TREE}/{CODE[s]}">{"Lean" if CODE[s].startswith("lean") else "Programs and Lean"}</a>'
+            if s == "note-2I-E8":
+                links += f'<a href="{TREE}/papers/{s}">Programs</a>'
+            links += f'<a href="{TREE}/lean/{LEAN[s]}">Lean</a>'
+            if p.get("changes"):
+                links += f'<a href="{z.REPO}/blob/{z.TAG}/CHANGES.md">Version {z.version(p)}: corrections</a>'
             out.append(f'<li id="{s}"><h4><a href="{TAG}/{s}/{s}.pdf">{title(p)}</a></h4><span class="pp">{n} pages</span>'
                        f'<p>{SAYS[s]}</p><p class="src">{links}</p></li>')
         out.append("</ol></section>")

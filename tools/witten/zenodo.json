@@ -1,10 +1,18 @@
 {
  "one-bound-state": {
-  "id": 25759954,
+  "id": 25815367,
   "conceptrecid": "25759953",
-  "doi": "10.5281/zenodo.25759954",
-  "bucket": "https://zenodo.org/api/files/a66c71ad-6de1-414d-b865-5a7a76929660",
-  "state": "published"
+  "doi": "10.5281/zenodo.25815367",
+  "bucket": "https://zenodo.org/api/files/b83199fd-f9c7-41a9-87fc-9029c9425a05",
+  "state": "published",
+  "earlier": [
+   {
+    "version": "1.0.0",
+    "id": 25759954,
+    "doi": "10.5281/zenodo.25759954"
+   }
+  ],
+  "version": "1.0.1"
  },
  "bound-states-groups": {
   "id": 25759984,
@@ -21,25 +29,49 @@
   "state": "published"
  },
  "orientifold": {
-  "id": 25760001,
+  "id": 25815368,
   "conceptrecid": "25760000",
-  "doi": "10.5281/zenodo.25760001",
-  "bucket": "https://zenodo.org/api/files/e96186de-116e-4eab-a452-2d7c7e2348f4",
-  "state": "published"
+  "doi": "10.5281/zenodo.25815368",
+  "bucket": "https://zenodo.org/api/files/e73b5430-d405-4be6-a117-c6aecb288c3a",
+  "state": "published",
+  "earlier": [
+   {
+    "version": "1.0.0",
+    "id": 25760001,
+    "doi": "10.5281/zenodo.25760001"
+   }
+  ],
+  "version": "1.0.1"
  },
  "e8-wall": {
-  "id": 25760011,
+  "id": 25815374,
   "conceptrecid": "25760010",
-  "doi": "10.5281/zenodo.25760011",
-  "bucket": "https://zenodo.org/api/files/e95df2f4-b523-4439-8c44-a6979fc89597",
-  "state": "published"
+  "doi": "10.5281/zenodo.25815374",
+  "bucket": "https://zenodo.org/api/files/9c08bc40-46b3-4b64-8bee-53211343386a",
+  "state": "published",
+  "earlier": [
+   {
+    "version": "1.0.0",
+    "id": 25760011,
+    "doi": "10.5281/zenodo.25760011"
+   }
+  ],
+  "version": "1.0.1"
  },
  "sen": {
-  "id": 25760021,
+  "id": 25815375,
   "conceptrecid": "25760020",
-  "doi": "10.5281/zenodo.25760021",
-  "bucket": "https://zenodo.org/api/files/0a504118-f509-47a7-8c6a-11a8651d0e8a",
-  "state": "published"
+  "doi": "10.5281/zenodo.25815375",
+  "bucket": "https://zenodo.org/api/files/f5bdffb0-6fd6-44c9-baf8-65084e35c5d6",
+  "state": "published",
+  "earlier": [
+   {
+    "version": "1.0.0",
+    "id": 25760021,
+    "doi": "10.5281/zenodo.25760021"
+   }
+  ],
+  "version": "1.0.1"
  },
  "sen-groups": {
   "id": 25760054,
@@ -56,11 +88,19 @@
   "state": "published"
  },
  "hausel-all": {
-  "id": 25760059,
+  "id": 25815376,
   "conceptrecid": "25760058",
-  "doi": "10.5281/zenodo.25760059",
-  "bucket": "https://zenodo.org/api/files/1f403932-b552-4913-95dc-397471fc1f36",
-  "state": "published"
+  "doi": "10.5281/zenodo.25815376",
+  "bucket": "https://zenodo.org/api/files/61806cbb-1b5d-47d1-984b-7ef6653dafb0",
+  "state": "published",
+  "earlier": [
+   {
+    "version": "1.0.0",
+    "id": 25760059,
+    "doi": "10.5281/zenodo.25760059"
+   }
+  ],
+  "version": "1.0.1"
  },
  "hausel-even": {
   "id": 25760067,
@@ -77,18 +117,34 @@
   "state": "published"
  },
  "walls-any-two": {
-  "id": 25760080,
+  "id": 25815379,
   "conceptrecid": "25760079",
-  "doi": "10.5281/zenodo.25760080",
-  "bucket": "https://zenodo.org/api/files/95bcd8fd-8f30-4900-a43b-a575691eaa42",
-  "state": "published"
+  "doi": "10.5281/zenodo.25815379",
+  "bucket": "https://zenodo.org/api/files/dd4d57fd-762f-4e96-995a-f89fb7b8b76d",
+  "state": "published",
+  "earlier": [
+   {
+    "version": "1.0.0",
+    "id": 25760080,
+    "doi": "10.5281/zenodo.25760080"
+   }
+  ],
+  "version": "1.0.1"
  },
  "junction": {
-  "id": 25760091,
+  "id": 25815380,
   "conceptrecid": "25760090",
-  "doi": "10.5281/zenodo.25760091",
-  "bucket": "https://zenodo.org/api/files/d11dda6c-2a6c-4562-bc0b-5faa306a3231",
-  "state": "published"
+  "doi": "10.5281/zenodo.25815380",
+  "bucket": "https://zenodo.org/api/files/071314bf-9a9b-443a-86b4-07ace6dc0d12",
+  "state": "published",
+  "earlier": [
+   {
+    "version": "1.0.0",
+    "id": 25760091,
+    "doi": "10.5281/zenodo.25760091"
+   }
+  ],
+  "version": "1.0.1"
  },
  "thimbles": {
   "id": 25760097,

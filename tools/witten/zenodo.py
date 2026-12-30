@@ -9,6 +9,8 @@ The token is read from ~/.config/zenodo/token (scopes deposit:write, deposit:act
   python3 tools/witten/zenodo.py reserve           create a draft per paper; reserves its DOIs (drafts can be deleted)
   python3 tools/witten/zenodo.py cite              write the concept DOIs into the companion citations
                                                    (bibliography lines marked "% companion:<slug>")
+  python3 tools/witten/zenodo.py newversion        open a draft of a new version for each published paper whose release
+                                                   stamp is newer than its record (the concept DOI stays the same)
   python3 tools/witten/zenodo.py meta [--print]    put title, abstract, keywords, links into each draft
   python3 tools/witten/zenodo.py upload            upload each paper's PDF to its draft (replaces it)
   python3 tools/witten/zenodo.py publish --yes     publish every draft. Permanent: a DOI cannot be withdrawn.
@@ -22,7 +24,7 @@ WITTEN = pathlib.Path(os.environ.get("WITTEN", pathlib.Path.home() / "devel/witt
 STATE = HERE / "zenodo.json"
 API = "https://zenodo.org/api/deposit/depositions"
 REPO = "https://github.com/tarab-ai/witten-papers"
-VERSION = "1.0.0"
+TAG = "v1.0.1"                     # the tag of the repository that new records point to
 PAPERS = json.loads((HERE / "papers.json").read_text())
 
 
@@ -147,6 +149,32 @@ def all_tex(p):
     return "\n".join(f.read_text() for f in sorted((WITTEN / "study" / p["folder"]).glob("*.tex")))
 
 
+def version(p):
+    """The version in the paper's release stamp."""
+    return re.search(r"\\date\{Version ([0-9.]+),", all_tex(p)).group(1)
+
+
+def cmd_newversion(args):
+    st = load()
+    for p in by_slug(args):
+        e = st[p["slug"]]
+        if e["state"] != "published" or e.get("version", "1.0.0") == version(p):
+            continue
+        old = call("GET", f"{API}/{e['id']}")
+        if "latest_draft" not in old["links"] or old["links"]["latest_draft"].endswith(f"/{e['id']}"):
+            try:
+                old = call("POST", f"{API}/{e['id']}/actions/newversion", retry=False)
+            except Gateway:
+                time.sleep(20)
+                old = call("GET", f"{API}/{e['id']}")
+        d = call("GET", old["links"]["latest_draft"])
+        assert d["id"] != e["id"] and str(d["conceptrecid"]) == str(e["conceptrecid"]) and not d["submitted"], d["links"]
+        e.setdefault("earlier", []).append({"version": e.get("version", "1.0.0"), "id": e["id"], "doi": e["doi"]})
+        e.update(id=d["id"], doi=f"10.5281/zenodo.{d['id']}", bucket=d["links"]["bucket"], state="draft", version=version(p))
+        save(st)
+        print(f"new version {version(p)} of {p['slug']}: draft {d['id']}")
+
+
 def cmd_status(args):
     st = load()
     for p in by_slug(args):
@@ -209,7 +237,7 @@ def cmd_cite(args):
 
 
 def metadata(p, st):
-    rel = [{"identifier": f"{REPO}/tree/v{VERSION}/papers/{p['slug']}", "relation": "isSupplementedBy",
+    rel = [{"identifier": f"{REPO}/tree/{TAG}/papers/{p['slug']}", "relation": "isSupplementedBy",
             "resource_type": "software", "scheme": "url"}]
     rel += [{"identifier": concept(st, k), "relation": "cites", "resource_type": "publication-preprint", "scheme": "doi"}
             for k in companions(p)]
@@ -217,8 +245,9 @@ def metadata(p, st):
             "description": abstract(p),
             "creators": [{"name": "Claude", "affiliation": "Anthropic"}],
             "contributors": [{"name": "Bar Yochay, Züri", "affiliation": "Tarab AI", "type": "ProjectLeader"}],
-            "notes": "Author: Claude (an AI model made by Anthropic). Operator: Züri Bar Yochay, Tarab AI.",
-            "license": "cc-by-4.0", "access_right": "open", "keywords": p["keywords"], "version": f"v{VERSION}",
+            "notes": "Author: Claude (an AI model made by Anthropic). Operator: Züri Bar Yochay, Tarab AI."
+                     + (f" Version {version(p)}: {p['changes']}" if p.get("changes") else ""),
+            "license": "cc-by-4.0", "access_right": "open", "keywords": p["keywords"], "version": f"v{version(p)}",
             "publication_date": datetime.date.today().isoformat(), "related_identifiers": rel,
             "custom": {"code:codeRepository": REPO},
             "prereserve_doi": {"doi": st[p["slug"]]["doi"], "recid": st[p["slug"]]["id"]}}
@@ -227,6 +256,8 @@ def metadata(p, st):
 def cmd_meta(args):
     st = load()
     for p in by_slug(args):
+        if st[p["slug"]]["state"] == "published" and "--print" not in args:
+            continue
         m = metadata(p, st)
         if "--print" in args:
             print(json.dumps(m, indent=1, ensure_ascii=False))
@@ -239,6 +270,8 @@ def cmd_upload(args):
     st = load()
     for p in by_slug(args):
         e = st[p["slug"]]
+        if e["state"] == "published":
+            continue
         pdf = WITTEN / "study" / p["folder"] / f"{p['slug']}.pdf"
         for f in call("GET", f"{API}/{e['id']}/files") or []:
             if f["filename"] != f"{p['slug']}.pdf":

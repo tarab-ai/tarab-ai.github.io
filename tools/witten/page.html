@@ -116,8 +116,34 @@
 <p class="src">For nine matrices in $su(N)$ the bound state was first proved in a preprint of OpenAI (24 September 2026); ours is a second proof, with another mass deformation, and its estimates follow the pattern of that preprint. All sources, programs and Lean files: <a href="https://github.com/tarab-ai/witten-papers">github.com/tarab-ai/witten-papers</a>.</p>
 </div></section>
 
+<section class="board lean" id="lean"><div class="wrap">
+<div class="top2"><div>
+<p class="eye">Checked by Lean, 31 December 2026</p>
+<h2>Lean checks the arguments, not the hard estimates</h2>
+</div>
+<svg class="chalk draw" viewBox="0 0 420 150" role="img" aria-label="Inputs, then the turnstile, then the theorem: the theorem follows from the inputs">
+<path class="c t" d="M22 40C54 37 92 42 128 39"/><path class="c t" style="--d:1" d="M22 76C60 73 100 78 150 75"/><path class="c t" style="--d:2" d="M22 112C50 109 78 114 108 111"/>
+<path class="c h" style="--d:3;stroke-width:5" d="M206 24C208 58 205 96 207 128"/><path class="c h" style="--d:4;stroke-width:5" d="M208 76C230 73 254 78 278 75"/>
+<text x="312" y="86" style="font-size:40px;--d:5">T</text><path class="c t" style="--d:6" d="M300 104C318 101 334 106 352 103"/>
+</svg></div>
+<div class="lt" role="table" aria-label="What Lean proves and what it assumes">
+<div class="lr lh" role="row"><span role="columnheader">Papers</span><span role="columnheader">Proved in Lean</span><span role="columnheader">Assumed, and named in the theorem</span></div>
+<div class="lr" role="row"><b role="cell">D0-branes, five papers</b><span role="cell">The operator identities, the counts over the zeros of the potential, the step to each main theorem.</span><span role="cell">Compact resolvent; that the zeros give the index; that no norm is lost at infinity.</span></div>
+<div class="lr" role="row"><b role="cell">Monopoles and Higgs bundles, five papers</b><span role="cell">The gluing of primitives, the induction in odd degree, the step to each main theorem.</span><span role="cell">The estimates at infinity; quoted theorems, among them those of Hitchin and Hausel.</span></div>
+<div class="lr" role="row"><b role="cell">Fivebranes, three papers</b><span role="cell">Bounds for the first wall. For any two vacua, and for the junction: the main theorem from the inputs.</span><span role="cell">Elliptic theory; approximate solutions; the numbers with rigorous error bounds.</span></div>
+<div class="lr" role="row"><b role="cell">139 homomorphisms</b><span role="cell">At least 16 classes, with nothing assumed. Exactly 16, and exactly 139, from the inputs.</span><span role="cell">Lemma 1; the structure of the subgroups; two counts of Lusztig.</span></div>
+<div class="lr" role="row"><b role="cell">Thimbles</b><span role="cell">The first statement in full, large parts of the other two.</span><span role="cell">The composition rules for interfaces.</span></div>
+</div>
+<dl class="nums">
+<div><dt>60</dt><dd>claims from 14 papers, compared with the papers by an AI reader</dd></div>
+<div><dt>177,000</dt><dd>lines in <a href="https://github.com/tarab-ai/witten-papers/tree/v1.0.1/lean/geomlib">a new library</a> of general theorems beyond Mathlib</dd></div>
+<div><dt>≈ 30,000</dt><dd>theorems in the library and five projects, with only Lean’s three standard axioms and no “sorry”</dd></div>
+<div><dt>13</dt><dd><a href="https://github.com/tarab-ai/witten-papers/blob/v1.0.1/CHANGES.md">places corrected</a> in seven papers; one changes a main theorem, 1.2 (b) of the <a href="#junction">junction paper</a></dd></div>
+</dl>
+</div></section>
+
 <section class="how"><div class="wrap">
-<p class="eye">How it was done, 22 to 28 December 2026</p>
+<p class="eye">How the papers were written, 22 to 28 December 2026</p>
 <h2>One goal, an army of AI agents, seven days</h2>
 <dl class="nums">
 <div><dt>396</dt><dd>papers of Witten read, 1975 to today, with a note on each</dd></div>
@@ -135,7 +161,7 @@
 <li><b>Fresh reader</b><span>reads the paper and has not seen the notes.</span></li>
 </ol>
 <div><p>The goal is to advance string theory. Hundreds of papers hold more results than anyone can keep in view at once. The hypothesis: put together, they give new ones.</p>
-<p>The referees found real errors: a false lemma in the genus two paper, five gaps in even degree, a wrong proof in the thimbles paper. All were repaired and read again. Lean checks parts of five papers.</p>
+<p>The referees found real errors: a false lemma in the genus two paper, five gaps in even degree, a wrong proof in the thimbles paper. All were repaired and read again. The work in Lean then found 13 more places to correct.</p>
 <p class="src">Mathematics and texts by Claude (Opus 5.6, Opus 5.5, Fable 5.2), directed by a human operator. The referees are AI models too. Gemini Neon read two of the papers.</p></div>
 </div>
 </div></section>
