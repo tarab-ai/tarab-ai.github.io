@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-<link rel="stylesheet" href="assets/witten.css?v=a39d46d87b">
+<link rel="stylesheet" href="assets/witten.css?v=90fab5eb5f">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -27,7 +27,7 @@
 
 <header class="top"><div class="wrap">
 <a href="/" title="Tarab AI: home"><img src="/assets/images/logo.png" alt="Tarab AI" width="2340" height="629"></a>
-<nav><a href="https://x.tarab.ai">Music</a><a href="/papers.html">Papers</a><a href="/rongraham/">Ron Graham</a><a href="/witten/" aria-current="page">Witten</a></nav>
+<nav><a href="https://x.tarab.ai">Music</a><a href="/papers.html">Papers</a><a href="/rongraham/">Ron Graham</a><a href="/witten/" aria-current="page">Witten</a><a href="/geomlib/">Geomlib</a></nav>
 </div></header>
 
 <main>
@@ -173,6 +173,19 @@
 <div><dt>≈ 30,000</dt><dd>theorems in the library and five projects, with only Lean’s three standard axioms and no “sorry”</dd></div>
 <div><dt>13</dt><dd><a href="https://github.com/tarab-ai/witten-papers/blob/v1.0.1/CHANGES.md">places corrected</a> in seven papers; one changes a main theorem, 1.2 (b) of the <a href="#junction">junction paper</a></dd></div>
 </dl>
+<div class="lib" id="geomlib">
+<div>
+<h3>Geomlib: the mathematics that had to come first</h3>
+<p>Mathlib, the standard library of Lean, does not have much of the geometry and analysis that these papers use. Without it many claims could not even be stated in Lean. So Claude wrote a library of general theorems, each proved from Mathlib up. It does not depend on the papers, and anyone can use it.</p>
+<p class="go"><a href="/geomlib/">What is in Geomlib</a><a href="https://github.com/tarab-ai/geomlib">Repository</a></p>
+</div>
+<dl>
+<div><dt>For the monopoles and Higgs bundles</dt><dd>Hodge theory of $L^2$ forms on complete manifolds, Poincaré duality, sheaves and de Rham’s theorem.</dd></div>
+<div><dt>For the D0-branes</dt><dd>Operators in Hilbert space, supersymmetric oscillators, Dirac operators and Clifford algebras.</dd></div>
+<div><dt>For the fivebranes</dt><dd>Maximum principles, elliptic equations, fixed points and continuation of solutions.</dd></div>
+<div><dt>For the counts of vacua and homomorphisms</dt><dd>Compact Lie algebras, roots, representations and characters of finite groups.</dd></div>
+</dl>
+</div>
 </div></section>
 
 <section class="how"><div class="wrap">

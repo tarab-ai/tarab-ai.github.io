@@ -31,7 +31,7 @@ GEN_HEADER = re.compile(r'<a class="brand" href="index.html"[^>]*>Tarab AI · Pa
 HEADER = (f'<a class="brand" href="../index.html" title="Tarab AI: home">{LOGO}</a>\n'
           '<nav><a href="https://x.tarab.ai" title="Masters of Tarab: timelines of the masters (x.tarab.ai)">Music</a>'
           '<a href="../papers.html" title="All papers">Papers</a>'
-          '<a href="../rongraham/" title="Reading Ron Graham: notes, ledger and scripts from a reading of all his papers">Ron Graham</a><a href="../witten/" title="Bound states at threshold: fifteen papers from a reading of Edward Witten">Witten</a></nav>')
+          '<a href="../rongraham/" title="Reading Ron Graham: notes, ledger and scripts from a reading of all his papers">Ron Graham</a><a href="../witten/" title="Bound states at threshold: fifteen papers from a reading of Edward Witten">Witten</a><a href="../geomlib/" title="Geomlib: a Lean 4 library of analysis and geometry">Geomlib</a></nav>')
 
 GEN_BRAND_CSS = ".brand{font-size:19px;font-weight:500;color:var(--ink);border:0}"
 SITE_BRAND_CSS = (".brand{font-size:19px;font-weight:500;color:var(--ink);border:0;line-height:0;align-self:center}\n"
@@ -53,7 +53,8 @@ table.findings td:not(.s)>.note{margin:8px 0 0!important;padding-left:14px;borde
 @media(max-width:640px){table.findings thead{display:none}table.findings tr:not(.grp){display:block;padding:12px 0 14px;border-bottom:1px dotted var(--faint)}table.findings tr:not(.grp) td{display:block;width:auto;padding:0;border:0}table.findings td.s{padding:0 0 4px}}
 """
 
-SITE_EXTRA_CSS = (".portrait{float:right;width:min(34%,300px);margin:6px 0 24px 40px}\n"
+SITE_EXTRA_CSS = ("@media(max-width:480px){header.site nav{gap:4px 12px}header.site nav a{font-size:15px}}\n"
+                  ".portrait{float:right;width:min(34%,300px);margin:6px 0 24px 40px}\n"
                   ".portrait+h1{margin-top:clamp(24px,4vw,48px)}\n"
                   ".portrait img{display:block;width:100%;height:auto;filter:grayscale(1)}\n"
                   "@media(max-width:640px){.portrait{float:none;width:100%;max-width:16rem;margin:8px 0 28px}}\n"

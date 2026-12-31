@@ -5,7 +5,7 @@
 
 The import graph and the number of lines are read from the clone at $GEOMLIB (default ~/devel/geomlib),
 the table of theorems from its README. The sitemap entry of /geomlib/ gets today's date when the page changed."""
-import datetime, functools, html, json, os, pathlib, re
+import datetime, functools, hashlib, html, json, os, pathlib, re
 
 HERE = pathlib.Path(__file__).resolve().parent
 WEB = HERE.parents[1]
@@ -80,6 +80,8 @@ page = (HERE / "page.html").read_text()
 for k, v in {"LINES": f"{round(lines, -3):,}", "PICK": pick, "GRAPH": "".join(svg), "THEOREMS": "\n".join(rows), "DATA": data}.items():
     assert page.count(f"<!--{k}-->") == 1, k
     page = page.replace(f"<!--{k}-->", v)
+# the version of the shared files, as tools/sync-papers.py sets it
+page = re.sub(r"(\.\./assets/)(style\.css|site\.js)\?v=\w+", lambda m: f"{m[1]}{m[2]}?v=" + hashlib.sha256((WEB / "assets" / m[2]).read_bytes()).hexdigest()[:10], page)
 out = WEB / "geomlib/index.html"
 new = not out.exists() or out.read_text() != page
 out.parent.mkdir(exist_ok=True); out.write_text(page)
