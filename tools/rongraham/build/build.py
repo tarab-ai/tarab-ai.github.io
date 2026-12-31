@@ -449,7 +449,8 @@ def page(rel, title, body, section, math=False, bodyclass='', scripts=''):
         head += f'<link rel="stylesheet" href="{r}vendor/katex/katex.min.css">'
         scripts = (f'<script src="{r}vendor/katex/katex.min.js" defer></script>'
                    f'<script src="{r}vendor/katex/contrib/auto-render.min.js" defer></script>') + scripts
-    vals = dict(title=esc(strip_tags(title)), root=r, head=head, header=header(depth, section), body=body,
+    vals = dict(title=esc(strip_tags(title)), ogtitle=attr(html.unescape(strip_tags(title)) + ' · Reading Ron Graham'),
+                ogurl=re.sub(r'(^|/)index\.html$', r'\1', rel), root=r, head=head, header=header(depth, section), body=body,
                 bodyclass=bodyclass, scripts=scripts)
     out = re.sub(r'\{\{(\w+)\}\}', lambda m: vals[m.group(1)], TEMPLATE)
     write(rel, sanitize(out))
