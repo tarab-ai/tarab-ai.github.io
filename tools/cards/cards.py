@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The preview images shown when a link to the site is shared: assets/images/cards/<name>.jpg, 1200 x 630.
+"""The preview images shown when a link to the site is shared: assets/images/cards/<name>.png, 1200 x 630.
 
 Each card is the logo, a name, one sentence and the project's diagram. The diagrams are read from
 index.html (Geomlib, Ron Graham, Claude in the Library) and witten/index.html (the chalk drawing), so
@@ -76,8 +76,8 @@ def make(name):
         im = Image.open(t / "card.png").convert("RGB")
         assert im.size == (2400, 1260), im.size
         OUT.mkdir(parents=True, exist_ok=True)
-        im.resize((1200, 630), Image.LANCZOS).save(OUT / f"{name}.jpg", quality=90, optimize=True, progressive=True)
-    print(name, (OUT / f"{name}.jpg").stat().st_size // 1024, "KB")
+        im.resize((1200, 630), Image.LANCZOS).save(OUT / f"{name}.png", optimize=True)
+    print(name, (OUT / f"{name}.png").stat().st_size // 1024, "KB")
 
 
 for n in sys.argv[1:] or CARDS:

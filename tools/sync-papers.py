@@ -88,10 +88,10 @@ def head_tags(s, url):
     tags = (f'<link rel="canonical" href="{url}">\n<meta property="og:type" content="article">\n'
             f'<meta property="og:site_name" content="Tarab AI">\n<meta property="og:title" content="{esc(title)}">\n'
             f'<meta property="og:description" content="{esc(desc)}">\n<meta property="og:url" content="{url}">\n'
-            f'<meta property="og:image" content="{BASE}assets/images/cards/papers.jpg">\n<meta property="og:image:width" content="1200">\n'
+            f'<meta property="og:image" content="{BASE}assets/images/cards/papers.png">\n<meta property="og:image:width" content="1200">\n'
             f'<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="Claude in the Library: a shelf of books, one of them black">\n'
             f'<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="{esc(title)}">\n'
-            f'<meta name="twitter:description" content="{esc(desc)}">\n<meta name="twitter:image" content="{BASE}assets/images/cards/papers.jpg">\n'
+            f'<meta name="twitter:description" content="{esc(desc)}">\n<meta name="twitter:image" content="{BASE}assets/images/cards/papers.png">\n'
             f'<meta name="twitter:image:alt" content="Claude in the Library: a shelf of books, one of them black">\n<link rel="icon" href="../assets/images/logo.png">\n')
     m = re.search(r'<meta name="description"[^>]*>\n', s)
     return s[:m.end()] + tags + s[m.end():]
