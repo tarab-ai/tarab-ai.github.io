@@ -103,6 +103,15 @@ def main():
     for f in ("witten.css", "witten.js"):
         s = s.replace(f"assets/{f}", f"assets/{f}?v={hashlib.md5((OUT / 'assets' / f).read_bytes()).hexdigest()[:10]}")
     (OUT / "index.html").write_text(s)
+    # witten/bound-states/: a second address for sharing, with the same preview tags and its own og:url. X keeps the
+    # preview of an address it has seen; this one opens /witten/.
+    tags = re.search(r'<title>.*?</title>', s).group(0) + "\n" + "\n".join(re.findall(r'<meta (?:property="og:|name="(?:twitter:|description))[^>]*>', s))
+    here = "https://www.tarab.ai/witten/"
+    tags = tags.replace(f'property="og:url" content="{here}"', f'property="og:url" content="{here}bound-states/"')
+    (OUT / "bound-states").mkdir(exist_ok=True)
+    (OUT / "bound-states/index.html").write_text(
+        f'<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n{tags}\n'
+        '<script>location.replace("/witten/")</script>\n</head>\n<body><p><a href="/witten/">Bound states at threshold</a></p></body>\n</html>\n')
     root = OUT.parent
     if subprocess.run(["git", "status", "--porcelain", "witten"], cwd=root, capture_output=True, text=True).stdout:
         sm, line = root / "sitemap.xml", f"  <url><loc>https://www.tarab.ai/witten/</loc><lastmod>{datetime.date.today()}</lastmod></url>\n"
