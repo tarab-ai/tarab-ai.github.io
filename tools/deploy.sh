@@ -4,6 +4,7 @@
 #   tools/deploy.sh papers ["commit message"]
 #   tools/deploy.sh rongraham ["commit message"]
 #   tools/deploy.sh witten ["commit message"]
+#   tools/deploy.sh geomlib ["commit message"]
 #
 # The build code and the look of each section live here, under tools/; the content stays with
 # its project and is only read. Build output goes to tools/*/site/ (git-ignored).
@@ -30,6 +31,10 @@
 #             and zenodo.json; titles and page counts are read from the project at $WITTEN
 #             (default ~/devel/witten), links to programs from the clone ~/devel/witten-papers.
 #         (2) commits witten/ and sitemap.xml and pushes.
+#
+# geomlib: (1) tools/geomlib/page.py builds geomlib/index.html from tools/geomlib/page.html and the
+#              clone of the library at $GEOMLIB (default ~/devel/geomlib).
+#          (2) commits geomlib/ and sitemap.xml and pushes.
 set -euo pipefail
 W="$(cd "$(dirname "$0")/.." && pwd)"
 PAPERS_SITE="${PAPERS_SITE:-$HOME/devel/claude-thinking-space/papers-site}"
@@ -76,8 +81,14 @@ PY
     python3 tools/witten/page.py
     git add -A witten sitemap.xml
     ;;
+  geomlib)
+    MSG="${1:-geomlib: rebuild}"
+    cd "$W"
+    python3 tools/geomlib/page.py
+    git add -A geomlib sitemap.xml
+    ;;
   *)
-    die "usage: tools/deploy.sh papers|rongraham|witten [\"commit message\"]"
+    die "usage: tools/deploy.sh papers|rongraham|witten|geomlib [\"commit message\"]"
     ;;
 esac
 

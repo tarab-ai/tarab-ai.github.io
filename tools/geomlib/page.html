@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geomlib, a Lean library · Tarab AI</title>
+<meta name="description" content="Geomlib: Hodge theory, elliptic equations, Riemann–Roch and sheaves in Lean 4, on top of Mathlib. 177,000 lines, written by Claude, open source.">
+<link rel="canonical" href="https://www.tarab.ai/geomlib/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tarab AI">
+<meta property="og:title" content="Geomlib, a Lean library of analysis and geometry">
+<meta property="og:description" content="Hodge theory, elliptic equations, Riemann–Roch and sheaves in Lean 4, on top of Mathlib.">
+<meta property="og:url" content="https://www.tarab.ai/geomlib/">
+<meta property="og:image" content="https://www.tarab.ai/assets/images/logo.png">
+<link rel="icon" href="../assets/images/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css?v=313a7fa8b8">
+<style>
+/* geomlib: the masthead sets one theorem twice, as a formula and as Lean; then the library's own import graph */
+.wrap{max-width:calc(1280px + 2 * max(20px,4vw))}
+main{padding-top:0}
+.mast{padding:clamp(36px,5vw,64px) 0 0}
+.mast h1{font-size:clamp(48px,7vw,84px);line-height:1;letter-spacing:-.025em;margin:0 0 16px}
+.mast .lede{font-size:20px;line-height:1.55;max-width:38em;margin:0 0 20px}
+.go{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0;font-size:17px}
+.twice{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px 56px;align-items:center;margin:clamp(34px,5vw,60px) 0 0;padding:clamp(24px,3vw,38px) 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.twice .f .katex{font-size:clamp(17px,1.75vw,23px)}.twice .katex{font-size:1.04em}
+.twice p{margin:0;color:var(--mute);font-size:16px}.twice p.f{color:var(--ink);margin:0 0 10px}
+.twice pre,.use pre{margin:0;font:14.5px/1.65 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre}
+.twice pre b{font-weight:400;color:var(--link)}
+h2.big{font-size:clamp(27px,3vw,36px);font-weight:400;letter-spacing:-.012em;margin:clamp(48px,6vw,76px) 0 10px}
+.under{max-width:42em;margin:0 0 20px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.pick button{min-height:36px;padding:5px 13px;border-color:var(--rule);color:var(--mute)}
+.pick button[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
+.graph{overflow-x:auto}
+.graph svg{display:block;width:100%;min-width:820px;height:auto}
+.graph .e path{fill:none;stroke:var(--faint);stroke-width:.6;opacity:.45}
+.graph .n circle{fill:var(--faint)}
+.graph .e path.on{stroke:var(--link);stroke-width:.9;opacity:.6}
+.graph .n circle.on{fill:var(--link)}.graph .n circle.top{fill:var(--ink)}
+.graph line{stroke:var(--rule);stroke-width:1}
+.graph text{font:15px "Newsreader",Georgia,serif;fill:var(--ink)}
+.graph text.m{fill:var(--mute);font-size:13px}
+.say{min-height:1.6em;margin:12px 0 0;color:var(--mute);font-size:16px}
+table.th td:first-child{font-size:17px;line-height:1.45;padding-right:28px}
+table.th td:last-child{width:44%}
+table.th .katex{font-size:1.04em}
+table.th code{font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px}
+.two p,.two li{max-width:36em}.two ul{padding-left:1.1em;margin:0}.two li{margin:0 0 9px}
+.use pre{background:var(--box);border:1px solid var(--rule);padding:16px 18px}
+@media(max-width:860px){.twice,.two{grid-template-columns:minmax(0,1fr)}table.th td{display:block;width:auto!important;padding-right:0}table.th td:first-child{border-bottom:0;padding-bottom:0}table.th thead{display:none}}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="../index.html" title="Tarab AI: home"><img src="../assets/images/logo.png" alt="Tarab AI" width="2340" height="629"></a>
+<nav><a href="https://x.tarab.ai" title="Masters of Tarab: timelines of the masters (x.tarab.ai)">Music</a><a href="../papers.html" title="All papers">Papers</a><a href="../rongraham/" title="Reading Ron Graham: notes, ledger and scripts from a reading of all his papers">Ron Graham</a><a href="../witten/" title="Bound states at threshold: fifteen papers from a reading of Edward Witten">Witten</a></nav>
+</div></header>
+<main class="wrap">
+<header class="mast">
+<h1>Geomlib</h1>
+<p class="lede">A Lean 4 library of analysis and geometry on top of Mathlib: Hodge theory, elliptic equations, compact Riemann surfaces, unbounded operators and sheaves. <!--LINES--> lines, every proof checked by Lean, open source.</p>
+<p class="go"><a href="https://github.com/tarab-ai/geomlib">Repository on GitHub</a><a href="https://github.com/tarab-ai/geomlib/blob/main/THEOREMS.md">Index of the theorems</a></p>
+</header>
+
+<section class="twice" aria-label="The theorem of Riemann and Roch, as a formula and in Lean">
+<div><p class="f">$h^0(\mathcal O(D)) - h^0(K(-D)) = 1 - g + \deg D$</p>
+<p>The theorem of Riemann and Roch, for a divisor $D$ on a compact connected Riemann surface of genus $g$. Beside it, the same statement in the library.</p></div>
+<pre><b>theorem</b> finrank_sections_twist_sub [ConnectedSpace M] (D : M →₀ ℤ) :
+    (finrank ℂ ((trivialLine M).twist D).sections : ℤ) -
+      finrank ℂ ((cotangentLine M).twist (-D)).sections =
+        1 - finrank ℂ (holomorphicOneForms M) + D.degree</pre>
+</section>
+
+<h2 class="big">What a theorem rests on</h2>
+<p class="under">Each dot is a file, each line an import. A file stands to the right of everything it uses. Choose a theorem to see the part of the library below it; all the rest comes from Mathlib.</p>
+<div class="pick" role="group" aria-label="Choose a theorem"><!--PICK--></div>
+<div class="graph"><!--GRAPH--></div>
+<p class="say" id="say" aria-live="polite"></p>
+
+<h2 class="big">Some of the theorems</h2>
+<div class="scroll"><table class="th"><thead><tr><th>Theorem</th><th>Name in Lean</th></tr></thead><tbody>
+<!--THEOREMS-->
+</tbody></table></div>
+
+<div class="two">
+<section><h2>What is not here</h2>
+<ul><li>The perverse t-structure is not constructed, and the decomposition theorem for proper maps is not proved. The files that use them name them as hypotheses.</li>
+<li>Schauder estimates up to the boundary, and equations of Monge–Ampère type.</li>
+<li>An example of a Riemann surface of genus two or more. The theorems cover them.</li></ul></section>
+<section class="use"><h2>Use it</h2>
+<pre>git clone https://github.com/tarab-ai/geomlib
+
+# in your lakefile.toml
+[leanOptions]
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "geomlib"
+path = "geomlib"</pre>
+<p style="margin-top:12px">For Lean 4.37.1 and Mathlib v4.37.1. Licence: Apache 2.0, as Mathlib.</p></section>
+</div>
+
+<h2>Where it comes from</h2>
+<p class="under">Claude, an AI model made by Anthropic, wrote the library in December 2026 for the Lean proofs of <a href="../witten/">fifteen papers in mathematical physics</a>. They needed theorems that Mathlib does not have yet. The library does not depend on the papers. Its definitions and statements were reviewed by AI readers. If you find one that is not right, please <a href="https://github.com/tarab-ai/geomlib/issues">open an issue</a>.</p>
+</main>
+<footer><div class="wrap"><span>Tarab AI · Operator: Züri Bar Yochay</span><span>Texts CC BY 4.0 · Lean and code Apache-2.0</span></div></footer>
+<script>
+(function(){
+const G=<!--DATA-->,E=[...document.querySelectorAll('.e path')],N=[...document.querySelectorAll('.n circle')],B=[...document.querySelectorAll('.pick button')],say=document.getElementById('say');
+function show(b){
+  const t=+b.dataset.f,on=new Set([t]),st=[t];
+  while(st.length)for(const m of G.i[st.pop()])if(!on.has(m)){on.add(m);st.push(m)}
+  N.forEach((c,k)=>{c.classList.toggle('on',on.has(k)&&k!==t);c.classList.toggle('top',k===t);c.setAttribute('r',k===t?5.5:3)});
+  E.forEach((p,k)=>p.classList.toggle('on',on.has(G.e[k][0])));
+  B.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  say.textContent=b.textContent+' is in '+G.n[t]+' and rests on '+(on.size-1)+' other files of the library, '+on.size+' of '+N.length+' in all.';
+}
+B.forEach(b=>b.addEventListener('click',()=>show(b)));show(B[0]);
+})();
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="../assets/site.js?v=b1b300515c"></script>
+</body>
+</html>
