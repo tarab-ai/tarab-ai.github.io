@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Covering radius of an index two subcode is at most 3r plus 2 · Reading Ron Graham · Tarab AI</title>
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/site.css">
 <link rel="stylesheet" href="../vendor/katex/katex.min.css">
@@ -12,8 +11,7 @@
 <body class="note note-R">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><a class="tarab" href="/" title="Tarab AI: home"><img src="/assets/images/logo.png" alt="Tarab AI" width="2340" height="629"></a><a class="brand" href="../index.html">Reading Ron Graham</a>
-<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
-<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav></header>
 <main id="main">
 <div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-covering-radius-of-an-index-two-subcode-is-at-most-3r-plus-2</span></p><h1>Covering radius of an index two subcode is at most 3r plus 2</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1985_01_covering_radius.html">P-1985_01_covering_radius</a></dd></dl><p><strong>Statement.</strong> (<a class="ref wl-P" href="../papers/P-1985_01_covering_radius.html" title="On the Covering Radius of Codes">1985_01</a> Lemma 16, Corollaries 17, 18, pp.19–20 [pdf 19–20].) Let <span class="math inline">C=C_0\cup(a+C_0)</span>, <span class="math inline">a\notin C_0</span>. If some <span class="math inline">x</span> has <span class="math inline">\operatorname{dist}(x,C_0)=r</span> then the covering radius of <span class="math inline">C</span> is at least <span class="math inline">\lceil r/3\rceil</span>. Hence: a subcode of index 2 of a code of covering radius <span class="math inline">R</span> has covering radius at most <span class="math inline">3R+2</span>; and every code satisfies <span class="math inline">2R\le N\le4R+2</span> (32).</p>
 <p><strong>Proof in the paper.</strong> With <span class="math inline">d=\operatorname{dist}(C_0,a+C_0)</span> a midpoint <span class="math inline">P</span> has <span class="math inline">\operatorname{dist}(P,C)\ge d/2</span>, and <span class="math inline">\operatorname{dist}(x,a+C_0)\ge r-d</span>; take the worse of <span class="math inline">x</span> and <span class="math inline">P</span>: <span class="math inline">\min_d\max\{d/2,r-d\}\ge r/3</span>.</p>

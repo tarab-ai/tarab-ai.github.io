@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Erdos nathanson logarithmic condition is sharp by random matchings · Reading Ron Graham · Tarab AI</title>
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/site.css">
 <link rel="stylesheet" href="../vendor/katex/katex.min.css">
@@ -12,8 +11,7 @@
 <body class="note note-R">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><a class="tarab" href="/" title="Tarab AI: home"><img src="/assets/images/logo.png" alt="Tarab AI" width="2340" height="629"></a><a class="brand" href="../index.html">Reading Ron Graham</a>
-<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
-<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav></header>
 <main id="main">
 <div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-erdos-nathanson-logarithmic-condition-is-sharp-by-random-matchings</span></p><h1>Erdos nathanson logarithmic condition is sharp by random matchings</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1996_03_remark.html">P-1996_03_remark</a></dd></dl><p><strong>Statement.</strong> (Graham 1996, Theorem, pdf 1–2.) For each <span class="math inline">n</span> there is a family <span class="math inline">S&#39;(n)</span> of pairwise disjoint pairs of positive integers with <span class="math inline">|S&#39;(n)|&gt;c\log n</span> for any fixed <span class="math inline">c&lt;1/\log2</span>, such that every partition <span class="math inline">\mathbb N=C_1\cup C_2</span> fails, for infinitely many <span class="math inline">n</span>, to have a pair of <span class="math inline">S&#39;(n)</span> inside each class. Hence in Erdős–Nathanson’s Theorem 2 (<span class="math inline">t=h=2</span>, hypothesis <span class="math inline">|S(n)|\ge c\log n</span> with <span class="math inline">c&gt;1/\log\frac43</span>) the logarithmic growth cannot be weakened to <span class="math inline">|S(n)|\to\infty</span>, and the optimal constant <span class="math inline">\alpha</span> lies in <span class="math inline">[1/\log2,1/\log\frac43]</span>.</p>
 <p><strong>Proof idea.</strong> Take <span class="math inline">t</span> independent uniformly random perfect matchings of a block of <span class="math inline">2N</span> integers; a fixed colouring with an <span class="math inline">N</span>-set class is split by one matching with probability <span class="math inline">2^N/\binom{2N}N</span>; union bound over colourings.</p>

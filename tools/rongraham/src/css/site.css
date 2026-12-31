@@ -40,7 +40,7 @@ h4 { font-size: 1rem; margin: 1.5rem 0 0.4rem; font-style: italic; font-weight: 
 
 /* ------------------------------------------------------------ shared header and footer */
 .site-header {
-  position: sticky; top: 0; z-index: 50; height: var(--header-h);
+  position: sticky; top: 0; z-index: 50; height: var(--header-h); box-sizing: border-box;
   display: flex; flex-wrap: nowrap; align-items: center; gap: 1.5rem; padding: 0 1.5rem; overflow: hidden;
   background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: saturate(1.2) blur(6px); -webkit-backdrop-filter: blur(6px);
   border-bottom: 1px solid var(--rule); font-family: var(--sans);
@@ -51,22 +51,14 @@ h4 { font-size: 1rem; margin: 1.5rem 0 0.4rem; font-style: italic; font-weight: 
 }
 .site-header .tarab { flex: none; line-height: 0; text-decoration: none; }
 .site-header .tarab img { height: 22px; width: auto; display: block; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .site-header .tarab img { filter: invert(1); } }
-:root[data-theme=dark] .site-header .tarab img { filter: invert(1); }
 .site-header .brand { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.site-header nav { flex: 0 1 auto; min-width: 0; display: flex; gap: 0.15rem; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+.site-header nav { flex: 0 1 auto; min-width: 0; display: flex; flex-wrap: nowrap; gap: 0.15rem; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
 .site-header nav::-webkit-scrollbar { display: none; }
 .site-header nav a {
-  color: var(--muted); text-decoration: none; font-size: 0.84rem; padding: 0.35rem 0.6rem; border-radius: 4px; white-space: nowrap;
+  color: var(--muted); text-decoration: none; font-size: 0.84rem; line-height: 1.375rem; padding: 0.35rem 0.6rem; border-radius: 4px; white-space: nowrap;
 }
 .site-header nav a:hover { color: var(--ink); background: var(--panel); }
 .site-header nav a.here { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); border-radius: 0; }
-.theme-toggle {
-  flex: none; width: 2rem; height: 2rem; border: 1px solid var(--rule); border-radius: 50%; background: transparent; color: var(--ink);
-  cursor: pointer; display: grid; place-items: center; padding: 0; font-size: 1rem; line-height: 1;
-}
-.theme-toggle::before { content: "◐"; }
-.theme-toggle:hover { background: var(--panel); }
 .site-footer {
   border-top: 1px solid var(--rule); color: var(--muted); font-family: var(--sans); font-size: 0.8rem;
   padding: 1.1rem 1.5rem 1.4rem; text-align: center;
@@ -78,6 +70,19 @@ h4 { font-size: 1rem; margin: 1.5rem 0 0.4rem; font-style: italic; font-weight: 
   .site-header nav { margin-left: 0; }
   .site-header nav a { padding: 0.35rem 0.4rem; }
   main { padding: 1.5rem 1rem 3rem; }
+}
+/* narrow windows: the logo, and under it the whole menu in one row */
+@media (max-width: 680px) {
+  :root { --header-h: 4.9rem; }
+  .site-header { flex-direction: column; align-items: stretch; justify-content: center; gap: 0.35rem; padding: 0 1rem; }
+  .site-header .tarab { align-self: flex-start; }
+  .site-header nav { margin: 0; gap: clamp(0.3rem, 2vw, 0.9rem); }
+  .site-header nav a { padding: 0.3rem 0; font-size: 0.78rem; }
+}
+@media (max-width: 430px) {
+  .site-header { padding: 0 0.75rem; }
+  .site-header nav { gap: 0; justify-content: space-between; }
+  .site-header nav a { font-size: 0.72rem; }
 }
 
 /* ------------------------------------------------------------ common blocks */
@@ -214,8 +219,6 @@ dl.meta .meta-c { color: var(--muted); font-style: italic; }
 .vd-new { color: #1f5fa8; background: color-mix(in srgb, #1f5fa8 9%, transparent); }
 .vd-known { color: var(--muted); background: transparent; }
 .vd-open { color: var(--muted); border-style: dashed; }
-:root[data-theme=dark] .vd-ok { color: #6fcf9b; } :root[data-theme=dark] .vd-corr, :root[data-theme=dark] .vd-weak { color: #e3b54a; } :root[data-theme=dark] .vd-new { color: #8cb8e6; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .vd-ok { color: #6fcf9b; } :root:not([data-theme=light]) .vd-corr, :root:not([data-theme=light]) .vd-weak { color: #e3b54a; } :root:not([data-theme=light]) .vd-new { color: #8cb8e6; } }
 .sl { color: var(--muted); background: var(--panel); font-weight: 500; letter-spacing: 0.01em; }
 .fkind { color: var(--muted); border: 1px solid var(--rule); font-weight: 500; letter-spacing: 0.01em; }
 .sep { color: var(--rule); margin: 0 0.3rem; }
@@ -232,7 +235,6 @@ dl.meta .meta-c { color: var(--muted); font-style: italic; }
 .lt-answers { --ltc: #E69F00; }
 .lt-corrects { --ltc: #F0E442; }
 .lt-reproves { --ltc: #000000; }
-:root[data-theme=dark] .lt-reproves { --ltc: #e9e6df; }
 .lt-other { --ltc: #999999; }
 .strict { color: var(--paper); background: var(--accent); }
 .strict-C, .strict-D { background: var(--muted); }
@@ -339,20 +341,10 @@ code.sourceCode .bu, code.sourceCode .fu { color: #1f4e79; }
 code.sourceCode .op { color: var(--ink); }
 code.sourceCode .sc, code.sourceCode .er, code.sourceCode .al { color: var(--accent); }
 code.sourceCode .do { color: var(--muted); }
-:root[data-theme=dark] code.sourceCode .kw, :root[data-theme=dark] code.sourceCode .cf, :root[data-theme=dark] code.sourceCode .im { color: #d68ab9; }
-:root[data-theme=dark] code.sourceCode .st, :root[data-theme=dark] code.sourceCode .vs { color: #8ccf8f; }
-:root[data-theme=dark] code.sourceCode .dv, :root[data-theme=dark] code.sourceCode .fl { color: #e0a35e; }
-:root[data-theme=dark] code.sourceCode .bu, :root[data-theme=dark] code.sourceCode .fu { color: #8cb8e6; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme=light]) code.sourceCode .kw, :root:not([data-theme=light]) code.sourceCode .cf, :root:not([data-theme=light]) code.sourceCode .im { color: #d68ab9; }
-  :root:not([data-theme=light]) code.sourceCode .st, :root:not([data-theme=light]) code.sourceCode .vs { color: #8ccf8f; }
-  :root:not([data-theme=light]) code.sourceCode .dv, :root:not([data-theme=light]) code.sourceCode .fl { color: #e0a35e; }
-  :root:not([data-theme=light]) code.sourceCode .bu, :root:not([data-theme=light]) code.sourceCode .fu { color: #8cb8e6; }
-}
 
 /* ------------------------------------------------------------ print */
 @media print {
-  .site-header, .site-footer, .toc, .filters, .theme-toggle { display: none !important; }
+  .site-header, .site-footer, .toc, .filters { display: none !important; }
   body { background: #fff; color: #000; }
   .sidenote { display: none !important; }
   .footnotes li.sn-done { display: list-item !important; } .footnotes.all-sidenoted { display: block !important; }

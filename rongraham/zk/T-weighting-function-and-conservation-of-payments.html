@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Weighting function and conservation of payments · Reading Ron Graham · Tarab AI</title>
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/site.css">
 <link rel="stylesheet" href="../vendor/katex/katex.min.css">
@@ -12,8 +11,7 @@
 <body class="note note-T">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><a class="tarab" href="/" title="Tarab AI: home"><img src="/assets/images/logo.png" alt="Tarab AI" width="2340" height="629"></a><a class="brand" href="../index.html">Reading Ron Graham</a>
-<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
-<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav></header>
 <main id="main">
 <div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="techniques.html">Techniques</a> · <span class="mono">T-weighting-function-and-conservation-of-payments</span></p><h1>Weighting function and conservation of payments</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1972_14_allocation.html">P-1972_14_allocation</a></dd></dl><p><strong>Statement.</strong> To bound a packing heuristic against the optimum, give every piece a weight <span class="math inline">f(\alpha)</span> depending only on its size, such that (a) the pieces of <em>any</em> feasible bin have total weight <span class="math inline">\le\rho</span>, and (b) all but boundedly many bins of the heuristic have total weight <span class="math inline">\ge1</span>, up to a total deficit that is bounded. Then <span class="math inline">\#\text{heuristic bins}-c\le W=\sum f(\alpha_i)\le\rho A^*</span>. “Each bin in the optimal assignment ‘pays’ a certain amount for each number it contains, in such a way that no bin pays more than 17/10 units. Each bin in the first fit assignment is ‘paid’ … A ‘conservation of payments’ argument allows us to conclude that <span class="math inline">\frac{17}{10}A^*\ge A^{FF}-3</span>” (p.145 [pdf 3]).</p>
 <p><strong>For first fit</strong> (Garey–Graham–Ullman 1972): <span class="math inline">f(\alpha)=\frac65\alpha</span> on <span class="math inline">[0,\frac16]</span>, <span class="math inline">\frac95\alpha-\frac1{10}</span> on <span class="math inline">[\frac16,\frac13]</span>, <span class="math inline">\frac65\alpha+\frac1{10}</span> on <span class="math inline">[\frac13,\frac12]</span>, <span class="math inline">1</span> on <span class="math inline">(\frac12,1]</span>.</p>

@@ -1,11 +1,10 @@
 /* VOICE formal, quiet: a preprint, not a product page
    IDEA a typeset offprint: black carbon ink on white paper, margins, rules, numbered theorems
    PICTURE each paper's own object drawn in hairline ink, computed live (losing positions, rotations, wheels)
-   COLOUR paper white, carbon ink, one graphite-blue link colour; night = carbon ground, paper ink
+   COLOUR paper white, carbon ink, one graphite-blue link colour
    TYPE Newsreader throughout, KaTeX for mathematics
    LAYOUT one 720px column; index rows = drawing + title + result; stacks under 600px */
-:root{color-scheme:light dark;--bg:light-dark(#fdfdfb,#161616);--ink:light-dark(#1a1a1a,#e9e7e2);--mute:light-dark(#6b6a66,#9a9893);--rule:light-dark(#dcdad4,#34332f);--faint:light-dark(#c9c7c0,#4a4945);--link:light-dark(#2f4b72,#9db6d9);--box:light-dark(#f6f5f1,#1e1e1d)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fdfdfb;--ink:#1a1a1a;--mute:#6b6a66;--rule:#dcdad4;--faint:#c9c7c0;--link:#2f4b72;--box:#f6f5f1}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Newsreader",Georgia,"Times New Roman",serif;font-optical-sizing:auto;overflow-x:clip}

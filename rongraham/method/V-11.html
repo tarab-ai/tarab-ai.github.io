@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>V-11 — adversarial verification of FINDINGS #159, #209 · Reading Ron Graham · Tarab AI</title>
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/site.css">
 <link rel="stylesheet" href="../vendor/katex/katex.min.css">
@@ -12,8 +11,7 @@
 <body class="">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><a class="tarab" href="/" title="Tarab AI: home"><img src="/assets/images/logo.png" alt="Tarab AI" width="2340" height="629"></a><a class="brand" href="../index.html">Reading Ron Graham</a>
-<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a class="here" href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
-<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a href="../zk/index.html">Zettelkasten</a><a class="here" href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav></header>
 <main id="main">
 <div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Method</a> · <span class="mono">zk/_verify/V-11.md</span></p><h1>V-11 — adversarial verification of FINDINGS #159, #209</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p>
 <p>Verifier V-11 (2026-12-21, pre-publication pass for piece 02). These two rows were assigned in <code>PLAN.md</code> (<a class="ref" href="../method/V-06.html">V-06</a> and <a class="ref" href="../method/V-08.html">V-08</a>) but never verified there. Checks: <code><a class="ref" href="../code/V-11-checks.html">_verify/V-11-checks.py</a></code> (stdlib; default run about 10 s, exit 0, ends <code>PASS</code>; <code>--slow</code> adds <span class="math inline">W_3(3)=27</span> by exhaustion, <span class="math inline">W(3,7)=46</span>, <span class="math inline">\overline W(3,7)</span> and <span class="math inline">n=9</span> for <a class="ref" href="../method/findings.html#f-209">#209</a>). Scratch files: <code>scratchpad/</code> (page images <code>vdw-1..4.png</code>, <code>desc-02.png</code>). Decisive statements were read from page images for <a class="ref wl-P" href="../papers/P-2006_04_vdw.html" title="On the Growth of a van der Waerden-like Function">2006_04</a> (pp. 1, 2, 4) and <a class="ref wl-P" href="../papers/P-2013_01_descent.html" title="Inversion-descent polynomials for restricted permutations">2013_01</a> (p. 2), and from the text layer for <a class="ref wl-P" href="../papers/P-2018-pre_inflated.html" title="Coefficients of the inflated Eulerian polynomial">pre_inflated</a> (pp. 2–3, 12, the paragraph after Cor. 17, and Cor. 31) and <a class="ref wl-P" href="../papers/P-2013_01_descent.html" title="Inversion-descent polynomials for restricted permutations">2013_01</a> (pp. 11–13).</p>

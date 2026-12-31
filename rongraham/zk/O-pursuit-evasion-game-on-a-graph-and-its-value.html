@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pursuit evasion game on a graph and its value · Reading Ron Graham · Tarab AI</title>
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/site.css">
 <link rel="stylesheet" href="../vendor/katex/katex.min.css">
@@ -12,8 +11,7 @@
 <body class="note note-O">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><a class="tarab" href="/" title="Tarab AI: home"><img src="/assets/images/logo.png" alt="Tarab AI" width="2340" height="629"></a><a class="brand" href="../index.html">Reading Ron Graham</a>
-<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
-<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav></header>
 <main id="main">
 <div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="objects.html">Objects</a> · <span class="mono">O-pursuit-evasion-game-on-a-graph-and-its-value</span></p><h1>Pursuit evasion game on a graph and its value</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1988_02_pursuit_evasion.html">P-1988_02_pursuit_evasion</a></dd></dl><p><strong>Definition.</strong> (Chung–Cohen–Graham 1988, pp.159–160 [pdf 1–2].) <span class="math inline">G</span> connected with <span class="math inline">p</span> vertices and distance matrix <span class="math inline">D=(d(u,v))</span>. Blue and Red independently choose vertices <span class="math inline">u</span>, <span class="math inline">v</span>; Red pays Blue <span class="math inline">d(u,v)</span>. A (mixed) strategy is a probability vector on <span class="math inline">V(G)</span>; <span class="math inline">v(G)=v(D)=\max_x\min_y x^TDy=\min_y\max_xx^TDy</span>. A strategy is <em>completely mixed</em> if all its entries are positive; the matrix is completely mixed if all optimal strategies of both players are.</p>
 <ul>

@@ -567,15 +567,6 @@
         buildRuler();
       }, 120);
     });
-    var tg = document.querySelector('.theme-toggle');
-    if (tg && !tg.dataset.bound) {
-      tg.dataset.bound = '1';
-      tg.addEventListener('click', function () {
-        var r = document.documentElement, cur = r.getAttribute('data-theme') || (window.matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
-        var nx = cur === 'dark' ? 'light' : 'dark'; r.setAttribute('data-theme', nx);
-        try { localStorage.setItem('theme', nx); } catch (e) { /* ignore */ }
-      });
-    }
   }
 
   // ---------- start ----------

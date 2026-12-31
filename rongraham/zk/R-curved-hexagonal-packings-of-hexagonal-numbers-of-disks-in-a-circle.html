@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Curved hexagonal packings of hexagonal numbers of disks in a circle · Reading Ron Graham · Tarab AI</title>
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/site.css">
 <link rel="stylesheet" href="../vendor/katex/katex.min.css">
@@ -12,8 +11,7 @@
 <body class="note note-R">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><a class="tarab" href="/" title="Tarab AI: home"><img src="/assets/images/logo.png" alt="Tarab AI" width="2340" height="629"></a><a class="brand" href="../index.html">Reading Ron Graham</a>
-<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
-<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav></header>
 <main id="main">
 <div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-curved-hexagonal-packings-of-hexagonal-numbers-of-disks-in-a-circle</span></p><h1>Curved hexagonal packings of hexagonal numbers of disks in a circle</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1997_02_curved_hexagonal.html">P-1997_02_curved_hexagonal</a></dd></dl><p><strong>Statement.</strong> (Lubachevsky–Graham 1997, §§2–6, pp.179–193 [pdf 1–15]; construction and experiment, not proof.) For every <span class="math inline">k\ge1</span> there is a packing of <span class="math inline">h(k)=3k(k+1)+1</span> unit disks in a circle of diameter <span class="math display">D=1+\frac1{\sin(\pi/6k)},\qquad\text{density }h(k)/D^2\to\frac{\pi^2}{12},</span> with <span class="math inline">k</span> layers of <span class="math inline">6i</span> disks around a central disk, the <span class="math inline">6k</span> outer disks evenly spaced on the boundary; there are <span class="math inline">m(k)=\max\{(k-1)!/2,1\}</span> noncongruent such packings, all rigid and of equal quality (count conjectured in the paper). By billiards simulation they are the best packings found for <span class="math inline">k\le5</span> (7, 19, 37, 61, 91 disks), and are beaten for <span class="math inline">k=6,7,8</span> (Table 5.1: <span class="math inline">D/d=12.463583540213</span> vs <span class="math inline">12.473713245670</span> for 127 disks, etc.).</p>
 <p>[reader-computation <code>check_97_02</code>] The construction is valid and the count is exactly <span class="math inline">(k-1)!/2</span> (up to congruence; <span class="math inline">(k-1)!</span> up to rotation) for <span class="math inline">2\le k\le7</span>.</p>

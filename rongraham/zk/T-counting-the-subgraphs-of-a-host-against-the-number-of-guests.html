@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Counting the subgraphs of a host against the number of guests · Reading Ron Graham · Tarab AI</title>
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/site.css">
 <link rel="stylesheet" href="../vendor/katex/katex.min.css">
@@ -12,8 +11,7 @@
 <body class="note note-T">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><a class="tarab" href="/" title="Tarab AI: home"><img src="/assets/images/logo.png" alt="Tarab AI" width="2340" height="629"></a><a class="brand" href="../index.html">Reading Ron Graham</a>
-<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
-<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav></header>
 <main id="main">
 <div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="techniques.html">Techniques</a> · <span class="mono">T-counting-the-subgraphs-of-a-host-against-the-number-of-guests</span></p><h1>Counting the subgraphs of a host against the number of guests</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1982_02_all_sparse_graphs.html">P-1982_02_all_sparse_graphs</a> <span class="meta-c">in print; used as a reader's sketch in batches 11, 12, 15</span></dd></dl><p><strong>Statement.</strong> If a host object with <span class="math inline">t</span> atoms (edges) must contain every member of a class <span class="math inline">\mathcal H</span> of objects with <span class="math inline">n</span> atoms, then <span class="math display">\binom tn\ \ge\ |\mathcal H|\quad(\text{members counted up to isomorphism}),</span> because each member is one of the <span class="math inline">\binom tn</span> <span class="math inline">n</span>-subsets of the host. To make <span class="math inline">|\mathcal H|</span> large, restrict to guests on few vertices <span class="math inline">v</span>: there are at least <span class="math inline">\binom{\binom v2}n/v!</span> graphs with <span class="math inline">n</span> edges on <span class="math inline">v</span> vertices. With <span class="math inline">v=\lfloor n/\log n\rfloor</span> the division by <span class="math inline">v!</span> costs only <span class="math inline">e^{O(n)}</span> and one gets <span class="math inline">t\ge cn^2/\log^2n</span>.</p>
 <p><strong>Dual form</strong> (decompositions) [reader’s sketch, batch 15]. If every member of a class of <span class="math inline">M</span> labelled objects on <span class="math inline">n</span> points is a union of <span class="math inline">U</span> embedded copies of fixed parts, then <span class="math inline">(n!)^U\ge M</span>.</p>

@@ -28,15 +28,11 @@ SITE_PAPERS_PAGES = {"method.html"}                   # site pages under papers/
 
 LOGO = '<img src="../assets/images/logo.png" alt="Tarab AI" width="2340" height="629">'
 GEN_HEADER = re.compile(r'<a class="brand" href="index.html"[^>]*>Tarab AI · Papers</a>\n<nav>.*?</nav>')
-HEADER = (f'<a class="brand" href="../index.html" title="Tarab AI: home">{LOGO}</a>\n'
-          '<nav><a href="https://x.tarab.ai" title="Masters of Tarab: timelines of the masters (x.tarab.ai)">Music</a>'
-          '<a href="../papers.html" title="All papers">Papers</a>'
-          '<a href="../rongraham/" title="Reading Ron Graham: notes, ledger and scripts from a reading of all his papers">Ron Graham</a><a href="../witten/" title="Bound states at threshold: fifteen papers from a reading of Edward Witten">Witten</a><a href="../geomlib/" title="Geomlib: a Lean 4 library of analysis and geometry">Geomlib</a></nav>')
+HEADER = f'<a class="brand" href="../index.html" title="Tarab AI: home">{LOGO}</a>'      # no menu: the logo leads home
 
 GEN_BRAND_CSS = ".brand{font-size:19px;font-weight:500;color:var(--ink);border:0}"
 SITE_BRAND_CSS = (".brand{font-size:19px;font-weight:500;color:var(--ink);border:0;line-height:0;align-self:center}\n"
-                  ".brand img{height:30px;width:auto;display:block}\n"
-                  "@media (prefers-color-scheme:dark){.brand img{filter:invert(1)}}")
+                  ".brand img{height:30px;width:auto;display:block}")
 FINDINGS_CSS = """/* method.html: the table of findings, set as a ledger grouped by paper */
 .scroll:has(table.findings){overflow:visible;margin:28px 0 8px}
 table.findings{font-size:15.5px;line-height:1.55;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}

@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shearer product theorem for traces of a set family · Reading Ron Graham · Tarab AI</title>
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/site.css">
 <link rel="stylesheet" href="../vendor/katex/katex.min.css">
@@ -12,8 +11,7 @@
 <body class="note note-R">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><a class="tarab" href="/" title="Tarab AI: home"><img src="/assets/images/logo.png" alt="Tarab AI" width="2340" height="629"></a><a class="brand" href="../index.html">Reading Ron Graham</a>
-<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
-<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav></header>
 <main id="main">
 <div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="results.html">Results</a> · <span class="mono">R-shearer-product-theorem-for-traces-of-a-set-family</span></p><h1>Shearer product theorem for traces of a set family</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1986_03_intersection.html">P-1986_03_intersection</a></dd></dl><p><strong>Statement.</strong> (The Product Theorem, <a class="ref wl-P" href="../papers/P-1986_03_intersection.html" title="Some Intersection Theorems for Ordered Sets and Graphs">1986_03</a> p.33 [pdf 11]; “first proved by one of us (JBS) in 1978 (unpublished)”; now usually called Shearer’s lemma [external — verify].) Let <span class="math inline">S</span> be a finite set and <span class="math inline">A_1,\dots,A_m\subseteq S</span> such that every element of <span class="math inline">S</span> lies in at least <span class="math inline">k</span> of the <span class="math inline">A_i</span>. For a family <span class="math inline">\mathbf F</span> of subsets of <span class="math inline">S</span> put <span class="math inline">\mathbf F_i=\{F\cap A_i:F\in\mathbf F\}</span>. Then <span class="math display">|\mathbf F|^k\le\prod_{i=1}^m|\mathbf F_i|.</span> In entropy form: for a random <span class="math inline">X\in\mathbf F</span> and <span class="math inline">X_i=X\cap A_i</span>, <span class="math inline">kH(X)\le\sum_iH(X_i)</span>.</p>
 <p>Stated without proof (p.34 [pdf 12]): <span class="math inline">H(X,Y,Z)\le\frac12(H(X,Y)+H(Y,Z)+H(X,Z))\le H(X)+H(Y)+H(Z)</span>, and more generally a comparison of <span class="math inline">H(X_1,\dots,X_n)</span> with the sum of the entropies of all <span class="math inline">r</span>-subsets ([external — verify] Han’s inequality; the display is damaged in the text layer).</p>

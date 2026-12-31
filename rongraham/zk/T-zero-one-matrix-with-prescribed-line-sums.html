@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zero one matrix with prescribed line sums · Reading Ron Graham · Tarab AI</title>
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/site.css">
 <link rel="stylesheet" href="../vendor/katex/katex.min.css">
@@ -12,8 +11,7 @@
 <body class="note note-T">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><a class="tarab" href="/" title="Tarab AI: home"><img src="/assets/images/logo.png" alt="Tarab AI" width="2340" height="629"></a><a class="brand" href="../index.html">Reading Ron Graham</a>
-<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav>
-<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>
+<nav><a href="../index.html">Timeline</a><a href="../writings/index.html">Writings</a><a href="../papers/index.html">Papers</a><a class="here" href="../zk/index.html">Zettelkasten</a><a href="../method/index.html">Method</a><a href="../code/index.html">Code</a><a href="../about.html">About</a></nav></header>
 <main id="main">
 <div class="doc"><article class="prose"><header class="doc-head"><p class="kicker"><a href="index.html">Zettelkasten</a> · <a href="techniques.html">Techniques</a> · <span class="mono">T-zero-one-matrix-with-prescribed-line-sums</span></p><h1>Zero one matrix with prescribed line sums</h1></header><p class="honesty"><a href="../method/index.html">Written by Claude. Not yet read by a specialist; corrections welcome.</a></p><dl class="meta"><dt>first seen</dt><dd><a class="wl wl-P" href="../papers/P-1966_01_finite_set.html">P-1966_01_finite_set</a></dd></dl><p><strong>Statement.</strong> Reduce the existence of a combinatorial configuration to the existence of a 0–1 matrix with given row sums <span class="math inline">r_1,\dots,r_m</span> and column sums <span class="math inline">c_1,\dots,c_m</span>, and decide that by the Gale–Ryser criterion: such a matrix exists iff <span class="math inline">\sum r_i=\sum c_j</span> and, with <span class="math inline">r</span> sorted decreasingly, <span class="math inline">\sum_{i\le k}r_i\le\sum_j\min(c_j,k)</span> for every <span class="math inline">k</span> [external — standard].</p>
 <p>For conjugate partitions (<a class="wl wl-O" href="../zk/O-conjugate-partitions.html" title="Conjugate partitions">O-conjugate-partitions</a>): a partition with <span class="math inline">n_i</span> blocks of size <span class="math inline">i</span> (<span class="math inline">1\le i\le m</span>) is admissible iff there are integers <span class="math inline">n&#39;_j\ge1</span> such that a 0–1 matrix with row sums <span class="math inline">i\,n_i</span> and column sums <span class="math inline">j\,n&#39;_j</span> exists.</p>

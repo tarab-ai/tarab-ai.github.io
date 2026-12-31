@@ -1,22 +1,7 @@
-/* Shared page behaviour: theme toggle, KaTeX rendering, sortable and filterable tables. No dependencies. */
+/* Shared page behaviour: KaTeX rendering, sortable and filterable tables. No dependencies. */
 (function () {
   'use strict';
   var root = document.documentElement;
-
-  /* ---- theme toggle: light / dark, remembered ---- */
-  function effectiveTheme() {
-    if (root.dataset.theme) return root.dataset.theme;
-    return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  }
-  document.querySelectorAll('.theme-toggle').forEach(function (b) {
-    b.title = 'Switch to ' + (effectiveTheme() === 'dark' ? 'light' : 'dark') + ' mode';
-    b.addEventListener('click', function () {
-      var next = effectiveTheme() === 'dark' ? 'light' : 'dark';
-      root.dataset.theme = next;
-      try { localStorage.setItem('theme', next); } catch (e) {}
-      b.title = 'Switch to ' + (next === 'dark' ? 'light' : 'dark') + ' mode';
-    });
-  });
 
   /* ---- math: pandoc emits <span class="math inline|display">TeX</span> ---- */
   function renderMath() {

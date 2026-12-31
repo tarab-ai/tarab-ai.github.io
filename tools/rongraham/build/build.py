@@ -433,7 +433,7 @@ def header(depth, section):
     r = '../' * depth
     links = ''.join(f'<a class="here" href="{r}{u}">{t}</a>' if k == section else f'<a href="{r}{u}">{t}</a>' for k, u, t in NAV)
     return (f'<header class="site-header"><a class="tarab" href="/" title="Tarab AI: home"><img src="/assets/images/logo.png" alt="Tarab AI" width="2340" height="629"></a><a class="brand" href="{r}index.html">Reading Ron Graham</a>\n'
-            f'<nav>{links}</nav>\n<button class="theme-toggle" aria-label="Toggle dark mode"></button></header>')
+            f'<nav>{links}</nav></header>')
 
 
 def honesty(depth):

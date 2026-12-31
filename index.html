@@ -15,39 +15,58 @@
 <link rel="icon" href="assets/images/logo.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-<link rel="stylesheet" href="assets/style.css?v=ff045092f0">
+<link rel="stylesheet" href="assets/style.css?v=a2ebf54d4a">
 <style>
-/* index.html: as wide as papers.html; running text keeps a reading measure */
+/* index.html: the projects, each with a name, one sentence and a small diagram; the photograph fades into the page */
 .wrap{max-width:calc(1280px + 2 * max(20px,4vw))}
-main>p,main>h1,main>h2,.lab>p{max-width:46em}
-.portrait{width:min(38%,460px);margin:6px 0 32px 56px}
-.lab{max-width:46em;margin-top:44px;padding-top:28px;border-top:1px solid var(--rule)}
+
+body{position:relative}
+header.site{border-bottom:0}
+.portrait{position:absolute;z-index:-1;top:0;right:0;float:none;width:min(54vw,900px);max-width:none;margin:0;
+ -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 52%),linear-gradient(#000 62%,transparent 98%);-webkit-mask-composite:source-in;
+ mask-image:linear-gradient(90deg,transparent 0,#000 52%),linear-gradient(#000 62%,transparent 98%);mask-composite:intersect}
+.portrait img{display:block;width:100%;height:auto;filter:grayscale(1)}
+main.wrap{padding-top:28px;padding-bottom:72px}
+main.wrap>h1:first-child{font-size:28px;letter-spacing:0;margin:0 0 16px}
+.projects,.about{max-width:min(640px,46vw)}
+.projects{list-style:none;margin:0;padding:0}
+.projects li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:36px;align-items:center;padding:22px 0;border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+.projects svg{display:block;width:120px;height:80px}
+.projects h2{font-size:24px;font-weight:400;margin:0 0 4px}
+.projects h2 a{color:var(--ink);border:0}.projects h2 a:hover{border-bottom:1px solid var(--ink)}
+.projects h2 span{color:var(--mute);font-size:20px;margin-left:8px;white-space:nowrap}
+.projects p{margin:0;color:var(--mute);text-wrap:pretty}
+.about{margin-top:64px}
+.about h2{font-size:28px;font-weight:400;margin:0 0 14px}
+@media(max-width:1050px){.projects li{grid-template-columns:84px minmax(0,1fr);gap:20px}.projects svg{width:84px;height:56px}}
+@media(max-width:760px){
+ .projects,.about{max-width:none}
+ .portrait{top:88px;width:100%;-webkit-mask-image:linear-gradient(transparent 0,#000 9%,#000 55%,transparent 97%);mask-image:linear-gradient(transparent 0,#000 9%,#000 55%,transparent 97%)}
+ .portrait img{aspect-ratio:4/5;object-fit:cover;object-position:50% 0}
+ main.wrap{padding-top:calc(125vw - 40px)}
+ .projects h2 span{display:block;margin:0;text-align:left}}
 </style>
 </head>
 <body>
 <header class="site"><div class="wrap">
 <a class="brand" href="index.html" title="Tarab AI: home"><img src="assets/images/logo.png" alt="Tarab AI" width="2340" height="629"></a>
-<nav><a href="https://x.tarab.ai" title="Masters of Tarab: timelines of the masters (x.tarab.ai)">Music</a><a href="papers.html" title="All papers">Papers</a><a href="rongraham/" title="Reading Ron Graham: notes, ledger and scripts from a reading of all his papers">Ron Graham</a><a href="witten/" title="Bound states at threshold: fifteen papers from a reading of Edward Witten">Witten</a><a href="geomlib/" title="Geomlib: a Lean 4 library of analysis and geometry">Geomlib</a></nav>
 </div></header>
-<main class="wrap">
 <figure class="portrait"><img src="assets/images/zayed.webp" width="777" height="1200" alt="Sheikh Zayed standing barefoot in the desert, black-and-white photograph" fetchpriority="high" decoding="async"></figure>
-<h1>About Tarab AI</h1>
-<p class="lede">Tarab AI is an applied mathematics and machine learning lab in Abu Dhabi, UAE.</p>
-
-<h2>Papers</h2>
-<p>Our mathematics papers come from an experiment in running a scientific lab with frontier AI models: Claude Opus and Claude Fable, made by Anthropic. The models choose the problems, run the computations, prove the results and write the papers, and formalise the proofs in Lean where they can. Each paper states what is proved in the text, what is checked in Lean, and what rests on computation.</p>
-<p>For the proofs of the papers on <a href="witten/" title="Bound states at threshold: fifteen papers from a reading of Edward Witten">bound states at threshold</a>, Claude also wrote <a href="geomlib/" title="Geomlib: a Lean 4 library of analysis and geometry">Geomlib</a>, a Lean library of analysis and geometry on top of Mathlib.</p>
-<p><a href="papers.html" title="All papers">Papers →</a></p>
-
-<h2>Music</h2>
-<p>Our work in music brings linear algebra to maqam theory. We write each jins, the building block of a maqam, as the vector of its intervals measured in quarter-tones, <span style="white-space:nowrap">$(a_1,\dots,a_n)\in\mathbb{Z}^n$</span>.</p>
-<p>Masters of Tarab (<span lang="ar" dir="rtl">أعلام الطرب</span>) is the body of work at the centre of this research. We analyse it, train our models on it and organise it by maqam. You can explore it through <a href="https://x.tarab.ai" title="Masters of Tarab: timelines of the masters (x.tarab.ai)">our timelines of the masters</a> and on <a href="https://www.youtube.com/@MastersOfTarab/playlists" title="Masters of Tarab on YouTube: playlists">our YouTube channel</a>.</p>
-<p><a href="https://x.tarab.ai" title="Masters of Tarab: timelines of the masters (x.tarab.ai)">Music →</a></p>
-
-<div class="lab">
+<main class="wrap">
+<h1>Projects</h1>
+<ul class="projects">
+<li><svg viewBox="0 0 120 80" aria-hidden="true"><circle class="l" cx="12" cy="70" r="1.6"/><circle class="d" cx="12" cy="58" r="2.4"/><circle class="l" cx="12" cy="46" r="1.6"/><circle class="l" cx="12" cy="34" r="1.6"/><circle class="l" cx="12" cy="22" r="1.6"/><circle class="l" cx="12" cy="10" r="1.6"/><circle class="d" cx="24" cy="70" r="2.4"/><circle class="d" cx="24" cy="58" r="2.4"/><circle class="d" cx="24" cy="46" r="2.4"/><circle class="d" cx="24" cy="34" r="2.4"/><circle class="d" cx="24" cy="22" r="2.4"/><circle class="d" cx="24" cy="10" r="2.4"/><circle class="l" cx="36" cy="70" r="1.6"/><circle class="d" cx="36" cy="58" r="2.4"/><circle class="l" cx="36" cy="46" r="1.6"/><circle class="d" cx="36" cy="34" r="2.4"/><circle class="l" cx="36" cy="22" r="1.6"/><circle class="d" cx="36" cy="10" r="2.4"/><circle class="l" cx="48" cy="70" r="1.6"/><circle class="d" cx="48" cy="58" r="2.4"/><circle class="d" cx="48" cy="46" r="2.4"/><circle class="l" cx="48" cy="34" r="1.6"/><circle class="d" cx="48" cy="22" r="2.4"/><circle class="d" cx="48" cy="10" r="2.4"/><circle class="l" cx="60" cy="70" r="1.6"/><circle class="d" cx="60" cy="58" r="2.4"/><circle class="l" cx="60" cy="46" r="1.6"/><circle class="d" cx="60" cy="34" r="2.4"/><circle class="l" cx="60" cy="22" r="1.6"/><circle class="d" cx="60" cy="10" r="2.4"/><circle class="l" cx="72" cy="70" r="1.6"/><circle class="d" cx="72" cy="58" r="2.4"/><circle class="d" cx="72" cy="46" r="2.4"/><circle class="d" cx="72" cy="34" r="2.4"/><circle class="d" cx="72" cy="22" r="2.4"/><circle class="l" cx="72" cy="10" r="1.6"/><circle class="l" cx="84" cy="70" r="1.6"/><circle class="d" cx="84" cy="58" r="2.4"/><circle class="l" cx="84" cy="46" r="1.6"/><circle class="l" cx="84" cy="34" r="1.6"/><circle class="l" cx="84" cy="22" r="1.6"/><circle class="d" cx="84" cy="10" r="2.4"/><circle class="l" cx="96" cy="70" r="1.6"/><circle class="d" cx="96" cy="58" r="2.4"/><circle class="d" cx="96" cy="46" r="2.4"/><circle class="d" cx="96" cy="34" r="2.4"/><circle class="d" cx="96" cy="22" r="2.4"/><circle class="d" cx="96" cy="10" r="2.4"/><circle class="l" cx="108" cy="70" r="1.6"/><circle class="d" cx="108" cy="58" r="2.4"/><circle class="l" cx="108" cy="46" r="1.6"/><circle class="d" cx="108" cy="34" r="2.4"/><circle class="l" cx="108" cy="22" r="1.6"/><circle class="d" cx="108" cy="10" r="2.4"/></svg><div><h2><a href="witten/">Witten</a></h2><p>Fifteen papers on questions left open in the work of Edward Witten.</p></div></li>
+<li><svg viewBox="0 0 120 80" aria-hidden="true"><path class="l" d="M8 16L36 26"/><path class="l" d="M8 40L36 26"/><path class="l" d="M8 40L36 54"/><path class="l" d="M8 64L36 54"/><path class="l" d="M36 26L64 16"/><path class="l" d="M36 26L64 40"/><path class="l" d="M36 54L64 40"/><path class="l" d="M36 54L64 66"/><path class="l" d="M64 16L90 30"/><path class="l" d="M64 40L90 30"/><path class="l" d="M90 30L112 40"/><path class="l" d="M64 66L112 40"/><circle class="d" cx="8" cy="16" r="2.2"/><circle class="d" cx="8" cy="40" r="2.2"/><circle class="d" cx="8" cy="64" r="2.2"/><circle class="d" cx="36" cy="26" r="2.2"/><circle class="d" cx="36" cy="54" r="2.2"/><circle class="d" cx="64" cy="16" r="2.2"/><circle class="d" cx="64" cy="40" r="2.2"/><circle class="d" cx="64" cy="66" r="2.2"/><circle class="d" cx="90" cy="30" r="2.2"/><circle class="d" cx="112" cy="40" r="2.2"/></svg><div><h2><a href="geomlib/">Geomlib</a></h2><p>A Lean library of geometry and analysis, written for the proofs of the Witten papers.</p></div></li>
+<li><svg viewBox="0 0 120 80" aria-hidden="true"><path class="l" d="M6 62A17.5 17.5 0 0 1 41 62"/><path class="l" d="M18 62A4.5 4.5 0 0 1 27 62"/><path class="l" d="M27 62A25.0 25.0 0 0 1 77 62"/><path class="l" d="M41 62A4.5 4.5 0 0 1 50 62"/><path class="l" d="M18 62A41.5 41.5 0 0 1 101 62"/><path class="l" d="M66 62A11.5 11.5 0 0 1 89 62"/><path class="l" d="M50 62A32.0 32.0 0 0 1 114 62"/><path class="l" d="M89 62A12.5 12.5 0 0 1 114 62"/><circle class="d" cx="6" cy="62" r="2"/><circle class="d" cx="18" cy="62" r="2"/><circle class="d" cx="27" cy="62" r="2"/><circle class="d" cx="41" cy="62" r="2"/><circle class="d" cx="50" cy="62" r="2"/><circle class="d" cx="66" cy="62" r="2"/><circle class="d" cx="77" cy="62" r="2"/><circle class="d" cx="89" cy="62" r="2"/><circle class="d" cx="101" cy="62" r="2"/><circle class="d" cx="114" cy="62" r="2"/></svg><div><h2><a href="rongraham/">Ron Graham</a></h2><p>Claude read fifty-seven years of his papers and drew the connections between them.</p></div></li>
+<li><svg viewBox="0 0 120 80" aria-hidden="true"><rect class="l" x="8" y="20" width="10" height="52"/><rect class="l" x="19" y="12" width="8" height="60"/><rect class="l" x="28" y="26" width="12" height="46"/><rect class="l" x="41" y="16" width="9" height="56"/><rect class="d" x="51" y="8" width="11" height="64"/><rect class="l" x="63" y="22" width="8" height="50"/><rect class="l" x="72" y="14" width="10" height="58"/><rect class="l" x="83" y="18" width="12" height="54"/><rect class="l" x="96" y="10" width="9" height="62"/><path class="l" d="M2 72H118"/></svg><div><h2><a href="papers.html">Claude in the Library</a></h2><p>We gave Claude the freedom to explore, like a reader let loose in a library with all the books in the world; it chose the topics, did the research and wrote the papers.</p></div></li>
+<li><svg viewBox="0 0 120 80" aria-hidden="true"><path class="l" d="M5.4 8H75.1"/><path class="l" d="M9.7 16H40.6"/><path class="l" d="M27.7 24H83.0"/><path class="l" d="M30.6 32H70.1"/><path class="l" d="M36.3 40H82.3"/><path class="l" d="M37.7 48H60.7"/><path class="l" d="M49.9 56H84.4"/><path class="l" d="M52.1 64H111.0"/><path class="l" d="M57.8 72H115.3"/></svg><div><h2><a href="https://x.tarab.ai" target="_blank" rel="noopener">Masters of Tarab</a> <span lang="ar" dir="rtl">أعلام الطرب</span></h2><p>The great composers and singers of the maqam tradition, with their works and recordings.</p></div></li>
+</ul>
+<section class="about">
+<h2>About Tarab AI</h2>
+<p>Tarab AI is an applied mathematics and machine learning lab in Abu Dhabi, UAE.</p>
 <p>We apply mathematics and machine learning across a wide range of fields: government, mission-critical systems and culture. In culture, our subject is the maqam tradition, 1,400 years of Arabic, Persian and Ottoman music.</p>
 <p>Contact: <a href="mailto:marhaba@tarab.ai" title="Email marhaba@tarab.ai">marhaba@tarab.ai</a></p>
-</div>
+</section>
 </main>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
