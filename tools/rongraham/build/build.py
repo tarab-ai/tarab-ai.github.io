@@ -437,8 +437,8 @@ def header(depth, section):
 
 
 def honesty(depth):
-    return (f'<p class="honesty"><a href="{"../" * depth}method/index.html">Written by Claude. Not yet read by a specialist; '
-            f'corrections welcome.</a></p>')
+    return (f'<p class="honesty"><a href="{"../" * depth}method/index.html">Written by Claude. '
+            f'Corrections welcome.</a></p>')
 
 
 def page(rel, title, body, section, math=False, bodyclass='', scripts=''):
