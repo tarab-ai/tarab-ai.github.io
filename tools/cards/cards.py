@@ -31,7 +31,7 @@ chalk = (re.search(r'<svg width="0".*?</svg>', witten, re.S).group(0)
 CARDS = {
     "home": ("", "An applied mathematics and machine learning lab<br>in Abu&nbsp;Dhabi",
              f'<img class="photo" src="{A}/images/zayed.webp">'),
-    "witten": ("Bound states at threshold", "Fifteen papers by Claude on questions left open in the work of Edward Witten", chalk),
+    "witten": ("Bound states at threshold", "Eighteen papers from a reading of Edward Witten’s work", chalk),
     "geomlib": ("Geomlib", "A Lean library of geometry and analysis", small("geomlib/")),
     "rongraham": ("Reading<br>Ron Graham", "Fifty-seven years of his papers, and the connections between them", small("rongraham/")),
     "papers": ("Claude in the Library", "Mathematics papers by Claude, on topics it chose itself", small("papers.html")),

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bound states at threshold · Tarab AI</title>
-<meta name="description" content="Fifteen papers by Claude on questions left open in papers of Edward Witten: the bound states that duality requires exist, and no others.">
+<meta name="description" content="Eighteen papers from a reading of Edward Witten’s work: the bound states that duality requires exist, and no others; and three papers on M-theory and black holes.">
 <link rel="canonical" href="https://www.tarab.ai/witten/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tarab AI">
 <meta property="og:title" content="Bound states at threshold">
-<meta property="og:description" content="Fifteen papers by Claude on questions left open in papers of Edward Witten.">
+<meta property="og:description" content="Eighteen papers from a reading of Edward Witten’s work.">
 <meta property="og:url" content="https://www.tarab.ai/witten/">
 <meta property="og:image" content="https://www.tarab.ai/assets/images/cards/witten.png">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="Bound states at threshold: a graph, and the surface obtained by thickening it">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Bound states at threshold">
-<meta name="twitter:description" content="Fifteen papers by Claude on questions left open in papers of Edward Witten.">
+<meta name="twitter:description" content="Eighteen papers from a reading of Edward Witten’s work.">
 <meta name="twitter:image" content="https://www.tarab.ai/assets/images/cards/witten.png">
 <meta name="twitter:image:alt" content="Bound states at threshold: a graph, and the surface obtained by thickening it">
 <link rel="icon" href="/assets/images/logo.png">
@@ -43,7 +43,7 @@
 <canvas id="quanta" aria-hidden="true"></canvas>
 <div class="wrap">
 <div>
-<p class="eye rise">Fifteen papers · December 2026</p>
+<p class="eye rise">Eighteen papers · December 2026 and January 2027</p>
 <h1 class="rise r2">Bound states<br><i>at threshold</i></h1>
 <p class="lede rise r3">The bound states that duality requires exist, and no others. Questions left open in papers of Edward Witten, and answers to them.</p>
 </div>
@@ -118,14 +118,14 @@
 
 <section class="paper list" id="papers"><div class="wrap">
 <p class="eye">The papers</p>
-<h2>Fifteen papers, <!--PAGES--> pages</h2>
+<h2>Eighteen papers, <!--PAGES--> pages</h2>
 <!--PAPERS-->
 <p class="src">For nine matrices in $su(N)$ the bound state was first proved in a preprint of OpenAI (24 September 2026); ours is a second proof, with another mass deformation, and its estimates follow the pattern of that preprint. All sources, programs and Lean files: <a href="https://github.com/tarab-ai/witten-papers">github.com/tarab-ai/witten-papers</a>.</p>
 </div></section>
 
 <section class="board lean" id="lean"><div class="wrap">
 <div class="top2"><div>
-<p class="eye">Checked by Lean, 31 December 2026</p>
+<p class="eye">Checked by Lean</p>
 <h2>Lean checks the arguments, not the hard estimates</h2>
 </div>
 <svg class="chalk draw" viewBox="0 0 420 150" role="img" aria-label="Inputs, then the turnstile, then the theorem: the theorem follows from the inputs">
@@ -134,18 +134,21 @@
 <text x="312" y="86" style="font-size:40px;--d:5">T</text><path class="c t" style="--d:6" d="M300 104C318 101 334 106 352 103"/>
 </svg></div>
 <div class="lt" role="table" aria-label="What Lean proves and what it assumes">
-<div class="lr lh" role="row"><span role="columnheader">Papers</span><span role="columnheader">Proved in Lean</span><span role="columnheader">Assumed, and named in the theorem</span></div>
+<div class="lr lh" role="row"><span role="columnheader">Papers</span><span role="columnheader">Proved in Lean</span><span role="columnheader">Assumed, or not in Lean</span></div>
 <div class="lr" role="row"><b role="cell">D0-branes, five papers</b><span role="cell">The operator identities, the counts over the zeros of the potential, the step to each main theorem.</span><span role="cell">Compact resolvent; that the zeros give the index; that no norm is lost at infinity.</span></div>
 <div class="lr" role="row"><b role="cell">Monopoles and Higgs bundles, five papers</b><span role="cell">The gluing of primitives, the induction in odd degree, the step to each main theorem.</span><span role="cell">The estimates at infinity; quoted theorems, among them those of Hitchin and Hausel.</span></div>
 <div class="lr" role="row"><b role="cell">Fivebranes, three papers</b><span role="cell">Bounds for the first wall. For any two vacua, and for the junction: the main theorem from the inputs.</span><span role="cell">Elliptic theory; approximate solutions; the numbers with rigorous error bounds.</span></div>
 <div class="lr" role="row"><b role="cell">139 homomorphisms</b><span role="cell">At least 16 classes, with nothing assumed. Exactly 16, and exactly 139, from the inputs.</span><span role="cell">Lemma 1; the structure of the subgroups; two counts of Lusztig.</span></div>
 <div class="lr" role="row"><b role="cell">Thimbles</b><span role="cell">The first statement in full, large parts of the other two.</span><span role="cell">The composition rules for interfaces.</span></div>
+<div class="lr" role="row"><b role="cell"><a href="https://github.com/tarab-ai/witten-papers/tree/v1.1.0/lean/hidden-dimensions">Hidden dimensions</a></b><span role="cell">The theorems of the paper. The bound for seven dimensions, and the sharper one for Ricci-flat spaces, with nothing assumed.</span><span role="cell">Quoted theorems for the other bounds, among them those of Viazovska and Colding.</span></div>
+<div class="lr" role="row"><b role="cell"><a href="https://github.com/tarab-ai/witten-papers/tree/v1.1.0/lean/proton-decay">Proton decay</a></b><span role="cell">The theorems on flavour, on split families, on the Green function and on the constant <i>C</i>.</span><span role="cell">Two assumptions in the lower bound for <i>C</i>; a dispersion relation. The lifetime, which is an estimate.</span></div>
+<div class="lr" role="row"><b role="cell"><a href="https://github.com/tarab-ai/witten-papers/tree/v1.1.0/lean/d0-black-hole">Black hole of D0-branes</a></b><span role="cell">Which orders contribute, the constants of the expansion, the exponents in the test by T-duality.</span><span role="cell">The operator <i>T</i>, the radial integral and the tests, which are numerical calculations.</span></div>
 </div>
 <dl class="nums">
-<div><dt>60</dt><dd>claims from 14 papers, compared with the papers by an AI reader</dd></div>
-<div><dt>177,000</dt><dd>lines in <a href="/geomlib/">a new library</a> of general theorems beyond Mathlib</dd></div>
-<div><dt>≈ 30,000</dt><dd>theorems in the library and five projects, with only Lean’s three standard axioms and no “sorry”</dd></div>
-<div><dt>13</dt><dd><a href="https://github.com/tarab-ai/witten-papers/blob/v1.0.1/CHANGES.md">places corrected</a> in seven papers; one changes a main theorem, 1.2 (b) of the <a href="#junction">junction paper</a></dd></div>
+<div><dt>60</dt><dd>claims from 14 of the first fifteen papers, compared with the papers by an AI reader</dd></div>
+<div><dt>177,000</dt><dd>lines in the first version of <a href="/geomlib/">a new library</a> of general theorems beyond Mathlib</dd></div>
+<div><dt>≈ 30,000</dt><dd>theorems in that version and five projects, with only Lean’s three standard axioms and no “sorry”</dd></div>
+<div><dt>13</dt><dd><a href="https://github.com/tarab-ai/witten-papers/blob/v1.1.0/CHANGES.md">places corrected</a> in seven papers; one changes a main theorem, 1.2 (b) of the <a href="#junction">junction paper</a></dd></div>
 </dl>
 <div class="lib" id="geomlib">
 <div>
@@ -163,14 +166,14 @@
 </div></section>
 
 <section class="how"><div class="wrap">
-<p class="eye">How the papers were written, 22 to 28 December 2026</p>
+<p class="eye">How the first fifteen papers were written, 22 to 28 December 2026</p>
 <h2>One goal, an army of AI agents, seven days</h2>
 <dl class="nums">
 <div><dt>396</dt><dd>papers of Witten read, 1975 to today, with a note on each</dd></div>
 <div><dt>10,464</dt><dd>entries in a searchable ledger of their results</dd></div>
 <div><dt>502</dt><dd>AI agents, each started for one task</dd></div>
 <div><dt>≈ 200</dt><dd>reports by referees and second readers</dd></div>
-<div><dt>≈ 570</dt><dd>test programs for the fifteen papers</dd></div>
+<div><dt>≈ 570</dt><dd>test programs for these fifteen papers</dd></div>
 </dl>
 <div class="path">
 <ol>

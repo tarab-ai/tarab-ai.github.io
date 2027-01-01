@@ -3,19 +3,24 @@
 
     python3 tools/witten/page.py
 
-Titles come from the papers' LaTeX (zenodo.py), DOIs from zenodo.json, page counts from the PDFs.
+The list of papers, their versions and DOIs come from the project's release files, $WITTEN/study/release
+(papers.json, zenodo.json, zenodo.py; default ~/devel/witten), titles from the papers' LaTeX, page counts
+from the published PDFs in the clone ~/devel/witten-papers.
 The style and the scripts are witten/assets/witten.css and witten.js, edited by hand.
 The sitemap entry of /witten/ gets today's date when the page or its assets changed (git)."""
-import datetime, hashlib, html, json, pathlib, re, subprocess, sys
+import datetime, hashlib, html, json, os, pathlib, re, subprocess, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
+RELEASE = pathlib.Path(os.environ.get("WITTEN", pathlib.Path.home() / "devel/witten")) / "study/release"
+CLONE = pathlib.Path.home() / "devel/witten-papers"
+sys.path.insert(0, str(RELEASE))
 import zenodo as z
 
 OUT = HERE.parents[1] / "witten"
-TAG = f"{z.REPO}/blob/{z.TAG}/papers"
-TREE = f"{z.REPO}/tree/{z.TAG}"
-P = {p["slug"]: p for p in json.loads((HERE / "papers.json").read_text())}
+P = {p["slug"]: p for p in json.loads((RELEASE / "papers.json").read_text())}
+LAST = max([z.TAG] + [p["tag"] for p in P.values() if "tag" in p], key=lambda t: [int(x) for x in t[1:].split(".")])
+TAG = f"{z.REPO}/blob/{LAST}/papers"
+TREE = f"{z.REPO}/tree/{LAST}"
 ST = z.load()
 
 # slug: the result in one sentence
@@ -35,6 +40,9 @@ SAYS = {
  "junction": "It cannot be smooth. For every large radius there is one with exactly one singular circle.",
  "thimbles": "The rotation interface to the power $N+1$ is a degree shift by 2, for all $N\\ge2$.",
  "note-2I-E8": "The published lists have 135 classes and 137 theories. There are 139 of each.",
+ "hidden-dimensions": "For seven hidden dimensions without negative Ricci curvature, the lowest mass times the size is at most $8.7235$. On flat tori the question is that of packing spheres.",
+ "proton-decay": "About ${5\\cdot10^{34}}$ years, if the superpartners weigh $3$ TeV: an estimate. The present limit is ${2.4\\cdot10^{34}}$ years.",
+ "d0-black-hole": "The next coefficient of the energy, ${a_2=13.725}$, calculated from gravity and compared with simulations.",
 }
 FIG = {
  "qm": '''<svg class="chalk draw" viewBox="0 0 260 150" role="img" aria-label="The axis of the charge S: a massless bound state would sit at S at most 0, the massive ground states sit at S at least the rank">
@@ -52,44 +60,49 @@ FIG = {
  "other": '''<svg class="chalk draw" viewBox="0 0 260 110" role="img" aria-label="The Dynkin diagram of E8">
 <path class="c" d="M16 80C80 79 170 81 244 80"/><path class="c" style="--d:2" d="M92 80V32"/>
 <g>'''+"".join(f'<circle class="f" style="--d:{2+i//2}" cx="{16+38*i}" cy="80" r="7"/>' for i in range(7))+'''<circle class="f h" style="--d:5" cx="92" cy="30" r="8"/></g><text x="196" y="42">E₈</text></svg>''',
+ "mtheory": '''<svg class="chalk draw" viewBox="0 0 260 200" role="img" aria-label="Six equal circles packed around a seventh">
+'''+"".join(f'<path class="c{" h" if i == 0 else ""}" style="--d:{i}" d="M{x-31} {y}a31 31 0 1 1 62 0a31 31 0 1 1 -62 0"/>' for i, (x, y) in
+             enumerate([(130, 100), (194, 100), (162, 155), (98, 155), (66, 100), (98, 45), (162, 45)]))+'''</svg>''',
 }
 GROUPS = [
  ("qm", "Supersymmetric quantum mechanics", ["no-bound-states", "one-bound-state", "bound-states-groups", "orientifold", "e8-wall"]),
  ("moduli", "Moduli spaces", ["sen", "sen-groups", "hausel-all", "hausel-even", "hausel"]),
  ("walls", "Fivebranes", ["domain-wall", "walls-any-two", "junction"]),
  ("other", "Webs, and a finite group", ["thimbles", "note-2I-E8"]),
+ ("mtheory", "M-theory, and a black hole", ["hidden-dimensions", "proton-decay", "d0-black-hole"]),
 ]
 LEAN = {**dict.fromkeys(["no-bound-states", "one-bound-state", "bound-states-groups", "orientifold", "e8-wall"], "d0d4"),
         **dict.fromkeys(["sen", "sen-groups", "hausel-all", "hausel-even", "hausel"], "bridge"),
-        **dict.fromkeys(["domain-wall", "walls-any-two", "junction"], "walls"), "thimbles": "thimbles", "note-2I-E8": "counts"}
+        **dict.fromkeys(["domain-wall", "walls-any-two", "junction"], "walls"), "thimbles": "thimbles", "note-2I-E8": "counts",
+        **{s: s for s in ("hidden-dimensions", "proton-decay", "d0-black-hole")}}
 
 
 def title(p):
     t = html.escape(z.title(p), quote=False).replace("'", "’")
-    return re.sub(r"\bE8\b", "E<sub>8</sub>", t)
+    return re.sub(r"\^\(([^)]*)\)", r"<sup>\1</sup>", re.sub(r"\bE8\b", "E<sub>8</sub>", t)).replace("G₂", "G<sub>2</sub>")
 
 
 def pages(p):
-    f = z.WITTEN / "study" / p["folder"] / f"{p['slug']}.pdf"
+    f = CLONE / "papers" / p["slug"] / f"{p['slug']}.pdf"
     return int(re.search(r"Pages:\s+(\d+)", subprocess.run(["pdfinfo", str(f)], capture_output=True, text=True).stdout)[1])
 
 
 def papers():
     out, total = [], 0
-    clone = pathlib.Path.home() / "devel/witten-papers"
     for g, name, slugs in GROUPS:
         out.append(f'<section class="grp" id="{g}"><div><h3>{name}</h3><div class="fig">{FIG[g]}</div></div><ol>')
         for s in slugs:
             p, n, doi = P[s], pages(P[s]), z.concept(ST, s)
             total += n
-            links = f'<a href="{TAG}/{s}/{s}.pdf">PDF</a><a href="https://doi.org/{doi}">doi:{doi}</a>'
-            if (clone / "papers" / s / "code").is_dir():
+            links = (" and ".join(" ".join(reversed(c["name"].split(", "))) for c in p["creators"]) + "<br>") if "creators" in p else ""
+            links += f'<a href="{TAG}/{s}/{s}.pdf">PDF</a><a href="https://doi.org/{doi}">doi:{doi}</a>'
+            if (CLONE / "papers" / s / "code").is_dir():
                 links += f'<a href="{TREE}/papers/{s}/code">Programs</a>'
             if s == "note-2I-E8":
                 links += f'<a href="{TREE}/papers/{s}">Programs</a>'
             links += f'<a href="{TREE}/lean/{LEAN[s]}">Lean</a>'
             if p.get("changes"):
-                links += f'<a href="{z.REPO}/blob/{z.TAG}/CHANGES.md">Version {z.version(p)}: corrections</a>'
+                links += f'<a href="{z.REPO}/blob/{LAST}/CHANGES.md">Version {z.version(p)}: corrections</a>'
             out.append(f'<li id="{s}"><h4><a href="{TAG}/{s}/{s}.pdf">{title(p)}</a></h4><span class="pp">{n} pages</span>'
                        f'<p>{SAYS[s]}</p><p class="src">{links}</p></li>')
         out.append("</ol></section>")

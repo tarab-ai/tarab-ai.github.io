@@ -27,9 +27,9 @@
 #                sitemap entries.
 #            (4) commits rongraham/ and sitemap.xml and pushes.
 #
-# witten: (1) tools/witten/page.py builds witten/index.html from tools/witten/page.html, papers.json
-#             and zenodo.json; titles and page counts are read from the project at $WITTEN
-#             (default ~/devel/witten), links to programs from the clone ~/devel/witten-papers.
+# witten: (1) tools/witten/page.py builds witten/index.html from tools/witten/page.html; the list of
+#             papers, versions, DOIs and titles is read from the project at $WITTEN (default
+#             ~/devel/witten, study/release), page counts and programs from the clone ~/devel/witten-papers.
 #         (2) commits witten/ and sitemap.xml and pushes.
 #
 # geomlib: (1) tools/geomlib/page.py builds geomlib/index.html from tools/geomlib/page.html and the
