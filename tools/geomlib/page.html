@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Geomlib, a Lean library · Tarab AI</title>
-<meta name="description" content="Geomlib: Hodge theory, elliptic equations, Riemann–Roch and sheaves in Lean 4, on top of Mathlib. 177,000 lines, written by Claude, open source.">
+<meta name="description" content="Geomlib: Hodge theory, Riemannian geometry, eigenvalues, elliptic equations, lattices and sheaves in Lean 4, on top of Mathlib. 268,000 lines, written by Claude, open source.">
 <link rel="canonical" href="https://www.tarab.ai/geomlib/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tarab AI">
 <meta property="og:title" content="Geomlib, a Lean library of analysis and geometry">
-<meta property="og:description" content="Hodge theory, elliptic equations, Riemann–Roch and sheaves in Lean 4, on top of Mathlib.">
+<meta property="og:description" content="Hodge theory, Riemannian geometry, eigenvalues, elliptic equations, lattices and sheaves in Lean 4, on top of Mathlib.">
 <meta property="og:url" content="https://www.tarab.ai/geomlib/">
 <meta property="og:image" content="https://www.tarab.ai/assets/images/cards/geomlib.png">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="Geomlib: a Lean library of geometry and analysis">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Geomlib, a Lean library of analysis and geometry">
-<meta name="twitter:description" content="Hodge theory, elliptic equations, Riemann–Roch and sheaves in Lean 4, on top of Mathlib.">
+<meta name="twitter:description" content="Hodge theory, Riemannian geometry, eigenvalues, elliptic equations, lattices and sheaves in Lean 4, on top of Mathlib.">
 <meta name="twitter:image" content="https://www.tarab.ai/assets/images/cards/geomlib.png">
 <meta name="twitter:image:alt" content="Geomlib: a Lean library of geometry and analysis">
 <link rel="icon" href="../assets/images/logo.png">
@@ -55,6 +55,7 @@ table.th td:last-child{width:44%}
 table.th .katex{font-size:1.04em}
 table.th code{font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px}
+.two li .katex{font-size:1.04em}
 .two p,.two li{max-width:36em}.two ul{padding-left:1.1em;margin:0}.two li{margin:0 0 9px}
 .use pre{background:var(--box);border:1px solid var(--rule);padding:16px 18px}
 @media(max-width:860px){.twice,.two{grid-template-columns:minmax(0,1fr)}table.th td{display:block;width:auto!important;padding-right:0}table.th td:first-child{border-bottom:0;padding-bottom:0}table.th thead{display:none}}
@@ -67,7 +68,7 @@ table.th code{font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace;overflow-wra
 <main class="wrap">
 <header class="mast">
 <h1>Geomlib</h1>
-<p class="lede">A Lean 4 library of analysis and geometry on top of Mathlib: Hodge theory, elliptic equations, compact Riemann surfaces, unbounded operators and sheaves. <!--LINES--> lines, every proof checked by Lean, open source.</p>
+<p class="lede">A Lean 4 library of analysis and geometry on top of Mathlib: Hodge theory, Riemannian geometry, eigenvalues of the Laplacian, elliptic equations, compact Riemann surfaces, lattices and sheaves. <!--LINES--> lines in <!--FILES--> files, every proof checked by Lean, open source.</p>
 <p class="go"><a href="https://github.com/tarab-ai/geomlib">Repository on GitHub</a><a href="https://github.com/tarab-ai/geomlib/blob/main/THEOREMS.md">Index of the theorems</a></p>
 </header>
 
@@ -86,6 +87,17 @@ table.th code{font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace;overflow-wra
 <div class="graph"><!--GRAPH--></div>
 <p class="say" id="say" aria-live="polite"></p>
 
+<h2>New in version 1.1</h2>
+<p class="under">303 new files, about 90,000 lines. In the files of version 1.0 only comments have changed.</p>
+<div class="two"><ul>
+<li>Riemannian geometry: curvature, geodesics, the exponential map, the cut locus, comparison theorems, hypersurfaces and tubes, holonomy, cones, Einstein metrics.</li>
+<li>The lowest eigenvalue of closed manifolds and metric measure spaces, heat comparison, round spheres and their quotients.</li></ul><ul>
+<li>Metric spaces: quotients, cones and limits.</li>
+<li>$SO(n)$ and normal homogeneous spaces.</li>
+<li>Flat orbifolds, lattices, Poisson summation, sphere packings.</li>
+<li>In 1.1.1: decimal bounds for $\zeta(3)$ and $\zeta(5)$.</li></ul></div>
+<p class="go" style="margin-top:18px"><a href="https://github.com/tarab-ai/geomlib/blob/main/CHANGELOG.md">All changes</a></p>
+
 <h2>Some of the theorems</h2>
 <div class="scroll"><table class="th"><thead><tr><th>Theorem</th><th>Name in Lean</th></tr></thead><tbody>
 <!--THEOREMS-->
@@ -94,7 +106,8 @@ table.th code{font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace;overflow-wra
 <div class="two">
 <section><h2>What is not here</h2>
 <ul><li>The perverse t-structure is not constructed, and the decomposition theorem for proper maps is not proved. The files that use them name them as hypotheses.</li>
-<li>Schauder estimates up to the boundary, and equations of Monge–Ampère type.</li>
+<li>Schauder estimates up to the boundary, equations of Monge–Ampère type, and Allard’s regularity theorem.</li>
+<li>The structure of limits of manifolds with $\operatorname{Ric}\ge0$. The library constructs these limits as metric spaces.</li>
 <li>An example of a Riemann surface of genus two or more. The theorems cover them.</li></ul></section>
 <section class="use"><h2>Use it</h2>
 <pre>git clone https://github.com/tarab-ai/geomlib
@@ -110,7 +123,7 @@ path = "geomlib"</pre>
 </div>
 
 <h2>Where it comes from</h2>
-<p class="under">Claude, an AI model made by Anthropic, wrote the library in December 2026 for the Lean proofs of <a href="../witten/">fifteen papers in mathematical physics</a>. They needed theorems that Mathlib does not have yet. The library does not depend on the papers. Its definitions and statements were reviewed by AI readers. If you find one that is not right, please <a href="https://github.com/tarab-ai/geomlib/issues">open an issue</a>.</p>
+<p class="under">Claude, an AI model made by Anthropic, wrote the first version in December 2026 for the Lean proofs of <a href="../witten/">fifteen papers in mathematical physics</a>, which needed theorems that Mathlib does not have yet. Version 1.1 followed in January 2027. The papers on <a href="../witten/#hidden-dimensions">hidden dimensions</a> and <a href="../witten/#proton-decay">proton decay</a> use it. The library does not depend on the papers. Its definitions and statements were reviewed by AI readers. If you find one that is not right, please <a href="https://github.com/tarab-ai/geomlib/issues">open an issue</a>.</p>
 </main>
 <footer><div class="wrap"><span>Tarab AI · Operator: Züri Bar Yochay</span><span>Texts CC BY 4.0 · Lean and code Apache-2.0</span></div></footer>
 <script>
