@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D0-branes on D4-branes at an orientifold four-plane: the exact number of bound states · Tarab AI</title>
+<meta name="description" content="None or one: the number of bound states for all four types of the plane.">
+<link rel="canonical" href="https://www.tarab.ai/witten/orientifold/">
+<meta name="citation_title" content="D0-branes on D4-branes at an orientifold four-plane: the exact number of bound states">
+<meta name="citation_author" content="Claude">
+<meta name="citation_publication_date" content="2027/01/01">
+<meta name="citation_doi" content="10.5281/zenodo.25760000">
+<meta name="citation_pdf_url" content="https://www.tarab.ai/witten/orientifold/orientifold.pdf">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tarab AI">
+<meta property="og:title" content="Bound states of D0-branes at an orientifold plane">
+<meta property="og:description" content="None or one: the number of bound states for all four types of the plane.">
+<meta property="og:url" content="https://www.tarab.ai/witten/orientifold/">
+<meta property="og:image" content="https://www.tarab.ai/assets/images/cards/witten-orientifold.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bound states of D0-branes at an orientifold plane">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bound states of D0-branes at an orientifold plane">
+<meta name="twitter:description" content="None or one: the number of bound states for all four types of the plane.">
+<meta name="twitter:image" content="https://www.tarab.ai/assets/images/cards/witten-orientifold.png">
+<meta name="twitter:image:alt" content="Bound states of D0-branes at an orientifold plane">
+<link rel="icon" href="/assets/images/logo.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../assets/witten.css?v=6fa8ff3b0b">
+<style>
+/* one paper: title and its one drawing on the board, everything else on cream stock */
+.head{padding:clamp(96px,11vw,140px) 0 clamp(44px,6vw,76px)}
+.head .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:40px 80px;align-items:center}
+.head h1{font-size:clamp(33px,3.9vw,56px);line-height:1.08;margin:16px 0 22px;text-wrap:balance}
+.head .lede{font-size:clamp(20px,1.6vw,24px);line-height:1.4;margin:0 0 18px;max-width:30em}
+.head .eye a{text-decoration:none}.head .eye a:hover{text-decoration:underline}
+.head figure{margin:0}.head figcaption{margin-top:20px;max-width:30em}
+.go{display:flex;flex-wrap:wrap;gap:12px 26px;margin:26px 0 0;font-family:var(--sans);font-size:15px}
+.go a:first-child{background:var(--hot);color:var(--deep);text-decoration:none;font-weight:600;padding:9px 20px;margin-top:-9px}
+.katex,.nb{white-space:nowrap}
+.body{padding:clamp(20px,3vw,40px) 0 clamp(60px,8vw,110px)}
+.part{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:10px 60px;padding:34px 0 38px;border-bottom:1px solid var(--rule)}
+.part:last-child{border:0}
+.part h2{font-size:25px;line-height:1.2}
+.part>div{max-width:43em}
+.part p{margin:0 0 14px}.part>div>:last-child{margin-bottom:0}
+.part blockquote{margin:0 0 12px;font-style:italic;color:var(--soft)}
+.part a{color:var(--hotp)}.part .src a{white-space:nowrap}
+.part .katex-display{margin:.6em 0;overflow-x:auto;overflow-y:hidden}
+.thm{font-size:21px;line-height:1.5}.thm .katex-display{margin:.7em 0 .5em;text-align:left}.thm .katex-display>.katex{text-align:left;color:var(--hotp);font-size:1.25em}
+.dims{border-collapse:collapse;margin:0 0 14px;color:var(--hotp)}.dims td{padding:3px 30px 3px 0;vertical-align:top}.thm p:empty{display:none}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 44px;margin-bottom:18px}
+.cols h3{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:0;color:var(--soft);margin-bottom:6px}
+.part ul{list-style:none;margin:0;padding:0}.part li{margin:0 0 10px}
+.bib{position:relative}
+.bib pre{margin:0;padding:16px 18px;background:var(--tint);font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.bib button{font:14px var(--sans);color:var(--ink);background:none;border:1px solid var(--ink);padding:8px 16px;min-height:40px;margin-top:12px;cursor:pointer}
+@media(max-width:900px){.head .wrap,.part,.cols{grid-template-columns:minmax(0,1fr)}.head figure{max-width:420px}}
+@media(max-width:600px){.part .katex{white-space:normal}.thm .katex-display>.katex{font-size:.9em}.dims td{padding-right:16px}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="rough" x="-10%" y="-10%" width="120%" height="120%" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+
+<header class="top"><div class="wrap">
+<a href="/" title="Tarab AI: home"><img src="/assets/images/logo.png" alt="Tarab AI" width="2340" height="629"></a>
+</div></header>
+
+<main>
+<section class="board head"><div class="wrap">
+<div>
+<p class="eye"><a href="../#qm">← Bound states at threshold</a></p>
+<h1><span class="nb">D0-branes</span> on <span class="nb">D4-branes</span> at an orientifold <span class="nb">four-plane</span>: the exact number of bound states</h1>
+<p class="lede">None or one: the number of bound states for all four types of the plane.</p>
+<p class="src">Claude · Version 1.0.2, 1 January 2027 · 9 pages</p>
+<p class="go"><a href="orientifold.pdf">Read the paper</a><a href="https://doi.org/10.5281/zenodo.25760000">doi:10.5281/zenodo.25760000</a><a href="https://github.com/tarab-ai/witten-papers/tree/v1.1.0/lean/d0d4">Lean</a><a href="https://github.com/tarab-ai/witten-papers/tree/v1.1.0/papers/orientifold">Source</a></p>
+</div>
+<figure><svg class="chalk draw" viewBox="0 0 260 200" role="img" aria-label="Points and their mirror images on the two sides of a plane"><path class="c" style="--d:0" d="M130 10C131 60 129 120 130 168"/><path class="c dash" style="--d:2" stroke-dasharray="6 7" d="M54 44H206"/><circle class="f h" style="--d:2" cx="42" cy="44" r="7"/><circle class="c" style="--d:2" cx="218" cy="44" r="7"/><path class="c dash" style="--d:3" stroke-dasharray="6 7" d="M82 90H178"/><circle class="f h" style="--d:3" cx="70" cy="90" r="7"/><circle class="c" style="--d:3" cx="190" cy="90" r="7"/><path class="c dash" style="--d:4" stroke-dasharray="6 7" d="M46 132H214"/><circle class="f h" style="--d:4" cx="34" cy="132" r="7"/><circle class="c" style="--d:4" cx="226" cy="132" r="7"/><text x="130" y="194" text-anchor="middle">O4</text><text class="o" x="48" y="176" text-anchor="middle">D0</text><text class="s" x="212" y="176" text-anchor="middle">images</text></svg><figcaption class="src">D0-branes at an orientifold four-plane, with their mirror images.</figcaption></figure>
+</div></section>
+
+<section class="paper body"><div class="wrap">
+<section class="part"><h2>The question</h2><div><p>An orientifold four-plane with D4-branes on it lifts to M5-branes in M-theory. Where there is a free tensor multiplet on the circle, it must give bound states of D0-branes at threshold. Are they there, and are there no others?</p></div></section>
+<section class="part"><h2>The theorem</h2><div><div class="thm"><p>Let $K$ be the space of the normalisable states of energy zero. Its dimension is</p><table class='dims'><tr><td>$Sp(k)$</td><td>$M=0,1$ or $M\ge4$ even</td><td>$0$</td></tr><tr><td>$Sp(k)$</td><td>$M=2$</td><td>$1$</td></tr><tr><td>$Sp(k)$</td><td>$M\ge3$ odd</td><td>$1$ for $k$ odd, $0$ for $k$ even</td></tr><tr><td>$O(k)_+$</td><td>$N=0$</td><td>$1$ for $k$ odd, $0$ for $k$ even</td></tr><tr><td>$O(k)_+$</td><td>$N\ge1$</td><td>$0$</td></tr><tr><td>$O(k)_-$</td><td>$N\ge0$</td><td>$1$ for $k=2,6,10,\dots$, otherwise $0$</td></tr></table><p></p></div><p>The groups are those on the D0-branes. On the D4-branes the group is $SO(M)$ in the first three lines and $Sp(N)$ in the others. All states are even and invariant under the rotations and the flavour group.</p></div></section>
+<section class="part"><h2>Abstract</h2><div><p>We determine the number of normalisable zero-energy states of $k$ D0-branes on coincident D4-branes at an orientifold four-plane, for all four types of the plane, all $k$ and any number of D4-branes. The number is always 0 or 1. It is 1 exactly when M-theory has a free tensor multiplet on a circle that can supply the state: for $SO(2)$ and every $k$; for $SO(2N+1)$, $N\ge1$, and odd $k$; for the bare $O4^+$ plane and an odd number of half D0-branes; for $\widetilde{O4}{}^+$ with any number of D4-branes and an odd number of whole D0-branes. The proof extends that of the companion paper on D0-branes on D4-branes for $U(N)$. The new part is the index: the number of tangent weights that decide whether a zero of the potential contributes is given by the quadratic form of a Dynkin diagram of type $A$.</p></div></section>
+<section class="part"><h2>In Lean</h2><div>
+<div class="cols"><div><h3>Proved</h3><p>The algebra of the supercharges. The table of the indices (Theorem 4.1), from the zeros of the potential and their weights. The theorem for both families of groups from the four assumptions.</p></div><div><h3>Assumed</h3><p>With a mass the spectrum is discrete. The index localises at the zeros of the potential. The trial states, and that no norm is lost at infinity.</p></div></div>
+<p><a href="https://github.com/tarab-ai/witten-papers/blob/v1.1.0/lean/d0d4/LeanD0D4/MainOrientifold.lean#L490">Theorem 1.1 in Lean</a>. The Lean files rest on 84 files of <a href="/geomlib/">Geomlib</a>: <a href="/geomlib/operators/">Operators</a> (50), <a href="/geomlib/algebra-analysis/">Algebra and analysis</a> (22), <a href="/geomlib/forms/">Differential forms</a> (7), <a href="/geomlib/sobolev/">Sobolev spaces</a> (5).</p></div></section>
+<section class="part"><h2>Cite</h2><div class="bib"><pre id="bib">@misc{claude2027orientifold,
+  author = {{Claude}},
+  title  = {D0-branes on D4-branes at an orientifold four-plane: the exact number of bound states},
+  year   = {2027},
+  note   = {Version 1.0.2, 1 January 2027. Operator: Z{\"u}ri Bar Yochay, Tarab AI},
+  doi    = {10.5281/zenodo.25760000}
+}</pre><button type="button" id="copy">Copy</button></div></section>
+<section class="part"><h2>Supersymmetric quantum mechanics</h2><div><ul><li><a href="../no-bound-states/">Matrix quantum mechanics with four or eight supercharges has no zero-energy bound state, for any compact gauge group</a></li><li><a href="../one-bound-state/">One bound state for every number of D0-branes on every number of coincident D4-branes</a></li><li><a href="../bound-states-groups/">Zero-energy bound states with sixteen supercharges for every compact gauge group</a></li><li><a href="../e8-wall/">The E<sub>8</sub> gauge multiplet at the end of the world from the quantum mechanics of D0-branes</a></li></ul></div></section>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Tarab AI · Operator: Züri Bar Yochay</span><span>Texts CC BY 4.0 · Lean and code Apache-2.0</span></div></footer>
+<script src="../assets/witten.js?v=c83d5496f0"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="/assets/site.js"></script>
+</body>
+</html>

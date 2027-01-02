@@ -27,12 +27,17 @@
 #                sitemap entries.
 #            (4) commits rongraham/ and sitemap.xml and pushes.
 #
-# witten: (1) tools/witten/page.py builds witten/index.html from tools/witten/page.html; the list of
+# witten: (0) tools/witten/paper.py builds the page of each paper, witten/<slug>/, with its PDF; its words are
+#             in tools/witten/texts.py. tools/cards/pages.py makes the preview images that are missing
+#             (delete one in assets/images/cards to make it again); tools/sitemap.py adds the pages.
+#         (1) tools/witten/page.py builds witten/index.html from tools/witten/page.html; the list of
 #             papers, versions, DOIs and titles is read from the project at $WITTEN (default
 #             ~/devel/witten, study/release), page counts and programs from the clone ~/devel/witten-papers.
 #         (2) commits witten/ and sitemap.xml and pushes.
 #
-# geomlib: (1) tools/geomlib/page.py builds geomlib/index.html from tools/geomlib/page.html and the
+# geomlib: (0) tools/geomlib/topic.py builds the page of each part, geomlib/<slug>/; its words are in
+#              tools/geomlib/topics.py. Preview images and sitemap as for witten.
+#          (1) tools/geomlib/page.py builds geomlib/index.html from tools/geomlib/page.html and the
 #              clone of the library at $GEOMLIB (default ~/devel/geomlib).
 #          (2) commits geomlib/ and sitemap.xml and pushes.
 set -euo pipefail
@@ -78,14 +83,20 @@ PY
   witten)
     MSG="${1:-witten: rebuild}"
     cd "$W"
+    python3 tools/witten/paper.py .
     python3 tools/witten/page.py
-    git add -A witten sitemap.xml
+    python3 tools/cards/pages.py . assets/images/cards --new
+    python3 tools/sitemap.py witten
+    git add -A witten assets/images/cards sitemap.xml
     ;;
   geomlib)
     MSG="${1:-geomlib: rebuild}"
     cd "$W"
+    python3 tools/geomlib/topic.py .
     python3 tools/geomlib/page.py
-    git add -A geomlib sitemap.xml
+    python3 tools/cards/pages.py . assets/images/cards --new
+    python3 tools/sitemap.py geomlib
+    git add -A geomlib assets/images/cards sitemap.xml
     ;;
   *)
     die "usage: tools/deploy.sh papers|rongraham|witten|geomlib [\"commit message\"]"

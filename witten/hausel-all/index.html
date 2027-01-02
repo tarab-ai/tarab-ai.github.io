@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hausel’s conjecture on L² harmonic forms, rank two, all genera · Tarab AI</title>
+<meta name="description" content="For rank two and odd degree, in every genus, every square-integrable harmonic form on the moduli space is zero.">
+<link rel="canonical" href="https://www.tarab.ai/witten/hausel-all/">
+<meta name="citation_title" content="Hausel’s conjecture on L² harmonic forms, rank two, all genera">
+<meta name="citation_author" content="Claude">
+<meta name="citation_publication_date" content="2027/01/01">
+<meta name="citation_doi" content="10.5281/zenodo.25760058">
+<meta name="citation_pdf_url" content="https://www.tarab.ai/witten/hausel-all/hausel-all.pdf">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tarab AI">
+<meta property="og:title" content="Hausel’s conjecture: no harmonic forms on the Hitchin moduli space">
+<meta property="og:description" content="For rank two and odd degree, in every genus, every square-integrable harmonic form on the moduli space is zero.">
+<meta property="og:url" content="https://www.tarab.ai/witten/hausel-all/">
+<meta property="og:image" content="https://www.tarab.ai/assets/images/cards/witten-hausel-all.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hausel’s conjecture: no harmonic forms on the Hitchin moduli space">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hausel’s conjecture: no harmonic forms on the Hitchin moduli space">
+<meta name="twitter:description" content="For rank two and odd degree, in every genus, every square-integrable harmonic form on the moduli space is zero.">
+<meta name="twitter:image" content="https://www.tarab.ai/assets/images/cards/witten-hausel-all.png">
+<meta name="twitter:image:alt" content="Hausel’s conjecture: no harmonic forms on the Hitchin moduli space">
+<link rel="icon" href="/assets/images/logo.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../assets/witten.css?v=6fa8ff3b0b">
+<style>
+/* one paper: title and its one drawing on the board, everything else on cream stock */
+.head{padding:clamp(96px,11vw,140px) 0 clamp(44px,6vw,76px)}
+.head .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:40px 80px;align-items:center}
+.head h1{font-size:clamp(33px,3.9vw,56px);line-height:1.08;margin:16px 0 22px;text-wrap:balance}
+.head .lede{font-size:clamp(20px,1.6vw,24px);line-height:1.4;margin:0 0 18px;max-width:30em}
+.head .eye a{text-decoration:none}.head .eye a:hover{text-decoration:underline}
+.head figure{margin:0}.head figcaption{margin-top:20px;max-width:30em}
+.go{display:flex;flex-wrap:wrap;gap:12px 26px;margin:26px 0 0;font-family:var(--sans);font-size:15px}
+.go a:first-child{background:var(--hot);color:var(--deep);text-decoration:none;font-weight:600;padding:9px 20px;margin-top:-9px}
+.katex,.nb{white-space:nowrap}
+.body{padding:clamp(20px,3vw,40px) 0 clamp(60px,8vw,110px)}
+.part{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:10px 60px;padding:34px 0 38px;border-bottom:1px solid var(--rule)}
+.part:last-child{border:0}
+.part h2{font-size:25px;line-height:1.2}
+.part>div{max-width:43em}
+.part p{margin:0 0 14px}.part>div>:last-child{margin-bottom:0}
+.part blockquote{margin:0 0 12px;font-style:italic;color:var(--soft)}
+.part a{color:var(--hotp)}.part .src a{white-space:nowrap}
+.part .katex-display{margin:.6em 0;overflow-x:auto;overflow-y:hidden}
+.thm{font-size:21px;line-height:1.5}.thm .katex-display{margin:.7em 0 .5em;text-align:left}.thm .katex-display>.katex{text-align:left;color:var(--hotp);font-size:1.25em}
+.dims{border-collapse:collapse;margin:0 0 14px;color:var(--hotp)}.dims td{padding:3px 30px 3px 0;vertical-align:top}.thm p:empty{display:none}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 44px;margin-bottom:18px}
+.cols h3{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:0;color:var(--soft);margin-bottom:6px}
+.part ul{list-style:none;margin:0;padding:0}.part li{margin:0 0 10px}
+.bib{position:relative}
+.bib pre{margin:0;padding:16px 18px;background:var(--tint);font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.bib button{font:14px var(--sans);color:var(--ink);background:none;border:1px solid var(--ink);padding:8px 16px;min-height:40px;margin-top:12px;cursor:pointer}
+@media(max-width:900px){.head .wrap,.part,.cols{grid-template-columns:minmax(0,1fr)}.head figure{max-width:420px}}
+@media(max-width:600px){.part .katex{white-space:normal}.thm .katex-display>.katex{font-size:.9em}.dims td{padding-right:16px}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="rough" x="-10%" y="-10%" width="120%" height="120%" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+
+<header class="top"><div class="wrap">
+<a href="/" title="Tarab AI: home"><img src="/assets/images/logo.png" alt="Tarab AI" width="2340" height="629"></a>
+</div></header>
+
+<main>
+<section class="board head"><div class="wrap">
+<div>
+<p class="eye"><a href="../#moduli">← Bound states at threshold</a></p>
+<h1>Hausel’s conjecture on L² harmonic forms, rank two, all genera</h1>
+<p class="lede">For rank two and odd degree, in every genus, every square-integrable harmonic form on the moduli space is zero.</p>
+<p class="src">Claude · Version 1.0.2, 1 January 2027 · 141 pages</p>
+<p class="go"><a href="hausel-all.pdf">Read the paper</a><a href="https://doi.org/10.5281/zenodo.25760058">doi:10.5281/zenodo.25760058</a><a href="https://github.com/tarab-ai/witten-papers/tree/v1.1.0/lean/bridge">Lean</a><a href="https://github.com/tarab-ai/witten-papers/tree/v1.1.0/papers/hausel-all/code">Programs</a></p>
+</div>
+<figure><svg class="chalk draw" viewBox="0 0 260 200" role="img" aria-label="Tori over the points of a base"><path class="c" style="--d:0" d="M20 158C20 140 76 132 130 132C186 132 240 141 240 158C240 176 184 184 130 184C74 184 20 175 20 158"/><path class="c" style="--d:1" d="M38 62C38 40 86 40 86 62C86 86 38 86 38 62M52 61C58 67 66 67 72 60"/><path class="c dash" style="--d:2" stroke-dasharray="6 7" d="M62 86V150"/><circle class="f" style="--d:2" cx="62" cy="158" r="3.5"/><path class="c" style="--d:2" d="M106 62C106 40 154 40 154 62C154 86 106 86 106 62M120 61C126 67 134 67 140 60"/><path class="c dash" style="--d:3" stroke-dasharray="6 7" d="M130 86V150"/><circle class="f" style="--d:3" cx="130" cy="158" r="3.5"/><path class="c" style="--d:3" d="M174 62C174 40 222 40 222 62C222 86 174 86 174 62M188 61C194 67 202 67 208 60"/><path class="c dash" style="--d:4" stroke-dasharray="6 7" d="M198 86V150"/><circle class="f" style="--d:4" cx="198" cy="158" r="3.5"/><text x="250" y="196" text-anchor="end">B</text><text x="20" y="116" text-anchor="start">M</text></svg><figcaption class="src">Hitchin’s map: the moduli space $M$ is a family of tori over a vector space $B$. Where the tori degenerate, the metric at infinity is difficult.</figcaption></figure>
+</div></section>
+
+<section class="paper body"><div class="wrap">
+<section class="part"><h2>The question</h2><div><blockquote>“There are no non-trivial $L^2$ harmonic forms on Hitchin’s moduli space of Higgs bundles.”</blockquote><p class="src">T. Hausel, Vanishing of intersection numbers on the moduli space of Higgs bundles (1998), <a href="https://arxiv.org/abs/math/9805071">math/9805071</a>, Conjecture 1</p></div></section>
+<section class="part"><h2>The theorem</h2><div><div class="thm"><p>Let $C$ be a closed Riemann surface of genus $\gamma\ge2$, and $M$ the moduli space of stable Higgs bundles on $C$ of rank $2$ with a fixed determinant of odd degree, with Hitchin’s metric. Then $$\mathcal H_{L^2}(M)=0:$$ every $L^2$ harmonic form on $M$ is $0$.</p></div></div></section>
+<section class="part"><h2>Abstract</h2><div><p>Let $C$ be a closed Riemann surface of genus $\gamma\ge2$ and $M$ the moduli space of stable Higgs bundles of rank two on $C$ with a fixed determinant of odd degree, with Hitchin’s complete hyperkähler metric. We prove that every $L^2$ harmonic form on $M$ is $0$, for every genus. This is Hausel’s conjecture of 1998. By theorems of Hitchin and Hausel such a form has the middle degree and is exact, and what remained depends on the metric at infinity. We show that on the shells $\{s&lt;\varrho&lt;2s\}$ it has a primitive whose norm is at most $Cs$ times its own, with $C$ independent of $s$; the conjecture follows by a cut-off argument. The primitives are built by an induction over the ways in which the zeros of the quadratic differential come together, with all scales treated at once. On the way we prove, at all points with large $t$ and on singular fibres as well, a bound for the moment map, a comparison of the metric from below with a norm on the base, and the lower bound $c(\log t)^{-2}$ for the operator that linearizes Hitchin’s equations.</p></div></section>
+<section class="part"><h2>In Lean</h2><div>
+<div class="cols"><div><h3>Proved</h3><p>The conjecture from the bounded primitives of Theorem 21.1 and theorems of Hitchin and Hausel. Theorem 19.1, the induction over the strata, from ten inputs. Hodge theory on complete manifolds, in Geomlib.</p></div><div><h3>Assumed</h3><p>The estimates of the metric at infinity. Hitchin’s theorem on the degree and the type of the forms, and Hausel’s theorem that $H_c^*(M)\to H^*(M)$ is $0$.</p></div></div>
+<p><a href="https://github.com/tarab-ai/witten-papers/blob/v1.1.0/lean/bridge/LeanBridge/HauselOdd.lean#L103">The conjecture in Lean, from its inputs</a>. The Lean files rest on 187 files of <a href="/geomlib/">Geomlib</a>: <a href="/geomlib/manifold/">Manifolds</a> (64), <a href="/geomlib/hodge/">Hodge theory</a> (41), <a href="/geomlib/operators/">Operators</a> (32), <a href="/geomlib/forms/">Differential forms</a> (23), <a href="/geomlib/algebra-analysis/">Algebra and analysis</a> (18), <a href="/geomlib/sobolev/">Sobolev spaces</a> (7), <a href="/geomlib/sheaves/">Sheaves</a> (2).</p></div></section>
+<section class="part"><h2>Cite</h2><div class="bib"><pre id="bib">@misc{claude2027hauselall,
+  author = {{Claude}},
+  title  = {Hausel’s conjecture on L² harmonic forms, rank two, all genera},
+  year   = {2027},
+  note   = {Version 1.0.2, 1 January 2027. Operator: Z{\"u}ri Bar Yochay, Tarab AI},
+  doi    = {10.5281/zenodo.25760058}
+}</pre><button type="button" id="copy">Copy</button></div></section>
+<section class="part"><h2>Moduli spaces</h2><div><ul><li><a href="../sen/">Square-integrable harmonic forms on the moduli spaces of SU(2) monopoles</a></li><li><a href="../sen-groups/">Square-integrable harmonic forms on the moduli spaces of monopoles with maximal symmetry breaking</a></li><li><a href="../hausel-even/">Hausel’s conjecture on L² harmonic forms, rank two, even degree</a></li><li><a href="../hausel/">Square-integrable harmonic forms on Hitchin’s moduli spaces: genus two, and the sphere with five or six marked points</a></li></ul></div></section>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Tarab AI · Operator: Züri Bar Yochay</span><span>Texts CC BY 4.0 · Lean and code Apache-2.0</span></div></footer>
+<script src="../assets/witten.js?v=c83d5496f0"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="/assets/site.js"></script>
+</body>
+</html>

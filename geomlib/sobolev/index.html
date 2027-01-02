@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sobolev spaces in Lean · Geomlib</title>
+<meta name="description" content="Functions with weak derivatives in L², the compactness theorem of Rellich, and Hardy’s inequality.">
+<link rel="canonical" href="https://www.tarab.ai/geomlib/sobolev/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tarab AI">
+<meta property="og:title" content="Sobolev spaces in Lean">
+<meta property="og:description" content="Functions with weak derivatives in L², the compactness theorem of Rellich, and Hardy’s inequality.">
+<meta property="og:url" content="https://www.tarab.ai/geomlib/sobolev/">
+<meta property="og:image" content="https://www.tarab.ai/assets/images/cards/geomlib-sobolev.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sobolev spaces in Geomlib, a Lean library of geometry and analysis">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sobolev spaces in Lean">
+<meta name="twitter:description" content="Functions with weak derivatives in L², the compactness theorem of Rellich, and Hardy’s inequality.">
+<meta name="twitter:image" content="https://www.tarab.ai/assets/images/cards/geomlib-sobolev.png">
+<meta name="twitter:image:alt" content="Sobolev spaces in Geomlib, a Lean library of geometry and analysis">
+<link rel="icon" href="/assets/images/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="/assets/style.css?v=a2ebf54d4a">
+<style>
+/* one part of geomlib: a theorem as a formula and as Lean, the map of its files, all its theorems */
+.wrap{max-width:calc(1280px + 2 * max(20px,4vw))}
+.nb{white-space:nowrap}
+main.wrap{padding-top:30px;padding-bottom:64px}
+.lede{max-width:38em}
+.go{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0}
+.twice{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:18px 48px;align-items:center;margin:32px 0 0;padding:24px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.twice .katex-display{margin:0 0 14px;text-align:left}.twice .katex-display>.katex{text-align:left;font-size:1.35em}
+.twice p{margin:0;color:var(--mute);font-size:16px}
+.twice pre{margin:0;font:13.5px/1.65 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre}
+.twice .code{min-width:0}.twice .code p{margin:12px 0 0;font-size:15px}
+.twice pre b{font-weight:400;color:var(--link)}
+.under{max-width:42em;margin:0 0 20px}
+.map{overflow-x:auto}
+.map svg{display:block;max-width:100%;height:auto}
+.map path{fill:none;stroke:var(--faint);stroke-width:1}
+.map line{stroke:var(--rule)}
+.map text{font:14.5px "Newsreader",Georgia,serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.map text.l{fill:var(--mute);font-style:italic}
+.map svg.dots{width:100%;min-width:900px}.map .dots path{stroke-width:.7}
+.map a{border:0}.map .star circle{fill:var(--link)}.map circle{fill:var(--ink)}
+.map a:hover text,.map a:focus-visible text{fill:var(--link);text-decoration:underline}.map a:hover circle{fill:var(--link)}
+table.th td:first-child{font-size:17px;line-height:1.45;padding-right:28px}
+table.th td:last-child{width:44%}
+table.th .katex,.twice p .katex{font-size:1.04em}
+table.th code{font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+table.th td a{border:0}table.th td a:hover{text-decoration:underline}
+table.th .sec th{padding-top:26px;font-size:16px;color:var(--ink);text-align:left}
+table.th td>code{font-size:.85em}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px}
+.two p,.two li{max-width:36em}.two ul{padding-left:1.1em;margin:0}.two li{margin:0 0 9px}
+.parts{list-style:none;display:flex;flex-wrap:wrap;gap:6px 26px;margin:0;padding:0;color:var(--mute)}
+.parts [aria-current]{color:var(--ink);border-bottom:1px solid var(--ink)}
+@media(max-width:600px){.twice .katex-display>.katex{font-size:1.05em}}
+@media(max-width:860px){.twice,.two{grid-template-columns:minmax(0,1fr)}table.th td{display:block;width:auto!important;padding-right:0}table.th td:first-child{border-bottom:0;padding-bottom:0}table.th thead{display:none}}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="/" title="Tarab AI: home"><img src="/assets/images/logo.png" alt="Tarab AI" width="2340" height="629"></a>
+</div></header>
+<main class="wrap">
+<a class="back" href="../">← Geomlib</a>
+<h1>Sobolev spaces</h1>
+<p class="lede">Functions with weak derivatives in L², the compactness theorem of Rellich, and Hardy’s inequality. 4,000 lines of Lean in 9 files.</p>
+<p class="go"><a href="https://github.com/tarab-ai/geomlib/tree/main/Geomlib/Sobolev">The files on GitHub</a></p>
+
+<section class="twice" aria-label="One theorem, as a formula and in Lean">
+<div>$$u\in H^{1,2}\iff u\in L^2,\ \nabla u\in L^2$$<p>The Sobolev space of Mathlib, defined by the Fourier transform, consists of the functions in $L^2$ with a weak derivative in $L^2$.</p></div>
+<div class="code"><pre><b>theorem</b> TemperedDistribution.memSobolev_one_iff_exists_memH1 {f : 𝓢'(E, F)} :
+    MemSobolev 1 2 f ↔ ∃ (u : Lp F 2 (volume : Measure E)) (u' : E → E →L[ℝ] F),
+      MemH1 u u' volume ∧ f = u</pre><p><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Sobolev/FourierComparison.lean">The file with the proof</a></p></div>
+</section>
+
+<h2>The files</h2>
+<p class="under">Each name is a file, each line an import: a file stands to the right of everything it uses. From the rest of the library they import files of Analysis (3), Forms (3), Operators (1).</p>
+<div class="map"><svg viewBox="-2 0 408.7 185" style="width:407px;min-width:407px" role="img" aria-label="The 9 files and their imports"><path d="M6 93C48 93 48 76 90 76"/><path d="M185.3 76C217.55 76 217.55 42 249.8 42"/><path d="M185.3 76C217.55 76 217.55 76 249.8 76"/><path d="M185.3 76C217.55 76 217.55 110 249.8 110"/><path d="M90 76C137.65 76 137.65 76 185.3 76"/><path d="M185.3 76C217.55 76 217.55 144 249.8 144"/><path d="M6 93C48 93 48 110 90 110"/><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Sobolev/HardyInterval.lean"><circle cx="6" cy="59" r="4"/><text x="15" y="64">HardyInterval</text></a><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Sobolev/WeakFDeriv.lean"><circle cx="6" cy="93" r="4"/><text x="15" y="98">WeakFDeriv</text></a><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Sobolev/ChainRule.lean"><circle cx="90" cy="76" r="4"/><text x="99" y="81">ChainRule</text></a><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Sobolev/RemovableSet.lean"><circle cx="90" cy="110" r="4"/><text x="99" y="115">RemovableSet</text></a><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Sobolev/MemH1.lean"><circle cx="185.3" cy="76" r="4"/><text x="194.3" y="81">MemH1</text></a><a class="star" href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Sobolev/FourierComparison.lean"><circle cx="249.8" cy="42" r="4"/><text x="258.8" y="47">FourierComparison</text></a><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Sobolev/Hardy.lean"><circle cx="249.8" cy="76" r="4"/><text x="258.8" y="81">Hardy</text></a><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Sobolev/Iterated.lean"><circle cx="249.8" cy="110" r="4"/><text x="258.8" y="115">Iterated</text></a><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Sobolev/Rellich.lean"><circle cx="249.8" cy="144" r="4"/><text x="258.8" y="149">Rellich</text></a></svg></div>
+
+<h2>The theorems</h2>
+<div class="scroll"><table class="th"><thead><tr><th>Statement</th><th>Name in Lean</th></tr></thead><tbody>
+<tr><td>Weak derivative of functions, as the case of degree 0 of the weak exterior derivative; agreement with distributions; rules; constant if the derivative is zero</td><td><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Sobolev/WeakFDeriv.lean#L193"><code>HasWeakFDeriv</code></a><br><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Sobolev/WeakFDeriv.lean#L288"><code>hasWeakFDeriv_<wbr>iff_<wbr>distribution</code></a><br><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Sobolev/WeakFDeriv.lean#L600"><code>HasWeakFDeriv.<wbr>exists_<wbr>ae_<wbr>eq_<wbr>const</code></a></td></tr>
+<tr><td>Chain rule, the derivative of <span class="nb">$|u|$;</span> sets that can be removed (codimension at least 2)</td><td><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Sobolev/ChainRule.lean#L161"><code>HasWeakFDeriv.<wbr>comp_<wbr>contDiff</code></a><br><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Sobolev/RemovableSet.lean#L401"><code>HasWeakFDeriv.<wbr>of_<wbr>compl</code></a></td></tr>
+<tr><td>Functions in $L^{2}$ with derivative in <span class="nb">$L^{2}$:</span> rules, density of test functions, partial integration</td><td><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Sobolev/MemH1.lean#L342"><code>MemH1</code></a></td></tr>
+<tr><td>Rellich’s theorem on compact subsets of open sets</td><td><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Sobolev/Rellich.lean#L317"><code>exists_<wbr>subseq_<wbr>tendsto_<wbr>eLpNorm_<wbr>restrict</code></a></td></tr>
+<tr><td>Hardy’s inequality, with weights and on subspaces</td><td><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Sobolev/Hardy.lean#L370"><code>MemH1.<wbr>hardy</code></a><br><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Sobolev/Hardy.lean#L380"><code>MemH1.<wbr>hardy_<wbr>weighted</code></a><br><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Sobolev/Hardy.lean#L247"><code>MemH1.<wbr>hardy_<wbr>subspace</code></a></td></tr>
+<tr><td>The space $H^{1}$ of the library is the space $H^{1,2}$ of Mathlib</td><td><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Sobolev/FourierComparison.lean#L192"><code>TemperedDistribution.<wbr>memSobolev_<wbr>one_<wbr>iff_<wbr>exists_<wbr>memH1</code></a></td></tr>
+<tr><td>The local spaces <span class="nb">$H^k$;</span> Sobolev’s theorem: a function in all of them is almost everywhere equal to a smooth function</td><td><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Sobolev/Iterated.lean#L208"><code>MemHkLoc</code></a><br><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Sobolev/Iterated.lean#L707"><code>MemHkLoc.<wbr>exists_<wbr>contDiffOn</code></a><br><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Sobolev/Iterated.lean#L752"><code>forall_<wbr>memHkLoc_<wbr>iff</code></a></td></tr>
+<tr><td>Hardy’s inequalities in $L^{2}$ with a power as weight, for the primitive from the left end ($a &lt; -1$) and from the right end ($a &gt; -1$); integrals in <span class="nb">$[0, \infty ]$,</span> no hypothesis of convergence</td><td><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Sobolev/HardyInterval.lean#L143"><code>lintegral_<wbr>hardy_<wbr>left</code></a><br><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Sobolev/HardyInterval.lean#L171"><code>lintegral_<wbr>hardy_<wbr>right</code></a></td></tr>
+</tbody></table></div>
+
+<div class="two">
+<section><h2>Papers that use it</h2><ul><li><a href="../../witten/hausel-all/">Hausel’s conjecture on L² harmonic forms, rank two, all genera</a>: 7 files.</li><li><a href="../../witten/no-bound-states/">Matrix quantum mechanics with four or eight supercharges has no zero-energy bound state, for any compact gauge group</a>: 6 files.</li><li><a href="../../witten/sen/">Square-integrable harmonic forms on the moduli spaces of SU(2) monopoles</a>: 6 files.</li><li><a href="../../witten/sen-groups/">Square-integrable harmonic forms on the moduli spaces of monopoles with maximal symmetry breaking</a>: 6 files.</li><li><a href="../../witten/hausel-even/">Hausel’s conjecture on L² harmonic forms, rank two, even degree</a>: 6 files.</li><li><a href="../../witten/hausel/">Square-integrable harmonic forms on Hitchin’s moduli spaces: genus two, and the sphere with five or six marked points</a>: 6 files.</li><li><a href="../../witten/hidden-dimensions/">One limit for the hidden dimensions: the lowest mass times the size, and sphere packing</a>: 6 files.</li><li><a href="../../witten/proton-decay/">The lifetime of the proton in M-theory on manifolds of G<sub>2</sub> holonomy</a>: 6 files.</li><li><a href="../../witten/one-bound-state/">One bound state for every number of D0-branes on every number of coincident D4-branes</a>: 5 files.</li><li><a href="../../witten/bound-states-groups/">Zero-energy bound states with sixteen supercharges for every compact gauge group</a>: 5 files.</li><li><a href="../../witten/orientifold/">D0-branes on D4-branes at an orientifold four-plane: the exact number of bound states</a>: 5 files.</li><li><a href="../../witten/e8-wall/">The E<sub>8</sub> gauge multiplet at the end of the world from the quantum mechanics of D0-branes</a>: 5 files.</li><li><a href="../../witten/walls-any-two/">The fivebrane domain walls of MQCD between any two vacua</a>: 1 file.</li><li><a href="../../witten/junction/">Three domain walls that meet: a singular Cayley four-fold for the junction in MQCD</a>: 1 file.</li></ul></section>
+</div>
+
+<h2>The parts of Geomlib</h2>
+<ul class="parts"><li><a href="../forms/">Differential forms</a></li><li><a href="../manifold/">Manifolds</a></li><li><a href="../hodge/">Hodge theory</a></li><li><a href="../operators/">Operators</a></li><li aria-current="page">Sobolev spaces</li><li><a href="../elliptic/">Elliptic equations</a></li><li><a href="../sheaves/">Sheaves</a></li><li><a href="../algebra-analysis/">Algebra and analysis</a></li><li><a href="../spectral/">Eigenvalues</a></li><li><a href="../metric/">Metric spaces</a></li><li><a href="../lie/">Lie groups</a></li><li><a href="../lattice/">Lattices and crystals</a></li><li><a href="../linear-algebra/">Linear algebra, measure, topology</a></li></ul>
+</main>
+<footer><div class="wrap"><span>Tarab AI · Operator: Züri Bar Yochay</span><span>Texts CC BY 4.0 · Lean and code Apache-2.0</span></div></footer>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="/assets/site.js?v=b1b300515c"></script>
+</body>
+</html>

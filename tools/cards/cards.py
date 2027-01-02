@@ -58,14 +58,20 @@ p{font-size:35px;line-height:1.25;margin:0;color:#55544f;text-wrap:pretty}
 .c{fill:none;stroke:#f4f0e4;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 .c.h{stroke:#f0a06a}.f{fill:#f4f0e4}.f.h{fill:#f0a06a}.c.t{stroke-width:2.6}.c.dash{stroke-width:1.8}
 .witten text{display:none}
+.one h1{font-size:54px;line-height:1.08}
+.witten.one text{display:block;font:italic 25px "STIX Two Text",serif;fill:#f4f0e4}.witten.one text.s{font-size:19px;fill:#aebbcb}.witten.one text.o{fill:#f0a06a}
+.geomlib.one .fig{width:560px;right:40px}.geomlib.one h1{font-size:76px}
+.map path{fill:none;stroke:#8d8b84;stroke-width:2.5}.map circle{fill:#1a1a1a}
 """
 
 
-def make(name):
-    title, line, fig = CARDS[name]
+def make(name, card=None, out=OUT, cls=None):
+    """One card. Pages of a single paper or a part of Geomlib pass their own (title, line, figure) and the
+    class of the section they belong to ("witten one", "geomlib one")."""
+    title, line, fig = card or CARDS[name]
     page = (f'<!DOCTYPE html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?'
             f'family=Newsreader:opsz,wght@6..72,400&family=STIX+Two+Text&display=block"><style>{CSS}</style>'
-            f'<body class="{name}"><div class="fig">{fig}</div><img class="logo" src="{A}/images/logo.png">'
+            f'<body class="{cls or name}"><div class="fig">{fig}</div><img class="logo" src="{A}/images/logo.png">'
             f'<div class="text">{f"<h1>{title}</h1>" if title else ""}<p>{line}</p></div>')
     with tempfile.TemporaryDirectory() as t:
         t = pathlib.Path(t)
@@ -75,10 +81,11 @@ def make(name):
                         f"--screenshot={t}/card.png", (t / "card.html").as_uri()], check=True, capture_output=True, timeout=90)
         im = Image.open(t / "card.png").convert("RGB")
         assert im.size == (2400, 1260), im.size
-        OUT.mkdir(parents=True, exist_ok=True)
-        im.resize((1200, 630), Image.LANCZOS).save(OUT / f"{name}.png", optimize=True)
-    print(name, (OUT / f"{name}.png").stat().st_size // 1024, "KB")
+        out.mkdir(parents=True, exist_ok=True)
+        im.resize((1200, 630), Image.LANCZOS).save(out / f"{name}.png", optimize=True)
+    print(name, (out / f"{name}.png").stat().st_size // 1024, "KB")
 
 
-for n in sys.argv[1:] or CARDS:
-    make(n)
+if __name__ == "__main__":
+    for n in sys.argv[1:] or CARDS:
+        make(n)

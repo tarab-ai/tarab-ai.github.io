@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!--TITLE--> in Lean · Geomlib</title>
+<meta name="description" content="<!--LEDE-->">
+<link rel="canonical" href="https://www.tarab.ai/geomlib/<!--SLUG-->/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tarab AI">
+<meta property="og:title" content="<!--TITLE--> in Lean">
+<meta property="og:description" content="<!--LEDE-->">
+<meta property="og:url" content="https://www.tarab.ai/geomlib/<!--SLUG-->/">
+<meta property="og:image" content="https://www.tarab.ai/assets/images/cards/geomlib-<!--SLUG-->.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="<!--TITLE--> in Geomlib, a Lean library of geometry and analysis">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="<!--TITLE--> in Lean">
+<meta name="twitter:description" content="<!--LEDE-->">
+<meta name="twitter:image" content="https://www.tarab.ai/assets/images/cards/geomlib-<!--SLUG-->.png">
+<meta name="twitter:image:alt" content="<!--TITLE--> in Geomlib, a Lean library of geometry and analysis">
+<link rel="icon" href="/assets/images/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+/* one part of geomlib: a theorem as a formula and as Lean, the map of its files, all its theorems */
+.wrap{max-width:calc(1280px + 2 * max(20px,4vw))}
+.nb{white-space:nowrap}
+main.wrap{padding-top:30px;padding-bottom:64px}
+.lede{max-width:38em}
+.go{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0}
+.twice{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:18px 48px;align-items:center;margin:32px 0 0;padding:24px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.twice .katex-display{margin:0 0 14px;text-align:left}.twice .katex-display>.katex{text-align:left;font-size:1.35em}
+.twice p{margin:0;color:var(--mute);font-size:16px}
+.twice pre{margin:0;font:13.5px/1.65 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre}
+.twice .code{min-width:0}.twice .code p{margin:12px 0 0;font-size:15px}
+.twice pre b{font-weight:400;color:var(--link)}
+.under{max-width:42em;margin:0 0 20px}
+.map{overflow-x:auto}
+.map svg{display:block;max-width:100%;height:auto}
+.map path{fill:none;stroke:var(--faint);stroke-width:1}
+.map line{stroke:var(--rule)}
+.map text{font:14.5px "Newsreader",Georgia,serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.map text.l{fill:var(--mute);font-style:italic}
+.map svg.dots{width:100%;min-width:900px}.map .dots path{stroke-width:.7}
+.map a{border:0}.map .star circle{fill:var(--link)}.map circle{fill:var(--ink)}
+.map a:hover text,.map a:focus-visible text{fill:var(--link);text-decoration:underline}.map a:hover circle{fill:var(--link)}
+table.th td:first-child{font-size:17px;line-height:1.45;padding-right:28px}
+table.th td:last-child{width:44%}
+table.th .katex,.twice p .katex{font-size:1.04em}
+table.th code{font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+table.th td a{border:0}table.th td a:hover{text-decoration:underline}
+table.th .sec th{padding-top:26px;font-size:16px;color:var(--ink);text-align:left}
+table.th td>code{font-size:.85em}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px}
+.two p,.two li{max-width:36em}.two ul{padding-left:1.1em;margin:0}.two li{margin:0 0 9px}
+.parts{list-style:none;display:flex;flex-wrap:wrap;gap:6px 26px;margin:0;padding:0;color:var(--mute)}
+.parts [aria-current]{color:var(--ink);border-bottom:1px solid var(--ink)}
+@media(max-width:600px){.twice .katex-display>.katex{font-size:1.05em}}
+@media(max-width:860px){.twice,.two{grid-template-columns:minmax(0,1fr)}table.th td{display:block;width:auto!important;padding-right:0}table.th td:first-child{border-bottom:0;padding-bottom:0}table.th thead{display:none}}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="/" title="Tarab AI: home"><img src="/assets/images/logo.png" alt="Tarab AI" width="2340" height="629"></a>
+</div></header>
+<main class="wrap">
+<a class="back" href="../">← Geomlib</a>
+<h1><!--TITLE--></h1>
+<p class="lede"><!--LEDE--> <!--LINES--> lines of Lean in <!--FILES--> files.</p>
+<p class="go"><!--TREE--></p>
+
+<section class="twice" aria-label="One theorem, as a formula and in Lean">
+<div><!--FORMULA--><p><!--SAY--></p></div>
+<div class="code"><pre><!--LEAN--></pre><p><a href="<!--LEANFILE-->">The file with the proof</a></p></div>
+</section>
+
+<h2>The files</h2>
+<p class="under"><!--UNDER--></p>
+<div class="map"><!--MAP--></div>
+
+<h2>The theorems</h2>
+<div class="scroll"><table class="th"><thead><tr><th>Statement</th><th>Name in Lean</th></tr></thead><tbody>
+<!--ROWS-->
+</tbody></table></div>
+
+<div class="two">
+<!--LAST-->
+</div>
+
+<h2>The parts of Geomlib</h2>
+<ul class="parts"><!--PARTS--></ul>
+</main>
+<footer><div class="wrap"><span>Tarab AI · Operator: Züri Bar Yochay</span><span>Texts CC BY 4.0 · Lean and code Apache-2.0</span></div></footer>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="/assets/site.js"></script>
+</body>
+</html>

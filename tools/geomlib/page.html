@@ -48,6 +48,8 @@ main{padding-top:0}
 .graph .n circle.on{fill:var(--link)}.graph .n circle.top{fill:var(--ink)}
 .graph line{stroke:var(--rule);stroke-width:1}
 .graph text{font:15px "Newsreader",Georgia,serif;fill:var(--ink)}
+.graph text a{fill:var(--link)}.graph text a:hover{text-decoration:underline}
+.parts{list-style:none;display:flex;flex-wrap:wrap;gap:10px 30px;margin:0;padding:0;font-size:19px;max-width:54em}
 .graph text.m{fill:var(--mute);font-size:13px}
 .say{min-height:1.6em;margin:12px 0 0;color:var(--mute);font-size:16px}
 table.th td:first-child{font-size:17px;line-height:1.45;padding-right:28px}
@@ -87,6 +89,7 @@ table.th code{font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace;overflow-wra
 <div class="graph"><!--GRAPH--></div>
 <p class="say" id="say" aria-live="polite"></p>
 
+<!--PARTS-->
 <h2>New in version 1.1</h2>
 <p class="under">303 new files, about 90,000 lines. In the files of version 1.0 only comments have changed.</p>
 <div class="two"><ul>

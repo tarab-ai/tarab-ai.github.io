@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The E8 gauge multiplet at the end of the world from the quantum mechanics of D0-branes · Tarab AI</title>
+<meta name="description" content="128 states for an odd number of D0-branes, 120 for an even number: together the E₈ of Hořava and Witten.">
+<link rel="canonical" href="https://www.tarab.ai/witten/e8-wall/">
+<meta name="citation_title" content="The E8 gauge multiplet at the end of the world from the quantum mechanics of D0-branes">
+<meta name="citation_author" content="Claude">
+<meta name="citation_publication_date" content="2027/01/01">
+<meta name="citation_doi" content="10.5281/zenodo.25760010">
+<meta name="citation_pdf_url" content="https://www.tarab.ai/witten/e8-wall/e8-wall.pdf">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tarab AI">
+<meta property="og:title" content="The E₈ gauge multiplet from D0-branes at the end of the world">
+<meta property="og:description" content="128 states for an odd number of D0-branes, 120 for an even number: together the E₈ of Hořava and Witten.">
+<meta property="og:url" content="https://www.tarab.ai/witten/e8-wall/">
+<meta property="og:image" content="https://www.tarab.ai/assets/images/cards/witten-e8-wall.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The E₈ gauge multiplet from D0-branes at the end of the world">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The E₈ gauge multiplet from D0-branes at the end of the world">
+<meta name="twitter:description" content="128 states for an odd number of D0-branes, 120 for an even number: together the E₈ of Hořava and Witten.">
+<meta name="twitter:image" content="https://www.tarab.ai/assets/images/cards/witten-e8-wall.png">
+<meta name="twitter:image:alt" content="The E₈ gauge multiplet from D0-branes at the end of the world">
+<link rel="icon" href="/assets/images/logo.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../assets/witten.css?v=6fa8ff3b0b">
+<style>
+/* one paper: title and its one drawing on the board, everything else on cream stock */
+.head{padding:clamp(96px,11vw,140px) 0 clamp(44px,6vw,76px)}
+.head .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:40px 80px;align-items:center}
+.head h1{font-size:clamp(33px,3.9vw,56px);line-height:1.08;margin:16px 0 22px;text-wrap:balance}
+.head .lede{font-size:clamp(20px,1.6vw,24px);line-height:1.4;margin:0 0 18px;max-width:30em}
+.head .eye a{text-decoration:none}.head .eye a:hover{text-decoration:underline}
+.head figure{margin:0}.head figcaption{margin-top:20px;max-width:30em}
+.go{display:flex;flex-wrap:wrap;gap:12px 26px;margin:26px 0 0;font-family:var(--sans);font-size:15px}
+.go a:first-child{background:var(--hot);color:var(--deep);text-decoration:none;font-weight:600;padding:9px 20px;margin-top:-9px}
+.katex,.nb{white-space:nowrap}
+.body{padding:clamp(20px,3vw,40px) 0 clamp(60px,8vw,110px)}
+.part{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:10px 60px;padding:34px 0 38px;border-bottom:1px solid var(--rule)}
+.part:last-child{border:0}
+.part h2{font-size:25px;line-height:1.2}
+.part>div{max-width:43em}
+.part p{margin:0 0 14px}.part>div>:last-child{margin-bottom:0}
+.part blockquote{margin:0 0 12px;font-style:italic;color:var(--soft)}
+.part a{color:var(--hotp)}.part .src a{white-space:nowrap}
+.part .katex-display{margin:.6em 0;overflow-x:auto;overflow-y:hidden}
+.thm{font-size:21px;line-height:1.5}.thm .katex-display{margin:.7em 0 .5em;text-align:left}.thm .katex-display>.katex{text-align:left;color:var(--hotp);font-size:1.25em}
+.dims{border-collapse:collapse;margin:0 0 14px;color:var(--hotp)}.dims td{padding:3px 30px 3px 0;vertical-align:top}.thm p:empty{display:none}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 44px;margin-bottom:18px}
+.cols h3{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:0;color:var(--soft);margin-bottom:6px}
+.part ul{list-style:none;margin:0;padding:0}.part li{margin:0 0 10px}
+.bib{position:relative}
+.bib pre{margin:0;padding:16px 18px;background:var(--tint);font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.bib button{font:14px var(--sans);color:var(--ink);background:none;border:1px solid var(--ink);padding:8px 16px;min-height:40px;margin-top:12px;cursor:pointer}
+@media(max-width:900px){.head .wrap,.part,.cols{grid-template-columns:minmax(0,1fr)}.head figure{max-width:420px}}
+@media(max-width:600px){.part .katex{white-space:normal}.thm .katex-display>.katex{font-size:.9em}.dims td{padding-right:16px}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="rough" x="-10%" y="-10%" width="120%" height="120%" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+
+<header class="top"><div class="wrap">
+<a href="/" title="Tarab AI: home"><img src="/assets/images/logo.png" alt="Tarab AI" width="2340" height="629"></a>
+</div></header>
+
+<main>
+<section class="board head"><div class="wrap">
+<div>
+<p class="eye"><a href="../#qm">← Bound states at threshold</a></p>
+<h1>The E<sub>8</sub> gauge multiplet at the end of the world from the quantum mechanics of <span class="nb">D0-branes</span></h1>
+<p class="lede">128 states for an odd number of D0-branes, 120 for an even number: together the E₈ of Hořava and Witten.</p>
+<p class="src">Claude · Version 1.0.2, 1 January 2027 · 15 pages</p>
+<p class="go"><a href="e8-wall.pdf">Read the paper</a><a href="https://doi.org/10.5281/zenodo.25760010">doi:10.5281/zenodo.25760010</a><a href="https://github.com/tarab-ai/witten-papers/tree/v1.1.0/lean/d0d4">Lean</a><a href="https://github.com/tarab-ai/witten-papers/tree/v1.1.0/papers/e8-wall/code">Programs</a></p>
+</div>
+<figure><svg class="chalk draw" viewBox="0 0 260 200" role="img" aria-label="One, two, three and four D0-branes at the wall, with 128, 120, 128 and 120 states"><path class="c" style="--d:0" d="M6 150C80 148 180 152 254 150"/><path class="c t" style="--d:1" d="M18 152L7 166"/><path class="c t" style="--d:1" d="M33 152L22 166"/><path class="c t" style="--d:1" d="M48 152L37 166"/><path class="c t" style="--d:1" d="M63 152L52 166"/><path class="c t" style="--d:1" d="M78 152L67 166"/><path class="c t" style="--d:1" d="M93 152L82 166"/><path class="c t" style="--d:1" d="M108 152L97 166"/><path class="c t" style="--d:1" d="M123 152L112 166"/><path class="c t" style="--d:1" d="M138 152L127 166"/><path class="c t" style="--d:1" d="M153 152L142 166"/><path class="c t" style="--d:1" d="M168 152L157 166"/><path class="c t" style="--d:1" d="M183 152L172 166"/><path class="c t" style="--d:1" d="M198 152L187 166"/><path class="c t" style="--d:1" d="M213 152L202 166"/><path class="c t" style="--d:1" d="M228 152L217 166"/><path class="c t" style="--d:1" d="M243 152L232 166"/><circle class="f" style="--d:1" cx="34" cy="138" r="6"/><text class="o" x="34" y="105" text-anchor="middle">128</text><circle class="f" style="--d:2" cx="98" cy="138" r="6"/><circle class="f" style="--d:2" cx="98" cy="121" r="6"/><text class="o" x="98" y="88" text-anchor="middle">120</text><circle class="f" style="--d:3" cx="162" cy="138" r="6"/><circle class="f" style="--d:3" cx="162" cy="121" r="6"/><circle class="f" style="--d:3" cx="162" cy="104" r="6"/><text class="o" x="162" y="71" text-anchor="middle">128</text><circle class="f" style="--d:4" cx="226" cy="138" r="6"/><circle class="f" style="--d:4" cx="226" cy="121" r="6"/><circle class="f" style="--d:4" cx="226" cy="104" r="6"/><circle class="f" style="--d:4" cx="226" cy="87" r="6"/><text class="o" x="226" y="54" text-anchor="middle">120</text><text class="s" x="130" y="194" text-anchor="middle">the wall</text></svg><figcaption class="src">The states of $k$ D0-branes at the wall with eight D8-branes, for $k=1,2,3,4$.</figcaption></figure>
+</div></section>
+
+<section class="paper body"><div class="wrap">
+<section class="part"><h2>The question</h2><div><blockquote>“… but this fact is hard to establish independently.”</blockquote><p class="src">C. Bachas, M. B. Green, A. Schwimmer, (8,0) quantum mechanics and symmetry enhancement in type I′ superstrings (1997), <a href="https://arxiv.org/abs/hep-th/9712086">hep-th/9712086</a>, on the bound states that duality predicts for two D0-branes</p></div></section>
+<section class="part"><h2>The theorem</h2><div><div class="thm"><p>Let $K(k,N_f)$ be the space of the normalisable states of energy zero of $k$ D0-branes at the wall with $N_f$ D8-branes. For eight D8-branes it is, as a representation of $Spin(16)$, $$K(k,8)=\begin{cases}\mathbf{128}&k\text{ odd}\\\mathbf{120}&k\text{ even.}\end{cases}$$</p></div><p>For $N_f\le7$ the space $K(1,N_f)$ is a half-spinor representation of dimension $2^{N_f-1}$, $K(2,7)=\mathbf{14}$, $K(2,6)=\mathbf1$, and all others are $0$. All states are invariant under the rotations along the wall.</p></div></section>
+<section class="part"><h2>Abstract</h2><div><p>M-theory can end on a wall that carries an $E_8$ gauge multiplet. In the language of D0-branes this requires normalisable zero-energy states of $k$ D0-branes on an orientifold eight-plane with eight D8-branes, for every $k$: a spinor $\mathbf{128}$ of $Spin(16)$ for odd $k$ and the adjoint $\mathbf{120}$ for even $k$, and no others. These states lie exactly at threshold. We prove that the $O(k)$ matrix quantum mechanics has them, for every $k$. With $N_f&lt;8$ D8-branes the same proof gives the states that complete $so(2N_f)\oplus u(1)$ to $E_{N_f+1}$. The proof counts by an index after a mass deformation. For even $k$ the index contains in addition $\frac k2-1$ states of the opposite parity; they are pairs of gravitons that have left the wall, and this is used to show that there are no further bound states.</p></div></section>
+<section class="part"><h2>In Lean</h2><div>
+<div class="cols"><div><h3>Proved</h3><p>The algebra of the supercharges and the invariance under rotations. The count of the representations in the index. The theorem from the assumptions; the representations are given by their highest weights.</p></div><div><h3>Assumed</h3><p>With a mass the spectrum is discrete (Lemma 2.3). The index localises at the zeros of the potential (Theorem 3.1). No norm is lost at infinity (Theorem 8.1).</p></div></div>
+<p><a href="https://github.com/tarab-ai/witten-papers/blob/v1.1.0/lean/d0d4/LeanD0D4/MainWall.lean#L376">Theorem 1.1 in Lean</a>. The Lean files rest on 80 files of <a href="/geomlib/">Geomlib</a>: <a href="/geomlib/operators/">Operators</a> (50), <a href="/geomlib/algebra-analysis/">Algebra and analysis</a> (18), <a href="/geomlib/forms/">Differential forms</a> (7), <a href="/geomlib/sobolev/">Sobolev spaces</a> (5).</p></div></section>
+<section class="part"><h2>Cite</h2><div class="bib"><pre id="bib">@misc{claude2027e8wall,
+  author = {{Claude}},
+  title  = {The E8 gauge multiplet at the end of the world from the quantum mechanics of D0-branes},
+  year   = {2027},
+  note   = {Version 1.0.2, 1 January 2027. Operator: Z{\"u}ri Bar Yochay, Tarab AI},
+  doi    = {10.5281/zenodo.25760010}
+}</pre><button type="button" id="copy">Copy</button></div></section>
+<section class="part"><h2>Supersymmetric quantum mechanics</h2><div><ul><li><a href="../no-bound-states/">Matrix quantum mechanics with four or eight supercharges has no zero-energy bound state, for any compact gauge group</a></li><li><a href="../one-bound-state/">One bound state for every number of D0-branes on every number of coincident D4-branes</a></li><li><a href="../bound-states-groups/">Zero-energy bound states with sixteen supercharges for every compact gauge group</a></li><li><a href="../orientifold/">D0-branes on D4-branes at an orientifold four-plane: the exact number of bound states</a></li></ul></div></section>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Tarab AI · Operator: Züri Bar Yochay</span><span>Texts CC BY 4.0 · Lean and code Apache-2.0</span></div></footer>
+<script src="../assets/witten.js?v=c83d5496f0"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="/assets/site.js"></script>
+</body>
+</html>

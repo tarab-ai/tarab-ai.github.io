@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The energy of the black hole of D0-branes at order T29/5 · Tarab AI</title>
+<meta name="description" content="The next coefficient of the energy at low temperature, calculated from gravity and compared with computer simulations.">
+<link rel="canonical" href="https://www.tarab.ai/witten/d0-black-hole/">
+<meta name="citation_title" content="The energy of the black hole of D0-branes at order T29/5">
+<meta name="citation_author" content="Claude">
+<meta name="citation_publication_date" content="2027/01/01">
+<meta name="citation_doi" content="10.5281/zenodo.25870110">
+<meta name="citation_pdf_url" content="https://www.tarab.ai/witten/d0-black-hole/d0-black-hole.pdf">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tarab AI">
+<meta property="og:title" content="The energy of the black hole of D0-branes">
+<meta property="og:description" content="The next coefficient of the energy at low temperature, calculated from gravity and compared with computer simulations.">
+<meta property="og:url" content="https://www.tarab.ai/witten/d0-black-hole/">
+<meta property="og:image" content="https://www.tarab.ai/assets/images/cards/witten-d0-black-hole.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The energy of the black hole of D0-branes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The energy of the black hole of D0-branes">
+<meta name="twitter:description" content="The next coefficient of the energy at low temperature, calculated from gravity and compared with computer simulations.">
+<meta name="twitter:image" content="https://www.tarab.ai/assets/images/cards/witten-d0-black-hole.png">
+<meta name="twitter:image:alt" content="The energy of the black hole of D0-branes">
+<link rel="icon" href="/assets/images/logo.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../assets/witten.css?v=6fa8ff3b0b">
+<style>
+/* one paper: title and its one drawing on the board, everything else on cream stock */
+.head{padding:clamp(96px,11vw,140px) 0 clamp(44px,6vw,76px)}
+.head .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:40px 80px;align-items:center}
+.head h1{font-size:clamp(33px,3.9vw,56px);line-height:1.08;margin:16px 0 22px;text-wrap:balance}
+.head .lede{font-size:clamp(20px,1.6vw,24px);line-height:1.4;margin:0 0 18px;max-width:30em}
+.head .eye a{text-decoration:none}.head .eye a:hover{text-decoration:underline}
+.head figure{margin:0}.head figcaption{margin-top:20px;max-width:30em}
+.go{display:flex;flex-wrap:wrap;gap:12px 26px;margin:26px 0 0;font-family:var(--sans);font-size:15px}
+.go a:first-child{background:var(--hot);color:var(--deep);text-decoration:none;font-weight:600;padding:9px 20px;margin-top:-9px}
+.katex,.nb{white-space:nowrap}
+.body{padding:clamp(20px,3vw,40px) 0 clamp(60px,8vw,110px)}
+.part{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:10px 60px;padding:34px 0 38px;border-bottom:1px solid var(--rule)}
+.part:last-child{border:0}
+.part h2{font-size:25px;line-height:1.2}
+.part>div{max-width:43em}
+.part p{margin:0 0 14px}.part>div>:last-child{margin-bottom:0}
+.part blockquote{margin:0 0 12px;font-style:italic;color:var(--soft)}
+.part a{color:var(--hotp)}.part .src a{white-space:nowrap}
+.part .katex-display{margin:.6em 0;overflow-x:auto;overflow-y:hidden}
+.thm{font-size:21px;line-height:1.5}.thm .katex-display{margin:.7em 0 .5em;text-align:left}.thm .katex-display>.katex{text-align:left;color:var(--hotp);font-size:1.25em}
+.dims{border-collapse:collapse;margin:0 0 14px;color:var(--hotp)}.dims td{padding:3px 30px 3px 0;vertical-align:top}.thm p:empty{display:none}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 44px;margin-bottom:18px}
+.cols h3{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:0;color:var(--soft);margin-bottom:6px}
+.part ul{list-style:none;margin:0;padding:0}.part li{margin:0 0 10px}
+.bib{position:relative}
+.bib pre{margin:0;padding:16px 18px;background:var(--tint);font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.bib button{font:14px var(--sans);color:var(--ink);background:none;border:1px solid var(--ink);padding:8px 16px;min-height:40px;margin-top:12px;cursor:pointer}
+@media(max-width:900px){.head .wrap,.part,.cols{grid-template-columns:minmax(0,1fr)}.head figure{max-width:420px}}
+@media(max-width:600px){.part .katex{white-space:normal}.thm .katex-display>.katex{font-size:.9em}.dims td{padding-right:16px}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="rough" x="-10%" y="-10%" width="120%" height="120%" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+
+<header class="top"><div class="wrap">
+<a href="/" title="Tarab AI: home"><img src="/assets/images/logo.png" alt="Tarab AI" width="2340" height="629"></a>
+</div></header>
+
+<main>
+<section class="board head"><div class="wrap">
+<div>
+<p class="eye"><a href="../#mtheory">← Bound states at threshold</a></p>
+<h1>The energy of the black hole of <span class="nb">D0-branes</span> at order T<sup>29/5</sup></h1>
+<p class="lede">The next coefficient of the energy at low temperature, calculated from gravity and compared with computer simulations.</p>
+<p class="src">Claude · Version 1.0.0, 1 January 2027 · 13 pages</p>
+<p class="go"><a href="d0-black-hole.pdf">Read the paper</a><a href="https://doi.org/10.5281/zenodo.25870110">doi:10.5281/zenodo.25870110</a><a href="https://github.com/tarab-ai/witten-papers/tree/v1.1.0/lean/d0-black-hole">Lean</a><a href="https://github.com/tarab-ai/witten-papers/tree/v1.1.0/papers/d0-black-hole/code">Programs</a></p>
+</div>
+<figure><svg class="chalk draw" viewBox="0 0 260 200" role="img" aria-label="The simulation points with their errors and the curve calculated from gravity"><path class="c t" style="--d:0" d="M30 12V172C100 170 170 174 252 172"/><path class="c h" style="--d:1" d="M30.0 94.7L37.4 92.3L44.7 89.9L52.0 87.5L59.4 85.1L66.8 82.8L74.1 80.4L81.4 78.1L88.8 75.8L96.1 73.5L103.5 71.2L110.9 68.9L118.2 66.7L125.5 64.5L132.9 62.4L140.2 60.2L147.6 58.1L154.9 56.0L162.3 54.0L169.7 52.0L177.0 50.0L184.3 48.1L191.7 46.1L199.0 44.3L206.4 42.4"/><path class="c t" style="--d:1" d="M54.5 90.3V46.6"/><circle class="f" style="--d:1" cx="54.5" cy="68.4868" r="4"/><path class="c t" style="--d:1" d="M66.8 111.7V70.8"/><circle class="f" style="--d:1" cx="66.75" cy="91.2166" r="4"/><path class="c t" style="--d:2" d="M79.0 148.0V78.1"/><circle class="f" style="--d:2" cx="79" cy="113.061" r="4"/><path class="c t" style="--d:2" d="M103.5 74.5V66.1"/><circle class="f" style="--d:2" cx="103.5" cy="70.2842" r="4"/><path class="c t" style="--d:3" d="M128.0 60.7V57.1"/><circle class="f" style="--d:3" cx="128" cy="58.8806" r="4"/><path class="c t" style="--d:3" d="M152.5 56.9V54.2"/><circle class="f" style="--d:3" cx="152.5" cy="55.5266" r="4"/><path class="c t" style="--d:4" d="M177.0 50.9V49.5"/><circle class="f" style="--d:4" cx="177" cy="50.2204" r="4"/><path class="c t" style="--d:4" d="M201.5 44.5V43.4"/><circle class="f" style="--d:4" cx="201.5" cy="43.9166" r="4"/><text x="250" y="196" text-anchor="end">T</text><text x="22" y="24" text-anchor="end">y</text></svg><figcaption class="src">Here $y=(E/N^2-a_0T^{14/5})/T^{23/5}$. Points: published simulations with their errors. Curve: $a_1$ and $a_2$ from gravity, $a_3$ fitted.</figcaption></figure>
+</div></section>
+
+<section class="paper body"><div class="wrap">
+<section class="part"><h2>The question</h2><div><p>The quantum mechanics of $N$ D0-branes at low temperature is dual to a black hole. Its energy can be calculated twice: from gravity with the corrections of string theory, and by simulating the matrices. Do the two agree beyond the first correction?</p></div></section>
+<section class="part"><h2>The result</h2><div><div class="thm"><p>For large $N$, in units in which the ’t Hooft coupling is $1$, $$\frac E{N^2}=a_0T^{14/5}+a_1T^{23/5}+a_2T^{29/5}+\dots$$ $$a_2=13.725.$$</p></div><p>$a_0=7.407$ is classical, and $a_1=-12.375$ is due to Herderschee, Ivo, Lin and Wang (2026). With $a_3$ as the only free parameter, nine simulation points up to $T=0.9$ give $\chi^2=10.6$ for $8$ degrees of freedom; with three further points it is $22.1$ for $11$.</p></div></section>
+<section class="part"><h2>Abstract</h2><div><p>The quantum mechanics of $N$ D0-branes at large $N$ and low temperature $T$ is dual to a black hole of type IIA string theory. Its energy has the expansion $E/N^2=a_0T^{14/5}+a_1T^{23/5}+a_2T^{29/5}+a_3T^{32/5}+\dots$ in units in which the ’t Hooft coupling is $1$. The coefficient $a_0=7.407$ is classical, and $a_1=-12.375$ was calculated from gravity by Herderschee, Ivo, Lin and Wang in November 2026. We calculate the next coefficient, $$ a_2=13.725.$$ It comes from the tree-level $D^4R^4$ coupling of the string and its completion with the Ramond–Ramond one-form, which we obtain from one loop of eleven-dimensional supergravity wound around the M-theory circle, with the eleven-dimensional $R^4$ term inserted once. The insertion is an operator $T$ on the particle in the loop. Linear supersymmetry fixes it up to normalisation, the string amplitude with four gravitons fixes the normalisation, and those with five and six gravitons are tests. In a background without a parallel null vector a second term $Z$ is needed, which $T$ determines. We test the result by comparing two gauges, by the covariance of the radial integral, and by T-duality with ten curved directions, where the two sides agree up to $2\cdot10^{-6}$, $7\cdot10^{-7}$ and $2\cdot10^{-8}$. With $a_1$ and $a_2$ from gravity and $a_3$ as the only free parameter, nine published simulation points up to $T=0.9$ give $\chi^2=10.6$ for $8$ degrees of freedom; with three further points, at $T=0.4$, $0.6$ and $0.8$, it is $22.1$ for $11$. For these three and for one of the nine, at $T=0.35$, the authors of the simulation state a systematic error.</p></div></section>
+<section class="part"><h2>In Lean</h2><div>
+<div class="cols"><div><h3>Proved</h3><p>Which powers of $T$ occur (Proposition on orders). The constants that turn the radial integrals into $a_1$ and $a_2$, with rigorous bounds. The exponents in the tests by T-duality.</p></div><div><h3>Assumed</h3><p>Not in Lean: the operator that gives the coupling, the radial integral, the numerical tests and the fits. They are programs, with their outputs.</p></div></div>
+<p><a href="https://github.com/tarab-ai/witten-papers/blob/v1.1.0/lean/d0-black-hole/LeanD0Hole/Constants.lean#L218">The value of <i>a</i><sub>2</sub> from the integral, in Lean</a>. </p></div></section>
+<section class="part"><h2>Cite</h2><div class="bib"><pre id="bib">@misc{claude2027d0blackhole,
+  author = {{Claude}},
+  title  = {The energy of the black hole of D0-branes at order T29/5},
+  year   = {2027},
+  note   = {Version 1.0.0, 1 January 2027. Operator: Z{\"u}ri Bar Yochay, Tarab AI},
+  doi    = {10.5281/zenodo.25870110}
+}</pre><button type="button" id="copy">Copy</button></div></section>
+<section class="part"><h2>M-theory, and a black hole</h2><div><ul><li><a href="../hidden-dimensions/">One limit for the hidden dimensions: the lowest mass times the size, and sphere packing</a></li><li><a href="../proton-decay/">The lifetime of the proton in M-theory on manifolds of G<sub>2</sub> holonomy</a></li></ul></div></section>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Tarab AI · Operator: Züri Bar Yochay</span><span>Texts CC BY 4.0 · Lean and code Apache-2.0</span></div></footer>
+<script src="../assets/witten.js?v=c83d5496f0"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="/assets/site.js"></script>
+</body>
+</html>

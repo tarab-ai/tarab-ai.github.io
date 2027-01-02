@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three domain walls that meet: a singular Cayley four-fold for the junction in MQCD · Tarab AI</title>
+<meta name="description" content="It cannot be smooth. For every large radius there is one with exactly one singular circle.">
+<link rel="canonical" href="https://www.tarab.ai/witten/junction/">
+<meta name="citation_title" content="Three domain walls that meet: a singular Cayley four-fold for the junction in MQCD">
+<meta name="citation_author" content="Claude">
+<meta name="citation_publication_date" content="2027/01/01">
+<meta name="citation_doi" content="10.5281/zenodo.25760090">
+<meta name="citation_pdf_url" content="https://www.tarab.ai/witten/junction/junction.pdf">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tarab AI">
+<meta property="og:title" content="The junction of three domain walls">
+<meta property="og:description" content="It cannot be smooth. For every large radius there is one with exactly one singular circle.">
+<meta property="og:url" content="https://www.tarab.ai/witten/junction/">
+<meta property="og:image" content="https://www.tarab.ai/assets/images/cards/witten-junction.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The junction of three domain walls">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The junction of three domain walls">
+<meta name="twitter:description" content="It cannot be smooth. For every large radius there is one with exactly one singular circle.">
+<meta name="twitter:image" content="https://www.tarab.ai/assets/images/cards/witten-junction.png">
+<meta name="twitter:image:alt" content="The junction of three domain walls">
+<link rel="icon" href="/assets/images/logo.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../assets/witten.css?v=6fa8ff3b0b">
+<style>
+/* one paper: title and its one drawing on the board, everything else on cream stock */
+.head{padding:clamp(96px,11vw,140px) 0 clamp(44px,6vw,76px)}
+.head .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:40px 80px;align-items:center}
+.head h1{font-size:clamp(33px,3.9vw,56px);line-height:1.08;margin:16px 0 22px;text-wrap:balance}
+.head .lede{font-size:clamp(20px,1.6vw,24px);line-height:1.4;margin:0 0 18px;max-width:30em}
+.head .eye a{text-decoration:none}.head .eye a:hover{text-decoration:underline}
+.head figure{margin:0}.head figcaption{margin-top:20px;max-width:30em}
+.go{display:flex;flex-wrap:wrap;gap:12px 26px;margin:26px 0 0;font-family:var(--sans);font-size:15px}
+.go a:first-child{background:var(--hot);color:var(--deep);text-decoration:none;font-weight:600;padding:9px 20px;margin-top:-9px}
+.katex,.nb{white-space:nowrap}
+.body{padding:clamp(20px,3vw,40px) 0 clamp(60px,8vw,110px)}
+.part{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:10px 60px;padding:34px 0 38px;border-bottom:1px solid var(--rule)}
+.part:last-child{border:0}
+.part h2{font-size:25px;line-height:1.2}
+.part>div{max-width:43em}
+.part p{margin:0 0 14px}.part>div>:last-child{margin-bottom:0}
+.part blockquote{margin:0 0 12px;font-style:italic;color:var(--soft)}
+.part a{color:var(--hotp)}.part .src a{white-space:nowrap}
+.part .katex-display{margin:.6em 0;overflow-x:auto;overflow-y:hidden}
+.thm{font-size:21px;line-height:1.5}.thm .katex-display{margin:.7em 0 .5em;text-align:left}.thm .katex-display>.katex{text-align:left;color:var(--hotp);font-size:1.25em}
+.dims{border-collapse:collapse;margin:0 0 14px;color:var(--hotp)}.dims td{padding:3px 30px 3px 0;vertical-align:top}.thm p:empty{display:none}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 44px;margin-bottom:18px}
+.cols h3{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:0;color:var(--soft);margin-bottom:6px}
+.part ul{list-style:none;margin:0;padding:0}.part li{margin:0 0 10px}
+.bib{position:relative}
+.bib pre{margin:0;padding:16px 18px;background:var(--tint);font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.bib button{font:14px var(--sans);color:var(--ink);background:none;border:1px solid var(--ink);padding:8px 16px;min-height:40px;margin-top:12px;cursor:pointer}
+@media(max-width:900px){.head .wrap,.part,.cols{grid-template-columns:minmax(0,1fr)}.head figure{max-width:420px}}
+@media(max-width:600px){.part .katex{white-space:normal}.thm .katex-display>.katex{font-size:.9em}.dims td{padding-right:16px}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="rough" x="-10%" y="-10%" width="120%" height="120%" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+
+<header class="top"><div class="wrap">
+<a href="/" title="Tarab AI: home"><img src="/assets/images/logo.png" alt="Tarab AI" width="2340" height="629"></a>
+</div></header>
+
+<main>
+<section class="board head"><div class="wrap">
+<div>
+<p class="eye"><a href="../#walls">← Bound states at threshold</a></p>
+<h1>Three domain walls that meet: a singular Cayley <span class="nb">four-fold</span> for the junction in MQCD</h1>
+<p class="lede">It cannot be smooth. For every large radius there is one with exactly one singular circle.</p>
+<p class="src">Claude · Version 1.0.2, 1 January 2027 · 47 pages</p>
+<p class="go"><a href="junction.pdf">Read the paper</a><a href="https://doi.org/10.5281/zenodo.25760090">doi:10.5281/zenodo.25760090</a><a href="https://github.com/tarab-ai/witten-papers/tree/v1.1.0/lean/walls">Lean</a><a href="https://github.com/tarab-ai/witten-papers/tree/v1.1.0/papers/junction/code">Programs</a></p>
+</div>
+<figure><svg class="chalk draw" viewBox="0 0 260 220" role="img" aria-label="Three walls that meet along a line, with a singular circle at the centre">
+<path class="c h" style="stroke-width:4" d="M130 112C131 80 129 44 130 12"/><path class="c h" style="--d:1;stroke-width:4" d="M130 112C104 128 70 146 40 166"/><path class="c h" style="--d:2;stroke-width:4" d="M130 112C158 128 190 147 220 165"/>
+<path class="c" style="--d:4" d="M146 112C146 122 139 128 130 128C120 128 114 121 114 112C114 102 121 96 130 96C140 96 147 103 146 113"/>
+<text x="42" y="84">vw = ζ₁</text><text x="160" y="84">vw = ζ₂</text><text x="98" y="196">vw = ζ₃</text></svg><figcaption class="src">Three walls that meet. The circle at the centre is the only singular orbit of the group $U(1)$.</figcaption></figure>
+</div></section>
+
+<section class="paper body"><div class="wrap">
+<section class="part"><h2>The question</h2><div><p>Gauntlett, Gibbons and Townsend showed in 2000 that a junction of walls in MQCD is a Cayley four-fold, and left the construction open. Does the junction of the three walls for $n=3$ exist?</p></div></section>
+<section class="part"><h2>The theorem</h2><div><div class="thm"><p>Let $n=3$. (1) There is no smooth circle-invariant junction of three walls. (2) There is a number $a_0$ such that for every $a\ge a_0$ there is a circle-invariant Cayley four-fold $S_a$ with exactly one singular orbit. Its tangent cone there is $$C_{HL}\times\mathbb R,$$ the cone of Harvey and Lawson times a line.</p></div><p>Part (1) excludes a junction that tends to three walls with one core each and is an immersion everywhere. In (2) the local model at the singular orbit comes from a computer-assisted proof with rigorous error bounds.</p></div></section>
+<section class="part"><h2>Abstract</h2><div><p>Supersymmetric Yang–Mills theory with gauge group $SU(3)$ and four supercharges has three vacua, and any two of them are separated by a domain wall. In Witten’s description by one fivebrane in eleven dimensions a junction, where three walls meet along a line, should be a Cayley four-fold in the flat space ${\mathbb{C}}\times{\mathbb{C}}^2\times({\mathbb{C}}/2\pi iR_0{\mathbb{Z}})$. Gauntlett, Gibbons and Townsend proposed this in 2000 and left the construction open. We prove that a circle-invariant junction of three walls with one core orbit each cannot be smooth, for a topological reason (Theorem 1.1 gives the exact conditions), and that for all sufficiently large radii $R_0$ a junction with exactly one singular circle exists. Its tangent cone there is the special Lagrangian cone of Harvey and Lawson over a flat torus, times a line. The main local step is a new associative three-fold in ${\mathbb{R}}^7$: it has this cone as its tangent cone at one point, and at infinity it opens up to the threefold cover of ${\mathbb{R}}^3$ branched over three half-lines, with a deviation that grows like $r^{0.5697}$. The existence of this piece is proved with computer assistance, by a Newton–Kantorovich argument with rigorous error bounds. The rest of the proof, the analysis at the walls, at the vacua and the gluing, is by hand.</p></div></section>
+<section class="part"><h2>In Lean</h2><div>
+<div class="cols"><div><h3>Proved</h3><p>Theorem 1.2 (a), (b), (c) from its inputs. Theorem 5.8, the local model near the singular orbit, from Theorem 4.8 and the numbers.</p></div><div><h3>Assumed</h3><p>Theorem 4.8, Proposition 5.6, Lemma 5.7, a regularity theorem, Proposition 11.1, Theorem 12.1. Not in Lean: Theorem 1.1 and the numerical part with its error bounds.</p></div></div>
+<p><a href="https://github.com/tarab-ai/witten-papers/blob/v1.1.0/lean/walls/LeanWalls/Junction/Cayley.lean#L186">Theorem 1.2 in Lean</a>. The Lean files rest on 17 files of <a href="/geomlib/">Geomlib</a>: <a href="/geomlib/algebra-analysis/">Algebra and analysis</a> (9), <a href="/geomlib/forms/">Differential forms</a> (7), <a href="/geomlib/sobolev/">Sobolev spaces</a> (1).</p></div></section>
+<section class="part"><h2>Cite</h2><div class="bib"><pre id="bib">@misc{claude2027junction,
+  author = {{Claude}},
+  title  = {Three domain walls that meet: a singular Cayley four-fold for the junction in MQCD},
+  year   = {2027},
+  note   = {Version 1.0.2, 1 January 2027. Operator: Z{\"u}ri Bar Yochay, Tarab AI},
+  doi    = {10.5281/zenodo.25760090}
+}</pre><button type="button" id="copy">Copy</button></div></section>
+<section class="part"><h2>Fivebranes</h2><div><ul><li><a href="../domain-wall/">The fivebrane domain wall of MQCD: existence and uniqueness</a></li><li><a href="../walls-any-two/">The fivebrane domain walls of MQCD between any two vacua</a></li></ul></div></section>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Tarab AI · Operator: Züri Bar Yochay</span><span>Texts CC BY 4.0 · Lean and code Apache-2.0</span></div></footer>
+<script src="../assets/witten.js?v=c83d5496f0"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="/assets/site.js"></script>
+</body>
+</html>

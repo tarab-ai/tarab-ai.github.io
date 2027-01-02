@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build witten/index.html: tools/witten/page.html with the list of papers put in at <!--PAPERS-->.
 
-    python3 tools/witten/page.py
+    python3 tools/witten/page.py [OUT]        OUT: another folder than the site, for a preview
 
 The list of papers, their versions and DOIs come from the project's release files, $WITTEN/study/release
 (papers.json, zenodo.json, zenodo.py; default ~/devel/witten), titles from the papers' LaTeX, page counts
@@ -87,7 +87,8 @@ def pages(p):
     return int(re.search(r"Pages:\s+(\d+)", subprocess.run(["pdfinfo", str(f)], capture_output=True, text=True).stdout)[1])
 
 
-def papers():
+def papers(site):
+    from texts import TEXT
     out, total = [], 0
     for g, name, slugs in GROUPS:
         out.append(f'<section class="grp" id="{g}"><div><h3>{name}</h3><div class="fig">{FIG[g]}</div></div><ol>')
@@ -103,7 +104,9 @@ def papers():
             links += f'<a href="{TREE}/lean/{LEAN[s]}">Lean</a>'
             if p.get("changes"):
                 links += f'<a href="{z.REPO}/blob/{LAST}/CHANGES.md">Version {z.version(p)}: corrections</a>'
-            out.append(f'<li id="{s}"><h4><a href="{TAG}/{s}/{s}.pdf">{title(p)}</a></h4><span class="pp">{n} pages</span>'
+            own = TEXT[s].get("page", s)                                       # its own page, if paper.py has built it
+            href = f"{own}/" if (site / "witten" / own / "index.html").exists() else f"{TAG}/{s}/{s}.pdf"
+            out.append(f'<li id="{s}"><h4><a href="{href}">{title(p)}</a></h4><span class="pp">{n} pages</span>'
                        f'<p>{SAYS[s]}</p><p class="src">{links}</p></li>')
         out.append("</ol></section>")
     assert sorted(s for _, _, l in GROUPS for s in l) == sorted(P)
@@ -111,13 +114,13 @@ def papers():
 
 
 def main():
-    body, total = papers()
+    root = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else OUT.parent
+    body, total = papers(root)
     s = (HERE / "page.html").read_text().replace("<!--PAPERS-->", body).replace("<!--PAGES-->", str(total))
     for f in ("witten.css", "witten.js"):
         s = s.replace(f"assets/{f}", f"assets/{f}?v={hashlib.md5((OUT / 'assets' / f).read_bytes()).hexdigest()[:10]}")
-    (OUT / "index.html").write_text(s)
-    root = OUT.parent
-    if subprocess.run(["git", "status", "--porcelain", "witten"], cwd=root, capture_output=True, text=True).stdout:
+    (root / "witten/index.html").write_text(s)
+    if root == OUT.parent and subprocess.run(["git", "status", "--porcelain", "witten"], cwd=root, capture_output=True, text=True).stdout:
         sm, line = root / "sitemap.xml", f"  <url><loc>https://www.tarab.ai/witten/</loc><lastmod>{datetime.date.today()}</lastmod></url>\n"
         x = re.sub(r"  <url><loc>https://www\.tarab\.ai/witten/</loc>.*\n", "", sm.read_text())
         head, sep, tail = x.partition("  <url><loc>https://www.tarab.ai/music.html</loc>")

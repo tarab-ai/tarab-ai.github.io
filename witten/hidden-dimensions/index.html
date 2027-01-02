@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One limit for the hidden dimensions: the lowest mass times the size, and sphere packing · Tarab AI</title>
+<meta name="description" content="How heavy can the lightest particle from hidden dimensions be? The mass times the size has an upper limit, and on flat tori the question is that of packing spheres.">
+<link rel="canonical" href="https://www.tarab.ai/witten/hidden-dimensions/">
+<meta name="citation_title" content="One limit for the hidden dimensions: the lowest mass times the size, and sphere packing">
+<meta name="citation_author" content="Bar Yochay, Züri">
+<meta name="citation_author" content="Claude Opus 5.6">
+<meta name="citation_publication_date" content="2027/01/01">
+<meta name="citation_doi" content="10.5281/zenodo.25870104">
+<meta name="citation_pdf_url" content="https://www.tarab.ai/witten/hidden-dimensions/hidden-dimensions.pdf">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tarab AI">
+<meta property="og:title" content="One limit for the hidden dimensions">
+<meta property="og:description" content="How heavy can the lightest particle from hidden dimensions be? The mass times the size has an upper limit, and on flat tori the question is that of packing spheres.">
+<meta property="og:url" content="https://www.tarab.ai/witten/hidden-dimensions/">
+<meta property="og:image" content="https://www.tarab.ai/assets/images/cards/witten-hidden-dimensions.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="One limit for the hidden dimensions">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="One limit for the hidden dimensions">
+<meta name="twitter:description" content="How heavy can the lightest particle from hidden dimensions be? The mass times the size has an upper limit, and on flat tori the question is that of packing spheres.">
+<meta name="twitter:image" content="https://www.tarab.ai/assets/images/cards/witten-hidden-dimensions.png">
+<meta name="twitter:image:alt" content="One limit for the hidden dimensions">
+<link rel="icon" href="/assets/images/logo.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../assets/witten.css?v=6fa8ff3b0b">
+<style>
+/* one paper: title and its one drawing on the board, everything else on cream stock */
+.head{padding:clamp(96px,11vw,140px) 0 clamp(44px,6vw,76px)}
+.head .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:40px 80px;align-items:center}
+.head h1{font-size:clamp(33px,3.9vw,56px);line-height:1.08;margin:16px 0 22px;text-wrap:balance}
+.head .lede{font-size:clamp(20px,1.6vw,24px);line-height:1.4;margin:0 0 18px;max-width:30em}
+.head .eye a{text-decoration:none}.head .eye a:hover{text-decoration:underline}
+.head figure{margin:0}.head figcaption{margin-top:20px;max-width:30em}
+.go{display:flex;flex-wrap:wrap;gap:12px 26px;margin:26px 0 0;font-family:var(--sans);font-size:15px}
+.go a:first-child{background:var(--hot);color:var(--deep);text-decoration:none;font-weight:600;padding:9px 20px;margin-top:-9px}
+.katex,.nb{white-space:nowrap}
+.body{padding:clamp(20px,3vw,40px) 0 clamp(60px,8vw,110px)}
+.part{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:10px 60px;padding:34px 0 38px;border-bottom:1px solid var(--rule)}
+.part:last-child{border:0}
+.part h2{font-size:25px;line-height:1.2}
+.part>div{max-width:43em}
+.part p{margin:0 0 14px}.part>div>:last-child{margin-bottom:0}
+.part blockquote{margin:0 0 12px;font-style:italic;color:var(--soft)}
+.part a{color:var(--hotp)}.part .src a{white-space:nowrap}
+.part .katex-display{margin:.6em 0;overflow-x:auto;overflow-y:hidden}
+.thm{font-size:21px;line-height:1.5}.thm .katex-display{margin:.7em 0 .5em;text-align:left}.thm .katex-display>.katex{text-align:left;color:var(--hotp);font-size:1.25em}
+.dims{border-collapse:collapse;margin:0 0 14px;color:var(--hotp)}.dims td{padding:3px 30px 3px 0;vertical-align:top}.thm p:empty{display:none}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 44px;margin-bottom:18px}
+.cols h3{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:0;color:var(--soft);margin-bottom:6px}
+.part ul{list-style:none;margin:0;padding:0}.part li{margin:0 0 10px}
+.bib{position:relative}
+.bib pre{margin:0;padding:16px 18px;background:var(--tint);font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.bib button{font:14px var(--sans);color:var(--ink);background:none;border:1px solid var(--ink);padding:8px 16px;min-height:40px;margin-top:12px;cursor:pointer}
+@media(max-width:900px){.head .wrap,.part,.cols{grid-template-columns:minmax(0,1fr)}.head figure{max-width:420px}}
+@media(max-width:600px){.part .katex{white-space:normal}.thm .katex-display>.katex{font-size:.9em}.dims td{padding-right:16px}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="rough" x="-10%" y="-10%" width="120%" height="120%" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+
+<header class="top"><div class="wrap">
+<a href="/" title="Tarab AI: home"><img src="/assets/images/logo.png" alt="Tarab AI" width="2340" height="629"></a>
+</div></header>
+
+<main>
+<section class="board head"><div class="wrap">
+<div>
+<p class="eye"><a href="../#mtheory">← Bound states at threshold</a></p>
+<h1>One limit for the hidden dimensions: the lowest mass times the size, and sphere packing</h1>
+<p class="lede">How heavy can the lightest particle from hidden dimensions be? The mass times the size has an upper limit, and on flat tori the question is that of packing spheres.</p>
+<p class="src">Züri Bar Yochay and Claude Opus 5.6 · Version 1.0.0, 1 January 2027 · 29 pages</p>
+<p class="go"><a href="hidden-dimensions.pdf">Read the paper</a><a href="https://doi.org/10.5281/zenodo.25870104">doi:10.5281/zenodo.25870104</a><a href="https://github.com/tarab-ai/witten-papers/tree/v1.1.0/lean/hidden-dimensions">Lean</a><a href="https://github.com/tarab-ai/witten-papers/tree/v1.1.0/papers/hidden-dimensions/code">Programs</a></p>
+</div>
+<figure><svg class="chalk draw" viewBox="0 0 260 200" role="img" aria-label="Six equal circles packed around a seventh">
+<path class="c h" style="--d:0" d="M99 100a31 31 0 1 1 62 0a31 31 0 1 1 -62 0"/><path class="c" style="--d:1" d="M163 100a31 31 0 1 1 62 0a31 31 0 1 1 -62 0"/><path class="c" style="--d:2" d="M131 155a31 31 0 1 1 62 0a31 31 0 1 1 -62 0"/><path class="c" style="--d:3" d="M67 155a31 31 0 1 1 62 0a31 31 0 1 1 -62 0"/><path class="c" style="--d:4" d="M35 100a31 31 0 1 1 62 0a31 31 0 1 1 -62 0"/><path class="c" style="--d:5" d="M67 45a31 31 0 1 1 62 0a31 31 0 1 1 -62 0"/><path class="c" style="--d:6" d="M131 45a31 31 0 1 1 62 0a31 31 0 1 1 -62 0"/></svg><figcaption class="src">On flat tori the lowest mass times the size is large when the dual lattice packs spheres densely. In the plane the best packing is this one.</figcaption></figure>
+</div></section>
+
+<section class="paper body"><div class="wrap">
+<section class="part"><h2>The question</h2><div><p>Hidden dimensions on a closed manifold $M$ give massive particles in our space. The lowest mass is $\sqrt{\lambda_1}$, from the first eigenvalue of the Laplacian on $M$. If $M$ is small, the mass is large. How large can the mass times the size be?</p></div></section>
+<section class="part"><h2>The theorem</h2><div><div class="thm"><p>Let $M$ be a closed connected manifold of dimension $n$ with $\operatorname{Ric}\ge0$ and volume $V$, and let $j_n$ be the first positive zero of the Bessel function $J_{n/2}$ and $\omega_n$ the volume of the unit ball. Then $$\sqrt{\lambda_1}\;V^{1/n}\le j_n\,\omega_n^{1/n}.$$</p></div><p>For $n=7$, the case of M-theory, the limit is $8.7235$; the best space known, the torus of the lattice $E_7$, has $8.4565$. For flat orbifolds the limit is $2\pi\sqrt2$ in dimension $8$, reached only by $E_8$, and $4\pi$ in dimension $24$, reached only by the Leech lattice. For Ricci-flat $7$-manifolds it is $8.72345852$.</p></div></section>
+<section class="part"><h2>Abstract</h2><div><p>Let $M$ be a closed Riemannian manifold of dimension $n$ with ${\mathrm{Ric}}\ge0$, volume $V$ and first eigenvalue $\lambda_1$ of the Laplacian, and let $m(M)=\sqrt{\lambda_1}\,V^{1/n}$. In a compactification on $M$ without warping, $m(M)$ is the mass of the lightest massive graviton times the size of $M$. We prove $m(M)\le j\,\omega_n^{1/n}$, where $\omega_n$ is the volume of the unit ball and $j$ the first positive zero of $J_{n/2}$. On flat tori this is Levenshtein’s bound for sphere packings. For $n=7$ the number is $8.7235$; the best space we know, the flat torus of the lattice $E_7$, has $8.4565$. At a singularity ${\mathbb{C}}^2/\Gamma$ the bound falls by the factor $|\Gamma|^{-1/n}$. The bound of Cohn and Elkies holds for flat orbifolds. With the functions of Viazovska and of Cohn, Kumar, Miller, Radchenko and Viazovska it gives $m\le2\pi\sqrt2$ in dimension $8$ and $m\le4\pi$ in dimension $24$, with equality only for the tori of $E_8$ and of the Leech lattice; in dimension $7$ it gives $m\le8.5825$. A bound by the area of a closed minimal hypersurface is an equality on every flat torus. For $n\ge2$ the first bound is strict on closed manifolds, by an amount that we do not know. For Ricci-flat $7$-manifolds we prove $m\le8.72345852$. Limits of $G_2$-manifolds with ADE singularities have $m\le7.9011$.</p></div></section>
+<section class="part"><h2>In Lean</h2><div>
+<div class="cols"><div><h3>Proved</h3><p>The limit for $\operatorname{Ric}\ge0$ and the better one for Ricci-flat $7$-manifolds, with nothing assumed. The bound of Cohn and Elkies for flat orbifolds. The comparison theorems of Riemannian geometry, in Geomlib.</p></div><div><h3>Assumed</h3><p>For dimensions $8$ and $24$: the functions of Viazovska and of Cohn, Kumar, Miller, Radchenko and Viazovska. For singular limits: theorems of Colding, of Cheeger and Colding, and others. Section 12 of the paper lists them.</p></div></div>
+<p><a href="https://github.com/tarab-ai/witten-papers/blob/v1.1.0/lean/hidden-dimensions/LeanHidden/Manifold.lean#L101">Theorem 2.1 in Lean</a>. The Lean files rest on 391 files of <a href="/geomlib/">Geomlib</a>: <a href="/geomlib/manifold/">Manifolds</a> (140), <a href="/geomlib/algebra-analysis/">Algebra and analysis</a> (52), <a href="/geomlib/spectral/">Eigenvalues</a> (49), <a href="/geomlib/lattice/">Lattices and crystals</a> (31), <a href="/geomlib/operators/">Operators</a> (31), <a href="/geomlib/lie/">Lie groups</a> (21), <a href="/geomlib/linear-algebra/">Linear algebra, measure, topology</a> (21), <a href="/geomlib/forms/">Differential forms</a> (15), <a href="/geomlib/hodge/">Hodge theory</a> (13), <a href="/geomlib/metric/">Metric spaces</a> (12), <a href="/geomlib/sobolev/">Sobolev spaces</a> (6).</p></div></section>
+<section class="part"><h2>Cite</h2><div class="bib"><pre id="bib">@misc{baryochay2027hiddendimensions,
+  author = {Bar Yochay, Z{\"u}ri and {Claude Opus 5.6}},
+  title  = {One limit for the hidden dimensions: the lowest mass times the size, and sphere packing},
+  year   = {2027},
+  note   = {Version 1.0.0, 1 January 2027},
+  doi    = {10.5281/zenodo.25870104}
+}</pre><button type="button" id="copy">Copy</button></div></section>
+<section class="part"><h2>M-theory, and a black hole</h2><div><ul><li><a href="../proton-decay/">The lifetime of the proton in M-theory on manifolds of G<sub>2</sub> holonomy</a></li><li><a href="../d0-black-hole/">The energy of the black hole of D0-branes at order T<sup>29/5</sup></a></li></ul></div></section>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Tarab AI · Operator: Züri Bar Yochay</span><span>Texts CC BY 4.0 · Lean and code Apache-2.0</span></div></footer>
+<script src="../assets/witten.js?v=c83d5496f0"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="/assets/site.js"></script>
+</body>
+</html>

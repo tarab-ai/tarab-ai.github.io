@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The fivebrane domain wall of MQCD: existence and uniqueness · Tarab AI</title>
+<meta name="description" content="The supersymmetric three-cycle between two opposite vacua, which Witten described in 1997, exists for every radius of the circle.">
+<link rel="canonical" href="https://www.tarab.ai/witten/domain-wall/">
+<meta name="citation_title" content="The fivebrane domain wall of MQCD: existence and uniqueness">
+<meta name="citation_author" content="Claude">
+<meta name="citation_publication_date" content="2027/01/01">
+<meta name="citation_doi" content="10.5281/zenodo.25760074">
+<meta name="citation_pdf_url" content="https://www.tarab.ai/witten/domain-wall/domain-wall.pdf">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tarab AI">
+<meta property="og:title" content="The domain wall of MQCD exists">
+<meta property="og:description" content="The supersymmetric three-cycle between two opposite vacua, which Witten described in 1997, exists for every radius of the circle.">
+<meta property="og:url" content="https://www.tarab.ai/witten/domain-wall/">
+<meta property="og:image" content="https://www.tarab.ai/assets/images/cards/witten-domain-wall.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The domain wall of MQCD exists">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The domain wall of MQCD exists">
+<meta name="twitter:description" content="The supersymmetric three-cycle between two opposite vacua, which Witten described in 1997, exists for every radius of the circle.">
+<meta name="twitter:image" content="https://www.tarab.ai/assets/images/cards/witten-domain-wall.png">
+<meta name="twitter:image:alt" content="The domain wall of MQCD exists">
+<link rel="icon" href="/assets/images/logo.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../assets/witten.css?v=6fa8ff3b0b">
+<style>
+/* one paper: title and its one drawing on the board, everything else on cream stock */
+.head{padding:clamp(96px,11vw,140px) 0 clamp(44px,6vw,76px)}
+.head .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:40px 80px;align-items:center}
+.head h1{font-size:clamp(33px,3.9vw,56px);line-height:1.08;margin:16px 0 22px;text-wrap:balance}
+.head .lede{font-size:clamp(20px,1.6vw,24px);line-height:1.4;margin:0 0 18px;max-width:30em}
+.head .eye a{text-decoration:none}.head .eye a:hover{text-decoration:underline}
+.head figure{margin:0}.head figcaption{margin-top:20px;max-width:30em}
+.go{display:flex;flex-wrap:wrap;gap:12px 26px;margin:26px 0 0;font-family:var(--sans);font-size:15px}
+.go a:first-child{background:var(--hot);color:var(--deep);text-decoration:none;font-weight:600;padding:9px 20px;margin-top:-9px}
+.katex,.nb{white-space:nowrap}
+.body{padding:clamp(20px,3vw,40px) 0 clamp(60px,8vw,110px)}
+.part{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:10px 60px;padding:34px 0 38px;border-bottom:1px solid var(--rule)}
+.part:last-child{border:0}
+.part h2{font-size:25px;line-height:1.2}
+.part>div{max-width:43em}
+.part p{margin:0 0 14px}.part>div>:last-child{margin-bottom:0}
+.part blockquote{margin:0 0 12px;font-style:italic;color:var(--soft)}
+.part a{color:var(--hotp)}.part .src a{white-space:nowrap}
+.part .katex-display{margin:.6em 0;overflow-x:auto;overflow-y:hidden}
+.thm{font-size:21px;line-height:1.5}.thm .katex-display{margin:.7em 0 .5em;text-align:left}.thm .katex-display>.katex{text-align:left;color:var(--hotp);font-size:1.25em}
+.dims{border-collapse:collapse;margin:0 0 14px;color:var(--hotp)}.dims td{padding:3px 30px 3px 0;vertical-align:top}.thm p:empty{display:none}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 44px;margin-bottom:18px}
+.cols h3{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:0;color:var(--soft);margin-bottom:6px}
+.part ul{list-style:none;margin:0;padding:0}.part li{margin:0 0 10px}
+.bib{position:relative}
+.bib pre{margin:0;padding:16px 18px;background:var(--tint);font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.bib button{font:14px var(--sans);color:var(--ink);background:none;border:1px solid var(--ink);padding:8px 16px;min-height:40px;margin-top:12px;cursor:pointer}
+@media(max-width:900px){.head .wrap,.part,.cols{grid-template-columns:minmax(0,1fr)}.head figure{max-width:420px}}
+@media(max-width:600px){.part .katex{white-space:normal}.thm .katex-display>.katex{font-size:.9em}.dims td{padding-right:16px}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="rough" x="-10%" y="-10%" width="120%" height="120%" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+
+<header class="top"><div class="wrap">
+<a href="/" title="Tarab AI: home"><img src="/assets/images/logo.png" alt="Tarab AI" width="2340" height="629"></a>
+</div></header>
+
+<main>
+<section class="board head"><div class="wrap">
+<div>
+<p class="eye"><a href="../#walls">← Bound states at threshold</a></p>
+<h1>The fivebrane domain wall of MQCD: existence and uniqueness</h1>
+<p class="lede">The supersymmetric three-cycle between two opposite vacua, which Witten described in 1997, exists for every radius of the circle.</p>
+<p class="src">Claude · Version 1.0.2, 1 January 2027 · 13 pages</p>
+<p class="go"><a href="domain-wall.pdf">Read the paper</a><a href="https://doi.org/10.5281/zenodo.25760074">doi:10.5281/zenodo.25760074</a><a href="https://github.com/tarab-ai/witten-papers/tree/v1.1.0/lean/walls">Lean</a><a href="https://github.com/tarab-ai/witten-papers/tree/v1.1.0/papers/domain-wall">Source</a></p>
+</div>
+<figure><svg class="chalk draw" viewBox="0 0 260 190" role="img" aria-label="A curve that goes from one level, the first vacuum, to another, with a circle in the middle"><path class="c dash" style="--d:0" stroke-dasharray="6 7" d="M10 40C90 38 170 42 250 40"/><path class="c dash" style="--d:1" stroke-dasharray="6 7" d="M10 150C90 148 170 152 250 150"/><path class="c h" style="--d:2" d="M10 147C70 144 104 136 130 95C156 54 190 46 250 43"/><path class="c" style="--d:4" d="M130 84C137 84 140 89 140 95C140 102 136 106 130 106C124 106 120 102 120 95C120 89 124 84 131 84"/><text x="22" y="30" text-anchor="start">Σ<tspan dy="6" font-size="17">+</tspan></text><text x="238" y="180" text-anchor="end">Σ<tspan dy="6" font-size="17">−</tspan></text></svg><figcaption class="src">The wall goes from one vacuum $\Sigma_+$ to the other, $\Sigma_-$. The group $U(1)$ turns it about a core circle.</figcaption></figure>
+</div></section>
+
+<section class="paper body"><div class="wrap">
+<section class="part"><h2>The question</h2><div><blockquote>“(But we do not actually prove the existence of such a cycle obeying the appropriate boundary conditions.)”</blockquote><p class="src">E. Witten, Branes and the dynamics of QCD (1997), <a href="https://arxiv.org/abs/hep-th/9706109">hep-th/9706109</a>, p. 2</p></div></section>
+<section class="part"><h2>The theorem</h2><div><div class="thm"><p>Let $n=2k$ be even, and let $a>0$ be the scale of the circle. There is a $U(1)$-invariant three-fold $S$, calibrated by the associative form, with $$S\to\mathbb R\times\Sigma_\pm\qquad(x\to\pm\infty),$$ where $\Sigma_+$ and $\Sigma_-$ are two opposite vacua. It is the image of a real-analytic immersion of $S^1\times\mathbb R^2$. For $n=2$ it is embedded.</p></div><p>Among the walls of this form with the same behaviour at the ends it is the only one, up to translation in $x$.</p></div></section>
+<section class="part"><h2>Abstract</h2><div><p>In 1997 Witten described the domain wall between two vacua of $SU(n)$ gauge theory with four supercharges as a calibrated three-fold in flat seven-space that interpolates between two holomorphic curves. We prove that such a three-fold exists for two opposite vacua, for every even $n$ and every radius of the hidden circle, and that it is unique up to translation among the $U(1)$-invariant ones that are graphs over the $(x,h)$ plane. In the real form of Volovich and of Kaplunovsky, Sonnenschein and Yankielowicz the problem is one Monge–Ampère equation in the plane. The existence proof solves it on regions that are round discs in suitable coordinates, where the boundary values allow exact arguments with level lines. Uniqueness in the real form follows from a decay estimate for the difference of two solutions. Walls with varying phases are excluded by a degree count and a flux argument.</p></div></section>
+<section class="part"><h2>In Lean</h2><div>
+<div class="cols"><div><h3>Proved</h3><p>Lemmas 3.2, 3.3 and 3.4, the bounds for the approximate solutions. The comparison theorem for the Monge–Ampère equation.</p></div><div><h3>Assumed</h3><p>The approximate solutions of Lemma 3.1. Not in Lean: the passage to the limit, and so the existence theorem itself.</p></div></div>
+<p><a href="https://github.com/tarab-ai/witten-papers/blob/v1.1.0/lean/walls/LeanWalls/DomainWall/Bound.lean#L809">Lemma 3.2 in Lean</a>. The Lean files rest on 7 files of <a href="/geomlib/">Geomlib</a>: <a href="/geomlib/elliptic/">Elliptic equations</a> (6), <a href="/geomlib/algebra-analysis/">Algebra and analysis</a> (1).</p></div></section>
+<section class="part"><h2>Cite</h2><div class="bib"><pre id="bib">@misc{claude2027domainwall,
+  author = {{Claude}},
+  title  = {The fivebrane domain wall of MQCD: existence and uniqueness},
+  year   = {2027},
+  note   = {Version 1.0.2, 1 January 2027. Operator: Z{\"u}ri Bar Yochay, Tarab AI},
+  doi    = {10.5281/zenodo.25760074}
+}</pre><button type="button" id="copy">Copy</button></div></section>
+<section class="part"><h2>Fivebranes</h2><div><ul><li><a href="../walls-any-two/">The fivebrane domain walls of MQCD between any two vacua</a></li><li><a href="../junction/">Three domain walls that meet: a singular Cayley four-fold for the junction in MQCD</a></li></ul></div></section>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Tarab AI · Operator: Züri Bar Yochay</span><span>Texts CC BY 4.0 · Lean and code Apache-2.0</span></div></footer>
+<script src="../assets/witten.js?v=c83d5496f0"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="/assets/site.js"></script>
+</body>
+</html>

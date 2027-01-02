@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Build geomlib/index.html from tools/geomlib/page.html and the library itself.
 
-    python3 tools/geomlib/page.py
+    python3 tools/geomlib/page.py [OUT]        OUT: another folder than the site, for a preview
 
 The import graph and the number of lines are read from the clone at $GEOMLIB (default ~/devel/geomlib),
 the table of theorems from its README. The sitemap entry of /geomlib/ gets today's date when the page changed."""
-import datetime, functools, hashlib, html, json, os, pathlib, re
+import datetime, functools, hashlib, html, json, os, pathlib, re, sys
+
+from parts import PARTS as PAGES
 
 HERE = pathlib.Path(__file__).resolve().parent
 WEB = HERE.parents[1]
+SITE = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else WEB
 LIB = pathlib.Path(os.environ.get("GEOMLIB", pathlib.Path.home() / "devel/geomlib"))
 # the bands of the graph; small folders share one
 PARTS = ["Algebra", "LinearAlgebra MeasureTheory Topology", "Analysis", "Sobolev", "Forms", "Elliptic", "Operators",
@@ -58,10 +61,12 @@ edges = [(idx[a], idx[b]) for a in names for b in imp[a]]
 f = lambda v: f"{v:.1f}".rstrip("0").rstrip(".")
 assert set(pos) == set(imp), set(imp) - set(pos)
 parts = len({n.split("/")[0] for n in imp if "/" in n})
+own = {f: slug for slug, _, folders in PAGES for f in folders.split() if (SITE / "geomlib" / slug / "index.html").exists()}   # parts with a page
+label = lambda t: f'<a href="{own[t]}/">{t}</a>' if t in own else t
 svg = [f'<svg viewBox="0 0 {f(W)} {f(y)}" role="img" aria-label="Import graph of the library: {len(imp)} files in {parts} parts, {len(edges)} imports">']
 for part, yy, h, c in bands:
     svg.append(f'<line x1="0" x2="{f(W)}" y1="{f(yy + h + 7.5)}" y2="{f(yy + h + 7.5)}"/>' + "".join(
-        f'<text x="0" y="{f(yy + h / 2 + 1 + 16 * k - 8 * (len(part.split()) - 1))}">{t}</text>' for k, t in enumerate(part.split()))
+        f'<text x="0" y="{f(yy + h / 2 + 1 + 16 * k - 8 * (len(part.split()) - 1))}">{label(t)}</text>' for k, t in enumerate(part.split()))
         + f'<text class="m" x="0" y="{f(yy + h / 2 + 16 + 8 * (len(part.split()) - 1))}">{c} files</text>')
 svg.append('<g class="e">')
 for a, b in edges:
@@ -86,15 +91,18 @@ for l in (LIB / "README.md").read_text().split("## Some of the theorems")[1].spl
 data = json.dumps({"i": [[idx[m] for m in imp[n]] for n in names], "e": edges, "n": names}, separators=(",", ":"))
 pick = "".join(f'<button type="button" data-f="{idx[n]}">{t}</button>' for t, n in PICK)
 page = (HERE / "page.html").read_text()
-for k, v in {"LINES": f"{lines // 1000 * 1000:,}", "FILES": str(len(imp)), "PICK": pick, "GRAPH": "".join(svg), "THEOREMS": "\n".join(rows), "DATA": data}.items():
+for k, v in {"LINES": f"{lines // 1000 * 1000:,}", "FILES": str(len(imp)), "PICK": pick, "GRAPH": "".join(svg),
+             "PARTS": '<h2>The parts</h2>\n<ul class="parts">' + "".join(f'<li><a href="{s}/">{n}</a></li>' for s, n, f in PAGES) + "</ul>\n" if own else "", "THEOREMS": "\n".join(rows), "DATA": data}.items():
     assert page.count(f"<!--{k}-->") == 1, k
     page = page.replace(f"<!--{k}-->", v)
 # the version of the shared files, as tools/sync-papers.py sets it
 page = re.sub(r"(\.\./assets/)(style\.css|site\.js)\?v=\w+", lambda m: f"{m[1]}{m[2]}?v=" + hashlib.sha256((WEB / "assets" / m[2]).read_bytes()).hexdigest()[:10], page)
-out = WEB / "geomlib/index.html"
+out = SITE / "geomlib/index.html"
 new = not out.exists() or out.read_text() != page
 out.parent.mkdir(exist_ok=True); out.write_text(page)
 
+if SITE != WEB:
+    sys.exit()
 sm = WEB / "sitemap.xml"; s = sm.read_text(); loc = "https://www.tarab.ai/geomlib/"
 today = datetime.date.today().isoformat()
 if loc not in s:

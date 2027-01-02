@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metric spaces in Lean · Geomlib</title>
+<meta name="description" content="Quotients and cones, tangent cones, the inner distance, and limits of metric spaces.">
+<link rel="canonical" href="https://www.tarab.ai/geomlib/metric/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tarab AI">
+<meta property="og:title" content="Metric spaces in Lean">
+<meta property="og:description" content="Quotients and cones, tangent cones, the inner distance, and limits of metric spaces.">
+<meta property="og:url" content="https://www.tarab.ai/geomlib/metric/">
+<meta property="og:image" content="https://www.tarab.ai/assets/images/cards/geomlib-metric.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Metric spaces in Geomlib, a Lean library of geometry and analysis">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Metric spaces in Lean">
+<meta name="twitter:description" content="Quotients and cones, tangent cones, the inner distance, and limits of metric spaces.">
+<meta name="twitter:image" content="https://www.tarab.ai/assets/images/cards/geomlib-metric.png">
+<meta name="twitter:image:alt" content="Metric spaces in Geomlib, a Lean library of geometry and analysis">
+<link rel="icon" href="/assets/images/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="/assets/style.css?v=a2ebf54d4a">
+<style>
+/* one part of geomlib: a theorem as a formula and as Lean, the map of its files, all its theorems */
+.wrap{max-width:calc(1280px + 2 * max(20px,4vw))}
+.nb{white-space:nowrap}
+main.wrap{padding-top:30px;padding-bottom:64px}
+.lede{max-width:38em}
+.go{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0}
+.twice{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:18px 48px;align-items:center;margin:32px 0 0;padding:24px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.twice .katex-display{margin:0 0 14px;text-align:left}.twice .katex-display>.katex{text-align:left;font-size:1.35em}
+.twice p{margin:0;color:var(--mute);font-size:16px}
+.twice pre{margin:0;font:13.5px/1.65 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre}
+.twice .code{min-width:0}.twice .code p{margin:12px 0 0;font-size:15px}
+.twice pre b{font-weight:400;color:var(--link)}
+.under{max-width:42em;margin:0 0 20px}
+.map{overflow-x:auto}
+.map svg{display:block;max-width:100%;height:auto}
+.map path{fill:none;stroke:var(--faint);stroke-width:1}
+.map line{stroke:var(--rule)}
+.map text{font:14.5px "Newsreader",Georgia,serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.map text.l{fill:var(--mute);font-style:italic}
+.map svg.dots{width:100%;min-width:900px}.map .dots path{stroke-width:.7}
+.map a{border:0}.map .star circle{fill:var(--link)}.map circle{fill:var(--ink)}
+.map a:hover text,.map a:focus-visible text{fill:var(--link);text-decoration:underline}.map a:hover circle{fill:var(--link)}
+table.th td:first-child{font-size:17px;line-height:1.45;padding-right:28px}
+table.th td:last-child{width:44%}
+table.th .katex,.twice p .katex{font-size:1.04em}
+table.th code{font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+table.th td a{border:0}table.th td a:hover{text-decoration:underline}
+table.th .sec th{padding-top:26px;font-size:16px;color:var(--ink);text-align:left}
+table.th td>code{font-size:.85em}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px}
+.two p,.two li{max-width:36em}.two ul{padding-left:1.1em;margin:0}.two li{margin:0 0 9px}
+.parts{list-style:none;display:flex;flex-wrap:wrap;gap:6px 26px;margin:0;padding:0;color:var(--mute)}
+.parts [aria-current]{color:var(--ink);border-bottom:1px solid var(--ink)}
+@media(max-width:600px){.twice .katex-display>.katex{font-size:1.05em}}
+@media(max-width:860px){.twice,.two{grid-template-columns:minmax(0,1fr)}table.th td{display:block;width:auto!important;padding-right:0}table.th td:first-child{border-bottom:0;padding-bottom:0}table.th thead{display:none}}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="/" title="Tarab AI: home"><img src="/assets/images/logo.png" alt="Tarab AI" width="2340" height="629"></a>
+</div></header>
+<main class="wrap">
+<a class="back" href="../">← Geomlib</a>
+<h1>Metric spaces</h1>
+<p class="lede">Quotients and cones, tangent cones, the inner distance, and limits of metric spaces. 4,000 lines of Lean in 12 files.</p>
+<p class="go"><a href="https://github.com/tarab-ai/geomlib/tree/main/Geomlib/Metric">The files on GitHub</a></p>
+
+<section class="twice" aria-label="One theorem, as a formula and in Lean">
+<div>$$M_{i}\to X\quad\text{along a subsequence}$$<p>Gromov’s precompactness theorem: compact metric spaces with bounded diameters, in which the number of $\varepsilon$-separated points is bounded for every $\varepsilon$, have a subsequence that converges to a compact metric space.</p></div>
+<div class="code"><pre><b>theorem</b> exists_subseq_approx_of_card_le (M : ℕ → Type u) [∀ i, MetricSpace (M i)]
+    [∀ i, CompactSpace (M i)] [∀ i, Nonempty (M i)] {D : ℝ} (hD : ∀ i, ∀ x y : M i, dist x y ≤ D)
+    {N : ℝ → ℕ} (hN : ∀ ε, 0 &lt; ε → ∀ i, ∀ s : Finset (M i),
+      (∀ x ∈ s, ∀ y ∈ s, x ≠ y → ε ≤ dist x y) → s.card ≤ N ε) :
+    ∃ (X : Type) (_ : MetricSpace X) (_ : CompactSpace X) (_ : Nonempty X) (φ : ℕ → ℕ) (ε : ℕ → ℝ)
+      (f : ∀ i, M (φ i) → X), StrictMono φ ∧ Tendsto ε atTop (𝓝 0) ∧
+      ∀ i, (∀ a b, |dist (f i a) (f i b) - dist a b| ≤ ε i) ∧ ∀ y, ∃ a, dist (f i a) y ≤ ε i</pre><p><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/GromovCompactness.lean">The file with the proof</a></p></div>
+</section>
+
+<h2>The files</h2>
+<p class="under">Each name is a file, each line an import: a file stands to the right of everything it uses. From the rest of the library they import files of Manifold (4), Spectral (3), Analysis (1).</p>
+<div class="map"><svg viewBox="-2 0 443.6 253" style="width:442px;min-width:442px" role="img" aria-label="The 12 files and their imports"><path d="M6 59C48 59 48 76 90 76"/><path d="M6 127C48 127 48 110 90 110"/><path d="M6 161C48 161 48 144 90 144"/><path d="M254.6 110C296.6 110 296.6 127 338.6 127"/><path d="M90 178C160 178 184.6 110 254.6 110"/><path d="M6 93C48 93 48 178 90 178"/><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/FiniteQuotient.lean"><circle cx="6" cy="25" r="4"/><text x="15" y="30">FiniteQuotient</text></a><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/GluedCone.lean"><circle cx="6" cy="59" r="4"/><text x="15" y="64">GluedCone</text></a><a class="star" href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/GromovCompactness.lean"><circle cx="6" cy="93" r="4"/><text x="15" y="98">GromovCompactness</text></a><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/InnerDistance.lean"><circle cx="6" cy="127" r="4"/><text x="15" y="132">InnerDistance</text></a><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/NearlyIsometricCharts.lean"><circle cx="6" cy="161" r="4"/><text x="15" y="166">NearlyIsometricCharts</text></a><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/Orbifold.lean"><circle cx="6" cy="195" r="4"/><text x="15" y="200">Orbifold</text></a><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/DoubleCone.lean"><circle cx="90" cy="76" r="4"/><text x="99" y="81">DoubleCone</text></a><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/InnerDistanceLocal.lean"><circle cx="90" cy="110" r="4"/><text x="99" y="115">InnerDistanceLocal</text></a><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/LocallyBilipschitz.lean"><circle cx="90" cy="144" r="4"/><text x="99" y="149">LocallyBilipschitz</text></a><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/Ultralimit.lean"><circle cx="90" cy="178" r="4"/><text x="99" y="183">Ultralimit</text></a><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/TangentCone.lean"><circle cx="254.6" cy="110" r="4"/><text x="263.6" y="115">TangentCone</text></a><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/MetricCone.lean"><circle cx="338.6" cy="127" r="4"/><text x="347.6" y="132">MetricCone</text></a></svg></div>
+
+<h2>The theorems</h2>
+<div class="scroll"><table class="th"><thead><tr><th>Statement</th><th>Name in Lean</th></tr></thead><tbody>
+<tr><td>The glued cone as the quotient of a double cone: rolling up does not increase the distances of <span class="nb">$\mathbb C $;</span> up to a factor near <span class="nb">$1$,</span> it does not decrease small distances; at every point of the surface the local Lipschitz constant of <span class="nb">$\operatorname{fold}$,</span> for the distance of <span class="nb">$\mathbb C  \times  \mathbb R $,</span> is at most $1$</td><td><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/DoubleCone.lean#L180"><code>GluedCone.<wbr>norm_<wbr>rollUp_<wbr>sub_<wbr>le</code></a><br><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/DoubleCone.lean#L214"><code>GluedCone.<wbr>exists_<wbr>norm_<wbr>sub_<wbr>mul_<wbr>le</code></a><br><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/DoubleCone.lean#L473"><code>GluedCone.<wbr>exists_<wbr>dist_<wbr>fold_<wbr>le</code></a></td></tr>
+<tr><td>The quotient of a metric space by a finite group of isometries: the distance of two orbits is attained; the image of a ball is a ball; near a point which is fixed only by <span class="nb">$1$,</span> the projection is an isometry</td><td><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/FiniteQuotient.lean#L99"><code>MetricQuotient.<wbr>exists_<wbr>dist_<wbr>mk_<wbr>eq</code></a><br><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/FiniteQuotient.lean#L114"><code>MetricQuotient.<wbr>image_<wbr>mk_<wbr>ball</code></a><br><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/FiniteQuotient.lean#L146"><code>MetricQuotient.<wbr>exists_<wbr>isometry_<wbr>ball</code></a></td></tr>
+<tr><td>A flat cone whose edge is glued to itself: the points that are identified</td><td><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/GluedCone.lean#L81"><code>GluedCone.<wbr>direct</code></a><br><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/GluedCone.lean#L84"><code>GluedCone.<wbr>cross</code></a><br><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/GluedCone.lean#L264"><code>GluedCone</code></a><br><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/GluedCone.lean#L281"><code>GluedCone.<wbr>mk</code></a><br><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/GluedCone.lean#L307"><code>GluedCone.<wbr>mk_<wbr>eq_<wbr>mk_<wbr>iff</code></a></td></tr>
+<tr><td>Gromov’s precompactness theorem: compact spaces with bounded diameters and bounded numbers of $\varepsilon $-separated points have a convergent subsequence; a limit of spaces with intermediate points has intermediate points</td><td><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/GromovCompactness.lean#L39"><code>exists_<wbr>approx_<wbr>of_<wbr>ghDist_<wbr>lt</code></a><br><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/GromovCompactness.lean#L104"><code>exists_<wbr>subseq_<wbr>approx_<wbr>of_<wbr>card_<wbr>le</code></a><br><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/GromovCompactness.lean#L160"><code>HasIntermediatePoints.<wbr>of_<wbr>approx</code></a></td></tr>
+<tr><td>The inner distance: isometries preserve the inner distance; in a connected space with $d' \le  K\,d$ for small distances it is finite</td><td><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/InnerDistance.lean#L38"><code>edist_<wbr>le_<wbr>innerEDist</code></a><br><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/InnerDistance.lean#L55"><code>innerEDist_<wbr>comm</code></a><br><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/InnerDistance.lean#L104"><code>innerEDist_<wbr>map</code></a><br><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/InnerDistance.lean#L110"><code>innerEDist_<wbr>ne_<wbr>top</code></a></td></tr>
+<tr><td>A second distance that is near every point at most $K$ times the given one is at most $K$ times the inner distance</td><td><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/InnerDistanceLocal.lean#L23"><code>le_<wbr>mul_<wbr>innerEDist_<wbr>of_<wbr>eventually</code></a></td></tr>
+<tr><td>Maps that are nearly isometric near every point: if the strict derivative at $a$ multiplies the norms by <span class="nb">$c$,</span> then near $a$ the map multiplies the distances by a factor between $c / K$ and <span class="nb">$c\,K$;</span> the inverse of a parametrization is a chart; charts from parametrizations of small balls</td><td><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/LocallyBilipschitz.lean#L36"><code>HasStrictFDerivAt.<wbr>exists_<wbr>bilipschitz</code></a><br><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/LocallyBilipschitz.lean#L74"><code>exists_<wbr>openPartialHomeomorph_<wbr>of_<wbr>bilipschitz</code></a><br><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/LocallyBilipschitz.lean#L108"><code>HasNearlyIsometricCharts.<wbr>of_<wbr>exists</code></a></td></tr>
+<tr><td>Metric cones: if $\mathbb R ^{k} \times  C(Z)$ is proper, $Z$ is compact; the points of the factor $\mathbb R ^{k}$ are equivalent under isometries; if the vertex is singular, the singular set has at least the dimension $k$</td><td><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/MetricCone.lean#L176"><code>IsConeParam.<wbr>compactSpace</code></a><br><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/MetricCone.lean#L216"><code>IsConeParam.<wbr>exists_<wbr>isometryEquiv</code></a><br><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/MetricCone.lean#L249"><code>IsConeParam.<wbr>le_<wbr>dimH_<wbr>singular</code></a></td></tr>
+<tr><td>Metric spaces with nearly isometric charts: Riemannian manifolds have such charts; the product of two such spaces; the volume of a product is the product of the volumes</td><td><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/NearlyIsometricCharts.lean#L52"><code>hasNearlyIsometricCharts_<wbr>of_<wbr>isRiemannianManifold</code></a><br><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/NearlyIsometricCharts.lean#L161"><code>HasNearlyIsometricCharts.<wbr>prod</code></a><br><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/NearlyIsometricCharts.lean#L299"><code>HasNearlyIsometricCharts.<wbr>vol_<wbr>prod</code></a></td></tr>
+<tr><td>Closed orbifolds with <span class="nb">$\operatorname{Ric} \ge  0$,</span> seen from the metric space: a closed manifold with $\operatorname{Ric} \ge  0$ is such an orbifold; the quotient of a closed manifold with $\operatorname{Ric} \ge  0$ by a finite group of isometries without reflections is such an orbifold; at the image of a point that is fixed by $G$ the density is $1 / |G|$</td><td><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/Orbifold.lean#L62"><code>IsClosedRicciNonneg.<wbr>isClosedOrbifoldRicciNonneg</code></a><br><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/Orbifold.lean#L142"><code>IsMetricQuotient.<wbr>isClosedOrbifoldRicciNonneg</code></a><br><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/Orbifold.lean#L158"><code>IsMetricQuotient.<wbr>hasDensityAt_<wbr>of_<wbr>fixed</code></a></td></tr>
+<tr><td>Tangent cones of metric spaces: a proper normed space is its own tangent cone at every point; tangent cones exist if the number of points of separated sets in small balls is bounded; a tangent cone of a pointed limit of $M\,i$ is a pointed limit of a subsequence of $M\,i$ with rescaled distances</td><td><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/TangentCone.lean#L68"><code>isTangentCone_<wbr>normedSpace</code></a><br><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/TangentCone.lean#L140"><code>exists_<wbr>isTangentCone</code></a><br><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/TangentCone.lean#L182"><code>IsPointedLimit.<wbr>exists_<wbr>diagonal</code></a></td></tr>
+<tr><td>Gromov’s precompactness theorem for pointed spaces: the distances converge along the ultrafilter; the ultralimit of a constant sequence; Gromov’s precompactness theorem, pointed form</td><td><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/Ultralimit.lean#L91"><code>BoundedSeq.<wbr>tendsto_<wbr>dist</code></a><br><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/Ultralimit.lean#L155"><code>Ultralimit.<wbr>exists_<wbr>isometryEquiv_<wbr>const</code></a><br><a href="https://github.com/tarab-ai/geomlib/blob/695715f6d8f7c4c3b54d0dc8160f92737e0d13323a88128ecf57830e9893cf46/Geomlib/Metric/Ultralimit.lean#L298"><code>exists_<wbr>subseq_<wbr>isPointedLimit_<wbr>of_<wbr>card_<wbr>le</code></a></td></tr>
+</tbody></table></div>
+
+<div class="two">
+<section><h2>Papers that use it</h2><ul><li><a href="../../witten/hidden-dimensions/">One limit for the hidden dimensions: the lowest mass times the size, and sphere packing</a>: 12 files.</li></ul></section><section><h2>What is not here</h2><p>Limits of manifolds with $\operatorname{Ric}\ge0$ are constructed as metric spaces. The structure theory of these limits is not proved.</p></section>
+</div>
+
+<h2>The parts of Geomlib</h2>
+<ul class="parts"><li><a href="../forms/">Differential forms</a></li><li><a href="../manifold/">Manifolds</a></li><li><a href="../hodge/">Hodge theory</a></li><li><a href="../operators/">Operators</a></li><li><a href="../sobolev/">Sobolev spaces</a></li><li><a href="../elliptic/">Elliptic equations</a></li><li><a href="../sheaves/">Sheaves</a></li><li><a href="../algebra-analysis/">Algebra and analysis</a></li><li><a href="../spectral/">Eigenvalues</a></li><li aria-current="page">Metric spaces</li><li><a href="../lie/">Lie groups</a></li><li><a href="../lattice/">Lattices and crystals</a></li><li><a href="../linear-algebra/">Linear algebra, measure, topology</a></li></ul>
+</main>
+<footer><div class="wrap"><span>Tarab AI · Operator: Züri Bar Yochay</span><span>Texts CC BY 4.0 · Lean and code Apache-2.0</span></div></footer>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="/assets/site.js?v=b1b300515c"></script>
+</body>
+</html>
